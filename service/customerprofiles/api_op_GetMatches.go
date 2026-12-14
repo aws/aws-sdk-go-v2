@@ -4,11 +4,10 @@ package customerprofiles
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -87,6 +86,24 @@ type GetMatchesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetMatchesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetMatchesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetMatchesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainName != nil {
+		s.WriteString(schemas.GetMatchesRequest_DomainName, *v.DomainName)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.GetMatchesRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetMatchesRequest_NextToken, *v.NextToken)
+	}
+}
+
 type GetMatchesOutput struct {
 
 	// The timestamp this version of Match Result generated.
@@ -107,77 +124,65 @@ type GetMatchesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetMatchesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetMatchesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetMatchesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MatchGenerationDate != nil {
+		s.WriteTime(schemas.GetMatchesResponse_MatchGenerationDate, *v.MatchGenerationDate)
+	}
+	if v.Matches != nil {
+		serializeMatchesList(s, schemas.GetMatchesResponse_Matches, v.Matches)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetMatchesResponse_NextToken, *v.NextToken)
+	}
+	if v.PotentialMatches != nil {
+		s.WriteInt32(schemas.GetMatchesResponse_PotentialMatches, *v.PotentialMatches)
+	}
+}
+func (v *GetMatchesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetMatchesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetMatchesResponse_MatchGenerationDate:
+			v.MatchGenerationDate = new(time.Time)
+			return d.ReadTime(schemas.GetMatchesResponse_MatchGenerationDate, v.MatchGenerationDate)
+		case schemas.GetMatchesResponse_Matches:
+			return deserializeMatchesList(d, schemas.GetMatchesResponse_Matches, &v.Matches)
+		case schemas.GetMatchesResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.GetMatchesResponse_NextToken, v.NextToken)
+		case schemas.GetMatchesResponse_PotentialMatches:
+			v.PotentialMatches = new(int32)
+			return d.ReadInt32(schemas.GetMatchesResponse_PotentialMatches, v.PotentialMatches)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetMatchesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetMatches, schemas.GetMatchesRequest, schemas.GetMatchesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetMatches{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetMatches, schemas.GetMatchesRequest, schemas.GetMatchesResponse), output: &GetMatchesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetMatches{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetMatches"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetMatchesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetMatches(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -192,22 +197,8 @@ func (c *Client) addOperationGetMatchesMiddlewares(stack *middleware.Stack, opti
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetMatches(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetMatches",
-	}
 }

@@ -1,0 +1,7 @@
+POST /service/ResourceGroupsTaggingAPI_20170126/operation/GetResources
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿xExcludeCompliantResourcesõxIncludeComplianceDetailsõoPaginationTokens__PaginationToken__oResourceARNListŸj__Member__j__Member__ÿsResourceTypeFiltersŸj__Member__j__Member__ÿpResourcesPerPagejTagFiltersŸ¿cKeyg__Key__fValuesŸj__Member__j__Member__ÿÿ¿cKeyg__Key__fValuesŸj__Member__j__Member__ÿÿÿkTagsPerPageÿ

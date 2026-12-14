@@ -609,19 +609,48 @@ type GeneratedManifestEncryption struct {
 	noSmithyDocumentSerde
 }
 
-// The user, group, or role to which you are granting access. You can grant access
-// to an IAM user or role. If you have added your corporate directory to Amazon Web
-// Services IAM Identity Center and associated your Identity Center instance with
-// your S3 Access Grants instance, the grantee can also be a corporate directory
-// user or group.
+// The user, group, role, or attribute to which you are granting access. The
+// grantee can be an IAM user or role, a directory user or group, or an attribute.
+// A directory user or group comes from your corporate directory. Your users can
+// sign in through IAM Identity Center or through [IAM federation with trusted identity propagation (TIP)]. IAM Identity Center instances
+// use the legacy experience until you turn on the [simplified experience for trusted identity propagation]. If your instance uses the
+// legacy experience, associate it with your S3 Access Grants instance.
+//
+// [simplified experience for trusted identity propagation]: https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html
+// [IAM federation with trusted identity propagation (TIP)]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation.html
 type Grantee struct {
 
-	// The unique identifier of the Grantee . If the grantee type is IAM , the
-	// identifier is the IAM Amazon Resource Name (ARN) of the user or role. If the
-	// grantee type is a directory user or group, the identifier is 128-bit universally
-	// unique identifier (UUID) in the format a1b2c3d4-5678-90ab-cdef-EXAMPLE11111 .
-	// You can obtain this UUID from your Amazon Web Services IAM Identity Center
-	// instance.
+	// The unique identifier of the Grantee . The format depends on the grantee type:
+	//
+	//   - IAM - The IAM Amazon Resource Name (ARN) of the user or role.
+	//
+	//   - DIRECTORY_USER - The user's name, or the ID that IAM Identity Center uses
+	//   for the user, for example, a1b2c3d4-5678-90ab-cdef-EXAMPLE11111 . For IAM
+	//   federation, the name is the subject that IAM sets from your identity provider
+	//   token, for example, the user ID 00u1a2b3c4EXAMPLE . For IAM Identity Center,
+	//   the name is the user's username.
+	//
+	//   - DIRECTORY_GROUP - The group's display name in IAM Identity Center, for
+	//   example, finance-analysts , or the group's IAM Identity Center ID.
+	//
+	//   - ATTRIBUTE - One runtime claim and its value, in the form
+	//   aws:TransactionContext/IdentityProvider/key=value , for example,
+	//   aws:TransactionContext/IdentityProvider/department=Finance . Each attribute
+	//   grant contains one key and one value.
+	//
+	// S3 Access Grants stores the identifier exactly as you enter it. It compares
+	// identifiers exactly, and the comparison is case sensitive. S3 Access Grants
+	// doesn't check that the user, group, or attribute exists when you create the
+	// grant.
+	//
+	// User names can be up to 128 characters long. They can contain letters, numbers,
+	// spaces, and the characters _ . : / = + - @ . Group names can be up to 128
+	// characters long. They can contain any character that IAM Identity Center allows
+	// in a group display name, such as R&D or Finance (EU) . Attribute keys and values
+	// can each be up to 128 characters long. Both can contain letters, numbers, and
+	// the characters _ . : / + - @ . Values can also contain spaces and = . As a best
+	// practice, use an immutable user ID from your identity provider instead of an
+	// email address.
 	GranteeIdentifier *string
 
 	// The type of the grantee to which access has been granted. It can be one of the
@@ -629,13 +658,19 @@ type Grantee struct {
 	//
 	//   - IAM - An IAM user or role.
 	//
-	//   - DIRECTORY_USER - Your corporate directory user. You can use this option if
-	//   you have added your corporate identity directory to IAM Identity Center and
-	//   associated the IAM Identity Center instance with your S3 Access Grants instance.
+	//   - DIRECTORY_USER - A user from your corporate directory. The user can sign in
+	//   through IAM Identity Center or through IAM federation with your external
+	//   identity provider.
 	//
-	//   - DIRECTORY_GROUP - Your corporate directory group. You can use this option if
-	//   you have added your corporate identity directory to IAM Identity Center and
-	//   associated the IAM Identity Center instance with your S3 Access Grants instance.
+	//   - DIRECTORY_GROUP - A group from your corporate directory. Group grants match
+	//   users who sign in through IAM Identity Center. They also match users who sign in
+	//   through IAM federation when the IAM identity provider is configured for [group-based access].
+	//
+	//   - ATTRIBUTE - A runtime claim that you map on your IAM identity provider, such
+	//   as a department. The grant matches every user who signs in through IAM
+	//   federation with this runtime claim and value.
+	//
+	// [group-based access]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html
 	GranteeType GranteeType
 
 	noSmithyDocumentSerde
@@ -649,6 +684,25 @@ type Include struct {
 
 	// A container for the S3 Storage Lens Region includes.
 	Regions []string
+
+	noSmithyDocumentSerde
+}
+
+// The container for S3 Storage Lens Intelligent-Tiering access tier metrics. When
+// enabled, S3 Storage Lens produces metrics for each individual S3
+// Intelligent-Tiering access tier instead of reporting a single aggregate value
+// for the INTELLIGENT_TIERING storage class.
+//
+// For more information about S3 Storage Lens, see [Assessing your storage activity and usage with S3 Storage Lens] in the Amazon S3 User Guide.
+// For a complete list of S3 Storage Lens metrics, see [S3 Storage Lens metrics glossary]in the Amazon S3 User Guide.
+//
+// [Assessing your storage activity and usage with S3 Storage Lens]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html
+// [S3 Storage Lens metrics glossary]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_metrics_glossary.html
+type IntAccessTiers struct {
+
+	// A container that indicates whether S3 Storage Lens Intelligent-Tiering access
+	// tier metrics are enabled.
+	IsEnabled bool
 
 	noSmithyDocumentSerde
 }
@@ -1255,6 +1309,10 @@ type ListAccessGrantEntry struct {
 	// application associated with your Identity Center instance. If the grant includes
 	// an application ARN, the grantee can only access the S3 data through this
 	// application.
+	//
+	// Grants with an application ARN match only users who sign in through an IAM
+	// Identity Center instance that uses the legacy experience, not the simplified
+	// experience for trusted identity propagation.
 	ApplicationArn *string
 
 	// The date and time when you created the S3 Access Grants instance.
@@ -1264,11 +1322,15 @@ type ListAccessGrantEntry struct {
 	// appending the Subprefix to the location scope.
 	GrantScope *string
 
-	// The user, group, or role to which you are granting access. You can grant access
-	// to an IAM user or role. If you have added your corporate directory to Amazon Web
-	// Services IAM Identity Center and associated your Identity Center instance with
-	// your S3 Access Grants instance, the grantee can also be a corporate directory
-	// user or group.
+	// The user, group, role, or attribute to which you are granting access. The
+	// grantee can be an IAM user or role, a directory user or group, or an attribute.
+	// A directory user or group comes from your corporate directory. Your users can
+	// sign in through IAM Identity Center or through [IAM federation with trusted identity propagation (TIP)]. IAM Identity Center instances
+	// use the legacy experience until you turn on the [simplified experience for trusted identity propagation]. If your instance uses the
+	// legacy experience, associate it with your S3 Access Grants instance.
+	//
+	// [simplified experience for trusted identity propagation]: https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html
+	// [IAM federation with trusted identity propagation (TIP)]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation.html
 	Grantee *Grantee
 
 	// The type of access granted to your S3 data, which can be set to one of the
@@ -1357,15 +1419,24 @@ type ListAccessGrantsLocationsEntry struct {
 }
 
 // Part of ListCallerAccessGrantsResult . Each entry includes the permission level
-// (READ, WRITE, or READWRITE) and the grant scope of the access grant. If the
-// grant also includes an application ARN, the grantee can only access the S3 data
-// through this application.
+// (READ, WRITE, or READWRITE) and the grant scope of the access grant. Each entry
+// also includes the ARN of the S3 Access Grants instance in which the grant was
+// created. If the grant also includes an application ARN, the grantee can only
+// access the S3 data through this application.
 type ListCallerAccessGrantsEntry struct {
+
+	// The Amazon Resource Name (ARN) of the S3 Access Grants instance in which the
+	// grant was created.
+	AccessGrantsInstanceArn *string
 
 	// The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center
 	// application associated with your Identity Center instance. If the grant includes
 	// an application ARN, the grantee can only access the S3 data through this
 	// application.
+	//
+	// Grants with an application ARN match only users who sign in through an IAM
+	// Identity Center instance that uses the legacy experience, not the simplified
+	// experience for trusted identity propagation.
 	ApplicationArn *string
 
 	// The S3 path of the data to which you have been granted access.
@@ -2317,6 +2388,15 @@ type S3CopyObjectOperation struct {
 	// This functionality is not supported by directory buckets.
 	AccessControlGrants []S3Grant
 
+	// Specifies whether the Batch Operations copy job copies object annotations from
+	// the source object or skips them. If this property isn't specified, COPY is the
+	// default behavior.
+	//
+	// Valid Values: COPY | EXCLUDE
+	//
+	// This functionality is not supported by directory buckets.
+	AnnotationDirective S3AnnotationDirective
+
 	// Specifies whether Amazon S3 should use an S3 Bucket Key for object encryption
 	// with server-side encryption using Amazon Web Services KMS (SSE-KMS). Setting
 	// this header to true causes Amazon S3 to use an S3 Bucket Key for object
@@ -2363,6 +2443,19 @@ type S3CopyObjectOperation struct {
 	// empty tag set in the NewObjectTagging field to prevent copying the source
 	// object tags to the directory bucket.
 	NewObjectTagging []S3Tag
+
+	// The event hold status to be applied to all objects in the Batch Operations copy
+	// job. Set to ON to enable an event hold or OFF to disable it.
+	//
+	// This functionality is not supported by directory buckets.
+	ObjectLockEventHold S3ObjectLockEventHold
+
+	// The event hold duration to be applied to all objects in the Batch Operations
+	// copy job. The duration specifies how long the object remains protected after the
+	// event hold is released.
+	//
+	// This functionality is not supported by directory buckets.
+	ObjectLockEventHoldDuration *S3ObjectLockEventHoldDuration
 
 	// The legal hold status to be applied to all objects in the Batch Operations job.
 	//
@@ -2548,8 +2641,8 @@ type S3JobManifestGenerator struct {
 	// This member is required.
 	SourceBucket *string
 
-	// The Amazon Web Services account ID that owns the bucket the generated manifest
-	// is written to. If provided the generated manifest bucket's owner Amazon Web
+	// The Amazon Web Services account ID that owns the source bucket specified in
+	// SourceBucket . If provided, the manifest source bucket owner's Amazon Web
 	// Services account ID must match this value, else the job fails.
 	ExpectedBucketOwner *string
 
@@ -2596,6 +2689,21 @@ type S3ManifestOutputLocation struct {
 	noSmithyDocumentSerde
 }
 
+// Contains the duration configuration for an event hold, specified in either days
+// or years.
+type S3ObjectLockEventHoldDuration struct {
+
+	// The number of days for the event hold duration. The minimum value is 1 and the
+	// maximum value is 36,500.
+	Days *int32
+
+	// The number of years for the event hold duration. The minimum value is 1 and the
+	// maximum value is 100.
+	Years *int32
+
+	noSmithyDocumentSerde
+}
+
 // Whether S3 Object Lock legal hold will be applied to objects in an S3 Batch
 // Operations job.
 type S3ObjectLockLegalHold struct {
@@ -2605,6 +2713,21 @@ type S3ObjectLockLegalHold struct {
 	//
 	// This member is required.
 	Status S3ObjectLockLegalHoldStatus
+
+	noSmithyDocumentSerde
+}
+
+// Contains the duration configuration for an event hold, specified in either days
+// or years.
+type S3ObjectLockRetentionEventHoldDuration struct {
+
+	// The number of days for the event hold duration. The minimum value is 1 and the
+	// maximum value is 36,500.
+	Days *int32
+
+	// The number of years for the event hold duration. The minimum value is 1 and the
+	// maximum value is 100.
+	Years *int32
 
 	noSmithyDocumentSerde
 }
@@ -2680,6 +2803,15 @@ type S3ReplicateObjectOperation struct {
 //
 // [Using S3 Object Lock retention with S3 Batch Operations]: https://docs.aws.amazon.com/AmazonS3/latest/dev/batch-ops-retention-date.html
 type S3Retention struct {
+
+	// The event hold status to be applied to all objects in the Batch Operations job.
+	// Set to ON to enable an event hold or OFF to disable it.
+	EventHold S3ObjectLockRetentionEventHold
+
+	// The event hold duration to be applied to all objects in the Batch Operations
+	// job. The duration specifies how long the object remains protected after the
+	// event hold is released.
+	EventHoldDuration *S3ObjectLockRetentionEventHoldDuration
 
 	// The Object Lock retention mode to be applied to all objects in the Batch
 	// Operations job.
@@ -2839,9 +2971,8 @@ type SelectionCriteria struct {
 	// The max depth of the selection criteria
 	MaxDepth *int32
 
-	// The minimum number of storage bytes percentage whose metrics will be selected.
-	//
-	// You must choose a value greater than or equal to 1.0 .
+	// The minimum percentage of total bucket storage that a prefix must hold for its
+	// metrics to be included.
 	MinStorageBytesPercentage *float64
 
 	noSmithyDocumentSerde
@@ -2993,6 +3124,10 @@ type StorageLensConfiguration struct {
 	// configuration.
 	AwsOrg *StorageLensAwsOrg
 
+	// A container for the configuration used to publish S3 Storage Lens cost data to
+	// Amazon Web Services Cost and Usage Reports (Amazon Web Services CUR).
+	CostAndUsageReportsPublish *StorageLensCostAndUsageReportsPublish
+
 	// A container to specify the properties of your S3 Storage Lens metrics export
 	// including, the destination, schema and format.
 	DataExport *StorageLensDataExport
@@ -3008,6 +3143,9 @@ type StorageLensConfiguration struct {
 	// A container for what is included in this configuration. This container can only
 	// be valid if there is no Exclude container submitted, and it's not empty.
 	Include *Include
+
+	// A container element for S3 Storage Lens Intelligent-Tiering access tier metrics.
+	IntAccessTiers *IntAccessTiers
 
 	// A container for all prefix delimiters that are used for object keys in this S3
 	// Storage Lens configuration. The prefix delimiters determine how S3 Storage Lens
@@ -3028,6 +3166,57 @@ type StorageLensConfiguration struct {
 	// property is read-only and follows the following format:
 	// arn:aws:s3:us-east-1:example-account-id:storage-lens/your-dashboard-name
 	StorageLensArn *string
+
+	noSmithyDocumentSerde
+}
+
+// A container for the prefix-level configuration that determines the prefixes for
+// which S3 Storage Lens publishes cost data to Amazon Web Services Cost and Usage
+// Reports (Amazon Web Services CUR).
+type StorageLensCostAndUsageReportsPrefixLevel struct {
+
+	// Indicates whether prefix-level cost data publishing to Amazon Web Services CUR
+	// is enabled.
+	//
+	// This member is required.
+	IsEnabled bool
+
+	// A container for the selection criteria that determines the prefix depths for
+	// which cost data is published to Amazon Web Services CUR.
+	SelectionCriteria *StorageLensCostAndUsageReportsSelectionCriteria
+
+	noSmithyDocumentSerde
+}
+
+// A container for the configuration used to publish S3 Storage Lens cost data to
+// Amazon Web Services Cost and Usage Reports (Amazon Web Services CUR).
+type StorageLensCostAndUsageReportsPublish struct {
+
+	// A container for the prefix-level configuration that determines the prefixes for
+	// which S3 Storage Lens publishes cost data to Amazon Web Services CUR.
+	PrefixLevel *StorageLensCostAndUsageReportsPrefixLevel
+
+	noSmithyDocumentSerde
+}
+
+// A container for the selection criteria used by the S3 Storage Lens Amazon Web
+// Services Cost and Usage Reports (Amazon Web Services CUR) publish configuration.
+// The selection criteria specifies the minimum and maximum prefix depth (both
+// inclusive) for which cost data is published to Amazon Web Services CUR. You must
+// provide both MinDepth and MaxDepth together, or neither; MinDepth must be less
+// than or equal to MaxDepth , and the difference must not exceed 4. If neither is
+// provided, MinDepth defaults to 1 and MaxDepth defaults to 3 .
+type StorageLensCostAndUsageReportsSelectionCriteria struct {
+
+	// The maximum prefix depth (inclusive) for which cost data is published to Amazon
+	// Web Services CUR. You must provide both MinDepth and MaxDepth together, or
+	// neither. If neither is provided, MaxDepth defaults to 3 .
+	MaxDepth *int32
+
+	// The minimum prefix depth (inclusive) for which cost data is published to Amazon
+	// Web Services CUR. You must provide both MinDepth and MaxDepth together, or
+	// neither. If neither is provided, MinDepth defaults to 1 .
+	MinDepth *int32
 
 	noSmithyDocumentSerde
 }

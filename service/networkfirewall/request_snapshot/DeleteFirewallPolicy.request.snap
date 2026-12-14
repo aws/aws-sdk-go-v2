@@ -1,0 +1,7 @@
+POST /service/NetworkFirewall_20201112/operation/DeleteFirewallPolicy
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿qFirewallPolicyArnu__FirewallPolicyArn__rFirewallPolicyNamev__FirewallPolicyName__ÿ

@@ -4,13 +4,14 @@ package iam
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/iam/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
-// Updates the description or maximum session duration setting of a role.
+// Updates the description, maximum session duration, or maximum sign-in session
+// duration of a role. You cannot change the maximum sign-in session duration of a
+// service-linked role.
 func (c *Client) UpdateRole(ctx context.Context, params *UpdateRoleInput, optFns ...func(*Options)) (*UpdateRoleOutput, error) {
 	if params == nil {
 		params = &UpdateRoleInput{}
@@ -57,7 +58,62 @@ type UpdateRoleInput struct {
 	// [Using IAM roles]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html
 	MaxSessionDuration *int32
 
+	// The maximum Amazon Web Services Sign-In duration (in seconds) for users who
+	// authenticate with the specified role through OAuth-based flows (
+	// signin:CreateOAuth2Token ), such as the AWS CLI ( aws login ), Amazon Web
+	// Services SDKs, and MCP clients. This setting does not affect Amazon Web Services
+	// Management Console browser sessions or traditional STS sessions. This setting
+	// can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds),
+	// inclusive, and overrides any value currently configured for the role. This
+	// setting is independent of MaxSessionDuration . If this parameter is not set, the
+	// default session duration equals the role's MaxSessionDuration .
+	//
+	// If you omit both this parameter and ResetMaxSigninSessionDuration , the current
+	// setting is unchanged. You cannot specify this parameter and set
+	// ResetMaxSigninSessionDuration to true in the same request.
+	//
+	// Changes to this setting apply to new sign-in sessions. Sessions that are
+	// already established are not affected.
+	//
+	// You cannot set this value on a service-linked role.
+	MaxSigninSessionDuration *int32
+
+	// Specifies whether to clear the role's maximum sign-in session duration. Set
+	// this value to true to return the setting to its unset state, so that the
+	// existing sign-in session behavior applies.
+	//
+	// If you set this value to false or omit it, the current setting is not cleared.
+	// You cannot set this value to true and specify MaxSigninSessionDuration in the
+	// same request. Clearing a setting that is already unset has no effect.
+	//
+	// You cannot reset this value on a service-linked role.
+	ResetMaxSigninSessionDuration *bool
+
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateRoleInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateRoleRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateRoleInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.UpdateRoleRequest_Description, *v.Description)
+	}
+	if v.MaxSessionDuration != nil {
+		s.WriteInt32(schemas.UpdateRoleRequest_MaxSessionDuration, *v.MaxSessionDuration)
+	}
+	if v.MaxSigninSessionDuration != nil {
+		s.WriteInt32(schemas.UpdateRoleRequest_MaxSigninSessionDuration, *v.MaxSigninSessionDuration)
+	}
+	if v.ResetMaxSigninSessionDuration != nil {
+		s.WriteBool(schemas.UpdateRoleRequest_ResetMaxSigninSessionDuration, *v.ResetMaxSigninSessionDuration)
+	}
+	if v.RoleName != nil {
+		s.WriteString(schemas.UpdateRoleRequest_RoleName, *v.RoleName)
+	}
 }
 
 type UpdateRoleOutput struct {
@@ -67,77 +123,42 @@ type UpdateRoleOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateRoleOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateRoleResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateRoleOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *UpdateRoleOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateRoleResponse, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateRoleMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateRole, schemas.UpdateRoleRequest, schemas.UpdateRoleResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpUpdateRole{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateRole, schemas.UpdateRoleRequest, schemas.UpdateRoleResponse), output: &UpdateRoleOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpUpdateRole{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateRole"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateRoleValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateRole(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -152,22 +173,8 @@ func (c *Client) addOperationUpdateRoleMiddlewares(stack *middleware.Stack, opti
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateRole(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateRole",
-	}
 }

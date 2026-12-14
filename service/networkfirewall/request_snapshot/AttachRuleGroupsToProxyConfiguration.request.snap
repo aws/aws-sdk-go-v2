@@ -1,0 +1,7 @@
+POST /service/NetworkFirewall_20201112/operation/AttachRuleGroupsToProxyConfiguration
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿uProxyConfigurationArnx__ProxyConfigurationArn__vProxyConfigurationNamex__ProxyConfigurationName__jRuleGroupsŸ¿nInsertPositionrProxyRuleGroupNamev__ProxyRuleGroupName__ÿ¿nInsertPositionrProxyRuleGroupNamev__ProxyRuleGroupName__ÿÿkUpdateTokeno__UpdateToken__ÿ

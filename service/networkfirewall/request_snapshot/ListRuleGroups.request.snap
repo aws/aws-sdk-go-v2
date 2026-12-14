@@ -1,0 +1,7 @@
+POST /service/NetworkFirewall_20201112/operation/ListRuleGroups
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kManagedTypexAWS_MANAGED_THREAT_SIGNATURESjMaxResultsiNextTokenm__NextToken__eScopegMANAGEDrSubscriptionStatusnNOT_SUBSCRIBEDdTypeiSTATELESSÿ

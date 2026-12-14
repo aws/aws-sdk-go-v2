@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<RevokeClientVpnIngressResponse><status><code>authorizing</code><message>__Message__</message></status></RevokeClientVpnIngressResponse>

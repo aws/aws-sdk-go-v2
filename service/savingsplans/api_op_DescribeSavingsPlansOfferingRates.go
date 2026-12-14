@@ -4,11 +4,10 @@ package savingsplans
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/savingsplans/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/savingsplans/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Describes the offering rates for Savings Plans you might want to purchase.
@@ -64,6 +63,45 @@ type DescribeSavingsPlansOfferingRatesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeSavingsPlansOfferingRatesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeSavingsPlansOfferingRatesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeSavingsPlansOfferingRatesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filters != nil {
+		serializeSavingsPlanOfferingRateFiltersList(s, schemas.DescribeSavingsPlansOfferingRatesRequest_filters, v.Filters)
+	}
+	if v.MaxResults != 0 {
+		s.WriteInt32(schemas.DescribeSavingsPlansOfferingRatesRequest_maxResults, v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeSavingsPlansOfferingRatesRequest_nextToken, *v.NextToken)
+	}
+	if v.Operations != nil {
+		serializeSavingsPlanRateOperationList(s, schemas.DescribeSavingsPlansOfferingRatesRequest_operations, v.Operations)
+	}
+	if v.Products != nil {
+		serializeSavingsPlanProductTypeList(s, schemas.DescribeSavingsPlansOfferingRatesRequest_products, v.Products)
+	}
+	if v.SavingsPlanOfferingIds != nil {
+		serializeUUIDs(s, schemas.DescribeSavingsPlansOfferingRatesRequest_savingsPlanOfferingIds, v.SavingsPlanOfferingIds)
+	}
+	if v.SavingsPlanPaymentOptions != nil {
+		serializeSavingsPlanPaymentOptionList(s, schemas.DescribeSavingsPlansOfferingRatesRequest_savingsPlanPaymentOptions, v.SavingsPlanPaymentOptions)
+	}
+	if v.SavingsPlanTypes != nil {
+		serializeSavingsPlanTypeList(s, schemas.DescribeSavingsPlansOfferingRatesRequest_savingsPlanTypes, v.SavingsPlanTypes)
+	}
+	if v.ServiceCodes != nil {
+		serializeSavingsPlanRateServiceCodeList(s, schemas.DescribeSavingsPlansOfferingRatesRequest_serviceCodes, v.ServiceCodes)
+	}
+	if v.UsageTypes != nil {
+		serializeSavingsPlanRateUsageTypeList(s, schemas.DescribeSavingsPlansOfferingRatesRequest_usageTypes, v.UsageTypes)
+	}
+}
+
 type DescribeSavingsPlansOfferingRatesOutput struct {
 
 	// The token to use to retrieve the next page of results. This value is null when
@@ -79,74 +117,50 @@ type DescribeSavingsPlansOfferingRatesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeSavingsPlansOfferingRatesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeSavingsPlansOfferingRatesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeSavingsPlansOfferingRatesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeSavingsPlansOfferingRatesResponse_nextToken, *v.NextToken)
+	}
+	if v.SearchResults != nil {
+		serializeSavingsPlanOfferingRatesList(s, schemas.DescribeSavingsPlansOfferingRatesResponse_searchResults, v.SearchResults)
+	}
+}
+func (v *DescribeSavingsPlansOfferingRatesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeSavingsPlansOfferingRatesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeSavingsPlansOfferingRatesResponse_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeSavingsPlansOfferingRatesResponse_nextToken, v.NextToken)
+		case schemas.DescribeSavingsPlansOfferingRatesResponse_searchResults:
+			return deserializeSavingsPlanOfferingRatesList(d, schemas.DescribeSavingsPlansOfferingRatesResponse_searchResults, &v.SearchResults)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeSavingsPlansOfferingRatesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeSavingsPlansOfferingRates, schemas.DescribeSavingsPlansOfferingRatesRequest, schemas.DescribeSavingsPlansOfferingRatesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpDescribeSavingsPlansOfferingRates{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeSavingsPlansOfferingRates, schemas.DescribeSavingsPlansOfferingRatesRequest, schemas.DescribeSavingsPlansOfferingRatesResponse), output: &DescribeSavingsPlansOfferingRatesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpDescribeSavingsPlansOfferingRates{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeSavingsPlansOfferingRates"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeSavingsPlansOfferingRates(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -161,22 +175,8 @@ func (c *Client) addOperationDescribeSavingsPlansOfferingRatesMiddlewares(stack 
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDescribeSavingsPlansOfferingRates(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeSavingsPlansOfferingRates",
-	}
 }

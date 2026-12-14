@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"AuthToken":"__AuthToken__","AuthTokenExpirationTime":946684800,"EndpointUrl":"__EndpointUrl__"}

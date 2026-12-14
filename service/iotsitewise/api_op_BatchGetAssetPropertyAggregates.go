@@ -5,8 +5,9 @@ package iotsitewise
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/iotsitewise/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/iotsitewise/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
@@ -53,6 +54,24 @@ type BatchGetAssetPropertyAggregatesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchGetAssetPropertyAggregatesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchGetAssetPropertyAggregatesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchGetAssetPropertyAggregatesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Entries != nil {
+		serializeBatchGetAssetPropertyAggregatesEntries(s, schemas.BatchGetAssetPropertyAggregatesRequest_entries, v.Entries)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.BatchGetAssetPropertyAggregatesRequest_maxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.BatchGetAssetPropertyAggregatesRequest_nextToken, *v.NextToken)
+	}
+}
+
 type BatchGetAssetPropertyAggregatesOutput struct {
 
 	// A list of the errors (if any) associated with the batch request. Each error
@@ -85,65 +104,57 @@ type BatchGetAssetPropertyAggregatesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchGetAssetPropertyAggregatesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchGetAssetPropertyAggregatesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchGetAssetPropertyAggregatesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorEntries != nil {
+		serializeBatchGetAssetPropertyAggregatesErrorEntries(s, schemas.BatchGetAssetPropertyAggregatesResponse_errorEntries, v.ErrorEntries)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.BatchGetAssetPropertyAggregatesResponse_nextToken, *v.NextToken)
+	}
+	if v.SkippedEntries != nil {
+		serializeBatchGetAssetPropertyAggregatesSkippedEntries(s, schemas.BatchGetAssetPropertyAggregatesResponse_skippedEntries, v.SkippedEntries)
+	}
+	if v.SuccessEntries != nil {
+		serializeBatchGetAssetPropertyAggregatesSuccessEntries(s, schemas.BatchGetAssetPropertyAggregatesResponse_successEntries, v.SuccessEntries)
+	}
+}
+func (v *BatchGetAssetPropertyAggregatesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchGetAssetPropertyAggregatesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchGetAssetPropertyAggregatesResponse_errorEntries:
+			return deserializeBatchGetAssetPropertyAggregatesErrorEntries(d, schemas.BatchGetAssetPropertyAggregatesResponse_errorEntries, &v.ErrorEntries)
+		case schemas.BatchGetAssetPropertyAggregatesResponse_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.BatchGetAssetPropertyAggregatesResponse_nextToken, v.NextToken)
+		case schemas.BatchGetAssetPropertyAggregatesResponse_skippedEntries:
+			return deserializeBatchGetAssetPropertyAggregatesSkippedEntries(d, schemas.BatchGetAssetPropertyAggregatesResponse_skippedEntries, &v.SkippedEntries)
+		case schemas.BatchGetAssetPropertyAggregatesResponse_successEntries:
+			return deserializeBatchGetAssetPropertyAggregatesSuccessEntries(d, schemas.BatchGetAssetPropertyAggregatesResponse_successEntries, &v.SuccessEntries)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationBatchGetAssetPropertyAggregatesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.BatchGetAssetPropertyAggregates, schemas.BatchGetAssetPropertyAggregatesRequest, schemas.BatchGetAssetPropertyAggregatesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpBatchGetAssetPropertyAggregates{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.BatchGetAssetPropertyAggregates, schemas.BatchGetAssetPropertyAggregatesRequest, schemas.BatchGetAssetPropertyAggregatesResponse), output: &BatchGetAssetPropertyAggregatesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpBatchGetAssetPropertyAggregates{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "BatchGetAssetPropertyAggregates"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -153,12 +164,6 @@ func (c *Client) addOperationBatchGetAssetPropertyAggregatesMiddlewares(stack *m
 		return err
 	}
 	if err = addOpBatchGetAssetPropertyAggregatesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opBatchGetAssetPropertyAggregates(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -171,12 +176,6 @@ func (c *Client) addOperationBatchGetAssetPropertyAggregatesMiddlewares(stack *m
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -313,11 +312,3 @@ type BatchGetAssetPropertyAggregatesAPIClient interface {
 }
 
 var _ BatchGetAssetPropertyAggregatesAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opBatchGetAssetPropertyAggregates(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "BatchGetAssetPropertyAggregates",
-	}
-}

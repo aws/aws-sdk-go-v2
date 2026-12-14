@@ -5,7 +5,6 @@ package s3control
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
@@ -18,7 +17,32 @@ import (
 
 // Returns a temporary access credential from S3 Access Grants to the grantee or
 // client application. The [temporary credential]is an Amazon Web Services STS token that grants them
-// access to the S3 data.
+// access to the S3 data. By default, S3 Access Grants searches for a matching
+// grant in the instance of the Amazon Web Services account ID in the request. To
+// also search instances shared with the caller through Amazon Web Services
+// Resource Access Manager (RAM), set the InstanceScope parameter to ALL .
+//
+// S3 Access Grants considers every identity in a request when it matches grants.
+// It matches grants for the IAM role used for the session, the directory user, and
+// the user's groups. For users who sign in through IAM federation, it also matches
+// grants for the user's attributes. A user's grants can use the user's name or IAM
+// Identity Center ID, and S3 Access Grants matches both. A group's grants can use
+// the group's display name or ID, and S3 Access Grants matches both. Group grants
+// and grants that use an IAM Identity Center ID match federated users only when
+// your IAM identity provider is configured for [group-based access].
+//
+// If more than one grant matches, S3 Access Grants returns credentials for the
+// grant whose location most closely matches the requested target. If two grants
+// match the target equally closely, a user grant takes priority over a group
+// grant. A group grant takes priority over an attribute grant, and an attribute
+// grant over an IAM grant.
+//
+// In some cases, S3 Access Grants looks up the user in IAM Identity Center. This
+// happens when your IAM identity provider is configured for group-based access, or
+// when your IAM Identity Center instance uses the simplified experience. If S3
+// Access Grants can't find the user, it denies the request. No grant applies,
+// including grants for the IAM role. Each user needs an IAM Identity Center
+// username that matches their subject.
 //
 // Permissions You must have the s3:GetDataAccess permission to use this
 // operation.
@@ -29,6 +53,7 @@ import (
 // for IAM users or roles sts:SetSourceIdentity .
 //
 // [temporary credential]: https://docs.aws.amazon.com/STS/latest/APIReference/API_Credentials.html
+// [group-based access]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html
 func (c *Client) GetDataAccess(ctx context.Context, params *GetDataAccessInput, optFns ...func(*Options)) (*GetDataAccessOutput, error) {
 	if params == nil {
 		params = &GetDataAccessInput{}
@@ -81,6 +106,17 @@ type GetDataAccessInput struct {
 	// maximum, the operation fails.
 	DurationSeconds *int32
 
+	// The scope of S3 Access Grants instances to search for a grant matching the
+	// requested S3 URI path.
+	//
+	//   - SELF – Searches only the instance of the Amazon Web Services account ID in
+	//   the request.
+	//
+	//   - ALL – Searches the instance of the Amazon Web Services account ID in the
+	//   request and all instances shared with the caller's account through Amazon Web
+	//   Services Resource Access Manager (RAM).
+	InstanceScope types.InstanceScope
+
 	// The scope of the temporary access credential that S3 Access Grants vends to the
 	// grantee or client application.
 	//
@@ -111,10 +147,10 @@ type GetDataAccessOutput struct {
 	// The temporary credential token that S3 Access Grants vends.
 	Credentials *types.Credentials
 
-	// The user, group, or role that was granted access to the S3 location scope. For
-	// directory identities, this API also returns the grants of the IAM role used for
-	// the identity-aware request. For more information on identity-aware sessions, see
-	// [Granting permissions to use identity-aware console sessions].
+	// The user, group, role, or attribute that you granted access to the S3 location
+	// scope. For directory identities, this API also returns the grants of the IAM
+	// role used for the identity-aware request. For more information on identity-aware
+	// sessions, see [Granting permissions to use identity-aware console sessions].
 	//
 	// [Granting permissions to use identity-aware console sessions]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_sts-setcontext.html
 	Grantee *types.Grantee
@@ -123,6 +159,10 @@ type GetDataAccessOutput struct {
 	// credentials.
 	MatchedGrantTarget *string
 
+	// The Amazon Resource Name (ARN) of the S3 Access Grants instance containing the
+	// grant that matched the requested S3 URI path.
+	MatchedInstanceArn *string
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -130,9 +170,6 @@ type GetDataAccessOutput struct {
 }
 
 func (c *Client) addOperationGetDataAccessMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
-		return err
-	}
 	err = stack.Serialize.Add(&awsRestxml_serializeOpGetDataAccess{}, middleware.After)
 	if err != nil {
 		return err
@@ -141,56 +178,17 @@ func (c *Client) addOperationGetDataAccessMiddlewares(stack *middleware.Stack, o
 	if err != nil {
 		return err
 	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetDataAccess"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
-	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = s3controlcust.AddUpdateOutpostARN(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -205,13 +203,7 @@ func (c *Client) addOperationGetDataAccessMiddlewares(stack *middleware.Stack, o
 	if err = addOpGetDataAccessValidationMiddleware(stack); err != nil {
 		return err
 	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetDataAccess(options.Region), middleware.Before); err != nil {
-		return err
-	}
 	if err = addMetadataRetrieverMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addGetDataAccessUpdateEndpoint(stack, options); err != nil {
@@ -233,12 +225,6 @@ func (c *Client) addOperationGetDataAccessMiddlewares(stack *middleware.Stack, o
 		return err
 	}
 	if err = s3controlcust.AddDisableHostPrefixMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -287,14 +273,6 @@ func (m *endpointPrefix_opGetDataAccessMiddleware) HandleFinalize(ctx context.Co
 }
 func addEndpointPrefix_opGetDataAccessMiddleware(stack *middleware.Stack) error {
 	return stack.Finalize.Insert(&endpointPrefix_opGetDataAccessMiddleware{}, "ResolveEndpointV2", middleware.After)
-}
-
-func newServiceMetadataMiddleware_opGetDataAccess(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetDataAccess",
-	}
 }
 
 func copyGetDataAccessInputForUpdateEndpoint(params interface{}) (interface{}, error) {

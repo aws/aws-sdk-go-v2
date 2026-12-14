@@ -5,10 +5,10 @@ package computeoptimizerautomation
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/computeoptimizerautomation/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/computeoptimizerautomation/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Lists the automation rules that match specified filters.
@@ -32,8 +32,8 @@ type ListAutomationRulesInput struct {
 	//  The filters to apply to the list of automation rules.
 	Filters []types.Filter
 
-	// The maximum number of automation rules to return in a single response. Valid
-	// range is 1-1000.
+	// The maximum number of automation rules to return in a single response. If you
+	// don't specify a value, the default is 100.
 	MaxResults *int32
 
 	// A token used for pagination to retrieve the next set of results when the
@@ -41,6 +41,24 @@ type ListAutomationRulesInput struct {
 	NextToken *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ListAutomationRulesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListAutomationRulesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListAutomationRulesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.ListAutomationRulesRequest_filters, v.Filters)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListAutomationRulesRequest_maxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListAutomationRulesRequest_nextToken, *v.NextToken)
+	}
 }
 
 type ListAutomationRulesOutput struct {
@@ -58,65 +76,47 @@ type ListAutomationRulesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListAutomationRulesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListAutomationRulesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListAutomationRulesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutomationRules != nil {
+		serializeAutomationRules(s, schemas.ListAutomationRulesResponse_automationRules, v.AutomationRules)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListAutomationRulesResponse_nextToken, *v.NextToken)
+	}
+}
+func (v *ListAutomationRulesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListAutomationRulesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListAutomationRulesResponse_automationRules:
+			return deserializeAutomationRules(d, schemas.ListAutomationRulesResponse_automationRules, &v.AutomationRules)
+		case schemas.ListAutomationRulesResponse_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListAutomationRulesResponse_nextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListAutomationRulesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListAutomationRules, schemas.ListAutomationRulesRequest, schemas.ListAutomationRulesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&smithyRpcv2cbor_serializeOpListAutomationRules{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListAutomationRules, schemas.ListAutomationRulesRequest, schemas.ListAutomationRulesResponse), output: &ListAutomationRulesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&smithyRpcv2cbor_deserializeOpListAutomationRules{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListAutomationRules"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
@@ -126,12 +126,6 @@ func (c *Client) addOperationListAutomationRulesMiddlewares(stack *middleware.St
 		return err
 	}
 	if err = addOpListAutomationRulesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListAutomationRules(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -146,12 +140,6 @@ func (c *Client) addOperationListAutomationRulesMiddlewares(stack *middleware.St
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
@@ -161,8 +149,8 @@ func (c *Client) addOperationListAutomationRulesMiddlewares(stack *middleware.St
 // ListAutomationRulesPaginatorOptions is the paginator options for
 // ListAutomationRules
 type ListAutomationRulesPaginatorOptions struct {
-	// The maximum number of automation rules to return in a single response. Valid
-	// range is 1-1000.
+	// The maximum number of automation rules to return in a single response. If you
+	// don't specify a value, the default is 100.
 	Limit int32
 
 	// Set to true if pagination should stop if the service returns a pagination token
@@ -252,11 +240,3 @@ type ListAutomationRulesAPIClient interface {
 }
 
 var _ ListAutomationRulesAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListAutomationRules(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListAutomationRules",
-	}
-}

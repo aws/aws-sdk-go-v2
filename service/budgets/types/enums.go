@@ -60,9 +60,10 @@ type ActionType string
 
 // Enum values for ActionType
 const (
-	ActionTypeIam ActionType = "APPLY_IAM_POLICY"
-	ActionTypeScp ActionType = "APPLY_SCP_POLICY"
-	ActionTypeSsm ActionType = "RUN_SSM_DOCUMENTS"
+	ActionTypeIam          ActionType = "APPLY_IAM_POLICY"
+	ActionTypeScp          ActionType = "APPLY_SCP_POLICY"
+	ActionTypeSsm          ActionType = "RUN_SSM_DOCUMENTS"
+	ActionTypeBlockService ActionType = "BLOCK_SERVICE"
 )
 
 // Values returns all known values for ActionType. Note that this can be expanded
@@ -74,6 +75,7 @@ func (ActionType) Values() []ActionType {
 		"APPLY_IAM_POLICY",
 		"APPLY_SCP_POLICY",
 		"RUN_SSM_DOCUMENTS",
+		"BLOCK_SERVICE",
 	}
 }
 
@@ -112,6 +114,40 @@ func (AutoAdjustType) Values() []AutoAdjustType {
 	return []AutoAdjustType{
 		"HISTORICAL",
 		"FORECAST",
+	}
+}
+
+type BlockedService string
+
+// Enum values for BlockedService
+const (
+	BlockedServiceBedrock BlockedService = "BEDROCK"
+)
+
+// Values returns all known values for BlockedService. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BlockedService) Values() []BlockedService {
+	return []BlockedService{
+		"BEDROCK",
+	}
+}
+
+type BudgetLimitDimensionType string
+
+// Enum values for BudgetLimitDimensionType
+const (
+	BudgetLimitDimensionTypeDimension BudgetLimitDimensionType = "DIMENSION"
+)
+
+// Values returns all known values for BudgetLimitDimensionType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BudgetLimitDimensionType) Values() []BudgetLimitDimensionType {
+	return []BudgetLimitDimensionType{
+		"DIMENSION",
 	}
 }
 
@@ -174,6 +210,9 @@ const (
 	DimensionOperation           Dimension = "OPERATION"
 	DimensionPurchaseType        Dimension = "PURCHASE_TYPE"
 	DimensionRegion              Dimension = "REGION"
+	DimensionIdentityCenterUser  Dimension = "IDENTITY_CENTER_USER"
+	DimensionIdentityCenterGroup Dimension = "IDENTITY_CENTER_GROUP"
+	DimensionIamPrincipal        Dimension = "IAM_PRINCIPAL"
 	DimensionService             Dimension = "SERVICE"
 	DimensionServiceCode         Dimension = "SERVICE_CODE"
 	DimensionUsageType           Dimension = "USAGE_TYPE"
@@ -215,6 +254,9 @@ func (Dimension) Values() []Dimension {
 		"OPERATION",
 		"PURCHASE_TYPE",
 		"REGION",
+		"IDENTITY_CENTER_USER",
+		"IDENTITY_CENTER_GROUP",
+		"IAM_PRINCIPAL",
 		"SERVICE",
 		"SERVICE_CODE",
 		"USAGE_TYPE",
@@ -300,6 +342,7 @@ const (
 	HealthStatusReasonBillingViewUnhealthy            HealthStatusReason = "BILLING_VIEW_UNHEALTHY"
 	HealthStatusReasonFilterInvalid                   HealthStatusReason = "FILTER_INVALID"
 	HealthStatusReasonMultiYearHistoricalDataDisabled HealthStatusReason = "MULTI_YEAR_HISTORICAL_DATA_DISABLED"
+	HealthStatusReasonIdentityCenterPreferenceChanged HealthStatusReason = "IDENTITY_CENTER_PREFERENCE_CHANGED"
 )
 
 // Values returns all known values for HealthStatusReason. Note that this can be
@@ -312,6 +355,7 @@ func (HealthStatusReason) Values() []HealthStatusReason {
 		"BILLING_VIEW_UNHEALTHY",
 		"FILTER_INVALID",
 		"MULTI_YEAR_HISTORICAL_DATA_DISABLED",
+		"IDENTITY_CENTER_PREFERENCE_CHANGED",
 	}
 }
 
@@ -331,6 +375,48 @@ func (HealthStatusValue) Values() []HealthStatusValue {
 	return []HealthStatusValue{
 		"HEALTHY",
 		"UNHEALTHY",
+	}
+}
+
+type IdentityCenterAttributeName string
+
+// Enum values for IdentityCenterAttributeName
+const (
+	IdentityCenterAttributeNameOrganization IdentityCenterAttributeName = "organization"
+	IdentityCenterAttributeNameDivision     IdentityCenterAttributeName = "division"
+	IdentityCenterAttributeNameDepartment   IdentityCenterAttributeName = "department"
+	IdentityCenterAttributeNameCostcenter   IdentityCenterAttributeName = "costCenter"
+)
+
+// Values returns all known values for IdentityCenterAttributeName. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IdentityCenterAttributeName) Values() []IdentityCenterAttributeName {
+	return []IdentityCenterAttributeName{
+		"organization",
+		"division",
+		"department",
+		"costCenter",
+	}
+}
+
+type LimitStatus string
+
+// Enum values for LimitStatus
+const (
+	LimitStatusWithinLimit  LimitStatus = "WITHIN_LIMIT"
+	LimitStatusLimitReached LimitStatus = "LIMIT_REACHED"
+)
+
+// Values returns all known values for LimitStatus. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LimitStatus) Values() []LimitStatus {
+	return []LimitStatus{
+		"WITHIN_LIMIT",
+		"LIMIT_REACHED",
 	}
 }
 
@@ -369,14 +455,16 @@ type Metric string
 
 // Enum values for Metric
 const (
-	MetricBlendedCost           Metric = "BlendedCost"
-	MetricUnblendedCost         Metric = "UnblendedCost"
-	MetricAmortizedCost         Metric = "AmortizedCost"
-	MetricNetUnblendedCost      Metric = "NetUnblendedCost"
-	MetricNetAmortizedCost      Metric = "NetAmortizedCost"
-	MetricUsageQuantity         Metric = "UsageQuantity"
-	MetricNormalizedUsageAmount Metric = "NormalizedUsageAmount"
-	MetricHours                 Metric = "Hours"
+	MetricBlendedCost             Metric = "BlendedCost"
+	MetricUnblendedCost           Metric = "UnblendedCost"
+	MetricAmortizedCost           Metric = "AmortizedCost"
+	MetricNetUnblendedCost        Metric = "NetUnblendedCost"
+	MetricNetAmortizedCost        Metric = "NetAmortizedCost"
+	MetricUsageQuantity           Metric = "UsageQuantity"
+	MetricNormalizedUsageAmount   Metric = "NormalizedUsageAmount"
+	MetricHours                   Metric = "Hours"
+	MetricPublicOnDemandCost      Metric = "PublicOnDemandCost"
+	MetricEstimatedContractedCost Metric = "EstimatedContractedCost"
 )
 
 // Values returns all known values for Metric. Note that this can be expanded in
@@ -393,6 +481,8 @@ func (Metric) Values() []Metric {
 		"UsageQuantity",
 		"NormalizedUsageAmount",
 		"Hours",
+		"PublicOnDemandCost",
+		"EstimatedContractedCost",
 	}
 }
 
@@ -431,6 +521,44 @@ func (NotificationType) Values() []NotificationType {
 	return []NotificationType{
 		"ACTUAL",
 		"FORECASTED",
+	}
+}
+
+type SpendAttribution string
+
+// Enum values for SpendAttribution
+const (
+	SpendAttributionIdentityCenterUser SpendAttribution = "IDENTITY_CENTER_USER"
+	SpendAttributionIamPrincipal       SpendAttribution = "IAM_PRINCIPAL"
+)
+
+// Values returns all known values for SpendAttribution. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SpendAttribution) Values() []SpendAttribution {
+	return []SpendAttribution{
+		"IDENTITY_CENTER_USER",
+		"IAM_PRINCIPAL",
+	}
+}
+
+type SpendPrincipalType string
+
+// Enum values for SpendPrincipalType
+const (
+	SpendPrincipalTypeIdentityCenterUser SpendPrincipalType = "IDENTITY_CENTER_USER"
+	SpendPrincipalTypeIamPrincipal       SpendPrincipalType = "IAM_PRINCIPAL"
+)
+
+// Values returns all known values for SpendPrincipalType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SpendPrincipalType) Values() []SpendPrincipalType {
+	return []SpendPrincipalType{
+		"IDENTITY_CENTER_USER",
+		"IAM_PRINCIPAL",
 	}
 }
 
@@ -477,6 +605,7 @@ type TimeUnit string
 // Enum values for TimeUnit
 const (
 	TimeUnitDaily     TimeUnit = "DAILY"
+	TimeUnitWeekly    TimeUnit = "WEEKLY"
 	TimeUnitMonthly   TimeUnit = "MONTHLY"
 	TimeUnitQuarterly TimeUnit = "QUARTERLY"
 	TimeUnitAnnually  TimeUnit = "ANNUALLY"
@@ -490,6 +619,7 @@ const (
 func (TimeUnit) Values() []TimeUnit {
 	return []TimeUnit{
 		"DAILY",
+		"WEEKLY",
 		"MONTHLY",
 		"QUARTERLY",
 		"ANNUALLY",

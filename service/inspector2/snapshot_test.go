@@ -230,6 +230,18 @@ func TestCheckSnapshot_CreateCodeSecurityScanConfiguration(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateConnector(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateConnector(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateConnector")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateFilter(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateFilter(context.Background(), nil, func(o *Options) {
@@ -295,6 +307,18 @@ func TestCheckSnapshot_DeleteCodeSecurityScanConfiguration(t *testing.T) {
 	_, err := svc.DeleteCodeSecurityScanConfiguration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteCodeSecurityScanConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteConnector(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteConnector(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteConnector")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -530,6 +554,18 @@ func TestCheckSnapshot_GetMember(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetOnDemandScanStatus(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetOnDemandScanStatus(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetOnDemandScanStatus")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetSbomExport(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetSbomExport(context.Background(), nil, func(o *Options) {
@@ -638,6 +674,30 @@ func TestCheckSnapshot_ListCodeSecurityScanConfigurations(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListConnectors(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListConnectors(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListConnectors")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListConnectorScanConfigurations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListConnectorScanConfigurations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListConnectorScanConfigurations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListCoverage(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListCoverage(context.Background(), nil, func(o *Options) {
@@ -715,6 +775,18 @@ func TestCheckSnapshot_ListMembers(t *testing.T) {
 	_, err := svc.ListMembers(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListMembers")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListOnDemandScans(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListOnDemandScans(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListOnDemandScans")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -818,6 +890,18 @@ func TestCheckSnapshot_StartCodeSecurityScan(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_StartOnDemandScan(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartOnDemandScan(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StartOnDemandScan")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_StopCisSession(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StopCisSession(context.Background(), nil, func(o *Options) {
@@ -895,6 +979,30 @@ func TestCheckSnapshot_UpdateConfiguration(t *testing.T) {
 	_, err := svc.UpdateConfiguration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "UpdateConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateConnector(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateConnector(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateConnector")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateConnectorScanConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateConnectorScanConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateConnectorScanConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1129,6 +1237,18 @@ func TestUpdateSnapshot_CreateCodeSecurityScanConfiguration(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreateConnector(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateConnector(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateConnector")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateFilter(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateFilter(context.Background(), nil, func(o *Options) {
@@ -1194,6 +1314,18 @@ func TestUpdateSnapshot_DeleteCodeSecurityScanConfiguration(t *testing.T) {
 	_, err := svc.DeleteCodeSecurityScanConfiguration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteCodeSecurityScanConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteConnector(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteConnector(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteConnector")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1429,6 +1561,18 @@ func TestUpdateSnapshot_GetMember(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetOnDemandScanStatus(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetOnDemandScanStatus(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetOnDemandScanStatus")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetSbomExport(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetSbomExport(context.Background(), nil, func(o *Options) {
@@ -1537,6 +1681,30 @@ func TestUpdateSnapshot_ListCodeSecurityScanConfigurations(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListConnectors(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListConnectors(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListConnectors")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListConnectorScanConfigurations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListConnectorScanConfigurations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListConnectorScanConfigurations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListCoverage(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListCoverage(context.Background(), nil, func(o *Options) {
@@ -1614,6 +1782,18 @@ func TestUpdateSnapshot_ListMembers(t *testing.T) {
 	_, err := svc.ListMembers(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListMembers")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListOnDemandScans(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListOnDemandScans(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListOnDemandScans")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1717,6 +1897,18 @@ func TestUpdateSnapshot_StartCodeSecurityScan(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_StartOnDemandScan(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartOnDemandScan(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StartOnDemandScan")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_StopCisSession(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StopCisSession(context.Background(), nil, func(o *Options) {
@@ -1794,6 +1986,30 @@ func TestUpdateSnapshot_UpdateConfiguration(t *testing.T) {
 	_, err := svc.UpdateConfiguration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateConnector(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateConnector(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateConnector")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateConnectorScanConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateConnectorScanConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateConnectorScanConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/StopWorkspaces
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿uStopWorkspaceRequestsŸ¿kWorkspaceIdo__WorkspaceId__ÿ¿kWorkspaceIdo__WorkspaceId__ÿÿÿ

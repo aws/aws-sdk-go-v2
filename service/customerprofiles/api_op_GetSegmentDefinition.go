@@ -4,11 +4,10 @@ package customerprofiles
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -41,6 +40,21 @@ type GetSegmentDefinitionInput struct {
 	SegmentDefinitionName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetSegmentDefinitionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetSegmentDefinitionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetSegmentDefinitionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainName != nil {
+		s.WriteString(schemas.GetSegmentDefinitionRequest_DomainName, *v.DomainName)
+	}
+	if v.SegmentDefinitionName != nil {
+		s.WriteString(schemas.GetSegmentDefinitionRequest_SegmentDefinitionName, *v.SegmentDefinitionName)
+	}
 }
 
 type GetSegmentDefinitionOutput struct {
@@ -87,77 +101,109 @@ type GetSegmentDefinitionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetSegmentDefinitionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetSegmentDefinitionResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetSegmentDefinitionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GetSegmentDefinitionResponse_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.GetSegmentDefinitionResponse_Description, *v.Description)
+	}
+	if v.DisplayName != nil {
+		s.WriteString(schemas.GetSegmentDefinitionResponse_DisplayName, *v.DisplayName)
+	}
+	if v.SegmentDefinitionArn != nil {
+		s.WriteString(schemas.GetSegmentDefinitionResponse_SegmentDefinitionArn, *v.SegmentDefinitionArn)
+	}
+	if v.SegmentDefinitionName != nil {
+		s.WriteString(schemas.GetSegmentDefinitionResponse_SegmentDefinitionName, *v.SegmentDefinitionName)
+	}
+	if v.SegmentGroups != nil {
+		s.WriteStruct(schemas.GetSegmentDefinitionResponse_SegmentGroups)
+		v.SegmentGroups.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SegmentSort != nil {
+		s.WriteStruct(schemas.GetSegmentDefinitionResponse_SegmentSort)
+		v.SegmentSort.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SegmentSqlQuery != nil {
+		s.WriteString(schemas.GetSegmentDefinitionResponse_SegmentSqlQuery, *v.SegmentSqlQuery)
+	}
+	if v.SegmentType != "" {
+		s.WriteString(schemas.GetSegmentDefinitionResponse_SegmentType, string(v.SegmentType))
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.GetSegmentDefinitionResponse_Tags, v.Tags)
+	}
+}
+func (v *GetSegmentDefinitionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetSegmentDefinitionResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetSegmentDefinitionResponse_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetSegmentDefinitionResponse_CreatedAt, v.CreatedAt)
+		case schemas.GetSegmentDefinitionResponse_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.GetSegmentDefinitionResponse_Description, v.Description)
+		case schemas.GetSegmentDefinitionResponse_DisplayName:
+			v.DisplayName = new(string)
+			return d.ReadString(schemas.GetSegmentDefinitionResponse_DisplayName, v.DisplayName)
+		case schemas.GetSegmentDefinitionResponse_SegmentDefinitionArn:
+			v.SegmentDefinitionArn = new(string)
+			return d.ReadString(schemas.GetSegmentDefinitionResponse_SegmentDefinitionArn, v.SegmentDefinitionArn)
+		case schemas.GetSegmentDefinitionResponse_SegmentDefinitionName:
+			v.SegmentDefinitionName = new(string)
+			return d.ReadString(schemas.GetSegmentDefinitionResponse_SegmentDefinitionName, v.SegmentDefinitionName)
+		case schemas.GetSegmentDefinitionResponse_SegmentGroups:
+			v.SegmentGroups = &types.SegmentGroup{}
+			return v.SegmentGroups.Deserialize(d)
+		case schemas.GetSegmentDefinitionResponse_SegmentSort:
+			v.SegmentSort = &types.SegmentSort{}
+			return v.SegmentSort.Deserialize(d)
+		case schemas.GetSegmentDefinitionResponse_SegmentSqlQuery:
+			v.SegmentSqlQuery = new(string)
+			return d.ReadString(schemas.GetSegmentDefinitionResponse_SegmentSqlQuery, v.SegmentSqlQuery)
+		case schemas.GetSegmentDefinitionResponse_SegmentType:
+			var ev string
+			if err := d.ReadString(schemas.GetSegmentDefinitionResponse_SegmentType, &ev); err != nil {
+				return err
+			}
+			v.SegmentType = types.SegmentType(ev)
+			return nil
+		case schemas.GetSegmentDefinitionResponse_Tags:
+			return deserializeTagMap(d, schemas.GetSegmentDefinitionResponse_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetSegmentDefinitionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetSegmentDefinition, schemas.GetSegmentDefinitionRequest, schemas.GetSegmentDefinitionResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetSegmentDefinition{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetSegmentDefinition, schemas.GetSegmentDefinitionRequest, schemas.GetSegmentDefinitionResponse), output: &GetSegmentDefinitionOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetSegmentDefinition{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetSegmentDefinition"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetSegmentDefinitionValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetSegmentDefinition(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -172,22 +218,8 @@ func (c *Client) addOperationGetSegmentDefinitionMiddlewares(stack *middleware.S
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetSegmentDefinition(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetSegmentDefinition",
-	}
 }

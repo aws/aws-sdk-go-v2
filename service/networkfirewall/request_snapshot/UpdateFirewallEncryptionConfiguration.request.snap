@@ -1,0 +1,7 @@
+POST /service/NetworkFirewall_20201112/operation/UpdateFirewallEncryptionConfiguration
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿wEncryptionConfiguration¿eKeyIdi__KeyId__dTypelCUSTOMER_KMSÿkFirewallArno__FirewallArn__lFirewallNamep__FirewallName__lFirewallTypehFIREWALLkUpdateTokeno__UpdateToken__ÿ

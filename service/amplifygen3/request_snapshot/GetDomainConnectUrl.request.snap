@@ -1,0 +1,3 @@
+GET /apps/__AppName__/domains/__DomainName__/domain-connect?callbackUrl=__CallbackUrl__
+
+

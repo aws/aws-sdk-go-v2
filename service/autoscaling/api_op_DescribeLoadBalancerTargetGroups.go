@@ -5,10 +5,10 @@ package autoscaling
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/autoscaling/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/autoscaling/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // This API operation is superseded by [DescribeTrafficSources], which can describe multiple traffic
@@ -82,6 +82,24 @@ type DescribeLoadBalancerTargetGroupsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeLoadBalancerTargetGroupsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeLoadBalancerTargetGroupsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeLoadBalancerTargetGroupsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoScalingGroupName != nil {
+		s.WriteString(schemas.DescribeLoadBalancerTargetGroupsRequest_AutoScalingGroupName, *v.AutoScalingGroupName)
+	}
+	if v.MaxRecords != nil {
+		s.WriteInt32(schemas.DescribeLoadBalancerTargetGroupsRequest_MaxRecords, *v.MaxRecords)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeLoadBalancerTargetGroupsRequest_NextToken, *v.NextToken)
+	}
+}
+
 type DescribeLoadBalancerTargetGroupsOutput struct {
 
 	// Information about the target groups.
@@ -99,77 +117,53 @@ type DescribeLoadBalancerTargetGroupsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeLoadBalancerTargetGroupsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeLoadBalancerTargetGroupsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeLoadBalancerTargetGroupsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LoadBalancerTargetGroups != nil {
+		serializeLoadBalancerTargetGroupStates(s, schemas.DescribeLoadBalancerTargetGroupsResponse_LoadBalancerTargetGroups, v.LoadBalancerTargetGroups)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeLoadBalancerTargetGroupsResponse_NextToken, *v.NextToken)
+	}
+}
+func (v *DescribeLoadBalancerTargetGroupsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeLoadBalancerTargetGroupsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeLoadBalancerTargetGroupsResponse_LoadBalancerTargetGroups:
+			return deserializeLoadBalancerTargetGroupStates(d, schemas.DescribeLoadBalancerTargetGroupsResponse_LoadBalancerTargetGroups, &v.LoadBalancerTargetGroups)
+		case schemas.DescribeLoadBalancerTargetGroupsResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeLoadBalancerTargetGroupsResponse_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeLoadBalancerTargetGroupsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeLoadBalancerTargetGroups, schemas.DescribeLoadBalancerTargetGroupsRequest, schemas.DescribeLoadBalancerTargetGroupsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeLoadBalancerTargetGroups{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeLoadBalancerTargetGroups, schemas.DescribeLoadBalancerTargetGroupsRequest, schemas.DescribeLoadBalancerTargetGroupsResponse), output: &DescribeLoadBalancerTargetGroupsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeLoadBalancerTargetGroups{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeLoadBalancerTargetGroups"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeLoadBalancerTargetGroupsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeLoadBalancerTargetGroups(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -182,12 +176,6 @@ func (c *Client) addOperationDescribeLoadBalancerTargetGroupsMiddlewares(stack *
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -292,11 +280,3 @@ type DescribeLoadBalancerTargetGroupsAPIClient interface {
 }
 
 var _ DescribeLoadBalancerTargetGroupsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeLoadBalancerTargetGroups(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeLoadBalancerTargetGroups",
-	}
-}

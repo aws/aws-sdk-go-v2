@@ -1,0 +1,7 @@
+POST /service/Textract/operation/CreateAdapter
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kAdapterNameo__AdapterName__jAutoUpdategENABLEDrClientRequestTokenv__ClientRequestToken__kDescriptiono__Description__lFeatureTypesŸfTABLESfTABLESÿdTags¿dkey0i__Value__ÿÿ

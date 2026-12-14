@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: SageMaker.UpdateModelMonitorConfig
+
+{"ClientToken":"__ClientToken__","Enabled":true,"EvaluationConfig":{"EvalCriteria":{"EvalCriteriaArn":"__EvalCriteriaArn__","EvalCriteriaVersion":"__EvalCriteriaVersion__","Sampling":{"MaxRecords":1,"SamplingPercentage":1}}},"ModelMonitorConfigNameOrArn":"__ModelMonitorConfigNameOrArn__","RoleArn":"__RoleArn__","ScheduleConfig":{"ScheduleExpression":"__ScheduleExpression__"}}

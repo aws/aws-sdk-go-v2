@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/ModifyWorkspaceState
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kWorkspaceIdo__WorkspaceId__nWorkspaceStateiAVAILABLEÿ

@@ -4,12 +4,11 @@ package neptunegraph
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/neptunegraph/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/neptunegraph/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -45,6 +44,13 @@ type RestoreGraphFromSnapshotInput struct {
 	// This member is required.
 	SnapshotIdentifier *string
 
+	// The compute configuration for the restored graph. A snapshot can be restored
+	// into either a provisioned graph or a graph session, regardless of the compute
+	// type of the source graph. A snapshot taken from a provisioned graph can be
+	// restored into a graph session as long as the data in the snapshot fits within
+	// the graph session.
+	ComputeConfiguration types.ComputeConfiguration
+
 	// A value that indicates whether the graph has deletion protection enabled. The
 	// graph can't be deleted when deletion protection is enabled.
 	DeletionProtection *bool
@@ -53,6 +59,10 @@ type RestoreGraphFromSnapshotInput struct {
 	// graph.
 	//
 	// Min = 16
+	//
+	// This field is deprecated. We recommend using computeConfiguration instead.
+	//
+	// Deprecated: ProvisionedMemory is deprecated. Use ComputeConfiguration instead.
 	ProvisionedMemory *int32
 
 	// Specifies whether or not the graph can be reachable over the internet. All
@@ -72,6 +82,38 @@ type RestoreGraphFromSnapshotInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RestoreGraphFromSnapshotInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RestoreGraphFromSnapshotInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RestoreGraphFromSnapshotInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ComputeConfiguration != nil {
+		serializeComputeConfiguration(s, schemas.RestoreGraphFromSnapshotInput_computeConfiguration, v.ComputeConfiguration)
+	}
+	if v.DeletionProtection != nil {
+		s.WriteBool(schemas.RestoreGraphFromSnapshotInput_deletionProtection, *v.DeletionProtection)
+	}
+	if v.GraphName != nil {
+		s.WriteString(schemas.RestoreGraphFromSnapshotInput_graphName, *v.GraphName)
+	}
+	if v.ProvisionedMemory != nil {
+		s.WriteInt32(schemas.RestoreGraphFromSnapshotInput_provisionedMemory, *v.ProvisionedMemory)
+	}
+	if v.PublicConnectivity != nil {
+		s.WriteBool(schemas.RestoreGraphFromSnapshotInput_publicConnectivity, *v.PublicConnectivity)
+	}
+	if v.ReplicaCount != nil {
+		s.WriteInt32(schemas.RestoreGraphFromSnapshotInput_replicaCount, *v.ReplicaCount)
+	}
+	if v.SnapshotIdentifier != nil {
+		s.WriteString(schemas.RestoreGraphFromSnapshotInput_snapshotIdentifier, *v.SnapshotIdentifier)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.RestoreGraphFromSnapshotInput_tags, v.Tags)
+	}
+}
 func (in *RestoreGraphFromSnapshotInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.ApiType = ptr.String("ControlPlane")
@@ -97,6 +139,10 @@ type RestoreGraphFromSnapshotOutput struct {
 	// The build number of the graph.
 	BuildNumber *string
 
+	// The compute configuration of the graph: either a provisioned graph or a graph
+	// session.
+	ComputeConfiguration types.ComputeConfiguration
+
 	// The time at which the graph was created.
 	CreateTime *time.Time
 
@@ -111,6 +157,13 @@ type RestoreGraphFromSnapshotOutput struct {
 
 	// The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the
 	// graph.
+	//
+	// This field is deprecated. For backward compatibility, it returns memory for a
+	// provisionedGraph and minMemory for a graphSession . Use computeConfiguration
+	// instead.
+	//
+	// Deprecated: ProvisionedMemory is deprecated. Refer to ComputeConfiguration
+	// instead.
 	ProvisionedMemory *int32
 
 	// If true , the graph has a public endpoint, otherwise not.
@@ -128,8 +181,8 @@ type RestoreGraphFromSnapshotOutput struct {
 	// The reason that the graph has this status.
 	StatusReason *string
 
-	// Specifies the number of dimensions for vector embeddings loaded into the graph.
-	// Max = 65535
+	// The vector-search configuration for the graph, which specifies the vector
+	// dimension to use in the vector index, if any.
 	VectorSearchConfiguration *types.VectorSearchConfiguration
 
 	// Metadata pertaining to the operation's result.
@@ -138,77 +191,143 @@ type RestoreGraphFromSnapshotOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RestoreGraphFromSnapshotOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RestoreGraphFromSnapshotOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RestoreGraphFromSnapshotOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.RestoreGraphFromSnapshotOutput_arn, *v.Arn)
+	}
+	if v.BuildNumber != nil {
+		s.WriteString(schemas.RestoreGraphFromSnapshotOutput_buildNumber, *v.BuildNumber)
+	}
+	if v.ComputeConfiguration != nil {
+		serializeComputeConfiguration(s, schemas.RestoreGraphFromSnapshotOutput_computeConfiguration, v.ComputeConfiguration)
+	}
+	if v.CreateTime != nil {
+		s.WriteTime(schemas.RestoreGraphFromSnapshotOutput_createTime, *v.CreateTime)
+	}
+	if v.DeletionProtection != nil {
+		s.WriteBool(schemas.RestoreGraphFromSnapshotOutput_deletionProtection, *v.DeletionProtection)
+	}
+	if v.Endpoint != nil {
+		s.WriteString(schemas.RestoreGraphFromSnapshotOutput_endpoint, *v.Endpoint)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.RestoreGraphFromSnapshotOutput_id, *v.Id)
+	}
+	if v.KmsKeyIdentifier != nil {
+		s.WriteString(schemas.RestoreGraphFromSnapshotOutput_kmsKeyIdentifier, *v.KmsKeyIdentifier)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RestoreGraphFromSnapshotOutput_name, *v.Name)
+	}
+	if v.ProvisionedMemory != nil {
+		s.WriteInt32(schemas.RestoreGraphFromSnapshotOutput_provisionedMemory, *v.ProvisionedMemory)
+	}
+	if v.PublicConnectivity != nil {
+		s.WriteBool(schemas.RestoreGraphFromSnapshotOutput_publicConnectivity, *v.PublicConnectivity)
+	}
+	if v.ReplicaCount != nil {
+		s.WriteInt32(schemas.RestoreGraphFromSnapshotOutput_replicaCount, *v.ReplicaCount)
+	}
+	if v.SourceSnapshotId != nil {
+		s.WriteString(schemas.RestoreGraphFromSnapshotOutput_sourceSnapshotId, *v.SourceSnapshotId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.RestoreGraphFromSnapshotOutput_status, string(v.Status))
+	}
+	if v.StatusReason != nil {
+		s.WriteString(schemas.RestoreGraphFromSnapshotOutput_statusReason, *v.StatusReason)
+	}
+	if v.VectorSearchConfiguration != nil {
+		s.WriteStruct(schemas.RestoreGraphFromSnapshotOutput_vectorSearchConfiguration)
+		v.VectorSearchConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RestoreGraphFromSnapshotOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RestoreGraphFromSnapshotOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RestoreGraphFromSnapshotOutput_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.RestoreGraphFromSnapshotOutput_arn, v.Arn)
+		case schemas.RestoreGraphFromSnapshotOutput_buildNumber:
+			v.BuildNumber = new(string)
+			return d.ReadString(schemas.RestoreGraphFromSnapshotOutput_buildNumber, v.BuildNumber)
+		case schemas.RestoreGraphFromSnapshotOutput_computeConfiguration:
+			return deserializeComputeConfiguration(d, schemas.RestoreGraphFromSnapshotOutput_computeConfiguration, &v.ComputeConfiguration)
+		case schemas.RestoreGraphFromSnapshotOutput_createTime:
+			v.CreateTime = new(time.Time)
+			return d.ReadTime(schemas.RestoreGraphFromSnapshotOutput_createTime, v.CreateTime)
+		case schemas.RestoreGraphFromSnapshotOutput_deletionProtection:
+			v.DeletionProtection = new(bool)
+			return d.ReadBool(schemas.RestoreGraphFromSnapshotOutput_deletionProtection, v.DeletionProtection)
+		case schemas.RestoreGraphFromSnapshotOutput_endpoint:
+			v.Endpoint = new(string)
+			return d.ReadString(schemas.RestoreGraphFromSnapshotOutput_endpoint, v.Endpoint)
+		case schemas.RestoreGraphFromSnapshotOutput_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.RestoreGraphFromSnapshotOutput_id, v.Id)
+		case schemas.RestoreGraphFromSnapshotOutput_kmsKeyIdentifier:
+			v.KmsKeyIdentifier = new(string)
+			return d.ReadString(schemas.RestoreGraphFromSnapshotOutput_kmsKeyIdentifier, v.KmsKeyIdentifier)
+		case schemas.RestoreGraphFromSnapshotOutput_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RestoreGraphFromSnapshotOutput_name, v.Name)
+		case schemas.RestoreGraphFromSnapshotOutput_provisionedMemory:
+			v.ProvisionedMemory = new(int32)
+			return d.ReadInt32(schemas.RestoreGraphFromSnapshotOutput_provisionedMemory, v.ProvisionedMemory)
+		case schemas.RestoreGraphFromSnapshotOutput_publicConnectivity:
+			v.PublicConnectivity = new(bool)
+			return d.ReadBool(schemas.RestoreGraphFromSnapshotOutput_publicConnectivity, v.PublicConnectivity)
+		case schemas.RestoreGraphFromSnapshotOutput_replicaCount:
+			v.ReplicaCount = new(int32)
+			return d.ReadInt32(schemas.RestoreGraphFromSnapshotOutput_replicaCount, v.ReplicaCount)
+		case schemas.RestoreGraphFromSnapshotOutput_sourceSnapshotId:
+			v.SourceSnapshotId = new(string)
+			return d.ReadString(schemas.RestoreGraphFromSnapshotOutput_sourceSnapshotId, v.SourceSnapshotId)
+		case schemas.RestoreGraphFromSnapshotOutput_status:
+			var ev string
+			if err := d.ReadString(schemas.RestoreGraphFromSnapshotOutput_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.GraphStatus(ev)
+			return nil
+		case schemas.RestoreGraphFromSnapshotOutput_statusReason:
+			v.StatusReason = new(string)
+			return d.ReadString(schemas.RestoreGraphFromSnapshotOutput_statusReason, v.StatusReason)
+		case schemas.RestoreGraphFromSnapshotOutput_vectorSearchConfiguration:
+			v.VectorSearchConfiguration = &types.VectorSearchConfiguration{}
+			return v.VectorSearchConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationRestoreGraphFromSnapshotMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RestoreGraphFromSnapshot, schemas.RestoreGraphFromSnapshotInput, schemas.RestoreGraphFromSnapshotOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpRestoreGraphFromSnapshot{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RestoreGraphFromSnapshot, schemas.RestoreGraphFromSnapshotInput, schemas.RestoreGraphFromSnapshotOutput), output: &RestoreGraphFromSnapshotOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpRestoreGraphFromSnapshot{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "RestoreGraphFromSnapshot"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpRestoreGraphFromSnapshotValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opRestoreGraphFromSnapshot(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -223,22 +342,8 @@ func (c *Client) addOperationRestoreGraphFromSnapshotMiddlewares(stack *middlewa
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opRestoreGraphFromSnapshot(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "RestoreGraphFromSnapshot",
-	}
 }

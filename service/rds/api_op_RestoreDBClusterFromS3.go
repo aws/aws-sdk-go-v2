@@ -4,11 +4,10 @@ package rds
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates an Amazon Aurora DB cluster from MySQL data stored in an Amazon S3
@@ -26,6 +25,10 @@ import (
 //
 // This operation only applies to Aurora DB clusters. The source DB engine must be
 // MySQL.
+//
+// You can use the AssociatedRoles parameter to associate one or more Amazon Web
+// Services Identity and Access Management (IAM) roles with the Aurora DB cluster
+// when you restore it from Amazon S3.
 //
 // [What is Amazon Aurora?]: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html
 // [Migrating Data from MySQL by Using an Amazon S3 Bucket]: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Migrating.ExtMySQL.html#AuroraMySQL.Migrating.ExtMySQL.S3
@@ -111,6 +114,13 @@ type RestoreDBClusterFromS3Input struct {
 	//
 	// This member is required.
 	SourceEngineVersion *string
+
+	// A list of Amazon Web Services Identity and Access Management (IAM) roles to
+	// associate with the DB cluster when it's restored from Amazon S3. Each role
+	// grants the DB cluster permission to access other Amazon Web Services on your
+	// behalf. For each role, specify a role ARN and, optionally, the feature name
+	// (such as s3Import , s3Export , or Lambda ).
+	AssociatedRoles []types.DBClusterAssociatedRole
 
 	// A list of Availability Zones (AZs) where instances in the restored DB cluster
 	// can be created.
@@ -215,7 +225,7 @@ type RestoreDBClusterFromS3Input struct {
 	// [IAM Database Authentication]: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.html
 	EnableIAMDatabaseAuthentication *bool
 
-	// The life cycle type for this DB cluster.
+	// The lifecycle type for this DB cluster.
 	//
 	// By default, this value is set to open-source-rds-extended-support , which
 	// enrolls your DB cluster into Amazon RDS Extended Support. At the end of standard
@@ -427,6 +437,134 @@ type RestoreDBClusterFromS3Input struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RestoreDBClusterFromS3Input) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RestoreDBClusterFromS3Message)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RestoreDBClusterFromS3Input) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociatedRoles != nil {
+		serializeDBClusterAssociatedRoles(s, schemas.RestoreDBClusterFromS3Message_AssociatedRoles, v.AssociatedRoles)
+	}
+	if v.AvailabilityZones != nil {
+		serializeAvailabilityZones(s, schemas.RestoreDBClusterFromS3Message_AvailabilityZones, v.AvailabilityZones)
+	}
+	if v.BacktrackWindow != nil {
+		s.WriteInt64(schemas.RestoreDBClusterFromS3Message_BacktrackWindow, *v.BacktrackWindow)
+	}
+	if v.BackupRetentionPeriod != nil {
+		s.WriteInt32(schemas.RestoreDBClusterFromS3Message_BackupRetentionPeriod, *v.BackupRetentionPeriod)
+	}
+	if v.CharacterSetName != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_CharacterSetName, *v.CharacterSetName)
+	}
+	if v.CopyTagsToSnapshot != nil {
+		s.WriteBool(schemas.RestoreDBClusterFromS3Message_CopyTagsToSnapshot, *v.CopyTagsToSnapshot)
+	}
+	if v.DBClusterIdentifier != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_DBClusterIdentifier, *v.DBClusterIdentifier)
+	}
+	if v.DBClusterParameterGroupName != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_DBClusterParameterGroupName, *v.DBClusterParameterGroupName)
+	}
+	if v.DBSubnetGroupName != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_DBSubnetGroupName, *v.DBSubnetGroupName)
+	}
+	if v.DatabaseName != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_DatabaseName, *v.DatabaseName)
+	}
+	if v.DeletionProtection != nil {
+		s.WriteBool(schemas.RestoreDBClusterFromS3Message_DeletionProtection, *v.DeletionProtection)
+	}
+	if v.Domain != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_Domain, *v.Domain)
+	}
+	if v.DomainIAMRoleName != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_DomainIAMRoleName, *v.DomainIAMRoleName)
+	}
+	if v.EnableCloudwatchLogsExports != nil {
+		serializeLogTypeList(s, schemas.RestoreDBClusterFromS3Message_EnableCloudwatchLogsExports, v.EnableCloudwatchLogsExports)
+	}
+	if v.EnableIAMDatabaseAuthentication != nil {
+		s.WriteBool(schemas.RestoreDBClusterFromS3Message_EnableIAMDatabaseAuthentication, *v.EnableIAMDatabaseAuthentication)
+	}
+	if v.Engine != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_Engine, *v.Engine)
+	}
+	if v.EngineLifecycleSupport != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_EngineLifecycleSupport, *v.EngineLifecycleSupport)
+	}
+	if v.EngineVersion != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_EngineVersion, *v.EngineVersion)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.ManageMasterUserPassword != nil {
+		s.WriteBool(schemas.RestoreDBClusterFromS3Message_ManageMasterUserPassword, *v.ManageMasterUserPassword)
+	}
+	if v.MasterUserPassword != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_MasterUserPassword, *v.MasterUserPassword)
+	}
+	if v.MasterUserSecretKmsKeyId != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_MasterUserSecretKmsKeyId, *v.MasterUserSecretKmsKeyId)
+	}
+	if v.MasterUsername != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_MasterUsername, *v.MasterUsername)
+	}
+	if v.NetworkType != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_NetworkType, *v.NetworkType)
+	}
+	if v.OptionGroupName != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_OptionGroupName, *v.OptionGroupName)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.RestoreDBClusterFromS3Message_Port, *v.Port)
+	}
+	if v.PreferredBackupWindow != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_PreferredBackupWindow, *v.PreferredBackupWindow)
+	}
+	if v.PreferredMaintenanceWindow != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_PreferredMaintenanceWindow, *v.PreferredMaintenanceWindow)
+	}
+	if v.S3BucketName != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_S3BucketName, *v.S3BucketName)
+	}
+	if v.S3IngestionRoleArn != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_S3IngestionRoleArn, *v.S3IngestionRoleArn)
+	}
+	if v.S3Prefix != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_S3Prefix, *v.S3Prefix)
+	}
+	if v.ServerlessV2ScalingConfiguration != nil {
+		s.WriteStruct(schemas.RestoreDBClusterFromS3Message_ServerlessV2ScalingConfiguration)
+		v.ServerlessV2ScalingConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourceEngine != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_SourceEngine, *v.SourceEngine)
+	}
+	if v.SourceEngineVersion != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_SourceEngineVersion, *v.SourceEngineVersion)
+	}
+	if v.StorageEncrypted != nil {
+		s.WriteBool(schemas.RestoreDBClusterFromS3Message_StorageEncrypted, *v.StorageEncrypted)
+	}
+	if v.StorageType != nil {
+		s.WriteString(schemas.RestoreDBClusterFromS3Message_StorageType, *v.StorageType)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.RestoreDBClusterFromS3Message_TagSpecifications, v.TagSpecifications)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.RestoreDBClusterFromS3Message_Tags, v.Tags)
+	}
+	if v.VpcSecurityGroupIds != nil {
+		serializeVpcSecurityGroupIdList(s, schemas.RestoreDBClusterFromS3Message_VpcSecurityGroupIds, v.VpcSecurityGroupIds)
+	}
+}
+
 type RestoreDBClusterFromS3Output struct {
 
 	// Contains the details of an Amazon Aurora DB cluster or Multi-AZ DB cluster.
@@ -458,77 +596,50 @@ type RestoreDBClusterFromS3Output struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RestoreDBClusterFromS3Output) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RestoreDBClusterFromS3Result)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RestoreDBClusterFromS3Output) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DBCluster != nil {
+		s.WriteStruct(schemas.RestoreDBClusterFromS3Result_DBCluster)
+		v.DBCluster.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RestoreDBClusterFromS3Output) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RestoreDBClusterFromS3Result, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RestoreDBClusterFromS3Result_DBCluster:
+			v.DBCluster = &types.DBCluster{}
+			return v.DBCluster.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationRestoreDBClusterFromS3Middlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RestoreDBClusterFromS3, schemas.RestoreDBClusterFromS3Message, schemas.RestoreDBClusterFromS3Result)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpRestoreDBClusterFromS3{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RestoreDBClusterFromS3, schemas.RestoreDBClusterFromS3Message, schemas.RestoreDBClusterFromS3Result), output: &RestoreDBClusterFromS3Output{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpRestoreDBClusterFromS3{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "RestoreDBClusterFromS3"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpRestoreDBClusterFromS3ValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opRestoreDBClusterFromS3(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -543,22 +654,8 @@ func (c *Client) addOperationRestoreDBClusterFromS3Middlewares(stack *middleware
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opRestoreDBClusterFromS3(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "RestoreDBClusterFromS3",
-	}
 }

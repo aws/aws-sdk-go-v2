@@ -4,11 +4,10 @@ package rds
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a tenant database in a DB instance that uses the multi-tenant
@@ -123,6 +122,42 @@ type CreateTenantDatabaseInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateTenantDatabaseInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTenantDatabaseMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTenantDatabaseInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CharacterSetName != nil {
+		s.WriteString(schemas.CreateTenantDatabaseMessage_CharacterSetName, *v.CharacterSetName)
+	}
+	if v.DBInstanceIdentifier != nil {
+		s.WriteString(schemas.CreateTenantDatabaseMessage_DBInstanceIdentifier, *v.DBInstanceIdentifier)
+	}
+	if v.ManageMasterUserPassword != nil {
+		s.WriteBool(schemas.CreateTenantDatabaseMessage_ManageMasterUserPassword, *v.ManageMasterUserPassword)
+	}
+	if v.MasterUserPassword != nil {
+		s.WriteString(schemas.CreateTenantDatabaseMessage_MasterUserPassword, *v.MasterUserPassword)
+	}
+	if v.MasterUserSecretKmsKeyId != nil {
+		s.WriteString(schemas.CreateTenantDatabaseMessage_MasterUserSecretKmsKeyId, *v.MasterUserSecretKmsKeyId)
+	}
+	if v.MasterUsername != nil {
+		s.WriteString(schemas.CreateTenantDatabaseMessage_MasterUsername, *v.MasterUsername)
+	}
+	if v.NcharCharacterSetName != nil {
+		s.WriteString(schemas.CreateTenantDatabaseMessage_NcharCharacterSetName, *v.NcharCharacterSetName)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateTenantDatabaseMessage_Tags, v.Tags)
+	}
+	if v.TenantDBName != nil {
+		s.WriteString(schemas.CreateTenantDatabaseMessage_TenantDBName, *v.TenantDBName)
+	}
+}
+
 type CreateTenantDatabaseOutput struct {
 
 	// A tenant database in the DB instance. This data type is an element in the
@@ -135,77 +170,50 @@ type CreateTenantDatabaseOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateTenantDatabaseOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTenantDatabaseResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTenantDatabaseOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TenantDatabase != nil {
+		s.WriteStruct(schemas.CreateTenantDatabaseResult_TenantDatabase)
+		v.TenantDatabase.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateTenantDatabaseOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateTenantDatabaseResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateTenantDatabaseResult_TenantDatabase:
+			v.TenantDatabase = &types.TenantDatabase{}
+			return v.TenantDatabase.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateTenantDatabaseMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTenantDatabase, schemas.CreateTenantDatabaseMessage, schemas.CreateTenantDatabaseResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpCreateTenantDatabase{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTenantDatabase, schemas.CreateTenantDatabaseMessage, schemas.CreateTenantDatabaseResult), output: &CreateTenantDatabaseOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpCreateTenantDatabase{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateTenantDatabase"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateTenantDatabaseValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateTenantDatabase(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -220,22 +228,8 @@ func (c *Client) addOperationCreateTenantDatabaseMiddlewares(stack *middleware.S
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateTenantDatabase(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateTenantDatabase",
-	}
 }

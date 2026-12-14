@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: AppConfig.GetFlag
+
+{"application":"__Application__","configuration":"__Configuration__","context":{"key0":"__Value__"},"environment":"__Environment__","flag":"__Flag__"}

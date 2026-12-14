@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/ModifyClientProperties
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿pClientProperties¿vClientExperiencePolicyx__ClientExperiencePolicy__pLogUploadEnabledgENABLEDpReconnectEnabledgENABLEDÿjResourceIdn__ResourceId__ÿ

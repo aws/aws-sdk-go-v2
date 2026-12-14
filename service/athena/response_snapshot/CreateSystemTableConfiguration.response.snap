@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"CreatedAt":946684800,"KmsKeyArn":"__KmsKeyArn__","LastModifiedAt":946684800,"TableName":"ALL"}

@@ -3,6 +3,8 @@
 package types
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/polly/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
 	"time"
 )
@@ -17,10 +19,95 @@ type AudioEvent struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AudioEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AudioEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AudioEvent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AudioChunk != nil {
+		s.WriteBlob(schemas.AudioEvent_AudioChunk, v.AudioChunk)
+	}
+}
+func (v *AudioEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AudioEvent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AudioEvent_AudioChunk:
+			return d.ReadBlob(schemas.AudioEvent_AudioChunk, &v.AudioChunk)
+		}
+		return nil
+	})
+}
+
 // Indicates the end of the input stream. After sending this event, the input
 // stream will be closed and all audio will be returned.
 type CloseStreamEvent struct {
 	noSmithyDocumentSerde
+}
+
+func (v *CloseStreamEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CloseStreamEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CloseStreamEvent) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *CloseStreamEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CloseStreamEvent, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// The customer managed key that encrypts your custom voice. If you don't specify
+// a key, Amazon Polly encrypts the voice with an Amazon Web Services owned key.
+type CustomerManagedEncryption struct {
+
+	// The Amazon Resource Name (ARN) of the key. The key must be a symmetric
+	// encryption key in the same Amazon Web Services Region as the voice. To create
+	// the voice, you need kms:DescribeKey , kms:GenerateDataKey , and kms:Decrypt
+	// permissions on the key. To synthesize speech with the voice, you need
+	// kms:Decrypt permission on the key.
+	//
+	// This member is required.
+	KmsKeyArn *string
+
+	// The key-value pairs that Amazon Polly includes as the encryption context when
+	// it encrypts or decrypts the voice with the key. You can use these pairs in key
+	// policy conditions. Don't use keys that start with aws: , which are reserved.
+	EncryptionContext map[string]string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CustomerManagedEncryption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CustomerManagedEncryption)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CustomerManagedEncryption) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionContext != nil {
+		serializeEncryptionContext(s, schemas.CustomerManagedEncryption_EncryptionContext, v.EncryptionContext)
+	}
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.CustomerManagedEncryption_KmsKeyArn, *v.KmsKeyArn)
+	}
+}
+func (v *CustomerManagedEncryption) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CustomerManagedEncryption, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CustomerManagedEncryption_EncryptionContext:
+			return deserializeEncryptionContext(d, schemas.CustomerManagedEncryption_EncryptionContext, &v.EncryptionContext)
+		case schemas.CustomerManagedEncryption_KmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.CustomerManagedEncryption_KmsKeyArn, v.KmsKeyArn)
+		}
+		return nil
+	})
 }
 
 // Configuration that controls when synthesized audio data is sent on the output
@@ -32,6 +119,27 @@ type FlushStreamConfiguration struct {
 	Force bool
 
 	noSmithyDocumentSerde
+}
+
+func (v *FlushStreamConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FlushStreamConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FlushStreamConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Force != false {
+		s.WriteBool(schemas.FlushStreamConfiguration_Force, v.Force)
+	}
+}
+func (v *FlushStreamConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FlushStreamConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FlushStreamConfiguration_Force:
+			return d.ReadBool(schemas.FlushStreamConfiguration_Force, &v.Force)
+		}
+		return nil
+	})
 }
 
 // Provides lexicon name and lexicon content in string format. For more
@@ -50,13 +158,43 @@ type Lexicon struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Lexicon) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Lexicon)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Lexicon) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Content != nil {
+		s.WriteString(schemas.Lexicon_Content, *v.Content)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.Lexicon_Name, *v.Name)
+	}
+}
+func (v *Lexicon) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Lexicon, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Lexicon_Content:
+			v.Content = new(string)
+			return d.ReadString(schemas.Lexicon_Content, v.Content)
+		case schemas.Lexicon_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Lexicon_Name, v.Name)
+		}
+		return nil
+	})
+}
+
 // Contains metadata describing the lexicon such as the number of lexemes,
 // language code, and so on. For more information, see [Managing Lexicons].
 //
 // [Managing Lexicons]: https://docs.aws.amazon.com/polly/latest/dg/managing-lexicons.html
 type LexiconAttributes struct {
 
-	// Phonetic alphabet used in the lexicon. Valid values are ipa and x-sampa .
+	// Phonetic alphabet used in the lexicon. Valid values are ipa , x-sampa ,
+	// x-amazon-pinyin , x-amazon-jyutping , x-amazon-pron-kana , and x-amazon-yomigana
+	// .
 	Alphabet *string
 
 	// Language code that the lexicon applies to. A lexicon with a language code such
@@ -79,6 +217,60 @@ type LexiconAttributes struct {
 	noSmithyDocumentSerde
 }
 
+func (v *LexiconAttributes) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LexiconAttributes)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LexiconAttributes) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Alphabet != nil {
+		s.WriteString(schemas.LexiconAttributes_Alphabet, *v.Alphabet)
+	}
+	if v.LanguageCode != "" {
+		s.WriteString(schemas.LexiconAttributes_LanguageCode, string(v.LanguageCode))
+	}
+	if v.LastModified != nil {
+		s.WriteTime(schemas.LexiconAttributes_LastModified, *v.LastModified)
+	}
+	if v.LexemesCount != 0 {
+		s.WriteInt32(schemas.LexiconAttributes_LexemesCount, v.LexemesCount)
+	}
+	if v.LexiconArn != nil {
+		s.WriteString(schemas.LexiconAttributes_LexiconArn, *v.LexiconArn)
+	}
+	if v.Size != 0 {
+		s.WriteInt32(schemas.LexiconAttributes_Size, v.Size)
+	}
+}
+func (v *LexiconAttributes) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LexiconAttributes, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LexiconAttributes_Alphabet:
+			v.Alphabet = new(string)
+			return d.ReadString(schemas.LexiconAttributes_Alphabet, v.Alphabet)
+		case schemas.LexiconAttributes_LanguageCode:
+			var ev string
+			if err := d.ReadString(schemas.LexiconAttributes_LanguageCode, &ev); err != nil {
+				return err
+			}
+			v.LanguageCode = LanguageCode(ev)
+			return nil
+		case schemas.LexiconAttributes_LastModified:
+			v.LastModified = new(time.Time)
+			return d.ReadTime(schemas.LexiconAttributes_LastModified, v.LastModified)
+		case schemas.LexiconAttributes_LexemesCount:
+			return d.ReadInt32(schemas.LexiconAttributes_LexemesCount, &v.LexemesCount)
+		case schemas.LexiconAttributes_LexiconArn:
+			v.LexiconArn = new(string)
+			return d.ReadString(schemas.LexiconAttributes_LexiconArn, v.LexiconArn)
+		case schemas.LexiconAttributes_Size:
+			return d.ReadInt32(schemas.LexiconAttributes_Size, &v.Size)
+		}
+		return nil
+	})
+}
+
 // Describes the content of the lexicon.
 type LexiconDescription struct {
 
@@ -89,6 +281,134 @@ type LexiconDescription struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *LexiconDescription) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LexiconDescription)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LexiconDescription) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attributes != nil {
+		s.WriteStruct(schemas.LexiconDescription_Attributes)
+		v.Attributes.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.LexiconDescription_Name, *v.Name)
+	}
+}
+func (v *LexiconDescription) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LexiconDescription, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LexiconDescription_Attributes:
+			v.Attributes = &LexiconAttributes{}
+			return v.Attributes.Deserialize(d)
+		case schemas.LexiconDescription_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.LexiconDescription_Name, v.Name)
+		}
+		return nil
+	})
+}
+
+// A recording of the speaker whose voice you want to create. The recording
+// specifies its audio format and its audio source.
+type Recording struct {
+
+	// The audio source of the recording. Specify either an Amazon S3 object or the
+	// audio data.
+	//
+	// This member is required.
+	Data *RecordingData
+
+	// The audio format of the recording: wav , flac , ogg_vorbis , or mp3 . The format
+	// must match the audio data.
+	//
+	// This member is required.
+	Format AudioFormat
+
+	noSmithyDocumentSerde
+}
+
+func (v *Recording) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Recording)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Recording) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Data != nil {
+		s.WriteStruct(schemas.Recording_Data)
+		v.Data.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Format != "" {
+		s.WriteString(schemas.Recording_Format, string(v.Format))
+	}
+}
+func (v *Recording) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Recording, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Recording_Data:
+			v.Data = &RecordingData{}
+			return v.Data.Deserialize(d)
+		case schemas.Recording_Format:
+			var ev string
+			if err := d.ReadString(schemas.Recording_Format, &ev); err != nil {
+				return err
+			}
+			v.Format = AudioFormat(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The audio source of a recording. In a CreateVoice request, specify exactly one
+// of S3Url and Bytes . In a response, a recording that Amazon Polly read from
+// Amazon S3 includes its S3Url . A recording that you passed as Bytes includes
+// neither field, because Amazon Polly doesn't return the audio.
+type RecordingData struct {
+
+	// The audio data, passed directly in the request. The data must be in the format
+	// that Format specifies and can be up to 5 MB. Amazon Polly doesn't store the
+	// audio after it creates the voice, and doesn't return this field in responses.
+	Bytes []byte
+
+	// The Amazon S3 URL of the audio object, in the form s3://bucket/key . You need
+	// s3:GetObject permission on the object.
+	S3Url *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RecordingData) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecordingData)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecordingData) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bytes != nil {
+		s.WriteBlob(schemas.RecordingData_Bytes, v.Bytes)
+	}
+	if v.S3Url != nil {
+		s.WriteString(schemas.RecordingData_S3Url, *v.S3Url)
+	}
+}
+func (v *RecordingData) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RecordingData, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RecordingData_Bytes:
+			return d.ReadBlob(schemas.RecordingData_Bytes, &v.Bytes)
+		case schemas.RecordingData_S3Url:
+			v.S3Url = new(string)
+			return d.ReadString(schemas.RecordingData_S3Url, v.S3Url)
+		}
+		return nil
+	})
 }
 
 // Inbound event stream for sending input and control events to manage
@@ -111,6 +431,14 @@ type StartSpeechSynthesisStreamActionStreamMemberCloseStreamEvent struct {
 
 func (*StartSpeechSynthesisStreamActionStreamMemberCloseStreamEvent) isStartSpeechSynthesisStreamActionStream() {
 }
+func (v *StartSpeechSynthesisStreamActionStreamMemberCloseStreamEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartSpeechSynthesisStreamActionStream_CloseStreamEvent)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *StartSpeechSynthesisStreamActionStreamMemberCloseStreamEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A text event containing content to be synthesized.
 type StartSpeechSynthesisStreamActionStreamMemberTextEvent struct {
@@ -120,6 +448,14 @@ type StartSpeechSynthesisStreamActionStreamMemberTextEvent struct {
 }
 
 func (*StartSpeechSynthesisStreamActionStreamMemberTextEvent) isStartSpeechSynthesisStreamActionStream() {
+}
+func (v *StartSpeechSynthesisStreamActionStreamMemberTextEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartSpeechSynthesisStreamActionStream_TextEvent)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *StartSpeechSynthesisStreamActionStreamMemberTextEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // Outbound event stream that contains synthesized audio data and stream status
@@ -142,6 +478,14 @@ type StartSpeechSynthesisStreamEventStreamMemberAudioEvent struct {
 
 func (*StartSpeechSynthesisStreamEventStreamMemberAudioEvent) isStartSpeechSynthesisStreamEventStream() {
 }
+func (v *StartSpeechSynthesisStreamEventStreamMemberAudioEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartSpeechSynthesisStreamEventStream_AudioEvent)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *StartSpeechSynthesisStreamEventStreamMemberAudioEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // An event, with summary information, indicating the stream has closed.
 type StartSpeechSynthesisStreamEventStreamMemberStreamClosedEvent struct {
@@ -152,6 +496,14 @@ type StartSpeechSynthesisStreamEventStreamMemberStreamClosedEvent struct {
 
 func (*StartSpeechSynthesisStreamEventStreamMemberStreamClosedEvent) isStartSpeechSynthesisStreamEventStream() {
 }
+func (v *StartSpeechSynthesisStreamEventStreamMemberStreamClosedEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartSpeechSynthesisStreamEventStream_StreamClosedEvent)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *StartSpeechSynthesisStreamEventStreamMemberStreamClosedEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Indicates that the synthesis stream is closed and provides summary information.
 type StreamClosedEvent struct {
@@ -160,6 +512,27 @@ type StreamClosedEvent struct {
 	RequestCharacters int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *StreamClosedEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StreamClosedEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StreamClosedEvent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RequestCharacters != 0 {
+		s.WriteInt32(schemas.StreamClosedEvent_RequestCharacters, v.RequestCharacters)
+	}
+}
+func (v *StreamClosedEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StreamClosedEvent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StreamClosedEvent_RequestCharacters:
+			return d.ReadInt32(schemas.StreamClosedEvent_RequestCharacters, &v.RequestCharacters)
+		}
+		return nil
+	})
 }
 
 // SynthesisTask object that provides information about a speech synthesis task.
@@ -243,6 +616,133 @@ type SynthesisTask struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SynthesisTask) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SynthesisTask)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SynthesisTask) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.SynthesisTask_CreationTime, *v.CreationTime)
+	}
+	if v.Engine != "" {
+		s.WriteString(schemas.SynthesisTask_Engine, string(v.Engine))
+	}
+	if v.LanguageCode != "" {
+		s.WriteString(schemas.SynthesisTask_LanguageCode, string(v.LanguageCode))
+	}
+	if v.LexiconNames != nil {
+		serializeLexiconNameList(s, schemas.SynthesisTask_LexiconNames, v.LexiconNames)
+	}
+	if v.OutputFormat != "" {
+		s.WriteString(schemas.SynthesisTask_OutputFormat, string(v.OutputFormat))
+	}
+	if v.OutputUri != nil {
+		s.WriteString(schemas.SynthesisTask_OutputUri, *v.OutputUri)
+	}
+	if v.RequestCharacters != 0 {
+		s.WriteInt32(schemas.SynthesisTask_RequestCharacters, v.RequestCharacters)
+	}
+	if v.SampleRate != nil {
+		s.WriteString(schemas.SynthesisTask_SampleRate, *v.SampleRate)
+	}
+	if v.SnsTopicArn != nil {
+		s.WriteString(schemas.SynthesisTask_SnsTopicArn, *v.SnsTopicArn)
+	}
+	if v.SpeechMarkTypes != nil {
+		serializeSpeechMarkTypeList(s, schemas.SynthesisTask_SpeechMarkTypes, v.SpeechMarkTypes)
+	}
+	if v.TaskId != nil {
+		s.WriteString(schemas.SynthesisTask_TaskId, *v.TaskId)
+	}
+	if v.TaskStatus != "" {
+		s.WriteString(schemas.SynthesisTask_TaskStatus, string(v.TaskStatus))
+	}
+	if v.TaskStatusReason != nil {
+		s.WriteString(schemas.SynthesisTask_TaskStatusReason, *v.TaskStatusReason)
+	}
+	if v.TextType != "" {
+		s.WriteString(schemas.SynthesisTask_TextType, string(v.TextType))
+	}
+	if v.VoiceId != "" {
+		s.WriteString(schemas.SynthesisTask_VoiceId, string(v.VoiceId))
+	}
+}
+func (v *SynthesisTask) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SynthesisTask, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SynthesisTask_CreationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.SynthesisTask_CreationTime, v.CreationTime)
+		case schemas.SynthesisTask_Engine:
+			var ev string
+			if err := d.ReadString(schemas.SynthesisTask_Engine, &ev); err != nil {
+				return err
+			}
+			v.Engine = Engine(ev)
+			return nil
+		case schemas.SynthesisTask_LanguageCode:
+			var ev string
+			if err := d.ReadString(schemas.SynthesisTask_LanguageCode, &ev); err != nil {
+				return err
+			}
+			v.LanguageCode = LanguageCode(ev)
+			return nil
+		case schemas.SynthesisTask_LexiconNames:
+			return deserializeLexiconNameList(d, schemas.SynthesisTask_LexiconNames, &v.LexiconNames)
+		case schemas.SynthesisTask_OutputFormat:
+			var ev string
+			if err := d.ReadString(schemas.SynthesisTask_OutputFormat, &ev); err != nil {
+				return err
+			}
+			v.OutputFormat = OutputFormat(ev)
+			return nil
+		case schemas.SynthesisTask_OutputUri:
+			v.OutputUri = new(string)
+			return d.ReadString(schemas.SynthesisTask_OutputUri, v.OutputUri)
+		case schemas.SynthesisTask_RequestCharacters:
+			return d.ReadInt32(schemas.SynthesisTask_RequestCharacters, &v.RequestCharacters)
+		case schemas.SynthesisTask_SampleRate:
+			v.SampleRate = new(string)
+			return d.ReadString(schemas.SynthesisTask_SampleRate, v.SampleRate)
+		case schemas.SynthesisTask_SnsTopicArn:
+			v.SnsTopicArn = new(string)
+			return d.ReadString(schemas.SynthesisTask_SnsTopicArn, v.SnsTopicArn)
+		case schemas.SynthesisTask_SpeechMarkTypes:
+			return deserializeSpeechMarkTypeList(d, schemas.SynthesisTask_SpeechMarkTypes, &v.SpeechMarkTypes)
+		case schemas.SynthesisTask_TaskId:
+			v.TaskId = new(string)
+			return d.ReadString(schemas.SynthesisTask_TaskId, v.TaskId)
+		case schemas.SynthesisTask_TaskStatus:
+			var ev string
+			if err := d.ReadString(schemas.SynthesisTask_TaskStatus, &ev); err != nil {
+				return err
+			}
+			v.TaskStatus = TaskStatus(ev)
+			return nil
+		case schemas.SynthesisTask_TaskStatusReason:
+			v.TaskStatusReason = new(string)
+			return d.ReadString(schemas.SynthesisTask_TaskStatusReason, v.TaskStatusReason)
+		case schemas.SynthesisTask_TextType:
+			var ev string
+			if err := d.ReadString(schemas.SynthesisTask_TextType, &ev); err != nil {
+				return err
+			}
+			v.TextType = TextType(ev)
+			return nil
+		case schemas.SynthesisTask_VoiceId:
+			var ev string
+			if err := d.ReadString(schemas.SynthesisTask_VoiceId, &ev); err != nil {
+				return err
+			}
+			v.VoiceId = VoiceId(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Contains text content to be synthesized into speech.
 type TextEvent struct {
 
@@ -262,6 +762,46 @@ type TextEvent struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TextEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TextEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TextEvent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FlushStreamConfiguration != nil {
+		s.WriteStruct(schemas.TextEvent_FlushStreamConfiguration)
+		v.FlushStreamConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Text != nil {
+		s.WriteString(schemas.TextEvent_Text, *v.Text)
+	}
+	if v.TextType != "" {
+		s.WriteString(schemas.TextEvent_TextType, string(v.TextType))
+	}
+}
+func (v *TextEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TextEvent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TextEvent_FlushStreamConfiguration:
+			v.FlushStreamConfiguration = &FlushStreamConfiguration{}
+			return v.FlushStreamConfiguration.Deserialize(d)
+		case schemas.TextEvent_Text:
+			v.Text = new(string)
+			return d.ReadString(schemas.TextEvent_Text, v.Text)
+		case schemas.TextEvent_TextType:
+			var ev string
+			if err := d.ReadString(schemas.TextEvent_TextType, &ev); err != nil {
+				return err
+			}
+			v.TextType = TextType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Provides information about a specific throttling reason.
 type ThrottlingReason struct {
 
@@ -272,6 +812,34 @@ type ThrottlingReason struct {
 	Resource *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ThrottlingReason) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ThrottlingReason)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ThrottlingReason) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Reason != nil {
+		s.WriteString(schemas.ThrottlingReason_reason, *v.Reason)
+	}
+	if v.Resource != nil {
+		s.WriteString(schemas.ThrottlingReason_resource, *v.Resource)
+	}
+}
+func (v *ThrottlingReason) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ThrottlingReason, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ThrottlingReason_reason:
+			v.Reason = new(string)
+			return d.ReadString(schemas.ThrottlingReason_reason, v.Reason)
+		case schemas.ThrottlingReason_resource:
+			v.Resource = new(string)
+			return d.ReadString(schemas.ThrottlingReason_resource, v.Resource)
+		}
+		return nil
+	})
 }
 
 // Information about a field that failed validation.
@@ -290,7 +858,38 @@ type ValidationExceptionField struct {
 	noSmithyDocumentSerde
 }
 
-// Description of the voice.
+func (v *ValidationExceptionField) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ValidationExceptionField)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ValidationExceptionField) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.ValidationExceptionField_message, *v.Message)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ValidationExceptionField_name, *v.Name)
+	}
+}
+func (v *ValidationExceptionField) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ValidationExceptionField, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ValidationExceptionField_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_message, v.Message)
+		case schemas.ValidationExceptionField_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_name, v.Name)
+		}
+		return nil
+	})
+}
+
+// Describes a voice. Amazon Polly provides voices, and you can create custom
+// voices with CreateVoice . Origin indicates whether Amazon Polly provides the
+// voice or you created it. DescribeVoices returns a subset of the fields for each
+// voice. GetVoice returns all fields of a custom voice.
 type Voice struct {
 
 	// Additional codes for languages available for the specified voice in addition to
@@ -301,11 +900,25 @@ type Voice struct {
 	// Indian English and Hindi, this parameter would show the code hi-IN .
 	AdditionalLanguageCodes []LanguageCode
 
-	// Gender of the voice.
+	// The Amazon Resource Name (ARN) of a custom voice, in the form
+	// arn:partition:polly:region:account-id:voice/voice-id . CreateVoice and GetVoice
+	// return this field. Voices that Amazon Polly provides don't have an ARN.
+	Arn *string
+
+	// The date and time when you created the custom voice. Voices that Amazon Polly
+	// provides don't include this field.
+	CreationTime *time.Time
+
+	// The customer managed key that encrypts your custom voice. CreateVoice and
+	// GetVoice return this field if you specified a key in CreateVoice .
+	CustomerManagedEncryption *CustomerManagedEncryption
+
+	// The gender of the voice. Custom voices don't include this field.
 	Gender Gender
 
-	// Amazon Polly assigned voice ID. This is the ID that you specify when calling
-	// the SynthesizeSpeech operation.
+	// The voice ID that Amazon Polly assigns. You specify this ID when you call the
+	// SynthesizeSpeech operation. For a custom voice, Amazon Polly assigns an ID that
+	// consists of vc- followed by hexadecimal characters, for example, vc-9a8fa85dd3 .
 	Id VoiceId
 
 	// Language code of the voice.
@@ -314,15 +927,198 @@ type Voice struct {
 	// Human readable name of the language in English.
 	LanguageName *string
 
-	// Name of the voice (for example, Salli, Kendra, etc.). This provides a human
-	// readable voice name that you might display in your application.
+	// The name of the voice, for example, Salli or Kendra. The name is
+	// human-readable, and you might display it in your application. For a custom
+	// voice, this is the Name that you specified in CreateVoice .
 	Name *string
+
+	// Indicates who provides the voice. The origin is one of the following:
+	//
+	// aws A voice that Amazon Polly provides.
+	//
+	// customer A custom voice that you created with CreateVoice .
+	Origin VoiceOrigin
+
+	// The status of a custom voice. Voices that Amazon Polly provides don't include
+	// this field. The status is one of the following:
+	//
+	// pending Amazon Polly is creating the voice.
+	//
+	// active The voice is ready for speech synthesis.
+	//
+	// failed Amazon Polly couldn't create the voice. StatusReason describes why.
+	Status VoiceStatus
+
+	// Additional information about the status of a custom voice. When the status is
+	// failed , this field describes why Amazon Polly couldn't create the voice.
+	StatusReason *string
 
 	// Specifies which engines ( standard , neural , long-form or generative ) are
 	// supported by a given voice.
 	SupportedEngines []Engine
 
+	// The data from which you created the custom voice. CreateVoice and GetVoice
+	// return this field. The response doesn't include the audio: a recording that
+	// Amazon Polly read from Amazon S3 includes its S3Url , and a recording that you
+	// passed as Bytes has no fields in Data .
+	VoiceCreationData *VoiceCreationData
+
 	noSmithyDocumentSerde
+}
+
+func (v *Voice) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Voice)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Voice) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdditionalLanguageCodes != nil {
+		serializeLanguageCodeList(s, schemas.Voice_AdditionalLanguageCodes, v.AdditionalLanguageCodes)
+	}
+	if v.Arn != nil {
+		s.WriteString(schemas.Voice_Arn, *v.Arn)
+	}
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.Voice_CreationTime, *v.CreationTime)
+	}
+	if v.CustomerManagedEncryption != nil {
+		s.WriteStruct(schemas.Voice_CustomerManagedEncryption)
+		v.CustomerManagedEncryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Gender != "" {
+		s.WriteString(schemas.Voice_Gender, string(v.Gender))
+	}
+	if v.Id != "" {
+		s.WriteString(schemas.Voice_Id, string(v.Id))
+	}
+	if v.LanguageCode != "" {
+		s.WriteString(schemas.Voice_LanguageCode, string(v.LanguageCode))
+	}
+	if v.LanguageName != nil {
+		s.WriteString(schemas.Voice_LanguageName, *v.LanguageName)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.Voice_Name, *v.Name)
+	}
+	if v.Origin != "" {
+		s.WriteString(schemas.Voice_Origin, string(v.Origin))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.Voice_Status, string(v.Status))
+	}
+	if v.StatusReason != nil {
+		s.WriteString(schemas.Voice_StatusReason, *v.StatusReason)
+	}
+	if v.SupportedEngines != nil {
+		serializeEngineList(s, schemas.Voice_SupportedEngines, v.SupportedEngines)
+	}
+	if v.VoiceCreationData != nil {
+		s.WriteStruct(schemas.Voice_VoiceCreationData)
+		v.VoiceCreationData.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *Voice) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Voice, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Voice_AdditionalLanguageCodes:
+			return deserializeLanguageCodeList(d, schemas.Voice_AdditionalLanguageCodes, &v.AdditionalLanguageCodes)
+		case schemas.Voice_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.Voice_Arn, v.Arn)
+		case schemas.Voice_CreationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.Voice_CreationTime, v.CreationTime)
+		case schemas.Voice_CustomerManagedEncryption:
+			v.CustomerManagedEncryption = &CustomerManagedEncryption{}
+			return v.CustomerManagedEncryption.Deserialize(d)
+		case schemas.Voice_Gender:
+			var ev string
+			if err := d.ReadString(schemas.Voice_Gender, &ev); err != nil {
+				return err
+			}
+			v.Gender = Gender(ev)
+			return nil
+		case schemas.Voice_Id:
+			var ev string
+			if err := d.ReadString(schemas.Voice_Id, &ev); err != nil {
+				return err
+			}
+			v.Id = VoiceId(ev)
+			return nil
+		case schemas.Voice_LanguageCode:
+			var ev string
+			if err := d.ReadString(schemas.Voice_LanguageCode, &ev); err != nil {
+				return err
+			}
+			v.LanguageCode = LanguageCode(ev)
+			return nil
+		case schemas.Voice_LanguageName:
+			v.LanguageName = new(string)
+			return d.ReadString(schemas.Voice_LanguageName, v.LanguageName)
+		case schemas.Voice_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Voice_Name, v.Name)
+		case schemas.Voice_Origin:
+			var ev string
+			if err := d.ReadString(schemas.Voice_Origin, &ev); err != nil {
+				return err
+			}
+			v.Origin = VoiceOrigin(ev)
+			return nil
+		case schemas.Voice_Status:
+			var ev string
+			if err := d.ReadString(schemas.Voice_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = VoiceStatus(ev)
+			return nil
+		case schemas.Voice_StatusReason:
+			v.StatusReason = new(string)
+			return d.ReadString(schemas.Voice_StatusReason, v.StatusReason)
+		case schemas.Voice_SupportedEngines:
+			return deserializeEngineList(d, schemas.Voice_SupportedEngines, &v.SupportedEngines)
+		case schemas.Voice_VoiceCreationData:
+			v.VoiceCreationData = &VoiceCreationData{}
+			return v.VoiceCreationData.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The audio that you provide to create a custom voice.
+type VoiceCreationData struct {
+
+	// The recordings of the speaker. Each recording specifies its audio format and
+	// its audio source.
+	//
+	// This member is required.
+	Recordings []Recording
+
+	noSmithyDocumentSerde
+}
+
+func (v *VoiceCreationData) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VoiceCreationData)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VoiceCreationData) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Recordings != nil {
+		serializeRecordingList(s, schemas.VoiceCreationData_Recordings, v.Recordings)
+	}
+}
+func (v *VoiceCreationData) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VoiceCreationData, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VoiceCreationData_Recordings:
+			return deserializeRecordingList(d, schemas.VoiceCreationData_Recordings, &v.Recordings)
+		}
+		return nil
+	})
 }
 
 type noSmithyDocumentSerde = smithydocument.NoSerde

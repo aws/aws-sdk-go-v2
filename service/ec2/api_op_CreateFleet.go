@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -96,11 +96,12 @@ type CreateFleetInput struct {
 	// information, see [Tag your resources].
 	//
 	// If the fleet type is instant , specify a resource type of fleet to tag the
-	// fleet or instance to tag the instances at launch.
+	// fleet, instance to tag the instances at launch, volume to tag the volumes at
+	// launch, or network-interface to tag the network interfaces at launch.
 	//
 	// If the fleet type is maintain or request , specify a resource type of fleet to
-	// tag the fleet. You cannot specify a resource type of instance . To tag instances
-	// at launch, specify the tags in a [launch template].
+	// tag the fleet. You cannot specify a resource type of instance , volume , or
+	// network-interface . To tag instances at launch, specify the tags in a [launch template].
 	//
 	// [launch template]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html#create-launch-template
 	// [Tag your resources]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html#tag-resources
@@ -144,6 +145,68 @@ type CreateFleetInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateFleetInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateFleetRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateFleetInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateFleetRequest_ClientToken, *v.ClientToken)
+	}
+	if v.Context != nil {
+		s.WriteString(schemas.CreateFleetRequest_Context, *v.Context)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateFleetRequest_DryRun, *v.DryRun)
+	}
+	if v.ExcessCapacityTerminationPolicy != "" {
+		s.WriteString(schemas.CreateFleetRequest_ExcessCapacityTerminationPolicy, string(v.ExcessCapacityTerminationPolicy))
+	}
+	if v.LaunchTemplateConfigs != nil {
+		serializeFleetLaunchTemplateConfigListRequest(s, schemas.CreateFleetRequest_LaunchTemplateConfigs, v.LaunchTemplateConfigs)
+	}
+	if v.OnDemandOptions != nil {
+		s.WriteStruct(schemas.CreateFleetRequest_OnDemandOptions)
+		v.OnDemandOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ReplaceUnhealthyInstances != nil {
+		s.WriteBool(schemas.CreateFleetRequest_ReplaceUnhealthyInstances, *v.ReplaceUnhealthyInstances)
+	}
+	if v.ReservedCapacityOptions != nil {
+		s.WriteStruct(schemas.CreateFleetRequest_ReservedCapacityOptions)
+		v.ReservedCapacityOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SpotOptions != nil {
+		s.WriteStruct(schemas.CreateFleetRequest_SpotOptions)
+		v.SpotOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateFleetRequest_TagSpecifications, v.TagSpecifications)
+	}
+	if v.TargetCapacitySpecification != nil {
+		s.WriteStruct(schemas.CreateFleetRequest_TargetCapacitySpecification)
+		v.TargetCapacitySpecification.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TerminateInstancesWithExpiration != nil {
+		s.WriteBool(schemas.CreateFleetRequest_TerminateInstancesWithExpiration, *v.TerminateInstancesWithExpiration)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.CreateFleetRequest_Type, string(v.Type))
+	}
+	if v.ValidFrom != nil {
+		s.WriteTime(schemas.CreateFleetRequest_ValidFrom, *v.ValidFrom)
+	}
+	if v.ValidUntil != nil {
+		s.WriteTime(schemas.CreateFleetRequest_ValidUntil, *v.ValidUntil)
+	}
+}
+
 type CreateFleetOutput struct {
 
 	// Information about the instances that could not be launched by the fleet.
@@ -163,65 +226,52 @@ type CreateFleetOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateFleetOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateFleetResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateFleetOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Errors != nil {
+		serializeCreateFleetErrorsSet(s, schemas.CreateFleetResult_Errors, v.Errors)
+	}
+	if v.FleetId != nil {
+		s.WriteString(schemas.CreateFleetResult_FleetId, *v.FleetId)
+	}
+	if v.Instances != nil {
+		serializeCreateFleetInstancesSet(s, schemas.CreateFleetResult_Instances, v.Instances)
+	}
+}
+func (v *CreateFleetOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateFleetResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateFleetResult_Errors:
+			return deserializeCreateFleetErrorsSet(d, schemas.CreateFleetResult_Errors, &v.Errors)
+		case schemas.CreateFleetResult_FleetId:
+			v.FleetId = new(string)
+			return d.ReadString(schemas.CreateFleetResult_FleetId, v.FleetId)
+		case schemas.CreateFleetResult_Instances:
+			return deserializeCreateFleetInstancesSet(d, schemas.CreateFleetResult_Instances, &v.Instances)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateFleetMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateFleet, schemas.CreateFleetRequest, schemas.CreateFleetResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateFleet{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateFleet, schemas.CreateFleetRequest, schemas.CreateFleetResult), output: &CreateFleetOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateFleet{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateFleet"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -231,12 +281,6 @@ func (c *Client) addOperationCreateFleetMiddlewares(stack *middleware.Stack, opt
 		return err
 	}
 	if err = addOpCreateFleetValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateFleet(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -249,12 +293,6 @@ func (c *Client) addOperationCreateFleetMiddlewares(stack *middleware.Stack, opt
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -294,12 +332,4 @@ func (m *idempotencyToken_initializeOpCreateFleet) HandleInitialize(ctx context.
 }
 func addIdempotencyToken_opCreateFleetMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateFleet{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateFleet(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateFleet",
-	}
 }

@@ -1,0 +1,7 @@
+POST /service/CloudWatchOmniFrontend/operation/UpdateLookup
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿dbodyh__Body__kdescriptiono__Description__jidentifiern__Identifier__ikmsKeyArnm__KmsKeyArn__gqueryIdk__QueryId__ÿ

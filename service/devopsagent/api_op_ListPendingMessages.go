@@ -5,8 +5,9 @@ package devopsagent
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/devopsagent/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/devopsagent/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
@@ -46,6 +47,21 @@ type ListPendingMessagesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListPendingMessagesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListPendingMessagesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListPendingMessagesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentSpaceId != nil {
+		s.WriteString(schemas.ListPendingMessagesRequest_agentSpaceId, *v.AgentSpaceId)
+	}
+	if v.ExecutionId != nil {
+		s.WriteString(schemas.ListPendingMessagesRequest_executionId, *v.ExecutionId)
+	}
+}
+
 // Response structure containing a list of pending messages
 type ListPendingMessagesOutput struct {
 
@@ -76,65 +92,59 @@ type ListPendingMessagesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListPendingMessagesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListPendingMessagesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListPendingMessagesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentSpaceId != nil {
+		s.WriteString(schemas.ListPendingMessagesResponse_agentSpaceId, *v.AgentSpaceId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ListPendingMessagesResponse_createdAt, *v.CreatedAt)
+	}
+	if v.ExecutionId != nil {
+		s.WriteString(schemas.ListPendingMessagesResponse_executionId, *v.ExecutionId)
+	}
+	if v.Messages != nil {
+		serializePendingMessages(s, schemas.ListPendingMessagesResponse_messages, v.Messages)
+	}
+}
+func (v *ListPendingMessagesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListPendingMessagesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListPendingMessagesResponse_agentSpaceId:
+			v.AgentSpaceId = new(string)
+			return d.ReadString(schemas.ListPendingMessagesResponse_agentSpaceId, v.AgentSpaceId)
+		case schemas.ListPendingMessagesResponse_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ListPendingMessagesResponse_createdAt, v.CreatedAt)
+		case schemas.ListPendingMessagesResponse_executionId:
+			v.ExecutionId = new(string)
+			return d.ReadString(schemas.ListPendingMessagesResponse_executionId, v.ExecutionId)
+		case schemas.ListPendingMessagesResponse_messages:
+			return deserializePendingMessages(d, schemas.ListPendingMessagesResponse_messages, &v.Messages)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListPendingMessagesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListPendingMessages, schemas.ListPendingMessagesRequest, schemas.ListPendingMessagesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpListPendingMessages{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListPendingMessages, schemas.ListPendingMessagesRequest, schemas.ListPendingMessagesResponse), output: &ListPendingMessagesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpListPendingMessages{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListPendingMessages"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -144,12 +154,6 @@ func (c *Client) addOperationListPendingMessagesMiddlewares(stack *middleware.St
 		return err
 	}
 	if err = addOpListPendingMessagesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListPendingMessages(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -162,12 +166,6 @@ func (c *Client) addOperationListPendingMessagesMiddlewares(stack *middleware.St
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -201,12 +199,4 @@ func (m *endpointPrefix_opListPendingMessagesMiddleware) HandleFinalize(ctx cont
 }
 func addEndpointPrefix_opListPendingMessagesMiddleware(stack *middleware.Stack) error {
 	return stack.Finalize.Insert(&endpointPrefix_opListPendingMessagesMiddleware{}, "ResolveEndpointV2", middleware.After)
-}
-
-func newServiceMetadataMiddleware_opListPendingMessages(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListPendingMessages",
-	}
 }

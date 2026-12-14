@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ResetAddressAttributeResponse><address><allocationId>__AllocationId__</allocationId><ptrRecord>__PtrRecord__</ptrRecord><ptrRecordUpdate><reason>__Reason__</reason><status>__Status__</status><value>__Value__</value></ptrRecordUpdate><publicIp>__PublicIp__</publicIp></address></ResetAddressAttributeResponse>

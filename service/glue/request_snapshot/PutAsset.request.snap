@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: AWSGlue.PutAsset
+
+{"AssetTypeIdentifier":"__AssetTypeIdentifier__","ClientToken":"__ClientToken__","Description":"__Description__","Forms":{"key0":{"Content":"__Content__","FormTypeIdentifier":"__FormTypeIdentifier__"}},"Identifier":"__Identifier__","Name":"__Name__"}

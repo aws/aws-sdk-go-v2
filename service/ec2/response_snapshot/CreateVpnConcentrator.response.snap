@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateVpnConcentratorResponse><vpnConcentrator><state>__State__</state><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet><transitGatewayAttachmentId>__TransitGatewayAttachmentId__</transitGatewayAttachmentId><transitGatewayId>__TransitGatewayId__</transitGatewayId><type>__Type__</type><vpnConcentratorId>__VpnConcentratorId__</vpnConcentratorId></vpnConcentrator></CreateVpnConcentratorResponse>

@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Describes resource discovery association with an Amazon VPC IPAM. An associated
@@ -54,6 +54,30 @@ type DescribeIpamResourceDiscoveryAssociationsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeIpamResourceDiscoveryAssociationsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeIpamResourceDiscoveryAssociationsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeIpamResourceDiscoveryAssociationsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeIpamResourceDiscoveryAssociationsRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeIpamResourceDiscoveryAssociationsRequest_Filters, v.Filters)
+	}
+	if v.IpamResourceDiscoveryAssociationIds != nil {
+		serializeValueStringList(s, schemas.DescribeIpamResourceDiscoveryAssociationsRequest_IpamResourceDiscoveryAssociationIds, v.IpamResourceDiscoveryAssociationIds)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeIpamResourceDiscoveryAssociationsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeIpamResourceDiscoveryAssociationsRequest_NextToken, *v.NextToken)
+	}
+}
+
 type DescribeIpamResourceDiscoveryAssociationsOutput struct {
 
 	// The resource discovery associations.
@@ -69,74 +93,50 @@ type DescribeIpamResourceDiscoveryAssociationsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeIpamResourceDiscoveryAssociationsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeIpamResourceDiscoveryAssociationsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeIpamResourceDiscoveryAssociationsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IpamResourceDiscoveryAssociations != nil {
+		serializeIpamResourceDiscoveryAssociationSet(s, schemas.DescribeIpamResourceDiscoveryAssociationsResult_IpamResourceDiscoveryAssociations, v.IpamResourceDiscoveryAssociations)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeIpamResourceDiscoveryAssociationsResult_NextToken, *v.NextToken)
+	}
+}
+func (v *DescribeIpamResourceDiscoveryAssociationsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeIpamResourceDiscoveryAssociationsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeIpamResourceDiscoveryAssociationsResult_IpamResourceDiscoveryAssociations:
+			return deserializeIpamResourceDiscoveryAssociationSet(d, schemas.DescribeIpamResourceDiscoveryAssociationsResult_IpamResourceDiscoveryAssociations, &v.IpamResourceDiscoveryAssociations)
+		case schemas.DescribeIpamResourceDiscoveryAssociationsResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeIpamResourceDiscoveryAssociationsResult_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeIpamResourceDiscoveryAssociationsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeIpamResourceDiscoveryAssociations, schemas.DescribeIpamResourceDiscoveryAssociationsRequest, schemas.DescribeIpamResourceDiscoveryAssociationsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeIpamResourceDiscoveryAssociations{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeIpamResourceDiscoveryAssociations, schemas.DescribeIpamResourceDiscoveryAssociationsRequest, schemas.DescribeIpamResourceDiscoveryAssociationsResult), output: &DescribeIpamResourceDiscoveryAssociationsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeIpamResourceDiscoveryAssociations{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeIpamResourceDiscoveryAssociations"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeIpamResourceDiscoveryAssociations(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -149,12 +149,6 @@ func (c *Client) addOperationDescribeIpamResourceDiscoveryAssociationsMiddleware
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -259,11 +253,3 @@ type DescribeIpamResourceDiscoveryAssociationsAPIClient interface {
 }
 
 var _ DescribeIpamResourceDiscoveryAssociationsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeIpamResourceDiscoveryAssociations(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeIpamResourceDiscoveryAssociations",
-	}
-}

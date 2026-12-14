@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -53,6 +52,24 @@ type ModifySnapshotTierInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifySnapshotTierInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifySnapshotTierRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifySnapshotTierInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifySnapshotTierRequest_DryRun, *v.DryRun)
+	}
+	if v.SnapshotId != nil {
+		s.WriteString(schemas.ModifySnapshotTierRequest_SnapshotId, *v.SnapshotId)
+	}
+	if v.StorageTier != "" {
+		s.WriteString(schemas.ModifySnapshotTierRequest_StorageTier, string(v.StorageTier))
+	}
+}
+
 type ModifySnapshotTierOutput struct {
 
 	// The ID of the snapshot.
@@ -67,77 +84,54 @@ type ModifySnapshotTierOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifySnapshotTierOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifySnapshotTierResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifySnapshotTierOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SnapshotId != nil {
+		s.WriteString(schemas.ModifySnapshotTierResult_SnapshotId, *v.SnapshotId)
+	}
+	if v.TieringStartTime != nil {
+		s.WriteTime(schemas.ModifySnapshotTierResult_TieringStartTime, *v.TieringStartTime)
+	}
+}
+func (v *ModifySnapshotTierOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifySnapshotTierResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifySnapshotTierResult_SnapshotId:
+			v.SnapshotId = new(string)
+			return d.ReadString(schemas.ModifySnapshotTierResult_SnapshotId, v.SnapshotId)
+		case schemas.ModifySnapshotTierResult_TieringStartTime:
+			v.TieringStartTime = new(time.Time)
+			return d.ReadTime(schemas.ModifySnapshotTierResult_TieringStartTime, v.TieringStartTime)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifySnapshotTierMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifySnapshotTier, schemas.ModifySnapshotTierRequest, schemas.ModifySnapshotTierResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifySnapshotTier{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifySnapshotTier, schemas.ModifySnapshotTierRequest, schemas.ModifySnapshotTierResult), output: &ModifySnapshotTierOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifySnapshotTier{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifySnapshotTier"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifySnapshotTierValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifySnapshotTier(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -152,22 +146,8 @@ func (c *Client) addOperationModifySnapshotTierMiddlewares(stack *middleware.Sta
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifySnapshotTier(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifySnapshotTier",
-	}
 }

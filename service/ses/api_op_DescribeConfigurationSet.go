@@ -4,11 +4,10 @@ package ses
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ses/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ses/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns the details of the specified configuration set. For information about
@@ -50,6 +49,21 @@ type DescribeConfigurationSetInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeConfigurationSetInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeConfigurationSetRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeConfigurationSetInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConfigurationSetAttributeNames != nil {
+		serializeConfigurationSetAttributeList(s, schemas.DescribeConfigurationSetRequest_ConfigurationSetAttributeNames, v.ConfigurationSetAttributeNames)
+	}
+	if v.ConfigurationSetName != nil {
+		s.WriteString(schemas.DescribeConfigurationSetRequest_ConfigurationSetName, *v.ConfigurationSetName)
+	}
+}
+
 // Represents the details of a configuration set. Configuration sets enable you to
 // publish email sending events. For information about using configuration sets,
 // see the [Amazon SES Developer Guide].
@@ -80,77 +94,79 @@ type DescribeConfigurationSetOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeConfigurationSetOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeConfigurationSetResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeConfigurationSetOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConfigurationSet != nil {
+		s.WriteStruct(schemas.DescribeConfigurationSetResponse_ConfigurationSet)
+		v.ConfigurationSet.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DeliveryOptions != nil {
+		s.WriteStruct(schemas.DescribeConfigurationSetResponse_DeliveryOptions)
+		v.DeliveryOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EventDestinations != nil {
+		serializeEventDestinations(s, schemas.DescribeConfigurationSetResponse_EventDestinations, v.EventDestinations)
+	}
+	if v.ReputationOptions != nil {
+		s.WriteStruct(schemas.DescribeConfigurationSetResponse_ReputationOptions)
+		v.ReputationOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TrackingOptions != nil {
+		s.WriteStruct(schemas.DescribeConfigurationSetResponse_TrackingOptions)
+		v.TrackingOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DescribeConfigurationSetOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeConfigurationSetResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeConfigurationSetResponse_ConfigurationSet:
+			v.ConfigurationSet = &types.ConfigurationSet{}
+			return v.ConfigurationSet.Deserialize(d)
+		case schemas.DescribeConfigurationSetResponse_DeliveryOptions:
+			v.DeliveryOptions = &types.DeliveryOptions{}
+			return v.DeliveryOptions.Deserialize(d)
+		case schemas.DescribeConfigurationSetResponse_EventDestinations:
+			return deserializeEventDestinations(d, schemas.DescribeConfigurationSetResponse_EventDestinations, &v.EventDestinations)
+		case schemas.DescribeConfigurationSetResponse_ReputationOptions:
+			v.ReputationOptions = &types.ReputationOptions{}
+			return v.ReputationOptions.Deserialize(d)
+		case schemas.DescribeConfigurationSetResponse_TrackingOptions:
+			v.TrackingOptions = &types.TrackingOptions{}
+			return v.TrackingOptions.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeConfigurationSetMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeConfigurationSet, schemas.DescribeConfigurationSetRequest, schemas.DescribeConfigurationSetResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeConfigurationSet{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeConfigurationSet, schemas.DescribeConfigurationSetRequest, schemas.DescribeConfigurationSetResponse), output: &DescribeConfigurationSetOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeConfigurationSet{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeConfigurationSet"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeConfigurationSetValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeConfigurationSet(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -165,22 +181,8 @@ func (c *Client) addOperationDescribeConfigurationSetMiddlewares(stack *middlewa
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDescribeConfigurationSet(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeConfigurationSet",
-	}
 }

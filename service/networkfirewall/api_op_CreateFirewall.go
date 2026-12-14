@@ -4,11 +4,10 @@ package networkfirewall
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/networkfirewall/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/networkfirewall/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates an Network Firewall Firewall and accompanying FirewallStatus for a VPC.
@@ -31,6 +30,16 @@ import (
 //
 // To generate a report on the last 30 days of traffic monitored by a firewall,
 // use StartAnalysisReport.
+//
+// To create a proxy mode firewall, specify VpcEndpoint and
+// NatGatewayCreateMappings instead of VpcId and SubnetMappings . A proxy mode
+// firewall is an explicit forward proxy. Your clients send HTTP and HTTPS proxy
+// requests to the firewall's proxy DNS name, which DescribeFirewall returns in
+// each Availability Zone's Attachment . The firewall evaluates proxy traffic with
+// the stateful rules in its firewall policy, and sends allowed traffic out through
+// the NAT gateway in the same Availability Zone. Your clients don't need route
+// table changes. In each Availability Zone, the firewall has one endpoint and one
+// NAT gateway, which Network Firewall creates for you.
 func (c *Client) CreateFirewall(ctx context.Context, params *CreateFirewallInput, optFns ...func(*Options)) (*CreateFirewallOutput, error) {
 	if params == nil {
 		params = &CreateFirewallInput{}
@@ -98,6 +107,45 @@ type CreateFirewallInput struct {
 	// firewall, the operation initializes this setting to TRUE .
 	FirewallPolicyChangeProtection bool
 
+	// Settings that make this firewall an internet gateway firewall. An internet
+	// gateway firewall inspects all traffic between a VPC and its internet gateway,
+	// without changes to your subnets or route tables. Amazon Web Services Network
+	// Security Manager creates and manages internet gateway firewalls on your behalf,
+	// so you don't include this setting when you create a standard Network Firewall
+	// firewall.
+	//
+	// When this setting is present, FirewallName must equal the VpcId ,
+	// AvailabilityZoneMappings is required and must use Availability Zone IDs, and you
+	// can't specify SubnetMappings or a transit gateway.
+	IgwFirewallConfiguration *types.IgwFirewallConfiguration
+
+	// The NAT gateways that Network Firewall creates for a proxy mode firewall, one
+	// for each Availability Zone. When you specify this, you create a proxy mode
+	// firewall. Destinations see the IP address of the NAT gateway in the client's
+	// Availability Zone as the source of the traffic.
+	//
+	// Specify one mapping for each Availability Zone in VpcEndpoint , and no other
+	// Availability Zones. Each NAT gateway subnet must be in the VpcEndpoint VPC and
+	// can't be one of the firewall endpoint subnets.
+	//
+	// You need permission to call the Amazon EC2 CreateNatGateway action.
+	//
+	// If Network Firewall can't set up an Availability Zone, for example because
+	// Amazon EC2 rejects the NAT gateway, it removes the Availability Zone from the
+	// firewall. It also deletes the NAT gateway that it created there. The
+	// Availability Zone's Attachment status is FAILED , and its status message
+	// explains why. You can add the Availability Zone again with AssociateSubnets . If
+	// no Availability Zone can be set up, the firewall status is FAILED .
+	NatGatewayCreateMappings []types.NatGatewayCreateMapping
+
+	// The proxy settings for a proxy mode firewall: the ports and protocols on which
+	// the firewall's proxy listens for traffic, and optionally your own domain name
+	// and certificate. If you don't specify listeners, the firewall listens for HTTP
+	// on port 3128 and HTTPS on port 8443.
+	//
+	// To change the listeners later, use UpdateProxySettings .
+	ProxySettings *types.ProxySettings
+
 	// A setting indicating whether the firewall is protected against changes to the
 	// subnet associations. Use this setting to protect against accidentally modifying
 	// the subnet associations for a firewall that is in use. When you create a
@@ -126,6 +174,31 @@ type CreateFirewallInput struct {
 	// [Considerations for transit gateway-attached firewalls]: https://docs.aws.amazon.com/network-firewall/latest/developerguide/tgw-firewall-considerations.html
 	TransitGatewayId *string
 
+	// How a proxy mode firewall handles traffic that isn't sent to its proxy
+	// listener. If you don't specify a value, the firewall uses NAT_ALL . You can
+	// choose from the following values:
+	//
+	//   - NAT_ALL - After inspection, the firewall sends this traffic out through its
+	//   NAT gateway, which translates the source address.
+	//
+	//   - NAT_NONE - After inspection, the firewall returns this traffic to the
+	//   firewall endpoint without address translation.
+	//
+	// You can specify this only for a proxy mode firewall, and you can't change it
+	// after you create the firewall.
+	TransparentFilteringNatScope types.TransparentFilteringNatScope
+
+	// The VPC and subnets for the endpoints of a proxy mode firewall. Network
+	// Firewall creates a firewall endpoint in each subnet that you specify. It also
+	// creates the firewall's NAT gateways in this VPC, in the subnets that you specify
+	// in NatGatewayCreateMappings .
+	//
+	// To create a proxy mode firewall, you must specify VpcEndpoint and
+	// NatGatewayCreateMappings , and you must not specify the top-level VpcId and
+	// SubnetMappings . Specify one subnet for each Availability Zone where you want to
+	// use the firewall.
+	VpcEndpoint *types.VpcEndpoint
+
 	// The unique identifier of the VPC where Network Firewall should create the
 	// firewall.
 	//
@@ -133,6 +206,80 @@ type CreateFirewallInput struct {
 	VpcId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateFirewallInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateFirewallRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateFirewallInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZoneChangeProtection != false {
+		s.WriteBool(schemas.CreateFirewallRequest_AvailabilityZoneChangeProtection, v.AvailabilityZoneChangeProtection)
+	}
+	if v.AvailabilityZoneMappings != nil {
+		serializeAvailabilityZoneMappings(s, schemas.CreateFirewallRequest_AvailabilityZoneMappings, v.AvailabilityZoneMappings)
+	}
+	if v.DeleteProtection != false {
+		s.WriteBool(schemas.CreateFirewallRequest_DeleteProtection, v.DeleteProtection)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateFirewallRequest_Description, *v.Description)
+	}
+	if v.EnabledAnalysisTypes != nil {
+		serializeEnabledAnalysisTypes(s, schemas.CreateFirewallRequest_EnabledAnalysisTypes, v.EnabledAnalysisTypes)
+	}
+	if v.EncryptionConfiguration != nil {
+		s.WriteStruct(schemas.CreateFirewallRequest_EncryptionConfiguration)
+		v.EncryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FirewallName != nil {
+		s.WriteString(schemas.CreateFirewallRequest_FirewallName, *v.FirewallName)
+	}
+	if v.FirewallPolicyArn != nil {
+		s.WriteString(schemas.CreateFirewallRequest_FirewallPolicyArn, *v.FirewallPolicyArn)
+	}
+	if v.FirewallPolicyChangeProtection != false {
+		s.WriteBool(schemas.CreateFirewallRequest_FirewallPolicyChangeProtection, v.FirewallPolicyChangeProtection)
+	}
+	if v.IgwFirewallConfiguration != nil {
+		s.WriteStruct(schemas.CreateFirewallRequest_IgwFirewallConfiguration)
+		v.IgwFirewallConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NatGatewayCreateMappings != nil {
+		serializeNatGatewayCreateMappingsList(s, schemas.CreateFirewallRequest_NatGatewayCreateMappings, v.NatGatewayCreateMappings)
+	}
+	if v.ProxySettings != nil {
+		s.WriteStruct(schemas.CreateFirewallRequest_ProxySettings)
+		v.ProxySettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SubnetChangeProtection != false {
+		s.WriteBool(schemas.CreateFirewallRequest_SubnetChangeProtection, v.SubnetChangeProtection)
+	}
+	if v.SubnetMappings != nil {
+		serializeSubnetMappings(s, schemas.CreateFirewallRequest_SubnetMappings, v.SubnetMappings)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateFirewallRequest_Tags, v.Tags)
+	}
+	if v.TransitGatewayId != nil {
+		s.WriteString(schemas.CreateFirewallRequest_TransitGatewayId, *v.TransitGatewayId)
+	}
+	if v.TransparentFilteringNatScope != "" {
+		s.WriteString(schemas.CreateFirewallRequest_TransparentFilteringNatScope, string(v.TransparentFilteringNatScope))
+	}
+	if v.VpcEndpoint != nil {
+		s.WriteStruct(schemas.CreateFirewallRequest_VpcEndpoint)
+		v.VpcEndpoint.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VpcId != nil {
+		s.WriteString(schemas.CreateFirewallRequest_VpcId, *v.VpcId)
+	}
 }
 
 type CreateFirewallOutput struct {
@@ -156,77 +303,61 @@ type CreateFirewallOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateFirewallOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateFirewallResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateFirewallOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Firewall != nil {
+		s.WriteStruct(schemas.CreateFirewallResponse_Firewall)
+		v.Firewall.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FirewallStatus != nil {
+		s.WriteStruct(schemas.CreateFirewallResponse_FirewallStatus)
+		v.FirewallStatus.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateFirewallOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateFirewallResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateFirewallResponse_Firewall:
+			v.Firewall = &types.Firewall{}
+			return v.Firewall.Deserialize(d)
+		case schemas.CreateFirewallResponse_FirewallStatus:
+			v.FirewallStatus = &types.FirewallStatus{}
+			return v.FirewallStatus.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateFirewallMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateFirewall, schemas.CreateFirewallRequest, schemas.CreateFirewallResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson10_serializeOpCreateFirewall{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateFirewall, schemas.CreateFirewallRequest, schemas.CreateFirewallResponse), output: &CreateFirewallOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson10_deserializeOpCreateFirewall{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateFirewall"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateFirewallValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateFirewall(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -241,22 +372,8 @@ func (c *Client) addOperationCreateFirewallMiddlewares(stack *middleware.Stack, 
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateFirewall(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateFirewall",
-	}
 }

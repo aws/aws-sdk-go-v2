@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates an IPAM resource discovery. A resource discovery is an IPAM component
@@ -55,6 +55,30 @@ type CreateIpamResourceDiscoveryInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateIpamResourceDiscoveryInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateIpamResourceDiscoveryRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateIpamResourceDiscoveryInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateIpamResourceDiscoveryRequest_ClientToken, *v.ClientToken)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateIpamResourceDiscoveryRequest_Description, *v.Description)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateIpamResourceDiscoveryRequest_DryRun, *v.DryRun)
+	}
+	if v.OperatingRegions != nil {
+		serializeAddIpamOperatingRegionSet(s, schemas.CreateIpamResourceDiscoveryRequest_OperatingRegions, v.OperatingRegions)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateIpamResourceDiscoveryRequest_TagSpecifications, v.TagSpecifications)
+	}
+}
+
 type CreateIpamResourceDiscoveryOutput struct {
 
 	// An IPAM resource discovery.
@@ -66,77 +90,50 @@ type CreateIpamResourceDiscoveryOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateIpamResourceDiscoveryOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateIpamResourceDiscoveryResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateIpamResourceDiscoveryOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IpamResourceDiscovery != nil {
+		s.WriteStruct(schemas.CreateIpamResourceDiscoveryResult_IpamResourceDiscovery)
+		v.IpamResourceDiscovery.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateIpamResourceDiscoveryOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateIpamResourceDiscoveryResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateIpamResourceDiscoveryResult_IpamResourceDiscovery:
+			v.IpamResourceDiscovery = &types.IpamResourceDiscovery{}
+			return v.IpamResourceDiscovery.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateIpamResourceDiscoveryMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateIpamResourceDiscovery, schemas.CreateIpamResourceDiscoveryRequest, schemas.CreateIpamResourceDiscoveryResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateIpamResourceDiscovery{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateIpamResourceDiscovery, schemas.CreateIpamResourceDiscoveryRequest, schemas.CreateIpamResourceDiscoveryResult), output: &CreateIpamResourceDiscoveryOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateIpamResourceDiscovery{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateIpamResourceDiscovery"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addIdempotencyToken_opCreateIpamResourceDiscoveryMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateIpamResourceDiscovery(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -149,12 +146,6 @@ func (c *Client) addOperationCreateIpamResourceDiscoveryMiddlewares(stack *middl
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -194,12 +185,4 @@ func (m *idempotencyToken_initializeOpCreateIpamResourceDiscovery) HandleInitial
 }
 func addIdempotencyToken_opCreateIpamResourceDiscoveryMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateIpamResourceDiscovery{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateIpamResourceDiscovery(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateIpamResourceDiscovery",
-	}
 }

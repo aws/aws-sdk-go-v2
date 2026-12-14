@@ -5,8 +5,9 @@ package omics
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/omics/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/omics/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
@@ -44,6 +45,21 @@ type GetReferenceMetadataInput struct {
 	ReferenceStoreId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetReferenceMetadataInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetReferenceMetadataRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetReferenceMetadataInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.GetReferenceMetadataRequest_id, *v.Id)
+	}
+	if v.ReferenceStoreId != nil {
+		s.WriteString(schemas.GetReferenceMetadataRequest_referenceStoreId, *v.ReferenceStoreId)
+	}
 }
 
 type GetReferenceMetadataOutput struct {
@@ -102,65 +118,118 @@ type GetReferenceMetadataOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetReferenceMetadataOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetReferenceMetadataResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetReferenceMetadataOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.GetReferenceMetadataResponse_arn, *v.Arn)
+	}
+	if v.CreationJobId != nil {
+		s.WriteString(schemas.GetReferenceMetadataResponse_creationJobId, *v.CreationJobId)
+	}
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.GetReferenceMetadataResponse_creationTime, *v.CreationTime)
+	}
+	if v.CreationType != "" {
+		s.WriteString(schemas.GetReferenceMetadataResponse_creationType, string(v.CreationType))
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.GetReferenceMetadataResponse_description, *v.Description)
+	}
+	if v.Files != nil {
+		s.WriteStruct(schemas.GetReferenceMetadataResponse_files)
+		v.Files.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.GetReferenceMetadataResponse_id, *v.Id)
+	}
+	if v.Md5 != nil {
+		s.WriteString(schemas.GetReferenceMetadataResponse_md5, *v.Md5)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GetReferenceMetadataResponse_name, *v.Name)
+	}
+	if v.ReferenceStoreId != nil {
+		s.WriteString(schemas.GetReferenceMetadataResponse_referenceStoreId, *v.ReferenceStoreId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GetReferenceMetadataResponse_status, string(v.Status))
+	}
+	if v.UpdateTime != nil {
+		s.WriteTime(schemas.GetReferenceMetadataResponse_updateTime, *v.UpdateTime)
+	}
+}
+func (v *GetReferenceMetadataOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetReferenceMetadataResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetReferenceMetadataResponse_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.GetReferenceMetadataResponse_arn, v.Arn)
+		case schemas.GetReferenceMetadataResponse_creationJobId:
+			v.CreationJobId = new(string)
+			return d.ReadString(schemas.GetReferenceMetadataResponse_creationJobId, v.CreationJobId)
+		case schemas.GetReferenceMetadataResponse_creationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.GetReferenceMetadataResponse_creationTime, v.CreationTime)
+		case schemas.GetReferenceMetadataResponse_creationType:
+			var ev string
+			if err := d.ReadString(schemas.GetReferenceMetadataResponse_creationType, &ev); err != nil {
+				return err
+			}
+			v.CreationType = types.ReferenceCreationType(ev)
+			return nil
+		case schemas.GetReferenceMetadataResponse_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.GetReferenceMetadataResponse_description, v.Description)
+		case schemas.GetReferenceMetadataResponse_files:
+			v.Files = &types.ReferenceFiles{}
+			return v.Files.Deserialize(d)
+		case schemas.GetReferenceMetadataResponse_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.GetReferenceMetadataResponse_id, v.Id)
+		case schemas.GetReferenceMetadataResponse_md5:
+			v.Md5 = new(string)
+			return d.ReadString(schemas.GetReferenceMetadataResponse_md5, v.Md5)
+		case schemas.GetReferenceMetadataResponse_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GetReferenceMetadataResponse_name, v.Name)
+		case schemas.GetReferenceMetadataResponse_referenceStoreId:
+			v.ReferenceStoreId = new(string)
+			return d.ReadString(schemas.GetReferenceMetadataResponse_referenceStoreId, v.ReferenceStoreId)
+		case schemas.GetReferenceMetadataResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.GetReferenceMetadataResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.ReferenceStatus(ev)
+			return nil
+		case schemas.GetReferenceMetadataResponse_updateTime:
+			v.UpdateTime = new(time.Time)
+			return d.ReadTime(schemas.GetReferenceMetadataResponse_updateTime, v.UpdateTime)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetReferenceMetadataMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetReferenceMetadata, schemas.GetReferenceMetadataRequest, schemas.GetReferenceMetadataResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetReferenceMetadata{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetReferenceMetadata, schemas.GetReferenceMetadataRequest, schemas.GetReferenceMetadataResponse), output: &GetReferenceMetadataOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetReferenceMetadata{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetReferenceMetadata"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -170,12 +239,6 @@ func (c *Client) addOperationGetReferenceMetadataMiddlewares(stack *middleware.S
 		return err
 	}
 	if err = addOpGetReferenceMetadataValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetReferenceMetadata(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -188,12 +251,6 @@ func (c *Client) addOperationGetReferenceMetadataMiddlewares(stack *middleware.S
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -227,12 +284,4 @@ func (m *endpointPrefix_opGetReferenceMetadataMiddleware) HandleFinalize(ctx con
 }
 func addEndpointPrefix_opGetReferenceMetadataMiddleware(stack *middleware.Stack) error {
 	return stack.Finalize.Insert(&endpointPrefix_opGetReferenceMetadataMiddleware{}, "ResolveEndpointV2", middleware.After)
-}
-
-func newServiceMetadataMiddleware_opGetReferenceMetadata(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetReferenceMetadata",
-	}
 }

@@ -1,0 +1,5 @@
+PATCH /profiles/__Identifier__
+
+Content-Type: application/json
+
+{"description":"__Description__","extensionDefaults":{"executionRole":"__ExecutionRole__","interfaceDefaults":{"http":{"authentication":{"none":true}}}},"name":"__Name__"}

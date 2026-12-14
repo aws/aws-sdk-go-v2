@@ -4,14 +4,11 @@ package s3
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3cust "github.com/aws/aws-sdk-go-v2/service/s3/internal/customizations"
 	"github.com/aws/aws-sdk-go-v2/service/s3/types"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -341,6 +338,35 @@ type CopyObjectInput struct {
 	// [Controlling ownership of objects and disabling ACLs]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html
 	ACL types.ObjectCannedACL
 
+	// Specifies whether you want to copy annotations from the source object or
+	// exclude them. If this header isn't specified, COPY is the default behavior.
+	//
+	// Valid Values: COPY | EXCLUDE
+	//
+	// You can specify this directive as either an HTTP header (
+	// x-amz-object-annotation-directive ) or as a query string parameter. Use the
+	// query string form when generating presigned URLs that need to control annotation
+	// copy behavior.
+	//
+	// When set to COPY , you must have s3:GetObjectAnnotation permission on the
+	// source object and s3:PutObjectAnnotation permission on the destination. Each
+	// annotation copied is billed as a separate PUT request. If annotations on the
+	// source are modified during the copy, Amazon S3 returns a retryable error.
+	//
+	// For directory buckets, annotations are not supported. Use EXCLUDE to copy
+	// objects to directory buckets without errors. If you specify COPY for a
+	// directory bucket, the request returns HTTP 501 (Not Implemented).
+	//
+	// When you copy objects using multipart upload (for example, when the Amazon Web
+	// Services CLI or Amazon Web Services SDKs use Transfer Manager for objects larger
+	// than approximately 8 MB), annotations are not copied by default. To include
+	// annotations, specify --copy-props default in the Amazon Web Services CLI or the
+	// equivalent SDK configuration. With this opt-in, the SDK reads source
+	// annotations, completes the multipart upload, and then writes each annotation to
+	// the destination. Between the upload completion and the last annotation write,
+	// the destination object exists without all its annotations.
+	AnnotationDirective types.AnnotationDirective
+
 	// Specifies whether Amazon S3 should use an S3 Bucket Key for object encryption
 	// with server-side encryption using Key Management Service (KMS) keys (SSE-KMS).
 	// If a target object uses SSE-KMS, you can enable an S3 Bucket Key for the object.
@@ -568,6 +594,24 @@ type CopyObjectInput struct {
 	// [Amazon S3 condition key examples]: https://docs.aws.amazon.com/AmazonS3/latest/dev/amazon-s3-policy-keys.html
 	MetadataDirective types.MetadataDirective
 
+	// The event hold status to apply to the object copy. Set to ON to enable or OFF
+	// to disable.
+	//
+	// This functionality is not supported for directory buckets.
+	ObjectLockEventHold types.ObjectLockEventHold
+
+	// The event hold duration in days to apply to the object copy. You cannot specify
+	// a duration in both days and years.
+	//
+	// This functionality is not supported for directory buckets.
+	ObjectLockEventHoldDurationDays *int32
+
+	// The event hold duration in years to apply to the object copy. You cannot
+	// specify a duration in both days and years.
+	//
+	// This functionality is not supported for directory buckets.
+	ObjectLockEventHoldDurationYears *int32
+
 	// Specifies whether you want to apply a legal hold to the object copy.
 	//
 	// This functionality is not supported for directory buckets.
@@ -736,10 +780,14 @@ type CopyObjectInput struct {
 	// [Amazon Web Services managed key]: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk
 	ServerSideEncryption types.ServerSideEncryption
 
-	// If the x-amz-storage-class header is not used, the copied object will be stored
-	// in the STANDARD Storage Class by default. The STANDARD storage class provides
-	// high durability and high availability. Depending on performance needs, you can
-	// specify a different Storage Class.
+	// If you don't specify a storage class, the copied object is stored in the
+	// destination bucket's default storage class, which is STANDARD unless you set a
+	// different default. The copy uses the destination bucket's default storage class
+	// and does not inherit the storage class of the source object. For more
+	// information, see [Setting the default storage class for a bucket]in the Amazon S3 User Guide. A storage class that you specify
+	// on the request takes precedence over the bucket default. The STANDARD storage
+	// class provides high durability and high availability. Depending on performance
+	// needs, you can specify a different Storage Class.
 	//
 	//   - Directory buckets - Directory buckets only support EXPRESS_ONEZONE (the S3
 	//   Express One Zone storage class) in Availability Zones and ONEZONE_IA (the S3
@@ -765,6 +813,7 @@ type CopyObjectInput struct {
 	//
 	// [Storage Classes]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
 	// [RestoreObject]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html
+	// [Setting the default storage class for a bucket]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html
 	// [Copying Objects]: https://docs.aws.amazon.com/AmazonS3/latest/dev/CopyingObjectsExamples.html
 	// [S3 Intelligent-Tiering access tier]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html#intel-tiering-tier-definition
 	StorageClass types.StorageClass
@@ -948,9 +997,6 @@ type CopyObjectOutput struct {
 }
 
 func (c *Client) addOperationCopyObjectMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
-		return err
-	}
 	err = stack.Serialize.Add(&awsRestxml_serializeOpCopyObject{}, middleware.After)
 	if err != nil {
 		return err
@@ -959,56 +1005,17 @@ func (c *Client) addOperationCopyObjectMiddlewares(stack *middleware.Stack, opti
 	if err != nil {
 		return err
 	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CopyObject"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
-	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addPutBucketContextMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
 		return err
 	}
 	if err = addIsExpressUserAgent(stack); err != nil {
@@ -1020,13 +1027,7 @@ func (c *Client) addOperationCopyObjectMiddlewares(stack *middleware.Stack, opti
 	if err = addOpCopyObjectValidationMiddleware(stack); err != nil {
 		return err
 	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCopyObject(options.Region), middleware.Before); err != nil {
-		return err
-	}
 	if err = addMetadataRetrieverMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addCopyObjectUpdateEndpoint(stack, options); err != nil {
@@ -1053,12 +1054,6 @@ func (c *Client) addOperationCopyObjectMiddlewares(stack *middleware.Stack, opti
 	if err = addSerializeImmutableHostnameBucketMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
@@ -1070,14 +1065,6 @@ func (v *CopyObjectInput) bucket() (string, bool) {
 		return "", false
 	}
 	return *v.Bucket, true
-}
-
-func newServiceMetadataMiddleware_opCopyObject(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CopyObject",
-	}
 }
 
 // getCopyObjectBucketMember returns a pointer to string denoting a provided

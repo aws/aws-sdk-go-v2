@@ -5,10 +5,10 @@ package cloudformation
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudformation/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Lists all account stack refactor operations and their statuses.
@@ -46,6 +46,24 @@ type ListStackRefactorsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListStackRefactorsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListStackRefactorsInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListStackRefactorsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExecutionStatusFilter != nil {
+		serializeStackRefactorExecutionStatusFilter(s, schemas.ListStackRefactorsInput_ExecutionStatusFilter, v.ExecutionStatusFilter)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListStackRefactorsInput_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListStackRefactorsInput_NextToken, *v.NextToken)
+	}
+}
+
 type ListStackRefactorsOutput struct {
 
 	// Provides a summary of a stack refactor, including the following:
@@ -77,74 +95,50 @@ type ListStackRefactorsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListStackRefactorsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListStackRefactorsOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListStackRefactorsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListStackRefactorsOutput_NextToken, *v.NextToken)
+	}
+	if v.StackRefactorSummaries != nil {
+		serializeStackRefactorSummaries(s, schemas.ListStackRefactorsOutput_StackRefactorSummaries, v.StackRefactorSummaries)
+	}
+}
+func (v *ListStackRefactorsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListStackRefactorsOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListStackRefactorsOutput_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListStackRefactorsOutput_NextToken, v.NextToken)
+		case schemas.ListStackRefactorsOutput_StackRefactorSummaries:
+			return deserializeStackRefactorSummaries(d, schemas.ListStackRefactorsOutput_StackRefactorSummaries, &v.StackRefactorSummaries)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListStackRefactorsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListStackRefactors, schemas.ListStackRefactorsInput, schemas.ListStackRefactorsOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpListStackRefactors{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListStackRefactors, schemas.ListStackRefactorsInput, schemas.ListStackRefactorsOutput), output: &ListStackRefactorsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpListStackRefactors{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListStackRefactors"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListStackRefactors(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -157,12 +151,6 @@ func (c *Client) addOperationListStackRefactorsMiddlewares(stack *middleware.Sta
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -267,11 +255,3 @@ type ListStackRefactorsAPIClient interface {
 }
 
 var _ ListStackRefactorsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListStackRefactors(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListStackRefactors",
-	}
-}

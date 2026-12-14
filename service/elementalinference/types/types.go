@@ -3,16 +3,476 @@
 package types
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/elementalinference/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
+	"time"
 )
+
+// The width and height of the output video. Used in SubtitlingConfig to determine
+// subtitle layout.
+type AspectRatio struct {
+
+	// The height component of the aspect ratio (for example, 9 in a 16:9 ratio).
+	//
+	// This member is required.
+	Height *int32
+
+	// The width component of the aspect ratio (for example, 16 in a 16:9 ratio).
+	//
+	// This member is required.
+	Width *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *AspectRatio) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AspectRatio)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AspectRatio) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Height != nil {
+		s.WriteInt32(schemas.AspectRatio_height, *v.Height)
+	}
+	if v.Width != nil {
+		s.WriteInt32(schemas.AspectRatio_width, *v.Width)
+	}
+}
+func (v *AspectRatio) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AspectRatio, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AspectRatio_height:
+			v.Height = new(int32)
+			return d.ReadInt32(schemas.AspectRatio_height, v.Height)
+		case schemas.AspectRatio_width:
+			v.Width = new(int32)
+			return d.ReadInt32(schemas.AspectRatio_width, v.Width)
+		}
+		return nil
+	})
+}
+
+// An Amazon Bedrock model to invoke. Elemental Inference invokes the model in
+// your account by assuming the feed's access role, so a feed that runs this
+// function must specify an accessRoleArn. The invocation is subject to your Amazon
+// Bedrock quotas and appears on your bill.
+type BedrockFunctionTarget struct {
+
+	// The Amazon Bedrock API to call. The only valid value is INVOKE_MODEL.
+	//
+	// This member is required.
+	Api BedrockApi
+
+	// The model to invoke. Specify one of the following:
+	//
+	//   - A model ID.
+	//
+	//   - An inference profile ID.
+	//
+	//   - The ARN of a custom model.
+	//
+	//   - The ARN of a provisioned model.
+	//
+	// Elemental Inference invokes the model in the Region of the feed. To use a model
+	// in other Regions, specify a cross-Region inference profile ID. A custom or
+	// provisioned model must be in the Region of the feed.
+	//
+	// The request expression must produce a request body that this model accepts, and
+	// the model must accept the kind of media that the request expression references.
+	// For example, a text-only model can't accept a request that references
+	// media.frames.
+	//
+	// This member is required.
+	Model *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *BedrockFunctionTarget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BedrockFunctionTarget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BedrockFunctionTarget) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Api != "" {
+		s.WriteString(schemas.BedrockFunctionTarget_api, string(v.Api))
+	}
+	if v.Model != nil {
+		s.WriteString(schemas.BedrockFunctionTarget_model, *v.Model)
+	}
+}
+func (v *BedrockFunctionTarget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BedrockFunctionTarget, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BedrockFunctionTarget_api:
+			var ev string
+			if err := d.ReadString(schemas.BedrockFunctionTarget_api, &ev); err != nil {
+				return err
+			}
+			v.Api = BedrockApi(ev)
+			return nil
+		case schemas.BedrockFunctionTarget_model:
+			v.Model = new(string)
+			return d.ReadString(schemas.BedrockFunctionTarget_model, v.Model)
+		}
+		return nil
+	})
+}
+
+// A question that you ask Elemental Inference, which answers by choosing one of
+// its options. You specify it in the chooseOne array of a question set.
+type ChooseOneQuestion struct {
+
+	// A name for the question. The name must be unique among all the questions in the
+	// version, across all question types. The name can be up to 64 characters. It must
+	// start with a letter or an underscore, and can contain only the letters A-Z and
+	// a-z, the digits 0-9, and underscores.
+	//
+	// This member is required.
+	Name *string
+
+	// The options that Elemental Inference chooses from. You can specify from 2 to 26
+	// options. The question counts as one item toward the limit of 100 scored items in
+	// a version, regardless of how many options it has.
+	//
+	// This member is required.
+	Options []QuestionOption
+
+	// The text of the question. The text can be up to 256 bytes, encoded in UTF-8. It
+	// can contain letters in any language, combining marks, digits, spaces, and the
+	// following characters: . , ? ! ' " ( ) - : ; / & % , plus the curly apostrophe
+	// and quotation marks (U+2019, U+201C, and U+201D).
+	//
+	// This member is required.
+	Question *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ChooseOneQuestion) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChooseOneQuestion)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChooseOneQuestion) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.ChooseOneQuestion_name, *v.Name)
+	}
+	if v.Options != nil {
+		serializeChooseOneOptionList(s, schemas.ChooseOneQuestion_options, v.Options)
+	}
+	if v.Question != nil {
+		s.WriteString(schemas.ChooseOneQuestion_question, *v.Question)
+	}
+}
+func (v *ChooseOneQuestion) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChooseOneQuestion, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChooseOneQuestion_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ChooseOneQuestion_name, v.Name)
+		case schemas.ChooseOneQuestion_options:
+			return deserializeChooseOneOptionList(d, schemas.ChooseOneQuestion_options, &v.Options)
+		case schemas.ChooseOneQuestion_question:
+			v.Question = new(string)
+			return d.ReadString(schemas.ChooseOneQuestion_question, v.Question)
+		}
+		return nil
+	})
+}
 
 // A type of OutputConfig, used when the output in a feed is for the clip feature.
 type ClippingConfig struct {
 
-	// The metadata that is the result of the clip request to Elemental Inference.
+	// A string that you want Elemental Inference to always include in the event
+	// clipping metadata for this output. The string might identify the sports event in
+	// the source media, for example.
 	CallbackMetadata *string
 
+	// The data source to map onto this clipping output. This parameter is optional.
+	// When you include this parameter, Elemental Inference reads the event data for
+	// the fixture that you specify, and includes that data in the event clipping
+	// metadata for this output.
+	//
+	// If you omit this parameter, Elemental Inference doesn't map a data source onto
+	// this output.
+	DataSourceConfiguration *DataSourceConfiguration
+
 	noSmithyDocumentSerde
+}
+
+func (v *ClippingConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClippingConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClippingConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CallbackMetadata != nil {
+		s.WriteString(schemas.ClippingConfig_callbackMetadata, *v.CallbackMetadata)
+	}
+	if v.DataSourceConfiguration != nil {
+		s.WriteStruct(schemas.ClippingConfig_dataSourceConfiguration)
+		v.DataSourceConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ClippingConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClippingConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClippingConfig_callbackMetadata:
+			v.CallbackMetadata = new(string)
+			return d.ReadString(schemas.ClippingConfig_callbackMetadata, v.CallbackMetadata)
+		case schemas.ClippingConfig_dataSourceConfiguration:
+			v.DataSourceConfiguration = &DataSourceConfiguration{}
+			return v.DataSourceConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The event clipping output on this feed that provides events for a perClip
+// trigger and media.clip for a function. Specify this structure for a perClip
+// trigger, and for a function that references media.clip on a fixedInterval
+// trigger.
+//
+// If the function output is ENABLED, the output that you name must also be
+// ENABLED.
+type ClippingSettings struct {
+
+	// The name of an ENABLED event clipping output on this feed.
+	//
+	// This member is required.
+	OutputName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ClippingSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClippingSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClippingSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OutputName != nil {
+		s.WriteString(schemas.ClippingSettings_outputName, *v.OutputName)
+	}
+}
+func (v *ClippingSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClippingSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClippingSettings_outputName:
+			v.OutputName = new(string)
+			return d.ReadString(schemas.ClippingSettings_outputName, v.OutputName)
+		}
+		return nil
+	})
+}
+
+// The perClip trigger, which runs the function each time an event clipping output
+// reports events. Events that the output reports together share one run, and
+// media.clip.events contains all of them. To choose this trigger, set perClip to
+// an empty object.
+//
+// Specify clippingSettings to name the event clipping output that reports the
+// events. You can't use this trigger with a function that references
+// media.transcript or media.contextual.
+type ClipTrigger struct {
+	noSmithyDocumentSerde
+}
+
+func (v *ClipTrigger) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClipTrigger)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClipTrigger) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *ClipTrigger) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClipTrigger, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// Contains information about one competitor in a fixture. It is used in the
+// FixtureSummary that is in the SearchFixtures response.
+type Competitor struct {
+
+	// Specifies whether this competitor is the home side in the fixture. If true,
+	// this competitor is the home side. If false, this competitor is the away side.
+	IsHome *bool
+
+	// The name of the competitor, as provided by the data source.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *Competitor) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Competitor)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Competitor) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IsHome != nil {
+		s.WriteBool(schemas.Competitor_isHome, *v.IsHome)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.Competitor_name, *v.Name)
+	}
+}
+func (v *Competitor) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Competitor, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Competitor_isHome:
+			v.IsHome = new(bool)
+			return d.ReadBool(schemas.Competitor_isHome, v.IsHome)
+		case schemas.Competitor_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Competitor_name, v.Name)
+		}
+		return nil
+	})
+}
+
+// The output configuration settings for the contextual metadata feature. Use this
+// structure when the feed output generates metadata that describes the media
+// content.
+type ContextualMetadataConfig struct {
+
+	// The question sets that you ask Elemental Inference about each shot, each scene,
+	// or both, in this output.
+	//
+	// If you specify customQuestions, you must also set extendedAnalysis to DISABLED.
+	// If you omit extendedAnalysis, it defaults to ENABLED, and the request fails.
+	//
+	// While a feed references a version of a question set, you can't delete that
+	// version or the question set.
+	CustomQuestions *CustomQuestionsConfig
+
+	// Specifies whether Elemental Inference generates extended analysis of the media
+	// content for this output. Extended analysis identifies the people, environments,
+	// brands, and on-screen text in the media content. This setting is independent of
+	// summaryGeneration .
+	//
+	// Valid values:
+	//
+	//   - ENABLED (default) – Elemental Inference populates the people, environments,
+	//   brands, and on-screen text fields.
+	//
+	//   - DISABLED – Elemental Inference doesn't populate the people, environments,
+	//   brands, and on-screen text fields.
+	//
+	// If you specify customQuestions , you must set this property to DISABLED.
+	ExtendedAnalysis ExtendedAnalysisMode
+
+	// Specifies whether Elemental Inference generates a descriptive summary of the
+	// media content for this output, along with the objects and actions that it
+	// detects. This setting is independent of extendedAnalysis .
+	//
+	// Valid values:
+	//
+	//   - ENABLED (default) – Elemental Inference populates the summary, objects, and
+	//   actions fields, along with the IAB taxonomy and GARM suitability
+	//   classifications.
+	//
+	//   - DISABLED – Elemental Inference doesn't populate the summary, objects, and
+	//   actions fields.
+	SummaryGeneration SummaryGenerationMode
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContextualMetadataConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContextualMetadataConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContextualMetadataConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomQuestions != nil {
+		s.WriteStruct(schemas.ContextualMetadataConfig_customQuestions)
+		v.CustomQuestions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ExtendedAnalysis != "" {
+		s.WriteString(schemas.ContextualMetadataConfig_extendedAnalysis, string(v.ExtendedAnalysis))
+	}
+	if v.SummaryGeneration != "" {
+		s.WriteString(schemas.ContextualMetadataConfig_summaryGeneration, string(v.SummaryGeneration))
+	}
+}
+func (v *ContextualMetadataConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContextualMetadataConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContextualMetadataConfig_customQuestions:
+			v.CustomQuestions = &CustomQuestionsConfig{}
+			return v.CustomQuestions.Deserialize(d)
+		case schemas.ContextualMetadataConfig_extendedAnalysis:
+			var ev string
+			if err := d.ReadString(schemas.ContextualMetadataConfig_extendedAnalysis, &ev); err != nil {
+				return err
+			}
+			v.ExtendedAnalysis = ExtendedAnalysisMode(ev)
+			return nil
+		case schemas.ContextualMetadataConfig_summaryGeneration:
+			var ev string
+			if err := d.ReadString(schemas.ContextualMetadataConfig_summaryGeneration, &ev); err != nil {
+				return err
+			}
+			v.SummaryGeneration = SummaryGenerationMode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The contextual metadata output on this feed that provides scenes for a perScene
+// trigger and media.contextual for a function. Specify this structure for a
+// perScene trigger, and for a function that references media.contextual on a
+// perShot trigger.
+//
+// If the function output is ENABLED, the output that you name must also be
+// ENABLED.
+type ContextualMetadataSettings struct {
+
+	// The name of an ENABLED contextual metadata output on this feed.
+	//
+	// This member is required.
+	OutputName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContextualMetadataSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContextualMetadataSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContextualMetadataSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OutputName != nil {
+		s.WriteString(schemas.ContextualMetadataSettings_outputName, *v.OutputName)
+	}
+}
+func (v *ContextualMetadataSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContextualMetadataSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContextualMetadataSettings_outputName:
+			v.OutputName = new(string)
+			return d.ReadString(schemas.ContextualMetadataSettings_outputName, v.OutputName)
+		}
+		return nil
+	})
 }
 
 // Contains configuration information about one output in a feed. It is used in
@@ -24,10 +484,10 @@ type CreateOutput struct {
 	// This member is required.
 	Name *string
 
-	// A typed property for an output in a feed. It is used in the CreateFeed and
-	// AssociateFeed actions. It identifies the action for Elemental Inference to
-	// perform. It also provides a repository for the results of that action. For
-	// example, CroppingConfig output will contain the metadata for the crop feature.
+	// A typed property for an output in a feed. It identifies the action for
+	// Elemental Inference to perform. It also provides a repository for the results of
+	// that action. For example, CroppingConfig output will contain the metadata for
+	// the crop feature.
 	//
 	// This member is required.
 	OutputConfig OutputConfig
@@ -43,9 +503,251 @@ type CreateOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.CreateOutput_description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateOutput_name, *v.Name)
+	}
+	if v.OutputConfig != nil {
+		serializeOutputConfig(s, schemas.CreateOutput_outputConfig, v.OutputConfig)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CreateOutput_status, string(v.Status))
+	}
+}
+func (v *CreateOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateOutput_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.CreateOutput_description, v.Description)
+		case schemas.CreateOutput_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CreateOutput_name, v.Name)
+		case schemas.CreateOutput_outputConfig:
+			return deserializeOutputConfig(d, schemas.CreateOutput_outputConfig, &v.OutputConfig)
+		case schemas.CreateOutput_status:
+			var ev string
+			if err := d.ReadString(schemas.CreateOutput_status, &ev); err != nil {
+				return err
+			}
+			v.Status = OutputStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A type of OutputConfig, used when the output in a feed is for the crop feature.
 type CroppingConfig struct {
+
+	// An array of template groups for the crop output. Each template group provides
+	// the graphics-compositing templates that Elemental Inference applies to the
+	// cropped video. You can specify from 1 to 4 template groups.
+	TemplateGroups []TemplateGroup
+
 	noSmithyDocumentSerde
+}
+
+func (v *CroppingConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CroppingConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CroppingConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TemplateGroups != nil {
+		serializeTemplateGroupList(s, schemas.CroppingConfig_templateGroups, v.TemplateGroups)
+	}
+}
+func (v *CroppingConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CroppingConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CroppingConfig_templateGroups:
+			return deserializeTemplateGroupList(d, schemas.CroppingConfig_templateGroups, &v.TemplateGroups)
+		}
+		return nil
+	})
+}
+
+// The question sets that you ask Elemental Inference about the media in a
+// contextual metadata output. You must specify at least one of shot or scene. They
+// can reference the same version of the same question set.
+type CustomQuestionsConfig struct {
+
+	// The version of a question set to ask Elemental Inference about each scene.
+	Scene *QuestionSetReference
+
+	// The version of a question set to ask Elemental Inference about each shot.
+	Shot *QuestionSetReference
+
+	noSmithyDocumentSerde
+}
+
+func (v *CustomQuestionsConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CustomQuestionsConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CustomQuestionsConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Scene != nil {
+		s.WriteStruct(schemas.CustomQuestionsConfig_scene)
+		v.Scene.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Shot != nil {
+		s.WriteStruct(schemas.CustomQuestionsConfig_shot)
+		v.Shot.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CustomQuestionsConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CustomQuestionsConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CustomQuestionsConfig_scene:
+			v.Scene = &QuestionSetReference{}
+			return v.Scene.Deserialize(d)
+		case schemas.CustomQuestionsConfig_shot:
+			v.Shot = &QuestionSetReference{}
+			return v.Shot.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Contains the data source configuration for a clipping output. It identifies the
+// fixture whose event data Elemental Inference maps onto the clipping metadata. It
+// is used in the dataSourceConfiguration property of a ClippingConfig.
+type DataSourceConfiguration struct {
+
+	// The ID of the fixture whose event data you want Elemental Inference to map onto
+	// this clipping output. The fixture should be the sports event in the source media
+	// that the feed is processing.
+	//
+	// To obtain this ID, use the SearchFixtures operation to find the fixture, then
+	// use the fixtureId from the matching FixtureSummary.
+	//
+	// This member is required.
+	FixtureId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DataSourceConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataSourceConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataSourceConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FixtureId != nil {
+		s.WriteString(schemas.DataSourceConfiguration_fixtureId, *v.FixtureId)
+	}
+}
+func (v *DataSourceConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataSourceConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataSourceConfiguration_fixtureId:
+			v.FixtureId = new(string)
+			return d.ReadString(schemas.DataSourceConfiguration_fixtureId, v.FixtureId)
+		}
+		return nil
+	})
+}
+
+// Contains summary information about a dictionary. Used in the ListDictionaries
+// response.
+type DictionarySummary struct {
+
+	// The ARN of the dictionary.
+	//
+	// This member is required.
+	Arn *string
+
+	// The ID of the dictionary.
+	//
+	// This member is required.
+	Id *string
+
+	// The language of the dictionary.
+	//
+	// This member is required.
+	Language DictionaryLanguage
+
+	// The name of the dictionary.
+	//
+	// This member is required.
+	Name *string
+
+	// The status of the dictionary.
+	//
+	// This member is required.
+	Status DictionaryStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *DictionarySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DictionarySummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DictionarySummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.DictionarySummary_arn, *v.Arn)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.DictionarySummary_id, *v.Id)
+	}
+	if v.Language != "" {
+		s.WriteString(schemas.DictionarySummary_language, string(v.Language))
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.DictionarySummary_name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.DictionarySummary_status, string(v.Status))
+	}
+}
+func (v *DictionarySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DictionarySummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DictionarySummary_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.DictionarySummary_arn, v.Arn)
+		case schemas.DictionarySummary_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.DictionarySummary_id, v.Id)
+		case schemas.DictionarySummary_language:
+			var ev string
+			if err := d.ReadString(schemas.DictionarySummary_language, &ev); err != nil {
+				return err
+			}
+			v.Language = DictionaryLanguage(ev)
+			return nil
+		case schemas.DictionarySummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.DictionarySummary_name, v.Name)
+		case schemas.DictionarySummary_status:
+			var ev string
+			if err := d.ReadString(schemas.DictionarySummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = DictionaryStatus(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Contains information about the resource that is associated with a feed. It is
@@ -60,8 +762,30 @@ type FeedAssociation struct {
 	noSmithyDocumentSerde
 }
 
+func (v *FeedAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FeedAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FeedAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociatedResourceName != nil {
+		s.WriteString(schemas.FeedAssociation_associatedResourceName, *v.AssociatedResourceName)
+	}
+}
+func (v *FeedAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FeedAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FeedAssociation_associatedResourceName:
+			v.AssociatedResourceName = new(string)
+			return d.ReadString(schemas.FeedAssociation_associatedResourceName, v.AssociatedResourceName)
+		}
+		return nil
+	})
+}
+
 // Contains configuration information about a feed. It is used in the ListFeeds
-// action.
+// response.
 type FeedSummary struct {
 
 	// The ARN of the feed.
@@ -90,19 +814,644 @@ type FeedSummary struct {
 	noSmithyDocumentSerde
 }
 
-// Contains configuration information about one output in a feed. It is used in
-// the GetFeed action.
-type GetOutput struct {
+func (v *FeedSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FeedSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
 
-	// The ARN of the output.
+func (v *FeedSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.FeedSummary_arn, *v.Arn)
+	}
+	if v.Association != nil {
+		s.WriteStruct(schemas.FeedSummary_association)
+		v.Association.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.FeedSummary_id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.FeedSummary_name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.FeedSummary_status, string(v.Status))
+	}
+}
+func (v *FeedSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FeedSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FeedSummary_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.FeedSummary_arn, v.Arn)
+		case schemas.FeedSummary_association:
+			v.Association = &FeedAssociation{}
+			return v.Association.Deserialize(d)
+		case schemas.FeedSummary_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.FeedSummary_id, v.Id)
+		case schemas.FeedSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.FeedSummary_name, v.Name)
+		case schemas.FeedSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.FeedSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = FeedStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The settings of the fixedInterval trigger, which runs the function once for
+// every intervalSeconds of content. A function that references media.transcript
+// must use this trigger. You can't use this trigger with a function that
+// references media.contextual.
+//
+// If the function references media.transcript, specify subtitlingSettings. If the
+// function references media.clip, specify clippingSettings. Each run then receives
+// the events that the event clipping output reported during the interval, in
+// media.clip.events.
+type FixedIntervalTrigger struct {
+
+	// The amount of content, in seconds, between runs of the function. Valid range: 1
+	// to 60. For a function with eventBridgeDelivery set to ENABLED, the minimum is 4.
+	//
+	// This member is required.
+	IntervalSeconds *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *FixedIntervalTrigger) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FixedIntervalTrigger)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FixedIntervalTrigger) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IntervalSeconds != nil {
+		s.WriteInt32(schemas.FixedIntervalTrigger_intervalSeconds, *v.IntervalSeconds)
+	}
+}
+func (v *FixedIntervalTrigger) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FixedIntervalTrigger, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FixedIntervalTrigger_intervalSeconds:
+			v.IntervalSeconds = new(int32)
+			return d.ReadInt32(schemas.FixedIntervalTrigger_intervalSeconds, v.IntervalSeconds)
+		}
+		return nil
+	})
+}
+
+// Sets the time at which a schedule action runs once. This is a type of
+// ScheduleActionStartConfiguration.
+type FixedModeScheduleActionStartSettings struct {
+
+	// The UTC time at which the action runs. Specify the time in whole seconds. For
+	// the range of times that you can specify, see the AWS Elemental Inference User
+	// Guide.
+	//
+	// This time is approximate. The change can take a few minutes to take effect on
+	// the media that the feed is processing.
+	//
+	// This member is required.
+	ScheduledAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *FixedModeScheduleActionStartSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FixedModeScheduleActionStartSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FixedModeScheduleActionStartSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ScheduledAt != nil {
+		s.WriteTime(schemas.FixedModeScheduleActionStartSettings_scheduledAt, *v.ScheduledAt)
+	}
+}
+func (v *FixedModeScheduleActionStartSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FixedModeScheduleActionStartSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FixedModeScheduleActionStartSettings_scheduledAt:
+			v.ScheduledAt = new(time.Time)
+			return d.ReadTime(schemas.FixedModeScheduleActionStartSettings_scheduledAt, v.ScheduledAt)
+		}
+		return nil
+	})
+}
+
+// Contains information about one fixture. It is used in the SearchFixtures
+// response.
+//
+// Elemental Inference relays the information in this structure from the data
+// source, so that you can identify the fixture that matches your source media.
+type FixtureSummary struct {
+
+	// An array of the competitors (the teams or individuals) in the fixture.
+	//
+	// This member is required.
+	Competitors []Competitor
+
+	// The ID of the fixture. Specify this ID in the clipping output of a feed, to
+	// identify the fixture whose event data you want Elemental Inference to map onto
+	// the clipping metadata.
+	//
+	// This member is required.
+	FixtureId *string
+
+	// The name of the fixture, as provided by the data source. For example, the names
+	// of the two competing teams.
 	//
 	// This member is required.
 	Name *string
 
-	// A typed property for an output in a feed. It is used in the GetFeed action. It
-	// identifies the action for Elemental Inference to perform. It also provides a
-	// repository for the results of that action. For example, CroppingConfig output
-	// will contain the metadata for the crop feature.
+	// The status of the fixture in its lifecycle, as provided by the data source. For
+	// example, Scheduled or Completed.
+	//
+	// This member is required.
+	Status *string
+
+	// The group that the fixture belongs to, such as the competition, league, or
+	// tournament. The data source doesn't provide this information for every fixture.
+	FixtureGroup *string
+
+	// The scheduled start time of the fixture, as provided by the data source. The
+	// actual start time might differ.
+	ScheduledStart *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *FixtureSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FixtureSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FixtureSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Competitors != nil {
+		serializeCompetitorList(s, schemas.FixtureSummary_competitors, v.Competitors)
+	}
+	if v.FixtureGroup != nil {
+		s.WriteString(schemas.FixtureSummary_fixtureGroup, *v.FixtureGroup)
+	}
+	if v.FixtureId != nil {
+		s.WriteString(schemas.FixtureSummary_fixtureId, *v.FixtureId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.FixtureSummary_name, *v.Name)
+	}
+	if v.ScheduledStart != nil {
+		s.WriteTime(schemas.FixtureSummary_scheduledStart, *v.ScheduledStart)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.FixtureSummary_status, *v.Status)
+	}
+}
+func (v *FixtureSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FixtureSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FixtureSummary_competitors:
+			return deserializeCompetitorList(d, schemas.FixtureSummary_competitors, &v.Competitors)
+		case schemas.FixtureSummary_fixtureGroup:
+			v.FixtureGroup = new(string)
+			return d.ReadString(schemas.FixtureSummary_fixtureGroup, v.FixtureGroup)
+		case schemas.FixtureSummary_fixtureId:
+			v.FixtureId = new(string)
+			return d.ReadString(schemas.FixtureSummary_fixtureId, v.FixtureId)
+		case schemas.FixtureSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.FixtureSummary_name, v.Name)
+		case schemas.FixtureSummary_scheduledStart:
+			v.ScheduledStart = new(time.Time)
+			return d.ReadTime(schemas.FixtureSummary_scheduledStart, v.ScheduledStart)
+		case schemas.FixtureSummary_status:
+			v.Status = new(string)
+			return d.ReadString(schemas.FixtureSummary_status, v.Status)
+		}
+		return nil
+	})
+}
+
+// Specifies how Elemental Inference chooses frames from the media of each run,
+// and how many frames it chooses. The media of a run is the interval, shot, scene,
+// or clips that the run covers.
+type FrameSamplingStrategy struct {
+
+	// Which frames of the window to send: FIRST (the first frames), UNIFORM (frames
+	// spread evenly across the window), or LAST (the last frames).
+	//
+	// This member is required.
+	Mode FrameSamplingMode
+
+	// The number of frames to send on each run. Valid range: 1 to 64. The default is
+	// 1. Each frame adds to the size of the model request and to what the model
+	// charges for it.
+	Count *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *FrameSamplingStrategy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FrameSamplingStrategy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FrameSamplingStrategy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Count != nil {
+		s.WriteInt32(schemas.FrameSamplingStrategy_count, *v.Count)
+	}
+	if v.Mode != "" {
+		s.WriteString(schemas.FrameSamplingStrategy_mode, string(v.Mode))
+	}
+}
+func (v *FrameSamplingStrategy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FrameSamplingStrategy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FrameSamplingStrategy_count:
+			v.Count = new(int32)
+			return d.ReadInt32(schemas.FrameSamplingStrategy_count, v.Count)
+		case schemas.FrameSamplingStrategy_mode:
+			var ev string
+			if err := d.ReadString(schemas.FrameSamplingStrategy_mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = FrameSamplingMode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The frames that a function receives in media.frames on each run: which frames,
+// how many, and at what size. Elemental Inference applies these settings only to a
+// function that references media.frames.
+//
+// When you add or change the function output, Elemental Inference estimates the
+// size of the frames and rejects settings whose frames won't fit in one model
+// request. To send more frames in each request, specify a smaller frameSize.
+type FrameSettings struct {
+
+	// The method for choosing which frames to send.
+	//
+	// This member is required.
+	FrameSampling *FrameSamplingStrategy
+
+	// The size to resize each frame to. If you omit this structure, frames keep their
+	// source size. Smaller frames reduce the size of the model request.
+	FrameSize *FrameSize
+
+	noSmithyDocumentSerde
+}
+
+func (v *FrameSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FrameSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FrameSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FrameSampling != nil {
+		s.WriteStruct(schemas.FrameSettings_frameSampling)
+		v.FrameSampling.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FrameSize != nil {
+		s.WriteStruct(schemas.FrameSettings_frameSize)
+		v.FrameSize.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *FrameSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FrameSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FrameSettings_frameSampling:
+			v.FrameSampling = &FrameSamplingStrategy{}
+			return v.FrameSampling.Deserialize(d)
+		case schemas.FrameSettings_frameSize:
+			v.FrameSize = &FrameSize{}
+			return v.FrameSize.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The dimensions, in pixels, of each frame that a function sends. Elemental
+// Inference resizes each frame to exactly this width and height.
+type FrameSize struct {
+
+	// The height of each frame, in pixels. Valid range: 1 to 720.
+	//
+	// This member is required.
+	HeightPixels *int32
+
+	// The width of each frame, in pixels. Valid range: 1 to 1280.
+	//
+	// This member is required.
+	WidthPixels *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *FrameSize) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FrameSize)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FrameSize) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HeightPixels != nil {
+		s.WriteInt32(schemas.FrameSize_heightPixels, *v.HeightPixels)
+	}
+	if v.WidthPixels != nil {
+		s.WriteInt32(schemas.FrameSize_widthPixels, *v.WidthPixels)
+	}
+}
+func (v *FrameSize) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FrameSize, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FrameSize_heightPixels:
+			v.HeightPixels = new(int32)
+			return d.ReadInt32(schemas.FrameSize_heightPixels, v.HeightPixels)
+		case schemas.FrameSize_widthPixels:
+			v.WidthPixels = new(int32)
+			return d.ReadInt32(schemas.FrameSize_widthPixels, v.WidthPixels)
+		}
+		return nil
+	})
+}
+
+// The output configuration settings for a function. Use this structure to run a
+// function on this feed. The name of the output is the name that you pass to
+// GetMetadata to read the results.
+//
+// Include the settings that the function's media context and trigger require.
+// Elemental Inference ignores settings that neither uses. It also rejects settings
+// whose frames are estimated to exceed the size of a single model request.
+//
+// A feed that has an enabled function output must also have an enabled cropping,
+// clipping, subtitling, or contextual metadata output. A feed that runs a function
+// with a Bedrock target must specify an accessRoleArn.
+type FunctionConfig struct {
+
+	// The ARN of the function to run. The function must exist in the same account and
+	// the same Region as the feed.
+	//
+	// This member is required.
+	FunctionArn *string
+
+	// Determines when the function runs.
+	//
+	// This member is required.
+	Trigger Trigger
+
+	// The event clipping output on this feed to read clips from. Required for a
+	// perClip trigger, and for a function that references media.clip.
+	ClippingSettings *ClippingSettings
+
+	// The contextual metadata output on this feed to read scenes and classifications
+	// from. Required for a perScene trigger, and for a function that references
+	// media.contextual on a perShot trigger.
+	ContextualMetadataSettings *ContextualMetadataSettings
+
+	// The frames to send on each run: how many, which ones, and at what size. Applies
+	// to a function that references media.frames. If you omit this structure,
+	// Elemental Inference sends the first frame of the window, at its source size.
+	FrameSettings *FrameSettings
+
+	// The smart subtitles output on this feed to read the transcript from. Required
+	// for a function that references media.transcript.
+	SubtitlingSettings *SubtitlingSettings
+
+	noSmithyDocumentSerde
+}
+
+func (v *FunctionConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FunctionConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FunctionConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClippingSettings != nil {
+		s.WriteStruct(schemas.FunctionConfig_clippingSettings)
+		v.ClippingSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ContextualMetadataSettings != nil {
+		s.WriteStruct(schemas.FunctionConfig_contextualMetadataSettings)
+		v.ContextualMetadataSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FrameSettings != nil {
+		s.WriteStruct(schemas.FunctionConfig_frameSettings)
+		v.FrameSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FunctionArn != nil {
+		s.WriteString(schemas.FunctionConfig_functionArn, *v.FunctionArn)
+	}
+	if v.SubtitlingSettings != nil {
+		s.WriteStruct(schemas.FunctionConfig_subtitlingSettings)
+		v.SubtitlingSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Trigger != nil {
+		serializeTrigger(s, schemas.FunctionConfig_trigger, v.Trigger)
+	}
+}
+func (v *FunctionConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FunctionConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FunctionConfig_clippingSettings:
+			v.ClippingSettings = &ClippingSettings{}
+			return v.ClippingSettings.Deserialize(d)
+		case schemas.FunctionConfig_contextualMetadataSettings:
+			v.ContextualMetadataSettings = &ContextualMetadataSettings{}
+			return v.ContextualMetadataSettings.Deserialize(d)
+		case schemas.FunctionConfig_frameSettings:
+			v.FrameSettings = &FrameSettings{}
+			return v.FrameSettings.Deserialize(d)
+		case schemas.FunctionConfig_functionArn:
+			v.FunctionArn = new(string)
+			return d.ReadString(schemas.FunctionConfig_functionArn, v.FunctionArn)
+		case schemas.FunctionConfig_subtitlingSettings:
+			v.SubtitlingSettings = &SubtitlingSettings{}
+			return v.SubtitlingSettings.Deserialize(d)
+		case schemas.FunctionConfig_trigger:
+			return deserializeTrigger(d, schemas.FunctionConfig_trigger, &v.Trigger)
+		}
+		return nil
+	})
+}
+
+// Contains identifying and configuration details for a function, including its
+// name, target, status, and derived media context.
+type FunctionSummary struct {
+
+	// The ARN of the function.
+	//
+	// This member is required.
+	Arn *string
+
+	// The ID of the function.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the function.
+	//
+	// This member is required.
+	Name *string
+
+	// The status of the function.
+	//
+	// This member is required.
+	Status FunctionStatus
+
+	// The kinds of media context that this function uses. Elemental Inference derives
+	// this field from the media paths that the request expression references; you
+	// can't set it. An empty list means that the expression references no media, so
+	// Elemental Inference supplies none at run time.
+	ContextTypes []ContextType
+
+	// The description of the function.
+	Description *string
+
+	// The destination for the request that the function builds.
+	Target FunctionTarget
+
+	noSmithyDocumentSerde
+}
+
+func (v *FunctionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FunctionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FunctionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.FunctionSummary_arn, *v.Arn)
+	}
+	if v.ContextTypes != nil {
+		serializeContextTypeList(s, schemas.FunctionSummary_contextTypes, v.ContextTypes)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.FunctionSummary_description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.FunctionSummary_id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.FunctionSummary_name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.FunctionSummary_status, string(v.Status))
+	}
+	if v.Target != nil {
+		serializeFunctionTarget(s, schemas.FunctionSummary_target, v.Target)
+	}
+}
+func (v *FunctionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FunctionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FunctionSummary_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.FunctionSummary_arn, v.Arn)
+		case schemas.FunctionSummary_contextTypes:
+			return deserializeContextTypeList(d, schemas.FunctionSummary_contextTypes, &v.ContextTypes)
+		case schemas.FunctionSummary_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.FunctionSummary_description, v.Description)
+		case schemas.FunctionSummary_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.FunctionSummary_id, v.Id)
+		case schemas.FunctionSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.FunctionSummary_name, v.Name)
+		case schemas.FunctionSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.FunctionSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = FunctionStatus(ev)
+			return nil
+		case schemas.FunctionSummary_target:
+			return deserializeFunctionTarget(d, schemas.FunctionSummary_target, &v.Target)
+		}
+		return nil
+	})
+}
+
+// The destination for the request that a function builds. Specify exactly one
+// member.
+//
+// The following types satisfy this interface:
+//
+//	FunctionTargetMemberBedrock
+//	FunctionTargetMemberPassthrough
+type FunctionTarget interface {
+	isFunctionTarget()
+}
+
+// Send the request to an Amazon Bedrock model.
+type FunctionTargetMemberBedrock struct {
+	Value BedrockFunctionTarget
+
+	noSmithyDocumentSerde
+}
+
+func (*FunctionTargetMemberBedrock) isFunctionTarget() {}
+func (v *FunctionTargetMemberBedrock) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FunctionTarget_bedrock)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FunctionTargetMemberBedrock) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Send the request nowhere. Use this target to reshape the metadata that
+// Elemental Inference already produces, with no model invocation and no model
+// charges.
+type FunctionTargetMemberPassthrough struct {
+	Value PassthroughFunctionTarget
+
+	noSmithyDocumentSerde
+}
+
+func (*FunctionTargetMemberPassthrough) isFunctionTarget() {}
+func (v *FunctionTargetMemberPassthrough) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FunctionTarget_passthrough)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FunctionTargetMemberPassthrough) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Contains configuration information about one output in a feed. It is used in
+// the GetFeed response.
+type GetOutput struct {
+
+	// The name of the output.
+	//
+	// This member is required.
+	Name *string
+
+	// A typed property for an output in a feed. It identifies the action for
+	// Elemental Inference to perform. It also provides a repository for the results of
+	// that action. For example, CroppingConfig output will contain the metadata for
+	// the crop feature.
 	//
 	// This member is required.
 	OutputConfig OutputConfig
@@ -115,13 +1464,63 @@ type GetOutput struct {
 	// The description of the output.
 	Description *string
 
-	// True means that the output was originally created in the feed by the
-	// AssociateFeed operation. False means it was created using CreateFeed or
-	// UpdateFeed. You will need this value if you use the UpdateFeed operation to
-	// modify the list of outputs in the feed.
+	// True means that the output was originally created in the feed using
+	// AssociateFeed. False means it was created using CreateFeed or UpdateFeed.
+	//
+	// You will need this value if you use UpdateFeed to modify the list of outputs in
+	// the feed.
 	FromAssociation *bool
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.GetOutput_description, *v.Description)
+	}
+	if v.FromAssociation != nil {
+		s.WriteBool(schemas.GetOutput_fromAssociation, *v.FromAssociation)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GetOutput_name, *v.Name)
+	}
+	if v.OutputConfig != nil {
+		serializeOutputConfig(s, schemas.GetOutput_outputConfig, v.OutputConfig)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GetOutput_status, string(v.Status))
+	}
+}
+func (v *GetOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetOutput_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.GetOutput_description, v.Description)
+		case schemas.GetOutput_fromAssociation:
+			v.FromAssociation = new(bool)
+			return d.ReadBool(schemas.GetOutput_fromAssociation, v.FromAssociation)
+		case schemas.GetOutput_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GetOutput_name, v.Name)
+		case schemas.GetOutput_outputConfig:
+			return deserializeOutputConfig(d, schemas.GetOutput_outputConfig, &v.OutputConfig)
+		case schemas.GetOutput_status:
+			var ev string
+			if err := d.ReadString(schemas.GetOutput_status, &ev); err != nil {
+				return err
+			}
+			v.Status = OutputStatus(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Contains one typed output. It is used in the CreateOutput, GetOutput, and
@@ -130,7 +1529,10 @@ type GetOutput struct {
 // The following types satisfy this interface:
 //
 //	OutputConfigMemberClipping
+//	OutputConfigMemberContextualMetadata
 //	OutputConfigMemberCropping
+//	OutputConfigMemberFunction
+//	OutputConfigMemberSubtitling
 type OutputConfig interface {
 	isOutputConfig()
 }
@@ -143,6 +1545,31 @@ type OutputConfigMemberClipping struct {
 }
 
 func (*OutputConfigMemberClipping) isOutputConfig() {}
+func (v *OutputConfigMemberClipping) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OutputConfig_clipping)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *OutputConfigMemberClipping) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The output config type that applies to the contextual metadata feature.
+type OutputConfigMemberContextualMetadata struct {
+	Value ContextualMetadataConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*OutputConfigMemberContextualMetadata) isOutputConfig() {}
+func (v *OutputConfigMemberContextualMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OutputConfig_contextualMetadata)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *OutputConfigMemberContextualMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The output config type that applies to the cropping feature.
 type OutputConfigMemberCropping struct {
@@ -152,20 +1579,1020 @@ type OutputConfigMemberCropping struct {
 }
 
 func (*OutputConfigMemberCropping) isOutputConfig() {}
+func (v *OutputConfigMemberCropping) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OutputConfig_cropping)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *OutputConfigMemberCropping) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The output config type that applies to a function.
+type OutputConfigMemberFunction struct {
+	Value FunctionConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*OutputConfigMemberFunction) isOutputConfig() {}
+func (v *OutputConfigMemberFunction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OutputConfig_function)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *OutputConfigMemberFunction) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The output config type that applies to the smart subtitling feature.
+type OutputConfigMemberSubtitling struct {
+	Value SubtitlingConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*OutputConfigMemberSubtitling) isOutputConfig() {}
+func (v *OutputConfigMemberSubtitling) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OutputConfig_subtitling)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *OutputConfigMemberSubtitling) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A target that invokes nothing. Elemental Inference evaluates your request
+// expression, then evaluates your response expression against that result. If the
+// function has no response expression, Elemental Inference stores the result of
+// the request expression.
+//
+// A passthrough function can't reference media.frames. It also needs no access
+// role on the feed.
+type PassthroughFunctionTarget struct {
+	noSmithyDocumentSerde
+}
+
+func (v *PassthroughFunctionTarget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PassthroughFunctionTarget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PassthroughFunctionTarget) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *PassthroughFunctionTarget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PassthroughFunctionTarget, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// An option in a yesNoPerOption question or a chooseOne question.
+type QuestionOption struct {
+
+	// A name for the option. The name must be unique among the options of the
+	// question. The name can be up to 64 characters. It must start with a letter or an
+	// underscore, and can contain only the letters A-Z and a-z, the digits 0-9, and
+	// underscores.
+	//
+	// This member is required.
+	Name *string
+
+	// The text of the option. The text must be unique among the options of the
+	// question, ignoring case. The text can be up to 16 bytes, encoded in UTF-8. It
+	// can contain the same characters as the text of a question.
+	//
+	// This member is required.
+	Text *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *QuestionOption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QuestionOption)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QuestionOption) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.QuestionOption_name, *v.Name)
+	}
+	if v.Text != nil {
+		s.WriteString(schemas.QuestionOption_text, *v.Text)
+	}
+}
+func (v *QuestionOption) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QuestionOption, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QuestionOption_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.QuestionOption_name, v.Name)
+		case schemas.QuestionOption_text:
+			v.Text = new(string)
+			return d.ReadString(schemas.QuestionOption_text, v.Text)
+		}
+		return nil
+	})
+}
+
+// Identifies one version of a question set. You specify it in
+// CustomQuestionsConfig.
+type QuestionSetReference struct {
+
+	// The ID of the question set. The question set must be in your account.
+	//
+	// This member is required.
+	QuestionSetId *string
+
+	// The version of the question set: DRAFT or the number of a published version.
+	// The version must exist.
+	//
+	// If you specify DRAFT, the output uses the current DRAFT questions and picks up
+	// changes that you make later by using UpdateQuestionSet. To keep the questions
+	// for the output fixed, specify a published version.
+	//
+	// This member is required.
+	Version *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *QuestionSetReference) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QuestionSetReference)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QuestionSetReference) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.QuestionSetId != nil {
+		s.WriteString(schemas.QuestionSetReference_questionSetId, *v.QuestionSetId)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.QuestionSetReference_version, *v.Version)
+	}
+}
+func (v *QuestionSetReference) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QuestionSetReference, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QuestionSetReference_questionSetId:
+			v.QuestionSetId = new(string)
+			return d.ReadString(schemas.QuestionSetReference_questionSetId, v.QuestionSetId)
+		case schemas.QuestionSetReference_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.QuestionSetReference_version, v.Version)
+		}
+		return nil
+	})
+}
+
+// Contains summary information about a question set. Used in the ListQuestionSets
+// response.
+type QuestionSetSummary struct {
+
+	// The ARN of the question set.
+	//
+	// This member is required.
+	Arn *string
+
+	// The ID of the question set.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the question set.
+	//
+	// This member is required.
+	Name *string
+
+	// The number of the highest version that you have published for this question
+	// set, even if you have since deleted that version. Elemental Inference doesn't
+	// return this property if you haven't published a version.
+	LatestVersion *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *QuestionSetSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QuestionSetSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QuestionSetSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.QuestionSetSummary_arn, *v.Arn)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.QuestionSetSummary_id, *v.Id)
+	}
+	if v.LatestVersion != nil {
+		s.WriteString(schemas.QuestionSetSummary_latestVersion, *v.LatestVersion)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.QuestionSetSummary_name, *v.Name)
+	}
+}
+func (v *QuestionSetSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QuestionSetSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QuestionSetSummary_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.QuestionSetSummary_arn, v.Arn)
+		case schemas.QuestionSetSummary_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.QuestionSetSummary_id, v.Id)
+		case schemas.QuestionSetSummary_latestVersion:
+			v.LatestVersion = new(string)
+			return d.ReadString(schemas.QuestionSetSummary_latestVersion, v.LatestVersion)
+		case schemas.QuestionSetSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.QuestionSetSummary_name, v.Name)
+		}
+		return nil
+	})
+}
+
+// Contains summary information about one version of a question set. Used in the
+// ListQuestionSetVersions response.
+type QuestionSetVersionSummary struct {
+
+	// For DRAFT, the time when you created the question set or last updated DRAFT.
+	// For a published version, the time when you published it.
+	//
+	// This member is required.
+	LastModifiedAt *time.Time
+
+	// The SHA-256 hash of this version, as 64 lowercase hexadecimal characters. The
+	// hash covers the name of the question set and its questions at this version.
+	//
+	// This member is required.
+	Sha256 *string
+
+	// The version: DRAFT or the number of a published version.
+	//
+	// This member is required.
+	Version *string
+
+	// The description that you specified when you published this version. Elemental
+	// Inference doesn't return this property for DRAFT, or for a version that you
+	// published without a description.
+	Description *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *QuestionSetVersionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QuestionSetVersionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QuestionSetVersionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.QuestionSetVersionSummary_description, *v.Description)
+	}
+	if v.LastModifiedAt != nil {
+		s.WriteTime(schemas.QuestionSetVersionSummary_lastModifiedAt, *v.LastModifiedAt)
+	}
+	if v.Sha256 != nil {
+		s.WriteString(schemas.QuestionSetVersionSummary_sha256, *v.Sha256)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.QuestionSetVersionSummary_version, *v.Version)
+	}
+}
+func (v *QuestionSetVersionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QuestionSetVersionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QuestionSetVersionSummary_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.QuestionSetVersionSummary_description, v.Description)
+		case schemas.QuestionSetVersionSummary_lastModifiedAt:
+			v.LastModifiedAt = new(time.Time)
+			return d.ReadTime(schemas.QuestionSetVersionSummary_lastModifiedAt, v.LastModifiedAt)
+		case schemas.QuestionSetVersionSummary_sha256:
+			v.Sha256 = new(string)
+			return d.ReadString(schemas.QuestionSetVersionSummary_sha256, v.Sha256)
+		case schemas.QuestionSetVersionSummary_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.QuestionSetVersionSummary_version, v.Version)
+		}
+		return nil
+	})
+}
+
+// Removes the game from an event clipping output at the action's scheduled time.
+// This is a type of ScheduleActionOperation, and the output must be an event
+// clipping output.
+type RemoveClippingDataSourceConfiguration struct {
+
+	// The name of the output that you want to remove the game from.
+	//
+	// This member is required.
+	OutputName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RemoveClippingDataSourceConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RemoveClippingDataSourceConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RemoveClippingDataSourceConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OutputName != nil {
+		s.WriteString(schemas.RemoveClippingDataSourceConfiguration_outputName, *v.OutputName)
+	}
+}
+func (v *RemoveClippingDataSourceConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RemoveClippingDataSourceConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RemoveClippingDataSourceConfiguration_outputName:
+			v.OutputName = new(string)
+			return d.ReadString(schemas.RemoveClippingDataSourceConfiguration_outputName, v.OutputName)
+		}
+		return nil
+	})
+}
+
+// The perScene trigger, which runs the function once for each scene that a
+// contextual metadata output reports. The function runs after the scene ends, with
+// the media of that scene. To choose this trigger, set perScene to an empty
+// object.
+//
+// Specify contextualMetadataSettings to name the contextual metadata output that
+// reports the scenes. You can't use this trigger with a function that references
+// media.transcript or media.clip.
+type SceneTrigger struct {
+	noSmithyDocumentSerde
+}
+
+func (v *SceneTrigger) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SceneTrigger)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SceneTrigger) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *SceneTrigger) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SceneTrigger, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// Describes one schedule action on a feed, including the changes it makes and
+// whether it has run yet. Elemental Inference returns this structure in the
+// ListScheduleActions operation.
+type ScheduleAction struct {
+
+	// The name of the schedule action. The name is unique within the feed.
+	//
+	// This member is required.
+	ActionName *string
+
+	// The configuration changes that the action makes to the feed.
+	//
+	// This member is required.
+	Operations []ScheduleActionOperation
+
+	// Specifies when the action runs.
+	//
+	// This member is required.
+	StartConfiguration ScheduleActionStartConfiguration
+
+	// The status of the action. Valid values are the following:
+	//
+	// PENDING The action is waiting for its scheduled time.
+	//
+	// COMPLETED Elemental Inference applied all the action's operations to the feed.
+	//
+	// FAILED Elemental Inference couldn't apply the action.
+	//
+	// This member is required.
+	Status ScheduleActionStatus
+
+	// A description of why the action failed. Elemental Inference returns this
+	// property only when the status is FAILED.
+	Error *ScheduleActionError
+
+	noSmithyDocumentSerde
+}
+
+func (v *ScheduleAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScheduleAction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScheduleAction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActionName != nil {
+		s.WriteString(schemas.ScheduleAction_actionName, *v.ActionName)
+	}
+	if v.Error != nil {
+		s.WriteStruct(schemas.ScheduleAction_error)
+		v.Error.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Operations != nil {
+		serializeScheduleActionOperations(s, schemas.ScheduleAction_operations, v.Operations)
+	}
+	if v.StartConfiguration != nil {
+		serializeScheduleActionStartConfiguration(s, schemas.ScheduleAction_startConfiguration, v.StartConfiguration)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ScheduleAction_status, string(v.Status))
+	}
+}
+func (v *ScheduleAction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScheduleAction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScheduleAction_actionName:
+			v.ActionName = new(string)
+			return d.ReadString(schemas.ScheduleAction_actionName, v.ActionName)
+		case schemas.ScheduleAction_error:
+			v.Error = &ScheduleActionError{}
+			return v.Error.Deserialize(d)
+		case schemas.ScheduleAction_operations:
+			return deserializeScheduleActionOperations(d, schemas.ScheduleAction_operations, &v.Operations)
+		case schemas.ScheduleAction_startConfiguration:
+			return deserializeScheduleActionStartConfiguration(d, schemas.ScheduleAction_startConfiguration, &v.StartConfiguration)
+		case schemas.ScheduleAction_status:
+			var ev string
+			if err := d.ReadString(schemas.ScheduleAction_status, &ev); err != nil {
+				return err
+			}
+			v.Status = ScheduleActionStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Describes the cause of a schedule action failure, including the failure type
+// and a description of what went wrong.
+type ScheduleActionError struct {
+
+	// The type of failure. Valid values are the following:
+	//
+	// INVALID_ACTION_TARGET The action referred to something that didn't exist or
+	// wasn't valid at the scheduled time, for example an output that you deleted.
+	//
+	// INTERNAL_ERROR An unexpected error prevented the action from completing.
+	//
+	// This member is required.
+	ErrorCode ScheduleActionErrorCode
+
+	// A description of the failure.
+	//
+	// This member is required.
+	ErrorMessage *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ScheduleActionError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScheduleActionError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScheduleActionError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != "" {
+		s.WriteString(schemas.ScheduleActionError_errorCode, string(v.ErrorCode))
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.ScheduleActionError_errorMessage, *v.ErrorMessage)
+	}
+}
+func (v *ScheduleActionError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScheduleActionError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScheduleActionError_errorCode:
+			var ev string
+			if err := d.ReadString(schemas.ScheduleActionError_errorCode, &ev); err != nil {
+				return err
+			}
+			v.ErrorCode = ScheduleActionErrorCode(ev)
+			return nil
+		case schemas.ScheduleActionError_errorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.ScheduleActionError_errorMessage, v.ErrorMessage)
+		}
+		return nil
+	})
+}
+
+// Holds one typed configuration change that a schedule action makes to a feed.
+// Each operation must contain exactly one property.
+//
+// The following types satisfy this interface:
+//
+//	ScheduleActionOperationMemberRemoveClippingDataSourceConfiguration
+//	ScheduleActionOperationMemberUpdateClippingDataSourceConfiguration
+//	ScheduleActionOperationMemberUpdateOutputStatus
+type ScheduleActionOperation interface {
+	isScheduleActionOperation()
+}
+
+// The operation type that removes the game from an event clipping output.
+type ScheduleActionOperationMemberRemoveClippingDataSourceConfiguration struct {
+	Value RemoveClippingDataSourceConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*ScheduleActionOperationMemberRemoveClippingDataSourceConfiguration) isScheduleActionOperation() {
+}
+func (v *ScheduleActionOperationMemberRemoveClippingDataSourceConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScheduleActionOperation_removeClippingDataSourceConfiguration)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ScheduleActionOperationMemberRemoveClippingDataSourceConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The operation type that attaches a game to an event clipping output.
+type ScheduleActionOperationMemberUpdateClippingDataSourceConfiguration struct {
+	Value UpdateClippingDataSourceConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*ScheduleActionOperationMemberUpdateClippingDataSourceConfiguration) isScheduleActionOperation() {
+}
+func (v *ScheduleActionOperationMemberUpdateClippingDataSourceConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScheduleActionOperation_updateClippingDataSourceConfiguration)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ScheduleActionOperationMemberUpdateClippingDataSourceConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The operation type that enables or disables an output.
+type ScheduleActionOperationMemberUpdateOutputStatus struct {
+	Value UpdateOutputStatus
+
+	noSmithyDocumentSerde
+}
+
+func (*ScheduleActionOperationMemberUpdateOutputStatus) isScheduleActionOperation() {}
+func (v *ScheduleActionOperationMemberUpdateOutputStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScheduleActionOperation_updateOutputStatus)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ScheduleActionOperationMemberUpdateOutputStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Holds the typed start settings that determine when a schedule action runs.
+// Currently, only fixed mode is supported.
+//
+// The following types satisfy this interface:
+//
+//	ScheduleActionStartConfigurationMemberFixedModeScheduleActionStartSettings
+type ScheduleActionStartConfiguration interface {
+	isScheduleActionStartConfiguration()
+}
+
+// The start settings type for an action that runs once, at a fixed time.
+type ScheduleActionStartConfigurationMemberFixedModeScheduleActionStartSettings struct {
+	Value FixedModeScheduleActionStartSettings
+
+	noSmithyDocumentSerde
+}
+
+func (*ScheduleActionStartConfigurationMemberFixedModeScheduleActionStartSettings) isScheduleActionStartConfiguration() {
+}
+func (v *ScheduleActionStartConfigurationMemberFixedModeScheduleActionStartSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScheduleActionStartConfiguration_fixedModeScheduleActionStartSettings)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ScheduleActionStartConfigurationMemberFixedModeScheduleActionStartSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A filter for a fixture search. It is used in the filters array of a
+// SearchFixtures request.
+type SearchFilter struct {
+
+	// The dimension of the fixture to filter on. Valid values: COMPETITOR.
+	//
+	// This member is required.
+	Name FilterName
+
+	// An array of values to match in the dimension that you specified in name. You
+	// can specify up to 10 values. A fixture appears in the results if it matches at
+	// least one of these values.
+	//
+	// This member is required.
+	Values []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SearchFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SearchFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SearchFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != "" {
+		s.WriteString(schemas.SearchFilter_name, string(v.Name))
+	}
+	if v.Values != nil {
+		serializeFilterValueList(s, schemas.SearchFilter_values, v.Values)
+	}
+}
+func (v *SearchFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SearchFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SearchFilter_name:
+			var ev string
+			if err := d.ReadString(schemas.SearchFilter_name, &ev); err != nil {
+				return err
+			}
+			v.Name = FilterName(ev)
+			return nil
+		case schemas.SearchFilter_values:
+			return deserializeFilterValueList(d, schemas.SearchFilter_values, &v.Values)
+		}
+		return nil
+	})
+}
+
+// The perShot trigger, which runs the function once for each shot that Elemental
+// Inference detects in the video. The function runs after the shot ends, with the
+// media of that shot. To choose this trigger, set perShot to an empty object. The
+// feed must have a video input.
+//
+// You can't use this trigger with a function that references media.transcript or
+// media.clip. If the function references media.contextual, specify
+// contextualMetadataSettings.
+type ShotTrigger struct {
+	noSmithyDocumentSerde
+}
+
+func (v *ShotTrigger) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ShotTrigger)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ShotTrigger) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *ShotTrigger) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ShotTrigger, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// A type of OutputConfig, used when the output in a feed is for the smart
+// subtitling feature. Smart subtitling uses automatic speech recognition (ASR) to
+// generate live TTML subtitles from the audio in your source media.
+type SubtitlingConfig struct {
+
+	// The language of the audio in the source media. Elemental Inference uses this
+	// setting to optimize transcription accuracy. Specify the language using an ISO
+	// 639-2/T three-letter code, optionally with a region subtag. Supported values:
+	//
+	//   - eng – English
+	//
+	//   - eng-au – English (Australia)
+	//
+	//   - eng-gb – English (United Kingdom)
+	//
+	//   - eng-us – English (United States)
+	//
+	//   - fra – French
+	//
+	//   - ita – Italian
+	//
+	//   - deu – German
+	//
+	//   - spa – Spanish
+	//
+	//   - por – Portuguese
+	//
+	//   - ara – Arabic
+	//
+	// This member is required.
+	Language TranscriptionLanguage
+
+	// The aspect ratio of the output video, specified as width and height integer
+	// values. Elemental Inference uses the aspect ratio to determine subtitle layout
+	// and line lengths.
+	AspectRatio *AspectRatio
+
+	// The ID of a custom dictionary to improve transcription accuracy for
+	// domain-specific terminology. Use the CreateDictionary operation to create a
+	// dictionary.
+	Dictionary *string
+
+	// Controls how profanity is handled in the generated subtitles. Valid values:
+	// DISABLED (no filtering, default), CENSOR (replace profanity with asterisks),
+	// DROP (remove profanity from the transcript).
+	ProfanityFilter ProfanityFilterMode
+
+	noSmithyDocumentSerde
+}
+
+func (v *SubtitlingConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubtitlingConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubtitlingConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AspectRatio != nil {
+		s.WriteStruct(schemas.SubtitlingConfig_aspectRatio)
+		v.AspectRatio.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Dictionary != nil {
+		s.WriteString(schemas.SubtitlingConfig_dictionary, *v.Dictionary)
+	}
+	if v.Language != "" {
+		s.WriteString(schemas.SubtitlingConfig_language, string(v.Language))
+	}
+	if v.ProfanityFilter != "" {
+		s.WriteString(schemas.SubtitlingConfig_profanityFilter, string(v.ProfanityFilter))
+	}
+}
+func (v *SubtitlingConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubtitlingConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubtitlingConfig_aspectRatio:
+			v.AspectRatio = &AspectRatio{}
+			return v.AspectRatio.Deserialize(d)
+		case schemas.SubtitlingConfig_dictionary:
+			v.Dictionary = new(string)
+			return d.ReadString(schemas.SubtitlingConfig_dictionary, v.Dictionary)
+		case schemas.SubtitlingConfig_language:
+			var ev string
+			if err := d.ReadString(schemas.SubtitlingConfig_language, &ev); err != nil {
+				return err
+			}
+			v.Language = TranscriptionLanguage(ev)
+			return nil
+		case schemas.SubtitlingConfig_profanityFilter:
+			var ev string
+			if err := d.ReadString(schemas.SubtitlingConfig_profanityFilter, &ev); err != nil {
+				return err
+			}
+			v.ProfanityFilter = ProfanityFilterMode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The smart subtitles output on this feed that a function reads media.transcript
+// from. Specify this structure for a function that references media.transcript.
+// That function must use a fixedInterval trigger.
+//
+// If the function output is ENABLED, the output that you name must also be
+// ENABLED.
+type SubtitlingSettings struct {
+
+	// The name of an ENABLED smart subtitles output on this feed.
+	//
+	// This member is required.
+	OutputName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SubtitlingSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubtitlingSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubtitlingSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OutputName != nil {
+		s.WriteString(schemas.SubtitlingSettings_outputName, *v.OutputName)
+	}
+}
+func (v *SubtitlingSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubtitlingSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubtitlingSettings_outputName:
+			v.OutputName = new(string)
+			return d.ReadString(schemas.SubtitlingSettings_outputName, v.OutputName)
+		}
+		return nil
+	})
+}
+
+// A named set of graphics-compositing templates used by the crop feature,
+// specified in the templateGroups array of a CroppingConfig.
+type TemplateGroup struct {
+
+	// A name for the template group.
+	//
+	// This member is required.
+	Name *string
+
+	// An array of Amazon S3 URIs that point to the graphics-compositing templates for
+	// this group. You can specify 1 or 2 URIs. Each URI must be in the form
+	// s3://bucket-name/key . Elemental Inference reads these templates using the IAM
+	// role that you specify in accessRoleArn.
+	//
+	// This member is required.
+	TemplateUris []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TemplateGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TemplateGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TemplateGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.TemplateGroup_name, *v.Name)
+	}
+	if v.TemplateUris != nil {
+		serializeTemplateUriList(s, schemas.TemplateGroup_templateUris, v.TemplateUris)
+	}
+}
+func (v *TemplateGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TemplateGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TemplateGroup_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.TemplateGroup_name, v.Name)
+		case schemas.TemplateGroup_templateUris:
+			return deserializeTemplateUriList(d, schemas.TemplateGroup_templateUris, &v.TemplateUris)
+		}
+		return nil
+	})
+}
+
+// Determines when a function runs. Specify exactly one member.
+//
+// The following types satisfy this interface:
+//
+//	TriggerMemberFixedInterval
+//	TriggerMemberPerClip
+//	TriggerMemberPerScene
+//	TriggerMemberPerShot
+type Trigger interface {
+	isTrigger()
+}
+
+// Run the function at a fixed interval of content. This is the only trigger for a
+// function that references media.transcript. Can't be used with a function that
+// references media.contextual.
+type TriggerMemberFixedInterval struct {
+	Value FixedIntervalTrigger
+
+	noSmithyDocumentSerde
+}
+
+func (*TriggerMemberFixedInterval) isTrigger() {}
+func (v *TriggerMemberFixedInterval) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Trigger_fixedInterval)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TriggerMemberFixedInterval) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Run the function once for each clip that an event clipping output detects.
+// Requires clippingSettings. Can't be used with a function that references
+// media.transcript or media.contextual.
+type TriggerMemberPerClip struct {
+	Value ClipTrigger
+
+	noSmithyDocumentSerde
+}
+
+func (*TriggerMemberPerClip) isTrigger() {}
+func (v *TriggerMemberPerClip) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Trigger_perClip)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TriggerMemberPerClip) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Run the function once for each scene boundary that a contextual metadata output
+// reports. Requires contextualMetadataSettings. Can't be used with a function that
+// references media.transcript or media.clip.
+type TriggerMemberPerScene struct {
+	Value SceneTrigger
+
+	noSmithyDocumentSerde
+}
+
+func (*TriggerMemberPerScene) isTrigger() {}
+func (v *TriggerMemberPerScene) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Trigger_perScene)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TriggerMemberPerScene) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Run the function once for each shot that Elemental Inference detects. Can't be
+// used with a function that references media.transcript or media.clip.
+type TriggerMemberPerShot struct {
+	Value ShotTrigger
+
+	noSmithyDocumentSerde
+}
+
+func (*TriggerMemberPerShot) isTrigger() {}
+func (v *TriggerMemberPerShot) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Trigger_perShot)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TriggerMemberPerShot) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Attaches a game to an event clipping output at the action's scheduled time.
+// This is a type of ScheduleActionOperation, and the output must be an event
+// clipping output.
+type UpdateClippingDataSourceConfiguration struct {
+
+	// The game that you want to attach to the output.
+	//
+	// This member is required.
+	DataSourceConfiguration *DataSourceConfiguration
+
+	// The name of the output that you want to attach the game to.
+	//
+	// This member is required.
+	OutputName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *UpdateClippingDataSourceConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateClippingDataSourceConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateClippingDataSourceConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataSourceConfiguration != nil {
+		s.WriteStruct(schemas.UpdateClippingDataSourceConfiguration_dataSourceConfiguration)
+		v.DataSourceConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OutputName != nil {
+		s.WriteString(schemas.UpdateClippingDataSourceConfiguration_outputName, *v.OutputName)
+	}
+}
+func (v *UpdateClippingDataSourceConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateClippingDataSourceConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateClippingDataSourceConfiguration_dataSourceConfiguration:
+			v.DataSourceConfiguration = &DataSourceConfiguration{}
+			return v.DataSourceConfiguration.Deserialize(d)
+		case schemas.UpdateClippingDataSourceConfiguration_outputName:
+			v.OutputName = new(string)
+			return d.ReadString(schemas.UpdateClippingDataSourceConfiguration_outputName, v.OutputName)
+		}
+		return nil
+	})
+}
 
 // Contains configuration information about one output in a feed. It is used in
 // the UpdateFeed action.
 type UpdateOutput struct {
 
-	// The name start here
+	// The name of the output.
 	//
 	// This member is required.
 	Name *string
 
-	// A typed property for an output in a feed. It is used in the UpdateFeed action.
-	// It identifies the action for Elemental Inference to perform. It also provides a
-	// repository for the results of that action. For example, CroppingConfig output
-	// will contain the metadata for the crop feature.
+	// A typed property for an output in a feed. It identifies the action for
+	// Elemental Inference to perform. It also provides a repository for the results of
+	// that action. For example, CroppingConfig output will contain the metadata for
+	// the crop feature.
 	//
 	// This member is required.
 	OutputConfig OutputConfig
@@ -178,14 +2605,232 @@ type UpdateOutput struct {
 	// A description of the output.
 	Description *string
 
-	// This property is set by the service when you add the output to the feed, and
-	// indicates how you added the output. True means that you used the AssociateFeed
-	// operation. False means that you used the CreateFeed or UpdateFeed operation. Use
-	// GetFeed to obtain the value. If the value is True, include this field here with
-	// a value of True. If the value is False, omit the field here.
+	// Elemental Inference originally sets this parameter to True if this output was
+	// created by AssociateFeed or to False if this output was created by CreateFeed or
+	// UpdateFeed.
+	//
+	// You must not change this value. Therefore, use GetFeed to determine the current
+	// value. Then in the UpdateFeed request, if the current value is True, include
+	// this parameter with a value of True. If it's False, omit the parameter.
 	FromAssociation *bool
 
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.UpdateOutput_description, *v.Description)
+	}
+	if v.FromAssociation != nil {
+		s.WriteBool(schemas.UpdateOutput_fromAssociation, *v.FromAssociation)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.UpdateOutput_name, *v.Name)
+	}
+	if v.OutputConfig != nil {
+		serializeOutputConfig(s, schemas.UpdateOutput_outputConfig, v.OutputConfig)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.UpdateOutput_status, string(v.Status))
+	}
+}
+func (v *UpdateOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateOutput_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.UpdateOutput_description, v.Description)
+		case schemas.UpdateOutput_fromAssociation:
+			v.FromAssociation = new(bool)
+			return d.ReadBool(schemas.UpdateOutput_fromAssociation, v.FromAssociation)
+		case schemas.UpdateOutput_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.UpdateOutput_name, v.Name)
+		case schemas.UpdateOutput_outputConfig:
+			return deserializeOutputConfig(d, schemas.UpdateOutput_outputConfig, &v.OutputConfig)
+		case schemas.UpdateOutput_status:
+			var ev string
+			if err := d.ReadString(schemas.UpdateOutput_status, &ev); err != nil {
+				return err
+			}
+			v.Status = OutputStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Enables or disables an output at the action's scheduled time. This is a type of
+// ScheduleActionOperation.
+type UpdateOutputStatus struct {
+
+	// The name of the output that you want to enable or disable. The output must
+	// exist in the feed when you create the action.
+	//
+	// This member is required.
+	OutputName *string
+
+	// Specifies whether the output is enabled or disabled after the action runs.
+	//
+	// This member is required.
+	Status OutputStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *UpdateOutputStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateOutputStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateOutputStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OutputName != nil {
+		s.WriteString(schemas.UpdateOutputStatus_outputName, *v.OutputName)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.UpdateOutputStatus_status, string(v.Status))
+	}
+}
+func (v *UpdateOutputStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateOutputStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateOutputStatus_outputName:
+			v.OutputName = new(string)
+			return d.ReadString(schemas.UpdateOutputStatus_outputName, v.OutputName)
+		case schemas.UpdateOutputStatus_status:
+			var ev string
+			if err := d.ReadString(schemas.UpdateOutputStatus_status, &ev); err != nil {
+				return err
+			}
+			v.Status = OutputStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A question that you ask Elemental Inference separately about each of its
+// options. Elemental Inference answers yes or no for each option. Word the
+// question so that it fits any of the options. For example, ask Is this overlay
+// visible? with one option for each overlay. You specify it in the yesNoPerOption
+// array of a question set.
+type YesNoPerOptionQuestion struct {
+
+	// A name for the question. The name must be unique among all the questions in the
+	// version, across all question types. The name can be up to 64 characters. It must
+	// start with a letter or an underscore, and can contain only the letters A-Z and
+	// a-z, the digits 0-9, and underscores.
+	//
+	// This member is required.
+	Name *string
+
+	// The options that you ask the question about. You can specify from 1 to 50
+	// options. Each option counts as one item toward the limit of 100 scored items in
+	// a version.
+	//
+	// This member is required.
+	Options []QuestionOption
+
+	// The text of the question. The text can be up to 256 bytes, encoded in UTF-8. It
+	// can contain letters in any language, combining marks, digits, spaces, and the
+	// following characters: . , ? ! ' " ( ) - : ; / & % , plus the curly apostrophe
+	// and quotation marks (U+2019, U+201C, and U+201D).
+	//
+	// This member is required.
+	Question *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *YesNoPerOptionQuestion) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.YesNoPerOptionQuestion)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *YesNoPerOptionQuestion) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.YesNoPerOptionQuestion_name, *v.Name)
+	}
+	if v.Options != nil {
+		serializeYesNoPerOptionOptionList(s, schemas.YesNoPerOptionQuestion_options, v.Options)
+	}
+	if v.Question != nil {
+		s.WriteString(schemas.YesNoPerOptionQuestion_question, *v.Question)
+	}
+}
+func (v *YesNoPerOptionQuestion) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.YesNoPerOptionQuestion, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.YesNoPerOptionQuestion_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.YesNoPerOptionQuestion_name, v.Name)
+		case schemas.YesNoPerOptionQuestion_options:
+			return deserializeYesNoPerOptionOptionList(d, schemas.YesNoPerOptionQuestion_options, &v.Options)
+		case schemas.YesNoPerOptionQuestion_question:
+			v.Question = new(string)
+			return d.ReadString(schemas.YesNoPerOptionQuestion_question, v.Question)
+		}
+		return nil
+	})
+}
+
+// A question that you ask Elemental Inference, which answers with yes or no. You
+// specify it in the yesNo array of a question set.
+type YesNoQuestion struct {
+
+	// A name for the question. The name must be unique among all the questions in the
+	// version, across all question types. The name can be up to 64 characters. It must
+	// start with a letter or an underscore, and can contain only the letters A-Z and
+	// a-z, the digits 0-9, and underscores.
+	//
+	// This member is required.
+	Name *string
+
+	// The text of the question. The text can be up to 256 bytes, encoded in UTF-8. It
+	// can contain letters in any language, combining marks, digits, spaces, and the
+	// following characters: . , ? ! ' " ( ) - : ; / & % , plus the curly apostrophe
+	// and quotation marks (U+2019, U+201C, and U+201D).
+	//
+	// This member is required.
+	Question *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *YesNoQuestion) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.YesNoQuestion)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *YesNoQuestion) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.YesNoQuestion_name, *v.Name)
+	}
+	if v.Question != nil {
+		s.WriteString(schemas.YesNoQuestion_question, *v.Question)
+	}
+}
+func (v *YesNoQuestion) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.YesNoQuestion, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.YesNoQuestion_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.YesNoQuestion_name, v.Name)
+		case schemas.YesNoQuestion_question:
+			v.Question = new(string)
+			return d.ReadString(schemas.YesNoQuestion_question, v.Question)
+		}
+		return nil
+	})
 }
 
 type noSmithyDocumentSerde = smithydocument.NoSerde
@@ -199,4 +2844,8 @@ type UnknownUnionMember struct {
 	noSmithyDocumentSerde
 }
 
-func (*UnknownUnionMember) isOutputConfig() {}
+func (*UnknownUnionMember) isFunctionTarget()                   {}
+func (*UnknownUnionMember) isOutputConfig()                     {}
+func (*UnknownUnionMember) isScheduleActionOperation()          {}
+func (*UnknownUnionMember) isScheduleActionStartConfiguration() {}
+func (*UnknownUnionMember) isTrigger()                          {}

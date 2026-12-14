@@ -1,0 +1,7 @@
+POST /service/OvertureService/operation/DisassociateConnectionFromLag
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿lconnectionIdp__ConnectionId__elagIdi__LagId__ÿ

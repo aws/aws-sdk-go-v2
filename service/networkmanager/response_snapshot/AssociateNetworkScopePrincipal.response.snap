@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"NetworkScopeId":"__NetworkScopeId__","Principal":"__Principal__","PrincipalRegions":["__Member__","__Member__"],"State":"ASSOCIATING","StateReason":{"Code":"ORGANIZATION_ACCESS_LOST","Message":"__Message__"}}

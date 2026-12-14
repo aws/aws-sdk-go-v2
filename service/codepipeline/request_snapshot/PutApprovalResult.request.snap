@@ -1,0 +1,7 @@
+POST /service/CodePipeline_20150709/operation/PutApprovalResult
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿jactionNamen__ActionName__lpipelineNamep__PipelineName__fresult¿fstatushApprovedgsummaryk__Summary__ÿistageNamem__StageName__etokeni__Token__ÿ

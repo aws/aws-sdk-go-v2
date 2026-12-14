@@ -1,0 +1,5 @@
+PATCH /integration-configurations/__IntegrationName__
+
+Content-Type: application/json
+
+{"EnvironmentVariables":[{"Key":"__Key__","KeyOverride":"__KeyOverride__","Type":"PLAINTEXT","Value":"__Value__"},{"Key":"__Key__","KeyOverride":"__KeyOverride__","Type":"PLAINTEXT","Value":"__Value__"}],"IntegrationTypeId":"__IntegrationTypeId__","RemoveEnvironmentVariableKeys":["__Member__","__Member__"],"ResourceConfiguration":{"S3":{"BucketArn":"__BucketArn__"}}}

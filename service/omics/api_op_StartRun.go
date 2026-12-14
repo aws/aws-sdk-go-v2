@@ -5,9 +5,11 @@ package omics
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
 	"github.com/aws/aws-sdk-go-v2/service/omics/document"
+	"github.com/aws/aws-sdk-go-v2/service/omics/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/omics/types"
+	smithy "github.com/aws/smithy-go"
+	smithydocument "github.com/aws/smithy-go/document"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
@@ -101,8 +103,8 @@ type StartRunInput struct {
 	// A service role for the run. The roleArn requires access to Amazon Web Services
 	// HealthOmics, S3, Cloudwatch logs, and EC2. An example roleArn is
 	// arn:aws:iam::123456789012:role/omics-service-role-serviceRole-W8O1XMPL7QZ . In
-	// this example, the AWS account ID is 123456789012 and the role name is
-	// omics-service-role-serviceRole-W8O1XMPL7QZ .
+	// this example, the Amazon Web Services account ID is 123456789012 and the role
+	// name is omics-service-role-serviceRole-W8O1XMPL7QZ .
 	//
 	// This member is required.
 	RoleArn *string
@@ -122,6 +124,11 @@ type StartRunInput struct {
 	// Optional configuration name to use for the workflow run.
 	ConfigurationName *string
 
+	// Engine-specific settings for the workflow run. Use this field to specify
+	// configuration options that are specific to the workflow engine (for example,
+	// Nextflow profiles, Nextflow runtime configuration).
+	EngineSettings document.Interface
+
 	// A log level for the run.
 	LogLevel types.RunLogLevel
 
@@ -133,11 +140,31 @@ type StartRunInput struct {
 	// default to RESTRICTED.
 	NetworkingMode types.NetworkingMode
 
+	// You can control the path prefixes that the service adds beneath outputUri . If
+	// you don't specify a value, the service uses SERVICE_DEFINED , which adds a
+	// run-specific prefix.
+	OutputUriPrefixMode types.RunOutputUriPrefixMode
+
 	// Parameters for the run. The run needs all required parameters and can include
 	// optional parameters. The run cannot include any parameters that are not defined
 	// in the parameter template. To retrieve parameters from the run, use the GetRun
-	// API operation.
+	// API operation. To supply the parameters in a file in S3 instead, use
+	// parametersUri . Specify either parameters or parametersUri , not both.
 	Parameters document.Interface
+
+	// The S3 URI of a JSON file that contains the run parameters. Use this field
+	// instead of parameters when your parameters are too large for the request.
+	// Specify either parameters or parametersUri , not both.
+	//
+	// Amazon Web Services HealthOmics validates the file after StartRun returns. If
+	// the file isn't valid, Amazon Web Services HealthOmics fails the run with the
+	// failure reason INVALID_RUN_PARAMETERS . For more information about permissions,
+	// limits, and other requirements, see [Amazon Web Services HealthOmics run inputs]and [Amazon Web Services HealthOmics service quotas] in the Amazon Web Services HealthOmics
+	// User Guide.
+	//
+	// [Amazon Web Services HealthOmics run inputs]: https://docs.aws.amazon.com/omics/latest/dev/workflows-run-inputs.html
+	// [Amazon Web Services HealthOmics service quotas]: https://docs.aws.amazon.com/omics/latest/dev/fixed-quotas.html
+	ParametersUri *string
 
 	// Use the run priority (highest: 1) to establish the order of runs in a run group
 	// when you start a run. If multiple runs share the same priority, the run that was
@@ -148,6 +175,11 @@ type StartRunInput struct {
 	//
 	// [Run priority]: https://docs.aws.amazon.com/omics/latest/dev/creating-run-groups.html#run-priority
 	Priority *int32
+
+	// Specifies whether the workflow run that this request starts can read inputs
+	// from Amazon S3 buckets that use Requester Pays. Your account pays the request
+	// and data transfer charges for those reads. The default is false .
+	RequesterPaysEnabled *bool
 
 	// The retention mode for the run. The default value is RETAIN .
 	//
@@ -171,6 +203,15 @@ type StartRunInput struct {
 
 	// The ID of a run to duplicate.
 	RunId *string
+
+	// Optional configuration for enabling scratch ephemeral storage mounted at /tmp.
+	// If not specified, this will default to SHARED. This configuration is applicable
+	// only for CPU tasks. For tasks using GPUs, scratch storage is always LOCAL.
+	ScratchStorageMode types.ScratchStorageMode
+
+	// Optional inline policy json for scoping down permissions via a session policy
+	// on the IAM role provided in the roleArn parameter.
+	SessionPolicy *string
 
 	// The STATIC storage capacity (in gibibytes, GiB) for this run. The default run
 	// storage capacity is 1200 GiB. If your requested storage capacity is unavailable,
@@ -219,6 +260,96 @@ type StartRunInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartRunInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartRunRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartRunInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CacheBehavior != "" {
+		s.WriteString(schemas.StartRunRequest_cacheBehavior, string(v.CacheBehavior))
+	}
+	if v.CacheId != nil {
+		s.WriteString(schemas.StartRunRequest_cacheId, *v.CacheId)
+	}
+	if v.ConfigurationName != nil {
+		s.WriteString(schemas.StartRunRequest_configurationName, *v.ConfigurationName)
+	}
+	if v.EngineSettings != nil {
+		s.WriteDocument(schemas.StartRunRequest_engineSettings, &smithydocument.Opaque{Value: v.EngineSettings})
+	}
+	if v.LogLevel != "" {
+		s.WriteString(schemas.StartRunRequest_logLevel, string(v.LogLevel))
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.StartRunRequest_name, *v.Name)
+	}
+	if v.NetworkingMode != "" {
+		s.WriteString(schemas.StartRunRequest_networkingMode, string(v.NetworkingMode))
+	}
+	if v.OutputUri != nil {
+		s.WriteString(schemas.StartRunRequest_outputUri, *v.OutputUri)
+	}
+	if v.OutputUriPrefixMode != "" {
+		s.WriteString(schemas.StartRunRequest_outputUriPrefixMode, string(v.OutputUriPrefixMode))
+	}
+	if v.Parameters != nil {
+		s.WriteDocument(schemas.StartRunRequest_parameters, &smithydocument.Opaque{Value: v.Parameters})
+	}
+	if v.ParametersUri != nil {
+		s.WriteString(schemas.StartRunRequest_parametersUri, *v.ParametersUri)
+	}
+	if v.Priority != nil {
+		s.WriteInt32(schemas.StartRunRequest_priority, *v.Priority)
+	}
+	if v.RequestId != nil {
+		s.WriteString(schemas.StartRunRequest_requestId, *v.RequestId)
+	}
+	if v.RequesterPaysEnabled != nil {
+		s.WriteBool(schemas.StartRunRequest_requesterPaysEnabled, *v.RequesterPaysEnabled)
+	}
+	if v.RetentionMode != "" {
+		s.WriteString(schemas.StartRunRequest_retentionMode, string(v.RetentionMode))
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.StartRunRequest_roleArn, *v.RoleArn)
+	}
+	if v.RunGroupId != nil {
+		s.WriteString(schemas.StartRunRequest_runGroupId, *v.RunGroupId)
+	}
+	if v.RunId != nil {
+		s.WriteString(schemas.StartRunRequest_runId, *v.RunId)
+	}
+	if v.ScratchStorageMode != "" {
+		s.WriteString(schemas.StartRunRequest_scratchStorageMode, string(v.ScratchStorageMode))
+	}
+	if v.SessionPolicy != nil {
+		s.WriteString(schemas.StartRunRequest_sessionPolicy, *v.SessionPolicy)
+	}
+	if v.StorageCapacity != nil {
+		s.WriteInt32(schemas.StartRunRequest_storageCapacity, *v.StorageCapacity)
+	}
+	if v.StorageType != "" {
+		s.WriteString(schemas.StartRunRequest_storageType, string(v.StorageType))
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.StartRunRequest_tags, v.Tags)
+	}
+	if v.WorkflowId != nil {
+		s.WriteString(schemas.StartRunRequest_workflowId, *v.WorkflowId)
+	}
+	if v.WorkflowOwnerId != nil {
+		s.WriteString(schemas.StartRunRequest_workflowOwnerId, *v.WorkflowOwnerId)
+	}
+	if v.WorkflowType != "" {
+		s.WriteString(schemas.StartRunRequest_workflowType, string(v.WorkflowType))
+	}
+	if v.WorkflowVersionName != nil {
+		s.WriteString(schemas.StartRunRequest_workflowVersionName, *v.WorkflowVersionName)
+	}
+}
+
 type StartRunOutput struct {
 
 	// Unique resource identifier for the run.
@@ -251,65 +382,89 @@ type StartRunOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartRunOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartRunResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartRunOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.StartRunResponse_arn, *v.Arn)
+	}
+	if v.Configuration != nil {
+		s.WriteStruct(schemas.StartRunResponse_configuration)
+		v.Configuration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.StartRunResponse_id, *v.Id)
+	}
+	if v.NetworkingMode != nil {
+		s.WriteString(schemas.StartRunResponse_networkingMode, *v.NetworkingMode)
+	}
+	if v.RunOutputUri != nil {
+		s.WriteString(schemas.StartRunResponse_runOutputUri, *v.RunOutputUri)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.StartRunResponse_status, string(v.Status))
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.StartRunResponse_tags, v.Tags)
+	}
+	if v.Uuid != nil {
+		s.WriteString(schemas.StartRunResponse_uuid, *v.Uuid)
+	}
+}
+func (v *StartRunOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StartRunResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StartRunResponse_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.StartRunResponse_arn, v.Arn)
+		case schemas.StartRunResponse_configuration:
+			v.Configuration = &types.ConfigurationDetails{}
+			return v.Configuration.Deserialize(d)
+		case schemas.StartRunResponse_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.StartRunResponse_id, v.Id)
+		case schemas.StartRunResponse_networkingMode:
+			v.NetworkingMode = new(string)
+			return d.ReadString(schemas.StartRunResponse_networkingMode, v.NetworkingMode)
+		case schemas.StartRunResponse_runOutputUri:
+			v.RunOutputUri = new(string)
+			return d.ReadString(schemas.StartRunResponse_runOutputUri, v.RunOutputUri)
+		case schemas.StartRunResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.StartRunResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.RunStatus(ev)
+			return nil
+		case schemas.StartRunResponse_tags:
+			return deserializeTagMap(d, schemas.StartRunResponse_tags, &v.Tags)
+		case schemas.StartRunResponse_uuid:
+			v.Uuid = new(string)
+			return d.ReadString(schemas.StartRunResponse_uuid, v.Uuid)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationStartRunMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartRun, schemas.StartRunRequest, schemas.StartRunResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpStartRun{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartRun, schemas.StartRunRequest, schemas.StartRunResponse), output: &StartRunOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpStartRun{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "StartRun"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -324,12 +479,6 @@ func (c *Client) addOperationStartRunMiddlewares(stack *middleware.Stack, option
 	if err = addOpStartRunValidationMiddleware(stack); err != nil {
 		return err
 	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opStartRun(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
-		return err
-	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
 		return err
 	}
@@ -340,12 +489,6 @@ func (c *Client) addOperationStartRunMiddlewares(stack *middleware.Stack, option
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -412,12 +555,4 @@ func (m *idempotencyToken_initializeOpStartRun) HandleInitialize(ctx context.Con
 }
 func addIdempotencyToken_opStartRunMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpStartRun{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opStartRun(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "StartRun",
-	}
 }

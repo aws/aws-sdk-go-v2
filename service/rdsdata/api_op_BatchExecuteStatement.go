@@ -4,11 +4,10 @@ package rdsdata
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rdsdata/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rdsdata/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Runs a batch SQL statement over an array of data.
@@ -104,6 +103,63 @@ type BatchExecuteStatementInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchExecuteStatementInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchExecuteStatementRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchExecuteStatementInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Database != nil {
+		s.WriteString(schemas.BatchExecuteStatementRequest_database, *v.Database)
+	}
+	if v.ParameterSets != nil {
+		serializeSqlParameterSets(s, schemas.BatchExecuteStatementRequest_parameterSets, v.ParameterSets)
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.BatchExecuteStatementRequest_resourceArn, *v.ResourceArn)
+	}
+	if v.Schema != nil {
+		s.WriteString(schemas.BatchExecuteStatementRequest_schema, *v.Schema)
+	}
+	if v.SecretArn != nil {
+		s.WriteString(schemas.BatchExecuteStatementRequest_secretArn, *v.SecretArn)
+	}
+	if v.Sql != nil {
+		s.WriteString(schemas.BatchExecuteStatementRequest_sql, *v.Sql)
+	}
+	if v.TransactionId != nil {
+		s.WriteString(schemas.BatchExecuteStatementRequest_transactionId, *v.TransactionId)
+	}
+}
+func (v *BatchExecuteStatementInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchExecuteStatementRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchExecuteStatementRequest_database:
+			v.Database = new(string)
+			return d.ReadString(schemas.BatchExecuteStatementRequest_database, v.Database)
+		case schemas.BatchExecuteStatementRequest_parameterSets:
+			return deserializeSqlParameterSets(d, schemas.BatchExecuteStatementRequest_parameterSets, &v.ParameterSets)
+		case schemas.BatchExecuteStatementRequest_resourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.BatchExecuteStatementRequest_resourceArn, v.ResourceArn)
+		case schemas.BatchExecuteStatementRequest_schema:
+			v.Schema = new(string)
+			return d.ReadString(schemas.BatchExecuteStatementRequest_schema, v.Schema)
+		case schemas.BatchExecuteStatementRequest_secretArn:
+			v.SecretArn = new(string)
+			return d.ReadString(schemas.BatchExecuteStatementRequest_secretArn, v.SecretArn)
+		case schemas.BatchExecuteStatementRequest_sql:
+			v.Sql = new(string)
+			return d.ReadString(schemas.BatchExecuteStatementRequest_sql, v.Sql)
+		case schemas.BatchExecuteStatementRequest_transactionId:
+			v.TransactionId = new(string)
+			return d.ReadString(schemas.BatchExecuteStatementRequest_transactionId, v.TransactionId)
+		}
+		return nil
+	})
+}
+
 // The response elements represent the output of a SQL statement over an array of
 // data.
 type BatchExecuteStatementOutput struct {
@@ -117,77 +173,47 @@ type BatchExecuteStatementOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchExecuteStatementOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchExecuteStatementResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchExecuteStatementOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.UpdateResults != nil {
+		serializeUpdateResults(s, schemas.BatchExecuteStatementResponse_updateResults, v.UpdateResults)
+	}
+}
+func (v *BatchExecuteStatementOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchExecuteStatementResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchExecuteStatementResponse_updateResults:
+			return deserializeUpdateResults(d, schemas.BatchExecuteStatementResponse_updateResults, &v.UpdateResults)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationBatchExecuteStatementMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.BatchExecuteStatement, schemas.BatchExecuteStatementRequest, schemas.BatchExecuteStatementResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpBatchExecuteStatement{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.BatchExecuteStatement, schemas.BatchExecuteStatementRequest, schemas.BatchExecuteStatementResponse), output: &BatchExecuteStatementOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpBatchExecuteStatement{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "BatchExecuteStatement"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpBatchExecuteStatementValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opBatchExecuteStatement(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -202,22 +228,8 @@ func (c *Client) addOperationBatchExecuteStatementMiddlewares(stack *middleware.
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opBatchExecuteStatement(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "BatchExecuteStatement",
-	}
 }

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DisableImageDeregistrationProtectionResponse><return>__Return__</return></DisableImageDeregistrationProtectionResponse>

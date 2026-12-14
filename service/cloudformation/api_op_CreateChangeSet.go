@@ -4,11 +4,10 @@ package cloudformation
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudformation/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a list of changes that will be applied to a stack so that you can
@@ -169,6 +168,10 @@ type CreateChangeSetInput struct {
 	// requests to ensure that CloudFormation successfully received them.
 	ClientToken *string
 
+	// The deployment configuration for this stack operation, including the deployment
+	// mode.
+	DeploymentConfig *types.DeploymentConfig
+
 	// Determines how CloudFormation handles configuration drift during deployment.
 	//
 	//   - REVERT_DRIFT – Creates a drift-aware change set that brings actual resource
@@ -182,6 +185,12 @@ type CreateChangeSetInput struct {
 
 	// A description to help you identify this change set.
 	Description *string
+
+	//  Set to true to disable pre-deployment validations in changeset or stack
+	// operations.
+	//
+	// Default: false
+	DisableValidation *bool
 
 	// Indicates if the change set auto-imports resources that already exist. For more
 	// information, see [Import Amazon Web Services resources into a CloudFormation stack automatically]in the CloudFormation User Guide.
@@ -209,14 +218,14 @@ type CreateChangeSetInput struct {
 	// is specified, the DisableRollback parameter to the [ExecuteChangeSet] API operation must not be
 	// specified. This must be one of these values:
 	//
-	//   - DELETE - Deletes the change set if the stack creation fails. This is only
-	//   valid when the ChangeSetType parameter is set to CREATE . If the deletion of
-	//   the stack fails, the status of the stack is DELETE_FAILED .
+	//   - DELETE – Deletes the stack if the stack creation fails. This is only valid
+	//   when the ChangeSetType parameter is set to CREATE . If the deletion of the
+	//   stack fails, the status of the stack is DELETE_FAILED .
 	//
-	//   - DO_NOTHING - if the stack creation fails, do nothing. This is equivalent to
+	//   - DO_NOTHING – If the stack creation fails, do nothing. This is equivalent to
 	//   specifying true for the DisableRollback parameter to the [ExecuteChangeSet]API operation.
 	//
-	//   - ROLLBACK - if the stack creation fails, roll back the stack. This is
+	//   - ROLLBACK – If the stack creation fails, roll back the stack. This is
 	//   equivalent to specifying false for the DisableRollback parameter to the [ExecuteChangeSet]API
 	//   operation.
 	//
@@ -304,6 +313,85 @@ type CreateChangeSetInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateChangeSetInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateChangeSetInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateChangeSetInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Capabilities != nil {
+		serializeCapabilities(s, schemas.CreateChangeSetInput_Capabilities, v.Capabilities)
+	}
+	if v.ChangeSetName != nil {
+		s.WriteString(schemas.CreateChangeSetInput_ChangeSetName, *v.ChangeSetName)
+	}
+	if v.ChangeSetType != "" {
+		s.WriteString(schemas.CreateChangeSetInput_ChangeSetType, string(v.ChangeSetType))
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateChangeSetInput_ClientToken, *v.ClientToken)
+	}
+	if v.DeploymentConfig != nil {
+		s.WriteStruct(schemas.CreateChangeSetInput_DeploymentConfig)
+		v.DeploymentConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DeploymentMode != "" {
+		s.WriteString(schemas.CreateChangeSetInput_DeploymentMode, string(v.DeploymentMode))
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateChangeSetInput_Description, *v.Description)
+	}
+	if v.DisableValidation != nil {
+		s.WriteBool(schemas.CreateChangeSetInput_DisableValidation, *v.DisableValidation)
+	}
+	if v.ImportExistingResources != nil {
+		s.WriteBool(schemas.CreateChangeSetInput_ImportExistingResources, *v.ImportExistingResources)
+	}
+	if v.IncludeNestedStacks != nil {
+		s.WriteBool(schemas.CreateChangeSetInput_IncludeNestedStacks, *v.IncludeNestedStacks)
+	}
+	if v.NotificationARNs != nil {
+		serializeNotificationARNs(s, schemas.CreateChangeSetInput_NotificationARNs, v.NotificationARNs)
+	}
+	if v.OnStackFailure != "" {
+		s.WriteString(schemas.CreateChangeSetInput_OnStackFailure, string(v.OnStackFailure))
+	}
+	if v.Parameters != nil {
+		serializeParameters(s, schemas.CreateChangeSetInput_Parameters, v.Parameters)
+	}
+	if v.ResourceTypes != nil {
+		serializeResourceTypes(s, schemas.CreateChangeSetInput_ResourceTypes, v.ResourceTypes)
+	}
+	if v.ResourcesToImport != nil {
+		serializeResourcesToImport(s, schemas.CreateChangeSetInput_ResourcesToImport, v.ResourcesToImport)
+	}
+	if v.RoleARN != nil {
+		s.WriteString(schemas.CreateChangeSetInput_RoleARN, *v.RoleARN)
+	}
+	if v.RollbackConfiguration != nil {
+		s.WriteStruct(schemas.CreateChangeSetInput_RollbackConfiguration)
+		v.RollbackConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StackName != nil {
+		s.WriteString(schemas.CreateChangeSetInput_StackName, *v.StackName)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateChangeSetInput_Tags, v.Tags)
+	}
+	if v.TemplateBody != nil {
+		s.WriteString(schemas.CreateChangeSetInput_TemplateBody, *v.TemplateBody)
+	}
+	if v.TemplateURL != nil {
+		s.WriteString(schemas.CreateChangeSetInput_TemplateURL, *v.TemplateURL)
+	}
+	if v.UsePreviousTemplate != nil {
+		s.WriteBool(schemas.CreateChangeSetInput_UsePreviousTemplate, *v.UsePreviousTemplate)
+	}
+}
+
 // The output for the CreateChangeSet action.
 type CreateChangeSetOutput struct {
 
@@ -319,77 +407,54 @@ type CreateChangeSetOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateChangeSetOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateChangeSetOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateChangeSetOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.CreateChangeSetOutput_Id, *v.Id)
+	}
+	if v.StackId != nil {
+		s.WriteString(schemas.CreateChangeSetOutput_StackId, *v.StackId)
+	}
+}
+func (v *CreateChangeSetOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateChangeSetOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateChangeSetOutput_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CreateChangeSetOutput_Id, v.Id)
+		case schemas.CreateChangeSetOutput_StackId:
+			v.StackId = new(string)
+			return d.ReadString(schemas.CreateChangeSetOutput_StackId, v.StackId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateChangeSetMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateChangeSet, schemas.CreateChangeSetInput, schemas.CreateChangeSetOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpCreateChangeSet{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateChangeSet, schemas.CreateChangeSetInput, schemas.CreateChangeSetOutput), output: &CreateChangeSetOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpCreateChangeSet{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateChangeSet"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateChangeSetValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateChangeSet(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -404,22 +469,8 @@ func (c *Client) addOperationCreateChangeSetMiddlewares(stack *middleware.Stack,
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateChangeSet(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateChangeSet",
-	}
 }

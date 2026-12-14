@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Delegates ownership of the Amazon EBS root volume for an Apple silicon Mac
@@ -80,6 +80,30 @@ type CreateDelegateMacVolumeOwnershipTaskInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateDelegateMacVolumeOwnershipTaskInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateDelegateMacVolumeOwnershipTaskRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateDelegateMacVolumeOwnershipTaskInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateDelegateMacVolumeOwnershipTaskRequest_ClientToken, *v.ClientToken)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateDelegateMacVolumeOwnershipTaskRequest_DryRun, *v.DryRun)
+	}
+	if v.InstanceId != nil {
+		s.WriteString(schemas.CreateDelegateMacVolumeOwnershipTaskRequest_InstanceId, *v.InstanceId)
+	}
+	if v.MacCredentials != nil {
+		s.WriteString(schemas.CreateDelegateMacVolumeOwnershipTaskRequest_MacCredentials, *v.MacCredentials)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateDelegateMacVolumeOwnershipTaskRequest_TagSpecifications, v.TagSpecifications)
+	}
+}
+
 type CreateDelegateMacVolumeOwnershipTaskOutput struct {
 
 	// Information about the volume ownership delegation task.
@@ -91,65 +115,44 @@ type CreateDelegateMacVolumeOwnershipTaskOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateDelegateMacVolumeOwnershipTaskOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateDelegateMacVolumeOwnershipTaskResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateDelegateMacVolumeOwnershipTaskOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MacModificationTask != nil {
+		s.WriteStruct(schemas.CreateDelegateMacVolumeOwnershipTaskResult_MacModificationTask)
+		v.MacModificationTask.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateDelegateMacVolumeOwnershipTaskOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateDelegateMacVolumeOwnershipTaskResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateDelegateMacVolumeOwnershipTaskResult_MacModificationTask:
+			v.MacModificationTask = &types.MacModificationTask{}
+			return v.MacModificationTask.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateDelegateMacVolumeOwnershipTaskMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateDelegateMacVolumeOwnershipTask, schemas.CreateDelegateMacVolumeOwnershipTaskRequest, schemas.CreateDelegateMacVolumeOwnershipTaskResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateDelegateMacVolumeOwnershipTask{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateDelegateMacVolumeOwnershipTask, schemas.CreateDelegateMacVolumeOwnershipTaskRequest, schemas.CreateDelegateMacVolumeOwnershipTaskResult), output: &CreateDelegateMacVolumeOwnershipTaskOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateDelegateMacVolumeOwnershipTask{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateDelegateMacVolumeOwnershipTask"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -159,12 +162,6 @@ func (c *Client) addOperationCreateDelegateMacVolumeOwnershipTaskMiddlewares(sta
 		return err
 	}
 	if err = addOpCreateDelegateMacVolumeOwnershipTaskValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateDelegateMacVolumeOwnershipTask(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -177,12 +174,6 @@ func (c *Client) addOperationCreateDelegateMacVolumeOwnershipTaskMiddlewares(sta
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -222,12 +213,4 @@ func (m *idempotencyToken_initializeOpCreateDelegateMacVolumeOwnershipTask) Hand
 }
 func addIdempotencyToken_opCreateDelegateMacVolumeOwnershipTaskMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateDelegateMacVolumeOwnershipTask{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateDelegateMacVolumeOwnershipTask(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateDelegateMacVolumeOwnershipTask",
-	}
 }

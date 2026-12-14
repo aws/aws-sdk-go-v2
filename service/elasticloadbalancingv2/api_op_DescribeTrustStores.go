@@ -5,10 +5,10 @@ package elasticloadbalancingv2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Describes all trust stores for the specified account.
@@ -45,6 +45,27 @@ type DescribeTrustStoresInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeTrustStoresInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeTrustStoresInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeTrustStoresInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.DescribeTrustStoresInput_Marker, *v.Marker)
+	}
+	if v.Names != nil {
+		serializeTrustStoreNames(s, schemas.DescribeTrustStoresInput_Names, v.Names)
+	}
+	if v.PageSize != nil {
+		s.WriteInt32(schemas.DescribeTrustStoresInput_PageSize, *v.PageSize)
+	}
+	if v.TrustStoreArns != nil {
+		serializeTrustStoreArns(s, schemas.DescribeTrustStoresInput_TrustStoreArns, v.TrustStoreArns)
+	}
+}
+
 type DescribeTrustStoresOutput struct {
 
 	// If there are additional results, this is the marker for the next set of
@@ -60,74 +81,50 @@ type DescribeTrustStoresOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeTrustStoresOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeTrustStoresOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeTrustStoresOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextMarker != nil {
+		s.WriteString(schemas.DescribeTrustStoresOutput_NextMarker, *v.NextMarker)
+	}
+	if v.TrustStores != nil {
+		serializeTrustStores(s, schemas.DescribeTrustStoresOutput_TrustStores, v.TrustStores)
+	}
+}
+func (v *DescribeTrustStoresOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeTrustStoresOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeTrustStoresOutput_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.DescribeTrustStoresOutput_NextMarker, v.NextMarker)
+		case schemas.DescribeTrustStoresOutput_TrustStores:
+			return deserializeTrustStores(d, schemas.DescribeTrustStoresOutput_TrustStores, &v.TrustStores)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeTrustStoresMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeTrustStores, schemas.DescribeTrustStoresInput, schemas.DescribeTrustStoresOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeTrustStores{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeTrustStores, schemas.DescribeTrustStoresInput, schemas.DescribeTrustStoresOutput), output: &DescribeTrustStoresOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeTrustStores{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeTrustStores"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeTrustStores(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -140,12 +137,6 @@ func (c *Client) addOperationDescribeTrustStoresMiddlewares(stack *middleware.St
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -247,11 +238,3 @@ type DescribeTrustStoresAPIClient interface {
 }
 
 var _ DescribeTrustStoresAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeTrustStores(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeTrustStores",
-	}
-}

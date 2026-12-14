@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<AssociateRouteTableResponse><associationId>__AssociationId__</associationId><associationState><state>associating</state><statusMessage>__StatusMessage__</statusMessage></associationState></AssociateRouteTableResponse>

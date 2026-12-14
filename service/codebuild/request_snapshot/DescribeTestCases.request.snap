@@ -1,0 +1,7 @@
+POST /service/CodeBuild_20161006/operation/DescribeTestCases
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿ffilter¿gkeywordk__Keyword__fstatusj__Status__ÿjmaxResultsinextTokenm__NextToken__ireportArnm__ReportArn__ÿ

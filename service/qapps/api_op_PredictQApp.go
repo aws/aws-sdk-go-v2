@@ -4,11 +4,10 @@ package qapps
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/qapps/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/qapps/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Generates an Amazon Q App definition based on either a conversation or a
@@ -43,6 +42,21 @@ type PredictQAppInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PredictQAppInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PredictQAppInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PredictQAppInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InstanceId != nil {
+		s.WriteString(schemas.PredictQAppInput_instanceId, *v.InstanceId)
+	}
+	if v.Options != nil {
+		serializePredictQAppInputOptions(s, schemas.PredictQAppInput_options, v.Options)
+	}
+}
+
 type PredictQAppOutput struct {
 
 	// The generated Q App definition.
@@ -61,77 +75,56 @@ type PredictQAppOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PredictQAppOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PredictQAppOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PredictQAppOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.App != nil {
+		s.WriteStruct(schemas.PredictQAppOutput_app)
+		v.App.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProblemStatement != nil {
+		s.WriteString(schemas.PredictQAppOutput_problemStatement, *v.ProblemStatement)
+	}
+}
+func (v *PredictQAppOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PredictQAppOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PredictQAppOutput_app:
+			v.App = &types.PredictAppDefinition{}
+			return v.App.Deserialize(d)
+		case schemas.PredictQAppOutput_problemStatement:
+			v.ProblemStatement = new(string)
+			return d.ReadString(schemas.PredictQAppOutput_problemStatement, v.ProblemStatement)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationPredictQAppMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PredictQApp, schemas.PredictQAppInput, schemas.PredictQAppOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpPredictQApp{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PredictQApp, schemas.PredictQAppInput, schemas.PredictQAppOutput), output: &PredictQAppOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpPredictQApp{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "PredictQApp"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpPredictQAppValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opPredictQApp(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -146,22 +139,8 @@ func (c *Client) addOperationPredictQAppMiddlewares(stack *middleware.Stack, opt
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opPredictQApp(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "PredictQApp",
-	}
 }

@@ -1670,6 +1670,26 @@ func (m *validateOpUpdateSMBFileShareVisibility) HandleInitialize(ctx context.Co
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateSMBLdapsSettings struct {
+}
+
+func (*validateOpUpdateSMBLdapsSettings) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateSMBLdapsSettings) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateSMBLdapsSettingsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateSMBLdapsSettingsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateSMBLocalGroups struct {
 }
 
@@ -2080,6 +2100,10 @@ func addOpUpdateSMBFileShareValidationMiddleware(stack *middleware.Stack) error 
 
 func addOpUpdateSMBFileShareVisibilityValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateSMBFileShareVisibility{}, middleware.After)
+}
+
+func addOpUpdateSMBLdapsSettingsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateSMBLdapsSettings{}, middleware.After)
 }
 
 func addOpUpdateSMBLocalGroupsValidationMiddleware(stack *middleware.Stack) error {
@@ -3743,6 +3767,24 @@ func validateOpUpdateSMBFileShareVisibilityInput(v *UpdateSMBFileShareVisibility
 	}
 	if v.FileSharesVisible == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("FileSharesVisible"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateSMBLdapsSettingsInput(v *UpdateSMBLdapsSettingsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateSMBLdapsSettingsInput"}
+	if v.GatewayARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("GatewayARN"))
+	}
+	if len(v.Transport) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Transport"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

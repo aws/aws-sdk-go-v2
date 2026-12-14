@@ -4,11 +4,10 @@ package verifiedpermissions
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/verifiedpermissions/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/verifiedpermissions/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -38,6 +37,18 @@ type GetPolicyStoreAliasInput struct {
 	AliasName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetPolicyStoreAliasInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetPolicyStoreAliasInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetPolicyStoreAliasInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AliasName != nil {
+		s.WriteString(schemas.GetPolicyStoreAliasInput_aliasName, *v.AliasName)
+	}
 }
 
 type GetPolicyStoreAliasOutput struct {
@@ -76,77 +87,76 @@ type GetPolicyStoreAliasOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetPolicyStoreAliasOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetPolicyStoreAliasOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetPolicyStoreAliasOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AliasArn != nil {
+		s.WriteString(schemas.GetPolicyStoreAliasOutput_aliasArn, *v.AliasArn)
+	}
+	if v.AliasName != nil {
+		s.WriteString(schemas.GetPolicyStoreAliasOutput_aliasName, *v.AliasName)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GetPolicyStoreAliasOutput_createdAt, *v.CreatedAt)
+	}
+	if v.PolicyStoreId != nil {
+		s.WriteString(schemas.GetPolicyStoreAliasOutput_policyStoreId, *v.PolicyStoreId)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.GetPolicyStoreAliasOutput_state, string(v.State))
+	}
+}
+func (v *GetPolicyStoreAliasOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetPolicyStoreAliasOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetPolicyStoreAliasOutput_aliasArn:
+			v.AliasArn = new(string)
+			return d.ReadString(schemas.GetPolicyStoreAliasOutput_aliasArn, v.AliasArn)
+		case schemas.GetPolicyStoreAliasOutput_aliasName:
+			v.AliasName = new(string)
+			return d.ReadString(schemas.GetPolicyStoreAliasOutput_aliasName, v.AliasName)
+		case schemas.GetPolicyStoreAliasOutput_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetPolicyStoreAliasOutput_createdAt, v.CreatedAt)
+		case schemas.GetPolicyStoreAliasOutput_policyStoreId:
+			v.PolicyStoreId = new(string)
+			return d.ReadString(schemas.GetPolicyStoreAliasOutput_policyStoreId, v.PolicyStoreId)
+		case schemas.GetPolicyStoreAliasOutput_state:
+			var ev string
+			if err := d.ReadString(schemas.GetPolicyStoreAliasOutput_state, &ev); err != nil {
+				return err
+			}
+			v.State = types.AliasState(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetPolicyStoreAliasMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetPolicyStoreAlias, schemas.GetPolicyStoreAliasInput, schemas.GetPolicyStoreAliasOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson10_serializeOpGetPolicyStoreAlias{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetPolicyStoreAlias, schemas.GetPolicyStoreAliasInput, schemas.GetPolicyStoreAliasOutput), output: &GetPolicyStoreAliasOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson10_deserializeOpGetPolicyStoreAlias{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetPolicyStoreAlias"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetPolicyStoreAliasValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetPolicyStoreAlias(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -161,22 +171,8 @@ func (c *Client) addOperationGetPolicyStoreAliasMiddlewares(stack *middleware.St
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetPolicyStoreAlias(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetPolicyStoreAlias",
-	}
 }

@@ -6,11 +6,11 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rtbfabric/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rtbfabric/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithytime "github.com/aws/smithy-go/time"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	smithywaiter "github.com/aws/smithy-go/waiter"
 	"time"
 )
@@ -39,6 +39,18 @@ type GetResponderGatewayInput struct {
 	GatewayId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetResponderGatewayInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetResponderGatewayRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetResponderGatewayInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GatewayId != nil {
+		s.WriteString(schemas.GetResponderGatewayRequest_gatewayId, *v.GatewayId)
+	}
 }
 
 type GetResponderGatewayOutput struct {
@@ -81,6 +93,16 @@ type GetResponderGatewayOutput struct {
 	// The count of active links for the responder gateway.
 	ActiveLinksCount *int32
 
+	// The client routing policy of the gateway. This policy controls which
+	// Availability Zones RTB Fabric uses to reach the gateway for the requester
+	// gateways that send traffic to it. RTB Fabric omits this member if the gateway
+	// has never had a client routing policy. An omitted value means that the gateway
+	// uses AVAILABILITY_ZONE_AFFINITY . For more information, see [Configuring Availability Zone affinity] in the Amazon Web
+	// Services RTB Fabric User Guide.
+	//
+	// [Configuring Availability Zone affinity]: https://docs.aws.amazon.com/rtb-fabric/latest/userguide/working-with-responder-gateways.html#configuring-availability-zone-affinity
+	ClientRoutingPolicy types.ClientRoutingPolicy
+
 	// The timestamp of when the responder gateway was created.
 	CreatedAt *time.Time
 
@@ -90,14 +112,19 @@ type GetResponderGatewayOutput struct {
 	// The domain name of the responder gateway.
 	DomainName *string
 
+	// The causes of the failure, such as a deleted subnet. Present only when the
+	// resource has failed.
+	ErrorDetails []types.ErrorDetail
+
 	// The external inbound endpoint for the responder gateway.
 	ExternalInboundEndpoint *string
 
 	// The type of gateway. Valid values are EXTERNAL or INTERNAL .
 	GatewayType types.GatewayType
 
-	// The count of inbound links for the responder gateway.
-	InboundLinksCount *int32
+	// The count of requested links waiting for the responder gateway to accept or
+	// reject.
+	LinksRequestedCount *int32
 
 	// The listener configuration for the responder gateway.
 	ListenerConfig *types.ListenerConfig
@@ -124,77 +151,189 @@ type GetResponderGatewayOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetResponderGatewayOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetResponderGatewayResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetResponderGatewayOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActiveLinksCount != nil {
+		s.WriteInt32(schemas.GetResponderGatewayResponse_activeLinksCount, *v.ActiveLinksCount)
+	}
+	if v.ClientRoutingPolicy != "" {
+		s.WriteString(schemas.GetResponderGatewayResponse_clientRoutingPolicy, string(v.ClientRoutingPolicy))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GetResponderGatewayResponse_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.GetResponderGatewayResponse_description, *v.Description)
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.GetResponderGatewayResponse_domainName, *v.DomainName)
+	}
+	if v.ErrorDetails != nil {
+		serializeErrorDetails(s, schemas.GetResponderGatewayResponse_errorDetails, v.ErrorDetails)
+	}
+	if v.ExternalInboundEndpoint != nil {
+		s.WriteString(schemas.GetResponderGatewayResponse_externalInboundEndpoint, *v.ExternalInboundEndpoint)
+	}
+	if v.GatewayId != nil {
+		s.WriteString(schemas.GetResponderGatewayResponse_gatewayId, *v.GatewayId)
+	}
+	if v.GatewayType != "" {
+		s.WriteString(schemas.GetResponderGatewayResponse_gatewayType, string(v.GatewayType))
+	}
+	if v.LinksRequestedCount != nil {
+		s.WriteInt32(schemas.GetResponderGatewayResponse_linksRequestedCount, *v.LinksRequestedCount)
+	}
+	if v.ListenerConfig != nil {
+		s.WriteStruct(schemas.GetResponderGatewayResponse_listenerConfig)
+		v.ListenerConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ManagedEndpointConfiguration != nil {
+		serializeManagedEndpointConfiguration(s, schemas.GetResponderGatewayResponse_managedEndpointConfiguration, v.ManagedEndpointConfiguration)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.GetResponderGatewayResponse_port, *v.Port)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.GetResponderGatewayResponse_protocol, string(v.Protocol))
+	}
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIdList(s, schemas.GetResponderGatewayResponse_securityGroupIds, v.SecurityGroupIds)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GetResponderGatewayResponse_status, string(v.Status))
+	}
+	if v.SubnetIds != nil {
+		serializeSubnetIdList(s, schemas.GetResponderGatewayResponse_subnetIds, v.SubnetIds)
+	}
+	if v.Tags != nil {
+		serializeTagsMap(s, schemas.GetResponderGatewayResponse_tags, v.Tags)
+	}
+	if v.TotalLinksCount != nil {
+		s.WriteInt32(schemas.GetResponderGatewayResponse_totalLinksCount, *v.TotalLinksCount)
+	}
+	if v.TrustStoreConfiguration != nil {
+		s.WriteStruct(schemas.GetResponderGatewayResponse_trustStoreConfiguration)
+		v.TrustStoreConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.GetResponderGatewayResponse_updatedAt, *v.UpdatedAt)
+	}
+	if v.VpcId != nil {
+		s.WriteString(schemas.GetResponderGatewayResponse_vpcId, *v.VpcId)
+	}
+}
+func (v *GetResponderGatewayOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetResponderGatewayResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetResponderGatewayResponse_activeLinksCount:
+			v.ActiveLinksCount = new(int32)
+			return d.ReadInt32(schemas.GetResponderGatewayResponse_activeLinksCount, v.ActiveLinksCount)
+		case schemas.GetResponderGatewayResponse_clientRoutingPolicy:
+			var ev string
+			if err := d.ReadString(schemas.GetResponderGatewayResponse_clientRoutingPolicy, &ev); err != nil {
+				return err
+			}
+			v.ClientRoutingPolicy = types.ClientRoutingPolicy(ev)
+			return nil
+		case schemas.GetResponderGatewayResponse_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetResponderGatewayResponse_createdAt, v.CreatedAt)
+		case schemas.GetResponderGatewayResponse_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.GetResponderGatewayResponse_description, v.Description)
+		case schemas.GetResponderGatewayResponse_domainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.GetResponderGatewayResponse_domainName, v.DomainName)
+		case schemas.GetResponderGatewayResponse_errorDetails:
+			return deserializeErrorDetails(d, schemas.GetResponderGatewayResponse_errorDetails, &v.ErrorDetails)
+		case schemas.GetResponderGatewayResponse_externalInboundEndpoint:
+			v.ExternalInboundEndpoint = new(string)
+			return d.ReadString(schemas.GetResponderGatewayResponse_externalInboundEndpoint, v.ExternalInboundEndpoint)
+		case schemas.GetResponderGatewayResponse_gatewayId:
+			v.GatewayId = new(string)
+			return d.ReadString(schemas.GetResponderGatewayResponse_gatewayId, v.GatewayId)
+		case schemas.GetResponderGatewayResponse_gatewayType:
+			var ev string
+			if err := d.ReadString(schemas.GetResponderGatewayResponse_gatewayType, &ev); err != nil {
+				return err
+			}
+			v.GatewayType = types.GatewayType(ev)
+			return nil
+		case schemas.GetResponderGatewayResponse_linksRequestedCount:
+			v.LinksRequestedCount = new(int32)
+			return d.ReadInt32(schemas.GetResponderGatewayResponse_linksRequestedCount, v.LinksRequestedCount)
+		case schemas.GetResponderGatewayResponse_listenerConfig:
+			v.ListenerConfig = &types.ListenerConfig{}
+			return v.ListenerConfig.Deserialize(d)
+		case schemas.GetResponderGatewayResponse_managedEndpointConfiguration:
+			return deserializeManagedEndpointConfiguration(d, schemas.GetResponderGatewayResponse_managedEndpointConfiguration, &v.ManagedEndpointConfiguration)
+		case schemas.GetResponderGatewayResponse_port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.GetResponderGatewayResponse_port, v.Port)
+		case schemas.GetResponderGatewayResponse_protocol:
+			var ev string
+			if err := d.ReadString(schemas.GetResponderGatewayResponse_protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = types.Protocol(ev)
+			return nil
+		case schemas.GetResponderGatewayResponse_securityGroupIds:
+			return deserializeSecurityGroupIdList(d, schemas.GetResponderGatewayResponse_securityGroupIds, &v.SecurityGroupIds)
+		case schemas.GetResponderGatewayResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.GetResponderGatewayResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.ResponderGatewayStatus(ev)
+			return nil
+		case schemas.GetResponderGatewayResponse_subnetIds:
+			return deserializeSubnetIdList(d, schemas.GetResponderGatewayResponse_subnetIds, &v.SubnetIds)
+		case schemas.GetResponderGatewayResponse_tags:
+			return deserializeTagsMap(d, schemas.GetResponderGatewayResponse_tags, &v.Tags)
+		case schemas.GetResponderGatewayResponse_totalLinksCount:
+			v.TotalLinksCount = new(int32)
+			return d.ReadInt32(schemas.GetResponderGatewayResponse_totalLinksCount, v.TotalLinksCount)
+		case schemas.GetResponderGatewayResponse_trustStoreConfiguration:
+			v.TrustStoreConfiguration = &types.TrustStoreConfiguration{}
+			return v.TrustStoreConfiguration.Deserialize(d)
+		case schemas.GetResponderGatewayResponse_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetResponderGatewayResponse_updatedAt, v.UpdatedAt)
+		case schemas.GetResponderGatewayResponse_vpcId:
+			v.VpcId = new(string)
+			return d.ReadString(schemas.GetResponderGatewayResponse_vpcId, v.VpcId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetResponderGatewayMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetResponderGateway, schemas.GetResponderGatewayRequest, schemas.GetResponderGatewayResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetResponderGateway{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetResponderGateway, schemas.GetResponderGatewayRequest, schemas.GetResponderGatewayResponse), output: &GetResponderGatewayOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetResponderGateway{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetResponderGateway"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetResponderGatewayValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetResponderGateway(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -207,12 +346,6 @@ func (c *Client) addOperationGetResponderGatewayMiddlewares(stack *middleware.St
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -381,6 +514,16 @@ func (w *ResponderGatewayActiveWaiter) WaitForOutput(ctx context.Context, params
 }
 
 func responderGatewayActiveStateRetryable(ctx context.Context, input *GetResponderGatewayInput, output *GetResponderGatewayOutput, err error) (bool, error) {
+
+	if err == nil {
+		v1 := output.Status
+		expectedValue := "CREATE_FAILED"
+		var pathValue string
+		pathValue = string(v1)
+		if pathValue == expectedValue {
+			return false, fmt.Errorf("waiter state transitioned to Failure")
+		}
+	}
 
 	if err == nil {
 		v1 := output.Status
@@ -581,6 +724,16 @@ func responderGatewayDeletedStateRetryable(ctx context.Context, input *GetRespon
 
 	if err == nil {
 		v1 := output.Status
+		expectedValue := "DELETE_FAILED"
+		var pathValue string
+		pathValue = string(v1)
+		if pathValue == expectedValue {
+			return false, fmt.Errorf("waiter state transitioned to Failure")
+		}
+	}
+
+	if err == nil {
+		v1 := output.Status
 		expectedValue := "DELETED"
 		var pathValue string
 		pathValue = string(v1)
@@ -619,11 +772,3 @@ type GetResponderGatewayAPIClient interface {
 }
 
 var _ GetResponderGatewayAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opGetResponderGateway(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetResponderGateway",
-	}
-}

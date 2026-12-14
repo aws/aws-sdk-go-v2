@@ -190,6 +190,439 @@
                 "aws.protocols#awsJson1_1": {},
                 "smithy.api#documentation": "<p>You can use the Cost Explorer API to programmatically query your cost and usage data.\n      You can query for aggregated data such as total monthly costs or total daily usage. You can\n      also query for granular data. This might include the number of daily write operations for\n      Amazon DynamoDB database tables in your production environment. </p>\n         <p>Service Endpoint</p>\n         <p>The Cost Explorer API provides the following endpoint:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>https://ce.us-east-1.amazonaws.com</code>\n               </p>\n            </li>\n         </ul>\n         <p>For information about the costs that are associated with the Cost Explorer API, see\n        <a href=\"http://aws.amazon.com/aws-cost-management/pricing/\">Amazon Web Services Cost\n        Management Pricing</a>.</p>",
                 "smithy.api#title": "AWS Cost Explorer Service",
+                "smithy.rules#endpointBdd": {
+                    "version": "1.1",
+                    "parameters": {
+                        "UseDualStack": {
+                            "builtIn": "AWS::UseDualStack",
+                            "required": true,
+                            "default": false,
+                            "documentation": "When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.",
+                            "type": "boolean"
+                        },
+                        "UseFIPS": {
+                            "builtIn": "AWS::UseFIPS",
+                            "required": true,
+                            "default": false,
+                            "documentation": "When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.",
+                            "type": "boolean"
+                        },
+                        "Endpoint": {
+                            "builtIn": "SDK::Endpoint",
+                            "required": false,
+                            "documentation": "Override the endpoint used to send this request",
+                            "type": "string"
+                        },
+                        "Region": {
+                            "builtIn": "AWS::Region",
+                            "required": false,
+                            "documentation": "The AWS region used to dispatch the request.",
+                            "type": "string"
+                        }
+                    },
+                    "conditions": [
+                        {
+                            "fn": "isSet",
+                            "argv": [
+                                {
+                                    "ref": "Endpoint"
+                                }
+                            ]
+                        },
+                        {
+                            "fn": "isSet",
+                            "argv": [
+                                {
+                                    "ref": "Region"
+                                }
+                            ]
+                        },
+                        {
+                            "fn": "aws.partition",
+                            "argv": [
+                                {
+                                    "ref": "Region"
+                                }
+                            ],
+                            "assign": "PartitionResult"
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "ref": "UseFIPS"
+                                },
+                                true
+                            ]
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "supportsFIPS"
+                                    ]
+                                },
+                                true
+                            ]
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "ref": "UseDualStack"
+                                },
+                                true
+                            ]
+                        },
+                        {
+                            "fn": "stringEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "name"
+                                    ]
+                                },
+                                "aws-iso"
+                            ]
+                        },
+                        {
+                            "fn": "stringEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "name"
+                                    ]
+                                },
+                                "aws-iso-b"
+                            ]
+                        },
+                        {
+                            "fn": "stringEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "name"
+                                    ]
+                                },
+                                "aws-iso-e"
+                            ]
+                        },
+                        {
+                            "fn": "stringEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "name"
+                                    ]
+                                },
+                                "aws"
+                            ]
+                        },
+                        {
+                            "fn": "stringEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "name"
+                                    ]
+                                },
+                                "aws-cn"
+                            ]
+                        },
+                        {
+                            "fn": "stringEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "name"
+                                    ]
+                                },
+                                "aws-iso-f"
+                            ]
+                        },
+                        {
+                            "fn": "stringEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "name"
+                                    ]
+                                },
+                                "aws-eusc"
+                            ]
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "supportsDualStack"
+                                    ]
+                                },
+                                true
+                            ]
+                        }
+                    ],
+                    "results": [
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: FIPS and custom endpoint are not supported",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: Dualstack and custom endpoint are not supported",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": {
+                                    "ref": "Endpoint"
+                                },
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://ce.us-east-1.api.aws",
+                                "properties": {
+                                    "authSchemes": [
+                                        {
+                                            "name": "sigv4",
+                                            "signingRegion": "us-east-1"
+                                        }
+                                    ]
+                                },
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://ce.cn-northwest-1.api.amazonwebservices.com.cn",
+                                "properties": {
+                                    "authSchemes": [
+                                        {
+                                            "name": "sigv4",
+                                            "signingRegion": "cn-northwest-1"
+                                        }
+                                    ]
+                                },
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://ce.us-iso-east-1.c2s.ic.gov",
+                                "properties": {
+                                    "authSchemes": [
+                                        {
+                                            "name": "sigv4",
+                                            "signingRegion": "us-iso-east-1"
+                                        }
+                                    ]
+                                },
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://ce.us-isob-east-1.sc2s.sgov.gov",
+                                "properties": {
+                                    "authSchemes": [
+                                        {
+                                            "name": "sigv4",
+                                            "signingRegion": "us-isob-east-1"
+                                        }
+                                    ]
+                                },
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://ce.eu-isoe-west-1.cloud.adc-e.uk",
+                                "properties": {
+                                    "authSchemes": [
+                                        {
+                                            "name": "sigv4",
+                                            "signingRegion": "eu-isoe-west-1"
+                                        }
+                                    ]
+                                },
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://ce.us-isof-south-1.csp.hci.ic.gov",
+                                "properties": {
+                                    "authSchemes": [
+                                        {
+                                            "name": "sigv4",
+                                            "signingRegion": "us-isof-south-1"
+                                        }
+                                    ]
+                                },
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://ce.eusc-de-east-1.api.amazonwebservices.eu",
+                                "properties": {
+                                    "authSchemes": [
+                                        {
+                                            "name": "sigv4",
+                                            "signingRegion": "eusc-de-east-1"
+                                        }
+                                    ]
+                                },
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://ce-fips.{PartitionResult#implicitGlobalRegion}.{PartitionResult#dualStackDnsSuffix}",
+                                "properties": {
+                                    "authSchemes": [
+                                        {
+                                            "name": "sigv4",
+                                            "signingRegion": "{PartitionResult#implicitGlobalRegion}"
+                                        }
+                                    ]
+                                },
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "FIPS and DualStack are enabled, but this partition does not support one or both",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://ce-fips.{PartitionResult#implicitGlobalRegion}.{PartitionResult#dnsSuffix}",
+                                "properties": {
+                                    "authSchemes": [
+                                        {
+                                            "name": "sigv4",
+                                            "signingRegion": "{PartitionResult#implicitGlobalRegion}"
+                                        }
+                                    ]
+                                },
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "FIPS is enabled but this partition does not support FIPS",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://ce.{PartitionResult#implicitGlobalRegion}.{PartitionResult#dualStackDnsSuffix}",
+                                "properties": {
+                                    "authSchemes": [
+                                        {
+                                            "name": "sigv4",
+                                            "signingRegion": "{PartitionResult#implicitGlobalRegion}"
+                                        }
+                                    ]
+                                },
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "DualStack is enabled but this partition does not support DualStack",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://ce.{PartitionResult#implicitGlobalRegion}.{PartitionResult#dnsSuffix}",
+                                "properties": {
+                                    "authSchemes": [
+                                        {
+                                            "name": "sigv4",
+                                            "signingRegion": "{PartitionResult#implicitGlobalRegion}"
+                                        }
+                                    ]
+                                },
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: Missing Region",
+                            "type": "error"
+                        }
+                    ],
+                    "root": 2,
+                    "nodeCount": 21,
+                    "nodes": "/////wAAAAH/////AAAAAAAAABQAAAADAAAAAQAAAAQF9eESAAAAAgAAAAUF9eESAAAAAwAAABAAAAAGAAAABQAAAAwAAAAHAAAABgX14QYAAAAIAAAABwX14QcAAAAJAAAACAX14QgAAAAKAAAACwX14QkAAAALAAAADAX14QoF9eERAAAACQX14QQAAAANAAAACgX14QUAAAAOAAAADAX14QoAAAAPAAAADQX14Q8F9eEQAAAABAAAABIAAAARAAAABQX14QwF9eEOAAAABQAAABMF9eENAAAADQX14QsF9eEMAAAAAwX14QEAAAAVAAAABQX14QIF9eED"
+                },
                 "smithy.rules#endpointRuleSet": {
                     "version": "1.0",
                     "parameters": {
@@ -1655,6 +2088,12 @@
                     "traits": {
                         "smithy.api#enumValue": "CUSTOM_COMMITMENT"
                     }
+                },
+                "TARGET_AVERAGE_COVERAGE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TARGET_AVERAGE_COVERAGE"
+                    }
                 }
             }
         },
@@ -2584,7 +3023,7 @@
                 "SupportedResourceTypes": {
                     "target": "com.amazonaws.costexplorer#ResourceTypes",
                     "traits": {
-                        "smithy.api#documentation": "<p>\n            The resource types supported by a specific cost category.\n        </p>"
+                        "smithy.api#documentation": "<p>\n            The resource types supported by a specific cost category. The valid values are <code>billing:rispgroupsharing</code>, <code>billing:billingview</code>, <code>billing:creditsharing</code>, <code>billing:benefitlevelsharing</code>, and <code>billing:benefitgroupsharing</code>.\n        </p>"
                     }
                 }
             },
@@ -2604,7 +3043,7 @@
                 "ResourceArn": {
                     "target": "com.amazonaws.costexplorer#GenericArn",
                     "traits": {
-                        "smithy.api#documentation": "<p>\n            The unique identifier for an associated resource.\n        </p>"
+                        "smithy.api#documentation": "<p>\n            The unique identifier for an associated resource. For benefit level sharing, the ARN is <code>arn:aws:billing::<accountId>:benefitlevelsharing/<ri|sp>/<benefitId>/<prioritized|restricted></code> or <code>arn:aws:billing::<payerAccountId>:benefitlevelsharing/credit/<creditId></code>. For a Reserved Instance, <code><accountId></code> is the management account. For a Savings Plan, it's the account that owns the Savings Plan. For benefit group sharing, the ARN is <code>arn:aws:billing::<payerAccountId>:benefitgroupsharing/<risp|credit>/<payerAccountId></code>.\n        </p>"
                     }
                 },
                 "CostCategoryName": {
@@ -2892,12 +3331,12 @@
                 "MatchOptions": {
                     "target": "com.amazonaws.costexplorer#MatchOptions",
                     "traits": {
-                        "smithy.api#documentation": "<p>The match options that you can use to filter your results. MatchOptions is only\n            applicable for actions related to cost category. The default values for\n                <code>MatchOptions</code> is <code>EQUALS</code> and <code>CASE_SENSITIVE</code>.\n        </p>"
+                        "smithy.api#documentation": "<p>The match options that you can use to filter your results. The supported values\n            depend on the operation. Refer to the documentation for each specific API to see what is\n            supported. For example, <code>GetCostAndUsage</code> supports the following\n            values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>EQUALS</code> - Matches values exactly.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ABSENT</code> - Matches costs that don't have a value for the\n                    key.</p>\n            </li>\n            <li>\n               <p>\n                  <code>CASE_SENSITIVE</code> - Matches values with case sensitivity.</p>\n            </li>\n         </ul>\n         <p>The default values for <code>MatchOptions</code> are <code>EQUALS</code> and\n                <code>CASE_SENSITIVE</code>.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>The Cost Categories values used for filtering the costs.</p>\n         <p>If <code>Values</code> and <code>Key</code> are not specified, the <code>ABSENT</code>\n            <code>MatchOption</code> is applied to all Cost Categories. That is, it filters on\n            resources that aren't mapped to any Cost Categories.</p>\n         <p>If <code>Values</code> is provided and <code>Key</code> isn't specified, the\n                <code>ABSENT</code>\n            <code>MatchOption</code> is applied to the Cost Categories <code>Key</code> only. That\n            is, it filters on resources without the given Cost Categories key.</p>"
+                "smithy.api#documentation": "<p>The Cost Categories values used for filtering the costs.</p>\n         <p>In operations that support <code>ABSENT</code>, such as <code>GetCostAndUsage</code>,\n            you can filter on resources that aren't mapped to any Cost Categories. Set\n                <code>MatchOptions</code> to <code>ABSENT</code> and omit <code>Key</code> and\n                <code>Values</code>. Not all operations support <code>ABSENT</code>. For example,\n                <code>GetReservationCoverage</code>, <code>GetSavingsPlansCoverage</code>, and cost\n            category rules don't.</p>\n         <p>To filter on resources without a given Cost Categories key, set\n                <code>MatchOptions</code> to <code>ABSENT</code>, specify the <code>Key</code>,\n            and omit <code>Values</code>.</p>\n         <p>A <code>Key</code> without <code>Values</code> doesn't apply <code>ABSENT</code>. In\n            Cost Explorer operations such as <code>GetCostAndUsage</code>, unless\n                <code>MatchOptions</code> includes <code>ABSENT</code>, you must specify both\n                <code>Key</code> and <code>Values</code>, or the request fails with a\n                <code>ValidationException</code>.</p>\n         <p>If <code>MatchOptions</code> includes <code>ABSENT</code> and you also specify\n                <code>Values</code>, the request fails with a <code>ValidationException</code>.</p>"
             }
         },
         "com.amazonaws.costexplorer#CostCategoryValuesList": {
@@ -2994,7 +3433,7 @@
                 "CoverageCost": {
                     "target": "com.amazonaws.costexplorer#CoverageCost",
                     "traits": {
-                        "smithy.api#documentation": "<p>The amount of cost that the reservation covered.</p>"
+                        "smithy.api#documentation": "<p>The cost of the On-Demand Instance usage that reservations didn't cover, at public\n            On-Demand rates.</p>"
                     }
                 }
             },
@@ -3034,12 +3473,12 @@
                 "OnDemandCost": {
                     "target": "com.amazonaws.costexplorer#OnDemandCost",
                     "traits": {
-                        "smithy.api#documentation": "<p>How much an On-Demand Instance costs.</p>"
+                        "smithy.api#documentation": "<p>The cost of the On-Demand Instance usage that reservations didn't cover (the usage in\n                <code>OnDemandHours</code>), at public On-Demand rates. It doesn't include Spot\n            usage or usage that Savings Plans covered. This isn't your billed cost. It's 0 for usage\n            that has no public On-Demand rate.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>How much it costs to run an instance.</p>"
+                "smithy.api#documentation": "<p>The cost of the On-Demand Instance usage that reservations didn't cover.</p>"
             }
         },
         "com.amazonaws.costexplorer#CoverageHours": {
@@ -3826,7 +4265,41 @@
                     "traits": {
                         "smithy.api#enumValue": "ANOMALY_TOTAL_IMPACT_PERCENTAGE"
                     }
+                },
+                "PRODUCT_ATTRIBUTE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PRODUCT_ATTRIBUTE"
+                    }
+                },
+                "IDENTITY_CENTER_USER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IDENTITY_CENTER_USER"
+                    }
+                },
+                "IAM_PRINCIPAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IAM_PRINCIPAL"
+                    }
+                },
+                "IDENTITY_CENTER_GROUP": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IDENTITY_CENTER_GROUP"
+                    }
                 }
+            }
+        },
+        "com.amazonaws.costexplorer#DimensionKey": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 1024
+                },
+                "smithy.api#pattern": "^[\\S\\s]*$"
             }
         },
         "com.amazonaws.costexplorer#DimensionValues": {
@@ -3835,7 +4308,7 @@
                 "Key": {
                     "target": "com.amazonaws.costexplorer#Dimension",
                     "traits": {
-                        "smithy.api#documentation": "<p>The names of the metadata types that you can use to filter and group your results. For\n            example, <code>AZ</code> returns a list of Availability Zones.</p>\n         <p>Not all dimensions are supported in each API. Refer to the documentation for each\n            specific API to see what is supported.</p>\n         <p>\n            <code>LINKED_ACCOUNT_NAME</code> and <code>SERVICE_CODE</code> can only be used in\n                <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html\">CostCategoryRule</a>.</p>\n         <p>\n            <code>ANOMALY_TOTAL_IMPACT_ABSOLUTE</code> and\n                <code>ANOMALY_TOTAL_IMPACT_PERCENTAGE</code> can only be used in <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AnomalySubscription.html\">AnomalySubscriptions</a>.</p>"
+                        "smithy.api#documentation": "<p>The names of the metadata types that you can use to filter and group your results. For\n            example, <code>AZ</code> returns a list of Availability Zones.</p>\n         <p>Not all dimensions are supported in each API. Refer to the documentation for each\n            specific API to see what is supported.</p>\n         <p>\n            <code>LINKED_ACCOUNT_NAME</code> and <code>SERVICE_CODE</code> can only be used in\n                <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html\">CostCategoryRule</a>.</p>\n         <p>\n            <code>ANOMALY_TOTAL_IMPACT_ABSOLUTE</code> and\n                <code>ANOMALY_TOTAL_IMPACT_PERCENTAGE</code> can only be used in <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AnomalySubscription.html\">AnomalySubscriptions</a>.</p>\n         <p>Use <code>PRODUCT_ATTRIBUTE</code> only as the <code>Dimension</code> in\n                <code>GetDimensionValues</code>. To filter or group by product attributes, use the\n                <code>ProductAttributes</code> field of <code>Expression</code> or the\n                <code>PRODUCT_ATTRIBUTE</code> group type.</p>"
                     }
                 },
                 "Values": {
@@ -3847,7 +4320,7 @@
                 "MatchOptions": {
                     "target": "com.amazonaws.costexplorer#MatchOptions",
                     "traits": {
-                        "smithy.api#documentation": "<p>The match options that you can use to filter your results.</p>\n         <p>\n            <code>MatchOptions</code> is only applicable for actions related to cost category and\n            Anomaly Subscriptions. Refer to the documentation for each specific API to see what is\n            supported.</p>\n         <p>The default values for <code>MatchOptions</code> are <code>EQUALS</code> and\n                <code>CASE_SENSITIVE</code>.</p>"
+                        "smithy.api#documentation": "<p>The match options that you can use to filter your results.</p>\n         <p>The supported <code>MatchOptions</code> values depend on the operation. Refer to the\n            documentation for each specific API to see what is supported. For example, for\n                <code>Dimensions</code> filters, <code>GetCostAndUsage</code> supports only\n                <code>EQUALS</code> and <code>CASE_SENSITIVE</code>. Other match options are\n            supported only by specific operations, such as cost category rules and anomaly\n            subscriptions.</p>\n         <p>The default values for <code>MatchOptions</code> are <code>EQUALS</code> and\n                <code>CASE_SENSITIVE</code>.</p>"
                     }
                 }
             },
@@ -4314,10 +4787,16 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The filter that's based on <code>CostCategory</code> values.</p>"
                     }
+                },
+                "ProductAttributes": {
+                    "target": "com.amazonaws.costexplorer#ProductAttributeValues",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The filter that's based on <code>ProductAttributeValues</code>. Use it to filter the\n            costs of supported services, such as Amazon Bedrock, by product attributes. The following\n            operations support this filter: <code>GetCostAndUsage</code>,\n                <code>GetCostAndUsageWithResources</code>, <code>GetDimensionValues</code> (in the\n                <code>COST_AND_USAGE</code> context), <code>GetTags</code>, and\n                <code>GetCostCategories</code>. For the supported services and keys, see <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html\">\n               <code>ProductAttributeValues</code>\n            </a>.</p>"
+                    }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Use <code>Expression</code> to filter in various Cost Explorer APIs.</p>\n         <p>Not all <code>Expression</code> types are supported in each API. Refer to the\n            documentation for each specific API to see what is supported.</p>\n         <p>There are two patterns:</p>\n         <ul>\n            <li>\n               <p>Simple dimension values.</p>\n               <ul>\n                  <li>\n                     <p>There are three types of simple dimension values:\n                                <code>CostCategories</code>, <code>Tags</code>, and\n                                <code>Dimensions</code>.</p>\n                     <ul>\n                        <li>\n                           <p>Specify the <code>CostCategories</code> field to define a\n                                    filter that acts on Cost Categories.</p>\n                        </li>\n                        <li>\n                           <p>Specify the <code>Tags</code> field to define a filter that\n                                    acts on Cost Allocation Tags.</p>\n                        </li>\n                        <li>\n                           <p>Specify the <code>Dimensions</code> field to define a filter\n                                    that acts on the <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html\">\n                                 <code>DimensionValues</code>\n                              </a>.</p>\n                        </li>\n                     </ul>\n                  </li>\n                  <li>\n                     <p>For each filter type, you can set the dimension name and values for\n                            the filters that you plan to use.</p>\n                     <ul>\n                        <li>\n                           <p>For example, you can filter for <code>REGION==us-east-1 OR\n                                        REGION==us-west-1</code>. For\n                                        <code>GetRightsizingRecommendation</code>, the Region is a\n                                    full name (for example, <code>REGION==US East (N.\n                                        Virginia)</code>.</p>\n                        </li>\n                        <li>\n                           <p>The corresponding <code>Expression</code> for this example is\n                                    as follows: <code>{ \"Dimensions\": { \"Key\": \"REGION\", \"Values\": [\n                                        \"us-east-1\", \"us-west-1\" ] } }</code>\n                           </p>\n                        </li>\n                        <li>\n                           <p>As shown in the previous example, lists of dimension values\n                                    are combined with <code>OR</code> when applying the\n                                    filter.</p>\n                        </li>\n                     </ul>\n                  </li>\n                  <li>\n                     <p>You can also set different match options to further control how the\n                            filter behaves. Not all APIs support match options. Refer to the\n                            documentation for each specific API to see what is supported.</p>\n                     <ul>\n                        <li>\n                           <p>For example, you can filter for linked account names that\n                                    start with \"a\".</p>\n                        </li>\n                        <li>\n                           <p>The corresponding <code>Expression</code> for this example is\n                                    as follows: <code>{ \"Dimensions\": { \"Key\":\n                                        \"LINKED_ACCOUNT_NAME\", \"MatchOptions\": [ \"STARTS_WITH\" ],\n                                        \"Values\": [ \"a\" ] } }</code>\n                           </p>\n                        </li>\n                     </ul>\n                  </li>\n               </ul>\n            </li>\n            <li>\n               <p>Compound <code>Expression</code> types with logical operations.</p>\n               <ul>\n                  <li>\n                     <p>You can use multiple <code>Expression</code> types and the logical\n                            operators <code>AND/OR/NOT</code> to create a list of one or more\n                                <code>Expression</code> objects. By doing this, you can filter by\n                            more advanced options.</p>\n                  </li>\n                  <li>\n                     <p>For example, you can filter by <code>((REGION == us-east-1 OR REGION\n                                == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE !=\n                                DataTransfer)</code>.</p>\n                  </li>\n                  <li>\n                     <p>The corresponding <code>Expression</code> for this example is as\n                            follows: <code>{ \"And\": [ {\"Or\": [ {\"Dimensions\": { \"Key\": \"REGION\",\n                                \"Values\": [ \"us-east-1\", \"us-west-1\" ] }}, {\"Tags\": { \"Key\":\n                                \"TagName\", \"Values\": [\"Value1\"] } } ]}, {\"Not\": {\"Dimensions\": {\n                                \"Key\": \"USAGE_TYPE\", \"Values\": [\"DataTransfer\"] }}} ] }\n                            </code>\n                     </p>\n                  </li>\n               </ul>\n               <note>\n                  <p>Because each <code>Expression</code> can have only one operator, the\n                        service returns an error if more than one is specified. The following\n                        example shows an <code>Expression</code> object that creates an error:\n                            <code> { \"And\": [ ... ], \"Dimensions\": { \"Key\": \"USAGE_TYPE\", \"Values\":\n                            [ \"DataTransfer\" ] } } </code>\n                  </p>\n                  <p>The following is an example of the corresponding error message:\n                            <code>\"Expression has more than one roots. Only one root operator is\n                            allowed for each expression: And, Or, Not, Dimensions, Tags,\n                            CostCategories\"</code>\n                  </p>\n               </note>\n            </li>\n         </ul>\n         <note>\n            <p>For the <code>GetRightsizingRecommendation</code> action, a combination of OR and\n                NOT isn't supported. OR isn't supported between different dimensions, or dimensions\n                and tags. NOT operators aren't supported. Dimensions are also limited to\n                    <code>LINKED_ACCOUNT</code>, <code>REGION</code>, or\n                    <code>RIGHTSIZING_TYPE</code>.</p>\n            <p>For the <code>GetReservationPurchaseRecommendation</code> action, only NOT is\n                supported. AND and OR aren't supported. Dimensions are limited to\n                    <code>LINKED_ACCOUNT</code>.</p>\n         </note>"
+                "smithy.api#documentation": "<p>Use <code>Expression</code> to filter in various Cost Explorer APIs.</p>\n         <p>Not all <code>Expression</code> types are supported in each API. Refer to the\n            documentation for each specific API to see what is supported.</p>\n         <p>There are two patterns:</p>\n         <ul>\n            <li>\n               <p>Simple dimension values.</p>\n               <ul>\n                  <li>\n                     <p>There are four types of simple dimension values:\n                                <code>CostCategories</code>, <code>Tags</code>,\n                                <code>Dimensions</code>, and\n                            <code>ProductAttributes</code>.</p>\n                     <ul>\n                        <li>\n                           <p>Specify the <code>CostCategories</code> field to define a\n                                    filter that acts on Cost Categories.</p>\n                        </li>\n                        <li>\n                           <p>Specify the <code>Tags</code> field to define a filter that\n                                    acts on Cost Allocation Tags.</p>\n                        </li>\n                        <li>\n                           <p>Specify the <code>Dimensions</code> field to define a filter\n                                    that acts on the <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html\">\n                                 <code>DimensionValues</code>\n                              </a>.</p>\n                        </li>\n                        <li>\n                           <p>Specify the <code>ProductAttributes</code> field to define a\n                                    filter that acts on the product attributes of supported\n                                    services, such as Amazon Bedrock. Only\n                                        <code>GetCostAndUsage</code>,\n                                        <code>GetCostAndUsageWithResources</code>,\n                                        <code>GetDimensionValues</code> (in the\n                                        <code>COST_AND_USAGE</code> context),\n                                        <code>GetTags</code>, and <code>GetCostCategories</code>\n                                    support <code>ProductAttributes</code>. For the supported\n                                    services, keys and <code>SERVICE</code> filter rules, see <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html\">\n                                 <code>ProductAttributeValues</code>\n                              </a>.</p>\n                        </li>\n                     </ul>\n                  </li>\n                  <li>\n                     <p>For each filter type, you can set the dimension name and values for\n                            the filters that you plan to use.</p>\n                     <ul>\n                        <li>\n                           <p>For example, you can filter for <code>REGION==us-east-1 OR\n                                        REGION==us-west-1</code>. For\n                                        <code>GetRightsizingRecommendation</code>, the Region is a\n                                    full name (for example, <code>REGION==US East (N.\n                                        Virginia)</code>.</p>\n                        </li>\n                        <li>\n                           <p>The corresponding <code>Expression</code> for this example is\n                                    as follows: <code>{ \"Dimensions\": { \"Key\": \"REGION\", \"Values\": [\n                                        \"us-east-1\", \"us-west-1\" ] } }</code>\n                           </p>\n                        </li>\n                        <li>\n                           <p>As shown in the previous example, lists of dimension values\n                                    are combined with <code>OR</code> when applying the\n                                    filter.</p>\n                        </li>\n                     </ul>\n                  </li>\n                  <li>\n                     <p>You can also set different match options to further control how the\n                            filter behaves. Not all APIs support match options. Refer to the\n                            documentation for each specific API to see what is supported.</p>\n                     <ul>\n                        <li>\n                           <p>For example, you can filter for linked account names that\n                                    start with \"a\".</p>\n                        </li>\n                        <li>\n                           <p>The corresponding <code>Expression</code> for this example is\n                                    as follows: <code>{ \"Dimensions\": { \"Key\":\n                                        \"LINKED_ACCOUNT_NAME\", \"MatchOptions\": [ \"STARTS_WITH\" ],\n                                        \"Values\": [ \"a\" ] } }</code>\n                           </p>\n                        </li>\n                     </ul>\n                  </li>\n               </ul>\n            </li>\n            <li>\n               <p>Compound <code>Expression</code> types with logical operations.</p>\n               <ul>\n                  <li>\n                     <p>You can use multiple <code>Expression</code> types and the logical\n                            operators <code>AND/OR/NOT</code> to create a list of one or more\n                                <code>Expression</code> objects. By doing this, you can filter by\n                            more advanced options.</p>\n                  </li>\n                  <li>\n                     <p>For example, you can filter by <code>((REGION == us-east-1 OR REGION\n                                == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE !=\n                                DataTransfer)</code>.</p>\n                  </li>\n                  <li>\n                     <p>The corresponding <code>Expression</code> for this example is as\n                            follows: <code>{ \"And\": [ {\"Or\": [ {\"Dimensions\": { \"Key\": \"REGION\",\n                                \"Values\": [ \"us-east-1\", \"us-west-1\" ] }}, {\"Tags\": { \"Key\":\n                                \"TagName\", \"Values\": [\"Value1\"] } } ]}, {\"Not\": {\"Dimensions\": {\n                                \"Key\": \"USAGE_TYPE\", \"Values\": [\"DataTransfer\"] }}} ] }\n                            </code>\n                     </p>\n                  </li>\n               </ul>\n               <note>\n                  <p>Because each <code>Expression</code> can have only one operator, the\n                        service returns an error if more than one is specified. The following\n                        example shows an <code>Expression</code> object that creates an error:\n                            <code> { \"And\": [ ... ], \"Dimensions\": { \"Key\": \"USAGE_TYPE\", \"Values\":\n                            [ \"DataTransfer\" ] } } </code>\n                  </p>\n                  <p>The following is an example of the corresponding error message:\n                            <code>\"Expression has more than one roots. Only one root operator is\n                            allowed for each expression: And, Or, Not, Dimensions, Tags,\n                            CostCategories\"</code>\n                  </p>\n               </note>\n            </li>\n         </ul>\n         <note>\n            <p>For the <code>GetRightsizingRecommendation</code> action, a combination of OR and\n                NOT isn't supported. OR isn't supported between different dimensions, or dimensions\n                and tags. NOT operators aren't supported. Dimensions are also limited to\n                    <code>LINKED_ACCOUNT</code>, <code>REGION</code>, or\n                    <code>RIGHTSIZING_TYPE</code>.</p>\n            <p>For the <code>GetReservationPurchaseRecommendation</code> action, only NOT is\n                supported. AND and OR aren't supported. Dimensions are limited to\n                    <code>LINKED_ACCOUNT</code>.</p>\n         </note>"
             }
         },
         "com.amazonaws.costexplorer#Expressions": {
@@ -5179,20 +5658,20 @@
                 "Filter": {
                     "target": "com.amazonaws.costexplorer#Expression",
                     "traits": {
-                        "smithy.api#documentation": "<p>Filters Amazon Web Services costs by different dimensions. For example, you can specify\n        <code>SERVICE</code> and <code>LINKED_ACCOUNT</code> and get the costs that are associated\n      with that account's usage of that service. You can nest <code>Expression</code> objects to\n      define any combination of dimension filters. For more information, see <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html\">Expression</a>. </p>\n         <p>Valid values for <code>MatchOptions</code> for <code>Dimensions</code> are\n        <code>EQUALS</code> and <code>CASE_SENSITIVE</code>.</p>\n         <p>Valid values for <code>MatchOptions</code> for <code>CostCategories</code> and\n        <code>Tags</code> are <code>EQUALS</code>, <code>ABSENT</code>, and\n        <code>CASE_SENSITIVE</code>. Default values are <code>EQUALS</code> and\n        <code>CASE_SENSITIVE</code>.</p>"
+                        "smithy.api#documentation": "<p>Filters Amazon Web Services costs by different dimensions. For example, you can specify\n        <code>SERVICE</code> and <code>LINKED_ACCOUNT</code> and get the costs that are associated\n      with that account's usage of that service. You can nest <code>Expression</code> objects to\n      define any combination of dimension filters. For more information, see <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html\">Expression</a>. </p>\n         <p>Valid values for <code>MatchOptions</code> for <code>Dimensions</code> are\n        <code>EQUALS</code> and <code>CASE_SENSITIVE</code>.</p>\n         <p>Valid values for <code>MatchOptions</code> for <code>CostCategories</code>,\n        <code>Tags</code>, and <code>ProductAttributes</code> are <code>EQUALS</code>,\n        <code>ABSENT</code>, and <code>CASE_SENSITIVE</code>. Default values are <code>EQUALS</code>\n      and <code>CASE_SENSITIVE</code>.</p>\n         <p>You can filter by product attributes with or without grouping by them. If you filter or\n      group by product attributes, the results include only the costs of supported services, and a\n        <code>SERVICE</code> filter is optional. For more information, see <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html\">ProductAttributeValues</a>.</p>\n         <p>If you include a <code>SERVICE</code> filter, it must apply to the whole request: combine it with other filters by using <code>And</code>, and include it in every branch of an <code>Or</code>. A <code>SERVICE</code> filter inside <code>Not</code> doesn't meet this requirement, and the request fails with a <code>ValidationException</code>.</p>"
                     }
                 },
                 "Metrics": {
                     "target": "com.amazonaws.costexplorer#MetricNames",
                     "traits": {
-                        "smithy.api#documentation": "<p>Which metrics are returned in the query. For more information about blended and\n      unblended rates, see <a href=\"http://aws.amazon.com/premiumsupport/knowledge-center/blended-rates-intro/\">Why does the \"blended\" annotation\n        appear on some line items in my bill?</a>. </p>\n         <p>Valid values are <code>AmortizedCost</code>, <code>BlendedCost</code>,\n        <code>NetAmortizedCost</code>, <code>NetUnblendedCost</code>,\n        <code>NormalizedUsageAmount</code>, <code>UnblendedCost</code>, and\n        <code>UsageQuantity</code>. </p>\n         <note>\n            <p>If you return the <code>UsageQuantity</code> metric, the service aggregates all usage\n        numbers without taking into account the units. For example, if you aggregate\n          <code>usageQuantity</code> across all of Amazon EC2, the results aren't meaningful because\n        Amazon EC2 compute hours and data transfer are measured in different units (for example,\n        hours and GB). To get more meaningful <code>UsageQuantity</code> metrics, filter by\n          <code>UsageType</code> or <code>UsageTypeGroups</code>. </p>\n         </note>\n         <p>\n            <code>Metrics</code> is required for <code>GetCostAndUsage</code> requests.</p>",
+                        "smithy.api#documentation": "<p>Which metrics are returned in the query. For more information about blended and\n      unblended rates, see <a href=\"http://aws.amazon.com/premiumsupport/knowledge-center/blended-rates-intro/\">Why does the \"blended\" annotation\n        appear on some line items in my bill?</a>. </p>\n         <p>Valid values are <code>AmortizedCost</code>, <code>BlendedCost</code>,\n        <code>NetAmortizedCost</code>, <code>NetUnblendedCost</code>,\n        <code>NormalizedUsageAmount</code>, <code>UnblendedCost</code>,\n        <code>UsageQuantity</code>, <code>BilledCost</code>, <code>ContractedCost</code>,\n        <code>ListCost</code>, <code>PublicEquivalentBilledCost</code>,\n        <code>PublicOnDemandCost</code>, and <code>EstimatedContractedCost</code>. </p>\n         <p>\n            <code>BilledCost</code>, <code>ContractedCost</code>, <code>ListCost</code>,\n        <code>PublicEquivalentBilledCost</code>, and <code>PublicOnDemandCost</code> are cost\n        analytics metrics. They use the same definitions as the cost analytics columns in Cost and\n        Usage Report (CUR) 2.0.</p>\n         <p>\n            <code>EstimatedContractedCost</code> is supported only in requests that filter on an\n      artificial intelligence (AI) usage type group with the <code>USAGE_TYPE_GROUP</code> dimension, such as <code>Bedrock: Inference\n        Model (Token)</code>. These requests can use only the <code>PublicOnDemandCost</code>,\n        <code>EstimatedContractedCost</code>, and <code>UsageQuantity</code> metrics.</p>\n         <note>\n            <p>If you return the <code>UsageQuantity</code> metric, the service aggregates all usage\n        numbers without taking into account the units. For example, if you aggregate\n          <code>usageQuantity</code> across all of Amazon EC2, the results aren't meaningful because\n        Amazon EC2 compute hours and data transfer are measured in different units (for example,\n        hours and GB). To get more meaningful <code>UsageQuantity</code> metrics, filter by\n          <code>UsageType</code> or <code>UsageTypeGroups</code>. </p>\n         </note>\n         <p>\n            <code>Metrics</code> is required for <code>GetCostAndUsage</code> requests.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "GroupBy": {
                     "target": "com.amazonaws.costexplorer#GroupDefinitions",
                     "traits": {
-                        "smithy.api#documentation": "<p>You can group Amazon Web Services costs using up to two different groups, either\n      dimensions, tag keys, cost categories, or any two group by types.</p>\n         <p>Valid values for the <code>DIMENSION</code> type are <code>AZ</code>,\n        <code>INSTANCE_TYPE</code>, <code>LEGAL_ENTITY_NAME</code>, <code>INVOICING_ENTITY</code>,\n        <code>LINKED_ACCOUNT</code>, <code>OPERATION</code>, <code>PLATFORM</code>,\n        <code>PURCHASE_TYPE</code>, <code>SERVICE</code>, <code>TENANCY</code>,\n        <code>RECORD_TYPE</code>, and <code>USAGE_TYPE</code>.</p>\n         <p>When you group by the <code>TAG</code> type and include a valid tag key, you get all\n      tag values, including empty strings.</p>"
+                        "smithy.api#documentation": "<p>You can group Amazon Web Services costs using up to two different groups, either\n      dimensions, tag keys, cost categories, product attributes, or any two group by\n      types.</p>\n         <p>Valid values for the <code>DIMENSION</code> type are <code>AZ</code>,\n        <code>INSTANCE_TYPE</code>, <code>LEGAL_ENTITY_NAME</code>, <code>INVOICING_ENTITY</code>,\n        <code>LINKED_ACCOUNT</code>, <code>OPERATION</code>, <code>PLATFORM</code>,\n        <code>PURCHASE_TYPE</code>, <code>SERVICE</code>, <code>TENANCY</code>,\n        <code>RECORD_TYPE</code>, and <code>USAGE_TYPE</code>.</p>\n         <p>In requests that filter on an AI usage type group, the <code>DIMENSION</code> type also\n      accepts the following values:</p>\n         <ul>\n            <li>\n               <p>IAM_PRINCIPAL – The IAM principal that made your AI requests.</p>\n            </li>\n            <li>\n               <p>IDENTITY_CENTER_GROUP – The IAM Identity Center group ID on your AI usage.</p>\n            </li>\n            <li>\n               <p>IDENTITY_CENTER_USER – The IAM Identity Center user ID on your AI usage.</p>\n            </li>\n         </ul>\n         <p>These requests support only one group. For more information about these values, see\n        <code>Context</code> in <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetDimensionValues.html\">GetDimensionValues</a>.</p>\n         <p>When you group by the <code>TAG</code> type and include a valid tag key, you get all\n      tag values, including empty strings.</p>\n         <p>To group by the <code>PRODUCT_ATTRIBUTE</code> type, set <code>Key</code> to a\n      product attribute key, such as <code>model</code>. For the keys of each supported service, see\n      <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html\">ProductAttributeValues</a>. The results include only the costs of supported services, and if you have no\n      such costs, the response contains no groups.</p>\n         <p>In the response, each group key has the format <code>key$value</code>, for example,\n        <code>model$Claude Sonnet 5</code>. Costs that have no value for the key are in the group\n        <code>key$</code>, for example, <code>model$</code>. Remove the <code>key$</code> prefix\n      before you use a value in a <code>ProductAttributes</code> filter. Keys are case-sensitive: if\n      you group by a key that doesn't exist, such as <code>Model</code>, all of your costs of\n      supported services are in the group <code>Model$</code>.</p>"
                     }
                 },
                 "BillingViewArn": {
@@ -5299,20 +5778,20 @@
                 "Filter": {
                     "target": "com.amazonaws.costexplorer#Expression",
                     "traits": {
-                        "smithy.api#documentation": "<p>Filters Amazon Web Services costs by different dimensions. For example, you can specify\n        <code>SERVICE</code> and <code>LINKED_ACCOUNT</code> and get the costs that are associated\n      with that account's usage of that service. You can nest <code>Expression</code> objects to\n      define any combination of dimension filters. For more information, see <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html\">Expression</a>. </p>\n         <p>The <code>GetCostAndUsageWithResources</code> operation requires that you either group\n      by or filter by a <code>ResourceId</code>. It requires the <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html\">Expression</a>\n            <code>\"SERVICE = Amazon Elastic Compute Cloud - Compute\"</code> in the filter.</p>\n         <p>Valid values for <code>MatchOptions</code> for <code>Dimensions</code> are\n        <code>EQUALS</code> and <code>CASE_SENSITIVE</code>.</p>\n         <p>Valid values for <code>MatchOptions</code> for <code>CostCategories</code> and\n        <code>Tags</code> are <code>EQUALS</code>, <code>ABSENT</code>, and\n        <code>CASE_SENSITIVE</code>. Default values are <code>EQUALS</code> and\n        <code>CASE_SENSITIVE</code>.</p>",
+                        "smithy.api#documentation": "<p>Filters Amazon Web Services costs by different dimensions. For example, you can specify\n        <code>SERVICE</code> and <code>LINKED_ACCOUNT</code> and get the costs that are associated\n      with that account's usage of that service. You can nest <code>Expression</code> objects to\n      define any combination of dimension filters. For more information, see <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html\">Expression</a>. </p>\n         <p>The <code>GetCostAndUsageWithResources</code> operation requires that you either group\n      by or filter by a <code>ResourceId</code>. Resource-level data is available for the services\n      that you opt in to in Cost Management Console preferences.</p>\n         <p>Valid values for <code>MatchOptions</code> for <code>Dimensions</code> are\n        <code>EQUALS</code> and <code>CASE_SENSITIVE</code>.</p>\n         <p>Valid values for <code>MatchOptions</code> for <code>CostCategories</code>,\n        <code>Tags</code>, and <code>ProductAttributes</code> are <code>EQUALS</code>,\n        <code>ABSENT</code>, and <code>CASE_SENSITIVE</code>. Default values are <code>EQUALS</code>\n      and <code>CASE_SENSITIVE</code>.</p>\n         <p>If you filter or group by product attributes, the <code>SERVICE</code> filter rules are\n      the same as for <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetCostAndUsage.html\">GetCostAndUsage</a>.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "Metrics": {
                     "target": "com.amazonaws.costexplorer#MetricNames",
                     "traits": {
-                        "smithy.api#documentation": "<p>Which metrics are returned in the query. For more information about blended and\n      unblended rates, see <a href=\"http://aws.amazon.com/premiumsupport/knowledge-center/blended-rates-intro/\">Why does the \"blended\" annotation\n        appear on some line items in my bill?</a>. </p>\n         <p>Valid values are <code>AmortizedCost</code>, <code>BlendedCost</code>,\n        <code>NetAmortizedCost</code>, <code>NetUnblendedCost</code>,\n        <code>NormalizedUsageAmount</code>, <code>UnblendedCost</code>, and\n        <code>UsageQuantity</code>. </p>\n         <note>\n            <p>If you return the <code>UsageQuantity</code> metric, the service aggregates all usage\n        numbers without taking the units into account. For example, if you aggregate\n          <code>usageQuantity</code> across all of Amazon EC2, the results aren't meaningful because\n        Amazon EC2 compute hours and data transfer are measured in different units (for example,\n        hour or GB). To get more meaningful <code>UsageQuantity</code> metrics, filter by\n          <code>UsageType</code> or <code>UsageTypeGroups</code>. </p>\n         </note>\n         <p>\n            <code>Metrics</code> is required for <code>GetCostAndUsageWithResources</code>\n      requests.</p>"
+                        "smithy.api#documentation": "<p>Which metrics are returned in the query. For more information about blended and\n      unblended rates, see <a href=\"http://aws.amazon.com/premiumsupport/knowledge-center/blended-rates-intro/\">Why does the \"blended\" annotation\n        appear on some line items in my bill?</a>. </p>\n         <p>Valid values are <code>AmortizedCost</code>, <code>BlendedCost</code>,\n        <code>NetAmortizedCost</code>, <code>NetUnblendedCost</code>,\n        <code>NormalizedUsageAmount</code>, <code>UnblendedCost</code>,\n        <code>UsageQuantity</code>, <code>BilledCost</code>, <code>ContractedCost</code>,\n        <code>ListCost</code>, <code>PublicEquivalentBilledCost</code>, and\n        <code>PublicOnDemandCost</code>. </p>\n         <p>\n            <code>BilledCost</code>, <code>ContractedCost</code>, <code>ListCost</code>,\n        <code>PublicEquivalentBilledCost</code>, and <code>PublicOnDemandCost</code> are cost\n        analytics metrics. They use the same definitions as the cost analytics columns in Cost and\n        Usage Report (CUR) 2.0.</p>\n         <note>\n            <p>If you return the <code>UsageQuantity</code> metric, the service aggregates all usage\n        numbers without taking the units into account. For example, if you aggregate\n          <code>usageQuantity</code> across all of Amazon EC2, the results aren't meaningful because\n        Amazon EC2 compute hours and data transfer are measured in different units (for example,\n        hour or GB). To get more meaningful <code>UsageQuantity</code> metrics, filter by\n          <code>UsageType</code> or <code>UsageTypeGroups</code>. </p>\n         </note>\n         <p>\n            <code>Metrics</code> is required for <code>GetCostAndUsageWithResources</code>\n      requests.</p>"
                     }
                 },
                 "GroupBy": {
                     "target": "com.amazonaws.costexplorer#GroupDefinitions",
                     "traits": {
-                        "smithy.api#documentation": "<p>You can group Amazon Web Services costs using up to two different groups:\n        <code>DIMENSION</code>, <code>TAG</code>, <code>COST_CATEGORY</code>.</p>"
+                        "smithy.api#documentation": "<p>You can group Amazon Web Services costs using up to two different groups:\n        <code>DIMENSION</code>, <code>TAG</code>, <code>COST_CATEGORY</code>, and\n        <code>PRODUCT_ATTRIBUTE</code>.</p>\n         <p>\n            <code>PRODUCT_ATTRIBUTE</code> groups work the same way as in <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetCostAndUsage.html\">GetCostAndUsage</a>. A\n        <code>PRODUCT_ATTRIBUTE</code> group or a <code>ProductAttributes</code> filter doesn't meet\n      the requirement to group by or filter by a <code>ResourceId</code>.</p>"
                     }
                 },
                 "BillingViewArn": {
@@ -5423,7 +5902,7 @@
                 "SortBy": {
                     "target": "com.amazonaws.costexplorer#SortDefinitions",
                     "traits": {
-                        "smithy.api#documentation": "<p>The value that you sort the data by.</p>\n         <p>The key represents the cost and usage metrics. The following values are supported:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>BlendedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>UnblendedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>AmortizedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>NetAmortizedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>NetUnblendedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>UsageQuantity</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>NormalizedUsageAmount</code>\n               </p>\n            </li>\n         </ul>\n         <p>The supported key values for the <code>SortOrder</code> value are <code>ASCENDING</code>\n      and <code>DESCENDING</code>.</p>\n         <p>When you use the <code>SortBy</code> value, the <code>NextPageToken</code> and\n        <code>SearchString</code> key values aren't supported.</p>"
+                        "smithy.api#documentation": "<p>The value that you sort the data by.</p>\n         <p>The key represents the cost and usage metrics. The following values are supported:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>BlendedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>UnblendedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>AmortizedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>NetAmortizedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>NetUnblendedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>UsageQuantity</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>NormalizedUsageAmount</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>BilledCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>ContractedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>ListCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>PublicEquivalentBilledCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>PublicOnDemandCost</code>\n               </p>\n            </li>\n         </ul>\n         <p>The supported key values for the <code>SortOrder</code> value are <code>ASCENDING</code>\n      and <code>DESCENDING</code>.</p>\n         <p>When you use the <code>SortBy</code> value, the <code>NextPageToken</code> and\n        <code>SearchString</code> key values aren't supported.</p>"
                     }
                 },
                 "BillingViewArn": {
@@ -5435,7 +5914,7 @@
                 "MaxResults": {
                     "target": "com.amazonaws.costexplorer#MaxResults",
                     "traits": {
-                        "smithy.api#documentation": "<p>This field is only used when the <code>SortBy</code> value is provided in the\n      request.</p>\n         <p>The maximum number of objects that are returned for this request. If\n        <code>MaxResults</code> isn't specified with the <code>SortBy</code> value, the request\n      returns 1000 results as the default value for this parameter.</p>\n         <p>For <code>GetCostCategories</code>, MaxResults has an upper quota of 1000.</p>"
+                        "smithy.api#documentation": "<p>The maximum number of objects that are returned for this request. If\n        <code>MaxResults</code> isn't specified with the <code>SortBy</code> value, the request\n      returns 1000 results as the default value for this parameter.</p>\n         <p>You can use this field only when you specify the <code>SortBy</code> value in the\n      request. If you specify a nonzero <code>MaxResults</code> without <code>SortBy</code>, the\n      request fails with a <code>ValidationException</code>.</p>\n         <p>For <code>GetCostCategories</code>, MaxResults has an upper quota of 1000.</p>"
                     }
                 },
                 "NextPageToken": {
@@ -5480,7 +5959,7 @@
                 "TotalSize": {
                     "target": "com.amazonaws.costexplorer#PageSize",
                     "traits": {
-                        "smithy.api#documentation": "<p>The total number of objects.</p>",
+                        "smithy.api#documentation": "<p>The total number of objects. When you specify <code>SortBy</code>, <code>TotalSize</code> equals\n        <code>ReturnSize</code>: the number of values that Cost Explorer returns after it applies\n      the <code>MaxResults</code> limit, not the number of values that match the request. Without <code>SortBy</code>,\n        <code>TotalSize</code> can be greater than <code>ReturnSize</code>.</p>",
                         "smithy.api#required": {}
                     }
                 }
@@ -5747,23 +6226,32 @@
                 "Dimension": {
                     "target": "com.amazonaws.costexplorer#Dimension",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name of the dimension. Each <code>Dimension</code> is available for a different\n        <code>Context</code>. For more information, see <code>Context</code>.\n        <code>LINK_ACCOUNT_NAME</code> and <code>SERVICE_CODE</code> can only be used in <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/AAPI_CostCategoryRule.html\">CostCategoryRule</a>. </p>",
+                        "smithy.api#documentation": "<p>The name of the dimension. Each <code>Dimension</code> is available for a different\n        <code>Context</code>. For more information, see <code>Context</code>.\n        <code>LINK_ACCOUNT_NAME</code> and <code>SERVICE_CODE</code> can only be used in <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/AAPI_CostCategoryRule.html\">CostCategoryRule</a>. </p>\n         <p>\n            <code>PRODUCT_ATTRIBUTE</code> returns the product attribute keys that are available for\n      your costs of supported services, or the values of the key that you specify in\n        <code>DimensionKey</code>. <code>PRODUCT_ATTRIBUTE</code> is supported only in the\n        <code>COST_AND_USAGE</code> context.</p>\n         <p>\n            <code>IAM_PRINCIPAL</code>, <code>IDENTITY_CENTER_GROUP</code>, and\n        <code>IDENTITY_CENTER_USER</code> return values from your artificial intelligence (AI) usage\n      only.</p>",
                         "smithy.api#required": {}
+                    }
+                },
+                "DimensionKey": {
+                    "target": "com.amazonaws.costexplorer#DimensionKey",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The product attribute key to return values for, such as <code>model</code>. If you omit\n        <code>DimensionKey</code> or set it to an empty string, the response lists the product\n      attribute keys that are available for your costs of supported services instead. For the\n      supported services, see <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html\">ProductAttributeValues</a>.</p>\n         <p>If you specify a key, the response lists the values of that key. If some of your costs\n      have no value for the key, the response includes an empty-string value. Keys are\n      case-sensitive, and a key that doesn't exist returns no values other than an empty\n      string.</p>\n         <p>You can specify <code>DimensionKey</code> only when <code>Dimension</code> is\n        <code>PRODUCT_ATTRIBUTE</code>. If you also specify <code>SortBy</code>,\n        <code>DimensionKey</code> is required. As a result, you can't list product attribute keys when\n      you use <code>SortBy</code>.</p>"
                     }
                 },
                 "Context": {
                     "target": "com.amazonaws.costexplorer#Context",
                     "traits": {
-                        "smithy.api#documentation": "<p>The context for the call to <code>GetDimensionValues</code>. This can be\n        <code>RESERVATIONS</code> or <code>COST_AND_USAGE</code>. The default value is\n        <code>COST_AND_USAGE</code>. If the context is set to <code>RESERVATIONS</code>, the\n      resulting dimension values can be used in the <code>GetReservationUtilization</code>\n      operation. If the context is set to <code>COST_AND_USAGE</code>, the resulting dimension\n      values can be used in the <code>GetCostAndUsage</code> operation.</p>\n         <p>If you set the context to <code>COST_AND_USAGE</code>, you can use the following\n      dimensions for searching:</p>\n         <ul>\n            <li>\n               <p>AZ - The Availability Zone. An example is <code>us-east-1a</code>.</p>\n            </li>\n            <li>\n               <p>BILLING_ENTITY - The Amazon Web Services seller that your account is with. Possible\n          values are the following:</p>\n               <p>- Amazon Web Services(Amazon Web Services): The entity that sells Amazon Web Services services.</p>\n               <p>- AISPL (Amazon Internet Services Pvt. Ltd.): The local Indian entity that's an acting\n          reseller for Amazon Web Services services in India.</p>\n               <p>- Amazon Web Services Marketplace: The entity that supports the sale of solutions that are built on\n            Amazon Web Services by third-party software providers.</p>\n            </li>\n            <li>\n               <p>CACHE_ENGINE - The Amazon ElastiCache operating system. Examples are Windows or\n          Linux.</p>\n            </li>\n            <li>\n               <p>DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service deployments.\n          Valid values are <code>SingleAZ</code> and <code>MultiAZ</code>.</p>\n            </li>\n            <li>\n               <p>DATABASE_ENGINE - The Amazon Relational Database Service database. Examples are\n          Aurora or MySQL.</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE - The type of Amazon EC2 instance. An example is\n            <code>m4.xlarge</code>.</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE_FAMILY - A family of instance types optimized to fit different use\n          cases. Examples are <code>Compute Optimized</code> (for example, <code>C4</code>,\n            <code>C5</code>, <code>C6g</code>, and <code>C7g</code>), <code>Memory\n            Optimization</code> (for example, <code>R4</code>, <code>R5n</code>, <code>R5b</code>,\n          and <code>R6g</code>).</p>\n            </li>\n            <li>\n               <p>INVOICING_ENTITY - The name of the entity that issues the Amazon Web Services\n          invoice.</p>\n            </li>\n            <li>\n               <p>LEGAL_ENTITY_NAME - The name of the organization that sells you Amazon Web Services\n          services, such as Amazon Web Services.</p>\n            </li>\n            <li>\n               <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name\n          of the member account. The value field contains the Amazon Web Services ID of the member\n          account.</p>\n            </li>\n            <li>\n               <p>OPERATING_SYSTEM - The operating system. Examples are Windows or Linux.</p>\n            </li>\n            <li>\n               <p>OPERATION - The action performed. Examples include <code>RunInstance</code> and\n            <code>CreateBucket</code>.</p>\n            </li>\n            <li>\n               <p>PLATFORM - The Amazon EC2 operating system. Examples are Windows or\n          Linux.</p>\n            </li>\n            <li>\n               <p>PURCHASE_TYPE - The reservation type of the purchase that this usage is related to.\n          Examples include On-Demand Instances and Standard Reserved Instances.</p>\n            </li>\n            <li>\n               <p>RESERVATION_ID - The unique identifier for an Amazon Web Services Reservation\n          Instance.</p>\n            </li>\n            <li>\n               <p>SAVINGS_PLAN_ARN - The unique identifier for your Savings Plans.</p>\n            </li>\n            <li>\n               <p>SAVINGS_PLANS_TYPE - Type of Savings Plans (EC2 Instance or Compute).</p>\n            </li>\n            <li>\n               <p>SERVICE - The Amazon Web Services service such as Amazon DynamoDB.</p>\n            </li>\n            <li>\n               <p>TENANCY - The tenancy of a resource. Examples are shared or dedicated.</p>\n            </li>\n            <li>\n               <p>USAGE_TYPE - The type of usage. An example is DataTransfer-In-Bytes. The response\n          for the <code>GetDimensionValues</code> operation includes a unit attribute. Examples\n          include GB and Hrs.</p>\n            </li>\n            <li>\n               <p>USAGE_TYPE_GROUP - The grouping of common usage types. An example is Amazon EC2:\n          CloudWatch – Alarms. The response for this operation includes a unit attribute.</p>\n            </li>\n            <li>\n               <p>REGION - The Amazon Web Services Region.</p>\n            </li>\n            <li>\n               <p>RECORD_TYPE - The different types of charges such as Reserved Instance (RI) fees,\n          usage costs, tax refunds, and credits.</p>\n            </li>\n            <li>\n               <p>RESOURCE_ID - The unique identifier of the resource. ResourceId is an opt-in\n          feature only available for last 14 days for EC2-Compute Service.</p>\n            </li>\n         </ul>\n         <p>If you set the context to <code>RESERVATIONS</code>, you can use the following\n      dimensions for searching:</p>\n         <ul>\n            <li>\n               <p>AZ - The Availability Zone. An example is <code>us-east-1a</code>.</p>\n            </li>\n            <li>\n               <p>CACHE_ENGINE - The Amazon ElastiCache operating system. Examples are Windows or\n          Linux.</p>\n            </li>\n            <li>\n               <p>DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service deployments.\n          Valid values are <code>SingleAZ</code> and <code>MultiAZ</code>.</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE - The type of Amazon EC2 instance. An example is\n            <code>m4.xlarge</code>.</p>\n            </li>\n            <li>\n               <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name\n          of the member account. The value field contains the Amazon Web Services ID of the member\n          account.</p>\n            </li>\n            <li>\n               <p>PLATFORM - The Amazon EC2 operating system. Examples are Windows or\n          Linux.</p>\n            </li>\n            <li>\n               <p>REGION - The Amazon Web Services Region.</p>\n            </li>\n            <li>\n               <p>SCOPE (Utilization only) - The scope of a Reserved Instance (RI). Values are\n          regional or a single Availability Zone.</p>\n            </li>\n            <li>\n               <p>TAG (Coverage only) - The tags that are associated with a Reserved Instance\n          (RI).</p>\n            </li>\n            <li>\n               <p>TENANCY - The tenancy of a resource. Examples are shared or dedicated.</p>\n            </li>\n         </ul>\n         <p>If you set the context to <code>SAVINGS_PLANS</code>, you can use the following\n      dimensions for searching:</p>\n         <ul>\n            <li>\n               <p>SAVINGS_PLANS_TYPE - Type of Savings Plans (EC2 Instance or Compute)</p>\n            </li>\n            <li>\n               <p>PAYMENT_OPTION - The payment option for the given Savings Plans (for example, All\n          Upfront)</p>\n            </li>\n            <li>\n               <p>REGION - The Amazon Web Services Region.</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE_FAMILY - The family of instances (For example,\n          <code>m5</code>)</p>\n            </li>\n            <li>\n               <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name\n          of the member account. The value field contains the Amazon Web Services ID of the member\n          account.</p>\n            </li>\n            <li>\n               <p>SAVINGS_PLAN_ARN - The unique identifier for your Savings Plans.</p>\n            </li>\n         </ul>"
+                        "smithy.api#documentation": "<p>The context for the call to <code>GetDimensionValues</code>. This can be\n        <code>COST_AND_USAGE</code>, <code>RESERVATIONS</code>, or <code>SAVINGS_PLANS</code>. The\n      default value is <code>COST_AND_USAGE</code>. If the context is set to\n        <code>RESERVATIONS</code>, the resulting dimension values can be used in the\n        <code>GetReservationUtilization</code> operation. <code>GetReservationCoverage</code>\n      filters match cost and usage data, so use <code>COST_AND_USAGE</code> values for them. If\n      the context is set to <code>SAVINGS_PLANS</code>, the resulting dimension values can be used\n      in the <code>GetSavingsPlansUtilization</code> and\n        <code>GetSavingsPlansUtilizationDetails</code> operations. If the context is set to\n        <code>COST_AND_USAGE</code>, the resulting dimension values can be used in the\n        <code>GetCostAndUsage</code> operation.</p>\n         <p>If you set the context to <code>COST_AND_USAGE</code>, you can use the following\n      dimensions for searching:</p>\n         <ul>\n            <li>\n               <p>AZ - The Availability Zone. An example is <code>us-east-1a</code>.</p>\n            </li>\n            <li>\n               <p>BILLING_ENTITY - The Amazon Web Services seller that your account is with. Possible\n          values are the following:</p>\n               <p>- Amazon Web Services(Amazon Web Services): The entity that sells Amazon Web Services services.</p>\n               <p>- AISPL (Amazon Internet Services Pvt. Ltd.): The local Indian entity that's an acting\n          reseller for Amazon Web Services services in India.</p>\n               <p>- Amazon Web Services Marketplace: The entity that supports the sale of solutions that are built on\n            Amazon Web Services by third-party software providers.</p>\n            </li>\n            <li>\n               <p>CACHE_ENGINE - The Amazon ElastiCache engine. Examples are <code>Redis</code>,\n            <code>Valkey</code>, and <code>Memcached</code>.</p>\n            </li>\n            <li>\n               <p>DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service deployments.\n          Examples are <code>Single-AZ</code> and <code>Multi-AZ</code>.</p>\n            </li>\n            <li>\n               <p>DATABASE_ENGINE - The Amazon Relational Database Service database engine. Examples\n          are <code>Aurora MySQL</code>, <code>Aurora PostgreSQL</code>, and\n          <code>MySQL</code>.</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE - The type of Amazon EC2 instance. An example is\n            <code>m4.xlarge</code>.</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE_FAMILY - A family of instance types optimized to fit different use\n          cases. The value is the family code, such as <code>m5</code> or <code>c6g</code> for\n          Amazon EC2. The casing of the code follows each service's product catalog, for example\n            <code>R6G</code> for Amazon Relational Database Service.</p>\n            </li>\n            <li>\n               <p>INVOICING_ENTITY - The name of the entity that issues the Amazon Web Services\n          invoice.</p>\n            </li>\n            <li>\n               <p>LEGAL_ENTITY_NAME - The name of the organization that sells you Amazon Web Services\n          services, such as Amazon Web Services.</p>\n            </li>\n            <li>\n               <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name\n          of the member account. The value field contains the Amazon Web Services ID of the member\n          account.</p>\n            </li>\n            <li>\n               <p>OPERATING_SYSTEM - The operating system. Examples are <code>Linux/UNIX</code>,\n            <code>Windows (Amazon VPC)</code>, and <code>Red Hat Enterprise Linux</code>.</p>\n            </li>\n            <li>\n               <p>OPERATION - The action performed. Examples include <code>RunInstance</code> and\n            <code>CreateBucket</code>.</p>\n            </li>\n            <li>\n               <p>PLATFORM - The operating system or platform of the usage. Examples are\n            <code>Linux/UNIX</code>, <code>Windows (Amazon VPC)</code>, and <code>Red Hat Enterprise\n            Linux</code>.</p>\n            </li>\n            <li>\n               <p>PRODUCT_ATTRIBUTE - The product attributes of supported services, such as the model\n          provider or the model for Amazon Bedrock.</p>\n            </li>\n            <li>\n               <p>PURCHASE_TYPE - The reservation type of the purchase that this usage is related to.\n          Examples include <code>On Demand Instances</code>, <code>Standard Reserved\n            Instances</code>, <code>Spot Instances</code>, and <code>Savings Plans</code>.</p>\n            </li>\n            <li>\n               <p>RESERVATION_ID - The unique identifier for an Amazon Web Services Reservation\n          Instance.</p>\n            </li>\n            <li>\n               <p>SAVINGS_PLAN_ARN - The unique identifier for your Savings Plans.</p>\n            </li>\n            <li>\n               <p>SAVINGS_PLANS_TYPE - Type of Savings Plans. Examples are\n            <code>ComputeSavingsPlans</code> and <code>EC2InstanceSavingsPlans</code>.</p>\n            </li>\n            <li>\n               <p>SERVICE - The Amazon Web Services service such as Amazon DynamoDB.</p>\n            </li>\n            <li>\n               <p>TENANCY - The tenancy of a resource. Examples are <code>Shared</code>,\n            <code>Dedicated</code>, and <code>Host</code>.</p>\n            </li>\n            <li>\n               <p>USAGE_TYPE - The type of usage. An example is DataTransfer-In-Bytes. The response\n          for the <code>GetDimensionValues</code> operation includes a unit attribute. Examples\n          include GB and Hrs.</p>\n            </li>\n            <li>\n               <p>USAGE_TYPE_GROUP - The grouping of common usage types. An example is Amazon EC2:\n          CloudWatch – Alarms. The response for this operation includes a unit attribute.</p>\n            </li>\n            <li>\n               <p>REGION - The Amazon Web Services Region.</p>\n            </li>\n            <li>\n               <p>RECORD_TYPE - The different types of charges such as Reserved Instance (RI) fees,\n          usage costs, tax refunds, and credits. Examples include <code>Usage</code>, <code>Credit</code>, <code>Tax</code>,\n            <code>Recurring</code>, <code>Upfront</code>, and <code>Support</code>.</p>\n            </li>\n            <li>\n               <p>RESOURCE_ID - The unique identifier of the resource. ResourceId is an opt-in\n          feature that is available for the last 14 days, for the services that you opt in to in\n            Cost Management Console preferences.</p>\n            </li>\n            <li>\n               <p>IAM_PRINCIPAL – The IAM principal that made your AI requests. Cost Explorer removes\n          the session name from an assumed role, and keeps it for an IAM Identity Center\n          session.</p>\n            </li>\n            <li>\n               <p>IDENTITY_CENTER_GROUP – The IAM Identity Center group ID on your AI usage. Your usage\n          counts under every group that its IAM Identity Center user belongs to.</p>\n            </li>\n            <li>\n               <p>IDENTITY_CENTER_USER – The IAM Identity Center user ID on your AI usage.</p>\n            </li>\n         </ul>\n         <p>Dimension values are case-sensitive and must match exactly when you use them in a\n      filter. Use <code>GetDimensionValues</code> to list the values that are available for your\n      account.</p>\n         <p>If you set the context to <code>RESERVATIONS</code>, you can use the following\n      dimensions for searching:</p>\n         <ul>\n            <li>\n               <p>AZ - The Availability Zone. An example is <code>us-east-1a</code>.</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE - The type of Amazon EC2 instance. An example is\n            <code>m4.xlarge</code>.</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE_FAMILY - The family of the instance type. An example is\n            <code>m5</code>.</p>\n            </li>\n            <li>\n               <p>LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The\n            <code>name</code> attribute contains the full name of the member account.</p>\n            </li>\n            <li>\n               <p>PLATFORM - The platform of the reservation. For Amazon EC2, examples are\n            <code>Linux/UNIX</code>, <code>Windows</code>, and <code>Red Hat Enterprise Linux</code>.\n          For Amazon Relational Database Service and Amazon ElastiCache, the value is the engine,\n          such as <code>MySQL</code> or <code>Redis</code>. These values can differ from the\n            <code>COST_AND_USAGE</code> values, for example <code>Windows</code> instead of\n            <code>Windows (Amazon VPC)</code>.</p>\n            </li>\n            <li>\n               <p>REGION - The Amazon Web Services Region.</p>\n            </li>\n            <li>\n               <p>SCOPE (Utilization only) - The scope of a Reserved Instance (RI). Values are\n            <code>Region</code> and <code>Availability Zone</code>.</p>\n            </li>\n            <li>\n               <p>SERVICE - The Amazon Web Services service of the reservation, such as Amazon\n          Relational Database Service.</p>\n            </li>\n            <li>\n               <p>TENANCY - The tenancy of the reservation. Values are <code>Shared</code> and\n            <code>Dedicated</code>.</p>\n            </li>\n         </ul>\n         <p>If you set the context to <code>SAVINGS_PLANS</code>, you can use the following\n      dimensions for searching:</p>\n         <ul>\n            <li>\n               <p>SAVINGS_PLANS_TYPE - Type of Savings Plans. Examples are\n            <code>ComputeSavingsPlans</code>, <code>EC2InstanceSavingsPlans</code>,\n            <code>SageMakerSavingsPlans</code>, and <code>DatabaseSavingsPlans</code>.</p>\n            </li>\n            <li>\n               <p>PAYMENT_OPTION - The payment option for the given Savings Plans (for example, All\n          Upfront)</p>\n            </li>\n            <li>\n               <p>REGION - The Amazon Web Services Region.</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE_FAMILY - The family of instances (For example,\n          <code>m5</code>)</p>\n            </li>\n            <li>\n               <p>LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The\n            <code>name</code> attribute contains the full name of the member account.</p>\n            </li>\n            <li>\n               <p>SAVINGS_PLAN_ARN - The unique identifier for your Savings Plans.</p>\n            </li>\n         </ul>"
                     }
                 },
                 "Filter": {
-                    "target": "com.amazonaws.costexplorer#Expression"
+                    "target": "com.amazonaws.costexplorer#Expression",
+                    "traits": {
+                        "smithy.api#documentation": "<p>To filter your results, use an <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html\">Expression</a>\n      object.</p>\n         <p>The supported filter shapes depend on <code>Context</code> and on whether you specify\n        <code>SortBy</code>:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>COST_AND_USAGE</code> without <code>SortBy</code>: a single\n            <code>Dimensions</code>, <code>Tags</code>, or <code>CostCategories</code> expression,\n          or one <code>And</code> of such expressions. <code>Or</code>, <code>Not</code>, and an\n            <code>And</code> inside another <code>And</code> aren't supported.</p>\n            </li>\n            <li>\n               <p>\n                  <code>COST_AND_USAGE</code> with <code>SortBy</code>: <code>And</code>,\n            <code>Or</code>, and <code>Not</code> are supported, nested up to four levels.</p>\n            </li>\n            <li>\n               <p>\n                  <code>RESERVATIONS</code> and <code>SAVINGS_PLANS</code>: a single\n            <code>Dimensions</code> expression, a <code>Not</code> expression that contains one\n            <code>Dimensions</code> expression, or one <code>And</code> of such expressions. Each\n          dimension can appear only once. <code>Or</code>, <code>Tags</code>,\n            <code>CostCategories</code>, and an <code>And</code> inside another <code>And</code>\n          aren't supported. For <code>RESERVATIONS</code>, don't specify <code>MatchOptions</code>.\n          For <code>SAVINGS_PLANS</code>, <code>MatchOptions</code> can be only <code>EQUALS</code>,\n          or <code>EQUALS</code> and <code>CASE_SENSITIVE</code>. <code>SortBy</code> isn't\n          supported in these contexts.</p>\n            </li>\n         </ul>"
+                    }
                 },
                 "SortBy": {
                     "target": "com.amazonaws.costexplorer#SortDefinitions",
                     "traits": {
-                        "smithy.api#documentation": "<p>The value that you want to sort the data by.</p>\n         <p>The key represents cost and usage metrics. The following values are supported:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>BlendedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>UnblendedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>AmortizedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>NetAmortizedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>NetUnblendedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>UsageQuantity</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>NormalizedUsageAmount</code>\n               </p>\n            </li>\n         </ul>\n         <p>The supported values for the <code>SortOrder</code> key are <code>ASCENDING</code> or\n        <code>DESCENDING</code>.</p>\n         <p>When you specify a <code>SortBy</code> paramater, the context must be\n        <code>COST_AND_USAGE</code>. Further, when using <code>SortBy</code>,\n        <code>NextPageToken</code> and <code>SearchString</code> aren't supported.</p>"
+                        "smithy.api#documentation": "<p>The value that you want to sort the data by.</p>\n         <p>The key represents cost and usage metrics. The following values are supported:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>BlendedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>UnblendedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>AmortizedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>NetAmortizedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>NetUnblendedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>UsageQuantity</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>NormalizedUsageAmount</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>BilledCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>ContractedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>ListCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>PublicEquivalentBilledCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>PublicOnDemandCost</code>\n               </p>\n            </li>\n         </ul>\n         <p>The supported values for the <code>SortOrder</code> key are <code>ASCENDING</code> or\n        <code>DESCENDING</code>.</p>\n         <p>When you specify a <code>SortBy</code> paramater, the context must be\n        <code>COST_AND_USAGE</code>. Further, when using <code>SortBy</code>,\n        <code>NextPageToken</code> and <code>SearchString</code> aren't supported.</p>"
                     }
                 },
                 "BillingViewArn": {
@@ -5775,7 +6263,7 @@
                 "MaxResults": {
                     "target": "com.amazonaws.costexplorer#MaxResults",
                     "traits": {
-                        "smithy.api#documentation": "<p>This field is only used when SortBy is provided in the request. The maximum number of\n      objects that are returned for this request. If MaxResults isn't specified with SortBy, the\n      request returns 1000 results as the default value for this parameter.</p>\n         <p>For <code>GetDimensionValues</code>, MaxResults has an upper limit of 1000.</p>"
+                        "smithy.api#documentation": "<p>The maximum number of objects that are returned for this request. If MaxResults isn't\n      specified with SortBy, the request returns 1000 results as the default value for this\n      parameter. This field takes effect only when you specify SortBy in the request. If you don't\n      specify SortBy, Cost Explorer ignores MaxResults.</p>\n         <p>For <code>GetDimensionValues</code>, MaxResults has an upper limit of 1000.</p>"
                     }
                 },
                 "NextPageToken": {
@@ -5795,7 +6283,7 @@
                 "DimensionValues": {
                     "target": "com.amazonaws.costexplorer#DimensionValuesWithAttributesList",
                     "traits": {
-                        "smithy.api#documentation": "<p>The filters that you used to filter your request. Some dimensions are available only\n      for a specific context.</p>\n         <p>If you set the context to <code>COST_AND_USAGE</code>, you can use the following\n      dimensions for searching:</p>\n         <ul>\n            <li>\n               <p>AZ - The Availability Zone. An example is <code>us-east-1a</code>.</p>\n            </li>\n            <li>\n               <p>DATABASE_ENGINE - The Amazon Relational Database Service database. Examples are\n          Aurora or MySQL.</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE - The type of Amazon EC2 instance. An example is\n            <code>m4.xlarge</code>.</p>\n            </li>\n            <li>\n               <p>LEGAL_ENTITY_NAME - The name of the organization that sells you Amazon Web Services\n          services, such as Amazon Web Services.</p>\n            </li>\n            <li>\n               <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name\n          of the member account. The value field contains the Amazon Web Services ID of the member\n          account.</p>\n            </li>\n            <li>\n               <p>OPERATING_SYSTEM - The operating system. Examples are Windows or Linux.</p>\n            </li>\n            <li>\n               <p>OPERATION - The action performed. Examples include <code>RunInstance</code> and\n            <code>CreateBucket</code>.</p>\n            </li>\n            <li>\n               <p>PLATFORM - The Amazon EC2 operating system. Examples are Windows or\n          Linux.</p>\n            </li>\n            <li>\n               <p>PURCHASE_TYPE - The reservation type of the purchase to which this usage is\n          related. Examples include On-Demand Instances and Standard Reserved Instances.</p>\n            </li>\n            <li>\n               <p>SERVICE - The Amazon Web Services service such as Amazon DynamoDB.</p>\n            </li>\n            <li>\n               <p>USAGE_TYPE - The type of usage. An example is DataTransfer-In-Bytes. The response\n          for the <code>GetDimensionValues</code> operation includes a unit attribute. Examples\n          include GB and Hrs.</p>\n            </li>\n            <li>\n               <p>USAGE_TYPE_GROUP - The grouping of common usage types. An example is Amazon EC2:\n          CloudWatch – Alarms. The response for this operation includes a unit attribute.</p>\n            </li>\n            <li>\n               <p>RECORD_TYPE - The different types of charges such as RI fees, usage costs, tax\n          refunds, and credits.</p>\n            </li>\n            <li>\n               <p>RESOURCE_ID - The unique identifier of the resource. ResourceId is an opt-in\n          feature only available for last 14 days for EC2-Compute Service. You can opt-in by\n          enabling <code>Hourly</code> and <code>Resource Level Data</code> in Cost Management Console preferences.</p>\n            </li>\n         </ul>\n         <p>If you set the context to <code>RESERVATIONS</code>, you can use the following\n      dimensions for searching:</p>\n         <ul>\n            <li>\n               <p>AZ - The Availability Zone. An example is <code>us-east-1a</code>.</p>\n            </li>\n            <li>\n               <p>CACHE_ENGINE - The Amazon ElastiCache operating system. Examples are Windows or\n          Linux.</p>\n            </li>\n            <li>\n               <p>DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service deployments.\n          Valid values are <code>SingleAZ</code> and <code>MultiAZ</code>.</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE - The type of Amazon EC2 instance. An example is\n            <code>m4.xlarge</code>.</p>\n            </li>\n            <li>\n               <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name\n          of the member account. The value field contains the Amazon Web Services ID of the member\n          account.</p>\n            </li>\n            <li>\n               <p>PLATFORM - The Amazon EC2 operating system. Examples are Windows or\n          Linux.</p>\n            </li>\n            <li>\n               <p>REGION - The Amazon Web Services Region.</p>\n            </li>\n            <li>\n               <p>SCOPE (Utilization only) - The scope of a Reserved Instance (RI). Values are\n          regional or a single Availability Zone.</p>\n            </li>\n            <li>\n               <p>TAG (Coverage only) - The tags that are associated with a Reserved Instance\n          (RI).</p>\n            </li>\n            <li>\n               <p>TENANCY - The tenancy of a resource. Examples are shared or dedicated.</p>\n            </li>\n         </ul>\n         <p>If you set the context to <code>SAVINGS_PLANS</code>, you can use the following\n      dimensions for searching:</p>\n         <ul>\n            <li>\n               <p>SAVINGS_PLANS_TYPE - Type of Savings Plans (EC2 Instance or Compute)</p>\n            </li>\n            <li>\n               <p>PAYMENT_OPTION - Payment option for the given Savings Plans (for example, All\n          Upfront)</p>\n            </li>\n            <li>\n               <p>REGION - The Amazon Web Services Region.</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE_FAMILY - The family of instances (For example,\n          <code>m5</code>)</p>\n            </li>\n            <li>\n               <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name\n          of the member account. The value field contains the Amazon Web Services ID of the member\n          account.</p>\n            </li>\n            <li>\n               <p>SAVINGS_PLAN_ARN - The unique identifier for your Savings Plan</p>\n            </li>\n         </ul>",
+                        "smithy.api#documentation": "<p>The dimension values that match your request. Some dimensions are available only\n      for a specific context.</p>\n         <p>If you set the context to <code>COST_AND_USAGE</code>, you can use the following\n      dimensions for searching:</p>\n         <ul>\n            <li>\n               <p>AZ - The Availability Zone. An example is <code>us-east-1a</code>.</p>\n            </li>\n            <li>\n               <p>DATABASE_ENGINE - The Amazon Relational Database Service database engine. Examples\n          are <code>Aurora MySQL</code>, <code>Aurora PostgreSQL</code>, and\n          <code>MySQL</code>.</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE - The type of Amazon EC2 instance. An example is\n            <code>m4.xlarge</code>.</p>\n            </li>\n            <li>\n               <p>LEGAL_ENTITY_NAME - The name of the organization that sells you Amazon Web Services\n          services, such as Amazon Web Services.</p>\n            </li>\n            <li>\n               <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name\n          of the member account. The value field contains the Amazon Web Services ID of the member\n          account.</p>\n            </li>\n            <li>\n               <p>OPERATING_SYSTEM - The operating system. Examples are <code>Linux/UNIX</code>,\n            <code>Windows (Amazon VPC)</code>, and <code>Red Hat Enterprise Linux</code>.</p>\n            </li>\n            <li>\n               <p>OPERATION - The action performed. Examples include <code>RunInstance</code> and\n            <code>CreateBucket</code>.</p>\n            </li>\n            <li>\n               <p>PLATFORM - The operating system or platform of the usage. Examples are\n            <code>Linux/UNIX</code>, <code>Windows (Amazon VPC)</code>, and <code>Red Hat Enterprise\n            Linux</code>.</p>\n            </li>\n            <li>\n               <p>PURCHASE_TYPE - The reservation type of the purchase to which this usage is\n          related. Examples include <code>On Demand Instances</code>, <code>Standard Reserved\n            Instances</code>, <code>Spot Instances</code>, and <code>Savings Plans</code>.</p>\n            </li>\n            <li>\n               <p>SERVICE - The Amazon Web Services service such as Amazon DynamoDB.</p>\n            </li>\n            <li>\n               <p>USAGE_TYPE - The type of usage. An example is DataTransfer-In-Bytes. The response\n          for the <code>GetDimensionValues</code> operation includes a unit attribute. Examples\n          include GB and Hrs.</p>\n            </li>\n            <li>\n               <p>USAGE_TYPE_GROUP - The grouping of common usage types. An example is Amazon EC2:\n          CloudWatch – Alarms. The response for this operation includes a unit attribute.</p>\n            </li>\n            <li>\n               <p>RECORD_TYPE - The different types of charges such as RI fees, usage costs, tax\n          refunds, and credits. Examples include <code>Usage</code>, <code>Credit</code>, <code>Tax</code>,\n            <code>Recurring</code>, <code>Upfront</code>, and <code>Support</code>.</p>\n            </li>\n            <li>\n               <p>RESOURCE_ID - The unique identifier of the resource. ResourceId is an opt-in\n          feature that is available for the last 14 days. You can opt in by enabling resource-level\n          data for the services that you want in Cost Management Console preferences.</p>\n            </li>\n         </ul>\n         <p>If you set the context to <code>RESERVATIONS</code>, you can use the following\n      dimensions for searching:</p>\n         <ul>\n            <li>\n               <p>AZ - The Availability Zone. An example is <code>us-east-1a</code>.</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE - The type of Amazon EC2 instance. An example is\n            <code>m4.xlarge</code>.</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE_FAMILY - The family of the instance type. An example is\n            <code>m5</code>.</p>\n            </li>\n            <li>\n               <p>LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The\n            <code>name</code> attribute contains the full name of the member account.</p>\n            </li>\n            <li>\n               <p>PLATFORM - The platform of the reservation. For Amazon EC2, examples are\n            <code>Linux/UNIX</code>, <code>Windows</code>, and <code>Red Hat Enterprise Linux</code>.\n          For Amazon Relational Database Service and Amazon ElastiCache, the value is the engine,\n          such as <code>MySQL</code> or <code>Redis</code>. These values can differ from the\n            <code>COST_AND_USAGE</code> values, for example <code>Windows</code> instead of\n            <code>Windows (Amazon VPC)</code>.</p>\n            </li>\n            <li>\n               <p>REGION - The Amazon Web Services Region.</p>\n            </li>\n            <li>\n               <p>SCOPE (Utilization only) - The scope of a Reserved Instance (RI). Values are\n            <code>Region</code> and <code>Availability Zone</code>.</p>\n            </li>\n            <li>\n               <p>SERVICE - The Amazon Web Services service of the reservation, such as Amazon\n          Relational Database Service.</p>\n            </li>\n            <li>\n               <p>TENANCY - The tenancy of the reservation. Values are <code>Shared</code> and\n            <code>Dedicated</code>.</p>\n            </li>\n         </ul>\n         <p>If you set the context to <code>SAVINGS_PLANS</code>, you can use the following\n      dimensions for searching:</p>\n         <ul>\n            <li>\n               <p>SAVINGS_PLANS_TYPE - Type of Savings Plans. Examples are\n            <code>ComputeSavingsPlans</code>, <code>EC2InstanceSavingsPlans</code>,\n            <code>SageMakerSavingsPlans</code>, and <code>DatabaseSavingsPlans</code>.</p>\n            </li>\n            <li>\n               <p>PAYMENT_OPTION - Payment option for the given Savings Plans (for example, All\n          Upfront)</p>\n            </li>\n            <li>\n               <p>REGION - The Amazon Web Services Region.</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE_FAMILY - The family of instances (For example,\n          <code>m5</code>)</p>\n            </li>\n            <li>\n               <p>LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The\n            <code>name</code> attribute contains the full name of the member account.</p>\n            </li>\n            <li>\n               <p>SAVINGS_PLAN_ARN - The unique identifier for your Savings Plan</p>\n            </li>\n         </ul>",
                         "smithy.api#required": {}
                     }
                 },
@@ -5809,7 +6297,7 @@
                 "TotalSize": {
                     "target": "com.amazonaws.costexplorer#PageSize",
                     "traits": {
-                        "smithy.api#documentation": "<p>The total number of search results.</p>",
+                        "smithy.api#documentation": "<p>The total number of search results. When you specify <code>SortBy</code>, <code>TotalSize</code> equals\n        <code>ReturnSize</code>: the number of values that Cost Explorer returns after it applies\n      the <code>MaxResults</code> limit, not the number of values that match the request. In the <code>COST_AND_USAGE</code>\n      context without <code>SortBy</code>, <code>TotalSize</code> can be greater than\n        <code>ReturnSize</code>.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -5844,7 +6332,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Retrieves the reservation coverage for your account, which you can use to see how much\n      of your Amazon Elastic Compute Cloud, Amazon ElastiCache, Amazon Relational Database Service,\n      or Amazon Redshift usage is covered by a reservation. An organization's management account can\n      see the coverage of the associated member accounts. This supports dimensions, cost categories,\n      and nested expressions. For any time period, you can filter data about reservation usage by\n      the following dimensions:</p>\n         <ul>\n            <li>\n               <p>AZ</p>\n            </li>\n            <li>\n               <p>CACHE_ENGINE</p>\n            </li>\n            <li>\n               <p>DATABASE_ENGINE</p>\n            </li>\n            <li>\n               <p>DEPLOYMENT_OPTION</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE</p>\n            </li>\n            <li>\n               <p>LINKED_ACCOUNT</p>\n            </li>\n            <li>\n               <p>OPERATING_SYSTEM</p>\n            </li>\n            <li>\n               <p>PLATFORM</p>\n            </li>\n            <li>\n               <p>REGION</p>\n            </li>\n            <li>\n               <p>SERVICE</p>\n            </li>\n            <li>\n               <p>TAG</p>\n            </li>\n            <li>\n               <p>TENANCY</p>\n            </li>\n         </ul>\n         <p>To determine valid values for a dimension, use the <code>GetDimensionValues</code>\n      operation. </p>"
+                "smithy.api#documentation": "<p>Retrieves the reservation coverage for your account, which you can use to see how much\n      of your Amazon Elastic Compute Cloud, Amazon Relational Database Service, Amazon ElastiCache,\n      Amazon MemoryDB, Amazon Redshift, Amazon Elasticsearch Service, or Amazon OpenSearch Service\n      usage a reservation covers. An organization's management account can see the coverage\n      of the associated member accounts. The filter supports dimensions, tags, and cost\n      categories, combined with one level of <code>And</code> or <code>Not</code>. For any time period, you can filter data about reservation usage by the following\n      dimensions:</p>\n         <ul>\n            <li>\n               <p>AZ</p>\n            </li>\n            <li>\n               <p>CACHE_ENGINE</p>\n            </li>\n            <li>\n               <p>DATABASE_ENGINE</p>\n            </li>\n            <li>\n               <p>DEPLOYMENT_OPTION</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE_FAMILY</p>\n            </li>\n            <li>\n               <p>LINKED_ACCOUNT</p>\n            </li>\n            <li>\n               <p>PLATFORM</p>\n            </li>\n            <li>\n               <p>REGION</p>\n            </li>\n            <li>\n               <p>SERVICE</p>\n            </li>\n            <li>\n               <p>TAG</p>\n            </li>\n            <li>\n               <p>TENANCY</p>\n            </li>\n         </ul>\n         <p>The dimensions that you can use depend on the service in the <code>SERVICE</code> filter.\n      For details, see <code>Filter</code>.</p>\n         <p>To determine valid values for a dimension, use the <code>GetDimensionValues</code>\n      operation with <code>Context</code> set to <code>COST_AND_USAGE</code>. Coverage filters\n      apply to cost and usage data, so <code>RESERVATIONS</code> values such as <code>Windows</code>\n      or <code>Aurora</code> don't match any coverage data. Use the <code>COST_AND_USAGE</code> spelling, such as\n        <code>Windows (Amazon VPC)</code> or <code>Aurora MySQL</code>.</p>"
             }
         },
         "com.amazonaws.costexplorer#GetReservationCoverageRequest": {
@@ -5860,7 +6348,7 @@
                 "GroupBy": {
                     "target": "com.amazonaws.costexplorer#GroupDefinitions",
                     "traits": {
-                        "smithy.api#documentation": "<p>You can group the data by the following attributes:</p>\n         <ul>\n            <li>\n               <p>AZ</p>\n            </li>\n            <li>\n               <p>CACHE_ENGINE</p>\n            </li>\n            <li>\n               <p>DATABASE_ENGINE</p>\n            </li>\n            <li>\n               <p>DEPLOYMENT_OPTION</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE</p>\n            </li>\n            <li>\n               <p>INVOICING_ENTITY</p>\n            </li>\n            <li>\n               <p>LINKED_ACCOUNT</p>\n            </li>\n            <li>\n               <p>OPERATING_SYSTEM</p>\n            </li>\n            <li>\n               <p>PLATFORM</p>\n            </li>\n            <li>\n               <p>REGION</p>\n            </li>\n            <li>\n               <p>TENANCY</p>\n            </li>\n         </ul>"
+                        "smithy.api#documentation": "<p>You can group the data by the following attributes. The attributes that you can use\n      depend on the service in the <code>SERVICE</code> filter. If you don't provide a\n        <code>SERVICE</code> filter, Cost Explorer uses Amazon Elastic Compute Cloud -\n      Compute.</p>\n         <ul>\n            <li>\n               <p>Amazon Elastic Compute Cloud - Compute: <code>AZ</code>, <code>INSTANCE_TYPE</code>,\n            <code>INSTANCE_TYPE_FAMILY</code>, <code>LINKED_ACCOUNT</code>, <code>PLATFORM</code>,\n            <code>REGION</code>, and <code>TENANCY</code>\n               </p>\n            </li>\n            <li>\n               <p>Amazon Relational Database Service: <code>AZ</code>, <code>DATABASE_ENGINE</code>,\n            <code>DEPLOYMENT_OPTION</code>, <code>INSTANCE_TYPE</code>, <code>LINKED_ACCOUNT</code>,\n          and <code>REGION</code>\n               </p>\n            </li>\n            <li>\n               <p>Amazon ElastiCache and Amazon MemoryDB: <code>AZ</code>, <code>CACHE_ENGINE</code>,\n            <code>INSTANCE_TYPE</code>, <code>LINKED_ACCOUNT</code>, and <code>REGION</code>\n               </p>\n            </li>\n            <li>\n               <p>Amazon Redshift, Amazon Elasticsearch Service, and Amazon OpenSearch Service:\n            <code>AZ</code>, <code>INSTANCE_TYPE</code>, <code>LINKED_ACCOUNT</code>, and\n            <code>REGION</code>\n               </p>\n            </li>\n         </ul>\n         <p>If you specify two <code>SERVICE</code> values, use only attributes that both services\n      support. You can specify up to four attributes, and only the <code>DIMENSION</code> type is\n      supported.</p>"
                     }
                 },
                 "Granularity": {
@@ -5872,13 +6360,13 @@
                 "Filter": {
                     "target": "com.amazonaws.costexplorer#Expression",
                     "traits": {
-                        "smithy.api#documentation": "<p>Filters utilization data by dimensions. You can filter by the following\n      dimensions:</p>\n         <ul>\n            <li>\n               <p>AZ</p>\n            </li>\n            <li>\n               <p>CACHE_ENGINE</p>\n            </li>\n            <li>\n               <p>DATABASE_ENGINE</p>\n            </li>\n            <li>\n               <p>DEPLOYMENT_OPTION</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE</p>\n            </li>\n            <li>\n               <p>LINKED_ACCOUNT</p>\n            </li>\n            <li>\n               <p>OPERATING_SYSTEM</p>\n            </li>\n            <li>\n               <p>PLATFORM</p>\n            </li>\n            <li>\n               <p>REGION</p>\n            </li>\n            <li>\n               <p>SERVICE</p>\n            </li>\n            <li>\n               <p>TAG</p>\n            </li>\n            <li>\n               <p>TENANCY</p>\n            </li>\n         </ul>\n         <p>\n            <code>GetReservationCoverage</code> uses the same <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html\">Expression</a> object\n      as the other operations, but only <code>AND</code> is supported among each dimension. You can\n      nest only one level deep. If there are multiple values for a dimension, they are OR'd\n      together.</p>\n         <p>If you don't provide a <code>SERVICE</code> filter, Cost Explorer defaults to\n      EC2.</p>\n         <p>Cost category is also supported.</p>"
+                        "smithy.api#documentation": "<p>Filters coverage data by dimensions. You can filter by the following\n      dimensions:</p>\n         <ul>\n            <li>\n               <p>AZ</p>\n            </li>\n            <li>\n               <p>CACHE_ENGINE</p>\n            </li>\n            <li>\n               <p>DATABASE_ENGINE</p>\n            </li>\n            <li>\n               <p>DEPLOYMENT_OPTION</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE_FAMILY</p>\n            </li>\n            <li>\n               <p>LINKED_ACCOUNT</p>\n            </li>\n            <li>\n               <p>PLATFORM</p>\n            </li>\n            <li>\n               <p>REGION</p>\n            </li>\n            <li>\n               <p>SERVICE</p>\n               <note>\n                  <p>Supported values for <code>SERVICE</code> are Amazon Elastic Compute Cloud -\n            Compute, Amazon Relational Database Service, Amazon ElastiCache, Amazon MemoryDB, Amazon\n            Redshift, Amazon Elasticsearch Service, and Amazon OpenSearch Service. You can specify\n            up to two <code>SERVICE</code> values.</p>\n               </note>\n            </li>\n            <li>\n               <p>TAG</p>\n            </li>\n            <li>\n               <p>TENANCY</p>\n            </li>\n         </ul>\n         <p>The dimensions that you can use depend on the service in the <code>SERVICE</code>\n      filter. <code>CACHE_ENGINE</code> applies only to Amazon ElastiCache and Amazon MemoryDB.\n        <code>DATABASE_ENGINE</code> and <code>DEPLOYMENT_OPTION</code> apply only to Amazon\n      Relational Database Service. <code>INSTANCE_TYPE_FAMILY</code>, <code>PLATFORM</code>, and\n        <code>TENANCY</code> apply only to Amazon Elastic Compute Cloud - Compute. If you specify\n      two <code>SERVICE</code> values, use only dimensions that both services support.</p>\n         <p>\n            <code>GetReservationCoverage</code> uses the same <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html\">Expression</a> object\n      as the other operations, with the following limits. <code>Filter</code> accepts one\n        <code>Dimensions</code>, <code>Tags</code>, or <code>CostCategories</code> expression, a\n        <code>Not</code> of one of these expressions, or one <code>And</code> of two or more of\n      these. The operation doesn't support <code>Or</code>, an <code>And</code> inside an\n        <code>And</code>, or a <code>Not</code> around any other expression.</p>\n         <p>Each dimension can appear only once in a filter, including inside a\n        <code>Not</code>. <code>Tags</code> is the only exception: you can filter on more than one\n      tag key. You can use only one <code>CostCategories</code> expression. To filter on several\n      values of a dimension, put them in one expression. The operation ORs multiple values for a\n      dimension together.</p>\n         <p>If you don't provide a <code>SERVICE</code> filter, Cost Explorer defaults to\n      EC2.</p>"
                     }
                 },
                 "Metrics": {
                     "target": "com.amazonaws.costexplorer#MetricNames",
                     "traits": {
-                        "smithy.api#documentation": "<p>The measurement that you want your reservation coverage reported in.</p>\n         <p>Valid values are <code>Hour</code>, <code>Unit</code>, and <code>Cost</code>. You can use\n      multiple values in a request.</p>"
+                        "smithy.api#documentation": "<p>The measurement that you want your reservation coverage reported in.</p>\n         <p>Valid values are <code>Hour</code>, <code>Unit</code>, and <code>Cost</code>. You can use\n      multiple values in a request. <code>Hour</code> returns <code>CoverageHours</code>,\n        <code>Unit</code> returns <code>CoverageNormalizedUnits</code>, and <code>Cost</code>\n      returns <code>CoverageCost</code>. <code>Unit</code> is supported only for Amazon Elastic\n      Compute Cloud - Compute. If you don't specify <code>Metrics</code>, the response includes\n      only <code>CoverageHours</code>.</p>"
                     }
                 },
                 "NextPageToken": {
@@ -5890,7 +6378,7 @@
                 "SortBy": {
                     "target": "com.amazonaws.costexplorer#SortDefinition",
                     "traits": {
-                        "smithy.api#documentation": "<p>The value by which you want to sort the data.</p>\n         <p>The following values are supported for <code>Key</code>:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>OnDemandCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>CoverageHoursPercentage</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>OnDemandHours</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>ReservedHours</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>TotalRunningHours</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>CoverageNormalizedUnitsPercentage</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>OnDemandNormalizedUnits</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>ReservedNormalizedUnits</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>TotalRunningNormalizedUnits</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>Time</code>\n               </p>\n            </li>\n         </ul>\n         <p>Supported values for <code>SortOrder</code> are <code>ASCENDING</code> or\n        <code>DESCENDING</code>.</p>"
+                        "smithy.api#documentation": "<p>The value by which you want to sort the data.</p>\n         <p>The following values are supported for <code>Key</code>:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>OnDemandCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>CoverageHoursPercentage</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>OnDemandHours</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>ReservedHours</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>TotalRunningHours</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>CoverageNormalizedUnitsPercentage</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>OnDemandNormalizedUnits</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>ReservedNormalizedUnits</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>TotalRunningNormalizedUnits</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>Time</code>\n               </p>\n            </li>\n         </ul>\n         <p>If you specify <code>SortBy</code>, you must also specify <code>SortOrder</code>. There\n      is no default. Supported values for <code>SortOrder</code> are <code>ASCENDING</code> or\n        <code>DESCENDING</code>.</p>"
                     }
                 },
                 "MaxResults": {
@@ -6102,13 +6590,13 @@
                 "Filter": {
                     "target": "com.amazonaws.costexplorer#Expression",
                     "traits": {
-                        "smithy.api#documentation": "<p>Filters utilization data by dimensions. You can filter by the following\n      dimensions:</p>\n         <ul>\n            <li>\n               <p>AZ</p>\n            </li>\n            <li>\n               <p>CACHE_ENGINE</p>\n            </li>\n            <li>\n               <p>DEPLOYMENT_OPTION</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE</p>\n            </li>\n            <li>\n               <p>LINKED_ACCOUNT</p>\n            </li>\n            <li>\n               <p>OPERATING_SYSTEM</p>\n            </li>\n            <li>\n               <p>PLATFORM</p>\n            </li>\n            <li>\n               <p>REGION</p>\n            </li>\n            <li>\n               <p>SERVICE</p>\n               <note>\n                  <p>If  not specified, the <code>SERVICE</code> filter defaults to Amazon Elastic\n            Compute Cloud - Compute. Supported values for <code>SERVICE</code> are Amazon Elastic\n            Compute Cloud - Compute, Amazon Relational Database Service, Amazon ElastiCache, Amazon\n            Redshift, and Amazon Elasticsearch Service. The value for the <code>SERVICE</code>\n            filter should not exceed \"1\".</p>\n               </note>\n            </li>\n            <li>\n               <p>SCOPE</p>\n            </li>\n            <li>\n               <p>TENANCY</p>\n            </li>\n         </ul>\n         <p>\n            <code>GetReservationUtilization</code> uses the same <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html\">Expression</a> object\n      as the other operations, but only <code>AND</code> is supported among each dimension, and\n      nesting is supported up to only one level deep. If there are multiple values for a dimension,\n      they are OR'd together.</p>"
+                        "smithy.api#documentation": "<p>Filters utilization data by dimensions. You can filter by the following\n      dimensions:</p>\n         <ul>\n            <li>\n               <p>AZ</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE</p>\n            </li>\n            <li>\n               <p>INSTANCE_TYPE_FAMILY</p>\n            </li>\n            <li>\n               <p>LINKED_ACCOUNT</p>\n            </li>\n            <li>\n               <p>PLATFORM</p>\n            </li>\n            <li>\n               <p>REGION</p>\n            </li>\n            <li>\n               <p>SERVICE</p>\n               <note>\n                  <p>If not specified, the <code>SERVICE</code> filter defaults to Amazon Elastic\n            Compute Cloud - Compute. Supported values for <code>SERVICE</code> are Amazon Elastic\n            Compute Cloud - Compute, Amazon Relational Database Service, Amazon ElastiCache, Amazon\n            MemoryDB, Amazon Redshift, Amazon Elasticsearch Service, and Amazon OpenSearch\n            Service.</p>\n               </note>\n            </li>\n            <li>\n               <p>SCOPE</p>\n               <p>The valid values for <code>SCOPE</code> are the following. Use them exactly as\n          shown, including capitalization.</p>\n               <ul>\n                  <li>\n                     <p>\n                        <code>Region</code> - Matches reservations that aren't tied to an Availability\n              Zone.</p>\n                  </li>\n                  <li>\n                     <p>\n                        <code>Availability Zone</code> - Matches reservations for a specific\n              Availability Zone.</p>\n                  </li>\n               </ul>\n            </li>\n            <li>\n               <p>SUBSCRIPTION_ID</p>\n               <note>\n                  <p>Values for <code>SUBSCRIPTION_ID</code> must contain only digits.</p>\n               </note>\n            </li>\n            <li>\n               <p>TENANCY</p>\n            </li>\n         </ul>\n         <p>\n            <code>GetReservationUtilization</code> uses the same <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html\">Expression</a> object\n      as the other operations, with the following limits. <code>Filter</code> accepts one\n        <code>Dimensions</code> expression, a <code>Not</code> of one <code>Dimensions</code>\n      expression, or one <code>And</code> of two or more of these. The operation doesn't support\n        <code>Or</code>, an <code>And</code> inside an <code>And</code>, a <code>Not</code> around\n      any other expression, <code>Tags</code>, or <code>CostCategories</code>.</p>\n         <p>Each dimension can appear only once in a filter, including inside a\n      <code>Not</code>. To filter on several values of a dimension, put them in one expression.\n      The operation ORs multiple values for a dimension together.</p>"
                     }
                 },
                 "SortBy": {
                     "target": "com.amazonaws.costexplorer#SortDefinition",
                     "traits": {
-                        "smithy.api#documentation": "<p>The value that you want to sort the data by.</p>\n         <p>The following values are supported for <code>Key</code>:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>UtilizationPercentage</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>UtilizationPercentageInUnits</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>PurchasedHours</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>PurchasedUnits</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>TotalActualHours</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>TotalActualUnits</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>UnusedHours</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>UnusedUnits</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>OnDemandCostOfRIHoursUsed</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>NetRISavings</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>TotalPotentialRISavings</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>AmortizedUpfrontFee</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>AmortizedRecurringFee</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>TotalAmortizedFee</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>RICostForUnusedHours</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>RealizedSavings</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>UnrealizedSavings</code>\n               </p>\n            </li>\n         </ul>\n         <p>The supported values for <code>SortOrder</code> are <code>ASCENDING</code> and\n        <code>DESCENDING</code>.</p>"
+                        "smithy.api#documentation": "<p>The value that you want to sort the data by.</p>\n         <p>The following values are supported for <code>Key</code>:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>UtilizationPercentage</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>UtilizationPercentageInUnits</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>PurchasedHours</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>PurchasedUnits</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>TotalActualHours</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>TotalActualUnits</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>UnusedHours</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>UnusedUnits</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>OnDemandCostOfRIHoursUsed</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>NetRISavings</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>TotalPotentialRISavings</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>AmortizedUpfrontFee</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>AmortizedRecurringFee</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>TotalAmortizedFee</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>RICostForUnusedHours</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>RealizedSavings</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>UnrealizedSavings</code>\n               </p>\n            </li>\n         </ul>\n         <p>\n            <code>SortBy</code> applies only when you set <code>GroupBy</code>. If you don't set\n        <code>GroupBy</code>, the operation ignores <code>SortBy</code>, including its\n        <code>Key</code>.</p>\n         <p>If you specify <code>SortBy</code> with <code>GroupBy</code>, you must also specify\n        <code>SortOrder</code>. There is no default. The supported values for\n        <code>SortOrder</code> are <code>ASCENDING</code> and <code>DESCENDING</code>.</p>"
                     }
                 },
                 "NextPageToken": {
@@ -6331,7 +6819,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Retrieves the Savings Plans covered for your account. This enables you to see how much of\n      your cost is covered by a Savings Plan. An organization’s management account can see the\n      coverage of the associated member accounts. This supports dimensions, cost categories, and\n      nested expressions. For any time period, you can filter data for Savings Plans usage with the\n      following dimensions:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>LINKED_ACCOUNT</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>REGION</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>SERVICE</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>INSTANCE_FAMILY</code>\n               </p>\n            </li>\n         </ul>\n         <p>To determine valid values for a dimension, use the <code>GetDimensionValues</code>\n      operation.</p>",
+                "smithy.api#documentation": "<p>Retrieves the Savings Plans covered for your account. This enables you to see how much of\n      your cost is covered by a Savings Plan. An organization’s management account can see the\n      coverage of the associated member accounts. The filter supports dimensions and cost\n      categories, combined with one level of <code>And</code> or <code>Not</code>. For details, see\n        <code>Filter</code>. For any time period, you can filter data for Savings Plans usage with\n      the following dimensions:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>LINKED_ACCOUNT</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>REGION</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>SERVICE</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>INSTANCE_TYPE_FAMILY</code>\n               </p>\n            </li>\n         </ul>\n         <p>To determine valid values for a dimension, use the <code>GetDimensionValues</code>\n      operation.</p>",
                 "smithy.api#paginated": {
                     "inputToken": "NextToken",
                     "outputToken": "NextToken",
@@ -6352,7 +6840,7 @@
                 "GroupBy": {
                     "target": "com.amazonaws.costexplorer#GroupDefinitions",
                     "traits": {
-                        "smithy.api#documentation": "<p>You can group the data using the attributes <code>INSTANCE_FAMILY</code>,\n        <code>REGION</code>, or <code>SERVICE</code>.</p>"
+                        "smithy.api#documentation": "<p>You can group the data using the attributes <code>INSTANCE_TYPE_FAMILY</code>,\n        <code>REGION</code>, or <code>SERVICE</code>.</p>"
                     }
                 },
                 "Granularity": {
@@ -6364,7 +6852,7 @@
                 "Filter": {
                     "target": "com.amazonaws.costexplorer#Expression",
                     "traits": {
-                        "smithy.api#documentation": "<p>Filters Savings Plans coverage data by dimensions. You can filter data for Savings Plans\n      usage with the following dimensions:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>LINKED_ACCOUNT</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>REGION</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>SERVICE</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>INSTANCE_FAMILY</code>\n               </p>\n            </li>\n         </ul>\n         <p>\n            <code>GetSavingsPlansCoverage</code> uses the same <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html\">Expression</a> object\n      as the other operations, but only <code>AND</code> is supported among each dimension. If there\n      are multiple values for a dimension, they are OR'd together.</p>\n         <p>Cost category is also supported.</p>"
+                        "smithy.api#documentation": "<p>Filters Savings Plans coverage data by dimensions. You can filter data for Savings Plans\n      usage with the following dimensions:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>LINKED_ACCOUNT</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>REGION</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>SERVICE</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>INSTANCE_TYPE_FAMILY</code>\n               </p>\n            </li>\n         </ul>\n         <p>\n            <code>GetSavingsPlansCoverage</code> uses the same <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html\">Expression</a> object\n      as the other operations. The filter must have one of the following shapes:</p>\n         <ul>\n            <li>\n               <p>A <code>Dimensions</code> or <code>CostCategories</code> expression.</p>\n            </li>\n            <li>\n               <p>A <code>Not</code> expression that contains one <code>Dimensions</code> or\n            <code>CostCategories</code> expression.</p>\n            </li>\n            <li>\n               <p>An <code>And</code> expression with two or more operands, where each operand has one\n          of the two shapes above.</p>\n            </li>\n         </ul>\n         <p>\n            <code>Or</code> and <code>Tags</code> expressions aren't supported. An <code>And</code>\n      expression can't contain another <code>And</code>, and a <code>Not</code> expression can't\n      contain an <code>And</code> or another <code>Not</code>.</p>\n         <p>Each dimension can appear only once in the filter, including inside <code>Not</code>, and\n      you can use only one <code>CostCategories</code> expression. To filter on several values of a\n      dimension, put all of the values in one expression. Cost Explorer combines the values in one\n      expression with OR.</p>"
                     }
                 },
                 "Metrics": {
@@ -6578,14 +7066,14 @@
                 "TimePeriod": {
                     "target": "com.amazonaws.costexplorer#DateInterval",
                     "traits": {
-                        "smithy.api#documentation": "<p>The time period that you want the usage and costs for. The <code>Start</code> date must be\n      within 13 months. The <code>End</code> date must be after the <code>Start</code> date, and\n      before the current date. Future dates can't be used as an <code>End</code> date.</p>",
+                        "smithy.api#documentation": "<p>The time period that you want the usage and costs for. The <code>Start</code> date must be\n      within 13 months. The <code>End</code> date must be after the <code>Start</code>\n      date.</p>\n         <p>The <code>End</code> date is exclusive. If utilization data isn't complete for the whole\n      period, Cost Explorer moves <code>End</code> earlier to the first day without complete data,\n      unless <code>DataType</code> is only <code>ATTRIBUTES</code>. The response\n        <code>TimePeriod</code> shows the period used.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "Filter": {
                     "target": "com.amazonaws.costexplorer#Expression",
                     "traits": {
-                        "smithy.api#documentation": "<p>Filters Savings Plans utilization coverage data for active Savings Plans dimensions. You\n      can filter data with the following dimensions:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>LINKED_ACCOUNT</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>SAVINGS_PLAN_ARN</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>REGION</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>PAYMENT_OPTION</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>INSTANCE_TYPE_FAMILY</code>\n               </p>\n            </li>\n         </ul>\n         <p>\n            <code>GetSavingsPlansUtilizationDetails</code> uses the same <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html\">Expression</a> object\n      as the other operations, but only <code>AND</code> is supported among each dimension.</p>"
+                        "smithy.api#documentation": "<p>Filters Savings Plans utilization coverage data for active Savings Plans dimensions. You\n      can filter data with the following dimensions:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>LINKED_ACCOUNT</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>SAVINGS_PLAN_ARN</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>SAVINGS_PLANS_TYPE</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>REGION</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>PAYMENT_OPTION</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>INSTANCE_TYPE_FAMILY</code>\n               </p>\n            </li>\n         </ul>\n         <p>\n            <code>GetSavingsPlansUtilizationDetails</code> uses the same <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html\">Expression</a> object\n      as the other operations. The filter must have one of the following shapes:</p>\n         <ul>\n            <li>\n               <p>A <code>Dimensions</code> expression.</p>\n            </li>\n            <li>\n               <p>A <code>Not</code> expression that contains one <code>Dimensions</code>\n          expression.</p>\n            </li>\n            <li>\n               <p>An <code>And</code> expression with two or more operands, where each operand has one\n          of the two shapes above.</p>\n            </li>\n         </ul>\n         <p>\n            <code>Or</code>, <code>Tags</code>, and <code>CostCategories</code> expressions aren't\n      supported. An <code>And</code> expression can't contain another <code>And</code>, and a\n        <code>Not</code> expression can't contain an <code>And</code> or another\n        <code>Not</code>.</p>\n         <p>Each dimension can appear only once in the filter, including inside <code>Not</code>. To\n      filter on several values of a dimension, put all of the values in one expression. Cost\n      Explorer combines the values in one expression with OR.</p>"
                     }
                 },
                 "DataType": {
@@ -6630,12 +7118,13 @@
                 "Total": {
                     "target": "com.amazonaws.costexplorer#SavingsPlansUtilizationAggregates",
                     "traits": {
-                        "smithy.api#documentation": "<p>The total Savings Plans utilization, regardless of time period.</p>"
+                        "smithy.api#documentation": "<p>The total Savings Plans utilization for the Savings Plans in this page of results.\n        <code>Total</code> covers only the current page, not the whole query. If the response\n      includes a <code>NextToken</code>, add <code>TotalCommitment</code> and\n        <code>UsedCommitment</code> across all pages, and then compute the utilization percentage\n      from those sums.</p>"
                     }
                 },
                 "TimePeriod": {
                     "target": "com.amazonaws.costexplorer#DateInterval",
                     "traits": {
+                        "smithy.api#documentation": "<p>The time period that the response covers. <code>End</code> can be earlier than the\n        <code>End</code> date in the request if utilization data isn't complete for the whole\n      period.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -6663,13 +7152,13 @@
                 "Granularity": {
                     "target": "com.amazonaws.costexplorer#Granularity",
                     "traits": {
-                        "smithy.api#documentation": "<p>The granularity of the Amazon Web Services utillization data for your Savings\n      Plans.</p>\n         <p>The <code>GetSavingsPlansUtilization</code> operation supports only <code>DAILY</code> and\n        <code>MONTHLY</code> granularities.</p>"
+                        "smithy.api#documentation": "<p>The granularity of the Amazon Web Services utilization data for your Savings\n      Plans.</p>\n         <p>The <code>GetSavingsPlansUtilization</code> operation supports only <code>DAILY</code> and\n        <code>MONTHLY</code> granularities.</p>\n         <p>With <code>MONTHLY</code>, each result's <code>TimePeriod</code> shows a full calendar\n      month, but its amounts include only the days inside the requested <code>TimePeriod</code>. If\n        <code>TimePeriod</code> doesn't start on the first day of a month, the first result covers\n      only part of that month. The same applies to the last result if <code>TimePeriod</code>\n      doesn't end on the first day of a month. For the current month, the result's\n        <code>End</code> is the first day without complete data.</p>"
                     }
                 },
                 "Filter": {
                     "target": "com.amazonaws.costexplorer#Expression",
                     "traits": {
-                        "smithy.api#documentation": "<p>Filters Savings Plans utilization coverage data for active Savings Plans dimensions. You\n      can filter data with the following dimensions:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>LINKED_ACCOUNT</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>SAVINGS_PLAN_ARN</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>SAVINGS_PLANS_TYPE</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>REGION</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>PAYMENT_OPTION</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>INSTANCE_TYPE_FAMILY</code>\n               </p>\n            </li>\n         </ul>\n         <p>\n            <code>GetSavingsPlansUtilization</code> uses the same <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html\">Expression</a> object\n      as the other operations, but only <code>AND</code> is supported among each dimension.</p>"
+                        "smithy.api#documentation": "<p>Filters Savings Plans utilization coverage data for active Savings Plans dimensions. You\n      can filter data with the following dimensions:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>LINKED_ACCOUNT</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>SAVINGS_PLAN_ARN</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>SAVINGS_PLANS_TYPE</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>REGION</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>PAYMENT_OPTION</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>INSTANCE_TYPE_FAMILY</code>\n               </p>\n            </li>\n         </ul>\n         <p>\n            <code>GetSavingsPlansUtilization</code> uses the same <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html\">Expression</a> object\n      as the other operations. The filter must have one of the following shapes:</p>\n         <ul>\n            <li>\n               <p>A <code>Dimensions</code> expression.</p>\n            </li>\n            <li>\n               <p>A <code>Not</code> expression that contains one <code>Dimensions</code>\n          expression.</p>\n            </li>\n            <li>\n               <p>An <code>And</code> expression with two or more operands, where each operand has one\n          of the two shapes above.</p>\n            </li>\n         </ul>\n         <p>\n            <code>Or</code>, <code>Tags</code>, and <code>CostCategories</code> expressions aren't\n      supported. An <code>And</code> expression can't contain another <code>And</code>, and a\n        <code>Not</code> expression can't contain an <code>And</code> or another\n        <code>Not</code>.</p>\n         <p>Each dimension can appear only once in the filter, including inside <code>Not</code>. To\n      filter on several values of a dimension, put all of the values in one expression. Cost\n      Explorer combines the values in one expression with OR.</p>"
                     }
                 },
                 "SortBy": {
@@ -6767,7 +7256,7 @@
                 "SortBy": {
                     "target": "com.amazonaws.costexplorer#SortDefinitions",
                     "traits": {
-                        "smithy.api#documentation": "<p>The value that you want to sort the data by.</p>\n         <p>The key represents cost and usage metrics. The following values are supported:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>BlendedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>UnblendedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>AmortizedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>NetAmortizedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>NetUnblendedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>UsageQuantity</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>NormalizedUsageAmount</code>\n               </p>\n            </li>\n         </ul>\n         <p>The supported values for <code>SortOrder</code> are <code>ASCENDING</code> and\n        <code>DESCENDING</code>.</p>\n         <p>When you use <code>SortBy</code>, <code>NextPageToken</code> and <code>SearchString</code>\n      aren't supported.</p>"
+                        "smithy.api#documentation": "<p>The value that you want to sort the data by.</p>\n         <p>The key represents cost and usage metrics. The following values are supported:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>BlendedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>UnblendedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>AmortizedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>NetAmortizedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>NetUnblendedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>UsageQuantity</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>NormalizedUsageAmount</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>BilledCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>ContractedCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>ListCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>PublicEquivalentBilledCost</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>PublicOnDemandCost</code>\n               </p>\n            </li>\n         </ul>\n         <p>The supported values for <code>SortOrder</code> are <code>ASCENDING</code> and\n        <code>DESCENDING</code>.</p>\n         <p>When you use <code>SortBy</code>, <code>NextPageToken</code> and <code>SearchString</code>\n      aren't supported.</p>"
                     }
                 },
                 "BillingViewArn": {
@@ -6779,7 +7268,7 @@
                 "MaxResults": {
                     "target": "com.amazonaws.costexplorer#MaxResults",
                     "traits": {
-                        "smithy.api#documentation": "<p>This field is only used when SortBy is provided in the request. The maximum number of\n      objects that are returned for this request. If MaxResults isn't specified with SortBy, the\n      request returns 1000 results as the default value for this parameter.</p>\n         <p>For <code>GetTags</code>, MaxResults has an upper quota of 1000.</p>"
+                        "smithy.api#documentation": "<p>The maximum number of objects that are returned for this request. If MaxResults isn't\n      specified with SortBy, the request returns 1000 results as the default value for this\n      parameter. You can use this field only when you specify SortBy in the request. If you\n      specify a nonzero MaxResults without SortBy, the request fails with a\n        <code>ValidationException</code>.</p>\n         <p>For <code>GetTags</code>, MaxResults has an upper quota of 1000.</p>"
                     }
                 },
                 "NextPageToken": {
@@ -6819,7 +7308,7 @@
                 "TotalSize": {
                     "target": "com.amazonaws.costexplorer#PageSize",
                     "traits": {
-                        "smithy.api#documentation": "<p>The total number of query results.</p>",
+                        "smithy.api#documentation": "<p>The total number of query results. When you specify <code>SortBy</code>, <code>TotalSize</code> equals\n        <code>ReturnSize</code>: the number of values that Cost Explorer returns after it applies\n      the <code>MaxResults</code> limit, not the number of values that match the request. Without <code>SortBy</code>,\n        <code>TotalSize</code> can be greater than <code>ReturnSize</code>.</p>",
                         "smithy.api#required": {}
                     }
                 }
@@ -7016,6 +7505,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "COST_CATEGORY"
+                    }
+                },
+                "PRODUCT_ATTRIBUTE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PRODUCT_ATTRIBUTE"
                     }
                 }
             }
@@ -7429,7 +7924,7 @@
                 "SupportedResourceTypes": {
                     "target": "com.amazonaws.costexplorer#ResourceTypesFilterInput",
                     "traits": {
-                        "smithy.api#documentation": "<p>\n      Filter cost category definitions that are supported by given resource types based on the latest version. If the filter is present, the result only includes Cost Categories that supports input resource type. If the filter isn't provided, no filtering is applied. The valid values are <code>billing:rispgroupsharing</code> and <code>billing:billingview</code>.\n    </p>"
+                        "smithy.api#documentation": "<p>\n      Filter cost category definitions that are supported by given resource types based on the latest version. If the filter is present, the result only includes Cost Categories that supports input resource type. If the filter isn't provided, no filtering is applied. The valid values are <code>billing:rispgroupsharing</code>, <code>billing:billingview</code>, <code>billing:creditsharing</code>, <code>billing:benefitlevelsharing</code>, and <code>billing:benefitgroupsharing</code>.\n    </p>"
                     }
                 }
             },
@@ -7474,7 +7969,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Returns resource associations of all cost categories defined in the account. You have the option to use <code>CostCategoryArn</code> to get the association for a specific cost category. <code>ListCostCategoryResourceAssociations</code> supports pagination. The request can have a <code>MaxResults</code> range up to 100.\n    </p>",
+                "smithy.api#documentation": "<p>Returns resource associations of all cost categories defined in the account. You have the option to use <code>CostCategoryArn</code> to get the association for a specific cost category. For benefit level sharing, the resource ARN is <code>arn:aws:billing::<accountId>:benefitlevelsharing/<ri|sp>/<benefitId>/<prioritized|restricted></code> or <code>arn:aws:billing::<payerAccountId>:benefitlevelsharing/credit/<creditId></code>. For a Reserved Instance, <code><accountId></code> is the management account. For a Savings Plan, it's the account that owns the Savings Plan. For benefit group sharing, the resource ARN is <code>arn:aws:billing::<payerAccountId>:benefitgroupsharing/<risp|credit>/<payerAccountId></code>. <code>ListCostCategoryResourceAssociations</code> supports pagination. The request can have a <code>MaxResults</code> range up to 100.\n    </p>",
                 "smithy.api#paginated": {
                     "inputToken": "NextToken",
                     "outputToken": "NextToken",
@@ -7833,6 +8328,42 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "NORMALIZED_USAGE_AMOUNT"
+                    }
+                },
+                "LIST_COST": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LIST_COST"
+                    }
+                },
+                "CONTRACTED_COST": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CONTRACTED_COST"
+                    }
+                },
+                "BILLED_COST": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "BILLED_COST"
+                    }
+                },
+                "PUBLIC_EQUIVALENT_BILLED_COST": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PUBLIC_EQUIVALENT_BILLED_COST"
+                    }
+                },
+                "PUBLIC_ON_DEMAND_COST": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PUBLIC_ON_DEMAND_COST"
+                    }
+                },
+                "ESTIMATED_CONTRACTED_COST": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ESTIMATED_CONTRACTED_COST"
                     }
                 }
             }
@@ -8193,6 +8724,55 @@
                     "min": 51,
                     "max": 99
                 }
+            }
+        },
+        "com.amazonaws.costexplorer#ProductAttributeName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 1024
+                },
+                "smithy.api#pattern": "^([a-zA-Z][a-zA-Z0-9]*)?$"
+            }
+        },
+        "com.amazonaws.costexplorer#ProductAttributeValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.costexplorer#Value"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 6000
+                }
+            }
+        },
+        "com.amazonaws.costexplorer#ProductAttributeValues": {
+            "type": "structure",
+            "members": {
+                "Key": {
+                    "target": "com.amazonaws.costexplorer#ProductAttributeName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the product attribute, such as <code>model</code>. The keys that are\n            available depend on the service. For the keys of each supported service, see\n                <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html\">\n               <code>ProductAttributeValues</code>\n            </a>.</p>\n         <p>Keys are case-sensitive. A key that doesn't exist doesn't return an error:\n                <code>EQUALS</code> matches no costs, and <code>ABSENT</code> matches all costs of\n            supported services.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Values": {
+                    "target": "com.amazonaws.costexplorer#ProductAttributeValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The specific values of the product attribute, such as <code>Claude Sonnet 5</code> for\n            the <code>model</code> key. Values are matched exactly, including case. To list the values\n            of a key, use <code>GetDimensionValues</code> with <code>Dimension</code> set to\n                <code>PRODUCT_ATTRIBUTE</code> and <code>DimensionKey</code> set to the key.</p>\n         <p>To match costs that have no value for the key, set <code>MatchOptions</code> to\n                <code>ABSENT</code> and omit <code>Values</code>. Otherwise, <code>Values</code> is\n            required.</p>"
+                    }
+                },
+                "MatchOptions": {
+                    "target": "com.amazonaws.costexplorer#MatchOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The match options that you can use to filter your results. Valid values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>EQUALS</code> - Matches the values that you specify.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ABSENT</code> - Matches costs that have no value for the key. Omit\n                        <code>Values</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>CASE_SENSITIVE</code> - Use only with <code>EQUALS</code>. Values are\n                    always matched case-sensitively.</p>\n            </li>\n         </ul>\n         <p>Default values are <code>EQUALS</code> and <code>CASE_SENSITIVE</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The product attribute values that you can use to filter the costs of supported services.\n            Currently, Amazon Bedrock is the only supported service.</p>\n         <p>The following product attribute keys are available for each supported service:</p>\n         <ul>\n            <li>\n               <p>Amazon Bedrock</p>\n               <ul>\n                  <li>\n                     <p>\n                        <code>provider</code> - The model provider, such as\n                                <code>Anthropic</code>, <code>Cohere</code>, or\n                            <code>OpenAI</code>.</p>\n                  </li>\n                  <li>\n                     <p>\n                        <code>model</code> - The model, such as <code>Claude Sonnet 5</code> or\n                                <code>Claude Haiku 4.5</code>.</p>\n                  </li>\n                  <li>\n                     <p>\n                        <code>inferenceType</code> - The type of inference usage, such as\n                                <code>Input tokens</code> or <code>Output tokens</code>.</p>\n                  </li>\n                  <li>\n                     <p>\n                        <code>feature</code> - The feature that was used, such as\n                                <code>On-demand Inference</code> or <code>Reranker</code>.</p>\n                  </li>\n               </ul>\n            </li>\n         </ul>\n         <p>The following operations support product attributes: <code>GetCostAndUsage</code>,\n                <code>GetCostAndUsageWithResources</code>, <code>GetDimensionValues</code> (in the\n                <code>COST_AND_USAGE</code> context), <code>GetTags</code>, and\n                <code>GetCostCategories</code>.</p>\n         <p>Product attribute data is available for time periods that start on or after September 1,\n            2026. Requests for earlier time periods that use product attributes fail with a\n                <code>DataUnavailableException</code>.</p>\n         <p>The <code>SERVICE</code> filter rules for product attributes depend on the\n            operation:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>GetCostAndUsage</code> and <code>GetCostAndUsageWithResources</code> -\n                    Optional.</p>\n            </li>\n            <li>\n               <p>\n                  <code>GetDimensionValues</code> - Required when the filter includes\n                        <code>ProductAttributes</code>, for any <code>Dimension</code>. Otherwise,\n                    optional.</p>\n            </li>\n            <li>\n               <p>\n                  <code>GetTags</code> and <code>GetCostCategories</code> - Required when the\n                    filter includes <code>ProductAttributes</code>.</p>\n            </li>\n         </ul>\n         <p>A <code>SERVICE</code> filter must contain only supported services, or the request\n            fails with a <code>ValidationException</code>. Service names are matched exactly. To list\n            them, use <code>GetDimensionValues</code> with <code>Dimension</code> set to\n                <code>SERVICE</code> and the same <code>TimePeriod</code>, for example with\n                <code>SearchString</code> set to <code>Bedrock</code>.</p>\n         <p>The costs of a supported service can appear under multiple service names. When the\n                <code>SERVICE</code> filter is optional, omit it so that your results include all of\n            those costs.</p>\n         <p>For example, the following <code>Expression</code> filters for the costs of one\n            model: <code>{ \"ProductAttributes\": { \"Key\": \"model\", \"Values\": [\n                \"Claude Sonnet 5\" ], \"MatchOptions\": [ \"EQUALS\" ] } }</code>\n         </p>"
             }
         },
         "com.amazonaws.costexplorer#ProvideAnomalyFeedback": {
@@ -9767,6 +10347,12 @@
                         "smithy.api#documentation": "<p>The time period associated with the analysis.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "SavingsPlansTargetCoverage": {
+                    "target": "com.amazonaws.costexplorer#SavingsPlansTargetCoverage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the target Savings Plans coverage as a percentage from <code>10</code> to\n            <code>100</code>. This field is required when <code>AnalysisType</code> is\n            <code>TARGET_AVERAGE_COVERAGE</code>. It defines the target average hourly coverage\n            that the recommended Savings Plans commitment should achieve over the lookback\n            period.</p>"
+                    }
                 }
             },
             "traits": {
@@ -10197,6 +10783,15 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>The amount of savings that you're accumulating, against the public On-Demand rate of\n            the usage accrued in an account.</p>"
+            }
+        },
+        "com.amazonaws.costexplorer#SavingsPlansTargetCoverage": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 10,
+                    "max": 100
+                }
             }
         },
         "com.amazonaws.costexplorer#SavingsPlansToAdd": {
@@ -10813,7 +11408,7 @@
                 "Key": {
                     "target": "com.amazonaws.costexplorer#TagKey",
                     "traits": {
-                        "smithy.api#documentation": "<p>The key for the tag.</p>"
+                        "smithy.api#documentation": "<p>The key for the tag.</p>\n         <p>Specify user-defined tag keys without the <code>user:</code> prefix. For example, use\n                <code>team</code>, not <code>user:team</code>. Tag keys that Amazon Web Services\n            generates keep their <code>aws:</code> prefix.</p>"
                     }
                 },
                 "Values": {
@@ -10825,12 +11420,12 @@
                 "MatchOptions": {
                     "target": "com.amazonaws.costexplorer#MatchOptions",
                     "traits": {
-                        "smithy.api#documentation": "<p>The match options that you can use to filter your results. <code>MatchOptions</code>\n            is only applicable for actions related to cost category. The default values for\n                <code>MatchOptions</code> are <code>EQUALS</code> and\n            <code>CASE_SENSITIVE</code>.</p>"
+                        "smithy.api#documentation": "<p>The match options that you can use to filter your results. The supported values\n            depend on the operation. Refer to the documentation for each specific API to see what is\n            supported. For example, <code>GetCostAndUsage</code> supports the following\n            values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>EQUALS</code> - Matches values exactly.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ABSENT</code> - Matches costs that don't have a value for the\n                    key.</p>\n            </li>\n            <li>\n               <p>\n                  <code>CASE_SENSITIVE</code> - Matches values with case sensitivity.</p>\n            </li>\n         </ul>\n         <p>The default values for <code>MatchOptions</code> are <code>EQUALS</code> and\n                <code>CASE_SENSITIVE</code>.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>The values that are available for a tag.</p>\n         <p>If <code>Values</code> and <code>Key</code> aren't specified, the <code>ABSENT</code>\n            <code>MatchOption</code> is applied to all tags. That is, it's filtered on resources\n            with no tags.</p>\n         <p>If <code>Key</code> is provided and <code>Values</code> isn't specified, the\n                <code>ABSENT</code>\n            <code>MatchOption</code> is applied to the tag <code>Key</code> only. That is, it's\n            filtered on resources without the given tag key.</p>"
+                "smithy.api#documentation": "<p>The values that are available for a tag.</p>\n         <p>In operations that support <code>ABSENT</code>, such as <code>GetCostAndUsage</code>,\n            you can filter on resources with no tags. Set <code>MatchOptions</code> to\n                <code>ABSENT</code> and omit <code>Key</code> and <code>Values</code>. Not all\n            operations support <code>ABSENT</code>. For example, <code>GetReservationCoverage</code>\n            and <code>GetSavingsPlansCoverage</code> don't.</p>\n         <p>To filter on resources without a given tag key, set <code>MatchOptions</code> to\n                <code>ABSENT</code>, specify the <code>Key</code>, and omit\n            <code>Values</code>.</p>\n         <p>A <code>Key</code> without <code>Values</code> doesn't apply <code>ABSENT</code>. In\n            Cost Explorer operations such as <code>GetCostAndUsage</code>, unless\n                <code>MatchOptions</code> includes <code>ABSENT</code>, you must specify both\n                <code>Key</code> and <code>Values</code>, or the request fails with a\n                <code>ValidationException</code>.</p>\n         <p>If <code>MatchOptions</code> includes <code>ABSENT</code> and you also specify\n                <code>Values</code>, the request fails with a <code>ValidationException</code>.</p>"
             }
         },
         "com.amazonaws.costexplorer#TagValuesList": {

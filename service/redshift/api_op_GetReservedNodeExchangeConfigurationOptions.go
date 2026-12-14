@@ -5,10 +5,10 @@ package redshift
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/redshift/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/redshift/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Gets the configuration options for the reserved-node exchange. These options
@@ -62,6 +62,30 @@ type GetReservedNodeExchangeConfigurationOptionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetReservedNodeExchangeConfigurationOptionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetReservedNodeExchangeConfigurationOptionsInputMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetReservedNodeExchangeConfigurationOptionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActionType != "" {
+		s.WriteString(schemas.GetReservedNodeExchangeConfigurationOptionsInputMessage_ActionType, string(v.ActionType))
+	}
+	if v.ClusterIdentifier != nil {
+		s.WriteString(schemas.GetReservedNodeExchangeConfigurationOptionsInputMessage_ClusterIdentifier, *v.ClusterIdentifier)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.GetReservedNodeExchangeConfigurationOptionsInputMessage_Marker, *v.Marker)
+	}
+	if v.MaxRecords != nil {
+		s.WriteInt32(schemas.GetReservedNodeExchangeConfigurationOptionsInputMessage_MaxRecords, *v.MaxRecords)
+	}
+	if v.SnapshotIdentifier != nil {
+		s.WriteString(schemas.GetReservedNodeExchangeConfigurationOptionsInputMessage_SnapshotIdentifier, *v.SnapshotIdentifier)
+	}
+}
+
 type GetReservedNodeExchangeConfigurationOptionsOutput struct {
 
 	// A pagination token provided by a previous
@@ -79,77 +103,53 @@ type GetReservedNodeExchangeConfigurationOptionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetReservedNodeExchangeConfigurationOptionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetReservedNodeExchangeConfigurationOptionsOutputMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetReservedNodeExchangeConfigurationOptionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.GetReservedNodeExchangeConfigurationOptionsOutputMessage_Marker, *v.Marker)
+	}
+	if v.ReservedNodeConfigurationOptionList != nil {
+		serializeReservedNodeConfigurationOptionList(s, schemas.GetReservedNodeExchangeConfigurationOptionsOutputMessage_ReservedNodeConfigurationOptionList, v.ReservedNodeConfigurationOptionList)
+	}
+}
+func (v *GetReservedNodeExchangeConfigurationOptionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetReservedNodeExchangeConfigurationOptionsOutputMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetReservedNodeExchangeConfigurationOptionsOutputMessage_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.GetReservedNodeExchangeConfigurationOptionsOutputMessage_Marker, v.Marker)
+		case schemas.GetReservedNodeExchangeConfigurationOptionsOutputMessage_ReservedNodeConfigurationOptionList:
+			return deserializeReservedNodeConfigurationOptionList(d, schemas.GetReservedNodeExchangeConfigurationOptionsOutputMessage_ReservedNodeConfigurationOptionList, &v.ReservedNodeConfigurationOptionList)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetReservedNodeExchangeConfigurationOptionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetReservedNodeExchangeConfigurationOptions, schemas.GetReservedNodeExchangeConfigurationOptionsInputMessage, schemas.GetReservedNodeExchangeConfigurationOptionsOutputMessage)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpGetReservedNodeExchangeConfigurationOptions{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetReservedNodeExchangeConfigurationOptions, schemas.GetReservedNodeExchangeConfigurationOptionsInputMessage, schemas.GetReservedNodeExchangeConfigurationOptionsOutputMessage), output: &GetReservedNodeExchangeConfigurationOptionsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpGetReservedNodeExchangeConfigurationOptions{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetReservedNodeExchangeConfigurationOptions"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetReservedNodeExchangeConfigurationOptionsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetReservedNodeExchangeConfigurationOptions(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -162,12 +162,6 @@ func (c *Client) addOperationGetReservedNodeExchangeConfigurationOptionsMiddlewa
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -274,11 +268,3 @@ type GetReservedNodeExchangeConfigurationOptionsAPIClient interface {
 }
 
 var _ GetReservedNodeExchangeConfigurationOptionsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opGetReservedNodeExchangeConfigurationOptions(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetReservedNodeExchangeConfigurationOptions",
-	}
-}

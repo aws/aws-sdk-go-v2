@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a placement group in which to launch instances. The strategy of the
@@ -19,7 +18,9 @@ import (
 // throughput. A spread placement group places instances on distinct hardware. A
 // partition placement group places groups of instances in different partitions,
 // where instances in one partition do not share the same hardware with instances
-// in another partition.
+// in another partition. A precision-time placement group places instances on
+// supported hardware with direct access to high-precision time sources in Amazon
+// Web Services infrastructure.
 //
 // For more information, see [Placement groups] in the Amazon EC2 User Guide.
 //
@@ -59,6 +60,9 @@ type CreatePlacementGroupInput struct {
 	// Reserved for internal use.
 	Operator *types.OperatorRequest
 
+	// The ID of a parent placement group. Valid only when Strategy is set to cluster .
+	ParentGroupId *string
+
 	// The number of partitions. Valid only when Strategy is set to partition .
 	PartitionCount *int32
 
@@ -78,6 +82,44 @@ type CreatePlacementGroupInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreatePlacementGroupInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreatePlacementGroupRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreatePlacementGroupInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreatePlacementGroupRequest_DryRun, *v.DryRun)
+	}
+	if v.GroupName != nil {
+		s.WriteString(schemas.CreatePlacementGroupRequest_GroupName, *v.GroupName)
+	}
+	if v.LinkedGroupId != nil {
+		s.WriteString(schemas.CreatePlacementGroupRequest_LinkedGroupId, *v.LinkedGroupId)
+	}
+	if v.Operator != nil {
+		s.WriteStruct(schemas.CreatePlacementGroupRequest_Operator)
+		v.Operator.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ParentGroupId != nil {
+		s.WriteString(schemas.CreatePlacementGroupRequest_ParentGroupId, *v.ParentGroupId)
+	}
+	if v.PartitionCount != nil {
+		s.WriteInt32(schemas.CreatePlacementGroupRequest_PartitionCount, *v.PartitionCount)
+	}
+	if v.SpreadLevel != "" {
+		s.WriteString(schemas.CreatePlacementGroupRequest_SpreadLevel, string(v.SpreadLevel))
+	}
+	if v.Strategy != "" {
+		s.WriteString(schemas.CreatePlacementGroupRequest_Strategy, string(v.Strategy))
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreatePlacementGroupRequest_TagSpecifications, v.TagSpecifications)
+	}
+}
+
 type CreatePlacementGroupOutput struct {
 
 	// Information about the placement group.
@@ -89,74 +131,47 @@ type CreatePlacementGroupOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreatePlacementGroupOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreatePlacementGroupResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreatePlacementGroupOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PlacementGroup != nil {
+		s.WriteStruct(schemas.CreatePlacementGroupResult_PlacementGroup)
+		v.PlacementGroup.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreatePlacementGroupOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreatePlacementGroupResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreatePlacementGroupResult_PlacementGroup:
+			v.PlacementGroup = &types.PlacementGroup{}
+			return v.PlacementGroup.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreatePlacementGroupMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreatePlacementGroup, schemas.CreatePlacementGroupRequest, schemas.CreatePlacementGroupResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreatePlacementGroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreatePlacementGroup, schemas.CreatePlacementGroupRequest, schemas.CreatePlacementGroupResult), output: &CreatePlacementGroupOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreatePlacementGroup{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreatePlacementGroup"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreatePlacementGroup(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -171,22 +186,8 @@ func (c *Client) addOperationCreatePlacementGroupMiddlewares(stack *middleware.S
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreatePlacementGroup(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreatePlacementGroup",
-	}
 }

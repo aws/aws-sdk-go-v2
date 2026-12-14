@@ -6,11 +6,11 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/dsql/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/dsql/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithytime "github.com/aws/smithy-go/time"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	smithywaiter "github.com/aws/smithy-go/waiter"
 	"time"
 )
@@ -38,7 +38,28 @@ type GetClusterInput struct {
 	// This member is required.
 	Identifier *string
 
+	// Specifies whether to return a deleted cluster that you can still recover. If
+	// true , a deleted cluster is returned with the status DELETED until its recovery
+	// window closes. If you omit this parameter or specify false , a deleted cluster
+	// isn't found.
+	IncludeDeleted *bool
+
 	noSmithyDocumentSerde
+}
+
+func (v *GetClusterInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetClusterInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetClusterInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Identifier != nil {
+		s.WriteString(schemas.GetClusterInput_identifier, *v.Identifier)
+	}
+	if v.IncludeDeleted != nil {
+		s.WriteBool(schemas.GetClusterInput_includeDeleted, *v.IncludeDeleted)
+	}
 }
 
 // The output of a cluster.
@@ -69,15 +90,38 @@ type GetClusterOutput struct {
 	// This member is required.
 	Status types.ClusterStatus
 
+	// The percentage of the cluster's data restored so far when you create the
+	// cluster from a source. Present only while a cluster that you create from a
+	// source is CREATING .
+	CreationProgressPercent *int32
+
+	// The time when you deleted the cluster. Present only when the status is DELETED .
+	DeletionTime *time.Time
+
 	// The current encryption configuration details for the cluster.
 	EncryptionDetails *types.EncryptionDetails
 
 	// The connection endpoint for the cluster.
 	Endpoint *string
 
+	// The metric groups that you enabled for advanced monitoring on the cluster. If
+	// you haven't enabled any metric groups, the list is empty.
+	MetricGroups []types.MetricGroupResponse
+
 	// Returns the current multi-Region cluster configuration, including witness
 	// region and linked cluster information.
 	MultiRegionProperties *types.MultiRegionProperties
+
+	// The point-in-time recovery settings and recovery window of the cluster.
+	RecoveryDetails *types.RecoveryDetails
+
+	// The source cluster that you created the cluster from. Absent if you created an
+	// empty cluster.
+	Source types.ClusterSourceDetails
+
+	// The reason that the cluster is in its current status. Present only when the
+	// status is FAILED .
+	StatusReason *types.ClusterStatusReason
 
 	// Map of tags.
 	Tags map[string]string
@@ -88,77 +132,141 @@ type GetClusterOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetClusterOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetClusterOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetClusterOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.GetClusterOutput_arn, *v.Arn)
+	}
+	if v.CreationProgressPercent != nil {
+		s.WriteInt32(schemas.GetClusterOutput_creationProgressPercent, *v.CreationProgressPercent)
+	}
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.GetClusterOutput_creationTime, *v.CreationTime)
+	}
+	if v.DeletionProtectionEnabled != nil {
+		s.WriteBool(schemas.GetClusterOutput_deletionProtectionEnabled, *v.DeletionProtectionEnabled)
+	}
+	if v.DeletionTime != nil {
+		s.WriteTime(schemas.GetClusterOutput_deletionTime, *v.DeletionTime)
+	}
+	if v.EncryptionDetails != nil {
+		s.WriteStruct(schemas.GetClusterOutput_encryptionDetails)
+		v.EncryptionDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Endpoint != nil {
+		s.WriteString(schemas.GetClusterOutput_endpoint, *v.Endpoint)
+	}
+	if v.Identifier != nil {
+		s.WriteString(schemas.GetClusterOutput_identifier, *v.Identifier)
+	}
+	if v.MetricGroups != nil {
+		serializeMetricGroupResponseList(s, schemas.GetClusterOutput_metricGroups, v.MetricGroups)
+	}
+	if v.MultiRegionProperties != nil {
+		s.WriteStruct(schemas.GetClusterOutput_multiRegionProperties)
+		v.MultiRegionProperties.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RecoveryDetails != nil {
+		s.WriteStruct(schemas.GetClusterOutput_recoveryDetails)
+		v.RecoveryDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Source != nil {
+		serializeClusterSourceDetails(s, schemas.GetClusterOutput_source, v.Source)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GetClusterOutput_status, string(v.Status))
+	}
+	if v.StatusReason != nil {
+		s.WriteStruct(schemas.GetClusterOutput_statusReason)
+		v.StatusReason.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.GetClusterOutput_tags, v.Tags)
+	}
+}
+func (v *GetClusterOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetClusterOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetClusterOutput_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.GetClusterOutput_arn, v.Arn)
+		case schemas.GetClusterOutput_creationProgressPercent:
+			v.CreationProgressPercent = new(int32)
+			return d.ReadInt32(schemas.GetClusterOutput_creationProgressPercent, v.CreationProgressPercent)
+		case schemas.GetClusterOutput_creationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.GetClusterOutput_creationTime, v.CreationTime)
+		case schemas.GetClusterOutput_deletionProtectionEnabled:
+			v.DeletionProtectionEnabled = new(bool)
+			return d.ReadBool(schemas.GetClusterOutput_deletionProtectionEnabled, v.DeletionProtectionEnabled)
+		case schemas.GetClusterOutput_deletionTime:
+			v.DeletionTime = new(time.Time)
+			return d.ReadTime(schemas.GetClusterOutput_deletionTime, v.DeletionTime)
+		case schemas.GetClusterOutput_encryptionDetails:
+			v.EncryptionDetails = &types.EncryptionDetails{}
+			return v.EncryptionDetails.Deserialize(d)
+		case schemas.GetClusterOutput_endpoint:
+			v.Endpoint = new(string)
+			return d.ReadString(schemas.GetClusterOutput_endpoint, v.Endpoint)
+		case schemas.GetClusterOutput_identifier:
+			v.Identifier = new(string)
+			return d.ReadString(schemas.GetClusterOutput_identifier, v.Identifier)
+		case schemas.GetClusterOutput_metricGroups:
+			return deserializeMetricGroupResponseList(d, schemas.GetClusterOutput_metricGroups, &v.MetricGroups)
+		case schemas.GetClusterOutput_multiRegionProperties:
+			v.MultiRegionProperties = &types.MultiRegionProperties{}
+			return v.MultiRegionProperties.Deserialize(d)
+		case schemas.GetClusterOutput_recoveryDetails:
+			v.RecoveryDetails = &types.RecoveryDetails{}
+			return v.RecoveryDetails.Deserialize(d)
+		case schemas.GetClusterOutput_source:
+			return deserializeClusterSourceDetails(d, schemas.GetClusterOutput_source, &v.Source)
+		case schemas.GetClusterOutput_status:
+			var ev string
+			if err := d.ReadString(schemas.GetClusterOutput_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.ClusterStatus(ev)
+			return nil
+		case schemas.GetClusterOutput_statusReason:
+			v.StatusReason = &types.ClusterStatusReason{}
+			return v.StatusReason.Deserialize(d)
+		case schemas.GetClusterOutput_tags:
+			return deserializeTagMap(d, schemas.GetClusterOutput_tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetClusterMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetCluster, schemas.GetClusterInput, schemas.GetClusterOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetCluster{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetCluster, schemas.GetClusterInput, schemas.GetClusterOutput), output: &GetClusterOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetCluster{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetCluster"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetClusterValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetCluster(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -171,12 +279,6 @@ func (c *Client) addOperationGetClusterMiddlewares(stack *middleware.Stack, opti
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -538,11 +640,3 @@ type GetClusterAPIClient interface {
 }
 
 var _ GetClusterAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opGetCluster(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetCluster",
-	}
-}

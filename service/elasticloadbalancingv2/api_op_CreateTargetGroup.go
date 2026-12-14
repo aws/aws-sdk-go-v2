@@ -4,11 +4,10 @@ package elasticloadbalancingv2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a target group.
@@ -134,6 +133,21 @@ type CreateTargetGroupInput struct {
 	// default is HTTP1 , which sends requests to targets using HTTP/1.1.
 	ProtocolVersion *string
 
+	// Specifies whether to enable QUIC connection ID encryption for the target group.
+	// You can enable it only if the protocol is QUIC or TCP_QUIC and the IP address
+	// type is ipv4 . The default is false .
+	//
+	// If you enable it, Elastic Load Balancing creates a secret in your Amazon Web
+	// Services account that it manages for you in Amazon Web Services Secrets Manager
+	// (Secrets Manager), and rotates the encryption keys automatically. Your targets
+	// read their keys from the secret and use them to encrypt the server ID and the
+	// nonce in the connection IDs that they generate. You can't enable or disable QUIC
+	// connection ID encryption after you create the target group. For more
+	// information, see [Encrypt QUIC connection IDs for your Network Load Balancer target groups].
+	//
+	// [Encrypt QUIC connection IDs for your Network Load Balancer target groups]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/quic-cid-encryption.html
+	QuicCidEncryptionEnabled *bool
+
 	// The tags to assign to the target group.
 	Tags []types.Tag
 
@@ -171,6 +185,74 @@ type CreateTargetGroupInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateTargetGroupInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTargetGroupInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTargetGroupInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HealthCheckEnabled != nil {
+		s.WriteBool(schemas.CreateTargetGroupInput_HealthCheckEnabled, *v.HealthCheckEnabled)
+	}
+	if v.HealthCheckIntervalSeconds != nil {
+		s.WriteInt32(schemas.CreateTargetGroupInput_HealthCheckIntervalSeconds, *v.HealthCheckIntervalSeconds)
+	}
+	if v.HealthCheckPath != nil {
+		s.WriteString(schemas.CreateTargetGroupInput_HealthCheckPath, *v.HealthCheckPath)
+	}
+	if v.HealthCheckPort != nil {
+		s.WriteString(schemas.CreateTargetGroupInput_HealthCheckPort, *v.HealthCheckPort)
+	}
+	if v.HealthCheckProtocol != "" {
+		s.WriteString(schemas.CreateTargetGroupInput_HealthCheckProtocol, string(v.HealthCheckProtocol))
+	}
+	if v.HealthCheckTimeoutSeconds != nil {
+		s.WriteInt32(schemas.CreateTargetGroupInput_HealthCheckTimeoutSeconds, *v.HealthCheckTimeoutSeconds)
+	}
+	if v.HealthyThresholdCount != nil {
+		s.WriteInt32(schemas.CreateTargetGroupInput_HealthyThresholdCount, *v.HealthyThresholdCount)
+	}
+	if v.IpAddressType != "" {
+		s.WriteString(schemas.CreateTargetGroupInput_IpAddressType, string(v.IpAddressType))
+	}
+	if v.Matcher != nil {
+		s.WriteStruct(schemas.CreateTargetGroupInput_Matcher)
+		v.Matcher.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateTargetGroupInput_Name, *v.Name)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.CreateTargetGroupInput_Port, *v.Port)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.CreateTargetGroupInput_Protocol, string(v.Protocol))
+	}
+	if v.ProtocolVersion != nil {
+		s.WriteString(schemas.CreateTargetGroupInput_ProtocolVersion, *v.ProtocolVersion)
+	}
+	if v.QuicCidEncryptionEnabled != nil {
+		s.WriteBool(schemas.CreateTargetGroupInput_QuicCidEncryptionEnabled, *v.QuicCidEncryptionEnabled)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateTargetGroupInput_Tags, v.Tags)
+	}
+	if v.TargetControlPort != nil {
+		s.WriteInt32(schemas.CreateTargetGroupInput_TargetControlPort, *v.TargetControlPort)
+	}
+	if v.TargetType != "" {
+		s.WriteString(schemas.CreateTargetGroupInput_TargetType, string(v.TargetType))
+	}
+	if v.UnhealthyThresholdCount != nil {
+		s.WriteInt32(schemas.CreateTargetGroupInput_UnhealthyThresholdCount, *v.UnhealthyThresholdCount)
+	}
+	if v.VpcId != nil {
+		s.WriteString(schemas.CreateTargetGroupInput_VpcId, *v.VpcId)
+	}
+}
+
 type CreateTargetGroupOutput struct {
 
 	// Information about the target group.
@@ -182,77 +264,47 @@ type CreateTargetGroupOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateTargetGroupOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTargetGroupOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTargetGroupOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TargetGroups != nil {
+		serializeTargetGroups(s, schemas.CreateTargetGroupOutput_TargetGroups, v.TargetGroups)
+	}
+}
+func (v *CreateTargetGroupOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateTargetGroupOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateTargetGroupOutput_TargetGroups:
+			return deserializeTargetGroups(d, schemas.CreateTargetGroupOutput_TargetGroups, &v.TargetGroups)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateTargetGroupMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTargetGroup, schemas.CreateTargetGroupInput, schemas.CreateTargetGroupOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpCreateTargetGroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTargetGroup, schemas.CreateTargetGroupInput, schemas.CreateTargetGroupOutput), output: &CreateTargetGroupOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpCreateTargetGroup{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateTargetGroup"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateTargetGroupValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateTargetGroup(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -267,22 +319,8 @@ func (c *Client) addOperationCreateTargetGroupMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateTargetGroup(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateTargetGroup",
-	}
 }

@@ -1,0 +1,7 @@
+POST /service/BaldrApiService/operation/ModifyCluster
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿uBackupRetentionPolicy¿dTypedDAYSeValuei__Value__ÿiClusterIdm__ClusterId__gHsmTypek__HsmType__ÿ

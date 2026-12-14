@@ -5,10 +5,10 @@ package rekognition
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rekognition/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rekognition/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Gets the segment detection results of a Amazon Rekognition Video analysis
@@ -77,6 +77,24 @@ type GetSegmentDetectionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetSegmentDetectionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetSegmentDetectionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetSegmentDetectionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.JobId != nil {
+		s.WriteString(schemas.GetSegmentDetectionRequest_JobId, *v.JobId)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.GetSegmentDetectionRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetSegmentDetectionRequest_NextToken, *v.NextToken)
+	}
+}
+
 type GetSegmentDetectionOutput struct {
 
 	// An array of objects. There can be multiple audio streams. Each AudioMetadata
@@ -135,77 +153,104 @@ type GetSegmentDetectionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetSegmentDetectionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetSegmentDetectionResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetSegmentDetectionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AudioMetadata != nil {
+		serializeAudioMetadataList(s, schemas.GetSegmentDetectionResponse_AudioMetadata, v.AudioMetadata)
+	}
+	if v.JobId != nil {
+		s.WriteString(schemas.GetSegmentDetectionResponse_JobId, *v.JobId)
+	}
+	if v.JobStatus != "" {
+		s.WriteString(schemas.GetSegmentDetectionResponse_JobStatus, string(v.JobStatus))
+	}
+	if v.JobTag != nil {
+		s.WriteString(schemas.GetSegmentDetectionResponse_JobTag, *v.JobTag)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetSegmentDetectionResponse_NextToken, *v.NextToken)
+	}
+	if v.Segments != nil {
+		serializeSegmentDetections(s, schemas.GetSegmentDetectionResponse_Segments, v.Segments)
+	}
+	if v.SelectedSegmentTypes != nil {
+		serializeSegmentTypesInfo(s, schemas.GetSegmentDetectionResponse_SelectedSegmentTypes, v.SelectedSegmentTypes)
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.GetSegmentDetectionResponse_StatusMessage, *v.StatusMessage)
+	}
+	if v.Video != nil {
+		s.WriteStruct(schemas.GetSegmentDetectionResponse_Video)
+		v.Video.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VideoMetadata != nil {
+		serializeVideoMetadataList(s, schemas.GetSegmentDetectionResponse_VideoMetadata, v.VideoMetadata)
+	}
+}
+func (v *GetSegmentDetectionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetSegmentDetectionResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetSegmentDetectionResponse_AudioMetadata:
+			return deserializeAudioMetadataList(d, schemas.GetSegmentDetectionResponse_AudioMetadata, &v.AudioMetadata)
+		case schemas.GetSegmentDetectionResponse_JobId:
+			v.JobId = new(string)
+			return d.ReadString(schemas.GetSegmentDetectionResponse_JobId, v.JobId)
+		case schemas.GetSegmentDetectionResponse_JobStatus:
+			var ev string
+			if err := d.ReadString(schemas.GetSegmentDetectionResponse_JobStatus, &ev); err != nil {
+				return err
+			}
+			v.JobStatus = types.VideoJobStatus(ev)
+			return nil
+		case schemas.GetSegmentDetectionResponse_JobTag:
+			v.JobTag = new(string)
+			return d.ReadString(schemas.GetSegmentDetectionResponse_JobTag, v.JobTag)
+		case schemas.GetSegmentDetectionResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.GetSegmentDetectionResponse_NextToken, v.NextToken)
+		case schemas.GetSegmentDetectionResponse_Segments:
+			return deserializeSegmentDetections(d, schemas.GetSegmentDetectionResponse_Segments, &v.Segments)
+		case schemas.GetSegmentDetectionResponse_SelectedSegmentTypes:
+			return deserializeSegmentTypesInfo(d, schemas.GetSegmentDetectionResponse_SelectedSegmentTypes, &v.SelectedSegmentTypes)
+		case schemas.GetSegmentDetectionResponse_StatusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.GetSegmentDetectionResponse_StatusMessage, v.StatusMessage)
+		case schemas.GetSegmentDetectionResponse_Video:
+			v.Video = &types.Video{}
+			return v.Video.Deserialize(d)
+		case schemas.GetSegmentDetectionResponse_VideoMetadata:
+			return deserializeVideoMetadataList(d, schemas.GetSegmentDetectionResponse_VideoMetadata, &v.VideoMetadata)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetSegmentDetectionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetSegmentDetection, schemas.GetSegmentDetectionRequest, schemas.GetSegmentDetectionResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpGetSegmentDetection{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetSegmentDetection, schemas.GetSegmentDetectionRequest, schemas.GetSegmentDetectionResponse), output: &GetSegmentDetectionOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpGetSegmentDetection{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetSegmentDetection"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetSegmentDetectionValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetSegmentDetection(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -218,12 +263,6 @@ func (c *Client) addOperationGetSegmentDetectionMiddlewares(stack *middleware.St
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -326,11 +365,3 @@ type GetSegmentDetectionAPIClient interface {
 }
 
 var _ GetSegmentDetectionAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opGetSegmentDetection(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetSegmentDetection",
-	}
-}

@@ -52,13 +52,14 @@ func (c *PresignClient) PresignPostObject(ctx context.Context, params *PutObject
 	}
 	clientOptions := c.options.copy()
 	options := PresignPostOptions{
+		ClientOptions: clientOptions.ClientOptions,
 		Expires:       clientOptions.Expires,
 		PostPresigner: &postSignAdapter{},
 	}
 	for _, fn := range optFns {
 		fn(&options)
 	}
-	clientOptFns := append(clientOptions.ClientOptions, withNopHTTPClientAPIOption)
+	clientOptFns := append(options.ClientOptions, withNopHTTPClientAPIOption)
 	cvt := presignPostConverter(options)
 	result, _, err := c.client.invokeOperation(ctx, "$type:L", params, clientOptFns,
 		c.client.addOperationPutObjectMiddlewares,
@@ -272,7 +273,6 @@ func (c presignPostConverter) ConvertToPresignMiddleware(stack *middleware.Stack
 	stack.Build.Remove("UserAgent")
 	stack.Finalize.Remove((*acceptencodingcust.DisableGzip)(nil).ID())
 	stack.Finalize.Remove((*retry.Attempt)(nil).ID())
-	stack.Finalize.Remove((*retry.MetricsHeader)(nil).ID())
 	stack.Deserialize.Clear()
 
 	if err := stack.Finalize.Insert(&presignContextPolyfillMiddleware{}, "Signing", middleware.Before); err != nil {

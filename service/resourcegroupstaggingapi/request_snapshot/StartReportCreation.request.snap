@@ -1,0 +1,7 @@
+POST /service/ResourceGroupsTaggingAPI_20170126/operation/StartReportCreation
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿hS3Bucketl__S3Bucket__ÿ

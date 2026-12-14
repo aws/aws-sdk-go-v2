@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyTransitGatewayPrefixListReferenceResponse><transitGatewayPrefixListReference><blackhole>true</blackhole><prefixListId>__PrefixListId__</prefixListId><prefixListOwnerId>__PrefixListOwnerId__</prefixListOwnerId><state>pending</state><transitGatewayAttachment><resourceId>__ResourceId__</resourceId><resourceType>vpc</resourceType><transitGatewayAttachmentId>__TransitGatewayAttachmentId__</transitGatewayAttachmentId></transitGatewayAttachment><transitGatewayRouteTableId>__TransitGatewayRouteTableId__</transitGatewayRouteTableId></transitGatewayPrefixListReference></ModifyTransitGatewayPrefixListReferenceResponse>

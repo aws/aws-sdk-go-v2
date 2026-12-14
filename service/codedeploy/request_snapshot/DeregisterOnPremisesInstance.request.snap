@@ -1,0 +1,7 @@
+POST /service/CodeDeploy_20141006/operation/DeregisterOnPremisesInstance
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿linstanceNamep__InstanceName__ÿ

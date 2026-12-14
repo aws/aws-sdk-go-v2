@@ -10,6 +10,26 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
+type validateOpCreateCluster struct {
+}
+
+func (*validateOpCreateCluster) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateCluster) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateClusterInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateClusterInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateStream struct {
 }
 
@@ -290,6 +310,10 @@ func (m *validateOpUpdateCluster) HandleInitialize(ctx context.Context, in middl
 	return next.HandleInitialize(ctx, in)
 }
 
+func addOpCreateClusterValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateCluster{}, middleware.After)
+}
+
 func addOpCreateStreamValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateStream{}, middleware.After)
 }
@@ -346,6 +370,25 @@ func addOpUpdateClusterValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateCluster{}, middleware.After)
 }
 
+func validateClusterSource(v types.ClusterSource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ClusterSource"}
+	switch uv := v.(type) {
+	case *types.ClusterSourceMemberPointInTime:
+		if err := validatePointInTimeSource(&uv.Value); err != nil {
+			invalidParams.AddNested("[pointInTime]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateKinesisTargetDefinition(v *types.KinesisTargetDefinition) error {
 	if v == nil {
 		return nil
@@ -356,6 +399,79 @@ func validateKinesisTargetDefinition(v *types.KinesisTargetDefinition) error {
 	}
 	if v.RoleArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("RoleArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMetricGroupRequest(v *types.MetricGroupRequest) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MetricGroupRequest"}
+	if len(v.MetricGroup) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("MetricGroup"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMetricGroupRequestList(v []types.MetricGroupRequest) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MetricGroupRequestList"}
+	for i := range v {
+		if err := validateMetricGroupRequest(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePointInTimeSource(v *types.PointInTimeSource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PointInTimeSource"}
+	if v.SourceClusterIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SourceClusterIdentifier"))
+	}
+	if v.Target == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Target"))
+	} else if v.Target != nil {
+		if err := validatePointInTimeTarget(v.Target); err != nil {
+			invalidParams.AddNested("Target", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePointInTimeTarget(v types.PointInTimeTarget) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PointInTimeTarget"}
+	switch uv := v.(type) {
+	case *types.PointInTimeTargetMemberTimespec:
+		if err := validateTimespec(&uv.Value); err != nil {
+			invalidParams.AddNested("[timespec]", err.(smithy.InvalidParamsError))
+		}
+
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -375,6 +491,43 @@ func validateTargetDefinition(v types.TargetDefinition) error {
 			invalidParams.AddNested("[kinesis]", err.(smithy.InvalidParamsError))
 		}
 
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTimespec(v *types.Timespec) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Timespec"}
+	if v.Seconds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Seconds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateClusterInput(v *CreateClusterInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateClusterInput"}
+	if v.Source != nil {
+		if err := validateClusterSource(v.Source); err != nil {
+			invalidParams.AddNested("Source", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.MetricGroups != nil {
+		if err := validateMetricGroupRequestList(v.MetricGroups); err != nil {
+			invalidParams.AddNested("MetricGroups", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -613,6 +766,11 @@ func validateOpUpdateClusterInput(v *UpdateClusterInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "UpdateClusterInput"}
 	if v.Identifier == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if v.MetricGroups != nil {
+		if err := validateMetricGroupRequestList(v.MetricGroups); err != nil {
+			invalidParams.AddNested("MetricGroups", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

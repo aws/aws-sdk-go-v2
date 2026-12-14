@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a new route server to manage dynamic routing in a VPC.
@@ -97,6 +97,36 @@ type CreateRouteServerInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateRouteServerInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateRouteServerRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateRouteServerInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AmazonSideAsn != nil {
+		s.WriteInt64(schemas.CreateRouteServerRequest_AmazonSideAsn, *v.AmazonSideAsn)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateRouteServerRequest_ClientToken, *v.ClientToken)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateRouteServerRequest_DryRun, *v.DryRun)
+	}
+	if v.PersistRoutes != "" {
+		s.WriteString(schemas.CreateRouteServerRequest_PersistRoutes, string(v.PersistRoutes))
+	}
+	if v.PersistRoutesDuration != nil {
+		s.WriteInt64(schemas.CreateRouteServerRequest_PersistRoutesDuration, *v.PersistRoutesDuration)
+	}
+	if v.SnsNotificationsEnabled != nil {
+		s.WriteBool(schemas.CreateRouteServerRequest_SnsNotificationsEnabled, *v.SnsNotificationsEnabled)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateRouteServerRequest_TagSpecifications, v.TagSpecifications)
+	}
+}
+
 type CreateRouteServerOutput struct {
 
 	// Information about the created route server.
@@ -108,65 +138,44 @@ type CreateRouteServerOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateRouteServerOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateRouteServerResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateRouteServerOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RouteServer != nil {
+		s.WriteStruct(schemas.CreateRouteServerResult_RouteServer)
+		v.RouteServer.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateRouteServerOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateRouteServerResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateRouteServerResult_RouteServer:
+			v.RouteServer = &types.RouteServer{}
+			return v.RouteServer.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateRouteServerMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateRouteServer, schemas.CreateRouteServerRequest, schemas.CreateRouteServerResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateRouteServer{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateRouteServer, schemas.CreateRouteServerRequest, schemas.CreateRouteServerResult), output: &CreateRouteServerOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateRouteServer{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateRouteServer"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -176,12 +185,6 @@ func (c *Client) addOperationCreateRouteServerMiddlewares(stack *middleware.Stac
 		return err
 	}
 	if err = addOpCreateRouteServerValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateRouteServer(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -194,12 +197,6 @@ func (c *Client) addOperationCreateRouteServerMiddlewares(stack *middleware.Stac
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -239,12 +236,4 @@ func (m *idempotencyToken_initializeOpCreateRouteServer) HandleInitialize(ctx co
 }
 func addIdempotencyToken_opCreateRouteServerMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateRouteServer{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateRouteServer(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateRouteServer",
-	}
 }

@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Disables fast snapshot restores for the specified snapshots in the specified
@@ -56,6 +55,27 @@ type DisableFastSnapshotRestoresInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisableFastSnapshotRestoresInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisableFastSnapshotRestoresRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisableFastSnapshotRestoresInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZoneIds != nil {
+		serializeAvailabilityZoneIdStringList(s, schemas.DisableFastSnapshotRestoresRequest_AvailabilityZoneIds, v.AvailabilityZoneIds)
+	}
+	if v.AvailabilityZones != nil {
+		serializeAvailabilityZoneStringList(s, schemas.DisableFastSnapshotRestoresRequest_AvailabilityZones, v.AvailabilityZones)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DisableFastSnapshotRestoresRequest_DryRun, *v.DryRun)
+	}
+	if v.SourceSnapshotIds != nil {
+		serializeSnapshotIdStringList(s, schemas.DisableFastSnapshotRestoresRequest_SourceSnapshotIds, v.SourceSnapshotIds)
+	}
+}
+
 type DisableFastSnapshotRestoresOutput struct {
 
 	// Information about the snapshots for which fast snapshot restores were
@@ -72,77 +92,52 @@ type DisableFastSnapshotRestoresOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisableFastSnapshotRestoresOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisableFastSnapshotRestoresResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisableFastSnapshotRestoresOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Successful != nil {
+		serializeDisableFastSnapshotRestoreSuccessSet(s, schemas.DisableFastSnapshotRestoresResult_Successful, v.Successful)
+	}
+	if v.Unsuccessful != nil {
+		serializeDisableFastSnapshotRestoreErrorSet(s, schemas.DisableFastSnapshotRestoresResult_Unsuccessful, v.Unsuccessful)
+	}
+}
+func (v *DisableFastSnapshotRestoresOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DisableFastSnapshotRestoresResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DisableFastSnapshotRestoresResult_Successful:
+			return deserializeDisableFastSnapshotRestoreSuccessSet(d, schemas.DisableFastSnapshotRestoresResult_Successful, &v.Successful)
+		case schemas.DisableFastSnapshotRestoresResult_Unsuccessful:
+			return deserializeDisableFastSnapshotRestoreErrorSet(d, schemas.DisableFastSnapshotRestoresResult_Unsuccessful, &v.Unsuccessful)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDisableFastSnapshotRestoresMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisableFastSnapshotRestores, schemas.DisableFastSnapshotRestoresRequest, schemas.DisableFastSnapshotRestoresResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDisableFastSnapshotRestores{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisableFastSnapshotRestores, schemas.DisableFastSnapshotRestoresRequest, schemas.DisableFastSnapshotRestoresResult), output: &DisableFastSnapshotRestoresOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDisableFastSnapshotRestores{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DisableFastSnapshotRestores"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDisableFastSnapshotRestoresValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDisableFastSnapshotRestores(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -157,22 +152,8 @@ func (c *Client) addOperationDisableFastSnapshotRestoresMiddlewares(stack *middl
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDisableFastSnapshotRestores(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DisableFastSnapshotRestores",
-	}
 }

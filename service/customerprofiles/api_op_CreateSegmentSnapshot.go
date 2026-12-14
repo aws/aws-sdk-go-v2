@@ -4,11 +4,10 @@ package customerprofiles
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Triggers a job to export a segment to a specified destination.
@@ -45,7 +44,8 @@ type CreateSegmentSnapshotInput struct {
 	SegmentDefinitionName *string
 
 	// The destination to which the segment will be exported. This field must be
-	// provided if the request is not submitted from the Amazon Connect Admin Website.
+	// provided if the request is not submitted from the Connect Customer Admin
+	// Website.
 	DestinationUri *string
 
 	// The Amazon Resource Name (ARN) of the KMS key used to encrypt the exported
@@ -57,6 +57,33 @@ type CreateSegmentSnapshotInput struct {
 	RoleArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateSegmentSnapshotInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateSegmentSnapshotRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateSegmentSnapshotInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataFormat != "" {
+		s.WriteString(schemas.CreateSegmentSnapshotRequest_DataFormat, string(v.DataFormat))
+	}
+	if v.DestinationUri != nil {
+		s.WriteString(schemas.CreateSegmentSnapshotRequest_DestinationUri, *v.DestinationUri)
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.CreateSegmentSnapshotRequest_DomainName, *v.DomainName)
+	}
+	if v.EncryptionKey != nil {
+		s.WriteString(schemas.CreateSegmentSnapshotRequest_EncryptionKey, *v.EncryptionKey)
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.CreateSegmentSnapshotRequest_RoleArn, *v.RoleArn)
+	}
+	if v.SegmentDefinitionName != nil {
+		s.WriteString(schemas.CreateSegmentSnapshotRequest_SegmentDefinitionName, *v.SegmentDefinitionName)
+	}
 }
 
 type CreateSegmentSnapshotOutput struct {
@@ -72,77 +99,48 @@ type CreateSegmentSnapshotOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateSegmentSnapshotOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateSegmentSnapshotResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateSegmentSnapshotOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SnapshotId != nil {
+		s.WriteString(schemas.CreateSegmentSnapshotResponse_SnapshotId, *v.SnapshotId)
+	}
+}
+func (v *CreateSegmentSnapshotOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateSegmentSnapshotResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateSegmentSnapshotResponse_SnapshotId:
+			v.SnapshotId = new(string)
+			return d.ReadString(schemas.CreateSegmentSnapshotResponse_SnapshotId, v.SnapshotId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateSegmentSnapshotMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateSegmentSnapshot, schemas.CreateSegmentSnapshotRequest, schemas.CreateSegmentSnapshotResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateSegmentSnapshot{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateSegmentSnapshot, schemas.CreateSegmentSnapshotRequest, schemas.CreateSegmentSnapshotResponse), output: &CreateSegmentSnapshotOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateSegmentSnapshot{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateSegmentSnapshot"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateSegmentSnapshotValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateSegmentSnapshot(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -157,22 +155,8 @@ func (c *Client) addOperationCreateSegmentSnapshotMiddlewares(stack *middleware.
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateSegmentSnapshot(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateSegmentSnapshot",
-	}
 }

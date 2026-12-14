@@ -1,0 +1,7 @@
+POST /service/DirectoryService_20150416/operation/DescribeSharedDirectories
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿eLimitiNextTokenm__NextToken__pOwnerDirectoryIdt__OwnerDirectoryId__rSharedDirectoryIdsŸj__Member__j__Member__ÿÿ

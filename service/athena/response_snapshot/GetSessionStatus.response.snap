@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"SessionId":"__SessionId__","Status":{"EndDateTime":946684800,"IdleSinceDateTime":946684800,"LastModifiedDateTime":946684800,"StartDateTime":946684800,"State":"CREATING","StateChangeReason":"__StateChangeReason__"}}

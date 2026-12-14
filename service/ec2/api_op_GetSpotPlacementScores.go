@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Calculates the Spot placement score for a Region or Availability Zone based on
@@ -49,6 +49,13 @@ type GetSpotPlacementScoresInput struct {
 	// required permissions, the error response is DryRunOperation . Otherwise, it is
 	// UnauthorizedOperation .
 	DryRun *bool
+
+	// Specify true so that the response returns scores that include Local Zones.
+	// Otherwise, the response ignores Local Zones.
+	//
+	// When you request regional scores, Local Zone capacity counts toward its parent
+	// Region.
+	IncludeLocalZones *bool
 
 	// The attributes for the instance types. When you specify instance attributes,
 	// Amazon EC2 will identify instance types with those attributes.
@@ -94,6 +101,47 @@ type GetSpotPlacementScoresInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetSpotPlacementScoresInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetSpotPlacementScoresRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetSpotPlacementScoresInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.GetSpotPlacementScoresRequest_DryRun, *v.DryRun)
+	}
+	if v.IncludeLocalZones != nil {
+		s.WriteBool(schemas.GetSpotPlacementScoresRequest_IncludeLocalZones, *v.IncludeLocalZones)
+	}
+	if v.InstanceRequirementsWithMetadata != nil {
+		s.WriteStruct(schemas.GetSpotPlacementScoresRequest_InstanceRequirementsWithMetadata)
+		v.InstanceRequirementsWithMetadata.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.InstanceTypes != nil {
+		serializeInstanceTypes(s, schemas.GetSpotPlacementScoresRequest_InstanceTypes, v.InstanceTypes)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.GetSpotPlacementScoresRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetSpotPlacementScoresRequest_NextToken, *v.NextToken)
+	}
+	if v.RegionNames != nil {
+		serializeRegionNames(s, schemas.GetSpotPlacementScoresRequest_RegionNames, v.RegionNames)
+	}
+	if v.SingleAvailabilityZone != nil {
+		s.WriteBool(schemas.GetSpotPlacementScoresRequest_SingleAvailabilityZone, *v.SingleAvailabilityZone)
+	}
+	if v.TargetCapacity != nil {
+		s.WriteInt32(schemas.GetSpotPlacementScoresRequest_TargetCapacity, *v.TargetCapacity)
+	}
+	if v.TargetCapacityUnitType != "" {
+		s.WriteString(schemas.GetSpotPlacementScoresRequest_TargetCapacityUnitType, string(v.TargetCapacityUnitType))
+	}
+}
+
 type GetSpotPlacementScoresOutput struct {
 
 	// The token to include in another request to get the next page of items. This
@@ -126,77 +174,53 @@ type GetSpotPlacementScoresOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetSpotPlacementScoresOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetSpotPlacementScoresResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetSpotPlacementScoresOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetSpotPlacementScoresResult_NextToken, *v.NextToken)
+	}
+	if v.SpotPlacementScores != nil {
+		serializeSpotPlacementScores(s, schemas.GetSpotPlacementScoresResult_SpotPlacementScores, v.SpotPlacementScores)
+	}
+}
+func (v *GetSpotPlacementScoresOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetSpotPlacementScoresResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetSpotPlacementScoresResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.GetSpotPlacementScoresResult_NextToken, v.NextToken)
+		case schemas.GetSpotPlacementScoresResult_SpotPlacementScores:
+			return deserializeSpotPlacementScores(d, schemas.GetSpotPlacementScoresResult_SpotPlacementScores, &v.SpotPlacementScores)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetSpotPlacementScoresMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetSpotPlacementScores, schemas.GetSpotPlacementScoresRequest, schemas.GetSpotPlacementScoresResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpGetSpotPlacementScores{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetSpotPlacementScores, schemas.GetSpotPlacementScoresRequest, schemas.GetSpotPlacementScoresResult), output: &GetSpotPlacementScoresOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpGetSpotPlacementScores{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetSpotPlacementScores"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetSpotPlacementScoresValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetSpotPlacementScores(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -209,12 +233,6 @@ func (c *Client) addOperationGetSpotPlacementScoresMiddlewares(stack *middleware
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -320,11 +338,3 @@ type GetSpotPlacementScoresAPIClient interface {
 }
 
 var _ GetSpotPlacementScoresAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opGetSpotPlacementScores(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetSpotPlacementScores",
-	}
-}

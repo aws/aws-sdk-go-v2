@@ -5,10 +5,10 @@ package datazone
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/datazone/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/datazone/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -68,7 +68,54 @@ type UpdateNotebookInput struct {
 	// The updated status of the notebook.
 	Status types.NotebookStatus
 
+	// The updated type of the notebook.
+	Type types.NotebookType
+
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateNotebookInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateNotebookInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateNotebookInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CellOrder != nil {
+		serializeCellOrder(s, schemas.UpdateNotebookInput_cellOrder, v.CellOrder)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.UpdateNotebookInput_clientToken, *v.ClientToken)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.UpdateNotebookInput_description, *v.Description)
+	}
+	if v.DomainIdentifier != nil {
+		s.WriteString(schemas.UpdateNotebookInput_domainIdentifier, *v.DomainIdentifier)
+	}
+	if v.EnvironmentConfiguration != nil {
+		s.WriteStruct(schemas.UpdateNotebookInput_environmentConfiguration)
+		v.EnvironmentConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Identifier != nil {
+		s.WriteString(schemas.UpdateNotebookInput_identifier, *v.Identifier)
+	}
+	if v.Metadata != nil {
+		serializeMetadata(s, schemas.UpdateNotebookInput_metadata, v.Metadata)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.UpdateNotebookInput_name, *v.Name)
+	}
+	if v.Parameters != nil {
+		serializeParameters(s, schemas.UpdateNotebookInput_parameters, v.Parameters)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.UpdateNotebookInput_status, string(v.Status))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.UpdateNotebookInput_type, string(v.Type))
+	}
 }
 
 type UpdateNotebookOutput struct {
@@ -121,6 +168,9 @@ type UpdateNotebookOutput struct {
 	// The error details if the notebook is in a failed state.
 	Error *types.NotebookError
 
+	// The Git metadata associated with the notebook.
+	GitMetadata *types.GitMetadata
+
 	// The timestamp of when the notebook lock expires.
 	LockExpiresAt *time.Time
 
@@ -136,6 +186,9 @@ type UpdateNotebookOutput struct {
 	// The sensitive parameters of the notebook.
 	Parameters map[string]string
 
+	// The type of the notebook.
+	Type types.NotebookType
+
 	// The timestamp of when the notebook was last updated.
 	UpdatedAt *time.Time
 
@@ -148,65 +201,173 @@ type UpdateNotebookOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateNotebookOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateNotebookOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateNotebookOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CellOrder != nil {
+		serializeCellOrder(s, schemas.UpdateNotebookOutput_cellOrder, v.CellOrder)
+	}
+	if v.ComputeId != nil {
+		s.WriteString(schemas.UpdateNotebookOutput_computeId, *v.ComputeId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.UpdateNotebookOutput_createdAt, *v.CreatedAt)
+	}
+	if v.CreatedBy != nil {
+		s.WriteString(schemas.UpdateNotebookOutput_createdBy, *v.CreatedBy)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.UpdateNotebookOutput_description, *v.Description)
+	}
+	if v.DomainId != nil {
+		s.WriteString(schemas.UpdateNotebookOutput_domainId, *v.DomainId)
+	}
+	if v.EnvironmentConfiguration != nil {
+		s.WriteStruct(schemas.UpdateNotebookOutput_environmentConfiguration)
+		v.EnvironmentConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Error != nil {
+		s.WriteStruct(schemas.UpdateNotebookOutput_error)
+		v.Error.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.GitMetadata != nil {
+		s.WriteStruct(schemas.UpdateNotebookOutput_gitMetadata)
+		v.GitMetadata.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.UpdateNotebookOutput_id, *v.Id)
+	}
+	if v.LockExpiresAt != nil {
+		s.WriteTime(schemas.UpdateNotebookOutput_lockExpiresAt, *v.LockExpiresAt)
+	}
+	if v.LockedAt != nil {
+		s.WriteTime(schemas.UpdateNotebookOutput_lockedAt, *v.LockedAt)
+	}
+	if v.LockedBy != nil {
+		s.WriteString(schemas.UpdateNotebookOutput_lockedBy, *v.LockedBy)
+	}
+	if v.Metadata != nil {
+		serializeMetadata(s, schemas.UpdateNotebookOutput_metadata, v.Metadata)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.UpdateNotebookOutput_name, *v.Name)
+	}
+	if v.OwningProjectId != nil {
+		s.WriteString(schemas.UpdateNotebookOutput_owningProjectId, *v.OwningProjectId)
+	}
+	if v.Parameters != nil {
+		serializeParameters(s, schemas.UpdateNotebookOutput_parameters, v.Parameters)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.UpdateNotebookOutput_status, string(v.Status))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.UpdateNotebookOutput_type, string(v.Type))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.UpdateNotebookOutput_updatedAt, *v.UpdatedAt)
+	}
+	if v.UpdatedBy != nil {
+		s.WriteString(schemas.UpdateNotebookOutput_updatedBy, *v.UpdatedBy)
+	}
+}
+func (v *UpdateNotebookOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateNotebookOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateNotebookOutput_cellOrder:
+			return deserializeCellOrder(d, schemas.UpdateNotebookOutput_cellOrder, &v.CellOrder)
+		case schemas.UpdateNotebookOutput_computeId:
+			v.ComputeId = new(string)
+			return d.ReadString(schemas.UpdateNotebookOutput_computeId, v.ComputeId)
+		case schemas.UpdateNotebookOutput_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.UpdateNotebookOutput_createdAt, v.CreatedAt)
+		case schemas.UpdateNotebookOutput_createdBy:
+			v.CreatedBy = new(string)
+			return d.ReadString(schemas.UpdateNotebookOutput_createdBy, v.CreatedBy)
+		case schemas.UpdateNotebookOutput_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.UpdateNotebookOutput_description, v.Description)
+		case schemas.UpdateNotebookOutput_domainId:
+			v.DomainId = new(string)
+			return d.ReadString(schemas.UpdateNotebookOutput_domainId, v.DomainId)
+		case schemas.UpdateNotebookOutput_environmentConfiguration:
+			v.EnvironmentConfiguration = &types.EnvironmentConfig{}
+			return v.EnvironmentConfiguration.Deserialize(d)
+		case schemas.UpdateNotebookOutput_error:
+			v.Error = &types.NotebookError{}
+			return v.Error.Deserialize(d)
+		case schemas.UpdateNotebookOutput_gitMetadata:
+			v.GitMetadata = &types.GitMetadata{}
+			return v.GitMetadata.Deserialize(d)
+		case schemas.UpdateNotebookOutput_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.UpdateNotebookOutput_id, v.Id)
+		case schemas.UpdateNotebookOutput_lockExpiresAt:
+			v.LockExpiresAt = new(time.Time)
+			return d.ReadTime(schemas.UpdateNotebookOutput_lockExpiresAt, v.LockExpiresAt)
+		case schemas.UpdateNotebookOutput_lockedAt:
+			v.LockedAt = new(time.Time)
+			return d.ReadTime(schemas.UpdateNotebookOutput_lockedAt, v.LockedAt)
+		case schemas.UpdateNotebookOutput_lockedBy:
+			v.LockedBy = new(string)
+			return d.ReadString(schemas.UpdateNotebookOutput_lockedBy, v.LockedBy)
+		case schemas.UpdateNotebookOutput_metadata:
+			return deserializeMetadata(d, schemas.UpdateNotebookOutput_metadata, &v.Metadata)
+		case schemas.UpdateNotebookOutput_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.UpdateNotebookOutput_name, v.Name)
+		case schemas.UpdateNotebookOutput_owningProjectId:
+			v.OwningProjectId = new(string)
+			return d.ReadString(schemas.UpdateNotebookOutput_owningProjectId, v.OwningProjectId)
+		case schemas.UpdateNotebookOutput_parameters:
+			return deserializeParameters(d, schemas.UpdateNotebookOutput_parameters, &v.Parameters)
+		case schemas.UpdateNotebookOutput_status:
+			var ev string
+			if err := d.ReadString(schemas.UpdateNotebookOutput_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.NotebookStatus(ev)
+			return nil
+		case schemas.UpdateNotebookOutput_type:
+			var ev string
+			if err := d.ReadString(schemas.UpdateNotebookOutput_type, &ev); err != nil {
+				return err
+			}
+			v.Type = types.NotebookType(ev)
+			return nil
+		case schemas.UpdateNotebookOutput_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.UpdateNotebookOutput_updatedAt, v.UpdatedAt)
+		case schemas.UpdateNotebookOutput_updatedBy:
+			v.UpdatedBy = new(string)
+			return d.ReadString(schemas.UpdateNotebookOutput_updatedBy, v.UpdatedBy)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateNotebookMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateNotebook, schemas.UpdateNotebookInput, schemas.UpdateNotebookOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpUpdateNotebook{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateNotebook, schemas.UpdateNotebookInput, schemas.UpdateNotebookOutput), output: &UpdateNotebookOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpUpdateNotebook{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateNotebook"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -216,12 +377,6 @@ func (c *Client) addOperationUpdateNotebookMiddlewares(stack *middleware.Stack, 
 		return err
 	}
 	if err = addOpUpdateNotebookValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateNotebook(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -234,12 +389,6 @@ func (c *Client) addOperationUpdateNotebookMiddlewares(stack *middleware.Stack, 
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -279,12 +428,4 @@ func (m *idempotencyToken_initializeOpUpdateNotebook) HandleInitialize(ctx conte
 }
 func addIdempotencyToken_opUpdateNotebookMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpUpdateNotebook{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opUpdateNotebook(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateNotebook",
-	}
 }

@@ -890,6 +890,26 @@ func (m *validateOpDeleteStorageProfile) HandleInitialize(ctx context.Context, i
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteVolume struct {
+}
+
+func (*validateOpDeleteVolume) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteVolume) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteVolumeInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteVolumeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteWorker struct {
 }
 
@@ -1370,6 +1390,26 @@ func (m *validateOpGetTask) HandleInitialize(ctx context.Context, in middleware.
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetVolume struct {
+}
+
+func (*validateOpGetVolume) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetVolume) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetVolumeInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetVolumeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetWorker struct {
 }
 
@@ -1545,6 +1585,26 @@ func (m *validateOpListLimits) HandleInitialize(ctx context.Context, in middlewa
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListLimitsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListMemberships struct {
+}
+
+func (*validateOpListMemberships) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListMemberships) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListMembershipsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListMembershipsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1865,6 +1925,26 @@ func (m *validateOpListTasks) HandleInitialize(ctx context.Context, in middlewar
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListTasksInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListVolumes struct {
+}
+
+func (*validateOpListVolumes) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListVolumes) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListVolumesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListVolumesInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -2566,6 +2646,10 @@ func addOpDeleteStorageProfileValidationMiddleware(stack *middleware.Stack) erro
 	return stack.Initialize.Add(&validateOpDeleteStorageProfile{}, middleware.After)
 }
 
+func addOpDeleteVolumeValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteVolume{}, middleware.After)
+}
+
 func addOpDeleteWorkerValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteWorker{}, middleware.After)
 }
@@ -2662,6 +2746,10 @@ func addOpGetTaskValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetTask{}, middleware.After)
 }
 
+func addOpGetVolumeValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetVolume{}, middleware.After)
+}
+
 func addOpGetWorkerValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetWorker{}, middleware.After)
 }
@@ -2696,6 +2784,10 @@ func addOpListJobsValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpListLimitsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListLimits{}, middleware.After)
+}
+
+func addOpListMembershipsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListMemberships{}, middleware.After)
 }
 
 func addOpListMeteredProductsValidationMiddleware(stack *middleware.Stack) error {
@@ -2760,6 +2852,10 @@ func addOpListTagsForResourceValidationMiddleware(stack *middleware.Stack) error
 
 func addOpListTasksValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListTasks{}, middleware.After)
+}
+
+func addOpListVolumesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListVolumes{}, middleware.After)
 }
 
 func addOpListWorkersValidationMiddleware(stack *middleware.Stack) error {
@@ -3669,6 +3765,38 @@ func validateFleetConfiguration(v types.FleetConfiguration) error {
 	}
 }
 
+func validateFleetSoftwareAddOn(v *types.FleetSoftwareAddOn) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "FleetSoftwareAddOn"}
+	if len(v.Name) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateFleetSoftwareAddOns(v []types.FleetSoftwareAddOn) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "FleetSoftwareAddOns"}
+	for i := range v {
+		if err := validateFleetSoftwareAddOn(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateHostConfiguration(v *types.HostConfiguration) error {
 	if v == nil {
 		return nil
@@ -3897,6 +4025,21 @@ func validateParameterSortExpression(v *types.ParameterSortExpression) error {
 	}
 }
 
+func validatePersistentVolumeConfiguration(v *types.PersistentVolumeConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PersistentVolumeConfiguration"}
+	if v.MountPath == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MountPath"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validatePosixUser(v *types.PosixUser) error {
 	if v == nil {
 		return nil
@@ -4096,6 +4239,11 @@ func validateServiceManagedEc2FleetConfiguration(v *types.ServiceManagedEc2Fleet
 			invalidParams.AddNested("InstanceMarketOptions", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.PersistentVolumeConfiguration != nil {
+		if err := validatePersistentVolumeConfiguration(v.PersistentVolumeConfiguration); err != nil {
+			invalidParams.AddNested("PersistentVolumeConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -4141,6 +4289,11 @@ func validateServiceManagedEc2InstanceCapabilities(v *types.ServiceManagedEc2Ins
 	if v.CustomAttributes != nil {
 		if err := validateCustomFleetAttributeCapabilities(v.CustomAttributes); err != nil {
 			invalidParams.AddNested("CustomAttributes", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.SoftwareAddOns != nil {
+		if err := validateFleetSoftwareAddOns(v.SoftwareAddOns); err != nil {
+			invalidParams.AddNested("SoftwareAddOns", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -5337,6 +5490,27 @@ func validateOpDeleteStorageProfileInput(v *DeleteStorageProfileInput) error {
 	}
 }
 
+func validateOpDeleteVolumeInput(v *DeleteVolumeInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteVolumeInput"}
+	if v.FarmId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FarmId"))
+	}
+	if v.FleetId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FleetId"))
+	}
+	if v.VolumeId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VolumeId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteWorkerInput(v *DeleteWorkerInput) error {
 	if v == nil {
 		return nil
@@ -5814,6 +5988,27 @@ func validateOpGetTaskInput(v *GetTaskInput) error {
 	}
 }
 
+func validateOpGetVolumeInput(v *GetVolumeInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetVolumeInput"}
+	if v.FarmId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FarmId"))
+	}
+	if v.FleetId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FleetId"))
+	}
+	if v.VolumeId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VolumeId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetWorkerInput(v *GetWorkerInput) error {
 	if v == nil {
 		return nil
@@ -5965,6 +6160,21 @@ func validateOpListLimitsInput(v *ListLimitsInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "ListLimitsInput"}
 	if v.FarmId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("FarmId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListMembershipsInput(v *ListMembershipsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListMembershipsInput"}
+	if v.PrincipalId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PrincipalId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -6265,6 +6475,24 @@ func validateOpListTasksInput(v *ListTasksInput) error {
 	}
 	if v.StepId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("StepId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListVolumesInput(v *ListVolumesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListVolumesInput"}
+	if v.FarmId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FarmId"))
+	}
+	if v.FleetId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FleetId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

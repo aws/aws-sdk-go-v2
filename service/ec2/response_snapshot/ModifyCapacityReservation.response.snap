@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyCapacityReservationResponse><adjustmentDetails><commitmentDuration>1</commitmentDuration><commitmentEndDate>2000-01-01T00:00:00Z</commitmentEndDate><endDate>2000-01-01T00:00:00Z</endDate><endDateType>__EndDateType__</endDateType><startDate>2000-01-01T00:00:00Z</startDate></adjustmentDetails><adjustmentStatus>requested</adjustmentStatus><return>true</return></ModifyCapacityReservationResponse>

@@ -1,0 +1,7 @@
+POST /service/CodeDeploy_20141006/operation/CreateDeploymentConfig
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿ocomputePlatformfServertdeploymentConfigNamex__DeploymentConfigName__sminimumHealthyHosts¿dtypejHOST_COUNTevalueÿttrafficRoutingConfig¿otimeBasedCanary¿ncanaryIntervalpcanaryPercentageÿotimeBasedLinear¿nlinearIntervalplinearPercentageÿdtypeoTimeBasedCanaryÿkzonalConfig¿x!firstZoneMonitorDurationInSecondsxminimumHealthyHostsPerZone¿dtypejHOST_COUNTevalueÿxmonitorDurationInSecondsÿÿ

@@ -4,11 +4,10 @@ package cloudformation
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudformation/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns the estimated monthly cost of a template. The return value is an Amazon
@@ -54,6 +53,24 @@ type EstimateTemplateCostInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EstimateTemplateCostInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EstimateTemplateCostInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EstimateTemplateCostInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Parameters != nil {
+		serializeParameters(s, schemas.EstimateTemplateCostInput_Parameters, v.Parameters)
+	}
+	if v.TemplateBody != nil {
+		s.WriteString(schemas.EstimateTemplateCostInput_TemplateBody, *v.TemplateBody)
+	}
+	if v.TemplateURL != nil {
+		s.WriteString(schemas.EstimateTemplateCostInput_TemplateURL, *v.TemplateURL)
+	}
+}
+
 // The output for a EstimateTemplateCost action.
 type EstimateTemplateCostOutput struct {
 
@@ -67,74 +84,45 @@ type EstimateTemplateCostOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EstimateTemplateCostOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EstimateTemplateCostOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EstimateTemplateCostOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Url != nil {
+		s.WriteString(schemas.EstimateTemplateCostOutput_Url, *v.Url)
+	}
+}
+func (v *EstimateTemplateCostOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EstimateTemplateCostOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EstimateTemplateCostOutput_Url:
+			v.Url = new(string)
+			return d.ReadString(schemas.EstimateTemplateCostOutput_Url, v.Url)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationEstimateTemplateCostMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.EstimateTemplateCost, schemas.EstimateTemplateCostInput, schemas.EstimateTemplateCostOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpEstimateTemplateCost{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.EstimateTemplateCost, schemas.EstimateTemplateCostInput, schemas.EstimateTemplateCostOutput), output: &EstimateTemplateCostOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpEstimateTemplateCost{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "EstimateTemplateCost"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opEstimateTemplateCost(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -149,22 +137,8 @@ func (c *Client) addOperationEstimateTemplateCostMiddlewares(stack *middleware.S
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opEstimateTemplateCost(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "EstimateTemplateCost",
-	}
 }

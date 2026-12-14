@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Registers an AMI. When you're creating an instance-store backed AMI,
@@ -217,6 +216,69 @@ type RegisterImageInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RegisterImageInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegisterImageRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegisterImageInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Architecture != "" {
+		s.WriteString(schemas.RegisterImageRequest_Architecture, string(v.Architecture))
+	}
+	if v.BillingProducts != nil {
+		serializeBillingProductList(s, schemas.RegisterImageRequest_BillingProducts, v.BillingProducts)
+	}
+	if v.BlockDeviceMappings != nil {
+		serializeBlockDeviceMappingRequestList(s, schemas.RegisterImageRequest_BlockDeviceMappings, v.BlockDeviceMappings)
+	}
+	if v.BootMode != "" {
+		s.WriteString(schemas.RegisterImageRequest_BootMode, string(v.BootMode))
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.RegisterImageRequest_Description, *v.Description)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.RegisterImageRequest_DryRun, *v.DryRun)
+	}
+	if v.EnaSupport != nil {
+		s.WriteBool(schemas.RegisterImageRequest_EnaSupport, *v.EnaSupport)
+	}
+	if v.ImageLocation != nil {
+		s.WriteString(schemas.RegisterImageRequest_ImageLocation, *v.ImageLocation)
+	}
+	if v.ImdsSupport != "" {
+		s.WriteString(schemas.RegisterImageRequest_ImdsSupport, string(v.ImdsSupport))
+	}
+	if v.KernelId != nil {
+		s.WriteString(schemas.RegisterImageRequest_KernelId, *v.KernelId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RegisterImageRequest_Name, *v.Name)
+	}
+	if v.RamdiskId != nil {
+		s.WriteString(schemas.RegisterImageRequest_RamdiskId, *v.RamdiskId)
+	}
+	if v.RootDeviceName != nil {
+		s.WriteString(schemas.RegisterImageRequest_RootDeviceName, *v.RootDeviceName)
+	}
+	if v.SriovNetSupport != nil {
+		s.WriteString(schemas.RegisterImageRequest_SriovNetSupport, *v.SriovNetSupport)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.RegisterImageRequest_TagSpecifications, v.TagSpecifications)
+	}
+	if v.TpmSupport != "" {
+		s.WriteString(schemas.RegisterImageRequest_TpmSupport, string(v.TpmSupport))
+	}
+	if v.UefiData != nil {
+		s.WriteString(schemas.RegisterImageRequest_UefiData, *v.UefiData)
+	}
+	if v.VirtualizationType != nil {
+		s.WriteString(schemas.RegisterImageRequest_VirtualizationType, *v.VirtualizationType)
+	}
+}
+
 // Contains the output of RegisterImage.
 type RegisterImageOutput struct {
 
@@ -229,77 +291,48 @@ type RegisterImageOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RegisterImageOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegisterImageResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegisterImageOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ImageId != nil {
+		s.WriteString(schemas.RegisterImageResult_ImageId, *v.ImageId)
+	}
+}
+func (v *RegisterImageOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegisterImageResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RegisterImageResult_ImageId:
+			v.ImageId = new(string)
+			return d.ReadString(schemas.RegisterImageResult_ImageId, v.ImageId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationRegisterImageMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RegisterImage, schemas.RegisterImageRequest, schemas.RegisterImageResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpRegisterImage{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RegisterImage, schemas.RegisterImageRequest, schemas.RegisterImageResult), output: &RegisterImageOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpRegisterImage{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "RegisterImage"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpRegisterImageValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opRegisterImage(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -314,22 +347,8 @@ func (c *Client) addOperationRegisterImageMiddlewares(stack *middleware.Stack, o
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opRegisterImage(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "RegisterImage",
-	}
 }

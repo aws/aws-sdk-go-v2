@@ -4,16 +4,27 @@ package neptunegraph
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/neptunegraph/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/neptunegraph/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
 // Creates a new Neptune Analytics graph.
+//
+// Neptune Analytics supports two types of graphs, selected using
+// computeConfiguration :
+//
+//   - Provisioned graphs use dedicated compute that is always available. Use
+//     provisioned graphs for workloads that require higher memory or predictable
+//     latency.
+//
+//   - Graph sessions use ephemeral compute that is bootstrapped when a query is
+//     sent to the graph. The compute is automatically stopped after a few minutes with
+//     no traffic. The next query sent to the graph bootstraps the compute again, so
+//     queries that bootstrap the compute are subject to cold start latency.
 func (c *Client) CreateGraph(ctx context.Context, params *CreateGraphInput, optFns ...func(*Options)) (*CreateGraphOutput, error) {
 	if params == nil {
 		params = &CreateGraphInput{}
@@ -40,11 +51,11 @@ type CreateGraphInput struct {
 	// This member is required.
 	GraphName *string
 
-	// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the
-	// graph. Min = 16
-	//
-	// This member is required.
-	ProvisionedMemory *int32
+	// The compute configuration for the new graph. Specify provisionedGraph to create
+	// a provisioned graph with dedicated, always-available compute, or graphSession
+	// to create a graph session that uses ephemeral compute bootstrapped on demand
+	// when a query is sent, and is subject to cold start latency.
+	ComputeConfiguration types.ComputeConfiguration
 
 	// Indicates whether or not to enable deletion protection on the graph. The graph
 	// can’t be deleted when deletion protection is enabled. ( true or false ).
@@ -52,6 +63,14 @@ type CreateGraphInput struct {
 
 	// Specifies a KMS key to use to encrypt data in the new graph.
 	KmsKeyIdentifier *string
+
+	// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the
+	// graph. Min = 16
+	//
+	// This field is deprecated. We recommend using computeConfiguration instead.
+	//
+	// Deprecated: ProvisionedMemory is deprecated. Use ComputeConfiguration instead.
+	ProvisionedMemory *int32
 
 	// Specifies whether or not the graph can be reachable over the internet. All
 	// access to graphs is IAM authenticated. ( true to enable, or false to disable.
@@ -74,6 +93,43 @@ type CreateGraphInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateGraphInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateGraphInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateGraphInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ComputeConfiguration != nil {
+		serializeComputeConfiguration(s, schemas.CreateGraphInput_computeConfiguration, v.ComputeConfiguration)
+	}
+	if v.DeletionProtection != nil {
+		s.WriteBool(schemas.CreateGraphInput_deletionProtection, *v.DeletionProtection)
+	}
+	if v.GraphName != nil {
+		s.WriteString(schemas.CreateGraphInput_graphName, *v.GraphName)
+	}
+	if v.KmsKeyIdentifier != nil {
+		s.WriteString(schemas.CreateGraphInput_kmsKeyIdentifier, *v.KmsKeyIdentifier)
+	}
+	if v.ProvisionedMemory != nil {
+		s.WriteInt32(schemas.CreateGraphInput_provisionedMemory, *v.ProvisionedMemory)
+	}
+	if v.PublicConnectivity != nil {
+		s.WriteBool(schemas.CreateGraphInput_publicConnectivity, *v.PublicConnectivity)
+	}
+	if v.ReplicaCount != nil {
+		s.WriteInt32(schemas.CreateGraphInput_replicaCount, *v.ReplicaCount)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateGraphInput_tags, v.Tags)
+	}
+	if v.VectorSearchConfiguration != nil {
+		s.WriteStruct(schemas.CreateGraphInput_vectorSearchConfiguration)
+		v.VectorSearchConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
 func (in *CreateGraphInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.ApiType = ptr.String("ControlPlane")
@@ -103,6 +159,10 @@ type CreateGraphOutput struct {
 	// The build number of the graph software.
 	BuildNumber *string
 
+	// The compute configuration of the graph: either a provisioned graph or a graph
+	// session.
+	ComputeConfiguration types.ComputeConfiguration
+
 	// The time when the graph was created.
 	CreateTime *time.Time
 
@@ -120,6 +180,13 @@ type CreateGraphOutput struct {
 	// graph.
 	//
 	// Min = 16
+	//
+	// This field is deprecated. For backward compatibility, it returns memory for a
+	// provisionedGraph and minMemory for a graphSession . Use computeConfiguration
+	// instead.
+	//
+	// Deprecated: ProvisionedMemory is deprecated. Refer to ComputeConfiguration
+	// instead.
 	ProvisionedMemory *int32
 
 	// Specifies whether or not the graph can be reachable over the internet. All
@@ -153,77 +220,143 @@ type CreateGraphOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateGraphOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateGraphOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateGraphOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.CreateGraphOutput_arn, *v.Arn)
+	}
+	if v.BuildNumber != nil {
+		s.WriteString(schemas.CreateGraphOutput_buildNumber, *v.BuildNumber)
+	}
+	if v.ComputeConfiguration != nil {
+		serializeComputeConfiguration(s, schemas.CreateGraphOutput_computeConfiguration, v.ComputeConfiguration)
+	}
+	if v.CreateTime != nil {
+		s.WriteTime(schemas.CreateGraphOutput_createTime, *v.CreateTime)
+	}
+	if v.DeletionProtection != nil {
+		s.WriteBool(schemas.CreateGraphOutput_deletionProtection, *v.DeletionProtection)
+	}
+	if v.Endpoint != nil {
+		s.WriteString(schemas.CreateGraphOutput_endpoint, *v.Endpoint)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.CreateGraphOutput_id, *v.Id)
+	}
+	if v.KmsKeyIdentifier != nil {
+		s.WriteString(schemas.CreateGraphOutput_kmsKeyIdentifier, *v.KmsKeyIdentifier)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateGraphOutput_name, *v.Name)
+	}
+	if v.ProvisionedMemory != nil {
+		s.WriteInt32(schemas.CreateGraphOutput_provisionedMemory, *v.ProvisionedMemory)
+	}
+	if v.PublicConnectivity != nil {
+		s.WriteBool(schemas.CreateGraphOutput_publicConnectivity, *v.PublicConnectivity)
+	}
+	if v.ReplicaCount != nil {
+		s.WriteInt32(schemas.CreateGraphOutput_replicaCount, *v.ReplicaCount)
+	}
+	if v.SourceSnapshotId != nil {
+		s.WriteString(schemas.CreateGraphOutput_sourceSnapshotId, *v.SourceSnapshotId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CreateGraphOutput_status, string(v.Status))
+	}
+	if v.StatusReason != nil {
+		s.WriteString(schemas.CreateGraphOutput_statusReason, *v.StatusReason)
+	}
+	if v.VectorSearchConfiguration != nil {
+		s.WriteStruct(schemas.CreateGraphOutput_vectorSearchConfiguration)
+		v.VectorSearchConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateGraphOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateGraphOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateGraphOutput_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.CreateGraphOutput_arn, v.Arn)
+		case schemas.CreateGraphOutput_buildNumber:
+			v.BuildNumber = new(string)
+			return d.ReadString(schemas.CreateGraphOutput_buildNumber, v.BuildNumber)
+		case schemas.CreateGraphOutput_computeConfiguration:
+			return deserializeComputeConfiguration(d, schemas.CreateGraphOutput_computeConfiguration, &v.ComputeConfiguration)
+		case schemas.CreateGraphOutput_createTime:
+			v.CreateTime = new(time.Time)
+			return d.ReadTime(schemas.CreateGraphOutput_createTime, v.CreateTime)
+		case schemas.CreateGraphOutput_deletionProtection:
+			v.DeletionProtection = new(bool)
+			return d.ReadBool(schemas.CreateGraphOutput_deletionProtection, v.DeletionProtection)
+		case schemas.CreateGraphOutput_endpoint:
+			v.Endpoint = new(string)
+			return d.ReadString(schemas.CreateGraphOutput_endpoint, v.Endpoint)
+		case schemas.CreateGraphOutput_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CreateGraphOutput_id, v.Id)
+		case schemas.CreateGraphOutput_kmsKeyIdentifier:
+			v.KmsKeyIdentifier = new(string)
+			return d.ReadString(schemas.CreateGraphOutput_kmsKeyIdentifier, v.KmsKeyIdentifier)
+		case schemas.CreateGraphOutput_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CreateGraphOutput_name, v.Name)
+		case schemas.CreateGraphOutput_provisionedMemory:
+			v.ProvisionedMemory = new(int32)
+			return d.ReadInt32(schemas.CreateGraphOutput_provisionedMemory, v.ProvisionedMemory)
+		case schemas.CreateGraphOutput_publicConnectivity:
+			v.PublicConnectivity = new(bool)
+			return d.ReadBool(schemas.CreateGraphOutput_publicConnectivity, v.PublicConnectivity)
+		case schemas.CreateGraphOutput_replicaCount:
+			v.ReplicaCount = new(int32)
+			return d.ReadInt32(schemas.CreateGraphOutput_replicaCount, v.ReplicaCount)
+		case schemas.CreateGraphOutput_sourceSnapshotId:
+			v.SourceSnapshotId = new(string)
+			return d.ReadString(schemas.CreateGraphOutput_sourceSnapshotId, v.SourceSnapshotId)
+		case schemas.CreateGraphOutput_status:
+			var ev string
+			if err := d.ReadString(schemas.CreateGraphOutput_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.GraphStatus(ev)
+			return nil
+		case schemas.CreateGraphOutput_statusReason:
+			v.StatusReason = new(string)
+			return d.ReadString(schemas.CreateGraphOutput_statusReason, v.StatusReason)
+		case schemas.CreateGraphOutput_vectorSearchConfiguration:
+			v.VectorSearchConfiguration = &types.VectorSearchConfiguration{}
+			return v.VectorSearchConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateGraphMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateGraph, schemas.CreateGraphInput, schemas.CreateGraphOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateGraph{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateGraph, schemas.CreateGraphInput, schemas.CreateGraphOutput), output: &CreateGraphOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateGraph{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateGraph"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateGraphValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateGraph(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -238,22 +371,8 @@ func (c *Client) addOperationCreateGraphMiddlewares(stack *middleware.Stack, opt
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateGraph(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateGraph",
-	}
 }

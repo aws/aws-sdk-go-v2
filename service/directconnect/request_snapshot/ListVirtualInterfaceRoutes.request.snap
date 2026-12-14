@@ -1,0 +1,7 @@
+POST /service/OvertureService/operation/ListVirtualInterfaceRoutes
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿gfilters¿maddressFamilydipv4fasPathŸÿecidrsŸj__Member__j__Member__ÿkcommunitiesŸj__Member__j__Member__ÿnrouteDirectionhacceptedÿjmaxResultsinextTokenm__NextToken__rvirtualInterfaceIdv__VirtualInterfaceId__ÿ

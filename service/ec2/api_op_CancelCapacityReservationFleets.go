@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Cancels one or more Capacity Reservation Fleets. When you cancel a Capacity
@@ -52,6 +51,21 @@ type CancelCapacityReservationFleetsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CancelCapacityReservationFleetsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CancelCapacityReservationFleetsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CancelCapacityReservationFleetsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CapacityReservationFleetIds != nil {
+		serializeCapacityReservationFleetIdSet(s, schemas.CancelCapacityReservationFleetsRequest_CapacityReservationFleetIds, v.CapacityReservationFleetIds)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CancelCapacityReservationFleetsRequest_DryRun, *v.DryRun)
+	}
+}
+
 type CancelCapacityReservationFleetsOutput struct {
 
 	// Information about the Capacity Reservation Fleets that could not be cancelled.
@@ -67,77 +81,52 @@ type CancelCapacityReservationFleetsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CancelCapacityReservationFleetsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CancelCapacityReservationFleetsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CancelCapacityReservationFleetsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FailedFleetCancellations != nil {
+		serializeFailedCapacityReservationFleetCancellationResultSet(s, schemas.CancelCapacityReservationFleetsResult_FailedFleetCancellations, v.FailedFleetCancellations)
+	}
+	if v.SuccessfulFleetCancellations != nil {
+		serializeCapacityReservationFleetCancellationStateSet(s, schemas.CancelCapacityReservationFleetsResult_SuccessfulFleetCancellations, v.SuccessfulFleetCancellations)
+	}
+}
+func (v *CancelCapacityReservationFleetsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CancelCapacityReservationFleetsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CancelCapacityReservationFleetsResult_FailedFleetCancellations:
+			return deserializeFailedCapacityReservationFleetCancellationResultSet(d, schemas.CancelCapacityReservationFleetsResult_FailedFleetCancellations, &v.FailedFleetCancellations)
+		case schemas.CancelCapacityReservationFleetsResult_SuccessfulFleetCancellations:
+			return deserializeCapacityReservationFleetCancellationStateSet(d, schemas.CancelCapacityReservationFleetsResult_SuccessfulFleetCancellations, &v.SuccessfulFleetCancellations)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCancelCapacityReservationFleetsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CancelCapacityReservationFleets, schemas.CancelCapacityReservationFleetsRequest, schemas.CancelCapacityReservationFleetsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCancelCapacityReservationFleets{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CancelCapacityReservationFleets, schemas.CancelCapacityReservationFleetsRequest, schemas.CancelCapacityReservationFleetsResult), output: &CancelCapacityReservationFleetsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCancelCapacityReservationFleets{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CancelCapacityReservationFleets"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCancelCapacityReservationFleetsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCancelCapacityReservationFleets(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -152,22 +141,8 @@ func (c *Client) addOperationCancelCapacityReservationFleetsMiddlewares(stack *m
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCancelCapacityReservationFleets(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CancelCapacityReservationFleets",
-	}
 }

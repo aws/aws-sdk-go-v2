@@ -1,0 +1,7 @@
+POST /service/ACMPrivateCA/operation/DeletePermission
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿wCertificateAuthorityArnx__CertificateAuthorityArn__iPrincipalm__Principal__mSourceAccountq__SourceAccount__ÿ

@@ -590,6 +590,18 @@ func TestCheckSnapshot_DeleteStorageProfile(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteVolume(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteVolume(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteVolume")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteWorker(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteWorker(context.Background(), nil, func(o *Options) {
@@ -878,6 +890,18 @@ func TestCheckSnapshot_GetTask(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetVolume(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetVolume(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetVolume")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetWorker(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetWorker(context.Background(), nil, func(o *Options) {
@@ -1015,6 +1039,18 @@ func TestCheckSnapshot_ListLimits(t *testing.T) {
 	_, err := svc.ListLimits(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListLimits")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListMemberships(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListMemberships(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListMemberships")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1219,6 +1255,18 @@ func TestCheckSnapshot_ListTasks(t *testing.T) {
 	_, err := svc.ListTasks(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListTasks")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListVolumes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListVolumes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListVolumes")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2065,6 +2113,18 @@ func TestUpdateSnapshot_DeleteStorageProfile(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteVolume(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteVolume(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteVolume")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteWorker(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteWorker(context.Background(), nil, func(o *Options) {
@@ -2353,6 +2413,18 @@ func TestUpdateSnapshot_GetTask(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetVolume(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetVolume(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetVolume")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetWorker(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetWorker(context.Background(), nil, func(o *Options) {
@@ -2490,6 +2562,18 @@ func TestUpdateSnapshot_ListLimits(t *testing.T) {
 	_, err := svc.ListLimits(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListLimits")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListMemberships(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListMemberships(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListMemberships")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2694,6 +2778,18 @@ func TestUpdateSnapshot_ListTasks(t *testing.T) {
 	_, err := svc.ListTasks(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListTasks")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListVolumes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListVolumes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListVolumes")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

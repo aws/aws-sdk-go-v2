@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyInstanceCapacityReservationAttributesResponse><return>true</return></ModifyInstanceCapacityReservationAttributesResponse>

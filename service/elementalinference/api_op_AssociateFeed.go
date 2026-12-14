@@ -5,16 +5,34 @@ package elementalinference
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elementalinference/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elementalinference/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Associates a resource with the feed. The resource provides the input that
-// Elemental Inference needs needs in order to perform an Elemental Inference
-// feature, such as cropping video. You always provide the resource by associating
-// it with a feed. You can associate only one resource with each feed.
+// Elemental Inference needs in order to perform an Elemental Inference feature,
+// such as cropping video. You always provide the resource by associating it with a
+// feed. You can associate only one resource with each feed. With an association, a
+// specific source media is claiming ownership of the feed.
+//
+// AssociateFeed is a PATCH operation, which means that you can include only
+// parameters that you want to change. Parameters that you don't include will not
+// be affected by the operation.
+//
+// Specifically:
+//
+//   - You can add more outputs to the existing outputs. New outputs will be
+//     appended.
+//
+//   - You can't modify an existing output (for example to change its name).
+//     Instead, use UpdateFeed.
+//
+//   - You can't delete an existing output. Instead, use UpdateFeed.
+//
+// Also note that you can't change the feed name with AssociateFeed. Instead, use
+// UpdateFeed.
 func (c *Client) AssociateFeed(ctx context.Context, params *AssociateFeedInput, optFns ...func(*Options)) (*AssociateFeedOutput, error) {
 	if params == nil {
 		params = &AssociateFeedInput{}
@@ -32,10 +50,12 @@ func (c *Client) AssociateFeed(ctx context.Context, params *AssociateFeedInput, 
 
 type AssociateFeedInput struct {
 
-	// An identifier for the resource. If the resource is from an AWS service, this
-	// identifier must be the full ARN of that resource. Otherwise, the identifier is a
-	// name that you assign and that is appropriate for the application that owns the
-	// resource. This name must not resemble an ARN.
+	// An identifier for the resource. This name must not resemble an ARN.
+	//
+	// The resource is the source media that the feed will process. The name you
+	// assign should help you to later identify the source media that belongs to the
+	// feed. In this way, you will know which source media to push to the feed (using
+	// PutMedia).
 	//
 	// This member is required.
 	AssociatedResourceName *string
@@ -45,27 +65,53 @@ type AssociateFeedInput struct {
 	// This member is required.
 	Id *string
 
-	// The outputs to add to this feed. You must specify at least one output. You can
-	// later use the UpdateFeed action to change the list of outputs.
+	// An array of one or more outputs that you want to add to this feed now, to
+	// supplement any outputs that you specified when you created or updated the feed.
 	//
 	// This member is required.
 	Outputs []types.CreateOutput
 
 	// Set to true if you want to do a dry run of the associate action.
+	//
+	// Elemental Inference will validate that the real request would succeed without
+	// actually making any changes. A dry run catches errors such as missing IAM
+	// permissions, quota limits exceeded, conflicting outputs, and so on. If the dry
+	// run fails, the action returns a 4xx error code. After you've fixed the errors,
+	// resubmit the request.
 	DryRun bool
 
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateFeedInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociateFeedRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateFeedInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociatedResourceName != nil {
+		s.WriteString(schemas.AssociateFeedRequest_associatedResourceName, *v.AssociatedResourceName)
+	}
+	if v.DryRun != false {
+		s.WriteBool(schemas.AssociateFeedRequest_dryRun, v.DryRun)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AssociateFeedRequest_id, *v.Id)
+	}
+	if v.Outputs != nil {
+		serializeCreateOutputList(s, schemas.AssociateFeedRequest_outputs, v.Outputs)
+	}
+}
+
 type AssociateFeedOutput struct {
 
-	// The AWS ARN for this association.
+	// The ARN of the feed.
 	//
 	// This member is required.
 	Arn *string
 
-	// An ID for this response. It is unique in Elemental Inference for this AWS
-	// account.
+	// The ID of the feed.
 	//
 	// This member is required.
 	Id *string
@@ -76,65 +122,48 @@ type AssociateFeedOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateFeedOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociateFeedResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateFeedOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.AssociateFeedResponse_arn, *v.Arn)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AssociateFeedResponse_id, *v.Id)
+	}
+}
+func (v *AssociateFeedOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AssociateFeedResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AssociateFeedResponse_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.AssociateFeedResponse_arn, v.Arn)
+		case schemas.AssociateFeedResponse_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AssociateFeedResponse_id, v.Id)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationAssociateFeedMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateFeed, schemas.AssociateFeedRequest, schemas.AssociateFeedResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpAssociateFeed{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateFeed, schemas.AssociateFeedRequest, schemas.AssociateFeedResponse), output: &AssociateFeedOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpAssociateFeed{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "AssociateFeed"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -144,12 +173,6 @@ func (c *Client) addOperationAssociateFeedMiddlewares(stack *middleware.Stack, o
 		return err
 	}
 	if err = addOpAssociateFeedValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opAssociateFeed(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -162,12 +185,6 @@ func (c *Client) addOperationAssociateFeedMiddlewares(stack *middleware.Stack, o
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -207,12 +224,4 @@ func (m *idempotencyToken_initializeOpAssociateFeed) HandleInitialize(ctx contex
 }
 func addIdempotencyToken_opAssociateFeedMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpAssociateFeed{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opAssociateFeed(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "AssociateFeed",
-	}
 }

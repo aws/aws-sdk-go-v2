@@ -1,0 +1,5 @@
+POST /apps/__AppName__/domains
+
+Content-Type: application/json
+
+{"DnsManagementType":"ROUTE_53","DomainName":"__DomainName__","Routing":{"alias":{"AliasArn":"__AliasArn__"}},"Tags":{"key0":"__Value__"}}

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteLocalGatewayVirtualInterfaceGroupResponse><localGatewayVirtualInterfaceGroup><configurationState>pending</configurationState><localBgpAsn>1</localBgpAsn><localBgpAsnExtended>1</localBgpAsnExtended><localGatewayId>__LocalGatewayId__</localGatewayId><localGatewayVirtualInterfaceGroupArn>__LocalGatewayVirtualInterfaceGroupArn__</localGatewayVirtualInterfaceGroupArn><localGatewayVirtualInterfaceGroupId>__LocalGatewayVirtualInterfaceGroupId__</localGatewayVirtualInterfaceGroupId><localGatewayVirtualInterfaceIdSet><item>__Member__</item><item>__Member__</item></localGatewayVirtualInterfaceIdSet><ownerId>__OwnerId__</ownerId><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></localGatewayVirtualInterfaceGroup></DeleteLocalGatewayVirtualInterfaceGroupResponse>

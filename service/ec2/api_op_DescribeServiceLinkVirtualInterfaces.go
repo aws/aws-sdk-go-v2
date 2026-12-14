@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Describes the Outpost service link virtual interfaces.
@@ -69,6 +68,30 @@ type DescribeServiceLinkVirtualInterfacesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeServiceLinkVirtualInterfacesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeServiceLinkVirtualInterfacesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeServiceLinkVirtualInterfacesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeServiceLinkVirtualInterfacesRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeServiceLinkVirtualInterfacesRequest_Filters, v.Filters)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeServiceLinkVirtualInterfacesRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeServiceLinkVirtualInterfacesRequest_NextToken, *v.NextToken)
+	}
+	if v.ServiceLinkVirtualInterfaceIds != nil {
+		serializeServiceLinkVirtualInterfaceIdSet(s, schemas.DescribeServiceLinkVirtualInterfacesRequest_ServiceLinkVirtualInterfaceIds, v.ServiceLinkVirtualInterfaceIds)
+	}
+}
+
 type DescribeServiceLinkVirtualInterfacesOutput struct {
 
 	// The token to use to retrieve the next page of results. This value is null when
@@ -84,74 +107,50 @@ type DescribeServiceLinkVirtualInterfacesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeServiceLinkVirtualInterfacesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeServiceLinkVirtualInterfacesResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeServiceLinkVirtualInterfacesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeServiceLinkVirtualInterfacesResult_NextToken, *v.NextToken)
+	}
+	if v.ServiceLinkVirtualInterfaces != nil {
+		serializeServiceLinkVirtualInterfaceSet(s, schemas.DescribeServiceLinkVirtualInterfacesResult_ServiceLinkVirtualInterfaces, v.ServiceLinkVirtualInterfaces)
+	}
+}
+func (v *DescribeServiceLinkVirtualInterfacesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeServiceLinkVirtualInterfacesResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeServiceLinkVirtualInterfacesResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeServiceLinkVirtualInterfacesResult_NextToken, v.NextToken)
+		case schemas.DescribeServiceLinkVirtualInterfacesResult_ServiceLinkVirtualInterfaces:
+			return deserializeServiceLinkVirtualInterfaceSet(d, schemas.DescribeServiceLinkVirtualInterfacesResult_ServiceLinkVirtualInterfaces, &v.ServiceLinkVirtualInterfaces)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeServiceLinkVirtualInterfacesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeServiceLinkVirtualInterfaces, schemas.DescribeServiceLinkVirtualInterfacesRequest, schemas.DescribeServiceLinkVirtualInterfacesResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeServiceLinkVirtualInterfaces{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeServiceLinkVirtualInterfaces, schemas.DescribeServiceLinkVirtualInterfacesRequest, schemas.DescribeServiceLinkVirtualInterfacesResult), output: &DescribeServiceLinkVirtualInterfacesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeServiceLinkVirtualInterfaces{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeServiceLinkVirtualInterfaces"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeServiceLinkVirtualInterfaces(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -166,22 +165,8 @@ func (c *Client) addOperationDescribeServiceLinkVirtualInterfacesMiddlewares(sta
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDescribeServiceLinkVirtualInterfaces(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeServiceLinkVirtualInterfaces",
-	}
 }

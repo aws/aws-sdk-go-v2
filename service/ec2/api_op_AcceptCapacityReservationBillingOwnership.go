@@ -4,10 +4,9 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Accepts a request to assign billing of the available capacity of a shared
@@ -45,6 +44,21 @@ type AcceptCapacityReservationBillingOwnershipInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AcceptCapacityReservationBillingOwnershipInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcceptCapacityReservationBillingOwnershipRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AcceptCapacityReservationBillingOwnershipInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CapacityReservationId != nil {
+		s.WriteString(schemas.AcceptCapacityReservationBillingOwnershipRequest_CapacityReservationId, *v.CapacityReservationId)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.AcceptCapacityReservationBillingOwnershipRequest_DryRun, *v.DryRun)
+	}
+}
+
 type AcceptCapacityReservationBillingOwnershipOutput struct {
 
 	// Returns true if the request succeeds; otherwise, it returns an error.
@@ -56,77 +70,48 @@ type AcceptCapacityReservationBillingOwnershipOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AcceptCapacityReservationBillingOwnershipOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcceptCapacityReservationBillingOwnershipResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AcceptCapacityReservationBillingOwnershipOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Return != nil {
+		s.WriteBool(schemas.AcceptCapacityReservationBillingOwnershipResult_Return, *v.Return)
+	}
+}
+func (v *AcceptCapacityReservationBillingOwnershipOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AcceptCapacityReservationBillingOwnershipResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AcceptCapacityReservationBillingOwnershipResult_Return:
+			v.Return = new(bool)
+			return d.ReadBool(schemas.AcceptCapacityReservationBillingOwnershipResult_Return, v.Return)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationAcceptCapacityReservationBillingOwnershipMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AcceptCapacityReservationBillingOwnership, schemas.AcceptCapacityReservationBillingOwnershipRequest, schemas.AcceptCapacityReservationBillingOwnershipResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpAcceptCapacityReservationBillingOwnership{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AcceptCapacityReservationBillingOwnership, schemas.AcceptCapacityReservationBillingOwnershipRequest, schemas.AcceptCapacityReservationBillingOwnershipResult), output: &AcceptCapacityReservationBillingOwnershipOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpAcceptCapacityReservationBillingOwnership{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "AcceptCapacityReservationBillingOwnership"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpAcceptCapacityReservationBillingOwnershipValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opAcceptCapacityReservationBillingOwnership(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -141,22 +126,8 @@ func (c *Client) addOperationAcceptCapacityReservationBillingOwnershipMiddleware
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opAcceptCapacityReservationBillingOwnership(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "AcceptCapacityReservationBillingOwnership",
-	}
 }

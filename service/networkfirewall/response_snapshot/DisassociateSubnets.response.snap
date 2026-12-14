@@ -1,0 +1,6 @@
+200
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kFirewallArno__FirewallArn__lFirewallNamep__FirewallName__nSubnetMappingsŸ¿mIPAddressTypeiDUALSTACKhSubnetIdl__SubnetId__ÿ¿mIPAddressTypeiDUALSTACKhSubnetIdl__SubnetId__ÿÿkUpdateTokeno__UpdateToken__ÿ

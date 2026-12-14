@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a System Integrity Protection (SIP) modification task to configure the
@@ -123,6 +123,38 @@ type CreateMacSystemIntegrityProtectionModificationTaskInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateMacSystemIntegrityProtectionModificationTaskInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateMacSystemIntegrityProtectionModificationTaskRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateMacSystemIntegrityProtectionModificationTaskInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateMacSystemIntegrityProtectionModificationTaskRequest_ClientToken, *v.ClientToken)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateMacSystemIntegrityProtectionModificationTaskRequest_DryRun, *v.DryRun)
+	}
+	if v.InstanceId != nil {
+		s.WriteString(schemas.CreateMacSystemIntegrityProtectionModificationTaskRequest_InstanceId, *v.InstanceId)
+	}
+	if v.MacCredentials != nil {
+		s.WriteString(schemas.CreateMacSystemIntegrityProtectionModificationTaskRequest_MacCredentials, *v.MacCredentials)
+	}
+	if v.MacSystemIntegrityProtectionConfiguration != nil {
+		s.WriteStruct(schemas.CreateMacSystemIntegrityProtectionModificationTaskRequest_MacSystemIntegrityProtectionConfiguration)
+		v.MacSystemIntegrityProtectionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MacSystemIntegrityProtectionStatus != "" {
+		s.WriteString(schemas.CreateMacSystemIntegrityProtectionModificationTaskRequest_MacSystemIntegrityProtectionStatus, string(v.MacSystemIntegrityProtectionStatus))
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateMacSystemIntegrityProtectionModificationTaskRequest_TagSpecifications, v.TagSpecifications)
+	}
+}
+
 type CreateMacSystemIntegrityProtectionModificationTaskOutput struct {
 
 	// Information about the SIP modification task.
@@ -134,65 +166,44 @@ type CreateMacSystemIntegrityProtectionModificationTaskOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateMacSystemIntegrityProtectionModificationTaskOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateMacSystemIntegrityProtectionModificationTaskResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateMacSystemIntegrityProtectionModificationTaskOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MacModificationTask != nil {
+		s.WriteStruct(schemas.CreateMacSystemIntegrityProtectionModificationTaskResult_MacModificationTask)
+		v.MacModificationTask.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateMacSystemIntegrityProtectionModificationTaskOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateMacSystemIntegrityProtectionModificationTaskResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateMacSystemIntegrityProtectionModificationTaskResult_MacModificationTask:
+			v.MacModificationTask = &types.MacModificationTask{}
+			return v.MacModificationTask.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateMacSystemIntegrityProtectionModificationTaskMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateMacSystemIntegrityProtectionModificationTask, schemas.CreateMacSystemIntegrityProtectionModificationTaskRequest, schemas.CreateMacSystemIntegrityProtectionModificationTaskResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateMacSystemIntegrityProtectionModificationTask{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateMacSystemIntegrityProtectionModificationTask, schemas.CreateMacSystemIntegrityProtectionModificationTaskRequest, schemas.CreateMacSystemIntegrityProtectionModificationTaskResult), output: &CreateMacSystemIntegrityProtectionModificationTaskOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateMacSystemIntegrityProtectionModificationTask{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateMacSystemIntegrityProtectionModificationTask"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -202,12 +213,6 @@ func (c *Client) addOperationCreateMacSystemIntegrityProtectionModificationTaskM
 		return err
 	}
 	if err = addOpCreateMacSystemIntegrityProtectionModificationTaskValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateMacSystemIntegrityProtectionModificationTask(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -220,12 +225,6 @@ func (c *Client) addOperationCreateMacSystemIntegrityProtectionModificationTaskM
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -265,12 +264,4 @@ func (m *idempotencyToken_initializeOpCreateMacSystemIntegrityProtectionModifica
 }
 func addIdempotencyToken_opCreateMacSystemIntegrityProtectionModificationTaskMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateMacSystemIntegrityProtectionModificationTask{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateMacSystemIntegrityProtectionModificationTask(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateMacSystemIntegrityProtectionModificationTask",
-	}
 }

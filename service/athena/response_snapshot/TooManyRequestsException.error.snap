@@ -1,0 +1,4 @@
+400
+Content-Type: application/json
+
+{"__type":"TooManyRequestsException","Message":"__Message__","Reason":"CONCURRENT_QUERY_LIMIT_EXCEEDED"}

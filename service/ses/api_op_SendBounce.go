@@ -4,11 +4,10 @@ package ses
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ses/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ses/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Generates and sends a bounce message to the sender of an email you received
@@ -79,6 +78,35 @@ type SendBounceInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SendBounceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SendBounceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SendBounceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BounceSender != nil {
+		s.WriteString(schemas.SendBounceRequest_BounceSender, *v.BounceSender)
+	}
+	if v.BounceSenderArn != nil {
+		s.WriteString(schemas.SendBounceRequest_BounceSenderArn, *v.BounceSenderArn)
+	}
+	if v.BouncedRecipientInfoList != nil {
+		serializeBouncedRecipientInfoList(s, schemas.SendBounceRequest_BouncedRecipientInfoList, v.BouncedRecipientInfoList)
+	}
+	if v.Explanation != nil {
+		s.WriteString(schemas.SendBounceRequest_Explanation, *v.Explanation)
+	}
+	if v.MessageDsn != nil {
+		s.WriteStruct(schemas.SendBounceRequest_MessageDsn)
+		v.MessageDsn.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OriginalMessageId != nil {
+		s.WriteString(schemas.SendBounceRequest_OriginalMessageId, *v.OriginalMessageId)
+	}
+}
+
 // Represents a unique message ID.
 type SendBounceOutput struct {
 
@@ -91,77 +119,48 @@ type SendBounceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SendBounceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SendBounceResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SendBounceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MessageId != nil {
+		s.WriteString(schemas.SendBounceResponse_MessageId, *v.MessageId)
+	}
+}
+func (v *SendBounceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SendBounceResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SendBounceResponse_MessageId:
+			v.MessageId = new(string)
+			return d.ReadString(schemas.SendBounceResponse_MessageId, v.MessageId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationSendBounceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SendBounce, schemas.SendBounceRequest, schemas.SendBounceResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpSendBounce{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SendBounce, schemas.SendBounceRequest, schemas.SendBounceResponse), output: &SendBounceOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpSendBounce{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "SendBounce"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpSendBounceValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opSendBounce(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -176,22 +175,8 @@ func (c *Client) addOperationSendBounceMiddlewares(stack *middleware.Stack, opti
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opSendBounce(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "SendBounce",
-	}
 }

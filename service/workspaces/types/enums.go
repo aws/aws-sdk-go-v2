@@ -63,6 +63,23 @@ func (AccountLinkStatusEnum) Values() []AccountLinkStatusEnum {
 	}
 }
 
+type AccountModelStatus string
+
+// Enum values for AccountModelStatus
+const (
+	AccountModelStatusAssociated AccountModelStatus = "ASSOCIATED"
+)
+
+// Values returns all known values for AccountModelStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AccountModelStatus) Values() []AccountModelStatus {
+	return []AccountModelStatus{
+		"ASSOCIATED",
+	}
+}
+
 type AGAModeForDirectoryEnum string
 
 // Enum values for AGAModeForDirectoryEnum
@@ -142,6 +159,354 @@ func (AGAPreferredProtocolForWorkSpace) Values() []AGAPreferredProtocolForWorkSp
 		"TCP",
 		"NONE",
 		"INHERITED",
+	}
+}
+
+type AgentEnforcedPolicyErrorCode string
+
+// Enum values for AgentEnforcedPolicyErrorCode
+const (
+	AgentEnforcedPolicyErrorCodeNotFound AgentEnforcedPolicyErrorCode = "NOT_FOUND"
+)
+
+// Values returns all known values for AgentEnforcedPolicyErrorCode. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgentEnforcedPolicyErrorCode) Values() []AgentEnforcedPolicyErrorCode {
+	return []AgentEnforcedPolicyErrorCode{
+		"NOT_FOUND",
+	}
+}
+
+type AgenticAccountSetupErrorCode string
+
+// Enum values for AgenticAccountSetupErrorCode
+const (
+	AgenticAccountSetupErrorCodeInferenceProviderAccessDenied AgenticAccountSetupErrorCode = "INFERENCE_PROVIDER_ACCESS_DENIED"
+	AgenticAccountSetupErrorCodeGatewayFailed                 AgenticAccountSetupErrorCode = "GATEWAY_FAILED"
+	AgenticAccountSetupErrorCodeRoleNotAssumable              AgenticAccountSetupErrorCode = "ROLE_NOT_ASSUMABLE"
+	AgenticAccountSetupErrorCodeInsufficientCapacity          AgenticAccountSetupErrorCode = "INSUFFICIENT_CAPACITY"
+	AgenticAccountSetupErrorCodeUnknown                       AgenticAccountSetupErrorCode = "UNKNOWN"
+	AgenticAccountSetupErrorCodeInternalError                 AgenticAccountSetupErrorCode = "INTERNAL_ERROR"
+)
+
+// Values returns all known values for AgenticAccountSetupErrorCode. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgenticAccountSetupErrorCode) Values() []AgenticAccountSetupErrorCode {
+	return []AgenticAccountSetupErrorCode{
+		"INFERENCE_PROVIDER_ACCESS_DENIED",
+		"GATEWAY_FAILED",
+		"ROLE_NOT_ASSUMABLE",
+		"INSUFFICIENT_CAPACITY",
+		"UNKNOWN",
+		"INTERNAL_ERROR",
+	}
+}
+
+type AgenticAccountSetupStatus string
+
+// Enum values for AgenticAccountSetupStatus
+const (
+	AgenticAccountSetupStatusNotSetUp     AgenticAccountSetupStatus = "NOT_SET_UP"
+	AgenticAccountSetupStatusSettingUp    AgenticAccountSetupStatus = "SETTING_UP"
+	AgenticAccountSetupStatusReady        AgenticAccountSetupStatus = "READY"
+	AgenticAccountSetupStatusSetupFailed  AgenticAccountSetupStatus = "SETUP_FAILED"
+	AgenticAccountSetupStatusFailed       AgenticAccountSetupStatus = "FAILED"
+	AgenticAccountSetupStatusUpdating     AgenticAccountSetupStatus = "UPDATING"
+	AgenticAccountSetupStatusUpdateFailed AgenticAccountSetupStatus = "UPDATE_FAILED"
+)
+
+// Values returns all known values for AgenticAccountSetupStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgenticAccountSetupStatus) Values() []AgenticAccountSetupStatus {
+	return []AgenticAccountSetupStatus{
+		"NOT_SET_UP",
+		"SETTING_UP",
+		"READY",
+		"SETUP_FAILED",
+		"FAILED",
+		"UPDATING",
+		"UPDATE_FAILED",
+	}
+}
+
+type AgenticConnectorActivationStatus string
+
+// Enum values for AgenticConnectorActivationStatus
+const (
+	AgenticConnectorActivationStatusActivated         AgenticConnectorActivationStatus = "ACTIVATED"
+	AgenticConnectorActivationStatusDeactivated       AgenticConnectorActivationStatus = "DEACTIVATED"
+	AgenticConnectorActivationStatusPending           AgenticConnectorActivationStatus = "PENDING"
+	AgenticConnectorActivationStatusPendingDelete     AgenticConnectorActivationStatus = "PENDING_DELETE"
+	AgenticConnectorActivationStatusActivationError   AgenticConnectorActivationStatus = "ACTIVATION_ERROR"
+	AgenticConnectorActivationStatusDeactivationError AgenticConnectorActivationStatus = "DEACTIVATION_ERROR"
+)
+
+// Values returns all known values for AgenticConnectorActivationStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgenticConnectorActivationStatus) Values() []AgenticConnectorActivationStatus {
+	return []AgenticConnectorActivationStatus{
+		"ACTIVATED",
+		"DEACTIVATED",
+		"PENDING",
+		"PENDING_DELETE",
+		"ACTIVATION_ERROR",
+		"DEACTIVATION_ERROR",
+	}
+}
+
+type AgenticConnectorAuthType string
+
+// Enum values for AgenticConnectorAuthType
+const (
+	AgenticConnectorAuthTypeOauth  AgenticConnectorAuthType = "OAUTH"
+	AgenticConnectorAuthTypeApiKey AgenticConnectorAuthType = "API_KEY"
+	AgenticConnectorAuthTypeNone   AgenticConnectorAuthType = "NONE"
+)
+
+// Values returns all known values for AgenticConnectorAuthType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgenticConnectorAuthType) Values() []AgenticConnectorAuthType {
+	return []AgenticConnectorAuthType{
+		"OAUTH",
+		"API_KEY",
+		"NONE",
+	}
+}
+
+type AgenticConnectorErrorCode string
+
+// Enum values for AgenticConnectorErrorCode
+const (
+	AgenticConnectorErrorCodeNotFound AgenticConnectorErrorCode = "NOT_FOUND"
+)
+
+// Values returns all known values for AgenticConnectorErrorCode. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgenticConnectorErrorCode) Values() []AgenticConnectorErrorCode {
+	return []AgenticConnectorErrorCode{
+		"NOT_FOUND",
+	}
+}
+
+type AgenticConnectorServerType string
+
+// Enum values for AgenticConnectorServerType
+const (
+	AgenticConnectorServerTypeHosted AgenticConnectorServerType = "HOSTED"
+	AgenticConnectorServerTypeLocal  AgenticConnectorServerType = "LOCAL"
+)
+
+// Values returns all known values for AgenticConnectorServerType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgenticConnectorServerType) Values() []AgenticConnectorServerType {
+	return []AgenticConnectorServerType{
+		"HOSTED",
+		"LOCAL",
+	}
+}
+
+type AgenticConnectorTargetActivationStatus string
+
+// Enum values for AgenticConnectorTargetActivationStatus
+const (
+	AgenticConnectorTargetActivationStatusActivated   AgenticConnectorTargetActivationStatus = "ACTIVATED"
+	AgenticConnectorTargetActivationStatusDeactivated AgenticConnectorTargetActivationStatus = "DEACTIVATED"
+)
+
+// Values returns all known values for AgenticConnectorTargetActivationStatus.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgenticConnectorTargetActivationStatus) Values() []AgenticConnectorTargetActivationStatus {
+	return []AgenticConnectorTargetActivationStatus{
+		"ACTIVATED",
+		"DEACTIVATED",
+	}
+}
+
+type AgenticContextErrorCode string
+
+// Enum values for AgenticContextErrorCode
+const (
+	AgenticContextErrorCodeNotFound AgenticContextErrorCode = "NOT_FOUND"
+)
+
+// Values returns all known values for AgenticContextErrorCode. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgenticContextErrorCode) Values() []AgenticContextErrorCode {
+	return []AgenticContextErrorCode{
+		"NOT_FOUND",
+	}
+}
+
+type AgenticContextType string
+
+// Enum values for AgenticContextType
+const (
+	AgenticContextTypeSteering AgenticContextType = "STEERING"
+	AgenticContextTypeSkill    AgenticContextType = "SKILL"
+	AgenticContextTypeWorkflow AgenticContextType = "WORKFLOW"
+)
+
+// Values returns all known values for AgenticContextType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgenticContextType) Values() []AgenticContextType {
+	return []AgenticContextType{
+		"STEERING",
+		"SKILL",
+		"WORKFLOW",
+	}
+}
+
+type AgenticManagementMode string
+
+// Enum values for AgenticManagementMode
+const (
+	AgenticManagementModeSelfManaged   AgenticManagementMode = "SELF_MANAGED"
+	AgenticManagementModeAmazonManaged AgenticManagementMode = "AMAZON_MANAGED"
+)
+
+// Values returns all known values for AgenticManagementMode. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgenticManagementMode) Values() []AgenticManagementMode {
+	return []AgenticManagementMode{
+		"SELF_MANAGED",
+		"AMAZON_MANAGED",
+	}
+}
+
+type AgenticPersonaConfigurationErrorCode string
+
+// Enum values for AgenticPersonaConfigurationErrorCode
+const (
+	AgenticPersonaConfigurationErrorCodeNotFound AgenticPersonaConfigurationErrorCode = "NOT_FOUND"
+)
+
+// Values returns all known values for AgenticPersonaConfigurationErrorCode. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgenticPersonaConfigurationErrorCode) Values() []AgenticPersonaConfigurationErrorCode {
+	return []AgenticPersonaConfigurationErrorCode{
+		"NOT_FOUND",
+	}
+}
+
+type AgenticRuntimeErrorCode string
+
+// Enum values for AgenticRuntimeErrorCode
+const (
+	AgenticRuntimeErrorCodeBoot                     AgenticRuntimeErrorCode = "BOOT"
+	AgenticRuntimeErrorCodeInstall                  AgenticRuntimeErrorCode = "INSTALL"
+	AgenticRuntimeErrorCodeReconcile                AgenticRuntimeErrorCode = "RECONCILE"
+	AgenticRuntimeErrorCodeSelfUpdate               AgenticRuntimeErrorCode = "SELF_UPDATE"
+	AgenticRuntimeErrorCodeRollback                 AgenticRuntimeErrorCode = "ROLLBACK"
+	AgenticRuntimeErrorCodeAgentUpdateRequired      AgenticRuntimeErrorCode = "AGENT_UPDATE_REQUIRED"
+	AgenticRuntimeErrorCodeCredentialRefreshFailing AgenticRuntimeErrorCode = "CREDENTIAL_REFRESH_FAILING"
+	AgenticRuntimeErrorCodePermissionDenied         AgenticRuntimeErrorCode = "PERMISSION_DENIED"
+	AgenticRuntimeErrorCodeSessionCapacityExhausted AgenticRuntimeErrorCode = "SESSION_CAPACITY_EXHAUSTED"
+	AgenticRuntimeErrorCodeBootTimedOut             AgenticRuntimeErrorCode = "BOOT_TIMED_OUT"
+	AgenticRuntimeErrorCodeReconcileTimedOut        AgenticRuntimeErrorCode = "RECONCILE_TIMED_OUT"
+	AgenticRuntimeErrorCodeCodingAgentBinaryMissing AgenticRuntimeErrorCode = "CODING_AGENT_BINARY_MISSING"
+	AgenticRuntimeErrorCodeCodingAgentBinaryCorrupt AgenticRuntimeErrorCode = "CODING_AGENT_BINARY_CORRUPT"
+	AgenticRuntimeErrorCodeCredentialsExpired       AgenticRuntimeErrorCode = "CREDENTIALS_EXPIRED"
+	AgenticRuntimeErrorCodeConfigApplyFailed        AgenticRuntimeErrorCode = "CONFIG_APPLY_FAILED"
+	AgenticRuntimeErrorCodeDcvChannelUnavailable    AgenticRuntimeErrorCode = "DCV_CHANNEL_UNAVAILABLE"
+	AgenticRuntimeErrorCodeWorkspaceNotRunning      AgenticRuntimeErrorCode = "WORKSPACE_NOT_RUNNING"
+	AgenticRuntimeErrorCodeAgentUnreachable         AgenticRuntimeErrorCode = "AGENT_UNREACHABLE"
+)
+
+// Values returns all known values for AgenticRuntimeErrorCode. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgenticRuntimeErrorCode) Values() []AgenticRuntimeErrorCode {
+	return []AgenticRuntimeErrorCode{
+		"BOOT",
+		"INSTALL",
+		"RECONCILE",
+		"SELF_UPDATE",
+		"ROLLBACK",
+		"AGENT_UPDATE_REQUIRED",
+		"CREDENTIAL_REFRESH_FAILING",
+		"PERMISSION_DENIED",
+		"SESSION_CAPACITY_EXHAUSTED",
+		"BOOT_TIMED_OUT",
+		"RECONCILE_TIMED_OUT",
+		"CODING_AGENT_BINARY_MISSING",
+		"CODING_AGENT_BINARY_CORRUPT",
+		"CREDENTIALS_EXPIRED",
+		"CONFIG_APPLY_FAILED",
+		"DCV_CHANNEL_UNAVAILABLE",
+		"WORKSPACE_NOT_RUNNING",
+		"AGENT_UNREACHABLE",
+	}
+}
+
+type AgenticRuntimeStatus string
+
+// Enum values for AgenticRuntimeStatus
+const (
+	AgenticRuntimeStatusAvailable AgenticRuntimeStatus = "AVAILABLE"
+	AgenticRuntimeStatusPending   AgenticRuntimeStatus = "PENDING"
+	AgenticRuntimeStatusImpaired  AgenticRuntimeStatus = "IMPAIRED"
+	AgenticRuntimeStatusError     AgenticRuntimeStatus = "ERROR"
+	AgenticRuntimeStatusUnknown   AgenticRuntimeStatus = "UNKNOWN"
+)
+
+// Values returns all known values for AgenticRuntimeStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgenticRuntimeStatus) Values() []AgenticRuntimeStatus {
+	return []AgenticRuntimeStatus{
+		"AVAILABLE",
+		"PENDING",
+		"IMPAIRED",
+		"ERROR",
+		"UNKNOWN",
+	}
+}
+
+type AgentRuntimeErrorCode string
+
+// Enum values for AgentRuntimeErrorCode
+const (
+	AgentRuntimeErrorCodeNotFound AgentRuntimeErrorCode = "NOT_FOUND"
+)
+
+// Values returns all known values for AgentRuntimeErrorCode. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgentRuntimeErrorCode) Values() []AgentRuntimeErrorCode {
+	return []AgentRuntimeErrorCode{
+		"NOT_FOUND",
 	}
 }
 
@@ -419,6 +784,10 @@ const (
 	ComputeGraphicsG6f2xlarge    Compute = "GRAPHICS_G6F_2XLARGE"
 	ComputeGraphicsG6f4xlarge    Compute = "GRAPHICS_G6F_4XLARGE"
 	ComputeGraphicsGr6f4xlarge   Compute = "GRAPHICS_GR6F_4XLARGE"
+	ComputeGraphicsG72xlarge     Compute = "GRAPHICS_G7_2XLARGE"
+	ComputeGraphicsG74xlarge     Compute = "GRAPHICS_G7_4XLARGE"
+	ComputeGraphicsG78xlarge     Compute = "GRAPHICS_G7_8XLARGE"
+	ComputeGraphicsG712xlarge    Compute = "GRAPHICS_G7_12XLARGE"
 )
 
 // Values returns all known values for Compute. Note that this can be expanded in
@@ -450,6 +819,10 @@ func (Compute) Values() []Compute {
 		"GRAPHICS_G6F_2XLARGE",
 		"GRAPHICS_G6F_4XLARGE",
 		"GRAPHICS_GR6F_4XLARGE",
+		"GRAPHICS_G7_2XLARGE",
+		"GRAPHICS_G7_4XLARGE",
+		"GRAPHICS_G7_8XLARGE",
+		"GRAPHICS_G7_12XLARGE",
 	}
 }
 
@@ -775,6 +1148,44 @@ func (EndpointEncryptionMode) Values() []EndpointEncryptionMode {
 	}
 }
 
+type EnforcedPolicyErrorCode string
+
+// Enum values for EnforcedPolicyErrorCode
+const (
+	EnforcedPolicyErrorCodePolicyApplyFailed EnforcedPolicyErrorCode = "POLICY_APPLY_FAILED"
+)
+
+// Values returns all known values for EnforcedPolicyErrorCode. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EnforcedPolicyErrorCode) Values() []EnforcedPolicyErrorCode {
+	return []EnforcedPolicyErrorCode{
+		"POLICY_APPLY_FAILED",
+	}
+}
+
+type EnforcedPolicySyncStatus string
+
+// Enum values for EnforcedPolicySyncStatus
+const (
+	EnforcedPolicySyncStatusPendingUpdate EnforcedPolicySyncStatus = "PENDING_UPDATE"
+	EnforcedPolicySyncStatusInSync        EnforcedPolicySyncStatus = "IN_SYNC"
+	EnforcedPolicySyncStatusFailed        EnforcedPolicySyncStatus = "FAILED"
+)
+
+// Values returns all known values for EnforcedPolicySyncStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EnforcedPolicySyncStatus) Values() []EnforcedPolicySyncStatus {
+	return []EnforcedPolicySyncStatus{
+		"PENDING_UPDATE",
+		"IN_SYNC",
+		"FAILED",
+	}
+}
+
 type ImageAssociatedResourceType string
 
 // Enum values for ImageAssociatedResourceType
@@ -799,6 +1210,7 @@ const (
 	ImageComputeTypeBase         ImageComputeType = "BASE"
 	ImageComputeTypeGraphicsG4dn ImageComputeType = "GRAPHICS_G4DN"
 	ImageComputeTypeGraphicsG6   ImageComputeType = "GRAPHICS_G6"
+	ImageComputeTypeGraphicsG7   ImageComputeType = "GRAPHICS_G7"
 )
 
 // Values returns all known values for ImageComputeType. Note that this can be
@@ -810,6 +1222,7 @@ func (ImageComputeType) Values() []ImageComputeType {
 		"BASE",
 		"GRAPHICS_G4DN",
 		"GRAPHICS_G6",
+		"GRAPHICS_G7",
 	}
 }
 
@@ -829,6 +1242,25 @@ func (ImageType) Values() []ImageType {
 	return []ImageType{
 		"OWNED",
 		"SHARED",
+	}
+}
+
+type ImageValidationMode string
+
+// Enum values for ImageValidationMode
+const (
+	ImageValidationModeCustomerManaged ImageValidationMode = "CUSTOMER_MANAGED"
+	ImageValidationModeServiceManaged  ImageValidationMode = "SERVICE_MANAGED"
+)
+
+// Values returns all known values for ImageValidationMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ImageValidationMode) Values() []ImageValidationMode {
+	return []ImageValidationMode{
+		"CUSTOMER_MANAGED",
+		"SERVICE_MANAGED",
 	}
 }
 
@@ -868,14 +1300,32 @@ func (LogUploadEnum) Values() []LogUploadEnum {
 	}
 }
 
+type ModelErrorCode string
+
+// Enum values for ModelErrorCode
+const (
+	ModelErrorCodeNotFound ModelErrorCode = "NOT_FOUND"
+)
+
+// Values returns all known values for ModelErrorCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ModelErrorCode) Values() []ModelErrorCode {
+	return []ModelErrorCode{
+		"NOT_FOUND",
+	}
+}
+
 type ModificationResourceEnum string
 
 // Enum values for ModificationResourceEnum
 const (
-	ModificationResourceEnumRootVolume  ModificationResourceEnum = "ROOT_VOLUME"
-	ModificationResourceEnumUserVolume  ModificationResourceEnum = "USER_VOLUME"
-	ModificationResourceEnumComputeType ModificationResourceEnum = "COMPUTE_TYPE"
-	ModificationResourceEnumProtocol    ModificationResourceEnum = "PROTOCOL"
+	ModificationResourceEnumRootVolume           ModificationResourceEnum = "ROOT_VOLUME"
+	ModificationResourceEnumUserVolume           ModificationResourceEnum = "USER_VOLUME"
+	ModificationResourceEnumComputeType          ModificationResourceEnum = "COMPUTE_TYPE"
+	ModificationResourceEnumProtocol             ModificationResourceEnum = "PROTOCOL"
+	ModificationResourceEnumNestedVirtualization ModificationResourceEnum = "NESTED_VIRTUALIZATION"
 )
 
 // Values returns all known values for ModificationResourceEnum. Note that this
@@ -888,6 +1338,7 @@ func (ModificationResourceEnum) Values() []ModificationResourceEnum {
 		"USER_VOLUME",
 		"COMPUTE_TYPE",
 		"PROTOCOL",
+		"NESTED_VIRTUALIZATION",
 	}
 }
 
@@ -930,6 +1381,12 @@ const (
 	OperatingSystemNameWindowsServer2025 OperatingSystemName = "WINDOWS_SERVER_2025"
 	OperatingSystemNameRhel8             OperatingSystemName = "RHEL_8"
 	OperatingSystemNameRocky8            OperatingSystemName = "ROCKY_8"
+	OperatingSystemNameUbuntu2404        OperatingSystemName = "UBUNTU_24_04"
+	OperatingSystemNameRhel9             OperatingSystemName = "RHEL_9"
+	OperatingSystemNameRocky9            OperatingSystemName = "ROCKY_9"
+	OperatingSystemNameUbuntu2604        OperatingSystemName = "UBUNTU_26_04"
+	OperatingSystemNameRhel10            OperatingSystemName = "RHEL_10"
+	OperatingSystemNameRocky10           OperatingSystemName = "ROCKY_10"
 )
 
 // Values returns all known values for OperatingSystemName. Note that this can be
@@ -952,6 +1409,12 @@ func (OperatingSystemName) Values() []OperatingSystemName {
 		"WINDOWS_SERVER_2025",
 		"RHEL_8",
 		"ROCKY_8",
+		"UBUNTU_24_04",
+		"RHEL_9",
+		"ROCKY_9",
+		"UBUNTU_26_04",
+		"RHEL_10",
+		"ROCKY_10",
 	}
 }
 
@@ -1064,6 +1527,25 @@ func (ReconnectEnum) Values() []ReconnectEnum {
 	return []ReconnectEnum{
 		"ENABLED",
 		"DISABLED",
+	}
+}
+
+type ResourceOwnerType string
+
+// Enum values for ResourceOwnerType
+const (
+	ResourceOwnerTypeSelf   ResourceOwnerType = "SELF"
+	ResourceOwnerTypeAmazon ResourceOwnerType = "AMAZON"
+)
+
+// Values returns all known values for ResourceOwnerType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ResourceOwnerType) Values() []ResourceOwnerType {
+	return []ResourceOwnerType{
+		"SELF",
+		"AMAZON",
 	}
 }
 
@@ -1387,6 +1869,25 @@ func (WorkspaceBundleState) Values() []WorkspaceBundleState {
 	}
 }
 
+type WorkspaceCategory string
+
+// Enum values for WorkspaceCategory
+const (
+	WorkspaceCategoryPersonal WorkspaceCategory = "PERSONAL"
+	WorkspaceCategoryAgentic  WorkspaceCategory = "AGENTIC"
+)
+
+// Values returns all known values for WorkspaceCategory. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (WorkspaceCategory) Values() []WorkspaceCategory {
+	return []WorkspaceCategory{
+		"PERSONAL",
+		"AGENTIC",
+	}
+}
+
 type WorkspaceDirectoryState string
 
 // Enum values for WorkspaceDirectoryState
@@ -1432,6 +1933,24 @@ func (WorkspaceDirectoryType) Values() []WorkspaceDirectoryType {
 		"AD_CONNECTOR",
 		"CUSTOMER_MANAGED",
 		"AWS_IAM_IDENTITY_CENTER",
+	}
+}
+
+type WorkspaceEnforcedPolicyErrorCode string
+
+// Enum values for WorkspaceEnforcedPolicyErrorCode
+const (
+	WorkspaceEnforcedPolicyErrorCodeNotFound WorkspaceEnforcedPolicyErrorCode = "NOT_FOUND"
+)
+
+// Values returns all known values for WorkspaceEnforcedPolicyErrorCode. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (WorkspaceEnforcedPolicyErrorCode) Values() []WorkspaceEnforcedPolicyErrorCode {
+	return []WorkspaceEnforcedPolicyErrorCode{
+		"NOT_FOUND",
 	}
 }
 
@@ -1617,6 +2136,29 @@ func (WorkspaceImageState) Values() []WorkspaceImageState {
 		"AVAILABLE",
 		"PENDING",
 		"ERROR",
+	}
+}
+
+type WorkspaceOSUserMode string
+
+// Enum values for WorkspaceOSUserMode
+const (
+	WorkspaceOSUserModeLocalUser   WorkspaceOSUserMode = "LOCAL_USER"
+	WorkspaceOSUserModeDomainJoin  WorkspaceOSUserMode = "DOMAIN_JOIN"
+	WorkspaceOSUserModeEntraJoin   WorkspaceOSUserMode = "ENTRA_JOIN"
+	WorkspaceOSUserModeSelfManaged WorkspaceOSUserMode = "SELF_MANAGED"
+)
+
+// Values returns all known values for WorkspaceOSUserMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (WorkspaceOSUserMode) Values() []WorkspaceOSUserMode {
+	return []WorkspaceOSUserMode{
+		"LOCAL_USER",
+		"DOMAIN_JOIN",
+		"ENTRA_JOIN",
+		"SELF_MANAGED",
 	}
 }
 

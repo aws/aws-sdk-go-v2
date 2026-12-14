@@ -1,0 +1,7 @@
+POST /service/AWS242ServiceCatalogService/operation/UpdateTagOption
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿fActiveõbIdf__Id__eValuei__Value__ÿ

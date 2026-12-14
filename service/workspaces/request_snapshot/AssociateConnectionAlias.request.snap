@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/AssociateConnectionAlias
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿gAliasIdk__AliasId__jResourceIdn__ResourceId__ÿ

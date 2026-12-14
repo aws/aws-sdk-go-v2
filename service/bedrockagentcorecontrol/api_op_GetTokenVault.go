@@ -4,11 +4,10 @@ package bedrockagentcorecontrol
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -36,6 +35,18 @@ type GetTokenVaultInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetTokenVaultInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetTokenVaultRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetTokenVaultInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TokenVaultId != nil {
+		s.WriteString(schemas.GetTokenVaultRequest_tokenVaultId, *v.TokenVaultId)
+	}
+}
+
 type GetTokenVaultOutput struct {
 
 	// The KMS configuration for the token vault.
@@ -59,74 +70,59 @@ type GetTokenVaultOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetTokenVaultOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetTokenVaultResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetTokenVaultOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KmsConfiguration != nil {
+		s.WriteStruct(schemas.GetTokenVaultResponse_kmsConfiguration)
+		v.KmsConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastModifiedDate != nil {
+		s.WriteTime(schemas.GetTokenVaultResponse_lastModifiedDate, *v.LastModifiedDate)
+	}
+	if v.TokenVaultId != nil {
+		s.WriteString(schemas.GetTokenVaultResponse_tokenVaultId, *v.TokenVaultId)
+	}
+}
+func (v *GetTokenVaultOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetTokenVaultResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetTokenVaultResponse_kmsConfiguration:
+			v.KmsConfiguration = &types.KmsConfiguration{}
+			return v.KmsConfiguration.Deserialize(d)
+		case schemas.GetTokenVaultResponse_lastModifiedDate:
+			v.LastModifiedDate = new(time.Time)
+			return d.ReadTime(schemas.GetTokenVaultResponse_lastModifiedDate, v.LastModifiedDate)
+		case schemas.GetTokenVaultResponse_tokenVaultId:
+			v.TokenVaultId = new(string)
+			return d.ReadString(schemas.GetTokenVaultResponse_tokenVaultId, v.TokenVaultId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetTokenVaultMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetTokenVault, schemas.GetTokenVaultRequest, schemas.GetTokenVaultResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetTokenVault{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetTokenVault, schemas.GetTokenVaultRequest, schemas.GetTokenVaultResponse), output: &GetTokenVaultOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetTokenVault{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetTokenVault"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetTokenVault(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -141,22 +137,8 @@ func (c *Client) addOperationGetTokenVaultMiddlewares(stack *middleware.Stack, o
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetTokenVault(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetTokenVault",
-	}
 }

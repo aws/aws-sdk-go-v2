@@ -4,11 +4,10 @@ package customerprofiles
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -61,6 +60,24 @@ type GetObjectTypeAttributeStatisticsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetObjectTypeAttributeStatisticsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetObjectTypeAttributeStatisticsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetObjectTypeAttributeStatisticsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributeName != nil {
+		s.WriteString(schemas.GetObjectTypeAttributeStatisticsRequest_AttributeName, *v.AttributeName)
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.GetObjectTypeAttributeStatisticsRequest_DomainName, *v.DomainName)
+	}
+	if v.ObjectTypeName != nil {
+		s.WriteString(schemas.GetObjectTypeAttributeStatisticsRequest_ObjectTypeName, *v.ObjectTypeName)
+	}
+}
+
 type GetObjectTypeAttributeStatisticsOutput struct {
 
 	// Time when this statistics was calculated.
@@ -79,77 +96,56 @@ type GetObjectTypeAttributeStatisticsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetObjectTypeAttributeStatisticsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetObjectTypeAttributeStatisticsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetObjectTypeAttributeStatisticsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CalculatedAt != nil {
+		s.WriteTime(schemas.GetObjectTypeAttributeStatisticsResponse_CalculatedAt, *v.CalculatedAt)
+	}
+	if v.Statistics != nil {
+		s.WriteStruct(schemas.GetObjectTypeAttributeStatisticsResponse_Statistics)
+		v.Statistics.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetObjectTypeAttributeStatisticsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetObjectTypeAttributeStatisticsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetObjectTypeAttributeStatisticsResponse_CalculatedAt:
+			v.CalculatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetObjectTypeAttributeStatisticsResponse_CalculatedAt, v.CalculatedAt)
+		case schemas.GetObjectTypeAttributeStatisticsResponse_Statistics:
+			v.Statistics = &types.GetObjectTypeAttributeStatisticsStats{}
+			return v.Statistics.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetObjectTypeAttributeStatisticsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetObjectTypeAttributeStatistics, schemas.GetObjectTypeAttributeStatisticsRequest, schemas.GetObjectTypeAttributeStatisticsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetObjectTypeAttributeStatistics{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetObjectTypeAttributeStatistics, schemas.GetObjectTypeAttributeStatisticsRequest, schemas.GetObjectTypeAttributeStatisticsResponse), output: &GetObjectTypeAttributeStatisticsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetObjectTypeAttributeStatistics{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetObjectTypeAttributeStatistics"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetObjectTypeAttributeStatisticsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetObjectTypeAttributeStatistics(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -164,22 +160,8 @@ func (c *Client) addOperationGetObjectTypeAttributeStatisticsMiddlewares(stack *
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetObjectTypeAttributeStatistics(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetObjectTypeAttributeStatistics",
-	}
 }

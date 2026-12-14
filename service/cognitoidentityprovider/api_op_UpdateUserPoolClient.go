@@ -4,11 +4,10 @@ package cognitoidentityprovider
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cognitoidentityprovider/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cognitoidentityprovider/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Given a user pool app client ID, updates the configuration. To avoid setting
@@ -228,6 +227,14 @@ type UpdateUserPoolClientInput struct {
 	//
 	//   - ALLOW_REFRESH_TOKEN_AUTH : Enable authflow to refresh tokens.
 	//
+	//   - ALLOW_TOKEN_EXCHANGE_IMPERSONATION – Use this flow to request
+	//   GetDerivedToken token exchanges without an ActorToken . The issued token
+	//   represents the subject user directly.
+	//
+	//   - ALLOW_TOKEN_EXCHANGE_DELEGATION – Use this flow to request GetDerivedToken
+	//   token exchanges that include an ActorToken . The issued token carries an act
+	//   claim that identifies the intermediary acting on the behalf of the subject.
+	//
 	// In some environments, you will see the values ADMIN_NO_SRP_AUTH ,
 	// CUSTOM_AUTH_FLOW_ONLY , or USER_PASSWORD_AUTH . You can't assign these legacy
 	// ExplicitAuthFlows values to user pool clients at the same time as values that
@@ -273,6 +280,29 @@ type UpdateUserPoolClientInput struct {
 	//
 	// Defaults to LEGACY .
 	PreventUserExistenceErrors types.PreventUserExistenceErrorTypes
+
+	// Specifies whether Amazon Cognito stores and manages this app client's secret in [Amazon Web Services Secrets Manager]
+	// instead of returning the plaintext value. When you set this parameter to true ,
+	// the response returns ClientSecretArn instead of ClientSecret . By default,
+	// Amazon Cognito rotates the secret every 7 days. You can change the rotation
+	// schedule in Secrets Manager.
+	//
+	// Set to true to migrate an existing generated secret into Secrets Manager, or
+	// false to move it back to Amazon Cognito and delete the Secrets Manager secret.
+	// If you omit this parameter, Amazon Cognito doesn't change how it manages the
+	// existing secret. Applies only to app clients that already have a generated
+	// secret.
+	//
+	// When you set it to true , Amazon Cognito starts managing the app client's secret
+	// in Secrets Manager and rotates it right away. If the app client has two secrets,
+	// that first rotation deletes the older one.
+	//
+	// When you set this parameter to false , Amazon Cognito immediately and
+	// permanently deletes the Secrets Manager secret. There's no recovery window.
+	// Applications that read the secret from Secrets Manager can no longer get it.
+	//
+	// [Amazon Web Services Secrets Manager]: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+	PublishSecretsInAWSSecretsManager *bool
 
 	// The list of user attributes that you want your app client to have read access
 	// to. After your user authenticates in your app, their access token authorizes
@@ -353,6 +383,93 @@ type UpdateUserPoolClientInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateUserPoolClientInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateUserPoolClientRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateUserPoolClientInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessTokenValidity != nil {
+		s.WriteInt32(schemas.UpdateUserPoolClientRequest_AccessTokenValidity, *v.AccessTokenValidity)
+	}
+	if v.AllowedOAuthFlows != nil {
+		serializeOAuthFlowsType(s, schemas.UpdateUserPoolClientRequest_AllowedOAuthFlows, v.AllowedOAuthFlows)
+	}
+	if v.AllowedOAuthFlowsUserPoolClient != false {
+		s.WriteBool(schemas.UpdateUserPoolClientRequest_AllowedOAuthFlowsUserPoolClient, v.AllowedOAuthFlowsUserPoolClient)
+	}
+	if v.AllowedOAuthScopes != nil {
+		serializeScopeListType(s, schemas.UpdateUserPoolClientRequest_AllowedOAuthScopes, v.AllowedOAuthScopes)
+	}
+	if v.AnalyticsConfiguration != nil {
+		s.WriteStruct(schemas.UpdateUserPoolClientRequest_AnalyticsConfiguration)
+		v.AnalyticsConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AuthSessionValidity != nil {
+		s.WriteInt32(schemas.UpdateUserPoolClientRequest_AuthSessionValidity, *v.AuthSessionValidity)
+	}
+	if v.CallbackURLs != nil {
+		serializeCallbackURLsListType(s, schemas.UpdateUserPoolClientRequest_CallbackURLs, v.CallbackURLs)
+	}
+	if v.ClientId != nil {
+		s.WriteString(schemas.UpdateUserPoolClientRequest_ClientId, *v.ClientId)
+	}
+	if v.ClientName != nil {
+		s.WriteString(schemas.UpdateUserPoolClientRequest_ClientName, *v.ClientName)
+	}
+	if v.DefaultRedirectURI != nil {
+		s.WriteString(schemas.UpdateUserPoolClientRequest_DefaultRedirectURI, *v.DefaultRedirectURI)
+	}
+	if v.EnablePropagateAdditionalUserContextData != nil {
+		s.WriteBool(schemas.UpdateUserPoolClientRequest_EnablePropagateAdditionalUserContextData, *v.EnablePropagateAdditionalUserContextData)
+	}
+	if v.EnableTokenRevocation != nil {
+		s.WriteBool(schemas.UpdateUserPoolClientRequest_EnableTokenRevocation, *v.EnableTokenRevocation)
+	}
+	if v.ExplicitAuthFlows != nil {
+		serializeExplicitAuthFlowsListType(s, schemas.UpdateUserPoolClientRequest_ExplicitAuthFlows, v.ExplicitAuthFlows)
+	}
+	if v.IdTokenValidity != nil {
+		s.WriteInt32(schemas.UpdateUserPoolClientRequest_IdTokenValidity, *v.IdTokenValidity)
+	}
+	if v.LogoutURLs != nil {
+		serializeLogoutURLsListType(s, schemas.UpdateUserPoolClientRequest_LogoutURLs, v.LogoutURLs)
+	}
+	if v.PreventUserExistenceErrors != "" {
+		s.WriteString(schemas.UpdateUserPoolClientRequest_PreventUserExistenceErrors, string(v.PreventUserExistenceErrors))
+	}
+	if v.PublishSecretsInAWSSecretsManager != nil {
+		s.WriteBool(schemas.UpdateUserPoolClientRequest_PublishSecretsInAWSSecretsManager, *v.PublishSecretsInAWSSecretsManager)
+	}
+	if v.ReadAttributes != nil {
+		serializeClientPermissionListType(s, schemas.UpdateUserPoolClientRequest_ReadAttributes, v.ReadAttributes)
+	}
+	if v.RefreshTokenRotation != nil {
+		s.WriteStruct(schemas.UpdateUserPoolClientRequest_RefreshTokenRotation)
+		v.RefreshTokenRotation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RefreshTokenValidity != 0 {
+		s.WriteInt32(schemas.UpdateUserPoolClientRequest_RefreshTokenValidity, v.RefreshTokenValidity)
+	}
+	if v.SupportedIdentityProviders != nil {
+		serializeSupportedIdentityProvidersListType(s, schemas.UpdateUserPoolClientRequest_SupportedIdentityProviders, v.SupportedIdentityProviders)
+	}
+	if v.TokenValidityUnits != nil {
+		s.WriteStruct(schemas.UpdateUserPoolClientRequest_TokenValidityUnits)
+		v.TokenValidityUnits.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UserPoolId != nil {
+		s.WriteString(schemas.UpdateUserPoolClientRequest_UserPoolId, *v.UserPoolId)
+	}
+	if v.WriteAttributes != nil {
+		serializeClientPermissionListType(s, schemas.UpdateUserPoolClientRequest_WriteAttributes, v.WriteAttributes)
+	}
+}
+
 // Represents the response from the server to the request to update the user pool
 // client.
 type UpdateUserPoolClientOutput struct {
@@ -366,77 +483,50 @@ type UpdateUserPoolClientOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateUserPoolClientOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateUserPoolClientResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateUserPoolClientOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.UserPoolClient != nil {
+		s.WriteStruct(schemas.UpdateUserPoolClientResponse_UserPoolClient)
+		v.UserPoolClient.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateUserPoolClientOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateUserPoolClientResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateUserPoolClientResponse_UserPoolClient:
+			v.UserPoolClient = &types.UserPoolClientType{}
+			return v.UserPoolClient.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateUserPoolClientMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateUserPoolClient, schemas.UpdateUserPoolClientRequest, schemas.UpdateUserPoolClientResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpUpdateUserPoolClient{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateUserPoolClient, schemas.UpdateUserPoolClientRequest, schemas.UpdateUserPoolClientResponse), output: &UpdateUserPoolClientOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpUpdateUserPoolClient{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateUserPoolClient"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateUserPoolClientValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateUserPoolClient(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -451,22 +541,8 @@ func (c *Client) addOperationUpdateUserPoolClientMiddlewares(stack *middleware.S
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateUserPoolClient(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateUserPoolClient",
-	}
 }

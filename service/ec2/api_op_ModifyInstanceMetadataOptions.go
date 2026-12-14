@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modify the instance metadata parameters on a running or stopped instance. When
@@ -104,6 +103,36 @@ type ModifyInstanceMetadataOptionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyInstanceMetadataOptionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyInstanceMetadataOptionsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyInstanceMetadataOptionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyInstanceMetadataOptionsRequest_DryRun, *v.DryRun)
+	}
+	if v.HttpEndpoint != "" {
+		s.WriteString(schemas.ModifyInstanceMetadataOptionsRequest_HttpEndpoint, string(v.HttpEndpoint))
+	}
+	if v.HttpProtocolIpv6 != "" {
+		s.WriteString(schemas.ModifyInstanceMetadataOptionsRequest_HttpProtocolIpv6, string(v.HttpProtocolIpv6))
+	}
+	if v.HttpPutResponseHopLimit != nil {
+		s.WriteInt32(schemas.ModifyInstanceMetadataOptionsRequest_HttpPutResponseHopLimit, *v.HttpPutResponseHopLimit)
+	}
+	if v.HttpTokens != "" {
+		s.WriteString(schemas.ModifyInstanceMetadataOptionsRequest_HttpTokens, string(v.HttpTokens))
+	}
+	if v.InstanceId != nil {
+		s.WriteString(schemas.ModifyInstanceMetadataOptionsRequest_InstanceId, *v.InstanceId)
+	}
+	if v.InstanceMetadataTags != "" {
+		s.WriteString(schemas.ModifyInstanceMetadataOptionsRequest_InstanceMetadataTags, string(v.InstanceMetadataTags))
+	}
+}
+
 type ModifyInstanceMetadataOptionsOutput struct {
 
 	// The ID of the instance.
@@ -118,77 +147,56 @@ type ModifyInstanceMetadataOptionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyInstanceMetadataOptionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyInstanceMetadataOptionsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyInstanceMetadataOptionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InstanceId != nil {
+		s.WriteString(schemas.ModifyInstanceMetadataOptionsResult_InstanceId, *v.InstanceId)
+	}
+	if v.InstanceMetadataOptions != nil {
+		s.WriteStruct(schemas.ModifyInstanceMetadataOptionsResult_InstanceMetadataOptions)
+		v.InstanceMetadataOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ModifyInstanceMetadataOptionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyInstanceMetadataOptionsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyInstanceMetadataOptionsResult_InstanceId:
+			v.InstanceId = new(string)
+			return d.ReadString(schemas.ModifyInstanceMetadataOptionsResult_InstanceId, v.InstanceId)
+		case schemas.ModifyInstanceMetadataOptionsResult_InstanceMetadataOptions:
+			v.InstanceMetadataOptions = &types.InstanceMetadataOptionsResponse{}
+			return v.InstanceMetadataOptions.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyInstanceMetadataOptionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyInstanceMetadataOptions, schemas.ModifyInstanceMetadataOptionsRequest, schemas.ModifyInstanceMetadataOptionsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyInstanceMetadataOptions{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyInstanceMetadataOptions, schemas.ModifyInstanceMetadataOptionsRequest, schemas.ModifyInstanceMetadataOptionsResult), output: &ModifyInstanceMetadataOptionsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyInstanceMetadataOptions{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyInstanceMetadataOptions"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyInstanceMetadataOptionsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyInstanceMetadataOptions(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -203,22 +211,8 @@ func (c *Client) addOperationModifyInstanceMetadataOptionsMiddlewares(stack *mid
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyInstanceMetadataOptions(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyInstanceMetadataOptions",
-	}
 }

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"NetworkScopes":[{"AccessMode":"ACCOUNTS","CreatedAt":946684800,"Name":"__Name__","NetworkScopeArn":"__NetworkScopeArn__","NetworkScopeId":"__NetworkScopeId__","State":"PENDING","StateReason":{"Code":"SCOPE_OWNER_NOT_ORGANIZATION_MEMBER","Message":"__Message__"}},{"AccessMode":"ACCOUNTS","CreatedAt":946684800,"Name":"__Name__","NetworkScopeArn":"__NetworkScopeArn__","NetworkScopeId":"__NetworkScopeId__","State":"PENDING","StateReason":{"Code":"SCOPE_OWNER_NOT_ORGANIZATION_MEMBER","Message":"__Message__"}}],"NextToken":"__NextToken__"}

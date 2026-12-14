@@ -1,0 +1,7 @@
+POST /service/Route53Domains_v20140515/operation/CheckDomainTransferability
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿hAuthCodel__AuthCode__jDomainNamen__DomainName__ÿ

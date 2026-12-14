@@ -1,0 +1,3 @@
+GET /application-dpu-sizes?MaxResults=1&NextToken=__NextToken__
+
+

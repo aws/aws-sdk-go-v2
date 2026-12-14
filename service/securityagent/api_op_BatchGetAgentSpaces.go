@@ -4,11 +4,10 @@ package securityagent
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/securityagent/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/securityagent/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Retrieves information about one or more agent spaces.
@@ -38,6 +37,18 @@ type BatchGetAgentSpacesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchGetAgentSpacesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchGetAgentSpacesInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchGetAgentSpacesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentSpaceIds != nil {
+		serializeAgentSpaceIdList(s, schemas.BatchGetAgentSpacesInput_agentSpaceIds, v.AgentSpaceIds)
+	}
+}
+
 // Output for the BatchGetAgentSpaces operation.
 type BatchGetAgentSpacesOutput struct {
 
@@ -53,77 +64,52 @@ type BatchGetAgentSpacesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchGetAgentSpacesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchGetAgentSpacesOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchGetAgentSpacesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentSpaces != nil {
+		serializeAgentSpaceList(s, schemas.BatchGetAgentSpacesOutput_agentSpaces, v.AgentSpaces)
+	}
+	if v.NotFound != nil {
+		serializeAgentSpaceIdList(s, schemas.BatchGetAgentSpacesOutput_notFound, v.NotFound)
+	}
+}
+func (v *BatchGetAgentSpacesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchGetAgentSpacesOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchGetAgentSpacesOutput_agentSpaces:
+			return deserializeAgentSpaceList(d, schemas.BatchGetAgentSpacesOutput_agentSpaces, &v.AgentSpaces)
+		case schemas.BatchGetAgentSpacesOutput_notFound:
+			return deserializeAgentSpaceIdList(d, schemas.BatchGetAgentSpacesOutput_notFound, &v.NotFound)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationBatchGetAgentSpacesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.BatchGetAgentSpaces, schemas.BatchGetAgentSpacesInput, schemas.BatchGetAgentSpacesOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpBatchGetAgentSpaces{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.BatchGetAgentSpaces, schemas.BatchGetAgentSpacesInput, schemas.BatchGetAgentSpacesOutput), output: &BatchGetAgentSpacesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpBatchGetAgentSpaces{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "BatchGetAgentSpaces"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpBatchGetAgentSpacesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opBatchGetAgentSpaces(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -138,22 +124,8 @@ func (c *Client) addOperationBatchGetAgentSpacesMiddlewares(stack *middleware.St
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opBatchGetAgentSpaces(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "BatchGetAgentSpaces",
-	}
 }

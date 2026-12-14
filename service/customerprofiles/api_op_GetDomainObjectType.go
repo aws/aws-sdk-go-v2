@@ -4,11 +4,10 @@ package customerprofiles
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -43,6 +42,21 @@ type GetDomainObjectTypeInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetDomainObjectTypeInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetDomainObjectTypeRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetDomainObjectTypeInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainName != nil {
+		s.WriteString(schemas.GetDomainObjectTypeRequest_DomainName, *v.DomainName)
+	}
+	if v.ObjectTypeName != nil {
+		s.WriteString(schemas.GetDomainObjectTypeRequest_ObjectTypeName, *v.ObjectTypeName)
+	}
+}
+
 type GetDomainObjectTypeOutput struct {
 
 	// The unique name of the domain object type.
@@ -75,77 +89,82 @@ type GetDomainObjectTypeOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetDomainObjectTypeOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetDomainObjectTypeResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetDomainObjectTypeOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GetDomainObjectTypeResponse_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.GetDomainObjectTypeResponse_Description, *v.Description)
+	}
+	if v.EncryptionKey != nil {
+		s.WriteString(schemas.GetDomainObjectTypeResponse_EncryptionKey, *v.EncryptionKey)
+	}
+	if v.Fields != nil {
+		serializeDomainObjectTypeFields(s, schemas.GetDomainObjectTypeResponse_Fields, v.Fields)
+	}
+	if v.LastUpdatedAt != nil {
+		s.WriteTime(schemas.GetDomainObjectTypeResponse_LastUpdatedAt, *v.LastUpdatedAt)
+	}
+	if v.ObjectTypeName != nil {
+		s.WriteString(schemas.GetDomainObjectTypeResponse_ObjectTypeName, *v.ObjectTypeName)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.GetDomainObjectTypeResponse_Tags, v.Tags)
+	}
+}
+func (v *GetDomainObjectTypeOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetDomainObjectTypeResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetDomainObjectTypeResponse_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetDomainObjectTypeResponse_CreatedAt, v.CreatedAt)
+		case schemas.GetDomainObjectTypeResponse_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.GetDomainObjectTypeResponse_Description, v.Description)
+		case schemas.GetDomainObjectTypeResponse_EncryptionKey:
+			v.EncryptionKey = new(string)
+			return d.ReadString(schemas.GetDomainObjectTypeResponse_EncryptionKey, v.EncryptionKey)
+		case schemas.GetDomainObjectTypeResponse_Fields:
+			return deserializeDomainObjectTypeFields(d, schemas.GetDomainObjectTypeResponse_Fields, &v.Fields)
+		case schemas.GetDomainObjectTypeResponse_LastUpdatedAt:
+			v.LastUpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetDomainObjectTypeResponse_LastUpdatedAt, v.LastUpdatedAt)
+		case schemas.GetDomainObjectTypeResponse_ObjectTypeName:
+			v.ObjectTypeName = new(string)
+			return d.ReadString(schemas.GetDomainObjectTypeResponse_ObjectTypeName, v.ObjectTypeName)
+		case schemas.GetDomainObjectTypeResponse_Tags:
+			return deserializeTagMap(d, schemas.GetDomainObjectTypeResponse_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetDomainObjectTypeMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetDomainObjectType, schemas.GetDomainObjectTypeRequest, schemas.GetDomainObjectTypeResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetDomainObjectType{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetDomainObjectType, schemas.GetDomainObjectTypeRequest, schemas.GetDomainObjectTypeResponse), output: &GetDomainObjectTypeOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetDomainObjectType{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetDomainObjectType"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetDomainObjectTypeValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetDomainObjectType(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -160,22 +179,8 @@ func (c *Client) addOperationGetDomainObjectTypeMiddlewares(stack *middleware.St
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetDomainObjectType(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetDomainObjectType",
-	}
 }

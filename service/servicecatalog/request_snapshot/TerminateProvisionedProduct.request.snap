@@ -1,0 +1,7 @@
+POST /service/AWS242ServiceCatalogService/operation/TerminateProvisionedProduct
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nAcceptLanguager__AcceptLanguage__lIgnoreErrorsõtProvisionedProductIdx__ProvisionedProductId__vProvisionedProductNamex__ProvisionedProductName__wRetainPhysicalResourcesõnTerminateTokenr__TerminateToken__ÿ

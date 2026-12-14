@@ -4,11 +4,10 @@ package customerprofiles
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Fetch the possible attribute values given the attribute name.
@@ -42,6 +41,21 @@ type ListProfileAttributeValuesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListProfileAttributeValuesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProfileAttributeValuesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListProfileAttributeValuesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributeName != nil {
+		s.WriteString(schemas.ProfileAttributeValuesRequest_AttributeName, *v.AttributeName)
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.ProfileAttributeValuesRequest_DomainName, *v.DomainName)
+	}
+}
+
 type ListProfileAttributeValuesOutput struct {
 
 	// The attribute name.
@@ -62,77 +76,64 @@ type ListProfileAttributeValuesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListProfileAttributeValuesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProfileAttributeValuesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListProfileAttributeValuesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributeName != nil {
+		s.WriteString(schemas.ProfileAttributeValuesResponse_AttributeName, *v.AttributeName)
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.ProfileAttributeValuesResponse_DomainName, *v.DomainName)
+	}
+	if v.Items != nil {
+		serializeAttributeValueItemList(s, schemas.ProfileAttributeValuesResponse_Items, v.Items)
+	}
+	if v.StatusCode != 0 {
+		s.WriteInt32(schemas.ProfileAttributeValuesResponse_StatusCode, v.StatusCode)
+	}
+}
+func (v *ListProfileAttributeValuesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProfileAttributeValuesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProfileAttributeValuesResponse_AttributeName:
+			v.AttributeName = new(string)
+			return d.ReadString(schemas.ProfileAttributeValuesResponse_AttributeName, v.AttributeName)
+		case schemas.ProfileAttributeValuesResponse_DomainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.ProfileAttributeValuesResponse_DomainName, v.DomainName)
+		case schemas.ProfileAttributeValuesResponse_Items:
+			return deserializeAttributeValueItemList(d, schemas.ProfileAttributeValuesResponse_Items, &v.Items)
+		case schemas.ProfileAttributeValuesResponse_StatusCode:
+			return d.ReadInt32(schemas.ProfileAttributeValuesResponse_StatusCode, &v.StatusCode)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListProfileAttributeValuesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListProfileAttributeValues, schemas.ProfileAttributeValuesRequest, schemas.ProfileAttributeValuesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpListProfileAttributeValues{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListProfileAttributeValues, schemas.ProfileAttributeValuesRequest, schemas.ProfileAttributeValuesResponse), output: &ListProfileAttributeValuesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpListProfileAttributeValues{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListProfileAttributeValues"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpListProfileAttributeValuesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListProfileAttributeValues(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -147,22 +148,8 @@ func (c *Client) addOperationListProfileAttributeValuesMiddlewares(stack *middle
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opListProfileAttributeValues(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListProfileAttributeValues",
-	}
 }

@@ -4,10 +4,9 @@ package redshift
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/redshift/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Deletes a partner integration from a cluster. Data can still flow to the
@@ -52,6 +51,46 @@ type DeletePartnerInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeletePartnerInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PartnerIntegrationInputMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeletePartnerInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.PartnerIntegrationInputMessage_AccountId, *v.AccountId)
+	}
+	if v.ClusterIdentifier != nil {
+		s.WriteString(schemas.PartnerIntegrationInputMessage_ClusterIdentifier, *v.ClusterIdentifier)
+	}
+	if v.DatabaseName != nil {
+		s.WriteString(schemas.PartnerIntegrationInputMessage_DatabaseName, *v.DatabaseName)
+	}
+	if v.PartnerName != nil {
+		s.WriteString(schemas.PartnerIntegrationInputMessage_PartnerName, *v.PartnerName)
+	}
+}
+func (v *DeletePartnerInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PartnerIntegrationInputMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PartnerIntegrationInputMessage_AccountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.PartnerIntegrationInputMessage_AccountId, v.AccountId)
+		case schemas.PartnerIntegrationInputMessage_ClusterIdentifier:
+			v.ClusterIdentifier = new(string)
+			return d.ReadString(schemas.PartnerIntegrationInputMessage_ClusterIdentifier, v.ClusterIdentifier)
+		case schemas.PartnerIntegrationInputMessage_DatabaseName:
+			v.DatabaseName = new(string)
+			return d.ReadString(schemas.PartnerIntegrationInputMessage_DatabaseName, v.DatabaseName)
+		case schemas.PartnerIntegrationInputMessage_PartnerName:
+			v.PartnerName = new(string)
+			return d.ReadString(schemas.PartnerIntegrationInputMessage_PartnerName, v.PartnerName)
+		}
+		return nil
+	})
+}
+
 type DeletePartnerOutput struct {
 
 	// The name of the database that receives data from the partner.
@@ -66,77 +105,54 @@ type DeletePartnerOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeletePartnerOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PartnerIntegrationOutputMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeletePartnerOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DatabaseName != nil {
+		s.WriteString(schemas.PartnerIntegrationOutputMessage_DatabaseName, *v.DatabaseName)
+	}
+	if v.PartnerName != nil {
+		s.WriteString(schemas.PartnerIntegrationOutputMessage_PartnerName, *v.PartnerName)
+	}
+}
+func (v *DeletePartnerOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PartnerIntegrationOutputMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PartnerIntegrationOutputMessage_DatabaseName:
+			v.DatabaseName = new(string)
+			return d.ReadString(schemas.PartnerIntegrationOutputMessage_DatabaseName, v.DatabaseName)
+		case schemas.PartnerIntegrationOutputMessage_PartnerName:
+			v.PartnerName = new(string)
+			return d.ReadString(schemas.PartnerIntegrationOutputMessage_PartnerName, v.PartnerName)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeletePartnerMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeletePartner, schemas.PartnerIntegrationInputMessage, schemas.PartnerIntegrationOutputMessage)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDeletePartner{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeletePartner, schemas.PartnerIntegrationInputMessage, schemas.PartnerIntegrationOutputMessage), output: &DeletePartnerOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDeletePartner{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DeletePartner"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDeletePartnerValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDeletePartner(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -151,22 +167,8 @@ func (c *Client) addOperationDeletePartnerMiddlewares(stack *middleware.Stack, o
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDeletePartner(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DeletePartner",
-	}
 }

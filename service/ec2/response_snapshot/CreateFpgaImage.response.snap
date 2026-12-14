@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateFpgaImageResponse><fpgaImageGlobalId>__FpgaImageGlobalId__</fpgaImageGlobalId><fpgaImageId>__FpgaImageId__</fpgaImageId></CreateFpgaImageResponse>

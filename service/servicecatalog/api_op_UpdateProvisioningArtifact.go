@@ -4,11 +4,10 @@ package servicecatalog
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/servicecatalog/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/servicecatalog/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Updates the specified provisioning artifact (also known as a version) for the
@@ -76,6 +75,36 @@ type UpdateProvisioningArtifactInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateProvisioningArtifactInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateProvisioningArtifactInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateProvisioningArtifactInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceptLanguage != nil {
+		s.WriteString(schemas.UpdateProvisioningArtifactInput_AcceptLanguage, *v.AcceptLanguage)
+	}
+	if v.Active != nil {
+		s.WriteBool(schemas.UpdateProvisioningArtifactInput_Active, *v.Active)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.UpdateProvisioningArtifactInput_Description, *v.Description)
+	}
+	if v.Guidance != "" {
+		s.WriteString(schemas.UpdateProvisioningArtifactInput_Guidance, string(v.Guidance))
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.UpdateProvisioningArtifactInput_Name, *v.Name)
+	}
+	if v.ProductId != nil {
+		s.WriteString(schemas.UpdateProvisioningArtifactInput_ProductId, *v.ProductId)
+	}
+	if v.ProvisioningArtifactId != nil {
+		s.WriteString(schemas.UpdateProvisioningArtifactInput_ProvisioningArtifactId, *v.ProvisioningArtifactId)
+	}
+}
+
 type UpdateProvisioningArtifactOutput struct {
 
 	// The URL of the CloudFormation template in Amazon S3 or GitHub in JSON format.
@@ -93,77 +122,68 @@ type UpdateProvisioningArtifactOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateProvisioningArtifactOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateProvisioningArtifactOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateProvisioningArtifactOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Info != nil {
+		serializeProvisioningArtifactInfo(s, schemas.UpdateProvisioningArtifactOutput_Info, v.Info)
+	}
+	if v.ProvisioningArtifactDetail != nil {
+		s.WriteStruct(schemas.UpdateProvisioningArtifactOutput_ProvisioningArtifactDetail)
+		v.ProvisioningArtifactDetail.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.UpdateProvisioningArtifactOutput_Status, string(v.Status))
+	}
+}
+func (v *UpdateProvisioningArtifactOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateProvisioningArtifactOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateProvisioningArtifactOutput_Info:
+			return deserializeProvisioningArtifactInfo(d, schemas.UpdateProvisioningArtifactOutput_Info, &v.Info)
+		case schemas.UpdateProvisioningArtifactOutput_ProvisioningArtifactDetail:
+			v.ProvisioningArtifactDetail = &types.ProvisioningArtifactDetail{}
+			return v.ProvisioningArtifactDetail.Deserialize(d)
+		case schemas.UpdateProvisioningArtifactOutput_Status:
+			var ev string
+			if err := d.ReadString(schemas.UpdateProvisioningArtifactOutput_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.Status(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateProvisioningArtifactMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateProvisioningArtifact, schemas.UpdateProvisioningArtifactInput, schemas.UpdateProvisioningArtifactOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpUpdateProvisioningArtifact{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateProvisioningArtifact, schemas.UpdateProvisioningArtifactInput, schemas.UpdateProvisioningArtifactOutput), output: &UpdateProvisioningArtifactOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpUpdateProvisioningArtifact{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateProvisioningArtifact"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateProvisioningArtifactValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateProvisioningArtifact(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -178,22 +198,8 @@ func (c *Client) addOperationUpdateProvisioningArtifactMiddlewares(stack *middle
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateProvisioningArtifact(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateProvisioningArtifact",
-	}
 }

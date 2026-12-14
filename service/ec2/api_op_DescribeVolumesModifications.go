@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Describes the most recent volume modification request for the specified EBS
@@ -50,7 +50,7 @@ type DescribeVolumesModificationsInput struct {
 	//   - original-size - The original size of the volume, in GiB.
 	//
 	//   - original-volume-type - The original volume type of the volume (standard |
-	//   io1 | io2 | gp2 | sc1 | st1).
+	//   io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).
 	//
 	//   - originalMultiAttachEnabled - Indicates whether Multi-Attach support was
 	//   enabled (true | false).
@@ -62,13 +62,18 @@ type DescribeVolumesModificationsInput struct {
 	//   - target-size - The target size of the volume, in GiB.
 	//
 	//   - target-volume-type - The target volume type of the volume (standard | io1 |
-	//   io2 | gp2 | sc1 | st1).
+	//   io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).
 	//
 	//   - targetMultiAttachEnabled - Indicates whether Multi-Attach support is to be
 	//   enabled (true | false).
 	//
 	//   - volume-id - The ID of the volume.
 	Filters []types.Filter
+
+	// Indicates whether to include managed resources in the output. If this parameter
+	// is set to true , the output includes resources that are managed by Amazon Web
+	// Services services, even if managed resource visibility is set to hidden.
+	IncludeManagedResources *bool
 
 	// The maximum number of results (up to a limit of 500) to be returned in a
 	// paginated request. For more information, see [Pagination].
@@ -86,6 +91,33 @@ type DescribeVolumesModificationsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeVolumesModificationsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeVolumesModificationsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeVolumesModificationsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeVolumesModificationsRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeVolumesModificationsRequest_Filters, v.Filters)
+	}
+	if v.IncludeManagedResources != nil {
+		s.WriteBool(schemas.DescribeVolumesModificationsRequest_IncludeManagedResources, *v.IncludeManagedResources)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeVolumesModificationsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeVolumesModificationsRequest_NextToken, *v.NextToken)
+	}
+	if v.VolumeIds != nil {
+		serializeVolumeIdStringList(s, schemas.DescribeVolumesModificationsRequest_VolumeIds, v.VolumeIds)
+	}
+}
+
 type DescribeVolumesModificationsOutput struct {
 
 	// The token to include in another request to get the next page of items. This
@@ -101,74 +133,50 @@ type DescribeVolumesModificationsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeVolumesModificationsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeVolumesModificationsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeVolumesModificationsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeVolumesModificationsResult_NextToken, *v.NextToken)
+	}
+	if v.VolumesModifications != nil {
+		serializeVolumeModificationList(s, schemas.DescribeVolumesModificationsResult_VolumesModifications, v.VolumesModifications)
+	}
+}
+func (v *DescribeVolumesModificationsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeVolumesModificationsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeVolumesModificationsResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeVolumesModificationsResult_NextToken, v.NextToken)
+		case schemas.DescribeVolumesModificationsResult_VolumesModifications:
+			return deserializeVolumeModificationList(d, schemas.DescribeVolumesModificationsResult_VolumesModifications, &v.VolumesModifications)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeVolumesModificationsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeVolumesModifications, schemas.DescribeVolumesModificationsRequest, schemas.DescribeVolumesModificationsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeVolumesModifications{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeVolumesModifications, schemas.DescribeVolumesModificationsRequest, schemas.DescribeVolumesModificationsResult), output: &DescribeVolumesModificationsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeVolumesModifications{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeVolumesModifications"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeVolumesModifications(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -181,12 +189,6 @@ func (c *Client) addOperationDescribeVolumesModificationsMiddlewares(stack *midd
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -293,11 +295,3 @@ type DescribeVolumesModificationsAPIClient interface {
 }
 
 var _ DescribeVolumesModificationsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeVolumesModifications(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeVolumesModifications",
-	}
-}

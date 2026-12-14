@@ -74,6 +74,18 @@ func TestCheckSnapshot_AddProfileKey(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_AssociateStreamForSegments(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateStreamForSegments(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AssociateStreamForSegments")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_BatchGetCalculatedAttributeForProfile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.BatchGetCalculatedAttributeForProfile(context.Background(), nil, func(o *Options) {
@@ -86,11 +98,35 @@ func TestCheckSnapshot_BatchGetCalculatedAttributeForProfile(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_BatchGetIntentForProfile(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetIntentForProfile(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetIntentForProfile")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_BatchGetProfile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.BatchGetProfile(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "BatchGetProfile")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_BatchPutProfileObject(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchPutProfileObject(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchPutProfileObject")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -127,6 +163,18 @@ func TestCheckSnapshot_CreateDomainLayout(t *testing.T) {
 	_, err := svc.CreateDomainLayout(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "CreateDomainLayout")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateDomainReplicaDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateDomainReplicaDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateDomainReplicaDefinition")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -350,6 +398,18 @@ func TestCheckSnapshot_DeleteIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteIntentDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteIntentDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteIntentDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteProfile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteProfile(context.Background(), nil, func(o *Options) {
@@ -446,6 +506,18 @@ func TestCheckSnapshot_DeleteSegmentDefinition(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteSegmentSubscription(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteSegmentSubscription(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteSegmentSubscription")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteWorkflow(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteWorkflow(context.Background(), nil, func(o *Options) {
@@ -463,6 +535,18 @@ func TestCheckSnapshot_DetectProfileObjectType(t *testing.T) {
 	_, err := svc.DetectProfileObjectType(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DetectProfileObjectType")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DisassociateStreamForSegments(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateStreamForSegments(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DisassociateStreamForSegments")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -542,6 +626,18 @@ func TestCheckSnapshot_GetDomainObjectType(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetDomainReplicaDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDomainReplicaDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetDomainReplicaDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetEventStream(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetEventStream(context.Background(), nil, func(o *Options) {
@@ -583,6 +679,18 @@ func TestCheckSnapshot_GetIntegration(t *testing.T) {
 	_, err := svc.GetIntegration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetIntegration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetIntentDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetIntentDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetIntentDefinition")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -746,11 +854,35 @@ func TestCheckSnapshot_GetSegmentSnapshot(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetSegmentSubscription(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSegmentSubscription(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetSegmentSubscription")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetSimilarProfiles(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetSimilarProfiles(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetSimilarProfiles")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetStreamForSegments(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetStreamForSegments(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetStreamForSegments")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -866,6 +998,18 @@ func TestCheckSnapshot_ListDomainObjectTypes(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListDomainReplicaDefinitions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListDomainReplicaDefinitions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListDomainReplicaDefinitions")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListDomains(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListDomains(context.Background(), nil, func(o *Options) {
@@ -919,6 +1063,18 @@ func TestCheckSnapshot_ListIntegrations(t *testing.T) {
 	_, err := svc.ListIntegrations(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListIntegrations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListIntentTypes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListIntentTypes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListIntentTypes")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1082,6 +1238,18 @@ func TestCheckSnapshot_ListSegmentDefinitions(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListSegmentSubscriptionEvents(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListSegmentSubscriptionEvents(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListSegmentSubscriptionEvents")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListTagsForResource(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListTagsForResource(context.Background(), nil, func(o *Options) {
@@ -1154,6 +1322,18 @@ func TestCheckSnapshot_PutIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_PutIntentDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutIntentDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutIntentDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_PutProfileObject(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutProfileObject(context.Background(), nil, func(o *Options) {
@@ -1178,11 +1358,35 @@ func TestCheckSnapshot_PutProfileObjectType(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_PutSegmentSubscription(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutSegmentSubscription(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutSegmentSubscription")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_SearchProfiles(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.SearchProfiles(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "SearchProfiles")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_SearchRecommendations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SearchRecommendations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "SearchRecommendations")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1298,6 +1502,18 @@ func TestCheckSnapshot_UpdateDomainLayout(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateDomainReplicaDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateDomainReplicaDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateDomainReplicaDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateEventTrigger(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateEventTrigger(context.Background(), nil, func(o *Options) {
@@ -1345,6 +1561,18 @@ func TestUpdateSnapshot_AddProfileKey(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_AssociateStreamForSegments(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateStreamForSegments(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AssociateStreamForSegments")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_BatchGetCalculatedAttributeForProfile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.BatchGetCalculatedAttributeForProfile(context.Background(), nil, func(o *Options) {
@@ -1357,11 +1585,35 @@ func TestUpdateSnapshot_BatchGetCalculatedAttributeForProfile(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_BatchGetIntentForProfile(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetIntentForProfile(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetIntentForProfile")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_BatchGetProfile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.BatchGetProfile(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "BatchGetProfile")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_BatchPutProfileObject(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchPutProfileObject(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchPutProfileObject")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1398,6 +1650,18 @@ func TestUpdateSnapshot_CreateDomainLayout(t *testing.T) {
 	_, err := svc.CreateDomainLayout(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreateDomainLayout")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateDomainReplicaDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateDomainReplicaDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateDomainReplicaDefinition")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1621,6 +1885,18 @@ func TestUpdateSnapshot_DeleteIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteIntentDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteIntentDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteIntentDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteProfile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteProfile(context.Background(), nil, func(o *Options) {
@@ -1717,6 +1993,18 @@ func TestUpdateSnapshot_DeleteSegmentDefinition(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteSegmentSubscription(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteSegmentSubscription(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteSegmentSubscription")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteWorkflow(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteWorkflow(context.Background(), nil, func(o *Options) {
@@ -1734,6 +2022,18 @@ func TestUpdateSnapshot_DetectProfileObjectType(t *testing.T) {
 	_, err := svc.DetectProfileObjectType(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DetectProfileObjectType")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DisassociateStreamForSegments(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateStreamForSegments(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DisassociateStreamForSegments")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1813,6 +2113,18 @@ func TestUpdateSnapshot_GetDomainObjectType(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetDomainReplicaDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDomainReplicaDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetDomainReplicaDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetEventStream(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetEventStream(context.Background(), nil, func(o *Options) {
@@ -1854,6 +2166,18 @@ func TestUpdateSnapshot_GetIntegration(t *testing.T) {
 	_, err := svc.GetIntegration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetIntegration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetIntentDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetIntentDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetIntentDefinition")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2017,11 +2341,35 @@ func TestUpdateSnapshot_GetSegmentSnapshot(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetSegmentSubscription(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSegmentSubscription(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetSegmentSubscription")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetSimilarProfiles(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetSimilarProfiles(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetSimilarProfiles")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetStreamForSegments(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetStreamForSegments(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetStreamForSegments")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2137,6 +2485,18 @@ func TestUpdateSnapshot_ListDomainObjectTypes(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListDomainReplicaDefinitions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListDomainReplicaDefinitions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListDomainReplicaDefinitions")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListDomains(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListDomains(context.Background(), nil, func(o *Options) {
@@ -2190,6 +2550,18 @@ func TestUpdateSnapshot_ListIntegrations(t *testing.T) {
 	_, err := svc.ListIntegrations(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListIntegrations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListIntentTypes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListIntentTypes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListIntentTypes")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2353,6 +2725,18 @@ func TestUpdateSnapshot_ListSegmentDefinitions(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListSegmentSubscriptionEvents(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListSegmentSubscriptionEvents(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListSegmentSubscriptionEvents")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListTagsForResource(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListTagsForResource(context.Background(), nil, func(o *Options) {
@@ -2425,6 +2809,18 @@ func TestUpdateSnapshot_PutIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_PutIntentDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutIntentDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutIntentDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_PutProfileObject(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutProfileObject(context.Background(), nil, func(o *Options) {
@@ -2449,11 +2845,35 @@ func TestUpdateSnapshot_PutProfileObjectType(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_PutSegmentSubscription(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutSegmentSubscription(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutSegmentSubscription")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_SearchProfiles(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.SearchProfiles(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "SearchProfiles")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_SearchRecommendations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SearchRecommendations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "SearchRecommendations")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2562,6 +2982,18 @@ func TestUpdateSnapshot_UpdateDomainLayout(t *testing.T) {
 	_, err := svc.UpdateDomainLayout(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateDomainLayout")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateDomainReplicaDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateDomainReplicaDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateDomainReplicaDefinition")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

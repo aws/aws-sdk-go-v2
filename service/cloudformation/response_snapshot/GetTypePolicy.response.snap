@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetTypePolicyResponse><GetTypePolicyResult><OrganizationId>__OrganizationId__</OrganizationId><OwnerAccountId>__OwnerAccountId__</OwnerAccountId><PolicyDocument>__PolicyDocument__</PolicyDocument><UpdatedAt>2000-01-01T00:00:00Z</UpdatedAt></GetTypePolicyResult></GetTypePolicyResponse>

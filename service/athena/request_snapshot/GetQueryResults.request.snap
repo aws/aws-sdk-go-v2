@@ -1,0 +1,3 @@
+GET /query-executions/__QueryExecutionId__/results?MaxResults=1&NextToken=__NextToken__&QueryResultType=DATA_MANIFEST
+
+

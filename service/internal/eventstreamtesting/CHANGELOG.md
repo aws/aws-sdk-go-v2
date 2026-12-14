@@ -1,3 +1,238 @@
+# v1.7.30 (2026-12-10)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.29 (2026-12-09)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.28 (2026-12-08)
+
+* **Dependency Update**: Update to smithy-go v1.29.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.27 (2026-12-07)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.26 (2026-12-01.2)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.25 (2026-12-01)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.24 (2026-11-27)
+
+* **Dependency Update**: Update smithy-go to v1.28.11
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.23 (2026-11-25)
+
+* **Dependency Update**: Update to smithy-go v1.28.10.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.22 (2026-11-19)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.21 (2026-11-18)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.20 (2026-11-16)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.19 (2026-11-10)
+
+* **Dependency Update**: Update to smithy-go v1.28.9.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.18 (2026-11-09)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.17 (2026-11-06)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.16 (2026-11-05)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.15 (2026-11-04)
+
+* **Dependency Update**: Update to smithy-go v1.28.8.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.14 (2026-10-30)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.13 (2026-10-27)
+
+* **Dependency Update**: Update to smithy-go v1.28.7.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.12 (2026-10-26)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.11 (2026-10-22)
+
+* **Bug Fix**: Update smithy-go to v1.28.6
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.10 (2026-10-21)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.9 (2026-10-09.2)
+
+* **Dependency Update**: Update to smithy-go v1.28.5.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.8 (2026-10-08)
+
+* **Dependency Update**: Update to smithy-go v1.28.4.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.7 (2026-10-06)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.6 (2026-09-24)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.5 (2026-09-14)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.4 (2026-09-09)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.3 (2026-09-04)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.2 (2026-08-31.2)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.1 (2026-08-28)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.0 (2026-08-27)
+
+* **Feature**: Support connection read timeouts in the SDK. This is currently available on an opt-in basis by setting env `AWS_ENABLE_DEFAULT_SOCKET_TIMEOUT_2026=true`.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.66 (2026-08-26)
+
+* **Dependency Update**: Update to smithy-go v1.28.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.65 (2026-08-25)
+
+* **Dependency Update**: Update to smithy-go v1.27.10.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.64 (2026-08-20)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.63 (2026-08-14)
+
+* **Dependency Update**: Update to smithy-go v1.27.8.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.62 (2026-08-10)
+
+* **Dependency Update**: Update to smithy-go v1.27.7.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.61 (2026-08-05)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.60 (2026-07-31.2)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+* **Dependency Update**: Upgrade to smithy-go v1.27.6 to fix various serde issues in HTTP binding services.
+
+# v1.6.59 (2026-07-29)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.58 (2026-07-28)
+
+* **Dependency Update**: Update to smithy-go v1.27.5.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.57 (2026-07-21)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.56 (2026-07-13)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.55 (2026-07-08.2)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.54 (2026-07-06)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.53 (2026-07-01)
+
+* **Bug Fix**: Bump smithy-go to 1.27.3, fix JSON encorder for document.Number, endpoint host label format validation and CBOR union serialization on new serde
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.52 (2026-06-29)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.51 (2026-06-10)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.50 (2026-06-08)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.49 (2026-06-04)
+
+* **Dependency Update**: Update to smithy-go v1.27.1 to fix several union-related deserialization bugs in schema-serde-enabled services.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.48 (2026-06-03)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.47 (2026-06-02)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.46 (2026-05-29)
+
+* **Dependency Update**: Update to smithy-go v1.26.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.45 (2026-05-28)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.6.44 (2026-05-22)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.6.43 (2026-04-29)
 
 * **Dependency Update**: Update to smithy-go v1.25.1.

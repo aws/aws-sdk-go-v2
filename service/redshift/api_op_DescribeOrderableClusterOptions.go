@@ -5,10 +5,10 @@ package redshift
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/redshift/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/redshift/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns a list of orderable cluster options. Before you create a new cluster
@@ -70,6 +70,27 @@ type DescribeOrderableClusterOptionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeOrderableClusterOptionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeOrderableClusterOptionsMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeOrderableClusterOptionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClusterVersion != nil {
+		s.WriteString(schemas.DescribeOrderableClusterOptionsMessage_ClusterVersion, *v.ClusterVersion)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.DescribeOrderableClusterOptionsMessage_Marker, *v.Marker)
+	}
+	if v.MaxRecords != nil {
+		s.WriteInt32(schemas.DescribeOrderableClusterOptionsMessage_MaxRecords, *v.MaxRecords)
+	}
+	if v.NodeType != nil {
+		s.WriteString(schemas.DescribeOrderableClusterOptionsMessage_NodeType, *v.NodeType)
+	}
+}
+
 // Contains the output from the DescribeOrderableClusterOptions action.
 type DescribeOrderableClusterOptionsOutput struct {
 
@@ -90,74 +111,50 @@ type DescribeOrderableClusterOptionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeOrderableClusterOptionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OrderableClusterOptionsMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeOrderableClusterOptionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.OrderableClusterOptionsMessage_Marker, *v.Marker)
+	}
+	if v.OrderableClusterOptions != nil {
+		serializeOrderableClusterOptionsList(s, schemas.OrderableClusterOptionsMessage_OrderableClusterOptions, v.OrderableClusterOptions)
+	}
+}
+func (v *DescribeOrderableClusterOptionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OrderableClusterOptionsMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OrderableClusterOptionsMessage_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.OrderableClusterOptionsMessage_Marker, v.Marker)
+		case schemas.OrderableClusterOptionsMessage_OrderableClusterOptions:
+			return deserializeOrderableClusterOptionsList(d, schemas.OrderableClusterOptionsMessage_OrderableClusterOptions, &v.OrderableClusterOptions)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeOrderableClusterOptionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeOrderableClusterOptions, schemas.DescribeOrderableClusterOptionsMessage, schemas.OrderableClusterOptionsMessage)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeOrderableClusterOptions{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeOrderableClusterOptions, schemas.DescribeOrderableClusterOptionsMessage, schemas.OrderableClusterOptionsMessage), output: &DescribeOrderableClusterOptionsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeOrderableClusterOptions{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeOrderableClusterOptions"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeOrderableClusterOptions(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -170,12 +167,6 @@ func (c *Client) addOperationDescribeOrderableClusterOptionsMiddlewares(stack *m
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -286,11 +277,3 @@ type DescribeOrderableClusterOptionsAPIClient interface {
 }
 
 var _ DescribeOrderableClusterOptionsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeOrderableClusterOptions(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeOrderableClusterOptions",
-	}
-}

@@ -5,10 +5,10 @@ package elasticache
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elasticache/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elasticache/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns a list of the available cache engines and their versions.
@@ -75,6 +75,33 @@ type DescribeCacheEngineVersionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeCacheEngineVersionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeCacheEngineVersionsMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeCacheEngineVersionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CacheParameterGroupFamily != nil {
+		s.WriteString(schemas.DescribeCacheEngineVersionsMessage_CacheParameterGroupFamily, *v.CacheParameterGroupFamily)
+	}
+	if v.DefaultOnly != nil {
+		s.WriteBool(schemas.DescribeCacheEngineVersionsMessage_DefaultOnly, *v.DefaultOnly)
+	}
+	if v.Engine != nil {
+		s.WriteString(schemas.DescribeCacheEngineVersionsMessage_Engine, *v.Engine)
+	}
+	if v.EngineVersion != nil {
+		s.WriteString(schemas.DescribeCacheEngineVersionsMessage_EngineVersion, *v.EngineVersion)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.DescribeCacheEngineVersionsMessage_Marker, *v.Marker)
+	}
+	if v.MaxRecords != nil {
+		s.WriteInt32(schemas.DescribeCacheEngineVersionsMessage_MaxRecords, *v.MaxRecords)
+	}
+}
+
 // Represents the output of a DescribeCacheEngineVersions operation.
 type DescribeCacheEngineVersionsOutput struct {
 
@@ -91,74 +118,50 @@ type DescribeCacheEngineVersionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeCacheEngineVersionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CacheEngineVersionMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeCacheEngineVersionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CacheEngineVersions != nil {
+		serializeCacheEngineVersionList(s, schemas.CacheEngineVersionMessage_CacheEngineVersions, v.CacheEngineVersions)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.CacheEngineVersionMessage_Marker, *v.Marker)
+	}
+}
+func (v *DescribeCacheEngineVersionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CacheEngineVersionMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CacheEngineVersionMessage_CacheEngineVersions:
+			return deserializeCacheEngineVersionList(d, schemas.CacheEngineVersionMessage_CacheEngineVersions, &v.CacheEngineVersions)
+		case schemas.CacheEngineVersionMessage_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.CacheEngineVersionMessage_Marker, v.Marker)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeCacheEngineVersionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeCacheEngineVersions, schemas.DescribeCacheEngineVersionsMessage, schemas.CacheEngineVersionMessage)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeCacheEngineVersions{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeCacheEngineVersions, schemas.DescribeCacheEngineVersionsMessage, schemas.CacheEngineVersionMessage), output: &DescribeCacheEngineVersionsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeCacheEngineVersions{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeCacheEngineVersions"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeCacheEngineVersions(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -171,12 +174,6 @@ func (c *Client) addOperationDescribeCacheEngineVersionsMiddlewares(stack *middl
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -286,11 +283,3 @@ type DescribeCacheEngineVersionsAPIClient interface {
 }
 
 var _ DescribeCacheEngineVersionsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeCacheEngineVersions(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeCacheEngineVersions",
-	}
-}

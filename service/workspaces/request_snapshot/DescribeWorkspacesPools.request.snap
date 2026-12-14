@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/DescribeWorkspacesPools
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿gFiltersŸ¿dNamehPoolNamehOperatorfEQUALSfValuesŸj__Member__j__Member__ÿÿ¿dNamehPoolNamehOperatorfEQUALSfValuesŸj__Member__j__Member__ÿÿÿeLimitiNextTokenm__NextToken__gPoolIdsŸj__Member__j__Member__ÿÿ

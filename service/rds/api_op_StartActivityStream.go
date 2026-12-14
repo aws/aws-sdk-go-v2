@@ -4,11 +4,10 @@ package rds
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Starts a database activity stream to monitor activity on the database. For more
@@ -66,6 +65,30 @@ type StartActivityStreamInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartActivityStreamInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartActivityStreamRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartActivityStreamInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplyImmediately != nil {
+		s.WriteBool(schemas.StartActivityStreamRequest_ApplyImmediately, *v.ApplyImmediately)
+	}
+	if v.EngineNativeAuditFieldsIncluded != nil {
+		s.WriteBool(schemas.StartActivityStreamRequest_EngineNativeAuditFieldsIncluded, *v.EngineNativeAuditFieldsIncluded)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.StartActivityStreamRequest_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.Mode != "" {
+		s.WriteString(schemas.StartActivityStreamRequest_Mode, string(v.Mode))
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.StartActivityStreamRequest_ResourceArn, *v.ResourceArn)
+	}
+}
+
 type StartActivityStreamOutput struct {
 
 	// Indicates whether or not the database activity stream will start as soon as
@@ -96,77 +119,86 @@ type StartActivityStreamOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartActivityStreamOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartActivityStreamResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartActivityStreamOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplyImmediately != nil {
+		s.WriteBool(schemas.StartActivityStreamResponse_ApplyImmediately, *v.ApplyImmediately)
+	}
+	if v.EngineNativeAuditFieldsIncluded != nil {
+		s.WriteBool(schemas.StartActivityStreamResponse_EngineNativeAuditFieldsIncluded, *v.EngineNativeAuditFieldsIncluded)
+	}
+	if v.KinesisStreamName != nil {
+		s.WriteString(schemas.StartActivityStreamResponse_KinesisStreamName, *v.KinesisStreamName)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.StartActivityStreamResponse_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.Mode != "" {
+		s.WriteString(schemas.StartActivityStreamResponse_Mode, string(v.Mode))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.StartActivityStreamResponse_Status, string(v.Status))
+	}
+}
+func (v *StartActivityStreamOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StartActivityStreamResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StartActivityStreamResponse_ApplyImmediately:
+			v.ApplyImmediately = new(bool)
+			return d.ReadBool(schemas.StartActivityStreamResponse_ApplyImmediately, v.ApplyImmediately)
+		case schemas.StartActivityStreamResponse_EngineNativeAuditFieldsIncluded:
+			v.EngineNativeAuditFieldsIncluded = new(bool)
+			return d.ReadBool(schemas.StartActivityStreamResponse_EngineNativeAuditFieldsIncluded, v.EngineNativeAuditFieldsIncluded)
+		case schemas.StartActivityStreamResponse_KinesisStreamName:
+			v.KinesisStreamName = new(string)
+			return d.ReadString(schemas.StartActivityStreamResponse_KinesisStreamName, v.KinesisStreamName)
+		case schemas.StartActivityStreamResponse_KmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.StartActivityStreamResponse_KmsKeyId, v.KmsKeyId)
+		case schemas.StartActivityStreamResponse_Mode:
+			var ev string
+			if err := d.ReadString(schemas.StartActivityStreamResponse_Mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = types.ActivityStreamMode(ev)
+			return nil
+		case schemas.StartActivityStreamResponse_Status:
+			var ev string
+			if err := d.ReadString(schemas.StartActivityStreamResponse_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.ActivityStreamStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationStartActivityStreamMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartActivityStream, schemas.StartActivityStreamRequest, schemas.StartActivityStreamResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpStartActivityStream{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartActivityStream, schemas.StartActivityStreamRequest, schemas.StartActivityStreamResponse), output: &StartActivityStreamOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpStartActivityStream{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "StartActivityStream"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpStartActivityStreamValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opStartActivityStream(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -181,22 +213,8 @@ func (c *Client) addOperationStartActivityStreamMiddlewares(stack *middleware.St
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opStartActivityStream(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "StartActivityStream",
-	}
 }

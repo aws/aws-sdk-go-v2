@@ -7,5 +7,5 @@ import (
 )
 
 func TestRegexCompile(t *testing.T) {
-	_ = defaultPartitions
+	_ = defaultPartitions()
 }

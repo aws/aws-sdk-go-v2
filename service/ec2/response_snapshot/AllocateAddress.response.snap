@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<AllocateAddressResponse><allocationId>__AllocationId__</allocationId><carrierIp>__CarrierIp__</carrierIp><customerOwnedIp>__CustomerOwnedIp__</customerOwnedIp><customerOwnedIpv4Pool>__CustomerOwnedIpv4Pool__</customerOwnedIpv4Pool><domain>vpc</domain><networkBorderGroup>__NetworkBorderGroup__</networkBorderGroup><publicIp>__PublicIp__</publicIp><publicIpv4Pool>__PublicIpv4Pool__</publicIpv4Pool></AllocateAddressResponse>

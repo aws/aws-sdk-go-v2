@@ -6,7 +6,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"net/http"
 	"strings"
 	"testing"
@@ -41,12 +41,53 @@ func TestValidateOutputPayloadChecksum(t *testing.T) {
 						h.Set(AlgorithmHTTPHeader(AlgorithmCRC32), "DUoRhQ==")
 						return h
 					}(),
-					Body: ioutil.NopCloser(strings.NewReader("hello world")),
+					Body: io.NopCloser(strings.NewReader("hello world")),
 				},
 			},
 			expectHaveAlgorithmsUsed: true,
 			expectAlgorithmsUsed:     []string{"CRC32"},
 			expectPayload:            []byte("hello world"),
+		},
+		"success validate 206 partial content": {
+			// A partNumber or whole-object Range GET is answered with 206 and
+			// carries a valid, non-composite checksum covering exactly the
+			// returned bytes. It must be validated, not skipped.
+			modifyContext: func(ctx context.Context) context.Context {
+				return setContextOutputValidationMode(ctx, "ENABLED")
+			},
+			response: &smithyhttp.Response{
+				Response: &http.Response{
+					StatusCode: 206,
+					Header: func() http.Header {
+						h := http.Header{}
+						h.Set(AlgorithmHTTPHeader(AlgorithmCRC32), "DUoRhQ==")
+						return h
+					}(),
+					Body: io.NopCloser(strings.NewReader("hello world")),
+				},
+			},
+			expectHaveAlgorithmsUsed: true,
+			expectAlgorithmsUsed:     []string{"CRC32"},
+			expectPayload:            []byte("hello world"),
+		},
+		"checksum mismatch failure on 206 partial content": {
+			// Corrupted bytes on a 206 response must surface a checksum error
+			// rather than being returned to the caller unverified.
+			modifyContext: func(ctx context.Context) context.Context {
+				return setContextOutputValidationMode(ctx, "ENABLED")
+			},
+			response: &smithyhttp.Response{
+				Response: &http.Response{
+					StatusCode: 206,
+					Header: func() http.Header {
+						h := http.Header{}
+						h.Set(AlgorithmHTTPHeader(AlgorithmCRC32), "AAAAAA==")
+						return h
+					}(),
+					Body: io.NopCloser(strings.NewReader("hello world")),
+				},
+			},
+			expectReadErr: "checksum did not match",
 		},
 		"no checksum required": {
 			response: &smithyhttp.Response{
@@ -57,7 +98,7 @@ func TestValidateOutputPayloadChecksum(t *testing.T) {
 						h.Set(AlgorithmHTTPHeader(AlgorithmCRC32C), "crUfeA==")
 						return h
 					}(),
-					Body: ioutil.NopCloser(strings.NewReader("Hello world")),
+					Body: io.NopCloser(strings.NewReader("Hello world")),
 				},
 			},
 			expectPayload: []byte("Hello world"),
@@ -74,7 +115,7 @@ func TestValidateOutputPayloadChecksum(t *testing.T) {
 						h.Set(AlgorithmHTTPHeader(AlgorithmCRC32), "AAAAAA==")
 						return h
 					}(),
-					Body: ioutil.NopCloser(strings.NewReader("hello world")),
+					Body: io.NopCloser(strings.NewReader("hello world")),
 				},
 			},
 			expectReadErr: "checksum did not match",
@@ -91,7 +132,7 @@ func TestValidateOutputPayloadChecksum(t *testing.T) {
 						h.Set(AlgorithmHTTPHeader(AlgorithmCRC32), "AAAAAA==")
 						return h
 					}(),
-					Body: ioutil.NopCloser(iotest.ErrReader(fmt.Errorf("some read error"))),
+					Body: io.NopCloser(iotest.ErrReader(fmt.Errorf("some read error"))),
 				},
 			},
 			expectReadErr: "some read error",
@@ -108,7 +149,7 @@ func TestValidateOutputPayloadChecksum(t *testing.T) {
 						h.Set(AlgorithmHTTPHeader("unsupported"), "AAAAAA==")
 						return h
 					}(),
-					Body: ioutil.NopCloser(strings.NewReader("hello world")),
+					Body: io.NopCloser(strings.NewReader("hello world")),
 				},
 			},
 			expectLogged:  "no supported checksum",
@@ -125,7 +166,7 @@ func TestValidateOutputPayloadChecksum(t *testing.T) {
 						h := http.Header{}
 						return h
 					}(),
-					Body: ioutil.NopCloser(strings.NewReader("hello world")),
+					Body: io.NopCloser(strings.NewReader("hello world")),
 				},
 			},
 			expectPayload: []byte("hello world"),
@@ -142,7 +183,7 @@ func TestValidateOutputPayloadChecksum(t *testing.T) {
 						h.Set(AlgorithmHTTPHeader(AlgorithmCRC32), "DUoRhQ==")
 						return h
 					}(),
-					Body: ioutil.NopCloser(strings.NewReader("hello world")),
+					Body: io.NopCloser(strings.NewReader("hello world")),
 				},
 			},
 			validateOptions: func(o *validateOutputPayloadChecksum) {
@@ -159,7 +200,7 @@ func TestValidateOutputPayloadChecksum(t *testing.T) {
 			response: &smithyhttp.Response{
 				Response: &http.Response{
 					StatusCode: 400,
-					Body:       ioutil.NopCloser(strings.NewReader("error")),
+					Body:       io.NopCloser(strings.NewReader("error")),
 				},
 			},
 			// does not log
@@ -178,7 +219,7 @@ func TestValidateOutputPayloadChecksum(t *testing.T) {
 						h.Set(AlgorithmHTTPHeader(AlgorithmCRC32), "DUoRhQ==-12")
 						return h
 					}(),
-					Body: ioutil.NopCloser(strings.NewReader("hello world")),
+					Body: io.NopCloser(strings.NewReader("hello world")),
 				},
 			},
 			validateOptions: func(o *validateOutputPayloadChecksum) {
@@ -238,7 +279,7 @@ func TestValidateOutputPayloadChecksum(t *testing.T) {
 
 			response := out.RawResponse.(*smithyhttp.Response)
 
-			actualPayload, err := ioutil.ReadAll(response.Body)
+			actualPayload, err := io.ReadAll(response.Body)
 			if err == nil && len(c.expectReadErr) != 0 {
 				t.Fatalf("expected read error: %v, got none", c.expectReadErr)
 			}

@@ -4,16 +4,20 @@ package polly
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/polly/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Stores a pronunciation lexicon in an Amazon Web Services Region. If a lexicon
 // with the same name already exists in the region, it is overwritten by the new
 // lexicon. Lexicon operations have eventual consistency, therefore, it might take
 // some time before the lexicon is available to the SynthesizeSpeech operation.
+//
+// Overwriting a lexicon keeps its existing tags. You can specify tags only when
+// you create a lexicon. If you specify tags for a lexicon that already exists, the
+// request fails with a ValidationException . To change the tags of an existing
+// lexicon, use TagResource and UntagResource .
 //
 // For more information, see [Managing Lexicons].
 //
@@ -40,14 +44,39 @@ type PutLexiconInput struct {
 	// This member is required.
 	Content *string
 
-	// Name of the lexicon. The name must follow the regular express format
+	// Name of the lexicon. The name must follow the regular expression format
 	// [0-9A-Za-z]{1,20}. That is, the name is a case-sensitive alphanumeric string up
 	// to 20 characters long.
 	//
 	// This member is required.
 	Name *string
 
+	// The metadata that you apply to the lexicon to help you categorize and organize
+	// it. Each tag consists of a key and an optional value, both of which you define.
+	// Tag keys can have a maximum character length of 128 characters, and tag values
+	// can have a maximum length of 256 characters. You can't replace the tags of an
+	// existing lexicon by overwriting it with PutLexicon.
+	Tags map[string]string
+
 	noSmithyDocumentSerde
+}
+
+func (v *PutLexiconInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PutLexiconInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutLexiconInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Content != nil {
+		s.WriteString(schemas.PutLexiconInput_Content, *v.Content)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.PutLexiconInput_Name, *v.Name)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.PutLexiconInput_Tags, v.Tags)
+	}
 }
 
 type PutLexiconOutput struct {
@@ -57,77 +86,42 @@ type PutLexiconOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PutLexiconOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PutLexiconOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutLexiconOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *PutLexiconOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PutLexiconOutput, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationPutLexiconMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PutLexicon, schemas.PutLexiconInput, schemas.PutLexiconOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpPutLexicon{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PutLexicon, schemas.PutLexiconInput, schemas.PutLexiconOutput), output: &PutLexiconOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpPutLexicon{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "PutLexicon"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpPutLexiconValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opPutLexicon(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -142,22 +136,8 @@ func (c *Client) addOperationPutLexiconMiddlewares(stack *middleware.Stack, opti
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opPutLexicon(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "PutLexicon",
-	}
 }

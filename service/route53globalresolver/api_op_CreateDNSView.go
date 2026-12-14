@@ -5,10 +5,10 @@ package route53globalresolver
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/route53globalresolver/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53globalresolver/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -74,6 +74,39 @@ type CreateDNSViewInput struct {
 	Tags map[string]string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateDNSViewInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateDNSViewInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateDNSViewInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateDNSViewInput_clientToken, *v.ClientToken)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateDNSViewInput_description, *v.Description)
+	}
+	if v.DnssecValidation != "" {
+		s.WriteString(schemas.CreateDNSViewInput_dnssecValidation, string(v.DnssecValidation))
+	}
+	if v.EdnsClientSubnet != "" {
+		s.WriteString(schemas.CreateDNSViewInput_ednsClientSubnet, string(v.EdnsClientSubnet))
+	}
+	if v.FirewallRulesFailOpen != "" {
+		s.WriteString(schemas.CreateDNSViewInput_firewallRulesFailOpen, string(v.FirewallRulesFailOpen))
+	}
+	if v.GlobalResolverId != nil {
+		s.WriteString(schemas.CreateDNSViewInput_globalResolverId, *v.GlobalResolverId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateDNSViewInput_name, *v.Name)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateDNSViewInput_tags, v.Tags)
+	}
 }
 
 type CreateDNSViewOutput struct {
@@ -142,65 +175,124 @@ type CreateDNSViewOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateDNSViewOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateDNSViewOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateDNSViewOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.CreateDNSViewOutput_arn, *v.Arn)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateDNSViewOutput_clientToken, *v.ClientToken)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.CreateDNSViewOutput_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateDNSViewOutput_description, *v.Description)
+	}
+	if v.DnssecValidation != "" {
+		s.WriteString(schemas.CreateDNSViewOutput_dnssecValidation, string(v.DnssecValidation))
+	}
+	if v.EdnsClientSubnet != "" {
+		s.WriteString(schemas.CreateDNSViewOutput_ednsClientSubnet, string(v.EdnsClientSubnet))
+	}
+	if v.FirewallRulesFailOpen != "" {
+		s.WriteString(schemas.CreateDNSViewOutput_firewallRulesFailOpen, string(v.FirewallRulesFailOpen))
+	}
+	if v.GlobalResolverId != nil {
+		s.WriteString(schemas.CreateDNSViewOutput_globalResolverId, *v.GlobalResolverId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.CreateDNSViewOutput_id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateDNSViewOutput_name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CreateDNSViewOutput_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.CreateDNSViewOutput_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *CreateDNSViewOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateDNSViewOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateDNSViewOutput_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.CreateDNSViewOutput_arn, v.Arn)
+		case schemas.CreateDNSViewOutput_clientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.CreateDNSViewOutput_clientToken, v.ClientToken)
+		case schemas.CreateDNSViewOutput_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateDNSViewOutput_createdAt, v.CreatedAt)
+		case schemas.CreateDNSViewOutput_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.CreateDNSViewOutput_description, v.Description)
+		case schemas.CreateDNSViewOutput_dnssecValidation:
+			var ev string
+			if err := d.ReadString(schemas.CreateDNSViewOutput_dnssecValidation, &ev); err != nil {
+				return err
+			}
+			v.DnssecValidation = types.DnsSecValidationType(ev)
+			return nil
+		case schemas.CreateDNSViewOutput_ednsClientSubnet:
+			var ev string
+			if err := d.ReadString(schemas.CreateDNSViewOutput_ednsClientSubnet, &ev); err != nil {
+				return err
+			}
+			v.EdnsClientSubnet = types.EdnsClientSubnetType(ev)
+			return nil
+		case schemas.CreateDNSViewOutput_firewallRulesFailOpen:
+			var ev string
+			if err := d.ReadString(schemas.CreateDNSViewOutput_firewallRulesFailOpen, &ev); err != nil {
+				return err
+			}
+			v.FirewallRulesFailOpen = types.FirewallRulesFailOpenType(ev)
+			return nil
+		case schemas.CreateDNSViewOutput_globalResolverId:
+			v.GlobalResolverId = new(string)
+			return d.ReadString(schemas.CreateDNSViewOutput_globalResolverId, v.GlobalResolverId)
+		case schemas.CreateDNSViewOutput_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CreateDNSViewOutput_id, v.Id)
+		case schemas.CreateDNSViewOutput_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CreateDNSViewOutput_name, v.Name)
+		case schemas.CreateDNSViewOutput_status:
+			var ev string
+			if err := d.ReadString(schemas.CreateDNSViewOutput_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.ProfileResourceStatus(ev)
+			return nil
+		case schemas.CreateDNSViewOutput_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateDNSViewOutput_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateDNSViewMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateDNSView, schemas.CreateDNSViewInput, schemas.CreateDNSViewOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateDNSView{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateDNSView, schemas.CreateDNSViewInput, schemas.CreateDNSViewOutput), output: &CreateDNSViewOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateDNSView{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateDNSView"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -210,12 +302,6 @@ func (c *Client) addOperationCreateDNSViewMiddlewares(stack *middleware.Stack, o
 		return err
 	}
 	if err = addOpCreateDNSViewValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateDNSView(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -228,12 +314,6 @@ func (c *Client) addOperationCreateDNSViewMiddlewares(stack *middleware.Stack, o
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -273,12 +353,4 @@ func (m *idempotencyToken_initializeOpCreateDNSView) HandleInitialize(ctx contex
 }
 func addIdempotencyToken_opCreateDNSViewMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateDNSView{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateDNSView(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateDNSView",
-	}
 }

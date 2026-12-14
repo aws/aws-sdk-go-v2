@@ -122,6 +122,18 @@ func TestCheckSnapshot_CreateReservation(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateRoleAssociation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateRoleAssociation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateRoleAssociation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateScheduledAction(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateScheduledAction(context.Background(), nil, func(o *Options) {
@@ -230,6 +242,18 @@ func TestCheckSnapshot_DeleteResourcePolicy(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteRoleAssociation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteRoleAssociation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteRoleAssociation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteScheduledAction(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteScheduledAction(context.Background(), nil, func(o *Options) {
@@ -319,6 +343,18 @@ func TestCheckSnapshot_GetEndpointAccess(t *testing.T) {
 	_, err := svc.GetEndpointAccess(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetEndpointAccess")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetExpressConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetExpressConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetExpressConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -554,6 +590,18 @@ func TestCheckSnapshot_ListReservations(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListRoleAssociations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListRoleAssociations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListRoleAssociations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListScheduledActions(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListScheduledActions(context.Background(), nil, func(o *Options) {
@@ -758,6 +806,18 @@ func TestCheckSnapshot_UpdateEndpointAccess(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateExpressConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateExpressConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateExpressConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateLakehouseConfiguration(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateLakehouseConfiguration(context.Background(), nil, func(o *Options) {
@@ -901,6 +961,18 @@ func TestUpdateSnapshot_CreateReservation(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreateRoleAssociation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateRoleAssociation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateRoleAssociation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateScheduledAction(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateScheduledAction(context.Background(), nil, func(o *Options) {
@@ -1009,6 +1081,18 @@ func TestUpdateSnapshot_DeleteResourcePolicy(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteRoleAssociation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteRoleAssociation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteRoleAssociation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteScheduledAction(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteScheduledAction(context.Background(), nil, func(o *Options) {
@@ -1098,6 +1182,18 @@ func TestUpdateSnapshot_GetEndpointAccess(t *testing.T) {
 	_, err := svc.GetEndpointAccess(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetEndpointAccess")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetExpressConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetExpressConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetExpressConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1333,6 +1429,18 @@ func TestUpdateSnapshot_ListReservations(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListRoleAssociations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListRoleAssociations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListRoleAssociations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListScheduledActions(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListScheduledActions(context.Background(), nil, func(o *Options) {
@@ -1530,6 +1638,18 @@ func TestUpdateSnapshot_UpdateEndpointAccess(t *testing.T) {
 	_, err := svc.UpdateEndpointAccess(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateEndpointAccess")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateExpressConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateExpressConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateExpressConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

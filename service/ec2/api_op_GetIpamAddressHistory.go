@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -72,6 +72,39 @@ type GetIpamAddressHistoryInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetIpamAddressHistoryInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetIpamAddressHistoryRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetIpamAddressHistoryInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Cidr != nil {
+		s.WriteString(schemas.GetIpamAddressHistoryRequest_Cidr, *v.Cidr)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.GetIpamAddressHistoryRequest_DryRun, *v.DryRun)
+	}
+	if v.EndTime != nil {
+		s.WriteTime(schemas.GetIpamAddressHistoryRequest_EndTime, *v.EndTime)
+	}
+	if v.IpamScopeId != nil {
+		s.WriteString(schemas.GetIpamAddressHistoryRequest_IpamScopeId, *v.IpamScopeId)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.GetIpamAddressHistoryRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetIpamAddressHistoryRequest_NextToken, *v.NextToken)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.GetIpamAddressHistoryRequest_StartTime, *v.StartTime)
+	}
+	if v.VpcId != nil {
+		s.WriteString(schemas.GetIpamAddressHistoryRequest_VpcId, *v.VpcId)
+	}
+}
+
 type GetIpamAddressHistoryOutput struct {
 
 	// A historical record for a CIDR within an IPAM scope. If the CIDR is associated
@@ -89,77 +122,53 @@ type GetIpamAddressHistoryOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetIpamAddressHistoryOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetIpamAddressHistoryResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetIpamAddressHistoryOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HistoryRecords != nil {
+		serializeIpamAddressHistoryRecordSet(s, schemas.GetIpamAddressHistoryResult_HistoryRecords, v.HistoryRecords)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetIpamAddressHistoryResult_NextToken, *v.NextToken)
+	}
+}
+func (v *GetIpamAddressHistoryOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetIpamAddressHistoryResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetIpamAddressHistoryResult_HistoryRecords:
+			return deserializeIpamAddressHistoryRecordSet(d, schemas.GetIpamAddressHistoryResult_HistoryRecords, &v.HistoryRecords)
+		case schemas.GetIpamAddressHistoryResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.GetIpamAddressHistoryResult_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetIpamAddressHistoryMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetIpamAddressHistory, schemas.GetIpamAddressHistoryRequest, schemas.GetIpamAddressHistoryResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpGetIpamAddressHistory{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetIpamAddressHistory, schemas.GetIpamAddressHistoryRequest, schemas.GetIpamAddressHistoryResult), output: &GetIpamAddressHistoryOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpGetIpamAddressHistory{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetIpamAddressHistory"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetIpamAddressHistoryValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetIpamAddressHistory(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -172,12 +181,6 @@ func (c *Client) addOperationGetIpamAddressHistoryMiddlewares(stack *middleware.
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -280,11 +283,3 @@ type GetIpamAddressHistoryAPIClient interface {
 }
 
 var _ GetIpamAddressHistoryAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opGetIpamAddressHistory(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetIpamAddressHistory",
-	}
-}

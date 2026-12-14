@@ -1,0 +1,7 @@
+POST /service/DirectoryService_20150416/operation/CreateTrust
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿xConditionalForwarderIpAddrsŸj__Member__j__Member__ÿxConditionalForwarderIpv6AddrsŸj__Member__j__Member__ÿkDirectoryIdo__DirectoryId__pRemoteDomainNamet__RemoteDomainName__mSelectiveAuthgEnablednTrustDirectionqOne-Way: OutgoingmTrustPasswordq__TrustPassword__iTrustTypefForestÿ

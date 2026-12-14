@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/DeleteWorkspaceEnforcedPolicy
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿hPolicyIdl__PolicyId__ÿ

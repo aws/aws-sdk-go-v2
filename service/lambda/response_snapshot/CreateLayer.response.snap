@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"Description":"__Description__","LastModified":"__LastModified__","LastUpdateStatus":"Successful","LastUpdateStatusReason":"__LastUpdateStatusReason__","LastUpdateStatusReasonCode":"InternalError","LayerArn":"__LayerArn__","LayerName":"__LayerName__","State":"Active","StateReason":"__StateReason__","StateReasonCode":"InternalError"}

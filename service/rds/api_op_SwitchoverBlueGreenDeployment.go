@@ -4,11 +4,10 @@ package rds
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Switches over a blue/green deployment.
@@ -58,6 +57,21 @@ type SwitchoverBlueGreenDeploymentInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SwitchoverBlueGreenDeploymentInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SwitchoverBlueGreenDeploymentRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SwitchoverBlueGreenDeploymentInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BlueGreenDeploymentIdentifier != nil {
+		s.WriteString(schemas.SwitchoverBlueGreenDeploymentRequest_BlueGreenDeploymentIdentifier, *v.BlueGreenDeploymentIdentifier)
+	}
+	if v.SwitchoverTimeout != nil {
+		s.WriteInt32(schemas.SwitchoverBlueGreenDeploymentRequest_SwitchoverTimeout, *v.SwitchoverTimeout)
+	}
+}
+
 type SwitchoverBlueGreenDeploymentOutput struct {
 
 	// Details about a blue/green deployment.
@@ -74,77 +88,50 @@ type SwitchoverBlueGreenDeploymentOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SwitchoverBlueGreenDeploymentOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SwitchoverBlueGreenDeploymentResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SwitchoverBlueGreenDeploymentOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BlueGreenDeployment != nil {
+		s.WriteStruct(schemas.SwitchoverBlueGreenDeploymentResponse_BlueGreenDeployment)
+		v.BlueGreenDeployment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SwitchoverBlueGreenDeploymentOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SwitchoverBlueGreenDeploymentResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SwitchoverBlueGreenDeploymentResponse_BlueGreenDeployment:
+			v.BlueGreenDeployment = &types.BlueGreenDeployment{}
+			return v.BlueGreenDeployment.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationSwitchoverBlueGreenDeploymentMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SwitchoverBlueGreenDeployment, schemas.SwitchoverBlueGreenDeploymentRequest, schemas.SwitchoverBlueGreenDeploymentResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpSwitchoverBlueGreenDeployment{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SwitchoverBlueGreenDeployment, schemas.SwitchoverBlueGreenDeploymentRequest, schemas.SwitchoverBlueGreenDeploymentResponse), output: &SwitchoverBlueGreenDeploymentOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpSwitchoverBlueGreenDeployment{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "SwitchoverBlueGreenDeployment"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpSwitchoverBlueGreenDeploymentValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opSwitchoverBlueGreenDeployment(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -159,22 +146,8 @@ func (c *Client) addOperationSwitchoverBlueGreenDeploymentMiddlewares(stack *mid
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opSwitchoverBlueGreenDeployment(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "SwitchoverBlueGreenDeployment",
-	}
 }

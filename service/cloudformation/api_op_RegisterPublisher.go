@@ -4,10 +4,9 @@ package cloudformation
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Registers your account as a publisher of public extensions in the
@@ -57,6 +56,21 @@ type RegisterPublisherInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RegisterPublisherInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegisterPublisherInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegisterPublisherInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceptTermsAndConditions != nil {
+		s.WriteBool(schemas.RegisterPublisherInput_AcceptTermsAndConditions, *v.AcceptTermsAndConditions)
+	}
+	if v.ConnectionArn != nil {
+		s.WriteString(schemas.RegisterPublisherInput_ConnectionArn, *v.ConnectionArn)
+	}
+}
+
 type RegisterPublisherOutput struct {
 
 	// The ID assigned this account by CloudFormation for publishing extensions.
@@ -68,74 +82,45 @@ type RegisterPublisherOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RegisterPublisherOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegisterPublisherOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegisterPublisherOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PublisherId != nil {
+		s.WriteString(schemas.RegisterPublisherOutput_PublisherId, *v.PublisherId)
+	}
+}
+func (v *RegisterPublisherOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegisterPublisherOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RegisterPublisherOutput_PublisherId:
+			v.PublisherId = new(string)
+			return d.ReadString(schemas.RegisterPublisherOutput_PublisherId, v.PublisherId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationRegisterPublisherMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RegisterPublisher, schemas.RegisterPublisherInput, schemas.RegisterPublisherOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpRegisterPublisher{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RegisterPublisher, schemas.RegisterPublisherInput, schemas.RegisterPublisherOutput), output: &RegisterPublisherOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpRegisterPublisher{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "RegisterPublisher"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opRegisterPublisher(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -150,22 +135,8 @@ func (c *Client) addOperationRegisterPublisherMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opRegisterPublisher(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "RegisterPublisher",
-	}
 }

@@ -62,11 +62,35 @@ func testSnapshot(stack *middleware.Stack, operation string) error {
 	}
 	return snapshotOK{}
 }
+func TestCheckSnapshot_AssociateContract(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateContract(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AssociateContract")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_AssociateSourceViews(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AssociateSourceViews(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "AssociateSourceViews")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CancelContractualInvestmentAttestation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CancelContractualInvestmentAttestation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CancelContractualInvestmentAttestation")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -86,11 +110,35 @@ func TestCheckSnapshot_CreateBillingView(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateContractualInvestmentAttestation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateContractualInvestmentAttestation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateContractualInvestmentAttestation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteBillingView(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteBillingView(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteBillingView")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DisassociateContract(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateContract(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DisassociateContract")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -110,11 +158,83 @@ func TestCheckSnapshot_DisassociateSourceViews(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetBillingPreferences(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetBillingPreferences(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetBillingPreferences")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetBillingView(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetBillingView(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetBillingView")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetContractInformation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetContractInformation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetContractInformation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetCreditAllocationHistory(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetCreditAllocationHistory(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetCreditAllocationHistory")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetCredits(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetCredits(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetCredits")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetEnterpriseSupportChargeSummary(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetEnterpriseSupportChargeSummary(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetEnterpriseSupportChargeSummary")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetEnterpriseSupportContractDetails(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetEnterpriseSupportContractDetails(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetEnterpriseSupportContractDetails")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -146,6 +266,102 @@ func TestCheckSnapshot_ListBillingViews(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListBillingViewSegments(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListBillingViewSegments(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListBillingViewSegments")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListBusinessSupportAccountCharges(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListBusinessSupportAccountCharges(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListBusinessSupportAccountCharges")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListBusinessSupportSubscriptionHistory(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListBusinessSupportSubscriptionHistory(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListBusinessSupportSubscriptionHistory")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListContracts(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListContracts(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListContracts")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListContractualInvestmentAttestations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListContractualInvestmentAttestations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListContractualInvestmentAttestations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListContractualInvestments(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListContractualInvestments(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListContractualInvestments")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListContractualInvestmentSummaries(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListContractualInvestmentSummaries(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListContractualInvestmentSummaries")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListEnterpriseSupportLinkedAccountCharges(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListEnterpriseSupportLinkedAccountCharges(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListEnterpriseSupportLinkedAccountCharges")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListSourceViewsForBillingView(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListSourceViewsForBillingView(context.Background(), nil, func(o *Options) {
@@ -170,11 +386,47 @@ func TestCheckSnapshot_ListTagsForResource(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_RedeemCredits(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RedeemCredits(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "RedeemCredits")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_SplitCredit(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SplitCredit(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "SplitCredit")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_TagResource(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.TagResource(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "TagResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_TransferCredit(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.TransferCredit(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "TransferCredit")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -194,6 +446,18 @@ func TestCheckSnapshot_UntagResource(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateBillingPreferences(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateBillingPreferences(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateBillingPreferences")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateBillingView(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateBillingView(context.Background(), nil, func(o *Options) {
@@ -205,11 +469,35 @@ func TestCheckSnapshot_UpdateBillingView(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+func TestUpdateSnapshot_AssociateContract(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateContract(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AssociateContract")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_AssociateSourceViews(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AssociateSourceViews(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "AssociateSourceViews")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CancelContractualInvestmentAttestation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CancelContractualInvestmentAttestation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CancelContractualInvestmentAttestation")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -229,11 +517,35 @@ func TestUpdateSnapshot_CreateBillingView(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreateContractualInvestmentAttestation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateContractualInvestmentAttestation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateContractualInvestmentAttestation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteBillingView(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteBillingView(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteBillingView")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DisassociateContract(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateContract(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DisassociateContract")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -253,11 +565,83 @@ func TestUpdateSnapshot_DisassociateSourceViews(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetBillingPreferences(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetBillingPreferences(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetBillingPreferences")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetBillingView(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetBillingView(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetBillingView")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetContractInformation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetContractInformation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetContractInformation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetCreditAllocationHistory(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetCreditAllocationHistory(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetCreditAllocationHistory")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetCredits(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetCredits(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetCredits")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetEnterpriseSupportChargeSummary(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetEnterpriseSupportChargeSummary(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetEnterpriseSupportChargeSummary")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetEnterpriseSupportContractDetails(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetEnterpriseSupportContractDetails(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetEnterpriseSupportContractDetails")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -289,6 +673,102 @@ func TestUpdateSnapshot_ListBillingViews(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListBillingViewSegments(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListBillingViewSegments(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListBillingViewSegments")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListBusinessSupportAccountCharges(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListBusinessSupportAccountCharges(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListBusinessSupportAccountCharges")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListBusinessSupportSubscriptionHistory(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListBusinessSupportSubscriptionHistory(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListBusinessSupportSubscriptionHistory")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListContracts(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListContracts(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListContracts")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListContractualInvestmentAttestations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListContractualInvestmentAttestations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListContractualInvestmentAttestations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListContractualInvestments(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListContractualInvestments(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListContractualInvestments")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListContractualInvestmentSummaries(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListContractualInvestmentSummaries(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListContractualInvestmentSummaries")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListEnterpriseSupportLinkedAccountCharges(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListEnterpriseSupportLinkedAccountCharges(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListEnterpriseSupportLinkedAccountCharges")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListSourceViewsForBillingView(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListSourceViewsForBillingView(context.Background(), nil, func(o *Options) {
@@ -313,6 +793,30 @@ func TestUpdateSnapshot_ListTagsForResource(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_RedeemCredits(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RedeemCredits(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "RedeemCredits")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_SplitCredit(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SplitCredit(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "SplitCredit")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_TagResource(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.TagResource(context.Background(), nil, func(o *Options) {
@@ -325,11 +829,35 @@ func TestUpdateSnapshot_TagResource(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_TransferCredit(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.TransferCredit(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "TransferCredit")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_UntagResource(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UntagResource(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UntagResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateBillingPreferences(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateBillingPreferences(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateBillingPreferences")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

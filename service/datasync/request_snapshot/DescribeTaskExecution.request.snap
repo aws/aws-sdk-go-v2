@@ -1,0 +1,7 @@
+POST /service/FmrsService/operation/DescribeTaskExecution
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿pTaskExecutionArnt__TaskExecutionArn__ÿ

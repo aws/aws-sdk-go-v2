@@ -1,0 +1,7 @@
+POST /service/AWS242ServiceCatalogService/operation/UpdatePortfolio
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nAcceptLanguager__AcceptLanguage__gAddTagsŸ¿cKeyg__Key__eValuei__Value__ÿ¿cKeyg__Key__eValuei__Value__ÿÿkDescriptiono__Description__kDisplayNameo__DisplayName__bIdf__Id__lProviderNamep__ProviderName__jRemoveTagsŸj__Member__j__Member__ÿÿ

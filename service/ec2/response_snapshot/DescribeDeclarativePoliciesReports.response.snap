@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeDeclarativePoliciesReportsResponse><nextToken>__NextToken__</nextToken><reportSet><item><endTime>2000-01-01T00:00:00Z</endTime><reportId>__ReportId__</reportId><s3Bucket>__S3Bucket__</s3Bucket><s3Prefix>__S3Prefix__</s3Prefix><startTime>2000-01-01T00:00:00Z</startTime><status>running</status><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet><targetId>__TargetId__</targetId></item><item><endTime>2000-01-01T00:00:00Z</endTime><reportId>__ReportId__</reportId><s3Bucket>__S3Bucket__</s3Bucket><s3Prefix>__S3Prefix__</s3Prefix><startTime>2000-01-01T00:00:00Z</startTime><status>running</status><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet><targetId>__TargetId__</targetId></item></reportSet></DescribeDeclarativePoliciesReportsResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyInstanceMetadataOptionsResponse><instanceId>__InstanceId__</instanceId><instanceMetadataOptions><httpEndpoint>disabled</httpEndpoint><httpProtocolIpv6>disabled</httpProtocolIpv6><httpPutResponseHopLimit>1</httpPutResponseHopLimit><httpTokens>optional</httpTokens><instanceMetadataTags>disabled</instanceMetadataTags><state>pending</state></instanceMetadataOptions></ModifyInstanceMetadataOptionsResponse>

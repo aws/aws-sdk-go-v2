@@ -1,0 +1,7 @@
+POST /service/OvertureService/operation/ConfirmPrivateVirtualInterface
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿vdirectConnectGatewayIdx__DirectConnectGatewayId__pvirtualGatewayIdt__VirtualGatewayId__rvirtualInterfaceIdv__VirtualInterfaceId__ÿ

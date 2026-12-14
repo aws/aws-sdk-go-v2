@@ -4,11 +4,10 @@ package rds
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Associate one or more DBProxyTarget data structures with a DBProxyTargetGroup .
@@ -46,6 +45,27 @@ type RegisterDBProxyTargetsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RegisterDBProxyTargetsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegisterDBProxyTargetsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegisterDBProxyTargetsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DBClusterIdentifiers != nil {
+		serializeStringList(s, schemas.RegisterDBProxyTargetsRequest_DBClusterIdentifiers, v.DBClusterIdentifiers)
+	}
+	if v.DBInstanceIdentifiers != nil {
+		serializeStringList(s, schemas.RegisterDBProxyTargetsRequest_DBInstanceIdentifiers, v.DBInstanceIdentifiers)
+	}
+	if v.DBProxyName != nil {
+		s.WriteString(schemas.RegisterDBProxyTargetsRequest_DBProxyName, *v.DBProxyName)
+	}
+	if v.TargetGroupName != nil {
+		s.WriteString(schemas.RegisterDBProxyTargetsRequest_TargetGroupName, *v.TargetGroupName)
+	}
+}
+
 type RegisterDBProxyTargetsOutput struct {
 
 	// One or more DBProxyTarget objects that are created when you register targets
@@ -58,77 +78,47 @@ type RegisterDBProxyTargetsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RegisterDBProxyTargetsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegisterDBProxyTargetsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegisterDBProxyTargetsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DBProxyTargets != nil {
+		serializeTargetList(s, schemas.RegisterDBProxyTargetsResponse_DBProxyTargets, v.DBProxyTargets)
+	}
+}
+func (v *RegisterDBProxyTargetsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegisterDBProxyTargetsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RegisterDBProxyTargetsResponse_DBProxyTargets:
+			return deserializeTargetList(d, schemas.RegisterDBProxyTargetsResponse_DBProxyTargets, &v.DBProxyTargets)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationRegisterDBProxyTargetsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RegisterDBProxyTargets, schemas.RegisterDBProxyTargetsRequest, schemas.RegisterDBProxyTargetsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpRegisterDBProxyTargets{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RegisterDBProxyTargets, schemas.RegisterDBProxyTargetsRequest, schemas.RegisterDBProxyTargetsResponse), output: &RegisterDBProxyTargetsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpRegisterDBProxyTargets{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "RegisterDBProxyTargets"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpRegisterDBProxyTargetsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opRegisterDBProxyTargets(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -143,22 +133,8 @@ func (c *Client) addOperationRegisterDBProxyTargetsMiddlewares(stack *middleware
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opRegisterDBProxyTargets(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "RegisterDBProxyTargets",
-	}
 }

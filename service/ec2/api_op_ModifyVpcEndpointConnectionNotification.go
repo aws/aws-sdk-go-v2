@@ -4,10 +4,9 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies a connection notification for VPC endpoint or VPC endpoint service.
@@ -51,6 +50,27 @@ type ModifyVpcEndpointConnectionNotificationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyVpcEndpointConnectionNotificationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyVpcEndpointConnectionNotificationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyVpcEndpointConnectionNotificationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectionEvents != nil {
+		serializeValueStringList(s, schemas.ModifyVpcEndpointConnectionNotificationRequest_ConnectionEvents, v.ConnectionEvents)
+	}
+	if v.ConnectionNotificationArn != nil {
+		s.WriteString(schemas.ModifyVpcEndpointConnectionNotificationRequest_ConnectionNotificationArn, *v.ConnectionNotificationArn)
+	}
+	if v.ConnectionNotificationId != nil {
+		s.WriteString(schemas.ModifyVpcEndpointConnectionNotificationRequest_ConnectionNotificationId, *v.ConnectionNotificationId)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyVpcEndpointConnectionNotificationRequest_DryRun, *v.DryRun)
+	}
+}
+
 type ModifyVpcEndpointConnectionNotificationOutput struct {
 
 	// Returns true if the request succeeds; otherwise, it returns an error.
@@ -62,77 +82,48 @@ type ModifyVpcEndpointConnectionNotificationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyVpcEndpointConnectionNotificationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyVpcEndpointConnectionNotificationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyVpcEndpointConnectionNotificationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReturnValue != nil {
+		s.WriteBool(schemas.ModifyVpcEndpointConnectionNotificationResult_ReturnValue, *v.ReturnValue)
+	}
+}
+func (v *ModifyVpcEndpointConnectionNotificationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyVpcEndpointConnectionNotificationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyVpcEndpointConnectionNotificationResult_ReturnValue:
+			v.ReturnValue = new(bool)
+			return d.ReadBool(schemas.ModifyVpcEndpointConnectionNotificationResult_ReturnValue, v.ReturnValue)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyVpcEndpointConnectionNotificationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyVpcEndpointConnectionNotification, schemas.ModifyVpcEndpointConnectionNotificationRequest, schemas.ModifyVpcEndpointConnectionNotificationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyVpcEndpointConnectionNotification{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyVpcEndpointConnectionNotification, schemas.ModifyVpcEndpointConnectionNotificationRequest, schemas.ModifyVpcEndpointConnectionNotificationResult), output: &ModifyVpcEndpointConnectionNotificationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyVpcEndpointConnectionNotification{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyVpcEndpointConnectionNotification"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyVpcEndpointConnectionNotificationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyVpcEndpointConnectionNotification(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -147,22 +138,8 @@ func (c *Client) addOperationModifyVpcEndpointConnectionNotificationMiddlewares(
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyVpcEndpointConnectionNotification(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyVpcEndpointConnectionNotification",
-	}
 }

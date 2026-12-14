@@ -1,0 +1,7 @@
+POST /service/BaldrApiService/operation/ListTags
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿jMaxResultsiNextTokenm__NextToken__jResourceIdn__ResourceId__ÿ

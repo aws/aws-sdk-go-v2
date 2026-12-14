@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/UpdateConnectionAliasPermission
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿gAliasIdk__AliasId__xConnectionAliasPermission¿pAllowAssociationõoSharedAccountIds__SharedAccountId__ÿÿ

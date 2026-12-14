@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/CreateWorkspaceBundle
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿qBundleDescriptionu__BundleDescription__jBundleNamen__BundleName__kComputeType¿dNameeVALUEÿgImageIdk__ImageId__kRootStorage¿hCapacityl__Capacity__ÿdTagsŸ¿cKeyg__Key__eValuei__Value__ÿ¿cKeyg__Key__eValuei__Value__ÿÿkUserStorage¿hCapacityl__Capacity__ÿÿ

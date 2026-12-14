@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Describes reservations that are associated with Dedicated Hosts in your account.
@@ -63,6 +63,27 @@ type DescribeHostReservationsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeHostReservationsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeHostReservationsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeHostReservationsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filter != nil {
+		serializeFilterList(s, schemas.DescribeHostReservationsRequest_Filter, v.Filter)
+	}
+	if v.HostReservationIdSet != nil {
+		serializeHostReservationIdSet(s, schemas.DescribeHostReservationsRequest_HostReservationIdSet, v.HostReservationIdSet)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeHostReservationsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeHostReservationsRequest_NextToken, *v.NextToken)
+	}
+}
+
 type DescribeHostReservationsOutput struct {
 
 	// Details about the reservation's configuration.
@@ -78,74 +99,50 @@ type DescribeHostReservationsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeHostReservationsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeHostReservationsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeHostReservationsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostReservationSet != nil {
+		serializeHostReservationSet(s, schemas.DescribeHostReservationsResult_HostReservationSet, v.HostReservationSet)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeHostReservationsResult_NextToken, *v.NextToken)
+	}
+}
+func (v *DescribeHostReservationsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeHostReservationsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeHostReservationsResult_HostReservationSet:
+			return deserializeHostReservationSet(d, schemas.DescribeHostReservationsResult_HostReservationSet, &v.HostReservationSet)
+		case schemas.DescribeHostReservationsResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeHostReservationsResult_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeHostReservationsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeHostReservations, schemas.DescribeHostReservationsRequest, schemas.DescribeHostReservationsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeHostReservations{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeHostReservations, schemas.DescribeHostReservationsRequest, schemas.DescribeHostReservationsResult), output: &DescribeHostReservationsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeHostReservations{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeHostReservations"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeHostReservations(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -158,12 +155,6 @@ func (c *Client) addOperationDescribeHostReservationsMiddlewares(stack *middlewa
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -269,11 +260,3 @@ type DescribeHostReservationsAPIClient interface {
 }
 
 var _ DescribeHostReservationsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeHostReservations(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeHostReservations",
-	}
-}

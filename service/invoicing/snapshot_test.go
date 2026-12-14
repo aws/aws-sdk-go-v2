@@ -122,6 +122,18 @@ func TestCheckSnapshot_DeleteProcurementPortalPreference(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetEinvoiceDocument(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetEinvoiceDocument(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetEinvoiceDocument")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetInvoicePDF(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetInvoicePDF(context.Background(), nil, func(o *Options) {
@@ -194,6 +206,30 @@ func TestCheckSnapshot_ListProcurementPortalPreferences(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListProcurementPortals(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListProcurementPortals(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListProcurementPortals")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListProcurementPortalSuppliers(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListProcurementPortalSuppliers(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListProcurementPortalSuppliers")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListTagsForResource(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListTagsForResource(context.Background(), nil, func(o *Options) {
@@ -211,6 +247,18 @@ func TestCheckSnapshot_PutProcurementPortalPreference(t *testing.T) {
 	_, err := svc.PutProcurementPortalPreference(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "PutProcurementPortalPreference")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_SendProcurementPortalValidation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SendProcurementPortalValidation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "SendProcurementPortalValidation")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -259,6 +307,18 @@ func TestCheckSnapshot_UpdateProcurementPortalPreferenceStatus(t *testing.T) {
 	_, err := svc.UpdateProcurementPortalPreferenceStatus(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "UpdateProcurementPortalPreferenceStatus")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_VerifyProcurementPortalValidation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.VerifyProcurementPortalValidation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "VerifyProcurementPortalValidation")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -318,6 +378,18 @@ func TestUpdateSnapshot_DeleteProcurementPortalPreference(t *testing.T) {
 	_, err := svc.DeleteProcurementPortalPreference(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteProcurementPortalPreference")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetEinvoiceDocument(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetEinvoiceDocument(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetEinvoiceDocument")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -397,6 +469,30 @@ func TestUpdateSnapshot_ListProcurementPortalPreferences(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListProcurementPortals(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListProcurementPortals(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListProcurementPortals")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListProcurementPortalSuppliers(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListProcurementPortalSuppliers(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListProcurementPortalSuppliers")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListTagsForResource(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListTagsForResource(context.Background(), nil, func(o *Options) {
@@ -414,6 +510,18 @@ func TestUpdateSnapshot_PutProcurementPortalPreference(t *testing.T) {
 	_, err := svc.PutProcurementPortalPreference(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "PutProcurementPortalPreference")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_SendProcurementPortalValidation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SendProcurementPortalValidation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "SendProcurementPortalValidation")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -462,6 +570,18 @@ func TestUpdateSnapshot_UpdateProcurementPortalPreferenceStatus(t *testing.T) {
 	_, err := svc.UpdateProcurementPortalPreferenceStatus(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateProcurementPortalPreferenceStatus")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_VerifyProcurementPortalValidation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.VerifyProcurementPortalValidation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "VerifyProcurementPortalValidation")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

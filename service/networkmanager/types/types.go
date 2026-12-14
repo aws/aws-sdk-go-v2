@@ -3,6 +3,8 @@
 package types
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/networkmanager/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
 	"time"
 )
@@ -18,6 +20,34 @@ type AccountStatus struct {
 	SLRDeploymentStatus *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *AccountStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccountStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccountStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.AccountStatus_AccountId, *v.AccountId)
+	}
+	if v.SLRDeploymentStatus != nil {
+		s.WriteString(schemas.AccountStatus_SLRDeploymentStatus, *v.SLRDeploymentStatus)
+	}
+}
+func (v *AccountStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccountStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccountStatus_AccountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.AccountStatus_AccountId, v.AccountId)
+		case schemas.AccountStatus_SLRDeploymentStatus:
+			v.SLRDeploymentStatus = new(string)
+			return d.ReadString(schemas.AccountStatus_SLRDeploymentStatus, v.SLRDeploymentStatus)
+		}
+		return nil
+	})
 }
 
 // Describes a core network attachment.
@@ -53,6 +83,15 @@ type Attachment struct {
 	// Describes the error associated with the attachment request.
 	LastModificationErrors []AttachmentError
 
+	// The state of NAT gateway support on the attachment. This is returned only to
+	// the core network owner for attachment types that support NAT.
+	NatGatewaySupport NatGatewaySupportState
+
+	// Indicates whether the core network installs system routes for the NAT CIDR
+	// blocks of the attachment's NAT rules. This is returned only to the core network
+	// owner for attachment types that support NAT.
+	NatSystemRouteSupport *bool
+
 	// The name of the network function group.
 	NetworkFunctionGroupName *string
 
@@ -84,6 +123,155 @@ type Attachment struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Attachment) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Attachment)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Attachment) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttachmentId != nil {
+		s.WriteString(schemas.Attachment_AttachmentId, *v.AttachmentId)
+	}
+	if v.AttachmentPolicyRuleNumber != nil {
+		s.WriteInt32(schemas.Attachment_AttachmentPolicyRuleNumber, *v.AttachmentPolicyRuleNumber)
+	}
+	if v.AttachmentType != "" {
+		s.WriteString(schemas.Attachment_AttachmentType, string(v.AttachmentType))
+	}
+	if v.CoreNetworkArn != nil {
+		s.WriteString(schemas.Attachment_CoreNetworkArn, *v.CoreNetworkArn)
+	}
+	if v.CoreNetworkId != nil {
+		s.WriteString(schemas.Attachment_CoreNetworkId, *v.CoreNetworkId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.Attachment_CreatedAt, *v.CreatedAt)
+	}
+	if v.EdgeLocation != nil {
+		s.WriteString(schemas.Attachment_EdgeLocation, *v.EdgeLocation)
+	}
+	if v.EdgeLocations != nil {
+		serializeExternalRegionCodeList(s, schemas.Attachment_EdgeLocations, v.EdgeLocations)
+	}
+	if v.LastModificationErrors != nil {
+		serializeAttachmentErrorList(s, schemas.Attachment_LastModificationErrors, v.LastModificationErrors)
+	}
+	if v.NatGatewaySupport != "" {
+		s.WriteString(schemas.Attachment_NatGatewaySupport, string(v.NatGatewaySupport))
+	}
+	if v.NatSystemRouteSupport != nil {
+		s.WriteBool(schemas.Attachment_NatSystemRouteSupport, *v.NatSystemRouteSupport)
+	}
+	if v.NetworkFunctionGroupName != nil {
+		s.WriteString(schemas.Attachment_NetworkFunctionGroupName, *v.NetworkFunctionGroupName)
+	}
+	if v.OwnerAccountId != nil {
+		s.WriteString(schemas.Attachment_OwnerAccountId, *v.OwnerAccountId)
+	}
+	if v.ProposedNetworkFunctionGroupChange != nil {
+		s.WriteStruct(schemas.Attachment_ProposedNetworkFunctionGroupChange)
+		v.ProposedNetworkFunctionGroupChange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProposedSegmentChange != nil {
+		s.WriteStruct(schemas.Attachment_ProposedSegmentChange)
+		v.ProposedSegmentChange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.Attachment_ResourceArn, *v.ResourceArn)
+	}
+	if v.SegmentName != nil {
+		s.WriteString(schemas.Attachment_SegmentName, *v.SegmentName)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.Attachment_State, string(v.State))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.Attachment_Tags, v.Tags)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.Attachment_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *Attachment) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Attachment, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Attachment_AttachmentId:
+			v.AttachmentId = new(string)
+			return d.ReadString(schemas.Attachment_AttachmentId, v.AttachmentId)
+		case schemas.Attachment_AttachmentPolicyRuleNumber:
+			v.AttachmentPolicyRuleNumber = new(int32)
+			return d.ReadInt32(schemas.Attachment_AttachmentPolicyRuleNumber, v.AttachmentPolicyRuleNumber)
+		case schemas.Attachment_AttachmentType:
+			var ev string
+			if err := d.ReadString(schemas.Attachment_AttachmentType, &ev); err != nil {
+				return err
+			}
+			v.AttachmentType = AttachmentType(ev)
+			return nil
+		case schemas.Attachment_CoreNetworkArn:
+			v.CoreNetworkArn = new(string)
+			return d.ReadString(schemas.Attachment_CoreNetworkArn, v.CoreNetworkArn)
+		case schemas.Attachment_CoreNetworkId:
+			v.CoreNetworkId = new(string)
+			return d.ReadString(schemas.Attachment_CoreNetworkId, v.CoreNetworkId)
+		case schemas.Attachment_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.Attachment_CreatedAt, v.CreatedAt)
+		case schemas.Attachment_EdgeLocation:
+			v.EdgeLocation = new(string)
+			return d.ReadString(schemas.Attachment_EdgeLocation, v.EdgeLocation)
+		case schemas.Attachment_EdgeLocations:
+			return deserializeExternalRegionCodeList(d, schemas.Attachment_EdgeLocations, &v.EdgeLocations)
+		case schemas.Attachment_LastModificationErrors:
+			return deserializeAttachmentErrorList(d, schemas.Attachment_LastModificationErrors, &v.LastModificationErrors)
+		case schemas.Attachment_NatGatewaySupport:
+			var ev string
+			if err := d.ReadString(schemas.Attachment_NatGatewaySupport, &ev); err != nil {
+				return err
+			}
+			v.NatGatewaySupport = NatGatewaySupportState(ev)
+			return nil
+		case schemas.Attachment_NatSystemRouteSupport:
+			v.NatSystemRouteSupport = new(bool)
+			return d.ReadBool(schemas.Attachment_NatSystemRouteSupport, v.NatSystemRouteSupport)
+		case schemas.Attachment_NetworkFunctionGroupName:
+			v.NetworkFunctionGroupName = new(string)
+			return d.ReadString(schemas.Attachment_NetworkFunctionGroupName, v.NetworkFunctionGroupName)
+		case schemas.Attachment_OwnerAccountId:
+			v.OwnerAccountId = new(string)
+			return d.ReadString(schemas.Attachment_OwnerAccountId, v.OwnerAccountId)
+		case schemas.Attachment_ProposedNetworkFunctionGroupChange:
+			v.ProposedNetworkFunctionGroupChange = &ProposedNetworkFunctionGroupChange{}
+			return v.ProposedNetworkFunctionGroupChange.Deserialize(d)
+		case schemas.Attachment_ProposedSegmentChange:
+			v.ProposedSegmentChange = &ProposedSegmentChange{}
+			return v.ProposedSegmentChange.Deserialize(d)
+		case schemas.Attachment_ResourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.Attachment_ResourceArn, v.ResourceArn)
+		case schemas.Attachment_SegmentName:
+			v.SegmentName = new(string)
+			return d.ReadString(schemas.Attachment_SegmentName, v.SegmentName)
+		case schemas.Attachment_State:
+			var ev string
+			if err := d.ReadString(schemas.Attachment_State, &ev); err != nil {
+				return err
+			}
+			v.State = AttachmentState(ev)
+			return nil
+		case schemas.Attachment_Tags:
+			return deserializeTagList(d, schemas.Attachment_Tags, &v.Tags)
+		case schemas.Attachment_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.Attachment_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // Describes the error associated with an attachment request.
 type AttachmentError struct {
 
@@ -100,6 +288,112 @@ type AttachmentError struct {
 	ResourceArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *AttachmentError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AttachmentError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AttachmentError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.AttachmentError_Code, string(v.Code))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.AttachmentError_Message, *v.Message)
+	}
+	if v.RequestId != nil {
+		s.WriteString(schemas.AttachmentError_RequestId, *v.RequestId)
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.AttachmentError_ResourceArn, *v.ResourceArn)
+	}
+}
+func (v *AttachmentError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AttachmentError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AttachmentError_Code:
+			var ev string
+			if err := d.ReadString(schemas.AttachmentError_Code, &ev); err != nil {
+				return err
+			}
+			v.Code = AttachmentErrorCode(ev)
+			return nil
+		case schemas.AttachmentError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.AttachmentError_Message, v.Message)
+		case schemas.AttachmentError_RequestId:
+			v.RequestId = new(string)
+			return d.ReadString(schemas.AttachmentError_RequestId, v.RequestId)
+		case schemas.AttachmentError_ResourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.AttachmentError_ResourceArn, v.ResourceArn)
+		}
+		return nil
+	})
+}
+
+// Describes the NAT configuration of a core network attachment.
+type AttachmentNatConfiguration struct {
+
+	// The ID of the attachment.
+	AttachmentId *string
+
+	// The NAT rules of the attachment.
+	NatGatewayRules []NatRule
+
+	// The state of NAT gateway support on the attachment.
+	NatGatewaySupport NatGatewaySupportState
+
+	// Indicates whether the core network installs system routes for the NAT CIDR
+	// blocks of the attachment's NAT rules.
+	NatSystemRouteSupport *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *AttachmentNatConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AttachmentNatConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AttachmentNatConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttachmentId != nil {
+		s.WriteString(schemas.AttachmentNatConfiguration_AttachmentId, *v.AttachmentId)
+	}
+	if v.NatGatewayRules != nil {
+		serializeNatRuleList(s, schemas.AttachmentNatConfiguration_NatGatewayRules, v.NatGatewayRules)
+	}
+	if v.NatGatewaySupport != "" {
+		s.WriteString(schemas.AttachmentNatConfiguration_NatGatewaySupport, string(v.NatGatewaySupport))
+	}
+	if v.NatSystemRouteSupport != nil {
+		s.WriteBool(schemas.AttachmentNatConfiguration_NatSystemRouteSupport, *v.NatSystemRouteSupport)
+	}
+}
+func (v *AttachmentNatConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AttachmentNatConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AttachmentNatConfiguration_AttachmentId:
+			v.AttachmentId = new(string)
+			return d.ReadString(schemas.AttachmentNatConfiguration_AttachmentId, v.AttachmentId)
+		case schemas.AttachmentNatConfiguration_NatGatewayRules:
+			return deserializeNatRuleList(d, schemas.AttachmentNatConfiguration_NatGatewayRules, &v.NatGatewayRules)
+		case schemas.AttachmentNatConfiguration_NatGatewaySupport:
+			var ev string
+			if err := d.ReadString(schemas.AttachmentNatConfiguration_NatGatewaySupport, &ev); err != nil {
+				return err
+			}
+			v.NatGatewaySupport = NatGatewaySupportState(ev)
+			return nil
+		case schemas.AttachmentNatConfiguration_NatSystemRouteSupport:
+			v.NatSystemRouteSupport = new(bool)
+			return d.ReadBool(schemas.AttachmentNatConfiguration_NatSystemRouteSupport, v.NatSystemRouteSupport)
+		}
+		return nil
+	})
 }
 
 // Summary information about routing policy associations for an attachment.
@@ -120,6 +414,44 @@ type AttachmentRoutingPolicyAssociationSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AttachmentRoutingPolicyAssociationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AttachmentRoutingPolicyAssociationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AttachmentRoutingPolicyAssociationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociatedRoutingPolicies != nil {
+		serializeConstrainedStringList(s, schemas.AttachmentRoutingPolicyAssociationSummary_AssociatedRoutingPolicies, v.AssociatedRoutingPolicies)
+	}
+	if v.AttachmentId != nil {
+		s.WriteString(schemas.AttachmentRoutingPolicyAssociationSummary_AttachmentId, *v.AttachmentId)
+	}
+	if v.PendingRoutingPolicies != nil {
+		serializeConstrainedStringList(s, schemas.AttachmentRoutingPolicyAssociationSummary_PendingRoutingPolicies, v.PendingRoutingPolicies)
+	}
+	if v.RoutingPolicyLabel != nil {
+		s.WriteString(schemas.AttachmentRoutingPolicyAssociationSummary_RoutingPolicyLabel, *v.RoutingPolicyLabel)
+	}
+}
+func (v *AttachmentRoutingPolicyAssociationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AttachmentRoutingPolicyAssociationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AttachmentRoutingPolicyAssociationSummary_AssociatedRoutingPolicies:
+			return deserializeConstrainedStringList(d, schemas.AttachmentRoutingPolicyAssociationSummary_AssociatedRoutingPolicies, &v.AssociatedRoutingPolicies)
+		case schemas.AttachmentRoutingPolicyAssociationSummary_AttachmentId:
+			v.AttachmentId = new(string)
+			return d.ReadString(schemas.AttachmentRoutingPolicyAssociationSummary_AttachmentId, v.AttachmentId)
+		case schemas.AttachmentRoutingPolicyAssociationSummary_PendingRoutingPolicies:
+			return deserializeConstrainedStringList(d, schemas.AttachmentRoutingPolicyAssociationSummary_PendingRoutingPolicies, &v.PendingRoutingPolicies)
+		case schemas.AttachmentRoutingPolicyAssociationSummary_RoutingPolicyLabel:
+			v.RoutingPolicyLabel = new(string)
+			return d.ReadString(schemas.AttachmentRoutingPolicyAssociationSummary_RoutingPolicyLabel, v.RoutingPolicyLabel)
+		}
+		return nil
+	})
+}
+
 // Specifies a location in Amazon Web Services.
 type AWSLocation struct {
 
@@ -131,6 +463,34 @@ type AWSLocation struct {
 	Zone *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *AWSLocation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AWSLocation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AWSLocation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SubnetArn != nil {
+		s.WriteString(schemas.AWSLocation_SubnetArn, *v.SubnetArn)
+	}
+	if v.Zone != nil {
+		s.WriteString(schemas.AWSLocation_Zone, *v.Zone)
+	}
+}
+func (v *AWSLocation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AWSLocation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AWSLocation_SubnetArn:
+			v.SubnetArn = new(string)
+			return d.ReadString(schemas.AWSLocation_SubnetArn, v.SubnetArn)
+		case schemas.AWSLocation_Zone:
+			v.Zone = new(string)
+			return d.ReadString(schemas.AWSLocation_Zone, v.Zone)
+		}
+		return nil
+	})
 }
 
 // Describes bandwidth information.
@@ -145,6 +505,34 @@ type Bandwidth struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Bandwidth) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Bandwidth)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Bandwidth) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DownloadSpeed != nil {
+		s.WriteInt32(schemas.Bandwidth_DownloadSpeed, *v.DownloadSpeed)
+	}
+	if v.UploadSpeed != nil {
+		s.WriteInt32(schemas.Bandwidth_UploadSpeed, *v.UploadSpeed)
+	}
+}
+func (v *Bandwidth) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Bandwidth, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Bandwidth_DownloadSpeed:
+			v.DownloadSpeed = new(int32)
+			return d.ReadInt32(schemas.Bandwidth_DownloadSpeed, v.DownloadSpeed)
+		case schemas.Bandwidth_UploadSpeed:
+			v.UploadSpeed = new(int32)
+			return d.ReadInt32(schemas.Bandwidth_UploadSpeed, v.UploadSpeed)
+		}
+		return nil
+	})
+}
+
 // Describes the BGP options.
 type BgpOptions struct {
 
@@ -152,6 +540,28 @@ type BgpOptions struct {
 	PeerAsn *int64
 
 	noSmithyDocumentSerde
+}
+
+func (v *BgpOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BgpOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BgpOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PeerAsn != nil {
+		s.WriteInt64(schemas.BgpOptions_PeerAsn, *v.PeerAsn)
+	}
+}
+func (v *BgpOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BgpOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BgpOptions_PeerAsn:
+			v.PeerAsn = new(int64)
+			return d.ReadInt64(schemas.BgpOptions_PeerAsn, v.PeerAsn)
+		}
+		return nil
+	})
 }
 
 // Describes a core network Connect attachment.
@@ -169,6 +579,44 @@ type ConnectAttachment struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ConnectAttachment) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectAttachment)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectAttachment) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attachment != nil {
+		s.WriteStruct(schemas.ConnectAttachment_Attachment)
+		v.Attachment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Options != nil {
+		s.WriteStruct(schemas.ConnectAttachment_Options)
+		v.Options.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TransportAttachmentId != nil {
+		s.WriteString(schemas.ConnectAttachment_TransportAttachmentId, *v.TransportAttachmentId)
+	}
+}
+func (v *ConnectAttachment) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectAttachment, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectAttachment_Attachment:
+			v.Attachment = &Attachment{}
+			return v.Attachment.Deserialize(d)
+		case schemas.ConnectAttachment_Options:
+			v.Options = &ConnectAttachmentOptions{}
+			return v.Options.Deserialize(d)
+		case schemas.ConnectAttachment_TransportAttachmentId:
+			v.TransportAttachmentId = new(string)
+			return d.ReadString(schemas.ConnectAttachment_TransportAttachmentId, v.TransportAttachmentId)
+		}
+		return nil
+	})
+}
+
 // Describes a core network Connect attachment options.
 type ConnectAttachmentOptions struct {
 
@@ -176,6 +624,32 @@ type ConnectAttachmentOptions struct {
 	Protocol TunnelProtocol
 
 	noSmithyDocumentSerde
+}
+
+func (v *ConnectAttachmentOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectAttachmentOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectAttachmentOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Protocol != "" {
+		s.WriteString(schemas.ConnectAttachmentOptions_Protocol, string(v.Protocol))
+	}
+}
+func (v *ConnectAttachmentOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectAttachmentOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectAttachmentOptions_Protocol:
+			var ev string
+			if err := d.ReadString(schemas.ConnectAttachmentOptions_Protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = TunnelProtocol(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Describes a connection.
@@ -217,6 +691,91 @@ type Connection struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Connection) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Connection)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Connection) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectedDeviceId != nil {
+		s.WriteString(schemas.Connection_ConnectedDeviceId, *v.ConnectedDeviceId)
+	}
+	if v.ConnectedLinkId != nil {
+		s.WriteString(schemas.Connection_ConnectedLinkId, *v.ConnectedLinkId)
+	}
+	if v.ConnectionArn != nil {
+		s.WriteString(schemas.Connection_ConnectionArn, *v.ConnectionArn)
+	}
+	if v.ConnectionId != nil {
+		s.WriteString(schemas.Connection_ConnectionId, *v.ConnectionId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.Connection_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.Connection_Description, *v.Description)
+	}
+	if v.DeviceId != nil {
+		s.WriteString(schemas.Connection_DeviceId, *v.DeviceId)
+	}
+	if v.GlobalNetworkId != nil {
+		s.WriteString(schemas.Connection_GlobalNetworkId, *v.GlobalNetworkId)
+	}
+	if v.LinkId != nil {
+		s.WriteString(schemas.Connection_LinkId, *v.LinkId)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.Connection_State, string(v.State))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.Connection_Tags, v.Tags)
+	}
+}
+func (v *Connection) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Connection, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Connection_ConnectedDeviceId:
+			v.ConnectedDeviceId = new(string)
+			return d.ReadString(schemas.Connection_ConnectedDeviceId, v.ConnectedDeviceId)
+		case schemas.Connection_ConnectedLinkId:
+			v.ConnectedLinkId = new(string)
+			return d.ReadString(schemas.Connection_ConnectedLinkId, v.ConnectedLinkId)
+		case schemas.Connection_ConnectionArn:
+			v.ConnectionArn = new(string)
+			return d.ReadString(schemas.Connection_ConnectionArn, v.ConnectionArn)
+		case schemas.Connection_ConnectionId:
+			v.ConnectionId = new(string)
+			return d.ReadString(schemas.Connection_ConnectionId, v.ConnectionId)
+		case schemas.Connection_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.Connection_CreatedAt, v.CreatedAt)
+		case schemas.Connection_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.Connection_Description, v.Description)
+		case schemas.Connection_DeviceId:
+			v.DeviceId = new(string)
+			return d.ReadString(schemas.Connection_DeviceId, v.DeviceId)
+		case schemas.Connection_GlobalNetworkId:
+			v.GlobalNetworkId = new(string)
+			return d.ReadString(schemas.Connection_GlobalNetworkId, v.GlobalNetworkId)
+		case schemas.Connection_LinkId:
+			v.LinkId = new(string)
+			return d.ReadString(schemas.Connection_LinkId, v.LinkId)
+		case schemas.Connection_State:
+			var ev string
+			if err := d.ReadString(schemas.Connection_State, &ev); err != nil {
+				return err
+			}
+			v.State = ConnectionState(ev)
+			return nil
+		case schemas.Connection_Tags:
+			return deserializeTagList(d, schemas.Connection_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
 // Describes connection health.
 type ConnectionHealth struct {
 
@@ -230,6 +789,48 @@ type ConnectionHealth struct {
 	Type ConnectionType
 
 	noSmithyDocumentSerde
+}
+
+func (v *ConnectionHealth) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectionHealth)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectionHealth) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.ConnectionHealth_Status, string(v.Status))
+	}
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.ConnectionHealth_Timestamp, *v.Timestamp)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.ConnectionHealth_Type, string(v.Type))
+	}
+}
+func (v *ConnectionHealth) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectionHealth, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectionHealth_Status:
+			var ev string
+			if err := d.ReadString(schemas.ConnectionHealth_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ConnectionStatus(ev)
+			return nil
+		case schemas.ConnectionHealth_Timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.ConnectionHealth_Timestamp, v.Timestamp)
+		case schemas.ConnectionHealth_Type:
+			var ev string
+			if err := d.ReadString(schemas.ConnectionHealth_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = ConnectionType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Describes a core network Connect peer.
@@ -269,6 +870,86 @@ type ConnectPeer struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ConnectPeer) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectPeer)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectPeer) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Configuration != nil {
+		s.WriteStruct(schemas.ConnectPeer_Configuration)
+		v.Configuration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ConnectAttachmentId != nil {
+		s.WriteString(schemas.ConnectPeer_ConnectAttachmentId, *v.ConnectAttachmentId)
+	}
+	if v.ConnectPeerId != nil {
+		s.WriteString(schemas.ConnectPeer_ConnectPeerId, *v.ConnectPeerId)
+	}
+	if v.CoreNetworkId != nil {
+		s.WriteString(schemas.ConnectPeer_CoreNetworkId, *v.CoreNetworkId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ConnectPeer_CreatedAt, *v.CreatedAt)
+	}
+	if v.EdgeLocation != nil {
+		s.WriteString(schemas.ConnectPeer_EdgeLocation, *v.EdgeLocation)
+	}
+	if v.LastModificationErrors != nil {
+		serializeConnectPeerErrorList(s, schemas.ConnectPeer_LastModificationErrors, v.LastModificationErrors)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.ConnectPeer_State, string(v.State))
+	}
+	if v.SubnetArn != nil {
+		s.WriteString(schemas.ConnectPeer_SubnetArn, *v.SubnetArn)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.ConnectPeer_Tags, v.Tags)
+	}
+}
+func (v *ConnectPeer) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectPeer, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectPeer_Configuration:
+			v.Configuration = &ConnectPeerConfiguration{}
+			return v.Configuration.Deserialize(d)
+		case schemas.ConnectPeer_ConnectAttachmentId:
+			v.ConnectAttachmentId = new(string)
+			return d.ReadString(schemas.ConnectPeer_ConnectAttachmentId, v.ConnectAttachmentId)
+		case schemas.ConnectPeer_ConnectPeerId:
+			v.ConnectPeerId = new(string)
+			return d.ReadString(schemas.ConnectPeer_ConnectPeerId, v.ConnectPeerId)
+		case schemas.ConnectPeer_CoreNetworkId:
+			v.CoreNetworkId = new(string)
+			return d.ReadString(schemas.ConnectPeer_CoreNetworkId, v.CoreNetworkId)
+		case schemas.ConnectPeer_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ConnectPeer_CreatedAt, v.CreatedAt)
+		case schemas.ConnectPeer_EdgeLocation:
+			v.EdgeLocation = new(string)
+			return d.ReadString(schemas.ConnectPeer_EdgeLocation, v.EdgeLocation)
+		case schemas.ConnectPeer_LastModificationErrors:
+			return deserializeConnectPeerErrorList(d, schemas.ConnectPeer_LastModificationErrors, &v.LastModificationErrors)
+		case schemas.ConnectPeer_State:
+			var ev string
+			if err := d.ReadString(schemas.ConnectPeer_State, &ev); err != nil {
+				return err
+			}
+			v.State = ConnectPeerState(ev)
+			return nil
+		case schemas.ConnectPeer_SubnetArn:
+			v.SubnetArn = new(string)
+			return d.ReadString(schemas.ConnectPeer_SubnetArn, v.SubnetArn)
+		case schemas.ConnectPeer_Tags:
+			return deserializeTagList(d, schemas.ConnectPeer_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
 // Describes a core network Connect peer association.
 type ConnectPeerAssociation struct {
 
@@ -290,6 +971,56 @@ type ConnectPeerAssociation struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ConnectPeerAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectPeerAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectPeerAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectPeerId != nil {
+		s.WriteString(schemas.ConnectPeerAssociation_ConnectPeerId, *v.ConnectPeerId)
+	}
+	if v.DeviceId != nil {
+		s.WriteString(schemas.ConnectPeerAssociation_DeviceId, *v.DeviceId)
+	}
+	if v.GlobalNetworkId != nil {
+		s.WriteString(schemas.ConnectPeerAssociation_GlobalNetworkId, *v.GlobalNetworkId)
+	}
+	if v.LinkId != nil {
+		s.WriteString(schemas.ConnectPeerAssociation_LinkId, *v.LinkId)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.ConnectPeerAssociation_State, string(v.State))
+	}
+}
+func (v *ConnectPeerAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectPeerAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectPeerAssociation_ConnectPeerId:
+			v.ConnectPeerId = new(string)
+			return d.ReadString(schemas.ConnectPeerAssociation_ConnectPeerId, v.ConnectPeerId)
+		case schemas.ConnectPeerAssociation_DeviceId:
+			v.DeviceId = new(string)
+			return d.ReadString(schemas.ConnectPeerAssociation_DeviceId, v.DeviceId)
+		case schemas.ConnectPeerAssociation_GlobalNetworkId:
+			v.GlobalNetworkId = new(string)
+			return d.ReadString(schemas.ConnectPeerAssociation_GlobalNetworkId, v.GlobalNetworkId)
+		case schemas.ConnectPeerAssociation_LinkId:
+			v.LinkId = new(string)
+			return d.ReadString(schemas.ConnectPeerAssociation_LinkId, v.LinkId)
+		case schemas.ConnectPeerAssociation_State:
+			var ev string
+			if err := d.ReadString(schemas.ConnectPeerAssociation_State, &ev); err != nil {
+				return err
+			}
+			v.State = ConnectPeerAssociationState(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Describes a core network BGP configuration.
 type ConnectPeerBgpConfiguration struct {
 
@@ -306,6 +1037,46 @@ type ConnectPeerBgpConfiguration struct {
 	PeerAsn *int64
 
 	noSmithyDocumentSerde
+}
+
+func (v *ConnectPeerBgpConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectPeerBgpConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectPeerBgpConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CoreNetworkAddress != nil {
+		s.WriteString(schemas.ConnectPeerBgpConfiguration_CoreNetworkAddress, *v.CoreNetworkAddress)
+	}
+	if v.CoreNetworkAsn != nil {
+		s.WriteInt64(schemas.ConnectPeerBgpConfiguration_CoreNetworkAsn, *v.CoreNetworkAsn)
+	}
+	if v.PeerAddress != nil {
+		s.WriteString(schemas.ConnectPeerBgpConfiguration_PeerAddress, *v.PeerAddress)
+	}
+	if v.PeerAsn != nil {
+		s.WriteInt64(schemas.ConnectPeerBgpConfiguration_PeerAsn, *v.PeerAsn)
+	}
+}
+func (v *ConnectPeerBgpConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectPeerBgpConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectPeerBgpConfiguration_CoreNetworkAddress:
+			v.CoreNetworkAddress = new(string)
+			return d.ReadString(schemas.ConnectPeerBgpConfiguration_CoreNetworkAddress, v.CoreNetworkAddress)
+		case schemas.ConnectPeerBgpConfiguration_CoreNetworkAsn:
+			v.CoreNetworkAsn = new(int64)
+			return d.ReadInt64(schemas.ConnectPeerBgpConfiguration_CoreNetworkAsn, v.CoreNetworkAsn)
+		case schemas.ConnectPeerBgpConfiguration_PeerAddress:
+			v.PeerAddress = new(string)
+			return d.ReadString(schemas.ConnectPeerBgpConfiguration_PeerAddress, v.PeerAddress)
+		case schemas.ConnectPeerBgpConfiguration_PeerAsn:
+			v.PeerAsn = new(int64)
+			return d.ReadInt64(schemas.ConnectPeerBgpConfiguration_PeerAsn, v.PeerAsn)
+		}
+		return nil
+	})
 }
 
 // Describes a core network Connect peer configuration.
@@ -329,6 +1100,54 @@ type ConnectPeerConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ConnectPeerConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectPeerConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectPeerConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BgpConfigurations != nil {
+		serializeConnectPeerBgpConfigurationList(s, schemas.ConnectPeerConfiguration_BgpConfigurations, v.BgpConfigurations)
+	}
+	if v.CoreNetworkAddress != nil {
+		s.WriteString(schemas.ConnectPeerConfiguration_CoreNetworkAddress, *v.CoreNetworkAddress)
+	}
+	if v.InsideCidrBlocks != nil {
+		serializeConstrainedStringList(s, schemas.ConnectPeerConfiguration_InsideCidrBlocks, v.InsideCidrBlocks)
+	}
+	if v.PeerAddress != nil {
+		s.WriteString(schemas.ConnectPeerConfiguration_PeerAddress, *v.PeerAddress)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.ConnectPeerConfiguration_Protocol, string(v.Protocol))
+	}
+}
+func (v *ConnectPeerConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectPeerConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectPeerConfiguration_BgpConfigurations:
+			return deserializeConnectPeerBgpConfigurationList(d, schemas.ConnectPeerConfiguration_BgpConfigurations, &v.BgpConfigurations)
+		case schemas.ConnectPeerConfiguration_CoreNetworkAddress:
+			v.CoreNetworkAddress = new(string)
+			return d.ReadString(schemas.ConnectPeerConfiguration_CoreNetworkAddress, v.CoreNetworkAddress)
+		case schemas.ConnectPeerConfiguration_InsideCidrBlocks:
+			return deserializeConstrainedStringList(d, schemas.ConnectPeerConfiguration_InsideCidrBlocks, &v.InsideCidrBlocks)
+		case schemas.ConnectPeerConfiguration_PeerAddress:
+			v.PeerAddress = new(string)
+			return d.ReadString(schemas.ConnectPeerConfiguration_PeerAddress, v.PeerAddress)
+		case schemas.ConnectPeerConfiguration_Protocol:
+			var ev string
+			if err := d.ReadString(schemas.ConnectPeerConfiguration_Protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = TunnelProtocol(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Describes an error associated with a Connect peer request
 type ConnectPeerError struct {
 
@@ -345,6 +1164,50 @@ type ConnectPeerError struct {
 	ResourceArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ConnectPeerError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectPeerError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectPeerError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.ConnectPeerError_Code, string(v.Code))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.ConnectPeerError_Message, *v.Message)
+	}
+	if v.RequestId != nil {
+		s.WriteString(schemas.ConnectPeerError_RequestId, *v.RequestId)
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.ConnectPeerError_ResourceArn, *v.ResourceArn)
+	}
+}
+func (v *ConnectPeerError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectPeerError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectPeerError_Code:
+			var ev string
+			if err := d.ReadString(schemas.ConnectPeerError_Code, &ev); err != nil {
+				return err
+			}
+			v.Code = ConnectPeerErrorCode(ev)
+			return nil
+		case schemas.ConnectPeerError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ConnectPeerError_Message, v.Message)
+		case schemas.ConnectPeerError_RequestId:
+			v.RequestId = new(string)
+			return d.ReadString(schemas.ConnectPeerError_RequestId, v.RequestId)
+		case schemas.ConnectPeerError_ResourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.ConnectPeerError_ResourceArn, v.ResourceArn)
+		}
+		return nil
+	})
 }
 
 // Summary description of a Connect peer.
@@ -375,6 +1238,383 @@ type ConnectPeerSummary struct {
 	Tags []Tag
 
 	noSmithyDocumentSerde
+}
+
+func (v *ConnectPeerSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectPeerSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectPeerSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectAttachmentId != nil {
+		s.WriteString(schemas.ConnectPeerSummary_ConnectAttachmentId, *v.ConnectAttachmentId)
+	}
+	if v.ConnectPeerId != nil {
+		s.WriteString(schemas.ConnectPeerSummary_ConnectPeerId, *v.ConnectPeerId)
+	}
+	if v.ConnectPeerState != "" {
+		s.WriteString(schemas.ConnectPeerSummary_ConnectPeerState, string(v.ConnectPeerState))
+	}
+	if v.CoreNetworkId != nil {
+		s.WriteString(schemas.ConnectPeerSummary_CoreNetworkId, *v.CoreNetworkId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ConnectPeerSummary_CreatedAt, *v.CreatedAt)
+	}
+	if v.EdgeLocation != nil {
+		s.WriteString(schemas.ConnectPeerSummary_EdgeLocation, *v.EdgeLocation)
+	}
+	if v.SubnetArn != nil {
+		s.WriteString(schemas.ConnectPeerSummary_SubnetArn, *v.SubnetArn)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.ConnectPeerSummary_Tags, v.Tags)
+	}
+}
+func (v *ConnectPeerSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectPeerSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectPeerSummary_ConnectAttachmentId:
+			v.ConnectAttachmentId = new(string)
+			return d.ReadString(schemas.ConnectPeerSummary_ConnectAttachmentId, v.ConnectAttachmentId)
+		case schemas.ConnectPeerSummary_ConnectPeerId:
+			v.ConnectPeerId = new(string)
+			return d.ReadString(schemas.ConnectPeerSummary_ConnectPeerId, v.ConnectPeerId)
+		case schemas.ConnectPeerSummary_ConnectPeerState:
+			var ev string
+			if err := d.ReadString(schemas.ConnectPeerSummary_ConnectPeerState, &ev); err != nil {
+				return err
+			}
+			v.ConnectPeerState = ConnectPeerState(ev)
+			return nil
+		case schemas.ConnectPeerSummary_CoreNetworkId:
+			v.CoreNetworkId = new(string)
+			return d.ReadString(schemas.ConnectPeerSummary_CoreNetworkId, v.CoreNetworkId)
+		case schemas.ConnectPeerSummary_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ConnectPeerSummary_CreatedAt, v.CreatedAt)
+		case schemas.ConnectPeerSummary_EdgeLocation:
+			v.EdgeLocation = new(string)
+			return d.ReadString(schemas.ConnectPeerSummary_EdgeLocation, v.EdgeLocation)
+		case schemas.ConnectPeerSummary_SubnetArn:
+			v.SubnetArn = new(string)
+			return d.ReadString(schemas.ConnectPeerSummary_SubnetArn, v.SubnetArn)
+		case schemas.ConnectPeerSummary_Tags:
+			return deserializeTagList(d, schemas.ConnectPeerSummary_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
+// Describes a context entry that was added to or removed from a context store.
+type ContextChange struct {
+
+	// The type of change. The possible values are the following:
+	//
+	//   - ADDED : The context entry was added to the context store.
+	//
+	//   - REMOVED : The context entry was removed from the context store.
+	ChangeType ContextChangeType
+
+	// The context entry that was added or removed.
+	Context *ContextEntry
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContextChange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContextChange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContextChange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeType != "" {
+		s.WriteString(schemas.ContextChange_ChangeType, string(v.ChangeType))
+	}
+	if v.Context != nil {
+		s.WriteStruct(schemas.ContextChange_Context)
+		v.Context.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ContextChange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContextChange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContextChange_ChangeType:
+			var ev string
+			if err := d.ReadString(schemas.ContextChange_ChangeType, &ev); err != nil {
+				return err
+			}
+			v.ChangeType = ContextChangeType(ev)
+			return nil
+		case schemas.ContextChange_Context:
+			v.Context = &ContextEntry{}
+			return v.Context.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Describes a context entry in a context store. A context entry describes a
+// resource, such as a security group, subnet, or attachment.
+type ContextEntry struct {
+
+	// The type of the attachment, for example VPC . Network Manager returns this value
+	// only when the context type is Attachment .
+	AttachmentType *string
+
+	// The ID of the Availability Zone of the resource, for example use1-az2 . Network
+	// Manager returns this value only when the context type is Subnet .
+	AvailabilityZone *string
+
+	// The ID of the context entry.
+	ContextId *string
+
+	// The type of the context entry, for example SegmentId , Subnet , or Attachment .
+	ContextType *string
+
+	// The ID of the resource, for example a security group ID, subnet ID, or transit
+	// gateway attachment ID.
+	PublicId *string
+
+	// The Amazon Web Services Region of the resource.
+	Region *string
+
+	// The type of the segment, for example SecurityGroup . Network Manager returns
+	// this value only when the context type is SegmentId .
+	SegmentType *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContextEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContextEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContextEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttachmentType != nil {
+		s.WriteString(schemas.ContextEntry_AttachmentType, *v.AttachmentType)
+	}
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.ContextEntry_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.ContextId != nil {
+		s.WriteString(schemas.ContextEntry_ContextId, *v.ContextId)
+	}
+	if v.ContextType != nil {
+		s.WriteString(schemas.ContextEntry_ContextType, *v.ContextType)
+	}
+	if v.PublicId != nil {
+		s.WriteString(schemas.ContextEntry_PublicId, *v.PublicId)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.ContextEntry_Region, *v.Region)
+	}
+	if v.SegmentType != nil {
+		s.WriteString(schemas.ContextEntry_SegmentType, *v.SegmentType)
+	}
+}
+func (v *ContextEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContextEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContextEntry_AttachmentType:
+			v.AttachmentType = new(string)
+			return d.ReadString(schemas.ContextEntry_AttachmentType, v.AttachmentType)
+		case schemas.ContextEntry_AvailabilityZone:
+			v.AvailabilityZone = new(string)
+			return d.ReadString(schemas.ContextEntry_AvailabilityZone, v.AvailabilityZone)
+		case schemas.ContextEntry_ContextId:
+			v.ContextId = new(string)
+			return d.ReadString(schemas.ContextEntry_ContextId, v.ContextId)
+		case schemas.ContextEntry_ContextType:
+			v.ContextType = new(string)
+			return d.ReadString(schemas.ContextEntry_ContextType, v.ContextType)
+		case schemas.ContextEntry_PublicId:
+			v.PublicId = new(string)
+			return d.ReadString(schemas.ContextEntry_PublicId, v.PublicId)
+		case schemas.ContextEntry_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.ContextEntry_Region, v.Region)
+		case schemas.ContextEntry_SegmentType:
+			v.SegmentType = new(string)
+			return d.ReadString(schemas.ContextEntry_SegmentType, v.SegmentType)
+		}
+		return nil
+	})
+}
+
+// Describes a context store.
+type ContextStore struct {
+
+	// The Amazon Resource Name (ARN) of the context store.
+	ContextStoreArn *string
+
+	// The ID of the context store.
+	ContextStoreId *string
+
+	// The date and time that the context store was created.
+	CreatedAt *time.Time
+
+	// The description of the context store.
+	Description *string
+
+	// The ID of the global network that the context store belongs to.
+	GlobalNetworkId *string
+
+	// The state of the context store. The possible values are the following:
+	//
+	//   - PENDING : The context store is being created.
+	//
+	//   - AVAILABLE : The context store is ready to use.
+	//
+	//   - UPDATING : The context store is being updated.
+	//
+	//   - DELETING : The context store is being deleted.
+	//
+	//   - DELETED : The context store is deleted.
+	State ContextStoreState
+
+	// The tags associated with the context store.
+	Tags []Tag
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContextStore) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContextStore)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContextStore) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContextStoreArn != nil {
+		s.WriteString(schemas.ContextStore_ContextStoreArn, *v.ContextStoreArn)
+	}
+	if v.ContextStoreId != nil {
+		s.WriteString(schemas.ContextStore_ContextStoreId, *v.ContextStoreId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ContextStore_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ContextStore_Description, *v.Description)
+	}
+	if v.GlobalNetworkId != nil {
+		s.WriteString(schemas.ContextStore_GlobalNetworkId, *v.GlobalNetworkId)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.ContextStore_State, string(v.State))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.ContextStore_Tags, v.Tags)
+	}
+}
+func (v *ContextStore) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContextStore, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContextStore_ContextStoreArn:
+			v.ContextStoreArn = new(string)
+			return d.ReadString(schemas.ContextStore_ContextStoreArn, v.ContextStoreArn)
+		case schemas.ContextStore_ContextStoreId:
+			v.ContextStoreId = new(string)
+			return d.ReadString(schemas.ContextStore_ContextStoreId, v.ContextStoreId)
+		case schemas.ContextStore_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ContextStore_CreatedAt, v.CreatedAt)
+		case schemas.ContextStore_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ContextStore_Description, v.Description)
+		case schemas.ContextStore_GlobalNetworkId:
+			v.GlobalNetworkId = new(string)
+			return d.ReadString(schemas.ContextStore_GlobalNetworkId, v.GlobalNetworkId)
+		case schemas.ContextStore_State:
+			var ev string
+			if err := d.ReadString(schemas.ContextStore_State, &ev); err != nil {
+				return err
+			}
+			v.State = ContextStoreState(ev)
+			return nil
+		case schemas.ContextStore_Tags:
+			return deserializeTagList(d, schemas.ContextStore_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
+// Describes the association between a context store and a transit gateway.
+type ContextStoreAssociation struct {
+
+	// The ID of the context store.
+	ContextStoreId *string
+
+	// The date and time that the association was created.
+	CreatedAt *time.Time
+
+	// The state of the association. The possible values are the following:
+	//
+	//   - ASSOCIATING : The transit gateway is being associated with the context store.
+	//
+	//   - ASSOCIATED : The transit gateway is associated with the context store.
+	//
+	//   - DISASSOCIATING : The transit gateway is being disassociated from the context
+	//   store.
+	//
+	//   - FAILED : The association failed. To remove it, disassociate the transit
+	//   gateway.
+	State ContextStoreAssociationState
+
+	// The Amazon Resource Name (ARN) of the transit gateway.
+	TransitGatewayArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContextStoreAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContextStoreAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContextStoreAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContextStoreId != nil {
+		s.WriteString(schemas.ContextStoreAssociation_ContextStoreId, *v.ContextStoreId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ContextStoreAssociation_CreatedAt, *v.CreatedAt)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.ContextStoreAssociation_State, string(v.State))
+	}
+	if v.TransitGatewayArn != nil {
+		s.WriteString(schemas.ContextStoreAssociation_TransitGatewayArn, *v.TransitGatewayArn)
+	}
+}
+func (v *ContextStoreAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContextStoreAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContextStoreAssociation_ContextStoreId:
+			v.ContextStoreId = new(string)
+			return d.ReadString(schemas.ContextStoreAssociation_ContextStoreId, v.ContextStoreId)
+		case schemas.ContextStoreAssociation_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ContextStoreAssociation_CreatedAt, v.CreatedAt)
+		case schemas.ContextStoreAssociation_State:
+			var ev string
+			if err := d.ReadString(schemas.ContextStoreAssociation_State, &ev); err != nil {
+				return err
+			}
+			v.State = ContextStoreAssociationState(ev)
+			return nil
+		case schemas.ContextStoreAssociation_TransitGatewayArn:
+			v.TransitGatewayArn = new(string)
+			return d.ReadString(schemas.ContextStoreAssociation_TransitGatewayArn, v.TransitGatewayArn)
+		}
+		return nil
+	})
 }
 
 // Describes a core network.
@@ -413,6 +1653,82 @@ type CoreNetwork struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CoreNetwork) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoreNetwork)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoreNetwork) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CoreNetworkArn != nil {
+		s.WriteString(schemas.CoreNetwork_CoreNetworkArn, *v.CoreNetworkArn)
+	}
+	if v.CoreNetworkId != nil {
+		s.WriteString(schemas.CoreNetwork_CoreNetworkId, *v.CoreNetworkId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.CoreNetwork_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CoreNetwork_Description, *v.Description)
+	}
+	if v.Edges != nil {
+		serializeCoreNetworkEdgeList(s, schemas.CoreNetwork_Edges, v.Edges)
+	}
+	if v.GlobalNetworkId != nil {
+		s.WriteString(schemas.CoreNetwork_GlobalNetworkId, *v.GlobalNetworkId)
+	}
+	if v.NetworkFunctionGroups != nil {
+		serializeCoreNetworkNetworkFunctionGroupList(s, schemas.CoreNetwork_NetworkFunctionGroups, v.NetworkFunctionGroups)
+	}
+	if v.Segments != nil {
+		serializeCoreNetworkSegmentList(s, schemas.CoreNetwork_Segments, v.Segments)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.CoreNetwork_State, string(v.State))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CoreNetwork_Tags, v.Tags)
+	}
+}
+func (v *CoreNetwork) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoreNetwork, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoreNetwork_CoreNetworkArn:
+			v.CoreNetworkArn = new(string)
+			return d.ReadString(schemas.CoreNetwork_CoreNetworkArn, v.CoreNetworkArn)
+		case schemas.CoreNetwork_CoreNetworkId:
+			v.CoreNetworkId = new(string)
+			return d.ReadString(schemas.CoreNetwork_CoreNetworkId, v.CoreNetworkId)
+		case schemas.CoreNetwork_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.CoreNetwork_CreatedAt, v.CreatedAt)
+		case schemas.CoreNetwork_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.CoreNetwork_Description, v.Description)
+		case schemas.CoreNetwork_Edges:
+			return deserializeCoreNetworkEdgeList(d, schemas.CoreNetwork_Edges, &v.Edges)
+		case schemas.CoreNetwork_GlobalNetworkId:
+			v.GlobalNetworkId = new(string)
+			return d.ReadString(schemas.CoreNetwork_GlobalNetworkId, v.GlobalNetworkId)
+		case schemas.CoreNetwork_NetworkFunctionGroups:
+			return deserializeCoreNetworkNetworkFunctionGroupList(d, schemas.CoreNetwork_NetworkFunctionGroups, &v.NetworkFunctionGroups)
+		case schemas.CoreNetwork_Segments:
+			return deserializeCoreNetworkSegmentList(d, schemas.CoreNetwork_Segments, &v.Segments)
+		case schemas.CoreNetwork_State:
+			var ev string
+			if err := d.ReadString(schemas.CoreNetwork_State, &ev); err != nil {
+				return err
+			}
+			v.State = CoreNetworkState(ev)
+			return nil
+		case schemas.CoreNetwork_Tags:
+			return deserializeTagList(d, schemas.CoreNetwork_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
 // Details describing a core network change.
 type CoreNetworkChange struct {
 
@@ -437,6 +1753,70 @@ type CoreNetworkChange struct {
 	Type ChangeType
 
 	noSmithyDocumentSerde
+}
+
+func (v *CoreNetworkChange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoreNetworkChange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoreNetworkChange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.CoreNetworkChange_Action, string(v.Action))
+	}
+	if v.Identifier != nil {
+		s.WriteString(schemas.CoreNetworkChange_Identifier, *v.Identifier)
+	}
+	if v.IdentifierPath != nil {
+		s.WriteString(schemas.CoreNetworkChange_IdentifierPath, *v.IdentifierPath)
+	}
+	if v.NewValues != nil {
+		s.WriteStruct(schemas.CoreNetworkChange_NewValues)
+		v.NewValues.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PreviousValues != nil {
+		s.WriteStruct(schemas.CoreNetworkChange_PreviousValues)
+		v.PreviousValues.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.CoreNetworkChange_Type, string(v.Type))
+	}
+}
+func (v *CoreNetworkChange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoreNetworkChange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoreNetworkChange_Action:
+			var ev string
+			if err := d.ReadString(schemas.CoreNetworkChange_Action, &ev); err != nil {
+				return err
+			}
+			v.Action = ChangeAction(ev)
+			return nil
+		case schemas.CoreNetworkChange_Identifier:
+			v.Identifier = new(string)
+			return d.ReadString(schemas.CoreNetworkChange_Identifier, v.Identifier)
+		case schemas.CoreNetworkChange_IdentifierPath:
+			v.IdentifierPath = new(string)
+			return d.ReadString(schemas.CoreNetworkChange_IdentifierPath, v.IdentifierPath)
+		case schemas.CoreNetworkChange_NewValues:
+			v.NewValues = &CoreNetworkChangeValues{}
+			return v.NewValues.Deserialize(d)
+		case schemas.CoreNetworkChange_PreviousValues:
+			v.PreviousValues = &CoreNetworkChangeValues{}
+			return v.PreviousValues.Deserialize(d)
+		case schemas.CoreNetworkChange_Type:
+			var ev string
+			if err := d.ReadString(schemas.CoreNetworkChange_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = ChangeType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Describes a core network change event. This can be a change to a segment,
@@ -466,6 +1846,72 @@ type CoreNetworkChangeEvent struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CoreNetworkChangeEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoreNetworkChangeEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoreNetworkChangeEvent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.CoreNetworkChangeEvent_Action, string(v.Action))
+	}
+	if v.EventTime != nil {
+		s.WriteTime(schemas.CoreNetworkChangeEvent_EventTime, *v.EventTime)
+	}
+	if v.IdentifierPath != nil {
+		s.WriteString(schemas.CoreNetworkChangeEvent_IdentifierPath, *v.IdentifierPath)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CoreNetworkChangeEvent_Status, string(v.Status))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.CoreNetworkChangeEvent_Type, string(v.Type))
+	}
+	if v.Values != nil {
+		s.WriteStruct(schemas.CoreNetworkChangeEvent_Values)
+		v.Values.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CoreNetworkChangeEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoreNetworkChangeEvent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoreNetworkChangeEvent_Action:
+			var ev string
+			if err := d.ReadString(schemas.CoreNetworkChangeEvent_Action, &ev); err != nil {
+				return err
+			}
+			v.Action = ChangeAction(ev)
+			return nil
+		case schemas.CoreNetworkChangeEvent_EventTime:
+			v.EventTime = new(time.Time)
+			return d.ReadTime(schemas.CoreNetworkChangeEvent_EventTime, v.EventTime)
+		case schemas.CoreNetworkChangeEvent_IdentifierPath:
+			v.IdentifierPath = new(string)
+			return d.ReadString(schemas.CoreNetworkChangeEvent_IdentifierPath, v.IdentifierPath)
+		case schemas.CoreNetworkChangeEvent_Status:
+			var ev string
+			if err := d.ReadString(schemas.CoreNetworkChangeEvent_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ChangeStatus(ev)
+			return nil
+		case schemas.CoreNetworkChangeEvent_Type:
+			var ev string
+			if err := d.ReadString(schemas.CoreNetworkChangeEvent_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = ChangeType(ev)
+			return nil
+		case schemas.CoreNetworkChangeEvent_Values:
+			v.Values = &CoreNetworkChangeEventValues{}
+			return v.Values.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Describes a core network change event.
 type CoreNetworkChangeEventValues struct {
 
@@ -484,8 +1930,8 @@ type CoreNetworkChangeEventValues struct {
 	// The edge location of the peer in a core network change event.
 	PeerEdgeLocation *string
 
-	// The names of the routing policies and other association details in the core
-	// network change values.
+	// The names of the routing policies and other association details in a core
+	// network change event.
 	RoutingPolicyAssociationDetails []RoutingPolicyAssociationDetail
 
 	// The routing policy direction (inbound/outbound) in a core network change event.
@@ -495,6 +1941,73 @@ type CoreNetworkChangeEventValues struct {
 	SegmentName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CoreNetworkChangeEventValues) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoreNetworkChangeEventValues)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoreNetworkChangeEventValues) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttachmentId != nil {
+		s.WriteString(schemas.CoreNetworkChangeEventValues_AttachmentId, *v.AttachmentId)
+	}
+	if v.Cidr != nil {
+		s.WriteString(schemas.CoreNetworkChangeEventValues_Cidr, *v.Cidr)
+	}
+	if v.EdgeLocation != nil {
+		s.WriteString(schemas.CoreNetworkChangeEventValues_EdgeLocation, *v.EdgeLocation)
+	}
+	if v.NetworkFunctionGroupName != nil {
+		s.WriteString(schemas.CoreNetworkChangeEventValues_NetworkFunctionGroupName, *v.NetworkFunctionGroupName)
+	}
+	if v.PeerEdgeLocation != nil {
+		s.WriteString(schemas.CoreNetworkChangeEventValues_PeerEdgeLocation, *v.PeerEdgeLocation)
+	}
+	if v.RoutingPolicyAssociationDetails != nil {
+		serializeRoutingPolicyAssociationDetailsList(s, schemas.CoreNetworkChangeEventValues_RoutingPolicyAssociationDetails, v.RoutingPolicyAssociationDetails)
+	}
+	if v.RoutingPolicyDirection != "" {
+		s.WriteString(schemas.CoreNetworkChangeEventValues_RoutingPolicyDirection, string(v.RoutingPolicyDirection))
+	}
+	if v.SegmentName != nil {
+		s.WriteString(schemas.CoreNetworkChangeEventValues_SegmentName, *v.SegmentName)
+	}
+}
+func (v *CoreNetworkChangeEventValues) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoreNetworkChangeEventValues, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoreNetworkChangeEventValues_AttachmentId:
+			v.AttachmentId = new(string)
+			return d.ReadString(schemas.CoreNetworkChangeEventValues_AttachmentId, v.AttachmentId)
+		case schemas.CoreNetworkChangeEventValues_Cidr:
+			v.Cidr = new(string)
+			return d.ReadString(schemas.CoreNetworkChangeEventValues_Cidr, v.Cidr)
+		case schemas.CoreNetworkChangeEventValues_EdgeLocation:
+			v.EdgeLocation = new(string)
+			return d.ReadString(schemas.CoreNetworkChangeEventValues_EdgeLocation, v.EdgeLocation)
+		case schemas.CoreNetworkChangeEventValues_NetworkFunctionGroupName:
+			v.NetworkFunctionGroupName = new(string)
+			return d.ReadString(schemas.CoreNetworkChangeEventValues_NetworkFunctionGroupName, v.NetworkFunctionGroupName)
+		case schemas.CoreNetworkChangeEventValues_PeerEdgeLocation:
+			v.PeerEdgeLocation = new(string)
+			return d.ReadString(schemas.CoreNetworkChangeEventValues_PeerEdgeLocation, v.PeerEdgeLocation)
+		case schemas.CoreNetworkChangeEventValues_RoutingPolicyAssociationDetails:
+			return deserializeRoutingPolicyAssociationDetailsList(d, schemas.CoreNetworkChangeEventValues_RoutingPolicyAssociationDetails, &v.RoutingPolicyAssociationDetails)
+		case schemas.CoreNetworkChangeEventValues_RoutingPolicyDirection:
+			var ev string
+			if err := d.ReadString(schemas.CoreNetworkChangeEventValues_RoutingPolicyDirection, &ev); err != nil {
+				return err
+			}
+			v.RoutingPolicyDirection = RoutingPolicyDirection(ev)
+			return nil
+		case schemas.CoreNetworkChangeEventValues_SegmentName:
+			v.SegmentName = new(string)
+			return d.ReadString(schemas.CoreNetworkChangeEventValues_SegmentName, v.SegmentName)
+		}
+		return nil
+	})
 }
 
 // Describes a core network change.
@@ -521,6 +2034,10 @@ type CoreNetworkChangeValues struct {
 	// The inside IP addresses used for core network change values.
 	InsideCidrBlocks []string
 
+	// The change in multipath resilience configuration in the core network change
+	// values.
+	MultipathResilience *MultipathResilienceChangeValues
+
 	// The network function group name if the change event is associated with a
 	// network function group.
 	NetworkFunctionGroupName *string
@@ -535,7 +2052,8 @@ type CoreNetworkChangeValues struct {
 	// network change values.
 	RoutingPolicyAssociationDetails []RoutingPolicyAssociationDetail
 
-	// The routing policy direction (inbound/outbound) in a core network change event.
+	// The routing policy direction (inbound/outbound) in the core network change
+	// values.
 	RoutingPolicyDirection RoutingPolicyDirection
 
 	// Indicates whether security group referencing is enabled for the core network.
@@ -556,6 +2074,127 @@ type CoreNetworkChangeValues struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CoreNetworkChangeValues) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoreNetworkChangeValues)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoreNetworkChangeValues) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Asn != nil {
+		s.WriteInt64(schemas.CoreNetworkChangeValues_Asn, *v.Asn)
+	}
+	if v.AttachmentId != nil {
+		s.WriteString(schemas.CoreNetworkChangeValues_AttachmentId, *v.AttachmentId)
+	}
+	if v.Cidr != nil {
+		s.WriteString(schemas.CoreNetworkChangeValues_Cidr, *v.Cidr)
+	}
+	if v.DestinationIdentifier != nil {
+		s.WriteString(schemas.CoreNetworkChangeValues_DestinationIdentifier, *v.DestinationIdentifier)
+	}
+	if v.DnsSupport != false {
+		s.WriteBool(schemas.CoreNetworkChangeValues_DnsSupport, v.DnsSupport)
+	}
+	if v.EdgeLocations != nil {
+		serializeExternalRegionCodeList(s, schemas.CoreNetworkChangeValues_EdgeLocations, v.EdgeLocations)
+	}
+	if v.InsideCidrBlocks != nil {
+		serializeConstrainedStringList(s, schemas.CoreNetworkChangeValues_InsideCidrBlocks, v.InsideCidrBlocks)
+	}
+	if v.MultipathResilience != nil {
+		s.WriteStruct(schemas.CoreNetworkChangeValues_MultipathResilience)
+		v.MultipathResilience.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NetworkFunctionGroupName != nil {
+		s.WriteString(schemas.CoreNetworkChangeValues_NetworkFunctionGroupName, *v.NetworkFunctionGroupName)
+	}
+	if v.PeerEdgeLocations != nil {
+		serializeExternalRegionCodeList(s, schemas.CoreNetworkChangeValues_PeerEdgeLocations, v.PeerEdgeLocations)
+	}
+	if v.RoutingPolicy != nil {
+		s.WriteString(schemas.CoreNetworkChangeValues_RoutingPolicy, *v.RoutingPolicy)
+	}
+	if v.RoutingPolicyAssociationDetails != nil {
+		serializeRoutingPolicyAssociationDetailsList(s, schemas.CoreNetworkChangeValues_RoutingPolicyAssociationDetails, v.RoutingPolicyAssociationDetails)
+	}
+	if v.RoutingPolicyDirection != "" {
+		s.WriteString(schemas.CoreNetworkChangeValues_RoutingPolicyDirection, string(v.RoutingPolicyDirection))
+	}
+	if v.SecurityGroupReferencingSupport != false {
+		s.WriteBool(schemas.CoreNetworkChangeValues_SecurityGroupReferencingSupport, v.SecurityGroupReferencingSupport)
+	}
+	if v.SegmentName != nil {
+		s.WriteString(schemas.CoreNetworkChangeValues_SegmentName, *v.SegmentName)
+	}
+	if v.ServiceInsertionActions != nil {
+		serializeServiceInsertionActionList(s, schemas.CoreNetworkChangeValues_ServiceInsertionActions, v.ServiceInsertionActions)
+	}
+	if v.SharedSegments != nil {
+		serializeConstrainedStringList(s, schemas.CoreNetworkChangeValues_SharedSegments, v.SharedSegments)
+	}
+	if v.VpnEcmpSupport != false {
+		s.WriteBool(schemas.CoreNetworkChangeValues_VpnEcmpSupport, v.VpnEcmpSupport)
+	}
+}
+func (v *CoreNetworkChangeValues) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoreNetworkChangeValues, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoreNetworkChangeValues_Asn:
+			v.Asn = new(int64)
+			return d.ReadInt64(schemas.CoreNetworkChangeValues_Asn, v.Asn)
+		case schemas.CoreNetworkChangeValues_AttachmentId:
+			v.AttachmentId = new(string)
+			return d.ReadString(schemas.CoreNetworkChangeValues_AttachmentId, v.AttachmentId)
+		case schemas.CoreNetworkChangeValues_Cidr:
+			v.Cidr = new(string)
+			return d.ReadString(schemas.CoreNetworkChangeValues_Cidr, v.Cidr)
+		case schemas.CoreNetworkChangeValues_DestinationIdentifier:
+			v.DestinationIdentifier = new(string)
+			return d.ReadString(schemas.CoreNetworkChangeValues_DestinationIdentifier, v.DestinationIdentifier)
+		case schemas.CoreNetworkChangeValues_DnsSupport:
+			return d.ReadBool(schemas.CoreNetworkChangeValues_DnsSupport, &v.DnsSupport)
+		case schemas.CoreNetworkChangeValues_EdgeLocations:
+			return deserializeExternalRegionCodeList(d, schemas.CoreNetworkChangeValues_EdgeLocations, &v.EdgeLocations)
+		case schemas.CoreNetworkChangeValues_InsideCidrBlocks:
+			return deserializeConstrainedStringList(d, schemas.CoreNetworkChangeValues_InsideCidrBlocks, &v.InsideCidrBlocks)
+		case schemas.CoreNetworkChangeValues_MultipathResilience:
+			v.MultipathResilience = &MultipathResilienceChangeValues{}
+			return v.MultipathResilience.Deserialize(d)
+		case schemas.CoreNetworkChangeValues_NetworkFunctionGroupName:
+			v.NetworkFunctionGroupName = new(string)
+			return d.ReadString(schemas.CoreNetworkChangeValues_NetworkFunctionGroupName, v.NetworkFunctionGroupName)
+		case schemas.CoreNetworkChangeValues_PeerEdgeLocations:
+			return deserializeExternalRegionCodeList(d, schemas.CoreNetworkChangeValues_PeerEdgeLocations, &v.PeerEdgeLocations)
+		case schemas.CoreNetworkChangeValues_RoutingPolicy:
+			v.RoutingPolicy = new(string)
+			return d.ReadString(schemas.CoreNetworkChangeValues_RoutingPolicy, v.RoutingPolicy)
+		case schemas.CoreNetworkChangeValues_RoutingPolicyAssociationDetails:
+			return deserializeRoutingPolicyAssociationDetailsList(d, schemas.CoreNetworkChangeValues_RoutingPolicyAssociationDetails, &v.RoutingPolicyAssociationDetails)
+		case schemas.CoreNetworkChangeValues_RoutingPolicyDirection:
+			var ev string
+			if err := d.ReadString(schemas.CoreNetworkChangeValues_RoutingPolicyDirection, &ev); err != nil {
+				return err
+			}
+			v.RoutingPolicyDirection = RoutingPolicyDirection(ev)
+			return nil
+		case schemas.CoreNetworkChangeValues_SecurityGroupReferencingSupport:
+			return d.ReadBool(schemas.CoreNetworkChangeValues_SecurityGroupReferencingSupport, &v.SecurityGroupReferencingSupport)
+		case schemas.CoreNetworkChangeValues_SegmentName:
+			v.SegmentName = new(string)
+			return d.ReadString(schemas.CoreNetworkChangeValues_SegmentName, v.SegmentName)
+		case schemas.CoreNetworkChangeValues_ServiceInsertionActions:
+			return deserializeServiceInsertionActionList(d, schemas.CoreNetworkChangeValues_ServiceInsertionActions, &v.ServiceInsertionActions)
+		case schemas.CoreNetworkChangeValues_SharedSegments:
+			return deserializeConstrainedStringList(d, schemas.CoreNetworkChangeValues_SharedSegments, &v.SharedSegments)
+		case schemas.CoreNetworkChangeValues_VpnEcmpSupport:
+			return d.ReadBool(schemas.CoreNetworkChangeValues_VpnEcmpSupport, &v.VpnEcmpSupport)
+		}
+		return nil
+	})
+}
+
 // Describes a core network edge.
 type CoreNetworkEdge struct {
 
@@ -569,6 +2208,39 @@ type CoreNetworkEdge struct {
 	InsideCidrBlocks []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CoreNetworkEdge) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoreNetworkEdge)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoreNetworkEdge) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Asn != nil {
+		s.WriteInt64(schemas.CoreNetworkEdge_Asn, *v.Asn)
+	}
+	if v.EdgeLocation != nil {
+		s.WriteString(schemas.CoreNetworkEdge_EdgeLocation, *v.EdgeLocation)
+	}
+	if v.InsideCidrBlocks != nil {
+		serializeConstrainedStringList(s, schemas.CoreNetworkEdge_InsideCidrBlocks, v.InsideCidrBlocks)
+	}
+}
+func (v *CoreNetworkEdge) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoreNetworkEdge, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoreNetworkEdge_Asn:
+			v.Asn = new(int64)
+			return d.ReadInt64(schemas.CoreNetworkEdge_Asn, v.Asn)
+		case schemas.CoreNetworkEdge_EdgeLocation:
+			v.EdgeLocation = new(string)
+			return d.ReadString(schemas.CoreNetworkEdge_EdgeLocation, v.EdgeLocation)
+		case schemas.CoreNetworkEdge_InsideCidrBlocks:
+			return deserializeConstrainedStringList(d, schemas.CoreNetworkEdge_InsideCidrBlocks, &v.InsideCidrBlocks)
+		}
+		return nil
+	})
 }
 
 // Describes a network function group.
@@ -586,6 +2258,41 @@ type CoreNetworkNetworkFunctionGroup struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CoreNetworkNetworkFunctionGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoreNetworkNetworkFunctionGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoreNetworkNetworkFunctionGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EdgeLocations != nil {
+		serializeExternalRegionCodeList(s, schemas.CoreNetworkNetworkFunctionGroup_EdgeLocations, v.EdgeLocations)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CoreNetworkNetworkFunctionGroup_Name, *v.Name)
+	}
+	if v.Segments != nil {
+		s.WriteStruct(schemas.CoreNetworkNetworkFunctionGroup_Segments)
+		v.Segments.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CoreNetworkNetworkFunctionGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoreNetworkNetworkFunctionGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoreNetworkNetworkFunctionGroup_EdgeLocations:
+			return deserializeExternalRegionCodeList(d, schemas.CoreNetworkNetworkFunctionGroup_EdgeLocations, &v.EdgeLocations)
+		case schemas.CoreNetworkNetworkFunctionGroup_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CoreNetworkNetworkFunctionGroup_Name, v.Name)
+		case schemas.CoreNetworkNetworkFunctionGroup_Segments:
+			v.Segments = &ServiceInsertionSegments{}
+			return v.Segments.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Describes a core network
 type CoreNetworkNetworkFunctionGroupIdentifier struct {
 
@@ -599,6 +2306,40 @@ type CoreNetworkNetworkFunctionGroupIdentifier struct {
 	NetworkFunctionGroupName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CoreNetworkNetworkFunctionGroupIdentifier) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoreNetworkNetworkFunctionGroupIdentifier)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoreNetworkNetworkFunctionGroupIdentifier) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CoreNetworkId != nil {
+		s.WriteString(schemas.CoreNetworkNetworkFunctionGroupIdentifier_CoreNetworkId, *v.CoreNetworkId)
+	}
+	if v.EdgeLocation != nil {
+		s.WriteString(schemas.CoreNetworkNetworkFunctionGroupIdentifier_EdgeLocation, *v.EdgeLocation)
+	}
+	if v.NetworkFunctionGroupName != nil {
+		s.WriteString(schemas.CoreNetworkNetworkFunctionGroupIdentifier_NetworkFunctionGroupName, *v.NetworkFunctionGroupName)
+	}
+}
+func (v *CoreNetworkNetworkFunctionGroupIdentifier) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoreNetworkNetworkFunctionGroupIdentifier, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoreNetworkNetworkFunctionGroupIdentifier_CoreNetworkId:
+			v.CoreNetworkId = new(string)
+			return d.ReadString(schemas.CoreNetworkNetworkFunctionGroupIdentifier_CoreNetworkId, v.CoreNetworkId)
+		case schemas.CoreNetworkNetworkFunctionGroupIdentifier_EdgeLocation:
+			v.EdgeLocation = new(string)
+			return d.ReadString(schemas.CoreNetworkNetworkFunctionGroupIdentifier_EdgeLocation, v.EdgeLocation)
+		case schemas.CoreNetworkNetworkFunctionGroupIdentifier_NetworkFunctionGroupName:
+			v.NetworkFunctionGroupName = new(string)
+			return d.ReadString(schemas.CoreNetworkNetworkFunctionGroupIdentifier_NetworkFunctionGroupName, v.NetworkFunctionGroupName)
+		}
+		return nil
+	})
 }
 
 // Describes a core network policy. You can have only one LIVE Core Policy.
@@ -620,6 +2361,27 @@ type CoreNetworkPolicy struct {
 	// The description of a core network policy.
 	Description *string
 
+	// The reason that the dry run failed. The service returns this value only when
+	// DryRunState is FAILED .
+	DryRunFailureReason *string
+
+	// The state of the dry run for the policy version.
+	//
+	// Possible values:
+	//
+	// PENDING - The dry run is in progress.
+	//
+	// AVAILABLE - The dry run results are ready.
+	//
+	// STALE - The dry run no longer reflects the current state of the core network.
+	// To get current results, start a new dry run.
+	//
+	// FAILED - The dry run failed. For the reason, see DryRunFailureReason .
+	DryRunState DryRunState
+
+	// The timestamp when the dry run state of the policy version was last updated.
+	DryRunUpdatedAt *time.Time
+
 	// Describes a core network policy.
 	//
 	// This value conforms to the media type: application/json
@@ -632,6 +2394,99 @@ type CoreNetworkPolicy struct {
 	PolicyVersionId *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *CoreNetworkPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoreNetworkPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoreNetworkPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Alias != "" {
+		s.WriteString(schemas.CoreNetworkPolicy_Alias, string(v.Alias))
+	}
+	if v.ChangeSetState != "" {
+		s.WriteString(schemas.CoreNetworkPolicy_ChangeSetState, string(v.ChangeSetState))
+	}
+	if v.CoreNetworkId != nil {
+		s.WriteString(schemas.CoreNetworkPolicy_CoreNetworkId, *v.CoreNetworkId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.CoreNetworkPolicy_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CoreNetworkPolicy_Description, *v.Description)
+	}
+	if v.DryRunFailureReason != nil {
+		s.WriteString(schemas.CoreNetworkPolicy_DryRunFailureReason, *v.DryRunFailureReason)
+	}
+	if v.DryRunState != "" {
+		s.WriteString(schemas.CoreNetworkPolicy_DryRunState, string(v.DryRunState))
+	}
+	if v.DryRunUpdatedAt != nil {
+		s.WriteTime(schemas.CoreNetworkPolicy_DryRunUpdatedAt, *v.DryRunUpdatedAt)
+	}
+	if v.PolicyDocument != nil {
+		s.WriteString(schemas.CoreNetworkPolicy_PolicyDocument, *v.PolicyDocument)
+	}
+	if v.PolicyErrors != nil {
+		serializeCoreNetworkPolicyErrorList(s, schemas.CoreNetworkPolicy_PolicyErrors, v.PolicyErrors)
+	}
+	if v.PolicyVersionId != nil {
+		s.WriteInt32(schemas.CoreNetworkPolicy_PolicyVersionId, *v.PolicyVersionId)
+	}
+}
+func (v *CoreNetworkPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoreNetworkPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoreNetworkPolicy_Alias:
+			var ev string
+			if err := d.ReadString(schemas.CoreNetworkPolicy_Alias, &ev); err != nil {
+				return err
+			}
+			v.Alias = CoreNetworkPolicyAlias(ev)
+			return nil
+		case schemas.CoreNetworkPolicy_ChangeSetState:
+			var ev string
+			if err := d.ReadString(schemas.CoreNetworkPolicy_ChangeSetState, &ev); err != nil {
+				return err
+			}
+			v.ChangeSetState = ChangeSetState(ev)
+			return nil
+		case schemas.CoreNetworkPolicy_CoreNetworkId:
+			v.CoreNetworkId = new(string)
+			return d.ReadString(schemas.CoreNetworkPolicy_CoreNetworkId, v.CoreNetworkId)
+		case schemas.CoreNetworkPolicy_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.CoreNetworkPolicy_CreatedAt, v.CreatedAt)
+		case schemas.CoreNetworkPolicy_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.CoreNetworkPolicy_Description, v.Description)
+		case schemas.CoreNetworkPolicy_DryRunFailureReason:
+			v.DryRunFailureReason = new(string)
+			return d.ReadString(schemas.CoreNetworkPolicy_DryRunFailureReason, v.DryRunFailureReason)
+		case schemas.CoreNetworkPolicy_DryRunState:
+			var ev string
+			if err := d.ReadString(schemas.CoreNetworkPolicy_DryRunState, &ev); err != nil {
+				return err
+			}
+			v.DryRunState = DryRunState(ev)
+			return nil
+		case schemas.CoreNetworkPolicy_DryRunUpdatedAt:
+			v.DryRunUpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.CoreNetworkPolicy_DryRunUpdatedAt, v.DryRunUpdatedAt)
+		case schemas.CoreNetworkPolicy_PolicyDocument:
+			v.PolicyDocument = new(string)
+			return d.ReadString(schemas.CoreNetworkPolicy_PolicyDocument, v.PolicyDocument)
+		case schemas.CoreNetworkPolicy_PolicyErrors:
+			return deserializeCoreNetworkPolicyErrorList(d, schemas.CoreNetworkPolicy_PolicyErrors, &v.PolicyErrors)
+		case schemas.CoreNetworkPolicy_PolicyVersionId:
+			v.PolicyVersionId = new(int32)
+			return d.ReadInt32(schemas.CoreNetworkPolicy_PolicyVersionId, v.PolicyVersionId)
+		}
+		return nil
+	})
 }
 
 // Provides details about an error in a core network policy.
@@ -651,6 +2506,40 @@ type CoreNetworkPolicyError struct {
 	Path *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CoreNetworkPolicyError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoreNetworkPolicyError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoreNetworkPolicyError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != nil {
+		s.WriteString(schemas.CoreNetworkPolicyError_ErrorCode, *v.ErrorCode)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.CoreNetworkPolicyError_Message, *v.Message)
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.CoreNetworkPolicyError_Path, *v.Path)
+	}
+}
+func (v *CoreNetworkPolicyError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoreNetworkPolicyError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoreNetworkPolicyError_ErrorCode:
+			v.ErrorCode = new(string)
+			return d.ReadString(schemas.CoreNetworkPolicyError_ErrorCode, v.ErrorCode)
+		case schemas.CoreNetworkPolicyError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.CoreNetworkPolicyError_Message, v.Message)
+		case schemas.CoreNetworkPolicyError_Path:
+			v.Path = new(string)
+			return d.ReadString(schemas.CoreNetworkPolicyError_Path, v.Path)
+		}
+		return nil
+	})
 }
 
 // Describes a core network policy version.
@@ -678,6 +2567,66 @@ type CoreNetworkPolicyVersion struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CoreNetworkPolicyVersion) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoreNetworkPolicyVersion)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoreNetworkPolicyVersion) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Alias != "" {
+		s.WriteString(schemas.CoreNetworkPolicyVersion_Alias, string(v.Alias))
+	}
+	if v.ChangeSetState != "" {
+		s.WriteString(schemas.CoreNetworkPolicyVersion_ChangeSetState, string(v.ChangeSetState))
+	}
+	if v.CoreNetworkId != nil {
+		s.WriteString(schemas.CoreNetworkPolicyVersion_CoreNetworkId, *v.CoreNetworkId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.CoreNetworkPolicyVersion_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CoreNetworkPolicyVersion_Description, *v.Description)
+	}
+	if v.PolicyVersionId != nil {
+		s.WriteInt32(schemas.CoreNetworkPolicyVersion_PolicyVersionId, *v.PolicyVersionId)
+	}
+}
+func (v *CoreNetworkPolicyVersion) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoreNetworkPolicyVersion, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoreNetworkPolicyVersion_Alias:
+			var ev string
+			if err := d.ReadString(schemas.CoreNetworkPolicyVersion_Alias, &ev); err != nil {
+				return err
+			}
+			v.Alias = CoreNetworkPolicyAlias(ev)
+			return nil
+		case schemas.CoreNetworkPolicyVersion_ChangeSetState:
+			var ev string
+			if err := d.ReadString(schemas.CoreNetworkPolicyVersion_ChangeSetState, &ev); err != nil {
+				return err
+			}
+			v.ChangeSetState = ChangeSetState(ev)
+			return nil
+		case schemas.CoreNetworkPolicyVersion_CoreNetworkId:
+			v.CoreNetworkId = new(string)
+			return d.ReadString(schemas.CoreNetworkPolicyVersion_CoreNetworkId, v.CoreNetworkId)
+		case schemas.CoreNetworkPolicyVersion_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.CoreNetworkPolicyVersion_CreatedAt, v.CreatedAt)
+		case schemas.CoreNetworkPolicyVersion_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.CoreNetworkPolicyVersion_Description, v.Description)
+		case schemas.CoreNetworkPolicyVersion_PolicyVersionId:
+			v.PolicyVersionId = new(int32)
+			return d.ReadInt32(schemas.CoreNetworkPolicyVersion_PolicyVersionId, v.PolicyVersionId)
+		}
+		return nil
+	})
+}
+
 // Routing information for a core network, including route details and BGP
 // attributes.
 type CoreNetworkRoutingInformation struct {
@@ -703,6 +2652,58 @@ type CoreNetworkRoutingInformation struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CoreNetworkRoutingInformation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoreNetworkRoutingInformation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoreNetworkRoutingInformation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AsPath != nil {
+		serializeConstrainedStringList(s, schemas.CoreNetworkRoutingInformation_AsPath, v.AsPath)
+	}
+	if v.Communities != nil {
+		serializeConstrainedStringList(s, schemas.CoreNetworkRoutingInformation_Communities, v.Communities)
+	}
+	if v.LocalPreference != nil {
+		s.WriteString(schemas.CoreNetworkRoutingInformation_LocalPreference, *v.LocalPreference)
+	}
+	if v.Med != nil {
+		s.WriteString(schemas.CoreNetworkRoutingInformation_Med, *v.Med)
+	}
+	if v.NextHop != nil {
+		s.WriteStruct(schemas.CoreNetworkRoutingInformation_NextHop)
+		v.NextHop.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Prefix != nil {
+		s.WriteString(schemas.CoreNetworkRoutingInformation_Prefix, *v.Prefix)
+	}
+}
+func (v *CoreNetworkRoutingInformation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoreNetworkRoutingInformation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoreNetworkRoutingInformation_AsPath:
+			return deserializeConstrainedStringList(d, schemas.CoreNetworkRoutingInformation_AsPath, &v.AsPath)
+		case schemas.CoreNetworkRoutingInformation_Communities:
+			return deserializeConstrainedStringList(d, schemas.CoreNetworkRoutingInformation_Communities, &v.Communities)
+		case schemas.CoreNetworkRoutingInformation_LocalPreference:
+			v.LocalPreference = new(string)
+			return d.ReadString(schemas.CoreNetworkRoutingInformation_LocalPreference, v.LocalPreference)
+		case schemas.CoreNetworkRoutingInformation_Med:
+			v.Med = new(string)
+			return d.ReadString(schemas.CoreNetworkRoutingInformation_Med, v.Med)
+		case schemas.CoreNetworkRoutingInformation_NextHop:
+			v.NextHop = &RoutingInformationNextHop{}
+			return v.NextHop.Deserialize(d)
+		case schemas.CoreNetworkRoutingInformation_Prefix:
+			v.Prefix = new(string)
+			return d.ReadString(schemas.CoreNetworkRoutingInformation_Prefix, v.Prefix)
+		}
+		return nil
+	})
+}
+
 // Describes a core network segment, which are dedicated routes. Only attachments
 // within this segment can communicate with each other.
 type CoreNetworkSegment struct {
@@ -719,6 +2720,38 @@ type CoreNetworkSegment struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CoreNetworkSegment) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoreNetworkSegment)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoreNetworkSegment) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EdgeLocations != nil {
+		serializeExternalRegionCodeList(s, schemas.CoreNetworkSegment_EdgeLocations, v.EdgeLocations)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CoreNetworkSegment_Name, *v.Name)
+	}
+	if v.SharedSegments != nil {
+		serializeConstrainedStringList(s, schemas.CoreNetworkSegment_SharedSegments, v.SharedSegments)
+	}
+}
+func (v *CoreNetworkSegment) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoreNetworkSegment, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoreNetworkSegment_EdgeLocations:
+			return deserializeExternalRegionCodeList(d, schemas.CoreNetworkSegment_EdgeLocations, &v.EdgeLocations)
+		case schemas.CoreNetworkSegment_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CoreNetworkSegment_Name, v.Name)
+		case schemas.CoreNetworkSegment_SharedSegments:
+			return deserializeConstrainedStringList(d, schemas.CoreNetworkSegment_SharedSegments, &v.SharedSegments)
+		}
+		return nil
+	})
+}
+
 // Returns details about a core network edge.
 type CoreNetworkSegmentEdgeIdentifier struct {
 
@@ -732,6 +2765,40 @@ type CoreNetworkSegmentEdgeIdentifier struct {
 	SegmentName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CoreNetworkSegmentEdgeIdentifier) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoreNetworkSegmentEdgeIdentifier)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoreNetworkSegmentEdgeIdentifier) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CoreNetworkId != nil {
+		s.WriteString(schemas.CoreNetworkSegmentEdgeIdentifier_CoreNetworkId, *v.CoreNetworkId)
+	}
+	if v.EdgeLocation != nil {
+		s.WriteString(schemas.CoreNetworkSegmentEdgeIdentifier_EdgeLocation, *v.EdgeLocation)
+	}
+	if v.SegmentName != nil {
+		s.WriteString(schemas.CoreNetworkSegmentEdgeIdentifier_SegmentName, *v.SegmentName)
+	}
+}
+func (v *CoreNetworkSegmentEdgeIdentifier) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoreNetworkSegmentEdgeIdentifier, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoreNetworkSegmentEdgeIdentifier_CoreNetworkId:
+			v.CoreNetworkId = new(string)
+			return d.ReadString(schemas.CoreNetworkSegmentEdgeIdentifier_CoreNetworkId, v.CoreNetworkId)
+		case schemas.CoreNetworkSegmentEdgeIdentifier_EdgeLocation:
+			v.EdgeLocation = new(string)
+			return d.ReadString(schemas.CoreNetworkSegmentEdgeIdentifier_EdgeLocation, v.EdgeLocation)
+		case schemas.CoreNetworkSegmentEdgeIdentifier_SegmentName:
+			v.SegmentName = new(string)
+			return d.ReadString(schemas.CoreNetworkSegmentEdgeIdentifier_SegmentName, v.SegmentName)
+		}
+		return nil
+	})
 }
 
 // Returns summary information about a core network.
@@ -761,6 +2828,67 @@ type CoreNetworkSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CoreNetworkSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoreNetworkSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoreNetworkSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CoreNetworkArn != nil {
+		s.WriteString(schemas.CoreNetworkSummary_CoreNetworkArn, *v.CoreNetworkArn)
+	}
+	if v.CoreNetworkId != nil {
+		s.WriteString(schemas.CoreNetworkSummary_CoreNetworkId, *v.CoreNetworkId)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CoreNetworkSummary_Description, *v.Description)
+	}
+	if v.GlobalNetworkId != nil {
+		s.WriteString(schemas.CoreNetworkSummary_GlobalNetworkId, *v.GlobalNetworkId)
+	}
+	if v.OwnerAccountId != nil {
+		s.WriteString(schemas.CoreNetworkSummary_OwnerAccountId, *v.OwnerAccountId)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.CoreNetworkSummary_State, string(v.State))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CoreNetworkSummary_Tags, v.Tags)
+	}
+}
+func (v *CoreNetworkSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoreNetworkSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoreNetworkSummary_CoreNetworkArn:
+			v.CoreNetworkArn = new(string)
+			return d.ReadString(schemas.CoreNetworkSummary_CoreNetworkArn, v.CoreNetworkArn)
+		case schemas.CoreNetworkSummary_CoreNetworkId:
+			v.CoreNetworkId = new(string)
+			return d.ReadString(schemas.CoreNetworkSummary_CoreNetworkId, v.CoreNetworkId)
+		case schemas.CoreNetworkSummary_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.CoreNetworkSummary_Description, v.Description)
+		case schemas.CoreNetworkSummary_GlobalNetworkId:
+			v.GlobalNetworkId = new(string)
+			return d.ReadString(schemas.CoreNetworkSummary_GlobalNetworkId, v.GlobalNetworkId)
+		case schemas.CoreNetworkSummary_OwnerAccountId:
+			v.OwnerAccountId = new(string)
+			return d.ReadString(schemas.CoreNetworkSummary_OwnerAccountId, v.OwnerAccountId)
+		case schemas.CoreNetworkSummary_State:
+			var ev string
+			if err := d.ReadString(schemas.CoreNetworkSummary_State, &ev); err != nil {
+				return err
+			}
+			v.State = CoreNetworkState(ev)
+			return nil
+		case schemas.CoreNetworkSummary_Tags:
+			return deserializeTagList(d, schemas.CoreNetworkSummary_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
 // Describes the association between a customer gateway, a device, and a link.
 type CustomerGatewayAssociation struct {
 
@@ -780,6 +2908,56 @@ type CustomerGatewayAssociation struct {
 	State CustomerGatewayAssociationState
 
 	noSmithyDocumentSerde
+}
+
+func (v *CustomerGatewayAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CustomerGatewayAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CustomerGatewayAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomerGatewayArn != nil {
+		s.WriteString(schemas.CustomerGatewayAssociation_CustomerGatewayArn, *v.CustomerGatewayArn)
+	}
+	if v.DeviceId != nil {
+		s.WriteString(schemas.CustomerGatewayAssociation_DeviceId, *v.DeviceId)
+	}
+	if v.GlobalNetworkId != nil {
+		s.WriteString(schemas.CustomerGatewayAssociation_GlobalNetworkId, *v.GlobalNetworkId)
+	}
+	if v.LinkId != nil {
+		s.WriteString(schemas.CustomerGatewayAssociation_LinkId, *v.LinkId)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.CustomerGatewayAssociation_State, string(v.State))
+	}
+}
+func (v *CustomerGatewayAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CustomerGatewayAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CustomerGatewayAssociation_CustomerGatewayArn:
+			v.CustomerGatewayArn = new(string)
+			return d.ReadString(schemas.CustomerGatewayAssociation_CustomerGatewayArn, v.CustomerGatewayArn)
+		case schemas.CustomerGatewayAssociation_DeviceId:
+			v.DeviceId = new(string)
+			return d.ReadString(schemas.CustomerGatewayAssociation_DeviceId, v.DeviceId)
+		case schemas.CustomerGatewayAssociation_GlobalNetworkId:
+			v.GlobalNetworkId = new(string)
+			return d.ReadString(schemas.CustomerGatewayAssociation_GlobalNetworkId, v.GlobalNetworkId)
+		case schemas.CustomerGatewayAssociation_LinkId:
+			v.LinkId = new(string)
+			return d.ReadString(schemas.CustomerGatewayAssociation_LinkId, v.LinkId)
+		case schemas.CustomerGatewayAssociation_State:
+			var ev string
+			if err := d.ReadString(schemas.CustomerGatewayAssociation_State, &ev); err != nil {
+				return err
+			}
+			v.State = CustomerGatewayAssociationState(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Describes a device.
@@ -830,6 +3008,113 @@ type Device struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Device) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Device)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Device) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AWSLocation != nil {
+		s.WriteStruct(schemas.Device_AWSLocation)
+		v.AWSLocation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.Device_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.Device_Description, *v.Description)
+	}
+	if v.DeviceArn != nil {
+		s.WriteString(schemas.Device_DeviceArn, *v.DeviceArn)
+	}
+	if v.DeviceId != nil {
+		s.WriteString(schemas.Device_DeviceId, *v.DeviceId)
+	}
+	if v.GlobalNetworkId != nil {
+		s.WriteString(schemas.Device_GlobalNetworkId, *v.GlobalNetworkId)
+	}
+	if v.Location != nil {
+		s.WriteStruct(schemas.Device_Location)
+		v.Location.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Model != nil {
+		s.WriteString(schemas.Device_Model, *v.Model)
+	}
+	if v.SerialNumber != nil {
+		s.WriteString(schemas.Device_SerialNumber, *v.SerialNumber)
+	}
+	if v.SiteId != nil {
+		s.WriteString(schemas.Device_SiteId, *v.SiteId)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.Device_State, string(v.State))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.Device_Tags, v.Tags)
+	}
+	if v.Type != nil {
+		s.WriteString(schemas.Device_Type, *v.Type)
+	}
+	if v.Vendor != nil {
+		s.WriteString(schemas.Device_Vendor, *v.Vendor)
+	}
+}
+func (v *Device) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Device, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Device_AWSLocation:
+			v.AWSLocation = &AWSLocation{}
+			return v.AWSLocation.Deserialize(d)
+		case schemas.Device_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.Device_CreatedAt, v.CreatedAt)
+		case schemas.Device_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.Device_Description, v.Description)
+		case schemas.Device_DeviceArn:
+			v.DeviceArn = new(string)
+			return d.ReadString(schemas.Device_DeviceArn, v.DeviceArn)
+		case schemas.Device_DeviceId:
+			v.DeviceId = new(string)
+			return d.ReadString(schemas.Device_DeviceId, v.DeviceId)
+		case schemas.Device_GlobalNetworkId:
+			v.GlobalNetworkId = new(string)
+			return d.ReadString(schemas.Device_GlobalNetworkId, v.GlobalNetworkId)
+		case schemas.Device_Location:
+			v.Location = &Location{}
+			return v.Location.Deserialize(d)
+		case schemas.Device_Model:
+			v.Model = new(string)
+			return d.ReadString(schemas.Device_Model, v.Model)
+		case schemas.Device_SerialNumber:
+			v.SerialNumber = new(string)
+			return d.ReadString(schemas.Device_SerialNumber, v.SerialNumber)
+		case schemas.Device_SiteId:
+			v.SiteId = new(string)
+			return d.ReadString(schemas.Device_SiteId, v.SiteId)
+		case schemas.Device_State:
+			var ev string
+			if err := d.ReadString(schemas.Device_State, &ev); err != nil {
+				return err
+			}
+			v.State = DeviceState(ev)
+			return nil
+		case schemas.Device_Tags:
+			return deserializeTagList(d, schemas.Device_Tags, &v.Tags)
+		case schemas.Device_Type:
+			v.Type = new(string)
+			return d.ReadString(schemas.Device_Type, v.Type)
+		case schemas.Device_Vendor:
+			v.Vendor = new(string)
+			return d.ReadString(schemas.Device_Vendor, v.Vendor)
+		}
+		return nil
+	})
+}
+
 // Describes a Direct Connect gateway attachment.
 type DirectConnectGatewayAttachment struct {
 
@@ -842,6 +3127,36 @@ type DirectConnectGatewayAttachment struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DirectConnectGatewayAttachment) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DirectConnectGatewayAttachment)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DirectConnectGatewayAttachment) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attachment != nil {
+		s.WriteStruct(schemas.DirectConnectGatewayAttachment_Attachment)
+		v.Attachment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DirectConnectGatewayArn != nil {
+		s.WriteString(schemas.DirectConnectGatewayAttachment_DirectConnectGatewayArn, *v.DirectConnectGatewayArn)
+	}
+}
+func (v *DirectConnectGatewayAttachment) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DirectConnectGatewayAttachment, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DirectConnectGatewayAttachment_Attachment:
+			v.Attachment = &Attachment{}
+			return v.Attachment.Deserialize(d)
+		case schemas.DirectConnectGatewayAttachment_DirectConnectGatewayArn:
+			v.DirectConnectGatewayArn = new(string)
+			return d.ReadString(schemas.DirectConnectGatewayAttachment_DirectConnectGatewayArn, v.DirectConnectGatewayArn)
+		}
+		return nil
+	})
+}
+
 // Describes the edge that's used for the override.
 type EdgeOverride struct {
 
@@ -852,6 +3167,33 @@ type EdgeOverride struct {
 	UseEdge *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *EdgeOverride) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EdgeOverride)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EdgeOverride) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EdgeSets != nil {
+		serializeEdgeSetList(s, schemas.EdgeOverride_EdgeSets, v.EdgeSets)
+	}
+	if v.UseEdge != nil {
+		s.WriteString(schemas.EdgeOverride_UseEdge, *v.UseEdge)
+	}
+}
+func (v *EdgeOverride) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EdgeOverride, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EdgeOverride_EdgeSets:
+			return deserializeEdgeSetList(d, schemas.EdgeOverride_EdgeSets, &v.EdgeSets)
+		case schemas.EdgeOverride_UseEdge:
+			v.UseEdge = new(string)
+			return d.ReadString(schemas.EdgeOverride_UseEdge, v.UseEdge)
+		}
+		return nil
+	})
 }
 
 // Describes a global network. This is a single private network acting as a
@@ -878,6 +3220,61 @@ type GlobalNetwork struct {
 	Tags []Tag
 
 	noSmithyDocumentSerde
+}
+
+func (v *GlobalNetwork) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GlobalNetwork)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GlobalNetwork) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GlobalNetwork_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.GlobalNetwork_Description, *v.Description)
+	}
+	if v.GlobalNetworkArn != nil {
+		s.WriteString(schemas.GlobalNetwork_GlobalNetworkArn, *v.GlobalNetworkArn)
+	}
+	if v.GlobalNetworkId != nil {
+		s.WriteString(schemas.GlobalNetwork_GlobalNetworkId, *v.GlobalNetworkId)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.GlobalNetwork_State, string(v.State))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.GlobalNetwork_Tags, v.Tags)
+	}
+}
+func (v *GlobalNetwork) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GlobalNetwork, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GlobalNetwork_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GlobalNetwork_CreatedAt, v.CreatedAt)
+		case schemas.GlobalNetwork_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.GlobalNetwork_Description, v.Description)
+		case schemas.GlobalNetwork_GlobalNetworkArn:
+			v.GlobalNetworkArn = new(string)
+			return d.ReadString(schemas.GlobalNetwork_GlobalNetworkArn, v.GlobalNetworkArn)
+		case schemas.GlobalNetwork_GlobalNetworkId:
+			v.GlobalNetworkId = new(string)
+			return d.ReadString(schemas.GlobalNetwork_GlobalNetworkId, v.GlobalNetworkId)
+		case schemas.GlobalNetwork_State:
+			var ev string
+			if err := d.ReadString(schemas.GlobalNetwork_State, &ev); err != nil {
+				return err
+			}
+			v.State = GlobalNetworkState(ev)
+			return nil
+		case schemas.GlobalNetwork_Tags:
+			return deserializeTagList(d, schemas.GlobalNetwork_Tags, &v.Tags)
+		}
+		return nil
+	})
 }
 
 // Describes a link.
@@ -919,6 +3316,93 @@ type Link struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Link) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Link)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Link) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bandwidth != nil {
+		s.WriteStruct(schemas.Link_Bandwidth)
+		v.Bandwidth.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.Link_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.Link_Description, *v.Description)
+	}
+	if v.GlobalNetworkId != nil {
+		s.WriteString(schemas.Link_GlobalNetworkId, *v.GlobalNetworkId)
+	}
+	if v.LinkArn != nil {
+		s.WriteString(schemas.Link_LinkArn, *v.LinkArn)
+	}
+	if v.LinkId != nil {
+		s.WriteString(schemas.Link_LinkId, *v.LinkId)
+	}
+	if v.Provider != nil {
+		s.WriteString(schemas.Link_Provider, *v.Provider)
+	}
+	if v.SiteId != nil {
+		s.WriteString(schemas.Link_SiteId, *v.SiteId)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.Link_State, string(v.State))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.Link_Tags, v.Tags)
+	}
+	if v.Type != nil {
+		s.WriteString(schemas.Link_Type, *v.Type)
+	}
+}
+func (v *Link) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Link, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Link_Bandwidth:
+			v.Bandwidth = &Bandwidth{}
+			return v.Bandwidth.Deserialize(d)
+		case schemas.Link_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.Link_CreatedAt, v.CreatedAt)
+		case schemas.Link_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.Link_Description, v.Description)
+		case schemas.Link_GlobalNetworkId:
+			v.GlobalNetworkId = new(string)
+			return d.ReadString(schemas.Link_GlobalNetworkId, v.GlobalNetworkId)
+		case schemas.Link_LinkArn:
+			v.LinkArn = new(string)
+			return d.ReadString(schemas.Link_LinkArn, v.LinkArn)
+		case schemas.Link_LinkId:
+			v.LinkId = new(string)
+			return d.ReadString(schemas.Link_LinkId, v.LinkId)
+		case schemas.Link_Provider:
+			v.Provider = new(string)
+			return d.ReadString(schemas.Link_Provider, v.Provider)
+		case schemas.Link_SiteId:
+			v.SiteId = new(string)
+			return d.ReadString(schemas.Link_SiteId, v.SiteId)
+		case schemas.Link_State:
+			var ev string
+			if err := d.ReadString(schemas.Link_State, &ev); err != nil {
+				return err
+			}
+			v.State = LinkState(ev)
+			return nil
+		case schemas.Link_Tags:
+			return deserializeTagList(d, schemas.Link_Tags, &v.Tags)
+		case schemas.Link_Type:
+			v.Type = new(string)
+			return d.ReadString(schemas.Link_Type, v.Type)
+		}
+		return nil
+	})
+}
+
 // Describes the association between a device and a link.
 type LinkAssociation struct {
 
@@ -937,6 +3421,50 @@ type LinkAssociation struct {
 	noSmithyDocumentSerde
 }
 
+func (v *LinkAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LinkAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LinkAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeviceId != nil {
+		s.WriteString(schemas.LinkAssociation_DeviceId, *v.DeviceId)
+	}
+	if v.GlobalNetworkId != nil {
+		s.WriteString(schemas.LinkAssociation_GlobalNetworkId, *v.GlobalNetworkId)
+	}
+	if v.LinkAssociationState != "" {
+		s.WriteString(schemas.LinkAssociation_LinkAssociationState, string(v.LinkAssociationState))
+	}
+	if v.LinkId != nil {
+		s.WriteString(schemas.LinkAssociation_LinkId, *v.LinkId)
+	}
+}
+func (v *LinkAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LinkAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LinkAssociation_DeviceId:
+			v.DeviceId = new(string)
+			return d.ReadString(schemas.LinkAssociation_DeviceId, v.DeviceId)
+		case schemas.LinkAssociation_GlobalNetworkId:
+			v.GlobalNetworkId = new(string)
+			return d.ReadString(schemas.LinkAssociation_GlobalNetworkId, v.GlobalNetworkId)
+		case schemas.LinkAssociation_LinkAssociationState:
+			var ev string
+			if err := d.ReadString(schemas.LinkAssociation_LinkAssociationState, &ev); err != nil {
+				return err
+			}
+			v.LinkAssociationState = LinkAssociationState(ev)
+			return nil
+		case schemas.LinkAssociation_LinkId:
+			v.LinkId = new(string)
+			return d.ReadString(schemas.LinkAssociation_LinkId, v.LinkId)
+		}
+		return nil
+	})
+}
+
 // Describes a location.
 type Location struct {
 
@@ -952,6 +3480,230 @@ type Location struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Location) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Location)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Location) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Address != nil {
+		s.WriteString(schemas.Location_Address, *v.Address)
+	}
+	if v.Latitude != nil {
+		s.WriteString(schemas.Location_Latitude, *v.Latitude)
+	}
+	if v.Longitude != nil {
+		s.WriteString(schemas.Location_Longitude, *v.Longitude)
+	}
+}
+func (v *Location) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Location, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Location_Address:
+			v.Address = new(string)
+			return d.ReadString(schemas.Location_Address, v.Address)
+		case schemas.Location_Latitude:
+			v.Latitude = new(string)
+			return d.ReadString(schemas.Location_Latitude, v.Latitude)
+		case schemas.Location_Longitude:
+			v.Longitude = new(string)
+			return d.ReadString(schemas.Location_Longitude, v.Longitude)
+		}
+		return nil
+	})
+}
+
+// Information about a change in multipath resilience.
+type MultipathResilienceChangeValues struct {
+
+	// A set of two edge locations.
+	EdgeSets [][]string
+
+	// The mode (best-effort/disabled) of multipath resilience.
+	Mode MultipathResilienceMode
+
+	noSmithyDocumentSerde
+}
+
+func (v *MultipathResilienceChangeValues) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MultipathResilienceChangeValues)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MultipathResilienceChangeValues) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EdgeSets != nil {
+		serializeEdgeSetList(s, schemas.MultipathResilienceChangeValues_EdgeSets, v.EdgeSets)
+	}
+	if v.Mode != "" {
+		s.WriteString(schemas.MultipathResilienceChangeValues_Mode, string(v.Mode))
+	}
+}
+func (v *MultipathResilienceChangeValues) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MultipathResilienceChangeValues, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MultipathResilienceChangeValues_EdgeSets:
+			return deserializeEdgeSetList(d, schemas.MultipathResilienceChangeValues_EdgeSets, &v.EdgeSets)
+		case schemas.MultipathResilienceChangeValues_Mode:
+			var ev string
+			if err := d.ReadString(schemas.MultipathResilienceChangeValues_Mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = MultipathResilienceMode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Describes a NAT rule of an attachment.
+type NatRule struct {
+
+	// The source CIDR block that the rule matches for traffic from the attachment.
+	MatchSourceCidr *string
+
+	// The CIDR block that matching source addresses are translated to.
+	NatCidr *string
+
+	// The rule number. Rule numbers identify the rules of an attachment and don't set
+	// the order in which rules are evaluated.
+	RuleNumber *int32
+
+	// The state of the NAT rule. The possible values are the following:
+	//
+	//   - CREATING : The rule is being created.
+	//
+	//   - MODIFYING : The rule is being modified.
+	//
+	//   - DELETING : The rule is being deleted.
+	//
+	//   - ACTIVATING : NAT gateway support is being enabled, and the rule is being
+	//   applied.
+	//
+	//   - ACTIVATED : NAT gateway support is enabled, and the rule is applied.
+	//
+	//   - DEACTIVATING : NAT gateway support is being disabled, and the rule is being
+	//   removed from use.
+	//
+	//   - DEACTIVATED : NAT gateway support is disabled, and the rule isn't applied.
+	//
+	//   - FAILED : The attachment failed to be created, and the rule isn't applied.
+	//
+	//   - PENDING_ATTACHMENT_ACCEPTANCE : The attachment is pending acceptance. The
+	//   rule is applied after the attachment is accepted.
+	State NatRuleState
+
+	noSmithyDocumentSerde
+}
+
+func (v *NatRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NatRule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NatRule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MatchSourceCidr != nil {
+		s.WriteString(schemas.NatRule_MatchSourceCidr, *v.MatchSourceCidr)
+	}
+	if v.NatCidr != nil {
+		s.WriteString(schemas.NatRule_NatCidr, *v.NatCidr)
+	}
+	if v.RuleNumber != nil {
+		s.WriteInt32(schemas.NatRule_RuleNumber, *v.RuleNumber)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.NatRule_State, string(v.State))
+	}
+}
+func (v *NatRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NatRule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NatRule_MatchSourceCidr:
+			v.MatchSourceCidr = new(string)
+			return d.ReadString(schemas.NatRule_MatchSourceCidr, v.MatchSourceCidr)
+		case schemas.NatRule_NatCidr:
+			v.NatCidr = new(string)
+			return d.ReadString(schemas.NatRule_NatCidr, v.NatCidr)
+		case schemas.NatRule_RuleNumber:
+			v.RuleNumber = new(int32)
+			return d.ReadInt32(schemas.NatRule_RuleNumber, v.RuleNumber)
+		case schemas.NatRule_State:
+			var ev string
+			if err := d.ReadString(schemas.NatRule_State, &ev); err != nil {
+				return err
+			}
+			v.State = NatRuleState(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Describes a NAT rule to configure on an attachment. Source addresses in the
+// source CIDR block of traffic from the attachment are translated to the same host
+// addresses in the NAT CIDR block. Traffic to an address in the NAT CIDR block is
+// translated back to the matching address in the source CIDR block.
+type NatRuleRequest struct {
+
+	// The IPv4 CIDR block to match against the source address of traffic from the
+	// attachment. The CIDR block can't overlap with the multicast range (224.0.0.0/4).
+	//
+	// This member is required.
+	MatchSourceCidr *string
+
+	// The IPv4 CIDR block to translate matching source addresses to. The prefix
+	// length must be the same as the prefix length of MatchSourceCidr . The CIDR block
+	// must be within a private (RFC 1918) or shared address space (RFC 6598) range.
+	// The CIDR blocks of the NAT rules of an attachment can't overlap with each other.
+	//
+	// This member is required.
+	NatCidr *string
+
+	// The rule number, from 1 to 32766. Each rule number must be unique for the
+	// attachment.
+	//
+	// This member is required.
+	RuleNumber *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *NatRuleRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NatRuleRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NatRuleRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MatchSourceCidr != nil {
+		s.WriteString(schemas.NatRuleRequest_MatchSourceCidr, *v.MatchSourceCidr)
+	}
+	if v.NatCidr != nil {
+		s.WriteString(schemas.NatRuleRequest_NatCidr, *v.NatCidr)
+	}
+	if v.RuleNumber != nil {
+		s.WriteInt32(schemas.NatRuleRequest_RuleNumber, *v.RuleNumber)
+	}
+}
+func (v *NatRuleRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NatRuleRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NatRuleRequest_MatchSourceCidr:
+			v.MatchSourceCidr = new(string)
+			return d.ReadString(schemas.NatRuleRequest_MatchSourceCidr, v.MatchSourceCidr)
+		case schemas.NatRuleRequest_NatCidr:
+			v.NatCidr = new(string)
+			return d.ReadString(schemas.NatRuleRequest_NatCidr, v.NatCidr)
+		case schemas.NatRuleRequest_RuleNumber:
+			v.RuleNumber = new(int32)
+			return d.ReadInt32(schemas.NatRuleRequest_RuleNumber, v.RuleNumber)
+		}
+		return nil
+	})
+}
+
 // Describes a network function group for service insertion.
 type NetworkFunctionGroup struct {
 
@@ -959,6 +3711,28 @@ type NetworkFunctionGroup struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *NetworkFunctionGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkFunctionGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkFunctionGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.NetworkFunctionGroup_Name, *v.Name)
+	}
+}
+func (v *NetworkFunctionGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkFunctionGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkFunctionGroup_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.NetworkFunctionGroup_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 // Describes a network resource.
@@ -1041,6 +3815,86 @@ type NetworkResource struct {
 	noSmithyDocumentSerde
 }
 
+func (v *NetworkResource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkResource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkResource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.NetworkResource_AccountId, *v.AccountId)
+	}
+	if v.AwsRegion != nil {
+		s.WriteString(schemas.NetworkResource_AwsRegion, *v.AwsRegion)
+	}
+	if v.CoreNetworkId != nil {
+		s.WriteString(schemas.NetworkResource_CoreNetworkId, *v.CoreNetworkId)
+	}
+	if v.Definition != nil {
+		s.WriteString(schemas.NetworkResource_Definition, *v.Definition)
+	}
+	if v.DefinitionTimestamp != nil {
+		s.WriteTime(schemas.NetworkResource_DefinitionTimestamp, *v.DefinitionTimestamp)
+	}
+	if v.Metadata != nil {
+		serializeNetworkResourceMetadataMap(s, schemas.NetworkResource_Metadata, v.Metadata)
+	}
+	if v.RegisteredGatewayArn != nil {
+		s.WriteString(schemas.NetworkResource_RegisteredGatewayArn, *v.RegisteredGatewayArn)
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.NetworkResource_ResourceArn, *v.ResourceArn)
+	}
+	if v.ResourceId != nil {
+		s.WriteString(schemas.NetworkResource_ResourceId, *v.ResourceId)
+	}
+	if v.ResourceType != nil {
+		s.WriteString(schemas.NetworkResource_ResourceType, *v.ResourceType)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.NetworkResource_Tags, v.Tags)
+	}
+}
+func (v *NetworkResource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkResource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkResource_AccountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.NetworkResource_AccountId, v.AccountId)
+		case schemas.NetworkResource_AwsRegion:
+			v.AwsRegion = new(string)
+			return d.ReadString(schemas.NetworkResource_AwsRegion, v.AwsRegion)
+		case schemas.NetworkResource_CoreNetworkId:
+			v.CoreNetworkId = new(string)
+			return d.ReadString(schemas.NetworkResource_CoreNetworkId, v.CoreNetworkId)
+		case schemas.NetworkResource_Definition:
+			v.Definition = new(string)
+			return d.ReadString(schemas.NetworkResource_Definition, v.Definition)
+		case schemas.NetworkResource_DefinitionTimestamp:
+			v.DefinitionTimestamp = new(time.Time)
+			return d.ReadTime(schemas.NetworkResource_DefinitionTimestamp, v.DefinitionTimestamp)
+		case schemas.NetworkResource_Metadata:
+			return deserializeNetworkResourceMetadataMap(d, schemas.NetworkResource_Metadata, &v.Metadata)
+		case schemas.NetworkResource_RegisteredGatewayArn:
+			v.RegisteredGatewayArn = new(string)
+			return d.ReadString(schemas.NetworkResource_RegisteredGatewayArn, v.RegisteredGatewayArn)
+		case schemas.NetworkResource_ResourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.NetworkResource_ResourceArn, v.ResourceArn)
+		case schemas.NetworkResource_ResourceId:
+			v.ResourceId = new(string)
+			return d.ReadString(schemas.NetworkResource_ResourceId, v.ResourceId)
+		case schemas.NetworkResource_ResourceType:
+			v.ResourceType = new(string)
+			return d.ReadString(schemas.NetworkResource_ResourceType, v.ResourceType)
+		case schemas.NetworkResource_Tags:
+			return deserializeTagList(d, schemas.NetworkResource_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
 // Describes a resource count.
 type NetworkResourceCount struct {
 
@@ -1051,6 +3905,34 @@ type NetworkResourceCount struct {
 	ResourceType *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *NetworkResourceCount) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkResourceCount)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkResourceCount) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Count != nil {
+		s.WriteInt32(schemas.NetworkResourceCount_Count, *v.Count)
+	}
+	if v.ResourceType != nil {
+		s.WriteString(schemas.NetworkResourceCount_ResourceType, *v.ResourceType)
+	}
+}
+func (v *NetworkResourceCount) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkResourceCount, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkResourceCount_Count:
+			v.Count = new(int32)
+			return d.ReadInt32(schemas.NetworkResourceCount_Count, v.Count)
+		case schemas.NetworkResourceCount_ResourceType:
+			v.ResourceType = new(string)
+			return d.ReadString(schemas.NetworkResourceCount_ResourceType, v.ResourceType)
+		}
+		return nil
+	})
 }
 
 // Describes a network resource.
@@ -1078,6 +3960,57 @@ type NetworkResourceSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *NetworkResourceSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkResourceSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkResourceSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Definition != nil {
+		s.WriteString(schemas.NetworkResourceSummary_Definition, *v.Definition)
+	}
+	if v.IsMiddlebox != false {
+		s.WriteBool(schemas.NetworkResourceSummary_IsMiddlebox, v.IsMiddlebox)
+	}
+	if v.NameTag != nil {
+		s.WriteString(schemas.NetworkResourceSummary_NameTag, *v.NameTag)
+	}
+	if v.RegisteredGatewayArn != nil {
+		s.WriteString(schemas.NetworkResourceSummary_RegisteredGatewayArn, *v.RegisteredGatewayArn)
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.NetworkResourceSummary_ResourceArn, *v.ResourceArn)
+	}
+	if v.ResourceType != nil {
+		s.WriteString(schemas.NetworkResourceSummary_ResourceType, *v.ResourceType)
+	}
+}
+func (v *NetworkResourceSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkResourceSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkResourceSummary_Definition:
+			v.Definition = new(string)
+			return d.ReadString(schemas.NetworkResourceSummary_Definition, v.Definition)
+		case schemas.NetworkResourceSummary_IsMiddlebox:
+			return d.ReadBool(schemas.NetworkResourceSummary_IsMiddlebox, &v.IsMiddlebox)
+		case schemas.NetworkResourceSummary_NameTag:
+			v.NameTag = new(string)
+			return d.ReadString(schemas.NetworkResourceSummary_NameTag, v.NameTag)
+		case schemas.NetworkResourceSummary_RegisteredGatewayArn:
+			v.RegisteredGatewayArn = new(string)
+			return d.ReadString(schemas.NetworkResourceSummary_RegisteredGatewayArn, v.RegisteredGatewayArn)
+		case schemas.NetworkResourceSummary_ResourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.NetworkResourceSummary_ResourceArn, v.ResourceArn)
+		case schemas.NetworkResourceSummary_ResourceType:
+			v.ResourceType = new(string)
+			return d.ReadString(schemas.NetworkResourceSummary_ResourceType, v.ResourceType)
+		}
+		return nil
+	})
+}
+
 // Describes a network route.
 type NetworkRoute struct {
 
@@ -1087,16 +4020,112 @@ type NetworkRoute struct {
 	// The destinations.
 	Destinations []NetworkRouteDestination
 
+	// How the route changes when the policy version is applied, compared to the
+	// current routes of the core network. Only ListCoreNetworkDryRunRoutes returns
+	// this value.
+	//
+	// Possible values:
+	//
+	// ADDED - The policy version adds the route.
+	//
+	// REMOVED - The policy version removes the route.
+	//
+	// UPDATED - The policy version changes the route.
+	//
+	// NO_CHANGES - The policy version doesn't change the route.
+	DryRunChangeState DryRunChangeState
+
+	// Indicates whether the route overlaps with another route, so that the route used
+	// to forward traffic can't be determined. Only ListCoreNetworkDryRunRoutes
+	// returns this value.
+	IsOverlappingRoute bool
+
 	// The ID of the prefix list.
 	PrefixListId *string
 
-	// The route state. The possible values are active and blackhole .
+	// The route state. The possible values are ACTIVE , BLACKHOLE , and
+	// PENDING_DEPLOYMENT .
+	//
+	// PENDING_DEPLOYMENT - The route might not be installed, because routing policies
+	// or service insertion act on an overlapping CIDR block. The route is resolved
+	// only after the policy version is deployed. Only ListCoreNetworkDryRunRoutes
+	// returns this value.
 	State RouteState
 
-	// The route type. The possible values are propagated and static .
+	// The route type. The possible values are PROPAGATED , STATIC , and SYSTEM . A
+	// SYSTEM route is installed by the core network for the NAT CIDR block of an
+	// attachment's NAT rule.
 	Type RouteType
 
 	noSmithyDocumentSerde
+}
+
+func (v *NetworkRoute) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkRoute)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkRoute) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationCidrBlock != nil {
+		s.WriteString(schemas.NetworkRoute_DestinationCidrBlock, *v.DestinationCidrBlock)
+	}
+	if v.Destinations != nil {
+		serializeNetworkRouteDestinationList(s, schemas.NetworkRoute_Destinations, v.Destinations)
+	}
+	if v.DryRunChangeState != "" {
+		s.WriteString(schemas.NetworkRoute_DryRunChangeState, string(v.DryRunChangeState))
+	}
+	if v.IsOverlappingRoute != false {
+		s.WriteBool(schemas.NetworkRoute_IsOverlappingRoute, v.IsOverlappingRoute)
+	}
+	if v.PrefixListId != nil {
+		s.WriteString(schemas.NetworkRoute_PrefixListId, *v.PrefixListId)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.NetworkRoute_State, string(v.State))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.NetworkRoute_Type, string(v.Type))
+	}
+}
+func (v *NetworkRoute) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkRoute, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkRoute_DestinationCidrBlock:
+			v.DestinationCidrBlock = new(string)
+			return d.ReadString(schemas.NetworkRoute_DestinationCidrBlock, v.DestinationCidrBlock)
+		case schemas.NetworkRoute_Destinations:
+			return deserializeNetworkRouteDestinationList(d, schemas.NetworkRoute_Destinations, &v.Destinations)
+		case schemas.NetworkRoute_DryRunChangeState:
+			var ev string
+			if err := d.ReadString(schemas.NetworkRoute_DryRunChangeState, &ev); err != nil {
+				return err
+			}
+			v.DryRunChangeState = DryRunChangeState(ev)
+			return nil
+		case schemas.NetworkRoute_IsOverlappingRoute:
+			return d.ReadBool(schemas.NetworkRoute_IsOverlappingRoute, &v.IsOverlappingRoute)
+		case schemas.NetworkRoute_PrefixListId:
+			v.PrefixListId = new(string)
+			return d.ReadString(schemas.NetworkRoute_PrefixListId, v.PrefixListId)
+		case schemas.NetworkRoute_State:
+			var ev string
+			if err := d.ReadString(schemas.NetworkRoute_State, &ev); err != nil {
+				return err
+			}
+			v.State = RouteState(ev)
+			return nil
+		case schemas.NetworkRoute_Type:
+			var ev string
+			if err := d.ReadString(schemas.NetworkRoute_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = RouteType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Describes the destination of a network route.
@@ -1124,6 +4153,531 @@ type NetworkRouteDestination struct {
 	TransitGatewayAttachmentId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *NetworkRouteDestination) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkRouteDestination)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkRouteDestination) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CoreNetworkAttachmentId != nil {
+		s.WriteString(schemas.NetworkRouteDestination_CoreNetworkAttachmentId, *v.CoreNetworkAttachmentId)
+	}
+	if v.EdgeLocation != nil {
+		s.WriteString(schemas.NetworkRouteDestination_EdgeLocation, *v.EdgeLocation)
+	}
+	if v.NetworkFunctionGroupName != nil {
+		s.WriteString(schemas.NetworkRouteDestination_NetworkFunctionGroupName, *v.NetworkFunctionGroupName)
+	}
+	if v.ResourceId != nil {
+		s.WriteString(schemas.NetworkRouteDestination_ResourceId, *v.ResourceId)
+	}
+	if v.ResourceType != nil {
+		s.WriteString(schemas.NetworkRouteDestination_ResourceType, *v.ResourceType)
+	}
+	if v.SegmentName != nil {
+		s.WriteString(schemas.NetworkRouteDestination_SegmentName, *v.SegmentName)
+	}
+	if v.TransitGatewayAttachmentId != nil {
+		s.WriteString(schemas.NetworkRouteDestination_TransitGatewayAttachmentId, *v.TransitGatewayAttachmentId)
+	}
+}
+func (v *NetworkRouteDestination) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkRouteDestination, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkRouteDestination_CoreNetworkAttachmentId:
+			v.CoreNetworkAttachmentId = new(string)
+			return d.ReadString(schemas.NetworkRouteDestination_CoreNetworkAttachmentId, v.CoreNetworkAttachmentId)
+		case schemas.NetworkRouteDestination_EdgeLocation:
+			v.EdgeLocation = new(string)
+			return d.ReadString(schemas.NetworkRouteDestination_EdgeLocation, v.EdgeLocation)
+		case schemas.NetworkRouteDestination_NetworkFunctionGroupName:
+			v.NetworkFunctionGroupName = new(string)
+			return d.ReadString(schemas.NetworkRouteDestination_NetworkFunctionGroupName, v.NetworkFunctionGroupName)
+		case schemas.NetworkRouteDestination_ResourceId:
+			v.ResourceId = new(string)
+			return d.ReadString(schemas.NetworkRouteDestination_ResourceId, v.ResourceId)
+		case schemas.NetworkRouteDestination_ResourceType:
+			v.ResourceType = new(string)
+			return d.ReadString(schemas.NetworkRouteDestination_ResourceType, v.ResourceType)
+		case schemas.NetworkRouteDestination_SegmentName:
+			v.SegmentName = new(string)
+			return d.ReadString(schemas.NetworkRouteDestination_SegmentName, v.SegmentName)
+		case schemas.NetworkRouteDestination_TransitGatewayAttachmentId:
+			v.TransitGatewayAttachmentId = new(string)
+			return d.ReadString(schemas.NetworkRouteDestination_TransitGatewayAttachmentId, v.TransitGatewayAttachmentId)
+		}
+		return nil
+	})
+}
+
+// Describes a network scope.
+type NetworkScope struct {
+
+	// How the network scope admits principals. Each principal must be the ID of an
+	// AWS account that has the AWS Network Manager service-linked role. With ACCOUNTS
+	// , the account can be any AWS account. With ORGANIZATIONS , the account that owns
+	// the network scope must be the management account or a delegated administrator
+	// for AWS Network Manager in its organization, and each principal must be an
+	// active member account of that organization. A delegated administrator can't add
+	// the management account. You choose the access mode when you create the network
+	// scope, and you can't change it.
+	//
+	// This member is required.
+	AccessMode NetworkScopeAccessMode
+
+	// The date and time that the network scope was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The name of the network scope.
+	//
+	// This member is required.
+	Name *string
+
+	// The Amazon Resource Name (ARN) of the network scope.
+	//
+	// This member is required.
+	NetworkScopeArn *string
+
+	// The ID of the network scope.
+	//
+	// This member is required.
+	NetworkScopeId *string
+
+	// The AWS Regions that the network scope covers.
+	//
+	// This member is required.
+	NetworkScopeRegions []string
+
+	// The state of the network scope. The possible values are the following:
+	//
+	//   - PENDING : The network scope is being created.
+	//
+	//   - AVAILABLE : The network scope is ready to use.
+	//
+	//   - UPDATING : A change to the Regions of the network scope is being applied.
+	//
+	//   - DELETING : The network scope is being deleted.
+	//
+	//   - DELETED : The network scope is deleted. GetNetworkScope and
+	//   ListNetworkScopes return it for 2 hours.
+	//
+	//   - FAILED : A prerequisite that you must complete blocked the creation or the
+	//   deletion of the network scope. The network scope isn't in use, StateReason
+	//   describes what to complete, and deleting the network scope is the only way to
+	//   leave this state. A change that's blocked by a prerequisite that you must
+	//   complete leaves the network scope AVAILABLE with a StateReason . If a change
+	//   fails for another reason, the network scope stays UPDATING while the change is
+	//   retried.
+	//
+	// This member is required.
+	State NetworkScopeState
+
+	// The reason for the current state of the network scope. A FAILED network scope
+	// always has a reason. An AVAILABLE network scope has a reason when there's a
+	// prerequisite that you must complete. For an AVAILABLE network scope, the reason
+	// clears after you resolve the cause and the network scope is next checked. A
+	// FAILED network scope keeps its reason until you delete it.
+	StateReason *NetworkScopeStateReason
+
+	noSmithyDocumentSerde
+}
+
+func (v *NetworkScope) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkScope)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkScope) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessMode != "" {
+		s.WriteString(schemas.NetworkScope_AccessMode, string(v.AccessMode))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.NetworkScope_CreatedAt, *v.CreatedAt)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.NetworkScope_Name, *v.Name)
+	}
+	if v.NetworkScopeArn != nil {
+		s.WriteString(schemas.NetworkScope_NetworkScopeArn, *v.NetworkScopeArn)
+	}
+	if v.NetworkScopeId != nil {
+		s.WriteString(schemas.NetworkScope_NetworkScopeId, *v.NetworkScopeId)
+	}
+	if v.NetworkScopeRegions != nil {
+		serializeNetworkScopeRegionList(s, schemas.NetworkScope_NetworkScopeRegions, v.NetworkScopeRegions)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.NetworkScope_State, string(v.State))
+	}
+	if v.StateReason != nil {
+		s.WriteStruct(schemas.NetworkScope_StateReason)
+		v.StateReason.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *NetworkScope) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkScope, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkScope_AccessMode:
+			var ev string
+			if err := d.ReadString(schemas.NetworkScope_AccessMode, &ev); err != nil {
+				return err
+			}
+			v.AccessMode = NetworkScopeAccessMode(ev)
+			return nil
+		case schemas.NetworkScope_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.NetworkScope_CreatedAt, v.CreatedAt)
+		case schemas.NetworkScope_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.NetworkScope_Name, v.Name)
+		case schemas.NetworkScope_NetworkScopeArn:
+			v.NetworkScopeArn = new(string)
+			return d.ReadString(schemas.NetworkScope_NetworkScopeArn, v.NetworkScopeArn)
+		case schemas.NetworkScope_NetworkScopeId:
+			v.NetworkScopeId = new(string)
+			return d.ReadString(schemas.NetworkScope_NetworkScopeId, v.NetworkScopeId)
+		case schemas.NetworkScope_NetworkScopeRegions:
+			return deserializeNetworkScopeRegionList(d, schemas.NetworkScope_NetworkScopeRegions, &v.NetworkScopeRegions)
+		case schemas.NetworkScope_State:
+			var ev string
+			if err := d.ReadString(schemas.NetworkScope_State, &ev); err != nil {
+				return err
+			}
+			v.State = NetworkScopeState(ev)
+			return nil
+		case schemas.NetworkScope_StateReason:
+			v.StateReason = &NetworkScopeStateReason{}
+			return v.StateReason.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Describes a principal associated with a network scope.
+type NetworkScopePrincipal struct {
+
+	// The ID of the network scope.
+	//
+	// This member is required.
+	NetworkScopeId *string
+
+	// The principal.
+	//
+	// This member is required.
+	Principal *string
+
+	// The AWS Regions of the network scope. A principal always has all of the Regions
+	// of the network scope. If the account isn't covered in a Region for a reason that
+	// you must fix, StateReason says so.
+	//
+	// This member is required.
+	PrincipalRegions []string
+
+	// The state of the principal. The possible values are the following:
+	//
+	//   - ASSOCIATING : The principal is being associated with the network scope.
+	//
+	//   - ASSOCIATED : The principal is associated with the network scope.
+	//
+	//   - FAILED : The principal isn't covered in any Region of the network scope. If
+	//   you must fix the cause, StateReason describes it. The association is retried,
+	//   and the principal becomes ASSOCIATED when it's covered in at least one Region.
+	//
+	//   - DISASSOCIATING : The principal is being disassociated from the network scope.
+	//
+	//   - DISASSOCIATED : The principal is disassociated from the network scope. The
+	//   network scope then removes the principal, so ListNetworkScopePrincipals no
+	//   longer returns it.
+	//
+	//   - INACTIVE : The principal no longer qualifies for the network scope, because
+	//   the account left the organization or the network scope's owner lost its standing
+	//   in the organization. The network scope keeps the principal but doesn't cover it,
+	//   and StateReason describes the cause. The principal returns to ASSOCIATING when
+	//   the cause is resolved. This state applies only to network scopes with the
+	//   ORGANIZATIONS access mode.
+	//
+	// This member is required.
+	State NetworkScopePrincipalState
+
+	// The reason for the current state of the principal. A reason is always returned
+	// for a principal in the INACTIVE state. For a principal in the FAILED state, or
+	// in the ASSOCIATED state when it covers only some of the Regions of the network
+	// scope, a reason is returned when the cause is one that you must fix. A reason is
+	// also returned for a principal in the DISASSOCIATING state when you must
+	// complete a prerequisite to finish removing it.
+	StateReason *NetworkScopePrincipalStateReason
+
+	noSmithyDocumentSerde
+}
+
+func (v *NetworkScopePrincipal) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkScopePrincipal)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkScopePrincipal) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NetworkScopeId != nil {
+		s.WriteString(schemas.NetworkScopePrincipal_NetworkScopeId, *v.NetworkScopeId)
+	}
+	if v.Principal != nil {
+		s.WriteString(schemas.NetworkScopePrincipal_Principal, *v.Principal)
+	}
+	if v.PrincipalRegions != nil {
+		serializeNetworkScopeRegionList(s, schemas.NetworkScopePrincipal_PrincipalRegions, v.PrincipalRegions)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.NetworkScopePrincipal_State, string(v.State))
+	}
+	if v.StateReason != nil {
+		s.WriteStruct(schemas.NetworkScopePrincipal_StateReason)
+		v.StateReason.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *NetworkScopePrincipal) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkScopePrincipal, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkScopePrincipal_NetworkScopeId:
+			v.NetworkScopeId = new(string)
+			return d.ReadString(schemas.NetworkScopePrincipal_NetworkScopeId, v.NetworkScopeId)
+		case schemas.NetworkScopePrincipal_Principal:
+			v.Principal = new(string)
+			return d.ReadString(schemas.NetworkScopePrincipal_Principal, v.Principal)
+		case schemas.NetworkScopePrincipal_PrincipalRegions:
+			return deserializeNetworkScopeRegionList(d, schemas.NetworkScopePrincipal_PrincipalRegions, &v.PrincipalRegions)
+		case schemas.NetworkScopePrincipal_State:
+			var ev string
+			if err := d.ReadString(schemas.NetworkScopePrincipal_State, &ev); err != nil {
+				return err
+			}
+			v.State = NetworkScopePrincipalState(ev)
+			return nil
+		case schemas.NetworkScopePrincipal_StateReason:
+			v.StateReason = &NetworkScopePrincipalStateReason{}
+			return v.StateReason.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Contains a code and a message that describe why a network scope principal is in
+// its current state, for example why the account isn't covered in a Region of the
+// network scope.
+type NetworkScopePrincipalStateReason struct {
+
+	// A stable code that identifies why the resource is in its current state. Branch
+	// on this value rather than on Message .
+	Code NetworkScopePrincipalStateReasonCode
+
+	// A human-readable description of the reason, including details such as the
+	// action that was denied, the account, or the Region. Don't parse this value to
+	// determine state.
+	Message *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *NetworkScopePrincipalStateReason) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkScopePrincipalStateReason)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkScopePrincipalStateReason) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.NetworkScopePrincipalStateReason_Code, string(v.Code))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.NetworkScopePrincipalStateReason_Message, *v.Message)
+	}
+}
+func (v *NetworkScopePrincipalStateReason) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkScopePrincipalStateReason, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkScopePrincipalStateReason_Code:
+			var ev string
+			if err := d.ReadString(schemas.NetworkScopePrincipalStateReason_Code, &ev); err != nil {
+				return err
+			}
+			v.Code = NetworkScopePrincipalStateReasonCode(ev)
+			return nil
+		case schemas.NetworkScopePrincipalStateReason_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NetworkScopePrincipalStateReason_Message, v.Message)
+		}
+		return nil
+	})
+}
+
+// Contains a code and a message that describe why a network scope is in its
+// current state.
+type NetworkScopeStateReason struct {
+
+	// A stable code that identifies why the resource is in its current state. Branch
+	// on this value rather than on Message .
+	Code NetworkScopeStateReasonCode
+
+	// A human-readable description of the reason, including details such as the
+	// action that was denied, the account, or the Region. Don't parse this value to
+	// determine state.
+	Message *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *NetworkScopeStateReason) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkScopeStateReason)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkScopeStateReason) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.NetworkScopeStateReason_Code, string(v.Code))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.NetworkScopeStateReason_Message, *v.Message)
+	}
+}
+func (v *NetworkScopeStateReason) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkScopeStateReason, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkScopeStateReason_Code:
+			var ev string
+			if err := d.ReadString(schemas.NetworkScopeStateReason_Code, &ev); err != nil {
+				return err
+			}
+			v.Code = NetworkScopeStateReasonCode(ev)
+			return nil
+		case schemas.NetworkScopeStateReason_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NetworkScopeStateReason_Message, v.Message)
+		}
+		return nil
+	})
+}
+
+// Describes a network scope returned by ListNetworkScopes .
+type NetworkScopeSummary struct {
+
+	// How the network scope admits principals. Each principal must be the ID of an
+	// AWS account that has the AWS Network Manager service-linked role. With ACCOUNTS
+	// , the account can be any AWS account. With ORGANIZATIONS , the account that owns
+	// the network scope must be the management account or a delegated administrator
+	// for AWS Network Manager in its organization, and each principal must be an
+	// active member account of that organization. A delegated administrator can't add
+	// the management account. You choose the access mode when you create the network
+	// scope, and you can't change it.
+	//
+	// This member is required.
+	AccessMode NetworkScopeAccessMode
+
+	// The date and time that the network scope was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The name of the network scope.
+	//
+	// This member is required.
+	Name *string
+
+	// The Amazon Resource Name (ARN) of the network scope.
+	//
+	// This member is required.
+	NetworkScopeArn *string
+
+	// The ID of the network scope.
+	//
+	// This member is required.
+	NetworkScopeId *string
+
+	// The state of the network scope. To see the Regions of the network scope, call
+	// GetNetworkScope .
+	//
+	// This member is required.
+	State NetworkScopeState
+
+	// The reason for the current state of the network scope, if a reason applies.
+	StateReason *NetworkScopeStateReason
+
+	noSmithyDocumentSerde
+}
+
+func (v *NetworkScopeSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkScopeSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkScopeSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessMode != "" {
+		s.WriteString(schemas.NetworkScopeSummary_AccessMode, string(v.AccessMode))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.NetworkScopeSummary_CreatedAt, *v.CreatedAt)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.NetworkScopeSummary_Name, *v.Name)
+	}
+	if v.NetworkScopeArn != nil {
+		s.WriteString(schemas.NetworkScopeSummary_NetworkScopeArn, *v.NetworkScopeArn)
+	}
+	if v.NetworkScopeId != nil {
+		s.WriteString(schemas.NetworkScopeSummary_NetworkScopeId, *v.NetworkScopeId)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.NetworkScopeSummary_State, string(v.State))
+	}
+	if v.StateReason != nil {
+		s.WriteStruct(schemas.NetworkScopeSummary_StateReason)
+		v.StateReason.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *NetworkScopeSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkScopeSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkScopeSummary_AccessMode:
+			var ev string
+			if err := d.ReadString(schemas.NetworkScopeSummary_AccessMode, &ev); err != nil {
+				return err
+			}
+			v.AccessMode = NetworkScopeAccessMode(ev)
+			return nil
+		case schemas.NetworkScopeSummary_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.NetworkScopeSummary_CreatedAt, v.CreatedAt)
+		case schemas.NetworkScopeSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.NetworkScopeSummary_Name, v.Name)
+		case schemas.NetworkScopeSummary_NetworkScopeArn:
+			v.NetworkScopeArn = new(string)
+			return d.ReadString(schemas.NetworkScopeSummary_NetworkScopeArn, v.NetworkScopeArn)
+		case schemas.NetworkScopeSummary_NetworkScopeId:
+			v.NetworkScopeId = new(string)
+			return d.ReadString(schemas.NetworkScopeSummary_NetworkScopeId, v.NetworkScopeId)
+		case schemas.NetworkScopeSummary_State:
+			var ev string
+			if err := d.ReadString(schemas.NetworkScopeSummary_State, &ev); err != nil {
+				return err
+			}
+			v.State = NetworkScopeState(ev)
+			return nil
+		case schemas.NetworkScopeSummary_StateReason:
+			v.StateReason = &NetworkScopeStateReason{}
+			return v.StateReason.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Describes the telemetry information for a resource.
@@ -1159,6 +4713,78 @@ type NetworkTelemetry struct {
 	noSmithyDocumentSerde
 }
 
+func (v *NetworkTelemetry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkTelemetry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkTelemetry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.NetworkTelemetry_AccountId, *v.AccountId)
+	}
+	if v.Address != nil {
+		s.WriteString(schemas.NetworkTelemetry_Address, *v.Address)
+	}
+	if v.AwsRegion != nil {
+		s.WriteString(schemas.NetworkTelemetry_AwsRegion, *v.AwsRegion)
+	}
+	if v.CoreNetworkId != nil {
+		s.WriteString(schemas.NetworkTelemetry_CoreNetworkId, *v.CoreNetworkId)
+	}
+	if v.Health != nil {
+		s.WriteStruct(schemas.NetworkTelemetry_Health)
+		v.Health.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RegisteredGatewayArn != nil {
+		s.WriteString(schemas.NetworkTelemetry_RegisteredGatewayArn, *v.RegisteredGatewayArn)
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.NetworkTelemetry_ResourceArn, *v.ResourceArn)
+	}
+	if v.ResourceId != nil {
+		s.WriteString(schemas.NetworkTelemetry_ResourceId, *v.ResourceId)
+	}
+	if v.ResourceType != nil {
+		s.WriteString(schemas.NetworkTelemetry_ResourceType, *v.ResourceType)
+	}
+}
+func (v *NetworkTelemetry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkTelemetry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkTelemetry_AccountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.NetworkTelemetry_AccountId, v.AccountId)
+		case schemas.NetworkTelemetry_Address:
+			v.Address = new(string)
+			return d.ReadString(schemas.NetworkTelemetry_Address, v.Address)
+		case schemas.NetworkTelemetry_AwsRegion:
+			v.AwsRegion = new(string)
+			return d.ReadString(schemas.NetworkTelemetry_AwsRegion, v.AwsRegion)
+		case schemas.NetworkTelemetry_CoreNetworkId:
+			v.CoreNetworkId = new(string)
+			return d.ReadString(schemas.NetworkTelemetry_CoreNetworkId, v.CoreNetworkId)
+		case schemas.NetworkTelemetry_Health:
+			v.Health = &ConnectionHealth{}
+			return v.Health.Deserialize(d)
+		case schemas.NetworkTelemetry_RegisteredGatewayArn:
+			v.RegisteredGatewayArn = new(string)
+			return d.ReadString(schemas.NetworkTelemetry_RegisteredGatewayArn, v.RegisteredGatewayArn)
+		case schemas.NetworkTelemetry_ResourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.NetworkTelemetry_ResourceArn, v.ResourceArn)
+		case schemas.NetworkTelemetry_ResourceId:
+			v.ResourceId = new(string)
+			return d.ReadString(schemas.NetworkTelemetry_ResourceId, v.ResourceId)
+		case schemas.NetworkTelemetry_ResourceType:
+			v.ResourceType = new(string)
+			return d.ReadString(schemas.NetworkTelemetry_ResourceType, v.ResourceType)
+		}
+		return nil
+	})
+}
+
 // The status of an Amazon Web Services Organization and the accounts within that
 // organization.
 type OrganizationStatus struct {
@@ -1181,6 +4807,45 @@ type OrganizationStatus struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OrganizationStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OrganizationStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OrganizationStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountStatusList != nil {
+		serializeAccountStatusList(s, schemas.OrganizationStatus_AccountStatusList, v.AccountStatusList)
+	}
+	if v.OrganizationAwsServiceAccessStatus != nil {
+		s.WriteString(schemas.OrganizationStatus_OrganizationAwsServiceAccessStatus, *v.OrganizationAwsServiceAccessStatus)
+	}
+	if v.OrganizationId != nil {
+		s.WriteString(schemas.OrganizationStatus_OrganizationId, *v.OrganizationId)
+	}
+	if v.SLRDeploymentStatus != nil {
+		s.WriteString(schemas.OrganizationStatus_SLRDeploymentStatus, *v.SLRDeploymentStatus)
+	}
+}
+func (v *OrganizationStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OrganizationStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OrganizationStatus_AccountStatusList:
+			return deserializeAccountStatusList(d, schemas.OrganizationStatus_AccountStatusList, &v.AccountStatusList)
+		case schemas.OrganizationStatus_OrganizationAwsServiceAccessStatus:
+			v.OrganizationAwsServiceAccessStatus = new(string)
+			return d.ReadString(schemas.OrganizationStatus_OrganizationAwsServiceAccessStatus, v.OrganizationAwsServiceAccessStatus)
+		case schemas.OrganizationStatus_OrganizationId:
+			v.OrganizationId = new(string)
+			return d.ReadString(schemas.OrganizationStatus_OrganizationId, v.OrganizationId)
+		case schemas.OrganizationStatus_SLRDeploymentStatus:
+			v.SLRDeploymentStatus = new(string)
+			return d.ReadString(schemas.OrganizationStatus_SLRDeploymentStatus, v.SLRDeploymentStatus)
+		}
+		return nil
+	})
+}
+
 // Describes a path component.
 type PathComponent struct {
 
@@ -1194,6 +4859,42 @@ type PathComponent struct {
 	Sequence *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *PathComponent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PathComponent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PathComponent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationCidrBlock != nil {
+		s.WriteString(schemas.PathComponent_DestinationCidrBlock, *v.DestinationCidrBlock)
+	}
+	if v.Resource != nil {
+		s.WriteStruct(schemas.PathComponent_Resource)
+		v.Resource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Sequence != nil {
+		s.WriteInt32(schemas.PathComponent_Sequence, *v.Sequence)
+	}
+}
+func (v *PathComponent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PathComponent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PathComponent_DestinationCidrBlock:
+			v.DestinationCidrBlock = new(string)
+			return d.ReadString(schemas.PathComponent_DestinationCidrBlock, v.DestinationCidrBlock)
+		case schemas.PathComponent_Resource:
+			v.Resource = &NetworkResourceSummary{}
+			return v.Resource.Deserialize(d)
+		case schemas.PathComponent_Sequence:
+			v.Sequence = new(int32)
+			return d.ReadInt32(schemas.PathComponent_Sequence, v.Sequence)
+		}
+		return nil
+	})
 }
 
 // Describes a peering connection.
@@ -1211,7 +4912,7 @@ type Peering struct {
 	// The edge location for the peer.
 	EdgeLocation *string
 
-	// Describes the error associated with the Connect peer request.
+	// Describes the error associated with the peering request.
 	LastModificationErrors []PeeringError
 
 	// The ID of the account owner.
@@ -1235,6 +4936,94 @@ type Peering struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Peering) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Peering)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Peering) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CoreNetworkArn != nil {
+		s.WriteString(schemas.Peering_CoreNetworkArn, *v.CoreNetworkArn)
+	}
+	if v.CoreNetworkId != nil {
+		s.WriteString(schemas.Peering_CoreNetworkId, *v.CoreNetworkId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.Peering_CreatedAt, *v.CreatedAt)
+	}
+	if v.EdgeLocation != nil {
+		s.WriteString(schemas.Peering_EdgeLocation, *v.EdgeLocation)
+	}
+	if v.LastModificationErrors != nil {
+		serializePeeringErrorList(s, schemas.Peering_LastModificationErrors, v.LastModificationErrors)
+	}
+	if v.OwnerAccountId != nil {
+		s.WriteString(schemas.Peering_OwnerAccountId, *v.OwnerAccountId)
+	}
+	if v.PeeringId != nil {
+		s.WriteString(schemas.Peering_PeeringId, *v.PeeringId)
+	}
+	if v.PeeringType != "" {
+		s.WriteString(schemas.Peering_PeeringType, string(v.PeeringType))
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.Peering_ResourceArn, *v.ResourceArn)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.Peering_State, string(v.State))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.Peering_Tags, v.Tags)
+	}
+}
+func (v *Peering) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Peering, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Peering_CoreNetworkArn:
+			v.CoreNetworkArn = new(string)
+			return d.ReadString(schemas.Peering_CoreNetworkArn, v.CoreNetworkArn)
+		case schemas.Peering_CoreNetworkId:
+			v.CoreNetworkId = new(string)
+			return d.ReadString(schemas.Peering_CoreNetworkId, v.CoreNetworkId)
+		case schemas.Peering_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.Peering_CreatedAt, v.CreatedAt)
+		case schemas.Peering_EdgeLocation:
+			v.EdgeLocation = new(string)
+			return d.ReadString(schemas.Peering_EdgeLocation, v.EdgeLocation)
+		case schemas.Peering_LastModificationErrors:
+			return deserializePeeringErrorList(d, schemas.Peering_LastModificationErrors, &v.LastModificationErrors)
+		case schemas.Peering_OwnerAccountId:
+			v.OwnerAccountId = new(string)
+			return d.ReadString(schemas.Peering_OwnerAccountId, v.OwnerAccountId)
+		case schemas.Peering_PeeringId:
+			v.PeeringId = new(string)
+			return d.ReadString(schemas.Peering_PeeringId, v.PeeringId)
+		case schemas.Peering_PeeringType:
+			var ev string
+			if err := d.ReadString(schemas.Peering_PeeringType, &ev); err != nil {
+				return err
+			}
+			v.PeeringType = PeeringType(ev)
+			return nil
+		case schemas.Peering_ResourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.Peering_ResourceArn, v.ResourceArn)
+		case schemas.Peering_State:
+			var ev string
+			if err := d.ReadString(schemas.Peering_State, &ev); err != nil {
+				return err
+			}
+			v.State = PeeringState(ev)
+			return nil
+		case schemas.Peering_Tags:
+			return deserializeTagList(d, schemas.Peering_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
 // Describes an error associated with a peering request.
 type PeeringError struct {
 
@@ -1256,6 +5045,58 @@ type PeeringError struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PeeringError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PeeringError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PeeringError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.PeeringError_Code, string(v.Code))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.PeeringError_Message, *v.Message)
+	}
+	if v.MissingPermissionsContext != nil {
+		s.WriteStruct(schemas.PeeringError_MissingPermissionsContext)
+		v.MissingPermissionsContext.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RequestId != nil {
+		s.WriteString(schemas.PeeringError_RequestId, *v.RequestId)
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.PeeringError_ResourceArn, *v.ResourceArn)
+	}
+}
+func (v *PeeringError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PeeringError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PeeringError_Code:
+			var ev string
+			if err := d.ReadString(schemas.PeeringError_Code, &ev); err != nil {
+				return err
+			}
+			v.Code = PeeringErrorCode(ev)
+			return nil
+		case schemas.PeeringError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.PeeringError_Message, v.Message)
+		case schemas.PeeringError_MissingPermissionsContext:
+			v.MissingPermissionsContext = &PermissionsErrorContext{}
+			return v.MissingPermissionsContext.Deserialize(d)
+		case schemas.PeeringError_RequestId:
+			v.RequestId = new(string)
+			return d.ReadString(schemas.PeeringError_RequestId, v.RequestId)
+		case schemas.PeeringError_ResourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.PeeringError_ResourceArn, v.ResourceArn)
+		}
+		return nil
+	})
+}
+
 // Describes additional information about missing permissions.
 type PermissionsErrorContext struct {
 
@@ -1265,10 +5106,32 @@ type PermissionsErrorContext struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PermissionsErrorContext) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PermissionsErrorContext)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PermissionsErrorContext) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MissingPermission != nil {
+		s.WriteString(schemas.PermissionsErrorContext_MissingPermission, *v.MissingPermission)
+	}
+}
+func (v *PermissionsErrorContext) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PermissionsErrorContext, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PermissionsErrorContext_MissingPermission:
+			v.MissingPermission = new(string)
+			return d.ReadString(schemas.PermissionsErrorContext_MissingPermission, v.MissingPermission)
+		}
+		return nil
+	})
+}
+
 // Information about a prefix list association with a core network.
 type PrefixListAssociation struct {
 
-	// The core network id in the association.
+	// The ID of the core network in the association.
 	CoreNetworkId *string
 
 	// The alias of the prefix list in the association.
@@ -1278,6 +5141,40 @@ type PrefixListAssociation struct {
 	PrefixListArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *PrefixListAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrefixListAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrefixListAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CoreNetworkId != nil {
+		s.WriteString(schemas.PrefixListAssociation_CoreNetworkId, *v.CoreNetworkId)
+	}
+	if v.PrefixListAlias != nil {
+		s.WriteString(schemas.PrefixListAssociation_PrefixListAlias, *v.PrefixListAlias)
+	}
+	if v.PrefixListArn != nil {
+		s.WriteString(schemas.PrefixListAssociation_PrefixListArn, *v.PrefixListArn)
+	}
+}
+func (v *PrefixListAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrefixListAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrefixListAssociation_CoreNetworkId:
+			v.CoreNetworkId = new(string)
+			return d.ReadString(schemas.PrefixListAssociation_CoreNetworkId, v.CoreNetworkId)
+		case schemas.PrefixListAssociation_PrefixListAlias:
+			v.PrefixListAlias = new(string)
+			return d.ReadString(schemas.PrefixListAssociation_PrefixListAlias, v.PrefixListAlias)
+		case schemas.PrefixListAssociation_PrefixListArn:
+			v.PrefixListArn = new(string)
+			return d.ReadString(schemas.PrefixListAssociation_PrefixListArn, v.PrefixListArn)
+		}
+		return nil
+	})
 }
 
 // Describes proposed changes to a network function group.
@@ -1296,6 +5193,39 @@ type ProposedNetworkFunctionGroupChange struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ProposedNetworkFunctionGroupChange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProposedNetworkFunctionGroupChange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProposedNetworkFunctionGroupChange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttachmentPolicyRuleNumber != nil {
+		s.WriteInt32(schemas.ProposedNetworkFunctionGroupChange_AttachmentPolicyRuleNumber, *v.AttachmentPolicyRuleNumber)
+	}
+	if v.NetworkFunctionGroupName != nil {
+		s.WriteString(schemas.ProposedNetworkFunctionGroupChange_NetworkFunctionGroupName, *v.NetworkFunctionGroupName)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.ProposedNetworkFunctionGroupChange_Tags, v.Tags)
+	}
+}
+func (v *ProposedNetworkFunctionGroupChange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProposedNetworkFunctionGroupChange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProposedNetworkFunctionGroupChange_AttachmentPolicyRuleNumber:
+			v.AttachmentPolicyRuleNumber = new(int32)
+			return d.ReadInt32(schemas.ProposedNetworkFunctionGroupChange_AttachmentPolicyRuleNumber, v.AttachmentPolicyRuleNumber)
+		case schemas.ProposedNetworkFunctionGroupChange_NetworkFunctionGroupName:
+			v.NetworkFunctionGroupName = new(string)
+			return d.ReadString(schemas.ProposedNetworkFunctionGroupChange_NetworkFunctionGroupName, v.NetworkFunctionGroupName)
+		case schemas.ProposedNetworkFunctionGroupChange_Tags:
+			return deserializeTagList(d, schemas.ProposedNetworkFunctionGroupChange_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
 // Describes a proposed segment change. In some cases, the segment change must
 // first be evaluated and accepted.
 type ProposedSegmentChange struct {
@@ -1312,6 +5242,39 @@ type ProposedSegmentChange struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ProposedSegmentChange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProposedSegmentChange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProposedSegmentChange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttachmentPolicyRuleNumber != nil {
+		s.WriteInt32(schemas.ProposedSegmentChange_AttachmentPolicyRuleNumber, *v.AttachmentPolicyRuleNumber)
+	}
+	if v.SegmentName != nil {
+		s.WriteString(schemas.ProposedSegmentChange_SegmentName, *v.SegmentName)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.ProposedSegmentChange_Tags, v.Tags)
+	}
+}
+func (v *ProposedSegmentChange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProposedSegmentChange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProposedSegmentChange_AttachmentPolicyRuleNumber:
+			v.AttachmentPolicyRuleNumber = new(int32)
+			return d.ReadInt32(schemas.ProposedSegmentChange_AttachmentPolicyRuleNumber, v.AttachmentPolicyRuleNumber)
+		case schemas.ProposedSegmentChange_SegmentName:
+			v.SegmentName = new(string)
+			return d.ReadString(schemas.ProposedSegmentChange_SegmentName, v.SegmentName)
+		case schemas.ProposedSegmentChange_Tags:
+			return deserializeTagList(d, schemas.ProposedSegmentChange_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
 // Describes a resource relationship.
 type Relationship struct {
 
@@ -1322,6 +5285,34 @@ type Relationship struct {
 	To *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Relationship) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Relationship)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Relationship) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.From != nil {
+		s.WriteString(schemas.Relationship_From, *v.From)
+	}
+	if v.To != nil {
+		s.WriteString(schemas.Relationship_To, *v.To)
+	}
+}
+func (v *Relationship) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Relationship, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Relationship_From:
+			v.From = new(string)
+			return d.ReadString(schemas.Relationship_From, v.From)
+		case schemas.Relationship_To:
+			v.To = new(string)
+			return d.ReadString(schemas.Relationship_To, v.To)
+		}
+		return nil
+	})
 }
 
 // Describes a route analysis.
@@ -1363,6 +5354,98 @@ type RouteAnalysis struct {
 	UseMiddleboxes bool
 
 	noSmithyDocumentSerde
+}
+
+func (v *RouteAnalysis) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouteAnalysis)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouteAnalysis) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Destination != nil {
+		s.WriteStruct(schemas.RouteAnalysis_Destination)
+		v.Destination.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ForwardPath != nil {
+		s.WriteStruct(schemas.RouteAnalysis_ForwardPath)
+		v.ForwardPath.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.GlobalNetworkId != nil {
+		s.WriteString(schemas.RouteAnalysis_GlobalNetworkId, *v.GlobalNetworkId)
+	}
+	if v.IncludeReturnPath != false {
+		s.WriteBool(schemas.RouteAnalysis_IncludeReturnPath, v.IncludeReturnPath)
+	}
+	if v.OwnerAccountId != nil {
+		s.WriteString(schemas.RouteAnalysis_OwnerAccountId, *v.OwnerAccountId)
+	}
+	if v.ReturnPath != nil {
+		s.WriteStruct(schemas.RouteAnalysis_ReturnPath)
+		v.ReturnPath.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RouteAnalysisId != nil {
+		s.WriteString(schemas.RouteAnalysis_RouteAnalysisId, *v.RouteAnalysisId)
+	}
+	if v.Source != nil {
+		s.WriteStruct(schemas.RouteAnalysis_Source)
+		v.Source.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StartTimestamp != nil {
+		s.WriteTime(schemas.RouteAnalysis_StartTimestamp, *v.StartTimestamp)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.RouteAnalysis_Status, string(v.Status))
+	}
+	if v.UseMiddleboxes != false {
+		s.WriteBool(schemas.RouteAnalysis_UseMiddleboxes, v.UseMiddleboxes)
+	}
+}
+func (v *RouteAnalysis) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouteAnalysis, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouteAnalysis_Destination:
+			v.Destination = &RouteAnalysisEndpointOptions{}
+			return v.Destination.Deserialize(d)
+		case schemas.RouteAnalysis_ForwardPath:
+			v.ForwardPath = &RouteAnalysisPath{}
+			return v.ForwardPath.Deserialize(d)
+		case schemas.RouteAnalysis_GlobalNetworkId:
+			v.GlobalNetworkId = new(string)
+			return d.ReadString(schemas.RouteAnalysis_GlobalNetworkId, v.GlobalNetworkId)
+		case schemas.RouteAnalysis_IncludeReturnPath:
+			return d.ReadBool(schemas.RouteAnalysis_IncludeReturnPath, &v.IncludeReturnPath)
+		case schemas.RouteAnalysis_OwnerAccountId:
+			v.OwnerAccountId = new(string)
+			return d.ReadString(schemas.RouteAnalysis_OwnerAccountId, v.OwnerAccountId)
+		case schemas.RouteAnalysis_ReturnPath:
+			v.ReturnPath = &RouteAnalysisPath{}
+			return v.ReturnPath.Deserialize(d)
+		case schemas.RouteAnalysis_RouteAnalysisId:
+			v.RouteAnalysisId = new(string)
+			return d.ReadString(schemas.RouteAnalysis_RouteAnalysisId, v.RouteAnalysisId)
+		case schemas.RouteAnalysis_Source:
+			v.Source = &RouteAnalysisEndpointOptions{}
+			return v.Source.Deserialize(d)
+		case schemas.RouteAnalysis_StartTimestamp:
+			v.StartTimestamp = new(time.Time)
+			return d.ReadTime(schemas.RouteAnalysis_StartTimestamp, v.StartTimestamp)
+		case schemas.RouteAnalysis_Status:
+			var ev string
+			if err := d.ReadString(schemas.RouteAnalysis_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = RouteAnalysisStatus(ev)
+			return nil
+		case schemas.RouteAnalysis_UseMiddleboxes:
+			return d.ReadBool(schemas.RouteAnalysis_UseMiddleboxes, &v.UseMiddleboxes)
+		}
+		return nil
+	})
 }
 
 // Describes the status of an analysis at completion.
@@ -1407,6 +5490,47 @@ type RouteAnalysisCompletion struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RouteAnalysisCompletion) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouteAnalysisCompletion)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouteAnalysisCompletion) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReasonCode != "" {
+		s.WriteString(schemas.RouteAnalysisCompletion_ReasonCode, string(v.ReasonCode))
+	}
+	if v.ReasonContext != nil {
+		serializeReasonContextMap(s, schemas.RouteAnalysisCompletion_ReasonContext, v.ReasonContext)
+	}
+	if v.ResultCode != "" {
+		s.WriteString(schemas.RouteAnalysisCompletion_ResultCode, string(v.ResultCode))
+	}
+}
+func (v *RouteAnalysisCompletion) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouteAnalysisCompletion, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouteAnalysisCompletion_ReasonCode:
+			var ev string
+			if err := d.ReadString(schemas.RouteAnalysisCompletion_ReasonCode, &ev); err != nil {
+				return err
+			}
+			v.ReasonCode = RouteAnalysisCompletionReasonCode(ev)
+			return nil
+		case schemas.RouteAnalysisCompletion_ReasonContext:
+			return deserializeReasonContextMap(d, schemas.RouteAnalysisCompletion_ReasonContext, &v.ReasonContext)
+		case schemas.RouteAnalysisCompletion_ResultCode:
+			var ev string
+			if err := d.ReadString(schemas.RouteAnalysisCompletion_ResultCode, &ev); err != nil {
+				return err
+			}
+			v.ResultCode = RouteAnalysisCompletionResultCode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Describes a source or a destination.
 type RouteAnalysisEndpointOptions struct {
 
@@ -1422,6 +5546,40 @@ type RouteAnalysisEndpointOptions struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RouteAnalysisEndpointOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouteAnalysisEndpointOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouteAnalysisEndpointOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IpAddress != nil {
+		s.WriteString(schemas.RouteAnalysisEndpointOptions_IpAddress, *v.IpAddress)
+	}
+	if v.TransitGatewayArn != nil {
+		s.WriteString(schemas.RouteAnalysisEndpointOptions_TransitGatewayArn, *v.TransitGatewayArn)
+	}
+	if v.TransitGatewayAttachmentArn != nil {
+		s.WriteString(schemas.RouteAnalysisEndpointOptions_TransitGatewayAttachmentArn, *v.TransitGatewayAttachmentArn)
+	}
+}
+func (v *RouteAnalysisEndpointOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouteAnalysisEndpointOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouteAnalysisEndpointOptions_IpAddress:
+			v.IpAddress = new(string)
+			return d.ReadString(schemas.RouteAnalysisEndpointOptions_IpAddress, v.IpAddress)
+		case schemas.RouteAnalysisEndpointOptions_TransitGatewayArn:
+			v.TransitGatewayArn = new(string)
+			return d.ReadString(schemas.RouteAnalysisEndpointOptions_TransitGatewayArn, v.TransitGatewayArn)
+		case schemas.RouteAnalysisEndpointOptions_TransitGatewayAttachmentArn:
+			v.TransitGatewayAttachmentArn = new(string)
+			return d.ReadString(schemas.RouteAnalysisEndpointOptions_TransitGatewayAttachmentArn, v.TransitGatewayAttachmentArn)
+		}
+		return nil
+	})
+}
+
 // Describes a source or a destination.
 type RouteAnalysisEndpointOptionsSpecification struct {
 
@@ -1434,6 +5592,34 @@ type RouteAnalysisEndpointOptionsSpecification struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RouteAnalysisEndpointOptionsSpecification) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouteAnalysisEndpointOptionsSpecification)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouteAnalysisEndpointOptionsSpecification) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IpAddress != nil {
+		s.WriteString(schemas.RouteAnalysisEndpointOptionsSpecification_IpAddress, *v.IpAddress)
+	}
+	if v.TransitGatewayAttachmentArn != nil {
+		s.WriteString(schemas.RouteAnalysisEndpointOptionsSpecification_TransitGatewayAttachmentArn, *v.TransitGatewayAttachmentArn)
+	}
+}
+func (v *RouteAnalysisEndpointOptionsSpecification) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouteAnalysisEndpointOptionsSpecification, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouteAnalysisEndpointOptionsSpecification_IpAddress:
+			v.IpAddress = new(string)
+			return d.ReadString(schemas.RouteAnalysisEndpointOptionsSpecification_IpAddress, v.IpAddress)
+		case schemas.RouteAnalysisEndpointOptionsSpecification_TransitGatewayAttachmentArn:
+			v.TransitGatewayAttachmentArn = new(string)
+			return d.ReadString(schemas.RouteAnalysisEndpointOptionsSpecification_TransitGatewayAttachmentArn, v.TransitGatewayAttachmentArn)
+		}
+		return nil
+	})
+}
+
 // Describes a route analysis path.
 type RouteAnalysisPath struct {
 
@@ -1444,6 +5630,35 @@ type RouteAnalysisPath struct {
 	Path []PathComponent
 
 	noSmithyDocumentSerde
+}
+
+func (v *RouteAnalysisPath) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouteAnalysisPath)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouteAnalysisPath) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CompletionStatus != nil {
+		s.WriteStruct(schemas.RouteAnalysisPath_CompletionStatus)
+		v.CompletionStatus.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Path != nil {
+		serializePathComponentList(s, schemas.RouteAnalysisPath_Path, v.Path)
+	}
+}
+func (v *RouteAnalysisPath) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouteAnalysisPath, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouteAnalysisPath_CompletionStatus:
+			v.CompletionStatus = &RouteAnalysisCompletion{}
+			return v.CompletionStatus.Deserialize(d)
+		case schemas.RouteAnalysisPath_Path:
+			return deserializePathComponentList(d, schemas.RouteAnalysisPath_Path, &v.Path)
+		}
+		return nil
+	})
 }
 
 // Describes a route table.
@@ -1462,6 +5677,44 @@ type RouteTableIdentifier struct {
 	TransitGatewayRouteTableArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *RouteTableIdentifier) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouteTableIdentifier)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouteTableIdentifier) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CoreNetworkNetworkFunctionGroup != nil {
+		s.WriteStruct(schemas.RouteTableIdentifier_CoreNetworkNetworkFunctionGroup)
+		v.CoreNetworkNetworkFunctionGroup.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CoreNetworkSegmentEdge != nil {
+		s.WriteStruct(schemas.RouteTableIdentifier_CoreNetworkSegmentEdge)
+		v.CoreNetworkSegmentEdge.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TransitGatewayRouteTableArn != nil {
+		s.WriteString(schemas.RouteTableIdentifier_TransitGatewayRouteTableArn, *v.TransitGatewayRouteTableArn)
+	}
+}
+func (v *RouteTableIdentifier) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouteTableIdentifier, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouteTableIdentifier_CoreNetworkNetworkFunctionGroup:
+			v.CoreNetworkNetworkFunctionGroup = &CoreNetworkNetworkFunctionGroupIdentifier{}
+			return v.CoreNetworkNetworkFunctionGroup.Deserialize(d)
+		case schemas.RouteTableIdentifier_CoreNetworkSegmentEdge:
+			v.CoreNetworkSegmentEdge = &CoreNetworkSegmentEdgeIdentifier{}
+			return v.CoreNetworkSegmentEdge.Deserialize(d)
+		case schemas.RouteTableIdentifier_TransitGatewayRouteTableArn:
+			v.TransitGatewayRouteTableArn = new(string)
+			return d.ReadString(schemas.RouteTableIdentifier_TransitGatewayRouteTableArn, v.TransitGatewayRouteTableArn)
+		}
+		return nil
+	})
 }
 
 // Information about the next hop for a route in the core network.
@@ -1488,6 +5741,58 @@ type RoutingInformationNextHop struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RoutingInformationNextHop) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RoutingInformationNextHop)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RoutingInformationNextHop) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CoreNetworkAttachmentId != nil {
+		s.WriteString(schemas.RoutingInformationNextHop_CoreNetworkAttachmentId, *v.CoreNetworkAttachmentId)
+	}
+	if v.EdgeLocation != nil {
+		s.WriteString(schemas.RoutingInformationNextHop_EdgeLocation, *v.EdgeLocation)
+	}
+	if v.IpAddress != nil {
+		s.WriteString(schemas.RoutingInformationNextHop_IpAddress, *v.IpAddress)
+	}
+	if v.ResourceId != nil {
+		s.WriteString(schemas.RoutingInformationNextHop_ResourceId, *v.ResourceId)
+	}
+	if v.ResourceType != nil {
+		s.WriteString(schemas.RoutingInformationNextHop_ResourceType, *v.ResourceType)
+	}
+	if v.SegmentName != nil {
+		s.WriteString(schemas.RoutingInformationNextHop_SegmentName, *v.SegmentName)
+	}
+}
+func (v *RoutingInformationNextHop) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RoutingInformationNextHop, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RoutingInformationNextHop_CoreNetworkAttachmentId:
+			v.CoreNetworkAttachmentId = new(string)
+			return d.ReadString(schemas.RoutingInformationNextHop_CoreNetworkAttachmentId, v.CoreNetworkAttachmentId)
+		case schemas.RoutingInformationNextHop_EdgeLocation:
+			v.EdgeLocation = new(string)
+			return d.ReadString(schemas.RoutingInformationNextHop_EdgeLocation, v.EdgeLocation)
+		case schemas.RoutingInformationNextHop_IpAddress:
+			v.IpAddress = new(string)
+			return d.ReadString(schemas.RoutingInformationNextHop_IpAddress, v.IpAddress)
+		case schemas.RoutingInformationNextHop_ResourceId:
+			v.ResourceId = new(string)
+			return d.ReadString(schemas.RoutingInformationNextHop_ResourceId, v.ResourceId)
+		case schemas.RoutingInformationNextHop_ResourceType:
+			v.ResourceType = new(string)
+			return d.ReadString(schemas.RoutingInformationNextHop_ResourceType, v.ResourceType)
+		case schemas.RoutingInformationNextHop_SegmentName:
+			v.SegmentName = new(string)
+			return d.ReadString(schemas.RoutingInformationNextHop_SegmentName, v.SegmentName)
+		}
+		return nil
+	})
+}
+
 // Information about a routing policy association.
 type RoutingPolicyAssociationDetail struct {
 
@@ -1498,6 +5803,32 @@ type RoutingPolicyAssociationDetail struct {
 	SharedSegments []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *RoutingPolicyAssociationDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RoutingPolicyAssociationDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RoutingPolicyAssociationDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RoutingPolicyNames != nil {
+		serializeConstrainedStringList(s, schemas.RoutingPolicyAssociationDetail_RoutingPolicyNames, v.RoutingPolicyNames)
+	}
+	if v.SharedSegments != nil {
+		serializeConstrainedStringList(s, schemas.RoutingPolicyAssociationDetail_SharedSegments, v.SharedSegments)
+	}
+}
+func (v *RoutingPolicyAssociationDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RoutingPolicyAssociationDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RoutingPolicyAssociationDetail_RoutingPolicyNames:
+			return deserializeConstrainedStringList(d, schemas.RoutingPolicyAssociationDetail_RoutingPolicyNames, &v.RoutingPolicyNames)
+		case schemas.RoutingPolicyAssociationDetail_SharedSegments:
+			return deserializeConstrainedStringList(d, schemas.RoutingPolicyAssociationDetail_SharedSegments, &v.SharedSegments)
+		}
+		return nil
+	})
 }
 
 // Describes the action that the service insertion will take for any segments
@@ -1529,6 +5860,58 @@ type ServiceInsertionAction struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ServiceInsertionAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServiceInsertionAction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServiceInsertionAction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.ServiceInsertionAction_Action, string(v.Action))
+	}
+	if v.Mode != "" {
+		s.WriteString(schemas.ServiceInsertionAction_Mode, string(v.Mode))
+	}
+	if v.Via != nil {
+		s.WriteStruct(schemas.ServiceInsertionAction_Via)
+		v.Via.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.WhenSentTo != nil {
+		s.WriteStruct(schemas.ServiceInsertionAction_WhenSentTo)
+		v.WhenSentTo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ServiceInsertionAction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServiceInsertionAction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServiceInsertionAction_Action:
+			var ev string
+			if err := d.ReadString(schemas.ServiceInsertionAction_Action, &ev); err != nil {
+				return err
+			}
+			v.Action = SegmentActionServiceInsertion(ev)
+			return nil
+		case schemas.ServiceInsertionAction_Mode:
+			var ev string
+			if err := d.ReadString(schemas.ServiceInsertionAction_Mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = SendViaMode(ev)
+			return nil
+		case schemas.ServiceInsertionAction_Via:
+			v.Via = &Via{}
+			return v.Via.Deserialize(d)
+		case schemas.ServiceInsertionAction_WhenSentTo:
+			v.WhenSentTo = &WhenSentTo{}
+			return v.WhenSentTo.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Describes the segments associated with the service insertion action.
 type ServiceInsertionSegments struct {
 
@@ -1539,6 +5922,32 @@ type ServiceInsertionSegments struct {
 	SendVia []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ServiceInsertionSegments) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServiceInsertionSegments)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServiceInsertionSegments) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SendTo != nil {
+		serializeConstrainedStringList(s, schemas.ServiceInsertionSegments_SendTo, v.SendTo)
+	}
+	if v.SendVia != nil {
+		serializeConstrainedStringList(s, schemas.ServiceInsertionSegments_SendVia, v.SendVia)
+	}
+}
+func (v *ServiceInsertionSegments) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServiceInsertionSegments, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServiceInsertionSegments_SendTo:
+			return deserializeConstrainedStringList(d, schemas.ServiceInsertionSegments_SendTo, &v.SendTo)
+		case schemas.ServiceInsertionSegments_SendVia:
+			return deserializeConstrainedStringList(d, schemas.ServiceInsertionSegments_SendVia, &v.SendVia)
+		}
+		return nil
+	})
 }
 
 // Describes a site.
@@ -1571,6 +5980,75 @@ type Site struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Site) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Site)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Site) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.Site_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.Site_Description, *v.Description)
+	}
+	if v.GlobalNetworkId != nil {
+		s.WriteString(schemas.Site_GlobalNetworkId, *v.GlobalNetworkId)
+	}
+	if v.Location != nil {
+		s.WriteStruct(schemas.Site_Location)
+		v.Location.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SiteArn != nil {
+		s.WriteString(schemas.Site_SiteArn, *v.SiteArn)
+	}
+	if v.SiteId != nil {
+		s.WriteString(schemas.Site_SiteId, *v.SiteId)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.Site_State, string(v.State))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.Site_Tags, v.Tags)
+	}
+}
+func (v *Site) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Site, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Site_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.Site_CreatedAt, v.CreatedAt)
+		case schemas.Site_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.Site_Description, v.Description)
+		case schemas.Site_GlobalNetworkId:
+			v.GlobalNetworkId = new(string)
+			return d.ReadString(schemas.Site_GlobalNetworkId, v.GlobalNetworkId)
+		case schemas.Site_Location:
+			v.Location = &Location{}
+			return v.Location.Deserialize(d)
+		case schemas.Site_SiteArn:
+			v.SiteArn = new(string)
+			return d.ReadString(schemas.Site_SiteArn, v.SiteArn)
+		case schemas.Site_SiteId:
+			v.SiteId = new(string)
+			return d.ReadString(schemas.Site_SiteId, v.SiteId)
+		case schemas.Site_State:
+			var ev string
+			if err := d.ReadString(schemas.Site_State, &ev); err != nil {
+				return err
+			}
+			v.State = SiteState(ev)
+			return nil
+		case schemas.Site_Tags:
+			return deserializeTagList(d, schemas.Site_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
 // Creates a site-to-site VPN attachment.
 type SiteToSiteVpnAttachment struct {
 
@@ -1581,6 +6059,729 @@ type SiteToSiteVpnAttachment struct {
 	VpnConnectionArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *SiteToSiteVpnAttachment) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SiteToSiteVpnAttachment)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SiteToSiteVpnAttachment) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attachment != nil {
+		s.WriteStruct(schemas.SiteToSiteVpnAttachment_Attachment)
+		v.Attachment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VpnConnectionArn != nil {
+		s.WriteString(schemas.SiteToSiteVpnAttachment_VpnConnectionArn, *v.VpnConnectionArn)
+	}
+}
+func (v *SiteToSiteVpnAttachment) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SiteToSiteVpnAttachment, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SiteToSiteVpnAttachment_Attachment:
+			v.Attachment = &Attachment{}
+			return v.Attachment.Deserialize(d)
+		case schemas.SiteToSiteVpnAttachment_VpnConnectionArn:
+			v.VpnConnectionArn = new(string)
+			return d.ReadString(schemas.SiteToSiteVpnAttachment_VpnConnectionArn, v.VpnConnectionArn)
+		}
+		return nil
+	})
+}
+
+// Describes an SSE connect, which connects your transit gateways or core network
+// to an SSE provider.
+type SseConnect struct {
+
+	// The Regions where the SSE connect has attachments.
+	AttachmentRegions []SseConnectAttachmentRegion
+
+	// The timestamp when the SSE connect was created.
+	CreatedAt *time.Time
+
+	// The description of the SSE connect.
+	Description *string
+
+	// The status of the link between the SSE connect and your account with the SSE
+	// provider. The link status is separate from the state of the SSE connect. Link
+	// the SSE connect before you add attachments.
+	//
+	//   - PENDING – Account linking is in progress.
+	//
+	//   - LINKED – Account linking is complete.
+	//
+	//   - NOT_LINKED – The SSE connect isn't linked to an account with the SSE
+	//   provider.
+	PartnerLinkStatus SseConnectPartnerLinkStatus
+
+	// The ARN of the SSE connect.
+	SseConnectArn *string
+
+	// The ID of the SSE connect.
+	SseConnectId *string
+
+	// The Regions where the SSE connect peers with the SSE provider, and the peer
+	// health in each Region.
+	SseRegions []SseConnectSseRegion
+
+	// The SSE provider.
+	SseVendor *string
+
+	// The state of the SSE connect. Valid values:
+	//
+	//   - CREATING – The SSE connect is being created.
+	//
+	//   - AVAILABLE – The SSE connect is available for use.
+	//
+	//   - UPDATING – An update is in progress.
+	//
+	//   - FAILED – The operation didn't complete.
+	//
+	//   - DELETING – The SSE connect is being deleted.
+	//
+	//   - DELETED – The SSE connect was deleted.
+	State SseConnectState
+
+	// The tags associated with the SSE connect.
+	Tags []Tag
+
+	// The timestamp when the SSE connect was last updated.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseConnect) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseConnect)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseConnect) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttachmentRegions != nil {
+		serializeSseConnectAttachmentRegionList(s, schemas.SseConnect_AttachmentRegions, v.AttachmentRegions)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.SseConnect_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.SseConnect_Description, *v.Description)
+	}
+	if v.PartnerLinkStatus != "" {
+		s.WriteString(schemas.SseConnect_PartnerLinkStatus, string(v.PartnerLinkStatus))
+	}
+	if v.SseConnectArn != nil {
+		s.WriteString(schemas.SseConnect_SseConnectArn, *v.SseConnectArn)
+	}
+	if v.SseConnectId != nil {
+		s.WriteString(schemas.SseConnect_SseConnectId, *v.SseConnectId)
+	}
+	if v.SseRegions != nil {
+		serializeSseRegionList(s, schemas.SseConnect_SseRegions, v.SseRegions)
+	}
+	if v.SseVendor != nil {
+		s.WriteString(schemas.SseConnect_SseVendor, *v.SseVendor)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.SseConnect_State, string(v.State))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.SseConnect_Tags, v.Tags)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.SseConnect_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *SseConnect) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseConnect, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseConnect_AttachmentRegions:
+			return deserializeSseConnectAttachmentRegionList(d, schemas.SseConnect_AttachmentRegions, &v.AttachmentRegions)
+		case schemas.SseConnect_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.SseConnect_CreatedAt, v.CreatedAt)
+		case schemas.SseConnect_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.SseConnect_Description, v.Description)
+		case schemas.SseConnect_PartnerLinkStatus:
+			var ev string
+			if err := d.ReadString(schemas.SseConnect_PartnerLinkStatus, &ev); err != nil {
+				return err
+			}
+			v.PartnerLinkStatus = SseConnectPartnerLinkStatus(ev)
+			return nil
+		case schemas.SseConnect_SseConnectArn:
+			v.SseConnectArn = new(string)
+			return d.ReadString(schemas.SseConnect_SseConnectArn, v.SseConnectArn)
+		case schemas.SseConnect_SseConnectId:
+			v.SseConnectId = new(string)
+			return d.ReadString(schemas.SseConnect_SseConnectId, v.SseConnectId)
+		case schemas.SseConnect_SseRegions:
+			return deserializeSseRegionList(d, schemas.SseConnect_SseRegions, &v.SseRegions)
+		case schemas.SseConnect_SseVendor:
+			v.SseVendor = new(string)
+			return d.ReadString(schemas.SseConnect_SseVendor, v.SseVendor)
+		case schemas.SseConnect_State:
+			var ev string
+			if err := d.ReadString(schemas.SseConnect_State, &ev); err != nil {
+				return err
+			}
+			v.State = SseConnectState(ev)
+			return nil
+		case schemas.SseConnect_Tags:
+			return deserializeTagList(d, schemas.SseConnect_Tags, &v.Tags)
+		case schemas.SseConnect_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.SseConnect_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Describes an attachment between an SSE connect and a Cloud WAN core network.
+type SseConnectAttachment struct {
+
+	// The attachment details.
+	Attachment *Attachment
+
+	// The ARN of the SSE connect.
+	SseConnectArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseConnectAttachment) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseConnectAttachment)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseConnectAttachment) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attachment != nil {
+		s.WriteStruct(schemas.SseConnectAttachment_Attachment)
+		v.Attachment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SseConnectArn != nil {
+		s.WriteString(schemas.SseConnectAttachment_SseConnectArn, *v.SseConnectArn)
+	}
+}
+func (v *SseConnectAttachment) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseConnectAttachment, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseConnectAttachment_Attachment:
+			v.Attachment = &Attachment{}
+			return v.Attachment.Deserialize(d)
+		case schemas.SseConnectAttachment_SseConnectArn:
+			v.SseConnectArn = new(string)
+			return d.ReadString(schemas.SseConnectAttachment_SseConnectArn, v.SseConnectArn)
+		}
+		return nil
+	})
+}
+
+// Describes a Region where an SSE connect has attachments.
+type SseConnectAttachmentRegion struct {
+
+	// The name of the Region.
+	RegionName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseConnectAttachmentRegion) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseConnectAttachmentRegion)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseConnectAttachmentRegion) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RegionName != nil {
+		s.WriteString(schemas.SseConnectAttachmentRegion_RegionName, *v.RegionName)
+	}
+}
+func (v *SseConnectAttachmentRegion) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseConnectAttachmentRegion, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseConnectAttachmentRegion_RegionName:
+			v.RegionName = new(string)
+			return d.ReadString(schemas.SseConnectAttachmentRegion_RegionName, v.RegionName)
+		}
+		return nil
+	})
+}
+
+// Describes a route of an SSE connect.
+type SseConnectRoute struct {
+
+	// The destination CIDR block of the route.
+	DestinationCidrBlock *string
+
+	// The destinations of the route.
+	Destinations []SseConnectRouteDestination
+
+	// The source of the traffic that this route applies to. Valid values:
+	//
+	//   - SSE – Traffic that the SSE connect receives from the SSE provider.
+	//
+	//   - ATTACHED_NETWORK – Traffic that the SSE connect receives from an attached
+	//   transit gateway or core network.
+	Source SseConnectRouteSource
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseConnectRoute) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseConnectRoute)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseConnectRoute) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationCidrBlock != nil {
+		s.WriteString(schemas.SseConnectRoute_DestinationCidrBlock, *v.DestinationCidrBlock)
+	}
+	if v.Destinations != nil {
+		serializeSseConnectRouteDestinationList(s, schemas.SseConnectRoute_Destinations, v.Destinations)
+	}
+	if v.Source != "" {
+		s.WriteString(schemas.SseConnectRoute_Source, string(v.Source))
+	}
+}
+func (v *SseConnectRoute) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseConnectRoute, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseConnectRoute_DestinationCidrBlock:
+			v.DestinationCidrBlock = new(string)
+			return d.ReadString(schemas.SseConnectRoute_DestinationCidrBlock, v.DestinationCidrBlock)
+		case schemas.SseConnectRoute_Destinations:
+			return deserializeSseConnectRouteDestinationList(d, schemas.SseConnectRoute_Destinations, &v.Destinations)
+		case schemas.SseConnectRoute_Source:
+			var ev string
+			if err := d.ReadString(schemas.SseConnectRoute_Source, &ev); err != nil {
+				return err
+			}
+			v.Source = SseConnectRouteSource(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Describes a destination of an SSE connect route. Exactly one of the members is
+// set.
+type SseConnectRouteDestination struct {
+
+	// The core network destination, if the route points to an SSE connect core
+	// network attachment.
+	CoreNetworkDestination *SseRouteCoreNetworkDestination
+
+	// The SSE provider destination, if the route points to the SSE provider.
+	SseDestination *SseRouteSseDestination
+
+	// The transit gateway destination, if the route points to an SSE connect transit
+	// gateway attachment.
+	TransitGatewayDestination *SseRouteTransitGatewayDestination
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseConnectRouteDestination) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseConnectRouteDestination)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseConnectRouteDestination) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CoreNetworkDestination != nil {
+		s.WriteStruct(schemas.SseConnectRouteDestination_CoreNetworkDestination)
+		v.CoreNetworkDestination.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SseDestination != nil {
+		s.WriteStruct(schemas.SseConnectRouteDestination_SseDestination)
+		v.SseDestination.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TransitGatewayDestination != nil {
+		s.WriteStruct(schemas.SseConnectRouteDestination_TransitGatewayDestination)
+		v.TransitGatewayDestination.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SseConnectRouteDestination) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseConnectRouteDestination, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseConnectRouteDestination_CoreNetworkDestination:
+			v.CoreNetworkDestination = &SseRouteCoreNetworkDestination{}
+			return v.CoreNetworkDestination.Deserialize(d)
+		case schemas.SseConnectRouteDestination_SseDestination:
+			v.SseDestination = &SseRouteSseDestination{}
+			return v.SseDestination.Deserialize(d)
+		case schemas.SseConnectRouteDestination_TransitGatewayDestination:
+			v.TransitGatewayDestination = &SseRouteTransitGatewayDestination{}
+			return v.TransitGatewayDestination.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Describes a Region where an SSE connect peers with the SSE provider.
+type SseConnectSseRegion struct {
+
+	// The health of the connection between the SSE connect and the SSE provider in
+	// the Region.
+	PeerHealthStatus SseConnectPeerHealthStatus
+
+	// The name of the Region.
+	RegionName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseConnectSseRegion) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseConnectSseRegion)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseConnectSseRegion) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PeerHealthStatus != "" {
+		s.WriteString(schemas.SseConnectSseRegion_PeerHealthStatus, string(v.PeerHealthStatus))
+	}
+	if v.RegionName != nil {
+		s.WriteString(schemas.SseConnectSseRegion_RegionName, *v.RegionName)
+	}
+}
+func (v *SseConnectSseRegion) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseConnectSseRegion, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseConnectSseRegion_PeerHealthStatus:
+			var ev string
+			if err := d.ReadString(schemas.SseConnectSseRegion_PeerHealthStatus, &ev); err != nil {
+				return err
+			}
+			v.PeerHealthStatus = SseConnectPeerHealthStatus(ev)
+			return nil
+		case schemas.SseConnectSseRegion_RegionName:
+			v.RegionName = new(string)
+			return d.ReadString(schemas.SseConnectSseRegion_RegionName, v.RegionName)
+		}
+		return nil
+	})
+}
+
+// Describes an attachment between an SSE connect and a transit gateway.
+type SseConnectTransitGatewayAttachment struct {
+
+	// The timestamp when the attachment was created.
+	CreatedAt *time.Time
+
+	// The ID of the account that owns the attachment.
+	OwnerAccountId *string
+
+	// The ID of the SSE connect.
+	SseConnectId *string
+
+	// The ARN of the SSE connect transit gateway attachment.
+	SseConnectTransitGatewayAttachmentArn *string
+
+	// The ID of the SSE connect transit gateway attachment.
+	SseConnectTransitGatewayAttachmentId *string
+
+	// The state of the attachment. Valid values:
+	//
+	//   - CREATING – The attachment is being created.
+	//
+	//   - PENDING_ATTACHMENT_ACCEPTANCE – The transit gateway owner must accept the
+	//   attachment.
+	//
+	//   - AVAILABLE – The attachment is available for routing.
+	//
+	//   - UPDATING – An update is in progress.
+	//
+	//   - FAILED – The attachment couldn't be created or updated.
+	//
+	//   - REJECTED – The transit gateway owner rejected the attachment.
+	//
+	//   - DELETING – The attachment is being deleted.
+	//
+	//   - DELETED – The attachment was deleted.
+	State SseConnectTransitGatewayAttachmentState
+
+	// The reason for the current state of the attachment, if available.
+	StateReason *SseConnectTransitGatewayAttachmentStateReason
+
+	// The tags associated with the attachment.
+	Tags []Tag
+
+	// The ARN of the transit gateway.
+	TransitGatewayArn *string
+
+	// The ID of the underlying transit gateway attachment. Use this ID to accept or
+	// reject the attachment and to configure transit gateway route table association
+	// and propagation.
+	TransitGatewayAttachmentId *string
+
+	// The timestamp when the attachment was last updated.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseConnectTransitGatewayAttachment) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseConnectTransitGatewayAttachment)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseConnectTransitGatewayAttachment) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.SseConnectTransitGatewayAttachment_CreatedAt, *v.CreatedAt)
+	}
+	if v.OwnerAccountId != nil {
+		s.WriteString(schemas.SseConnectTransitGatewayAttachment_OwnerAccountId, *v.OwnerAccountId)
+	}
+	if v.SseConnectId != nil {
+		s.WriteString(schemas.SseConnectTransitGatewayAttachment_SseConnectId, *v.SseConnectId)
+	}
+	if v.SseConnectTransitGatewayAttachmentArn != nil {
+		s.WriteString(schemas.SseConnectTransitGatewayAttachment_SseConnectTransitGatewayAttachmentArn, *v.SseConnectTransitGatewayAttachmentArn)
+	}
+	if v.SseConnectTransitGatewayAttachmentId != nil {
+		s.WriteString(schemas.SseConnectTransitGatewayAttachment_SseConnectTransitGatewayAttachmentId, *v.SseConnectTransitGatewayAttachmentId)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.SseConnectTransitGatewayAttachment_State, string(v.State))
+	}
+	if v.StateReason != nil {
+		s.WriteStruct(schemas.SseConnectTransitGatewayAttachment_StateReason)
+		v.StateReason.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.SseConnectTransitGatewayAttachment_Tags, v.Tags)
+	}
+	if v.TransitGatewayArn != nil {
+		s.WriteString(schemas.SseConnectTransitGatewayAttachment_TransitGatewayArn, *v.TransitGatewayArn)
+	}
+	if v.TransitGatewayAttachmentId != nil {
+		s.WriteString(schemas.SseConnectTransitGatewayAttachment_TransitGatewayAttachmentId, *v.TransitGatewayAttachmentId)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.SseConnectTransitGatewayAttachment_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *SseConnectTransitGatewayAttachment) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseConnectTransitGatewayAttachment, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseConnectTransitGatewayAttachment_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.SseConnectTransitGatewayAttachment_CreatedAt, v.CreatedAt)
+		case schemas.SseConnectTransitGatewayAttachment_OwnerAccountId:
+			v.OwnerAccountId = new(string)
+			return d.ReadString(schemas.SseConnectTransitGatewayAttachment_OwnerAccountId, v.OwnerAccountId)
+		case schemas.SseConnectTransitGatewayAttachment_SseConnectId:
+			v.SseConnectId = new(string)
+			return d.ReadString(schemas.SseConnectTransitGatewayAttachment_SseConnectId, v.SseConnectId)
+		case schemas.SseConnectTransitGatewayAttachment_SseConnectTransitGatewayAttachmentArn:
+			v.SseConnectTransitGatewayAttachmentArn = new(string)
+			return d.ReadString(schemas.SseConnectTransitGatewayAttachment_SseConnectTransitGatewayAttachmentArn, v.SseConnectTransitGatewayAttachmentArn)
+		case schemas.SseConnectTransitGatewayAttachment_SseConnectTransitGatewayAttachmentId:
+			v.SseConnectTransitGatewayAttachmentId = new(string)
+			return d.ReadString(schemas.SseConnectTransitGatewayAttachment_SseConnectTransitGatewayAttachmentId, v.SseConnectTransitGatewayAttachmentId)
+		case schemas.SseConnectTransitGatewayAttachment_State:
+			var ev string
+			if err := d.ReadString(schemas.SseConnectTransitGatewayAttachment_State, &ev); err != nil {
+				return err
+			}
+			v.State = SseConnectTransitGatewayAttachmentState(ev)
+			return nil
+		case schemas.SseConnectTransitGatewayAttachment_StateReason:
+			v.StateReason = &SseConnectTransitGatewayAttachmentStateReason{}
+			return v.StateReason.Deserialize(d)
+		case schemas.SseConnectTransitGatewayAttachment_Tags:
+			return deserializeTagList(d, schemas.SseConnectTransitGatewayAttachment_Tags, &v.Tags)
+		case schemas.SseConnectTransitGatewayAttachment_TransitGatewayArn:
+			v.TransitGatewayArn = new(string)
+			return d.ReadString(schemas.SseConnectTransitGatewayAttachment_TransitGatewayArn, v.TransitGatewayArn)
+		case schemas.SseConnectTransitGatewayAttachment_TransitGatewayAttachmentId:
+			v.TransitGatewayAttachmentId = new(string)
+			return d.ReadString(schemas.SseConnectTransitGatewayAttachment_TransitGatewayAttachmentId, v.TransitGatewayAttachmentId)
+		case schemas.SseConnectTransitGatewayAttachment_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.SseConnectTransitGatewayAttachment_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Describes the reason for the state of an SSE connect transit gateway attachment.
+type SseConnectTransitGatewayAttachmentStateReason struct {
+
+	// The reason code. TRANSIT_GATEWAY_OWNER_REJECTED means that the transit gateway
+	// owner rejected the attachment.
+	Code SseConnectTransitGatewayAttachmentStateReasonCode
+
+	// A message that describes the reason for the state.
+	Message *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseConnectTransitGatewayAttachmentStateReason) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseConnectTransitGatewayAttachmentStateReason)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseConnectTransitGatewayAttachmentStateReason) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.SseConnectTransitGatewayAttachmentStateReason_Code, string(v.Code))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.SseConnectTransitGatewayAttachmentStateReason_Message, *v.Message)
+	}
+}
+func (v *SseConnectTransitGatewayAttachmentStateReason) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseConnectTransitGatewayAttachmentStateReason, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseConnectTransitGatewayAttachmentStateReason_Code:
+			var ev string
+			if err := d.ReadString(schemas.SseConnectTransitGatewayAttachmentStateReason_Code, &ev); err != nil {
+				return err
+			}
+			v.Code = SseConnectTransitGatewayAttachmentStateReasonCode(ev)
+			return nil
+		case schemas.SseConnectTransitGatewayAttachmentStateReason_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.SseConnectTransitGatewayAttachmentStateReason_Message, v.Message)
+		}
+		return nil
+	})
+}
+
+// Describes a core network route destination.
+type SseRouteCoreNetworkDestination struct {
+
+	// The ID of the SSE connect core network attachment.
+	SseConnectCoreNetworkAttachmentId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseRouteCoreNetworkDestination) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseRouteCoreNetworkDestination)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseRouteCoreNetworkDestination) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SseConnectCoreNetworkAttachmentId != nil {
+		s.WriteString(schemas.SseRouteCoreNetworkDestination_SseConnectCoreNetworkAttachmentId, *v.SseConnectCoreNetworkAttachmentId)
+	}
+}
+func (v *SseRouteCoreNetworkDestination) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseRouteCoreNetworkDestination, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseRouteCoreNetworkDestination_SseConnectCoreNetworkAttachmentId:
+			v.SseConnectCoreNetworkAttachmentId = new(string)
+			return d.ReadString(schemas.SseRouteCoreNetworkDestination_SseConnectCoreNetworkAttachmentId, v.SseConnectCoreNetworkAttachmentId)
+		}
+		return nil
+	})
+}
+
+// Describes an SSE provider route destination.
+type SseRouteSseDestination struct {
+
+	// The Region of the SSE provider destination.
+	SseRegion *string
+
+	// The type of SSE provider route. Valid values:
+	//
+	//   - DEFAULT – A default route that sends traffic from your network to the SSE
+	//   provider.
+	//
+	//   - SNAT – A route for the source NAT (SNAT) prefixes that the SSE provider
+	//   assigned to your account.
+	SseRouteType SseRouteType
+
+	// The SSE provider.
+	SseVendor *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseRouteSseDestination) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseRouteSseDestination)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseRouteSseDestination) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SseRegion != nil {
+		s.WriteString(schemas.SseRouteSseDestination_SseRegion, *v.SseRegion)
+	}
+	if v.SseRouteType != "" {
+		s.WriteString(schemas.SseRouteSseDestination_SseRouteType, string(v.SseRouteType))
+	}
+	if v.SseVendor != nil {
+		s.WriteString(schemas.SseRouteSseDestination_SseVendor, *v.SseVendor)
+	}
+}
+func (v *SseRouteSseDestination) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseRouteSseDestination, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseRouteSseDestination_SseRegion:
+			v.SseRegion = new(string)
+			return d.ReadString(schemas.SseRouteSseDestination_SseRegion, v.SseRegion)
+		case schemas.SseRouteSseDestination_SseRouteType:
+			var ev string
+			if err := d.ReadString(schemas.SseRouteSseDestination_SseRouteType, &ev); err != nil {
+				return err
+			}
+			v.SseRouteType = SseRouteType(ev)
+			return nil
+		case schemas.SseRouteSseDestination_SseVendor:
+			v.SseVendor = new(string)
+			return d.ReadString(schemas.SseRouteSseDestination_SseVendor, v.SseVendor)
+		}
+		return nil
+	})
+}
+
+// Describes a transit gateway route destination.
+type SseRouteTransitGatewayDestination struct {
+
+	// The ID of the SSE connect transit gateway attachment.
+	SseConnectTransitGatewayAttachmentId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseRouteTransitGatewayDestination) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseRouteTransitGatewayDestination)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseRouteTransitGatewayDestination) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SseConnectTransitGatewayAttachmentId != nil {
+		s.WriteString(schemas.SseRouteTransitGatewayDestination_SseConnectTransitGatewayAttachmentId, *v.SseConnectTransitGatewayAttachmentId)
+	}
+}
+func (v *SseRouteTransitGatewayDestination) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseRouteTransitGatewayDestination, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseRouteTransitGatewayDestination_SseConnectTransitGatewayAttachmentId:
+			v.SseConnectTransitGatewayAttachmentId = new(string)
+			return d.ReadString(schemas.SseRouteTransitGatewayDestination_SseConnectTransitGatewayAttachmentId, v.SseConnectTransitGatewayAttachmentId)
+		}
+		return nil
+	})
 }
 
 // Describes a tag.
@@ -1597,6 +6798,34 @@ type Tag struct {
 	Value *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Tag) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Tag)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Tag) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.Tag_Key, *v.Key)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.Tag_Value, *v.Value)
+	}
+}
+func (v *Tag) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Tag, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Tag_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.Tag_Key, v.Key)
+		case schemas.Tag_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.Tag_Value, v.Value)
+		}
+		return nil
+	})
 }
 
 // Describes a transit gateway Connect peer association.
@@ -1620,6 +6849,56 @@ type TransitGatewayConnectPeerAssociation struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TransitGatewayConnectPeerAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TransitGatewayConnectPeerAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TransitGatewayConnectPeerAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeviceId != nil {
+		s.WriteString(schemas.TransitGatewayConnectPeerAssociation_DeviceId, *v.DeviceId)
+	}
+	if v.GlobalNetworkId != nil {
+		s.WriteString(schemas.TransitGatewayConnectPeerAssociation_GlobalNetworkId, *v.GlobalNetworkId)
+	}
+	if v.LinkId != nil {
+		s.WriteString(schemas.TransitGatewayConnectPeerAssociation_LinkId, *v.LinkId)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.TransitGatewayConnectPeerAssociation_State, string(v.State))
+	}
+	if v.TransitGatewayConnectPeerArn != nil {
+		s.WriteString(schemas.TransitGatewayConnectPeerAssociation_TransitGatewayConnectPeerArn, *v.TransitGatewayConnectPeerArn)
+	}
+}
+func (v *TransitGatewayConnectPeerAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TransitGatewayConnectPeerAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TransitGatewayConnectPeerAssociation_DeviceId:
+			v.DeviceId = new(string)
+			return d.ReadString(schemas.TransitGatewayConnectPeerAssociation_DeviceId, v.DeviceId)
+		case schemas.TransitGatewayConnectPeerAssociation_GlobalNetworkId:
+			v.GlobalNetworkId = new(string)
+			return d.ReadString(schemas.TransitGatewayConnectPeerAssociation_GlobalNetworkId, v.GlobalNetworkId)
+		case schemas.TransitGatewayConnectPeerAssociation_LinkId:
+			v.LinkId = new(string)
+			return d.ReadString(schemas.TransitGatewayConnectPeerAssociation_LinkId, v.LinkId)
+		case schemas.TransitGatewayConnectPeerAssociation_State:
+			var ev string
+			if err := d.ReadString(schemas.TransitGatewayConnectPeerAssociation_State, &ev); err != nil {
+				return err
+			}
+			v.State = TransitGatewayConnectPeerAssociationState(ev)
+			return nil
+		case schemas.TransitGatewayConnectPeerAssociation_TransitGatewayConnectPeerArn:
+			v.TransitGatewayConnectPeerArn = new(string)
+			return d.ReadString(schemas.TransitGatewayConnectPeerAssociation_TransitGatewayConnectPeerArn, v.TransitGatewayConnectPeerArn)
+		}
+		return nil
+	})
+}
+
 // Describes a transit gateway peering attachment.
 type TransitGatewayPeering struct {
 
@@ -1633,6 +6912,42 @@ type TransitGatewayPeering struct {
 	TransitGatewayPeeringAttachmentId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *TransitGatewayPeering) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TransitGatewayPeering)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TransitGatewayPeering) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Peering != nil {
+		s.WriteStruct(schemas.TransitGatewayPeering_Peering)
+		v.Peering.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TransitGatewayArn != nil {
+		s.WriteString(schemas.TransitGatewayPeering_TransitGatewayArn, *v.TransitGatewayArn)
+	}
+	if v.TransitGatewayPeeringAttachmentId != nil {
+		s.WriteString(schemas.TransitGatewayPeering_TransitGatewayPeeringAttachmentId, *v.TransitGatewayPeeringAttachmentId)
+	}
+}
+func (v *TransitGatewayPeering) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TransitGatewayPeering, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TransitGatewayPeering_Peering:
+			v.Peering = &Peering{}
+			return v.Peering.Deserialize(d)
+		case schemas.TransitGatewayPeering_TransitGatewayArn:
+			v.TransitGatewayArn = new(string)
+			return d.ReadString(schemas.TransitGatewayPeering_TransitGatewayArn, v.TransitGatewayArn)
+		case schemas.TransitGatewayPeering_TransitGatewayPeeringAttachmentId:
+			v.TransitGatewayPeeringAttachmentId = new(string)
+			return d.ReadString(schemas.TransitGatewayPeering_TransitGatewayPeeringAttachmentId, v.TransitGatewayPeeringAttachmentId)
+		}
+		return nil
+	})
 }
 
 // Describes the registration of a transit gateway to a global network.
@@ -1650,6 +6965,42 @@ type TransitGatewayRegistration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TransitGatewayRegistration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TransitGatewayRegistration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TransitGatewayRegistration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GlobalNetworkId != nil {
+		s.WriteString(schemas.TransitGatewayRegistration_GlobalNetworkId, *v.GlobalNetworkId)
+	}
+	if v.State != nil {
+		s.WriteStruct(schemas.TransitGatewayRegistration_State)
+		v.State.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TransitGatewayArn != nil {
+		s.WriteString(schemas.TransitGatewayRegistration_TransitGatewayArn, *v.TransitGatewayArn)
+	}
+}
+func (v *TransitGatewayRegistration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TransitGatewayRegistration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TransitGatewayRegistration_GlobalNetworkId:
+			v.GlobalNetworkId = new(string)
+			return d.ReadString(schemas.TransitGatewayRegistration_GlobalNetworkId, v.GlobalNetworkId)
+		case schemas.TransitGatewayRegistration_State:
+			v.State = &TransitGatewayRegistrationStateReason{}
+			return v.State.Deserialize(d)
+		case schemas.TransitGatewayRegistration_TransitGatewayArn:
+			v.TransitGatewayArn = new(string)
+			return d.ReadString(schemas.TransitGatewayRegistration_TransitGatewayArn, v.TransitGatewayArn)
+		}
+		return nil
+	})
+}
+
 // Describes the status of a transit gateway registration.
 type TransitGatewayRegistrationStateReason struct {
 
@@ -1660,6 +7011,38 @@ type TransitGatewayRegistrationStateReason struct {
 	Message *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *TransitGatewayRegistrationStateReason) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TransitGatewayRegistrationStateReason)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TransitGatewayRegistrationStateReason) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.TransitGatewayRegistrationStateReason_Code, string(v.Code))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.TransitGatewayRegistrationStateReason_Message, *v.Message)
+	}
+}
+func (v *TransitGatewayRegistrationStateReason) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TransitGatewayRegistrationStateReason, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TransitGatewayRegistrationStateReason_Code:
+			var ev string
+			if err := d.ReadString(schemas.TransitGatewayRegistrationStateReason_Code, &ev); err != nil {
+				return err
+			}
+			v.Code = TransitGatewayRegistrationState(ev)
+			return nil
+		case schemas.TransitGatewayRegistrationStateReason_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TransitGatewayRegistrationStateReason_Message, v.Message)
+		}
+		return nil
+	})
 }
 
 // Describes a transit gateway route table attachment.
@@ -1680,6 +7063,42 @@ type TransitGatewayRouteTableAttachment struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TransitGatewayRouteTableAttachment) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TransitGatewayRouteTableAttachment)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TransitGatewayRouteTableAttachment) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attachment != nil {
+		s.WriteStruct(schemas.TransitGatewayRouteTableAttachment_Attachment)
+		v.Attachment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PeeringId != nil {
+		s.WriteString(schemas.TransitGatewayRouteTableAttachment_PeeringId, *v.PeeringId)
+	}
+	if v.TransitGatewayRouteTableArn != nil {
+		s.WriteString(schemas.TransitGatewayRouteTableAttachment_TransitGatewayRouteTableArn, *v.TransitGatewayRouteTableArn)
+	}
+}
+func (v *TransitGatewayRouteTableAttachment) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TransitGatewayRouteTableAttachment, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TransitGatewayRouteTableAttachment_Attachment:
+			v.Attachment = &Attachment{}
+			return v.Attachment.Deserialize(d)
+		case schemas.TransitGatewayRouteTableAttachment_PeeringId:
+			v.PeeringId = new(string)
+			return d.ReadString(schemas.TransitGatewayRouteTableAttachment_PeeringId, v.PeeringId)
+		case schemas.TransitGatewayRouteTableAttachment_TransitGatewayRouteTableArn:
+			v.TransitGatewayRouteTableArn = new(string)
+			return d.ReadString(schemas.TransitGatewayRouteTableAttachment_TransitGatewayRouteTableArn, v.TransitGatewayRouteTableArn)
+		}
+		return nil
+	})
+}
+
 // Describes a validation exception for a field.
 type ValidationExceptionField struct {
 
@@ -1694,6 +7113,34 @@ type ValidationExceptionField struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ValidationExceptionField) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ValidationExceptionField)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ValidationExceptionField) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.ValidationExceptionField_Message, *v.Message)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ValidationExceptionField_Name, *v.Name)
+	}
+}
+func (v *ValidationExceptionField) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ValidationExceptionField, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ValidationExceptionField_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_Message, v.Message)
+		case schemas.ValidationExceptionField_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 // The list of network function groups and edge overrides for the service
@@ -1711,6 +7158,32 @@ type Via struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Via) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Via)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Via) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NetworkFunctionGroups != nil {
+		serializeNetworkFunctionGroupList(s, schemas.Via_NetworkFunctionGroups, v.NetworkFunctionGroups)
+	}
+	if v.WithEdgeOverrides != nil {
+		serializeWithEdgeOverridesList(s, schemas.Via_WithEdgeOverrides, v.WithEdgeOverrides)
+	}
+}
+func (v *Via) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Via, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Via_NetworkFunctionGroups:
+			return deserializeNetworkFunctionGroupList(d, schemas.Via_NetworkFunctionGroups, &v.NetworkFunctionGroups)
+		case schemas.Via_WithEdgeOverrides:
+			return deserializeWithEdgeOverridesList(d, schemas.Via_WithEdgeOverrides, &v.WithEdgeOverrides)
+		}
+		return nil
+	})
+}
+
 // Describes a VPC attachment.
 type VpcAttachment struct {
 
@@ -1724,6 +7197,43 @@ type VpcAttachment struct {
 	SubnetArns []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *VpcAttachment) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcAttachment)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcAttachment) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attachment != nil {
+		s.WriteStruct(schemas.VpcAttachment_Attachment)
+		v.Attachment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Options != nil {
+		s.WriteStruct(schemas.VpcAttachment_Options)
+		v.Options.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SubnetArns != nil {
+		serializeSubnetArnList(s, schemas.VpcAttachment_SubnetArns, v.SubnetArns)
+	}
+}
+func (v *VpcAttachment) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcAttachment, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcAttachment_Attachment:
+			v.Attachment = &Attachment{}
+			return v.Attachment.Deserialize(d)
+		case schemas.VpcAttachment_Options:
+			v.Options = &VpcOptions{}
+			return v.Options.Deserialize(d)
+		case schemas.VpcAttachment_SubnetArns:
+			return deserializeSubnetArnList(d, schemas.VpcAttachment_SubnetArns, &v.SubnetArns)
+		}
+		return nil
+	})
 }
 
 // Describes the VPC options.
@@ -1748,6 +7258,46 @@ type VpcOptions struct {
 	noSmithyDocumentSerde
 }
 
+func (v *VpcOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplianceModeSupport != nil {
+		s.WriteBool(schemas.VpcOptions_ApplianceModeSupport, *v.ApplianceModeSupport)
+	}
+	if v.DnsSupport != nil {
+		s.WriteBool(schemas.VpcOptions_DnsSupport, *v.DnsSupport)
+	}
+	if v.Ipv6Support != nil {
+		s.WriteBool(schemas.VpcOptions_Ipv6Support, *v.Ipv6Support)
+	}
+	if v.SecurityGroupReferencingSupport != nil {
+		s.WriteBool(schemas.VpcOptions_SecurityGroupReferencingSupport, *v.SecurityGroupReferencingSupport)
+	}
+}
+func (v *VpcOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcOptions_ApplianceModeSupport:
+			v.ApplianceModeSupport = new(bool)
+			return d.ReadBool(schemas.VpcOptions_ApplianceModeSupport, v.ApplianceModeSupport)
+		case schemas.VpcOptions_DnsSupport:
+			v.DnsSupport = new(bool)
+			return d.ReadBool(schemas.VpcOptions_DnsSupport, v.DnsSupport)
+		case schemas.VpcOptions_Ipv6Support:
+			v.Ipv6Support = new(bool)
+			return d.ReadBool(schemas.VpcOptions_Ipv6Support, v.Ipv6Support)
+		case schemas.VpcOptions_SecurityGroupReferencingSupport:
+			v.SecurityGroupReferencingSupport = new(bool)
+			return d.ReadBool(schemas.VpcOptions_SecurityGroupReferencingSupport, v.SecurityGroupReferencingSupport)
+		}
+		return nil
+	})
+}
+
 // Displays a list of the destination segments. Used only when the service
 // insertion action is send-to .
 type WhenSentTo struct {
@@ -1756,6 +7306,27 @@ type WhenSentTo struct {
 	WhenSentToSegmentsList []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *WhenSentTo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WhenSentTo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WhenSentTo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.WhenSentToSegmentsList != nil {
+		serializeWhenSentToSegmentsList(s, schemas.WhenSentTo_WhenSentToSegmentsList, v.WhenSentToSegmentsList)
+	}
+}
+func (v *WhenSentTo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WhenSentTo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WhenSentTo_WhenSentToSegmentsList:
+			return deserializeWhenSentToSegmentsList(d, schemas.WhenSentTo_WhenSentToSegmentsList, &v.WhenSentToSegmentsList)
+		}
+		return nil
+	})
 }
 
 type noSmithyDocumentSerde = smithydocument.NoSerde

@@ -5,14 +5,14 @@ package bedrockagentcore
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcore/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcore/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
-// Process a payment transaction
+// Processes a payment using a payment instrument within a payment session.
 func (c *Client) ProcessPayment(ctx context.Context, params *ProcessPaymentInput, optFns ...func(*Options)) (*ProcessPaymentOutput, error) {
 	if params == nil {
 		params = &ProcessPaymentInput{}
@@ -28,7 +28,7 @@ func (c *Client) ProcessPayment(ctx context.Context, params *ProcessPaymentInput
 	return out, nil
 }
 
-// Request structure for processing a payment
+// Request structure for processing a payment.
 type ProcessPaymentInput struct {
 
 	// The payment input details specific to the payment type.
@@ -36,22 +36,27 @@ type ProcessPaymentInput struct {
 	// This member is required.
 	PaymentInput types.PaymentInput
 
-	// The ID of the payment instrument to use for this transaction.
+	// The ID of the payment instrument to use. For the CRYPTO_X402 and MPP payment
+	// types, specify the ID of a payment instrument that you created. For the
+	// AWS_BILLING_X402 payment type, specify the service-managed instrument ID
+	// aws.agentcorepayments.awsbilling.v1 . You don't create this instrument; it's
+	// available for any payment manager that has an Amazon Web Services Billing
+	// payment connector.
 	//
 	// This member is required.
 	PaymentInstrumentId *string
 
-	// The ARN of the payment manager handling this payment.
+	// The ARN of the payment manager.
 	//
 	// This member is required.
 	PaymentManagerArn *string
 
-	// The ID of the payment session for this transaction.
+	// The ID of the payment session.
 	//
 	// This member is required.
 	PaymentSessionId *string
 
-	// The type of payment being processed.
+	// The type of payment to process.
 	//
 	// This member is required.
 	PaymentType types.PaymentType
@@ -59,7 +64,8 @@ type ProcessPaymentInput struct {
 	// The agent name associated with this request, used for observability.
 	AgentName *string
 
-	// Idempotency token to ensure request uniqueness.
+	// A unique, case-sensitive identifier that you provide to ensure the idempotency
+	// of the request.
 	ClientToken *string
 
 	// The user ID associated with this payment.
@@ -68,7 +74,40 @@ type ProcessPaymentInput struct {
 	noSmithyDocumentSerde
 }
 
-// Response structure for processing a payment
+func (v *ProcessPaymentInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProcessPaymentRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProcessPaymentInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentName != nil {
+		s.WriteString(schemas.ProcessPaymentRequest_agentName, *v.AgentName)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.ProcessPaymentRequest_clientToken, *v.ClientToken)
+	}
+	if v.PaymentInput != nil {
+		serializePaymentInput(s, schemas.ProcessPaymentRequest_paymentInput, v.PaymentInput)
+	}
+	if v.PaymentInstrumentId != nil {
+		s.WriteString(schemas.ProcessPaymentRequest_paymentInstrumentId, *v.PaymentInstrumentId)
+	}
+	if v.PaymentManagerArn != nil {
+		s.WriteString(schemas.ProcessPaymentRequest_paymentManagerArn, *v.PaymentManagerArn)
+	}
+	if v.PaymentSessionId != nil {
+		s.WriteString(schemas.ProcessPaymentRequest_paymentSessionId, *v.PaymentSessionId)
+	}
+	if v.PaymentType != "" {
+		s.WriteString(schemas.ProcessPaymentRequest_paymentType, string(v.PaymentType))
+	}
+	if v.UserId != nil {
+		s.WriteString(schemas.ProcessPaymentRequest_userId, *v.UserId)
+	}
+}
+
+// Response structure for processing a payment.
 type ProcessPaymentOutput struct {
 
 	// The timestamp when the payment was created.
@@ -76,12 +115,13 @@ type ProcessPaymentOutput struct {
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The ID of the payment instrument used for this transaction.
+	// The ID of the payment instrument used. For the AWS_BILLING_X402 payment type,
+	// this is the service-managed instrument ID aws.agentcorepayments.awsbilling.v1 .
 	//
 	// This member is required.
 	PaymentInstrumentId *string
 
-	// The ARN of the payment manager that processed this payment.
+	// The ARN of the payment manager.
 	//
 	// This member is required.
 	PaymentManagerArn *string
@@ -91,22 +131,22 @@ type ProcessPaymentOutput struct {
 	// This member is required.
 	PaymentOutput types.PaymentOutput
 
-	// The ID of the payment session for this transaction.
+	// The ID of the payment session used.
 	//
 	// This member is required.
 	PaymentSessionId *string
 
-	// The type of payment that was processed.
+	// The type of payment processed.
 	//
 	// This member is required.
 	PaymentType types.PaymentType
 
-	// The unique ID of the processed payment transaction.
+	// The unique identifier of the processed payment.
 	//
 	// This member is required.
 	ProcessPaymentId *string
 
-	// The status of the payment transaction.
+	// The status of the payment.
 	//
 	// This member is required.
 	Status types.PaymentStatus
@@ -122,65 +162,97 @@ type ProcessPaymentOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ProcessPaymentOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProcessPaymentResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProcessPaymentOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ProcessPaymentResponse_createdAt, *v.CreatedAt)
+	}
+	if v.PaymentInstrumentId != nil {
+		s.WriteString(schemas.ProcessPaymentResponse_paymentInstrumentId, *v.PaymentInstrumentId)
+	}
+	if v.PaymentManagerArn != nil {
+		s.WriteString(schemas.ProcessPaymentResponse_paymentManagerArn, *v.PaymentManagerArn)
+	}
+	if v.PaymentOutput != nil {
+		serializePaymentOutput(s, schemas.ProcessPaymentResponse_paymentOutput, v.PaymentOutput)
+	}
+	if v.PaymentSessionId != nil {
+		s.WriteString(schemas.ProcessPaymentResponse_paymentSessionId, *v.PaymentSessionId)
+	}
+	if v.PaymentType != "" {
+		s.WriteString(schemas.ProcessPaymentResponse_paymentType, string(v.PaymentType))
+	}
+	if v.ProcessPaymentId != nil {
+		s.WriteString(schemas.ProcessPaymentResponse_processPaymentId, *v.ProcessPaymentId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ProcessPaymentResponse_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.ProcessPaymentResponse_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *ProcessPaymentOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProcessPaymentResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProcessPaymentResponse_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ProcessPaymentResponse_createdAt, v.CreatedAt)
+		case schemas.ProcessPaymentResponse_paymentInstrumentId:
+			v.PaymentInstrumentId = new(string)
+			return d.ReadString(schemas.ProcessPaymentResponse_paymentInstrumentId, v.PaymentInstrumentId)
+		case schemas.ProcessPaymentResponse_paymentManagerArn:
+			v.PaymentManagerArn = new(string)
+			return d.ReadString(schemas.ProcessPaymentResponse_paymentManagerArn, v.PaymentManagerArn)
+		case schemas.ProcessPaymentResponse_paymentOutput:
+			return deserializePaymentOutput(d, schemas.ProcessPaymentResponse_paymentOutput, &v.PaymentOutput)
+		case schemas.ProcessPaymentResponse_paymentSessionId:
+			v.PaymentSessionId = new(string)
+			return d.ReadString(schemas.ProcessPaymentResponse_paymentSessionId, v.PaymentSessionId)
+		case schemas.ProcessPaymentResponse_paymentType:
+			var ev string
+			if err := d.ReadString(schemas.ProcessPaymentResponse_paymentType, &ev); err != nil {
+				return err
+			}
+			v.PaymentType = types.PaymentType(ev)
+			return nil
+		case schemas.ProcessPaymentResponse_processPaymentId:
+			v.ProcessPaymentId = new(string)
+			return d.ReadString(schemas.ProcessPaymentResponse_processPaymentId, v.ProcessPaymentId)
+		case schemas.ProcessPaymentResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.ProcessPaymentResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.PaymentStatus(ev)
+			return nil
+		case schemas.ProcessPaymentResponse_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.ProcessPaymentResponse_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationProcessPaymentMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ProcessPayment, schemas.ProcessPaymentRequest, schemas.ProcessPaymentResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpProcessPayment{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ProcessPayment, schemas.ProcessPaymentRequest, schemas.ProcessPaymentResponse), output: &ProcessPaymentOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpProcessPayment{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ProcessPayment"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -190,12 +262,6 @@ func (c *Client) addOperationProcessPaymentMiddlewares(stack *middleware.Stack, 
 		return err
 	}
 	if err = addOpProcessPaymentValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opProcessPayment(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -208,12 +274,6 @@ func (c *Client) addOperationProcessPaymentMiddlewares(stack *middleware.Stack, 
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -253,12 +313,4 @@ func (m *idempotencyToken_initializeOpProcessPayment) HandleInitialize(ctx conte
 }
 func addIdempotencyToken_opProcessPaymentMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpProcessPayment{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opProcessPayment(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ProcessPayment",
-	}
 }

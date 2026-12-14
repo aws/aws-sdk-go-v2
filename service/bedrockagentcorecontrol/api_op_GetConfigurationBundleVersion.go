@@ -4,11 +4,10 @@ package bedrockagentcorecontrol
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -41,6 +40,21 @@ type GetConfigurationBundleVersionInput struct {
 	VersionId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetConfigurationBundleVersionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetConfigurationBundleVersionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetConfigurationBundleVersionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BundleId != nil {
+		s.WriteString(schemas.GetConfigurationBundleVersionRequest_bundleId, *v.BundleId)
+	}
+	if v.VersionId != nil {
+		s.WriteString(schemas.GetConfigurationBundleVersionRequest_versionId, *v.VersionId)
+	}
 }
 
 type GetConfigurationBundleVersionOutput struct {
@@ -83,6 +97,9 @@ type GetConfigurationBundleVersionOutput struct {
 	// The description of the configuration bundle.
 	Description *string
 
+	// KMS key ARN used to encrypt component configurations, if CMK was provided.
+	KmsKeyArn *string
+
 	// The version lineage metadata, including parent versions, branch name, and
 	// creation source.
 	LineageMetadata *types.VersionLineageMetadata
@@ -93,77 +110,103 @@ type GetConfigurationBundleVersionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetConfigurationBundleVersionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetConfigurationBundleVersionResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetConfigurationBundleVersionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BundleArn != nil {
+		s.WriteString(schemas.GetConfigurationBundleVersionResponse_bundleArn, *v.BundleArn)
+	}
+	if v.BundleId != nil {
+		s.WriteString(schemas.GetConfigurationBundleVersionResponse_bundleId, *v.BundleId)
+	}
+	if v.BundleName != nil {
+		s.WriteString(schemas.GetConfigurationBundleVersionResponse_bundleName, *v.BundleName)
+	}
+	if v.Components != nil {
+		serializeComponentConfigurationMap(s, schemas.GetConfigurationBundleVersionResponse_components, v.Components)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GetConfigurationBundleVersionResponse_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.GetConfigurationBundleVersionResponse_description, *v.Description)
+	}
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.GetConfigurationBundleVersionResponse_kmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.LineageMetadata != nil {
+		s.WriteStruct(schemas.GetConfigurationBundleVersionResponse_lineageMetadata)
+		v.LineageMetadata.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VersionCreatedAt != nil {
+		s.WriteTime(schemas.GetConfigurationBundleVersionResponse_versionCreatedAt, *v.VersionCreatedAt)
+	}
+	if v.VersionId != nil {
+		s.WriteString(schemas.GetConfigurationBundleVersionResponse_versionId, *v.VersionId)
+	}
+}
+func (v *GetConfigurationBundleVersionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetConfigurationBundleVersionResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetConfigurationBundleVersionResponse_bundleArn:
+			v.BundleArn = new(string)
+			return d.ReadString(schemas.GetConfigurationBundleVersionResponse_bundleArn, v.BundleArn)
+		case schemas.GetConfigurationBundleVersionResponse_bundleId:
+			v.BundleId = new(string)
+			return d.ReadString(schemas.GetConfigurationBundleVersionResponse_bundleId, v.BundleId)
+		case schemas.GetConfigurationBundleVersionResponse_bundleName:
+			v.BundleName = new(string)
+			return d.ReadString(schemas.GetConfigurationBundleVersionResponse_bundleName, v.BundleName)
+		case schemas.GetConfigurationBundleVersionResponse_components:
+			return deserializeComponentConfigurationMap(d, schemas.GetConfigurationBundleVersionResponse_components, &v.Components)
+		case schemas.GetConfigurationBundleVersionResponse_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetConfigurationBundleVersionResponse_createdAt, v.CreatedAt)
+		case schemas.GetConfigurationBundleVersionResponse_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.GetConfigurationBundleVersionResponse_description, v.Description)
+		case schemas.GetConfigurationBundleVersionResponse_kmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.GetConfigurationBundleVersionResponse_kmsKeyArn, v.KmsKeyArn)
+		case schemas.GetConfigurationBundleVersionResponse_lineageMetadata:
+			v.LineageMetadata = &types.VersionLineageMetadata{}
+			return v.LineageMetadata.Deserialize(d)
+		case schemas.GetConfigurationBundleVersionResponse_versionCreatedAt:
+			v.VersionCreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetConfigurationBundleVersionResponse_versionCreatedAt, v.VersionCreatedAt)
+		case schemas.GetConfigurationBundleVersionResponse_versionId:
+			v.VersionId = new(string)
+			return d.ReadString(schemas.GetConfigurationBundleVersionResponse_versionId, v.VersionId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetConfigurationBundleVersionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetConfigurationBundleVersion, schemas.GetConfigurationBundleVersionRequest, schemas.GetConfigurationBundleVersionResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetConfigurationBundleVersion{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetConfigurationBundleVersion, schemas.GetConfigurationBundleVersionRequest, schemas.GetConfigurationBundleVersionResponse), output: &GetConfigurationBundleVersionOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetConfigurationBundleVersion{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetConfigurationBundleVersion"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetConfigurationBundleVersionValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetConfigurationBundleVersion(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -178,22 +221,8 @@ func (c *Client) addOperationGetConfigurationBundleVersionMiddlewares(stack *mid
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetConfigurationBundleVersion(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetConfigurationBundleVersion",
-	}
 }

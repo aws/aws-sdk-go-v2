@@ -1,0 +1,7 @@
+POST /service/OvertureService/operation/DescribeConnectionsOnInterconnect
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿ninterconnectIdr__InterconnectId__ÿ

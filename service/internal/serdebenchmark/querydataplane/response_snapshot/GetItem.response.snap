@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetItemResponse><GetItemResult><ConsumedCapacity><CapacityUnits>1</CapacityUnits><ReadCapacityUnits>1</ReadCapacityUnits><TableName>__TableName__</TableName><WriteCapacityUnits>1</WriteCapacityUnits></ConsumedCapacity><Item><entry><key>key0</key><value><S>__AttributeValueMemberS__</S></value></entry></Item></GetItemResult></GetItemResponse>

@@ -1,0 +1,7 @@
+POST /service/AWSShield_20160616/operation/UpdateEmergencyContactSettings
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿tEmergencyContactListŸ¿lContactNotesp__ContactNotes__lEmailAddressp__EmailAddress__kPhoneNumbero__PhoneNumber__ÿ¿lContactNotesp__ContactNotes__lEmailAddressp__EmailAddress__kPhoneNumbero__PhoneNumber__ÿÿÿ

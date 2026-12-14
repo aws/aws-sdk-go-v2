@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateLaunchTemplateResponse><launchTemplate><createTime>2000-01-01T00:00:00Z</createTime><createdBy>__CreatedBy__</createdBy><defaultVersionNumber>1</defaultVersionNumber><latestVersionNumber>1</latestVersionNumber><launchTemplateId>__LaunchTemplateId__</launchTemplateId><launchTemplateName>__LaunchTemplateName__</launchTemplateName><operator><hiddenByDefault>true</hiddenByDefault><managed>true</managed><principal>__Principal__</principal></operator><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></launchTemplate><warning><errorSet><item><code>__Code__</code><message>__Message__</message></item><item><code>__Code__</code><message>__Message__</message></item></errorSet></warning></CreateLaunchTemplateResponse>

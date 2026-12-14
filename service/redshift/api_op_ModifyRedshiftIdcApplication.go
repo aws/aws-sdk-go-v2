@@ -4,11 +4,10 @@ package redshift
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/redshift/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/redshift/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Changes an existing Amazon Redshift IAM Identity Center application.
@@ -57,6 +56,33 @@ type ModifyRedshiftIdcApplicationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyRedshiftIdcApplicationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyRedshiftIdcApplicationMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyRedshiftIdcApplicationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AuthorizedTokenIssuerList != nil {
+		serializeAuthorizedTokenIssuerList(s, schemas.ModifyRedshiftIdcApplicationMessage_AuthorizedTokenIssuerList, v.AuthorizedTokenIssuerList)
+	}
+	if v.IamRoleArn != nil {
+		s.WriteString(schemas.ModifyRedshiftIdcApplicationMessage_IamRoleArn, *v.IamRoleArn)
+	}
+	if v.IdcDisplayName != nil {
+		s.WriteString(schemas.ModifyRedshiftIdcApplicationMessage_IdcDisplayName, *v.IdcDisplayName)
+	}
+	if v.IdentityNamespace != nil {
+		s.WriteString(schemas.ModifyRedshiftIdcApplicationMessage_IdentityNamespace, *v.IdentityNamespace)
+	}
+	if v.RedshiftIdcApplicationArn != nil {
+		s.WriteString(schemas.ModifyRedshiftIdcApplicationMessage_RedshiftIdcApplicationArn, *v.RedshiftIdcApplicationArn)
+	}
+	if v.ServiceIntegrations != nil {
+		serializeServiceIntegrationList(s, schemas.ModifyRedshiftIdcApplicationMessage_ServiceIntegrations, v.ServiceIntegrations)
+	}
+}
+
 type ModifyRedshiftIdcApplicationOutput struct {
 
 	// Contains properties for the Redshift IDC application.
@@ -68,77 +94,50 @@ type ModifyRedshiftIdcApplicationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyRedshiftIdcApplicationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyRedshiftIdcApplicationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyRedshiftIdcApplicationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RedshiftIdcApplication != nil {
+		s.WriteStruct(schemas.ModifyRedshiftIdcApplicationResult_RedshiftIdcApplication)
+		v.RedshiftIdcApplication.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ModifyRedshiftIdcApplicationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyRedshiftIdcApplicationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyRedshiftIdcApplicationResult_RedshiftIdcApplication:
+			v.RedshiftIdcApplication = &types.RedshiftIdcApplication{}
+			return v.RedshiftIdcApplication.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyRedshiftIdcApplicationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyRedshiftIdcApplication, schemas.ModifyRedshiftIdcApplicationMessage, schemas.ModifyRedshiftIdcApplicationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpModifyRedshiftIdcApplication{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyRedshiftIdcApplication, schemas.ModifyRedshiftIdcApplicationMessage, schemas.ModifyRedshiftIdcApplicationResult), output: &ModifyRedshiftIdcApplicationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpModifyRedshiftIdcApplication{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyRedshiftIdcApplication"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyRedshiftIdcApplicationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyRedshiftIdcApplication(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -153,22 +152,8 @@ func (c *Client) addOperationModifyRedshiftIdcApplicationMiddlewares(stack *midd
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyRedshiftIdcApplication(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyRedshiftIdcApplication",
-	}
 }

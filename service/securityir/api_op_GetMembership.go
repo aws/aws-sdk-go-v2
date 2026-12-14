@@ -4,11 +4,10 @@ package securityir
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/securityir/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/securityir/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -36,6 +35,18 @@ type GetMembershipInput struct {
 	MembershipId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetMembershipInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetMembershipRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetMembershipInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MembershipId != nil {
+		s.WriteString(schemas.GetMembershipRequest_membershipId, *v.MembershipId)
+	}
 }
 
 type GetMembershipOutput struct {
@@ -105,77 +116,132 @@ type GetMembershipOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetMembershipOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetMembershipResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetMembershipOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.GetMembershipResponse_accountId, *v.AccountId)
+	}
+	if v.CustomerType != "" {
+		s.WriteString(schemas.GetMembershipResponse_customerType, string(v.CustomerType))
+	}
+	if v.IncidentResponseTeam != nil {
+		serializeIncidentResponseTeam(s, schemas.GetMembershipResponse_incidentResponseTeam, v.IncidentResponseTeam)
+	}
+	if v.MembershipAccountsConfigurations != nil {
+		s.WriteStruct(schemas.GetMembershipResponse_membershipAccountsConfigurations)
+		v.MembershipAccountsConfigurations.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MembershipActivationTimestamp != nil {
+		s.WriteTime(schemas.GetMembershipResponse_membershipActivationTimestamp, *v.MembershipActivationTimestamp)
+	}
+	if v.MembershipArn != nil {
+		s.WriteString(schemas.GetMembershipResponse_membershipArn, *v.MembershipArn)
+	}
+	if v.MembershipDeactivationTimestamp != nil {
+		s.WriteTime(schemas.GetMembershipResponse_membershipDeactivationTimestamp, *v.MembershipDeactivationTimestamp)
+	}
+	if v.MembershipId != nil {
+		s.WriteString(schemas.GetMembershipResponse_membershipId, *v.MembershipId)
+	}
+	if v.MembershipName != nil {
+		s.WriteString(schemas.GetMembershipResponse_membershipName, *v.MembershipName)
+	}
+	if v.MembershipStatus != "" {
+		s.WriteString(schemas.GetMembershipResponse_membershipStatus, string(v.MembershipStatus))
+	}
+	if v.NumberOfAccountsCovered != nil {
+		s.WriteInt64(schemas.GetMembershipResponse_numberOfAccountsCovered, *v.NumberOfAccountsCovered)
+	}
+	if v.OptInFeatures != nil {
+		serializeOptInFeatures(s, schemas.GetMembershipResponse_optInFeatures, v.OptInFeatures)
+	}
+	if v.Region != "" {
+		s.WriteString(schemas.GetMembershipResponse_region, string(v.Region))
+	}
+}
+func (v *GetMembershipOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetMembershipResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetMembershipResponse_accountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.GetMembershipResponse_accountId, v.AccountId)
+		case schemas.GetMembershipResponse_customerType:
+			var ev string
+			if err := d.ReadString(schemas.GetMembershipResponse_customerType, &ev); err != nil {
+				return err
+			}
+			v.CustomerType = types.CustomerType(ev)
+			return nil
+		case schemas.GetMembershipResponse_incidentResponseTeam:
+			return deserializeIncidentResponseTeam(d, schemas.GetMembershipResponse_incidentResponseTeam, &v.IncidentResponseTeam)
+		case schemas.GetMembershipResponse_membershipAccountsConfigurations:
+			v.MembershipAccountsConfigurations = &types.MembershipAccountsConfigurations{}
+			return v.MembershipAccountsConfigurations.Deserialize(d)
+		case schemas.GetMembershipResponse_membershipActivationTimestamp:
+			v.MembershipActivationTimestamp = new(time.Time)
+			return d.ReadTime(schemas.GetMembershipResponse_membershipActivationTimestamp, v.MembershipActivationTimestamp)
+		case schemas.GetMembershipResponse_membershipArn:
+			v.MembershipArn = new(string)
+			return d.ReadString(schemas.GetMembershipResponse_membershipArn, v.MembershipArn)
+		case schemas.GetMembershipResponse_membershipDeactivationTimestamp:
+			v.MembershipDeactivationTimestamp = new(time.Time)
+			return d.ReadTime(schemas.GetMembershipResponse_membershipDeactivationTimestamp, v.MembershipDeactivationTimestamp)
+		case schemas.GetMembershipResponse_membershipId:
+			v.MembershipId = new(string)
+			return d.ReadString(schemas.GetMembershipResponse_membershipId, v.MembershipId)
+		case schemas.GetMembershipResponse_membershipName:
+			v.MembershipName = new(string)
+			return d.ReadString(schemas.GetMembershipResponse_membershipName, v.MembershipName)
+		case schemas.GetMembershipResponse_membershipStatus:
+			var ev string
+			if err := d.ReadString(schemas.GetMembershipResponse_membershipStatus, &ev); err != nil {
+				return err
+			}
+			v.MembershipStatus = types.MembershipStatus(ev)
+			return nil
+		case schemas.GetMembershipResponse_numberOfAccountsCovered:
+			v.NumberOfAccountsCovered = new(int64)
+			return d.ReadInt64(schemas.GetMembershipResponse_numberOfAccountsCovered, v.NumberOfAccountsCovered)
+		case schemas.GetMembershipResponse_optInFeatures:
+			return deserializeOptInFeatures(d, schemas.GetMembershipResponse_optInFeatures, &v.OptInFeatures)
+		case schemas.GetMembershipResponse_region:
+			var ev string
+			if err := d.ReadString(schemas.GetMembershipResponse_region, &ev); err != nil {
+				return err
+			}
+			v.Region = types.AwsRegion(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetMembershipMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetMembership, schemas.GetMembershipRequest, schemas.GetMembershipResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetMembership{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetMembership, schemas.GetMembershipRequest, schemas.GetMembershipResponse), output: &GetMembershipOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetMembership{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetMembership"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetMembershipValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetMembership(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -190,22 +256,8 @@ func (c *Client) addOperationGetMembershipMiddlewares(stack *middleware.Stack, o
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetMembership(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetMembership",
-	}
 }

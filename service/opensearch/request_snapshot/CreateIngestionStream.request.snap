@@ -1,0 +1,5 @@
+POST /2021-01-01/opensearch/domain/__DomainName__/ingestionStream
+
+Content-Type: application/json
+
+{"FailureIndexName":"__FailureIndexName__","IndexName":"__IndexName__","IngestionStreamName":"__IngestionStreamName__","RoleArn":"__RoleArn__","Source":{"S3":{"Buckets":[{"Bucket":"__Bucket__","BucketOwnerAccountId":"__BucketOwnerAccountId__","InitialScan":"ENABLED"},{"Bucket":"__Bucket__","BucketOwnerAccountId":"__BucketOwnerAccountId__","InitialScan":"ENABLED"}],"SqsArn":"__SqsArn__"}},"TagList":[{"Key":"__Key__","Value":"__Value__"},{"Key":"__Key__","Value":"__Value__"}]}

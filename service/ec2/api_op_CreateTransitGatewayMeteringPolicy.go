@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a metering policy for a transit gateway to track and measure network
@@ -50,6 +49,27 @@ type CreateTransitGatewayMeteringPolicyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateTransitGatewayMeteringPolicyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTransitGatewayMeteringPolicyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTransitGatewayMeteringPolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateTransitGatewayMeteringPolicyRequest_DryRun, *v.DryRun)
+	}
+	if v.MiddleboxAttachmentIds != nil {
+		serializeTransitGatewayAttachmentIdStringList(s, schemas.CreateTransitGatewayMeteringPolicyRequest_MiddleboxAttachmentIds, v.MiddleboxAttachmentIds)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateTransitGatewayMeteringPolicyRequest_TagSpecifications, v.TagSpecifications)
+	}
+	if v.TransitGatewayId != nil {
+		s.WriteString(schemas.CreateTransitGatewayMeteringPolicyRequest_TransitGatewayId, *v.TransitGatewayId)
+	}
+}
+
 type CreateTransitGatewayMeteringPolicyOutput struct {
 
 	// Information about the created transit gateway metering policy.
@@ -61,77 +81,50 @@ type CreateTransitGatewayMeteringPolicyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateTransitGatewayMeteringPolicyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTransitGatewayMeteringPolicyResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTransitGatewayMeteringPolicyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TransitGatewayMeteringPolicy != nil {
+		s.WriteStruct(schemas.CreateTransitGatewayMeteringPolicyResult_TransitGatewayMeteringPolicy)
+		v.TransitGatewayMeteringPolicy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateTransitGatewayMeteringPolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateTransitGatewayMeteringPolicyResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateTransitGatewayMeteringPolicyResult_TransitGatewayMeteringPolicy:
+			v.TransitGatewayMeteringPolicy = &types.TransitGatewayMeteringPolicy{}
+			return v.TransitGatewayMeteringPolicy.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateTransitGatewayMeteringPolicyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTransitGatewayMeteringPolicy, schemas.CreateTransitGatewayMeteringPolicyRequest, schemas.CreateTransitGatewayMeteringPolicyResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateTransitGatewayMeteringPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTransitGatewayMeteringPolicy, schemas.CreateTransitGatewayMeteringPolicyRequest, schemas.CreateTransitGatewayMeteringPolicyResult), output: &CreateTransitGatewayMeteringPolicyOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateTransitGatewayMeteringPolicy{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateTransitGatewayMeteringPolicy"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateTransitGatewayMeteringPolicyValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateTransitGatewayMeteringPolicy(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -146,22 +139,8 @@ func (c *Client) addOperationCreateTransitGatewayMeteringPolicyMiddlewares(stack
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateTransitGatewayMeteringPolicy(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateTransitGatewayMeteringPolicy",
-	}
 }

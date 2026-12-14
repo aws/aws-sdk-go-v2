@@ -3,6 +3,8 @@
 package types
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/wafv2/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
 	"time"
 )
@@ -22,6 +24,32 @@ type ActionCondition struct {
 	Action ActionValue
 
 	noSmithyDocumentSerde
+}
+
+func (v *ActionCondition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ActionCondition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ActionCondition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.ActionCondition_Action, string(v.Action))
+	}
+}
+func (v *ActionCondition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ActionCondition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ActionCondition_Action:
+			var ev string
+			if err := d.ReadString(schemas.ActionCondition_Action, &ev); err != nil {
+				return err
+			}
+			v.Action = ActionValue(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // The name of a field in the request payload that contains part or all of your
@@ -58,6 +86,28 @@ type AddressField struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AddressField) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AddressField)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AddressField) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Identifier != nil {
+		s.WriteString(schemas.AddressField_Identifier, *v.Identifier)
+	}
+}
+func (v *AddressField) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AddressField, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AddressField_Identifier:
+			v.Identifier = new(string)
+			return d.ReadString(schemas.AddressField_Identifier, v.Identifier)
+		}
+		return nil
+	})
+}
+
 // Inspect all of the elements that WAF has parsed and extracted from the web
 // request component that you've identified in your FieldToMatchspecifications.
 //
@@ -66,6 +116,22 @@ type AddressField struct {
 // JSON specification: "All": {}
 type All struct {
 	noSmithyDocumentSerde
+}
+
+func (v *All) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.All)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *All) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *All) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.All, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
 }
 
 // Specifies that WAF should allow the request and optionally defines additional
@@ -86,6 +152,30 @@ type AllowAction struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AllowAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AllowAction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AllowAction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomRequestHandling != nil {
+		s.WriteStruct(schemas.AllowAction_CustomRequestHandling)
+		v.CustomRequestHandling.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AllowAction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AllowAction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AllowAction_CustomRequestHandling:
+			v.CustomRequestHandling = &CustomRequestHandling{}
+			return v.CustomRequestHandling.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Inspect all query arguments of the web request.
 //
 // This is used in the FieldToMatch specification for some web request component types.
@@ -93,6 +183,77 @@ type AllowAction struct {
 // JSON specification: "AllQueryArguments": {}
 type AllQueryArguments struct {
 	noSmithyDocumentSerde
+}
+
+func (v *AllQueryArguments) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AllQueryArguments)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AllQueryArguments) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *AllQueryArguments) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AllQueryArguments, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// Specifies the security analytics configuration for the web ACL. Security
+// analytics shows the web ACL's request log data from multiple Amazon Web Services
+// Regions in a single dashboard in the WAF console.
+//
+// When you enable security analytics, you authorize Amazon Web Services to
+// transfer and store full request logs outside the Amazon Web Services Region
+// where the web ACL is hosted. For regional web ACLs, security analytics is
+// disabled by default when you omit this configuration. For web ACLs that protect
+// CloudFront distributions (global web ACLs), security analytics is enabled by
+// default. For more information, see [Enabling security analytics for a protection pack (web ACL)]in the WAF Developer Guide.
+//
+// [Enabling security analytics for a protection pack (web ACL)]: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-security-analytics-enabling.html
+type AnalyticsConfig struct {
+
+	// The security analytics mode for the web ACL. Valid values:
+	//
+	//   - CROSS_REGION - Enables security analytics. WAF transfers and stores the web
+	//   ACL's request logs outside the Amazon Web Services Region where the web ACL is
+	//   hosted, for aggregation and processing.
+	//
+	//   - DISABLED - Disables security analytics. WAF stops transferring the web ACL's
+	//   request logs.
+	//
+	// This member is required.
+	Mode AnalyticsMode
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Mode != "" {
+		s.WriteString(schemas.AnalyticsConfig_Mode, string(v.Mode))
+	}
+}
+func (v *AnalyticsConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsConfig_Mode:
+			var ev string
+			if err := d.ReadString(schemas.AnalyticsConfig_Mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = AnalyticsMode(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // A logical rule statement used to combine other rule statements with AND logic.
@@ -106,6 +267,27 @@ type AndStatement struct {
 	Statements []Statement
 
 	noSmithyDocumentSerde
+}
+
+func (v *AndStatement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AndStatement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AndStatement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Statements != nil {
+		serializeStatements(s, schemas.AndStatement_Statements, v.Statements)
+	}
+}
+func (v *AndStatement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AndStatement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AndStatement_Statements:
+			return deserializeStatements(d, schemas.AndStatement_Statements, &v.Statements)
+		}
+		return nil
+	})
 }
 
 // Information for a single API key.
@@ -134,6 +316,243 @@ type APIKeySummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *APIKeySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.APIKeySummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *APIKeySummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.APIKey != nil {
+		s.WriteString(schemas.APIKeySummary_APIKey, *v.APIKey)
+	}
+	if v.CreationTimestamp != nil {
+		s.WriteTime(schemas.APIKeySummary_CreationTimestamp, *v.CreationTimestamp)
+	}
+	if v.TokenDomains != nil {
+		serializeTokenDomains(s, schemas.APIKeySummary_TokenDomains, v.TokenDomains)
+	}
+	if v.Version != 0 {
+		s.WriteInt32(schemas.APIKeySummary_Version, v.Version)
+	}
+}
+func (v *APIKeySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.APIKeySummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.APIKeySummary_APIKey:
+			v.APIKey = new(string)
+			return d.ReadString(schemas.APIKeySummary_APIKey, v.APIKey)
+		case schemas.APIKeySummary_CreationTimestamp:
+			v.CreationTimestamp = new(time.Time)
+			return d.ReadTime(schemas.APIKeySummary_CreationTimestamp, v.CreationTimestamp)
+		case schemas.APIKeySummary_TokenDomains:
+			return deserializeTokenDomains(d, schemas.APIKeySummary_TokenDomains, &v.TokenDomains)
+		case schemas.APIKeySummary_Version:
+			return d.ReadInt32(schemas.APIKeySummary_Version, &v.Version)
+		}
+		return nil
+	})
+}
+
+// An API endpoint pattern that an API security event involves.
+type ApiPattern struct {
+
+	// The domains that the API pattern was observed on. For example, api.example.com .
+	Domains []string
+
+	// The HTTP method of the API pattern. For example, GET or POST .
+	Method *string
+
+	// The normalized URI path of the API pattern. Templated path segments are shown
+	// in braces. For example, /api/v1/accounts/{id} .
+	PathPattern *string
+
+	// The port of the API pattern. For example, 443 .
+	Port int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ApiPattern) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ApiPattern)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ApiPattern) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Domains != nil {
+		serializeDomainList(s, schemas.ApiPattern_Domains, v.Domains)
+	}
+	if v.Method != nil {
+		s.WriteString(schemas.ApiPattern_Method, *v.Method)
+	}
+	if v.PathPattern != nil {
+		s.WriteString(schemas.ApiPattern_PathPattern, *v.PathPattern)
+	}
+	if v.Port != 0 {
+		s.WriteInt32(schemas.ApiPattern_Port, v.Port)
+	}
+}
+func (v *ApiPattern) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ApiPattern, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ApiPattern_Domains:
+			return deserializeDomainList(d, schemas.ApiPattern_Domains, &v.Domains)
+		case schemas.ApiPattern_Method:
+			v.Method = new(string)
+			return d.ReadString(schemas.ApiPattern_Method, v.Method)
+		case schemas.ApiPattern_PathPattern:
+			v.PathPattern = new(string)
+			return d.ReadString(schemas.ApiPattern_PathPattern, v.PathPattern)
+		case schemas.ApiPattern_Port:
+			return d.ReadInt32(schemas.ApiPattern_Port, &v.Port)
+		}
+		return nil
+	})
+}
+
+// An API pattern to filter events by, used in ListEvents and ListEventsByWebACL.
+type ApiPatternFilter struct {
+
+	// The domains that you want the filter to match. You can specify up to 10 domains.
+	Domains []string
+
+	// The HTTP method that you want the filter to match. For example, GET or POST .
+	Method *string
+
+	// The normalized URI path that you want the filter to match. For example,
+	// /api/v1/accounts/{id} .
+	PathPattern *string
+
+	// The port that you want the filter to match. For example, 443 .
+	Port int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ApiPatternFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ApiPatternFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ApiPatternFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Domains != nil {
+		serializeApiPatternDomainList(s, schemas.ApiPatternFilter_Domains, v.Domains)
+	}
+	if v.Method != nil {
+		s.WriteString(schemas.ApiPatternFilter_Method, *v.Method)
+	}
+	if v.PathPattern != nil {
+		s.WriteString(schemas.ApiPatternFilter_PathPattern, *v.PathPattern)
+	}
+	if v.Port != 0 {
+		s.WriteInt32(schemas.ApiPatternFilter_Port, v.Port)
+	}
+}
+func (v *ApiPatternFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ApiPatternFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ApiPatternFilter_Domains:
+			return deserializeApiPatternDomainList(d, schemas.ApiPatternFilter_Domains, &v.Domains)
+		case schemas.ApiPatternFilter_Method:
+			v.Method = new(string)
+			return d.ReadString(schemas.ApiPatternFilter_Method, v.Method)
+		case schemas.ApiPatternFilter_PathPattern:
+			v.PathPattern = new(string)
+			return d.ReadString(schemas.ApiPatternFilter_PathPattern, v.PathPattern)
+		case schemas.ApiPatternFilter_Port:
+			return d.ReadInt32(schemas.ApiPatternFilter_Port, &v.Port)
+		}
+		return nil
+	})
+}
+
+// The API security details of an event.
+type ApiSecurityEventDetail struct {
+
+	// The API patterns that the event involves. The list contains up to 20 API
+	// patterns.
+	ApiPatterns []ApiPattern
+
+	// The API security threat category of the event. For example, API2:2023 .
+	Category *string
+
+	// The confidence level of the event detection: LOW , MEDIUM , or HIGH .
+	Confidence Confidence
+
+	// The event actors that are associated with the event. The list contains up to 20
+	// event actors. To retrieve the details of an event actor, provide its
+	// EventActorId to GetEventActor.
+	EventActors []EventActorReference
+
+	// The fully qualified name of the label that WAF assigned to the event. For
+	// example, awswaf:managed:aws:api-security:credential-stuffing-high .
+	Label *string
+
+	// The changes to the event's label, confidence, and API patterns over time,
+	// ordered from oldest to newest. The list contains up to 32 entries.
+	//
+	// For ListEvents and ListEventsByWebACL, this is returned only if you specify TIMELINE in the request Include
+	// setting.
+	Timeline []EventTimelineEntry
+
+	noSmithyDocumentSerde
+}
+
+func (v *ApiSecurityEventDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ApiSecurityEventDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ApiSecurityEventDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApiPatterns != nil {
+		serializeApiPatternList(s, schemas.ApiSecurityEventDetail_ApiPatterns, v.ApiPatterns)
+	}
+	if v.Category != nil {
+		s.WriteString(schemas.ApiSecurityEventDetail_Category, *v.Category)
+	}
+	if v.Confidence != "" {
+		s.WriteString(schemas.ApiSecurityEventDetail_Confidence, string(v.Confidence))
+	}
+	if v.EventActors != nil {
+		serializeEventActorReferenceList(s, schemas.ApiSecurityEventDetail_EventActors, v.EventActors)
+	}
+	if v.Label != nil {
+		s.WriteString(schemas.ApiSecurityEventDetail_Label, *v.Label)
+	}
+	if v.Timeline != nil {
+		serializeEventTimelineEntryList(s, schemas.ApiSecurityEventDetail_Timeline, v.Timeline)
+	}
+}
+func (v *ApiSecurityEventDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ApiSecurityEventDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ApiSecurityEventDetail_ApiPatterns:
+			return deserializeApiPatternList(d, schemas.ApiSecurityEventDetail_ApiPatterns, &v.ApiPatterns)
+		case schemas.ApiSecurityEventDetail_Category:
+			v.Category = new(string)
+			return d.ReadString(schemas.ApiSecurityEventDetail_Category, v.Category)
+		case schemas.ApiSecurityEventDetail_Confidence:
+			var ev string
+			if err := d.ReadString(schemas.ApiSecurityEventDetail_Confidence, &ev); err != nil {
+				return err
+			}
+			v.Confidence = Confidence(ev)
+			return nil
+		case schemas.ApiSecurityEventDetail_EventActors:
+			return deserializeEventActorReferenceList(d, schemas.ApiSecurityEventDetail_EventActors, &v.EventActors)
+		case schemas.ApiSecurityEventDetail_Label:
+			v.Label = new(string)
+			return d.ReadString(schemas.ApiSecurityEventDetail_Label, v.Label)
+		case schemas.ApiSecurityEventDetail_Timeline:
+			return deserializeEventTimelineEntryList(d, schemas.ApiSecurityEventDetail_Timeline, &v.Timeline)
+		}
+		return nil
+	})
+}
+
 // Application details defined during the web ACL creation process. Application
 // attributes help WAF give recommendations for protection packs.
 type ApplicationAttribute struct {
@@ -147,6 +566,33 @@ type ApplicationAttribute struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ApplicationAttribute) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ApplicationAttribute)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ApplicationAttribute) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.ApplicationAttribute_Name, *v.Name)
+	}
+	if v.Values != nil {
+		serializeAttributeValues(s, schemas.ApplicationAttribute_Values, v.Values)
+	}
+}
+func (v *ApplicationAttribute) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ApplicationAttribute, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ApplicationAttribute_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ApplicationAttribute_Name, v.Name)
+		case schemas.ApplicationAttribute_Values:
+			return deserializeAttributeValues(d, schemas.ApplicationAttribute_Values, &v.Values)
+		}
+		return nil
+	})
+}
+
 // A list of ApplicationAttribute s that contains information about the application.
 type ApplicationConfig struct {
 
@@ -154,6 +600,27 @@ type ApplicationConfig struct {
 	Attributes []ApplicationAttribute
 
 	noSmithyDocumentSerde
+}
+
+func (v *ApplicationConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ApplicationConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ApplicationConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attributes != nil {
+		serializeApplicationAttributes(s, schemas.ApplicationConfig_Attributes, v.Attributes)
+	}
+}
+func (v *ApplicationConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ApplicationConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ApplicationConfig_Attributes:
+			return deserializeApplicationAttributes(d, schemas.ApplicationConfig_Attributes, &v.Attributes)
+		}
+		return nil
+	})
 }
 
 // A rule statement that inspects web traffic based on the Autonomous System
@@ -181,40 +648,137 @@ type AsnMatchStatement struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AsnMatchStatement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AsnMatchStatement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AsnMatchStatement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AsnList != nil {
+		serializeAsnList(s, schemas.AsnMatchStatement_AsnList, v.AsnList)
+	}
+	if v.ForwardedIPConfig != nil {
+		s.WriteStruct(schemas.AsnMatchStatement_ForwardedIPConfig)
+		v.ForwardedIPConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AsnMatchStatement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AsnMatchStatement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AsnMatchStatement_AsnList:
+			return deserializeAsnList(d, schemas.AsnMatchStatement_AsnList, &v.AsnList)
+		case schemas.AsnMatchStatement_ForwardedIPConfig:
+			v.ForwardedIPConfig = &ForwardedIPConfig{}
+			return v.ForwardedIPConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Specifies custom configurations for the associations between the web ACL and
 // protected resources.
 //
 // Use this to customize the maximum size of the request body that your protected
 // resources forward to WAF for inspection. You can customize this setting for
-// CloudFront, API Gateway, Amazon Cognito, App Runner, or Verified Access
-// resources. The default setting is 16 KB (16,384 bytes).
+// Application Load Balancer, CloudFront, API Gateway, Amazon Cognito, App Runner,
+// Verified Access, or Elastic Load Balancing for Envoy resources. The default
+// setting is 8 KB (8,192 bytes) for Application Load Balancer and 16 KB (16,384
+// bytes) for the other resource types.
 //
 // You are charged additional fees when your protected resources forward body
 // sizes that are larger than the default. For more information, see [WAF Pricing].
 //
-// For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192
-// bytes).
+// For AppSync, the limit is fixed at 8 KB (8,192 bytes).
+//
+// You can also use this to have your CloudFront distributions insert the WAF
+// challenge JavaScript SDK into the HTML responses that they return. For more
+// information, see the ChallengeJavascriptSdkInjection setting.
 //
 // [WAF Pricing]: http://aws.amazon.com/waf/pricing/
 type AssociationConfig struct {
 
-	// Customizes the maximum size of the request body that your protected CloudFront,
-	// API Gateway, Amazon Cognito, App Runner, and Verified Access resources forward
-	// to WAF for inspection. The default size is 16 KB (16,384 bytes). You can change
-	// the setting for any of the available resource types.
+	// Specifies the CloudFront distributions that insert the WAF challenge JavaScript
+	// SDK into the HTML responses that they return. When you enable this setting for a
+	// distribution, you do not add the SDK to your web pages yourself.
+	//
+	// You can configure this setting only for CloudFront distributions, using the
+	// CLOUDFRONT map key. WAF rejects any other resource type, and the setting is not
+	// available for regional resources. To configure it, use the CloudFront scope.
+	//
+	// Your web ACL must also contain at least one of the following qualifying managed
+	// rule groups. WAF Bot Control qualifies only at the TARGETED inspection level,
+	// not at COMMON :
+	//
+	//   - The WAF Bot Control managed rule group AWSManagedRulesBotControlRuleSet ,
+	//   with the inspection level set to TARGETED .
+	//
+	//   - The WAF Fraud Control account takeover prevention (ATP) managed rule group
+	//   AWSManagedRulesATPRuleSet .
+	//
+	//   - The WAF Fraud Control account creation fraud prevention (ACFP) managed rule
+	//   group AWSManagedRulesACFPRuleSet .
+	//
+	// If you remove the last qualifying managed rule group from the web ACL, or lower
+	// the WAF Bot Control inspection level from TARGETED to COMMON , you must remove
+	// this setting in the same update. Otherwise, WAF rejects the update.
+	//
+	// Example JSON:  { "CLOUDFRONT": {} }
+	//
+	// If you omit this setting, CloudFront does not insert the SDK. When you omit it
+	// from a web ACL that previously used it, cached HTML that already contains the
+	// SDK is still served until it expires, or until you invalidate the cache for that
+	// distribution. For more information, see [Automatic SDK integration for CloudFront distributions]in the WAF Developer Guide.
+	//
+	// [Automatic SDK integration for CloudFront distributions]: https://docs.aws.amazon.com/waf/latest/developerguide/waf-challenge-javascript-sdk-injection.html
+	ChallengeJavascriptSdkInjection map[string]ChallengeJavascriptSdkInjectionConfig
+
+	// Customizes the maximum size of the request body that your protected Application
+	// Load Balancer, CloudFront, API Gateway, Amazon Cognito, App Runner, Verified
+	// Access, and Elastic Load Balancing for Envoy resources forward to WAF for
+	// inspection. The default size is 8 KB (8,192 bytes) for Application Load Balancer
+	// and 16 KB (16,384 bytes) for the other resource types. You can change the
+	// setting for any of the available resource types.
 	//
 	// You are charged additional fees when your protected resources forward body
 	// sizes that are larger than the default. For more information, see [WAF Pricing].
 	//
-	// Example JSON:  { "API_GATEWAY": "KB_48", "APP_RUNNER_SERVICE": "KB_32" }
+	// Example JSON:  { "API_GATEWAY": "KB_48", "APP_RUNNER_SERVICE": "KB_32",
+	// "APPLICATION_LOAD_BALANCER": "KB_16" }
 	//
-	// For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192
-	// bytes).
+	// For AppSync, the limit is fixed at 8 KB (8,192 bytes).
 	//
 	// [WAF Pricing]: http://aws.amazon.com/waf/pricing/
 	RequestBody map[string]RequestBodyAssociatedResourceTypeConfig
 
 	noSmithyDocumentSerde
+}
+
+func (v *AssociationConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociationConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociationConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChallengeJavascriptSdkInjection != nil {
+		serializeChallengeJavascriptSdkInjection(s, schemas.AssociationConfig_ChallengeJavascriptSdkInjection, v.ChallengeJavascriptSdkInjection)
+	}
+	if v.RequestBody != nil {
+		serializeRequestBody(s, schemas.AssociationConfig_RequestBody, v.RequestBody)
+	}
+}
+func (v *AssociationConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AssociationConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AssociationConfig_ChallengeJavascriptSdkInjection:
+			return deserializeChallengeJavascriptSdkInjection(d, schemas.AssociationConfig_ChallengeJavascriptSdkInjection, &v.ChallengeJavascriptSdkInjection)
+		case schemas.AssociationConfig_RequestBody:
+			return deserializeRequestBody(d, schemas.AssociationConfig_RequestBody, &v.RequestBody)
+		}
+		return nil
+	})
 }
 
 // Details for your use of the account creation fraud prevention managed rule
@@ -284,6 +848,98 @@ type AWSManagedRulesACFPRuleSet struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AWSManagedRulesACFPRuleSet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AWSManagedRulesACFPRuleSet)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AWSManagedRulesACFPRuleSet) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreationPath != nil {
+		s.WriteString(schemas.AWSManagedRulesACFPRuleSet_CreationPath, *v.CreationPath)
+	}
+	if v.EnableRegexInPath != false {
+		s.WriteBool(schemas.AWSManagedRulesACFPRuleSet_EnableRegexInPath, v.EnableRegexInPath)
+	}
+	if v.RegistrationPagePath != nil {
+		s.WriteString(schemas.AWSManagedRulesACFPRuleSet_RegistrationPagePath, *v.RegistrationPagePath)
+	}
+	if v.RequestInspection != nil {
+		s.WriteStruct(schemas.AWSManagedRulesACFPRuleSet_RequestInspection)
+		v.RequestInspection.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ResponseInspection != nil {
+		s.WriteStruct(schemas.AWSManagedRulesACFPRuleSet_ResponseInspection)
+		v.ResponseInspection.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AWSManagedRulesACFPRuleSet) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AWSManagedRulesACFPRuleSet, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AWSManagedRulesACFPRuleSet_CreationPath:
+			v.CreationPath = new(string)
+			return d.ReadString(schemas.AWSManagedRulesACFPRuleSet_CreationPath, v.CreationPath)
+		case schemas.AWSManagedRulesACFPRuleSet_EnableRegexInPath:
+			return d.ReadBool(schemas.AWSManagedRulesACFPRuleSet_EnableRegexInPath, &v.EnableRegexInPath)
+		case schemas.AWSManagedRulesACFPRuleSet_RegistrationPagePath:
+			v.RegistrationPagePath = new(string)
+			return d.ReadString(schemas.AWSManagedRulesACFPRuleSet_RegistrationPagePath, v.RegistrationPagePath)
+		case schemas.AWSManagedRulesACFPRuleSet_RequestInspection:
+			v.RequestInspection = &RequestInspectionACFP{}
+			return v.RequestInspection.Deserialize(d)
+		case schemas.AWSManagedRulesACFPRuleSet_ResponseInspection:
+			v.ResponseInspection = &ResponseInspection{}
+			return v.ResponseInspection.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Configures the use of the AI security managed rule group,
+// AWSManagedRulesAISecurityRuleSet . This configuration is used in
+// ManagedRuleGroupConfig .
+//
+// The rule group always runs its own inspections. The configuration that you
+// provide here determines whether the rule group also uses Amazon Bedrock
+// Guardrails to inspect web requests, or web requests and responses.
+//
+// Use of this rule group is not supported in Firewall Manager.
+type AWSManagedRulesAISecurityRuleSet struct {
+
+	// Specifies whether and how the rule group uses Amazon Bedrock Guardrails.
+	//
+	// This member is required.
+	BedrockGuardrails *BedrockGuardrails
+
+	noSmithyDocumentSerde
+}
+
+func (v *AWSManagedRulesAISecurityRuleSet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AWSManagedRulesAISecurityRuleSet)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AWSManagedRulesAISecurityRuleSet) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BedrockGuardrails != nil {
+		s.WriteStruct(schemas.AWSManagedRulesAISecurityRuleSet_BedrockGuardrails)
+		v.BedrockGuardrails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AWSManagedRulesAISecurityRuleSet) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AWSManagedRulesAISecurityRuleSet, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AWSManagedRulesAISecurityRuleSet_BedrockGuardrails:
+			v.BedrockGuardrails = &BedrockGuardrails{}
+			return v.BedrockGuardrails.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Configures the use of the anti-DDoS managed rule group,
 // AWSManagedRulesAntiDDoSRuleSet . This configuration is used in
 // ManagedRuleGroupConfig .
@@ -325,6 +981,40 @@ type AWSManagedRulesAntiDDoSRuleSet struct {
 	SensitivityToBlock SensitivityToAct
 
 	noSmithyDocumentSerde
+}
+
+func (v *AWSManagedRulesAntiDDoSRuleSet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AWSManagedRulesAntiDDoSRuleSet)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AWSManagedRulesAntiDDoSRuleSet) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientSideActionConfig != nil {
+		s.WriteStruct(schemas.AWSManagedRulesAntiDDoSRuleSet_ClientSideActionConfig)
+		v.ClientSideActionConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SensitivityToBlock != "" {
+		s.WriteString(schemas.AWSManagedRulesAntiDDoSRuleSet_SensitivityToBlock, string(v.SensitivityToBlock))
+	}
+}
+func (v *AWSManagedRulesAntiDDoSRuleSet) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AWSManagedRulesAntiDDoSRuleSet, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AWSManagedRulesAntiDDoSRuleSet_ClientSideActionConfig:
+			v.ClientSideActionConfig = &ClientSideActionConfig{}
+			return v.ClientSideActionConfig.Deserialize(d)
+		case schemas.AWSManagedRulesAntiDDoSRuleSet_SensitivityToBlock:
+			var ev string
+			if err := d.ReadString(schemas.AWSManagedRulesAntiDDoSRuleSet_SensitivityToBlock, &ev); err != nil {
+				return err
+			}
+			v.SensitivityToBlock = SensitivityToAct(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Details for your use of the account takeover prevention managed rule group,
@@ -374,6 +1064,49 @@ type AWSManagedRulesATPRuleSet struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AWSManagedRulesATPRuleSet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AWSManagedRulesATPRuleSet)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AWSManagedRulesATPRuleSet) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EnableRegexInPath != false {
+		s.WriteBool(schemas.AWSManagedRulesATPRuleSet_EnableRegexInPath, v.EnableRegexInPath)
+	}
+	if v.LoginPath != nil {
+		s.WriteString(schemas.AWSManagedRulesATPRuleSet_LoginPath, *v.LoginPath)
+	}
+	if v.RequestInspection != nil {
+		s.WriteStruct(schemas.AWSManagedRulesATPRuleSet_RequestInspection)
+		v.RequestInspection.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ResponseInspection != nil {
+		s.WriteStruct(schemas.AWSManagedRulesATPRuleSet_ResponseInspection)
+		v.ResponseInspection.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AWSManagedRulesATPRuleSet) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AWSManagedRulesATPRuleSet, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AWSManagedRulesATPRuleSet_EnableRegexInPath:
+			return d.ReadBool(schemas.AWSManagedRulesATPRuleSet_EnableRegexInPath, &v.EnableRegexInPath)
+		case schemas.AWSManagedRulesATPRuleSet_LoginPath:
+			v.LoginPath = new(string)
+			return d.ReadString(schemas.AWSManagedRulesATPRuleSet_LoginPath, v.LoginPath)
+		case schemas.AWSManagedRulesATPRuleSet_RequestInspection:
+			v.RequestInspection = &RequestInspection{}
+			return v.RequestInspection.Deserialize(d)
+		case schemas.AWSManagedRulesATPRuleSet_ResponseInspection:
+			v.ResponseInspection = &ResponseInspection{}
+			return v.ResponseInspection.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Details for your use of the Bot Control managed rule group,
 // AWSManagedRulesBotControlRuleSet . This configuration is used in
 // ManagedRuleGroupConfig .
@@ -414,6 +1147,186 @@ type AWSManagedRulesBotControlRuleSet struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AWSManagedRulesBotControlRuleSet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AWSManagedRulesBotControlRuleSet)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AWSManagedRulesBotControlRuleSet) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EnableMachineLearning != nil {
+		s.WriteBool(schemas.AWSManagedRulesBotControlRuleSet_EnableMachineLearning, *v.EnableMachineLearning)
+	}
+	if v.InspectionLevel != "" {
+		s.WriteString(schemas.AWSManagedRulesBotControlRuleSet_InspectionLevel, string(v.InspectionLevel))
+	}
+}
+func (v *AWSManagedRulesBotControlRuleSet) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AWSManagedRulesBotControlRuleSet, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AWSManagedRulesBotControlRuleSet_EnableMachineLearning:
+			v.EnableMachineLearning = new(bool)
+			return d.ReadBool(schemas.AWSManagedRulesBotControlRuleSet_EnableMachineLearning, v.EnableMachineLearning)
+		case schemas.AWSManagedRulesBotControlRuleSet_InspectionLevel:
+			var ev string
+			if err := d.ReadString(schemas.AWSManagedRulesBotControlRuleSet_InspectionLevel, &ev); err != nil {
+				return err
+			}
+			v.InspectionLevel = InspectionLevel(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Specifies whether the AI security managed rule group,
+// AWSManagedRulesAISecurityRuleSet , uses Amazon Bedrock Guardrails to inspect web
+// requests, or web requests and responses.
+//
+// Specify exactly one of the following settings: Disable , ProtectRequestOnly , or
+// ProtectRequestAndResponse .
+type BedrockGuardrails struct {
+
+	// Turns off the use of Amazon Bedrock Guardrails. The rule group continues to run
+	// its own inspections.
+	//
+	// JSON specification: "Disable": {}
+	Disable *DisableBedrockGuardrails
+
+	// Uses Amazon Bedrock Guardrails to inspect web requests and the responses to
+	// them.
+	ProtectRequestAndResponse *BedrockGuardrailsRequestAndResponse
+
+	// Uses Amazon Bedrock Guardrails to inspect web requests.
+	ProtectRequestOnly *BedrockGuardrailsRequestOnly
+
+	noSmithyDocumentSerde
+}
+
+func (v *BedrockGuardrails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BedrockGuardrails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BedrockGuardrails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Disable != nil {
+		s.WriteStruct(schemas.BedrockGuardrails_Disable)
+		v.Disable.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProtectRequestAndResponse != nil {
+		s.WriteStruct(schemas.BedrockGuardrails_ProtectRequestAndResponse)
+		v.ProtectRequestAndResponse.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProtectRequestOnly != nil {
+		s.WriteStruct(schemas.BedrockGuardrails_ProtectRequestOnly)
+		v.ProtectRequestOnly.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *BedrockGuardrails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BedrockGuardrails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BedrockGuardrails_Disable:
+			v.Disable = &DisableBedrockGuardrails{}
+			return v.Disable.Deserialize(d)
+		case schemas.BedrockGuardrails_ProtectRequestAndResponse:
+			v.ProtectRequestAndResponse = &BedrockGuardrailsRequestAndResponse{}
+			return v.ProtectRequestAndResponse.Deserialize(d)
+		case schemas.BedrockGuardrails_ProtectRequestOnly:
+			v.ProtectRequestOnly = &BedrockGuardrailsRequestOnly{}
+			return v.ProtectRequestOnly.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Configures the AI security managed rule group to use Amazon Bedrock Guardrails
+// to inspect web requests and the responses to them.
+//
+// This is used in the BedrockGuardrails setting of
+// AWSManagedRulesAISecurityRuleSet .
+type BedrockGuardrailsRequestAndResponse struct {
+
+	// The Amazon Resource Name (ARN) of the IAM role that WAF uses to call Amazon
+	// Bedrock Guardrails for the rule group. The role must be in the same Amazon Web
+	// Services account as the web ACL.
+	//
+	// To specify the role, you must have permission to call iam:PassRole on it, to
+	// pass it to the WAF service principal wafv2.amazonaws.com .
+	//
+	// This member is required.
+	RoleArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *BedrockGuardrailsRequestAndResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BedrockGuardrailsRequestAndResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BedrockGuardrailsRequestAndResponse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RoleArn != nil {
+		s.WriteString(schemas.BedrockGuardrailsRequestAndResponse_RoleArn, *v.RoleArn)
+	}
+}
+func (v *BedrockGuardrailsRequestAndResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BedrockGuardrailsRequestAndResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BedrockGuardrailsRequestAndResponse_RoleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.BedrockGuardrailsRequestAndResponse_RoleArn, v.RoleArn)
+		}
+		return nil
+	})
+}
+
+// Configures the AI security managed rule group to use Amazon Bedrock Guardrails
+// to inspect web requests.
+//
+// This is used in the BedrockGuardrails setting of
+// AWSManagedRulesAISecurityRuleSet .
+type BedrockGuardrailsRequestOnly struct {
+
+	// The Amazon Resource Name (ARN) of the IAM role that WAF uses to call Amazon
+	// Bedrock Guardrails for the rule group. The role must be in the same Amazon Web
+	// Services account as the web ACL.
+	//
+	// To specify the role, you must have permission to call iam:PassRole on it, to
+	// pass it to the WAF service principal wafv2.amazonaws.com .
+	//
+	// This member is required.
+	RoleArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *BedrockGuardrailsRequestOnly) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BedrockGuardrailsRequestOnly)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BedrockGuardrailsRequestOnly) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RoleArn != nil {
+		s.WriteString(schemas.BedrockGuardrailsRequestOnly_RoleArn, *v.RoleArn)
+	}
+}
+func (v *BedrockGuardrailsRequestOnly) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BedrockGuardrailsRequestOnly, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BedrockGuardrailsRequestOnly_RoleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.BedrockGuardrailsRequestOnly_RoleArn, v.RoleArn)
+		}
+		return nil
+	})
+}
+
 // Specifies that WAF should block the request and optionally defines additional
 // custom handling for the response to the web request.
 //
@@ -432,6 +1345,30 @@ type BlockAction struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BlockAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BlockAction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BlockAction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomResponse != nil {
+		s.WriteStruct(schemas.BlockAction_CustomResponse)
+		v.CustomResponse.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *BlockAction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BlockAction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BlockAction_CustomResponse:
+			v.CustomResponse = &CustomResponse{}
+			return v.CustomResponse.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Inspect the body of the web request. The body immediately follows the request
 // headers.
 //
@@ -446,13 +1383,15 @@ type Body struct {
 	// larger than the limit, the underlying host service only forwards the contents
 	// that are within the limit to WAF for inspection.
 	//
-	//   - For Application Load Balancer and AppSync, the limit is fixed at 8 KB
-	//   (8,192 bytes).
+	//   - For AppSync, the limit is fixed at 8 KB (8,192 bytes).
 	//
-	//   - For CloudFront, API Gateway, Amazon Cognito, App Runner, and Verified
-	//   Access, the default limit is 16 KB (16,384 bytes), and you can increase the
-	//   limit for each resource type in the web ACL AssociationConfig , for additional
-	//   processing fees.
+	//   - For Application Load Balancer, the default limit is 8 KB (8,192 bytes), and
+	//   you can change the limit in the web ACL AssociationConfig .
+	//
+	//   - For CloudFront, API Gateway, Amazon Cognito, App Runner, Verified Access,
+	//   and Elastic Load Balancing for Envoy, the default limit is 16 KB (16,384 bytes),
+	//   and you can increase the limit for each resource type in the web ACL
+	//   AssociationConfig , for additional processing fees.
 	//
 	//   - For Amplify, use the CloudFront limit.
 	//
@@ -476,6 +1415,32 @@ type Body struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Body) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Body)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Body) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OversizeHandling != "" {
+		s.WriteString(schemas.Body_OversizeHandling, string(v.OversizeHandling))
+	}
+}
+func (v *Body) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Body, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Body_OversizeHandling:
+			var ev string
+			if err := d.ReadString(schemas.Body_OversizeHandling, &ev); err != nil {
+				return err
+			}
+			v.OversizeHandling = OversizeHandling(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Statistics about a specific bot's traffic to a path, including the bot name,
 // request count, and percentage of traffic.
 type BotStatistics struct {
@@ -497,6 +1462,34 @@ type BotStatistics struct {
 	RequestCount int64
 
 	noSmithyDocumentSerde
+}
+
+func (v *BotStatistics) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BotStatistics)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BotStatistics) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BotName != nil {
+		s.WriteString(schemas.BotStatistics_BotName, *v.BotName)
+	}
+	s.WriteFloat64(schemas.BotStatistics_Percentage, v.Percentage)
+	s.WriteInt64(schemas.BotStatistics_RequestCount, v.RequestCount)
+}
+func (v *BotStatistics) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BotStatistics, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BotStatistics_BotName:
+			v.BotName = new(string)
+			return d.ReadString(schemas.BotStatistics_BotName, v.BotName)
+		case schemas.BotStatistics_Percentage:
+			return d.ReadFloat64(schemas.BotStatistics_Percentage, &v.Percentage)
+		case schemas.BotStatistics_RequestCount:
+			return d.ReadInt64(schemas.BotStatistics_RequestCount, &v.RequestCount)
+		}
+		return nil
+	})
 }
 
 // A rule statement that defines a string match search for WAF to apply to web
@@ -566,12 +1559,14 @@ type ByteMatchStatement struct {
 	//   - UriPath : The value that you want WAF to search for in the URI path, for
 	//   example, /images/daily-ad.jpg .
 	//
-	//   - JA3Fingerprint : Available for use with Amazon CloudFront distributions and
-	//   Application Load Balancers. Match against the request's JA3 fingerprint. The JA3
-	//   fingerprint is a 32-character hash derived from the TLS Client Hello of an
-	//   incoming request. This fingerprint serves as a unique identifier for the
-	//   client's TLS configuration. You can use this choice only with a string match
-	//   ByteMatchStatement with the PositionalConstraint set to EXACTLY .
+	//   - JA3Fingerprint : Available for use with Amazon CloudFront distributions,
+	//   Application Load Balancers, and Elastic Load Balancing for Envoy proxies. Match
+	//   against the request's JA3 fingerprint. The JA3 fingerprint is a 32-character
+	//   hash derived from the TLS Client Hello of an incoming request. This fingerprint
+	//   serves as a unique identifier for the client's TLS configuration. You can use
+	//   this choice with a ByteMatchStatement , RegexMatchStatement ,
+	//   RegexPatternSetReferenceStatement , or SizeConstraintStatement . You can't use
+	//   it with SqliMatchStatement or XssMatchStatement .
 	//
 	// You can obtain the JA3 fingerprint for client requests from the web ACL logs.
 	//   If WAF is able to calculate the fingerprint, it includes it in the logs. For
@@ -616,7 +1611,63 @@ type ByteMatchStatement struct {
 	// This member is required.
 	TextTransformations []TextTransformation
 
+	// Pre-parse text transformations normalize the raw query string before WAF parses
+	// it into individual query arguments. They are applied before the standard text
+	// transformations. Pre-parse text transformations are only supported when
+	// FieldToMatch is SingleQueryArgument or AllQueryArguments . You can specify up to
+	// 10 pre-parse text transformations per rule statement.
+	PreParseTextTransformations []PreParseTextTransformation
+
 	noSmithyDocumentSerde
+}
+
+func (v *ByteMatchStatement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ByteMatchStatement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ByteMatchStatement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FieldToMatch != nil {
+		s.WriteStruct(schemas.ByteMatchStatement_FieldToMatch)
+		v.FieldToMatch.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PositionalConstraint != "" {
+		s.WriteString(schemas.ByteMatchStatement_PositionalConstraint, string(v.PositionalConstraint))
+	}
+	if v.PreParseTextTransformations != nil {
+		serializePreParseTextTransformations(s, schemas.ByteMatchStatement_PreParseTextTransformations, v.PreParseTextTransformations)
+	}
+	if v.SearchString != nil {
+		s.WriteBlob(schemas.ByteMatchStatement_SearchString, v.SearchString)
+	}
+	if v.TextTransformations != nil {
+		serializeTextTransformations(s, schemas.ByteMatchStatement_TextTransformations, v.TextTransformations)
+	}
+}
+func (v *ByteMatchStatement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ByteMatchStatement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ByteMatchStatement_FieldToMatch:
+			v.FieldToMatch = &FieldToMatch{}
+			return v.FieldToMatch.Deserialize(d)
+		case schemas.ByteMatchStatement_PositionalConstraint:
+			var ev string
+			if err := d.ReadString(schemas.ByteMatchStatement_PositionalConstraint, &ev); err != nil {
+				return err
+			}
+			v.PositionalConstraint = PositionalConstraint(ev)
+			return nil
+		case schemas.ByteMatchStatement_PreParseTextTransformations:
+			return deserializePreParseTextTransformations(d, schemas.ByteMatchStatement_PreParseTextTransformations, &v.PreParseTextTransformations)
+		case schemas.ByteMatchStatement_SearchString:
+			return d.ReadBlob(schemas.ByteMatchStatement_SearchString, &v.SearchString)
+		case schemas.ByteMatchStatement_TextTransformations:
+			return deserializeTextTransformations(d, schemas.ByteMatchStatement_TextTransformations, &v.TextTransformations)
+		}
+		return nil
+	})
 }
 
 // Specifies that WAF should run a CAPTCHA check against the request:
@@ -660,6 +1711,30 @@ type CaptchaAction struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CaptchaAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CaptchaAction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CaptchaAction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomRequestHandling != nil {
+		s.WriteStruct(schemas.CaptchaAction_CustomRequestHandling)
+		v.CustomRequestHandling.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CaptchaAction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CaptchaAction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CaptchaAction_CustomRequestHandling:
+			v.CustomRequestHandling = &CustomRequestHandling{}
+			return v.CustomRequestHandling.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Specifies how WAF should handle CAPTCHA evaluations. This is available at the
 // web ACL level and in each rule.
 type CaptchaConfig struct {
@@ -669,6 +1744,30 @@ type CaptchaConfig struct {
 	ImmunityTimeProperty *ImmunityTimeProperty
 
 	noSmithyDocumentSerde
+}
+
+func (v *CaptchaConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CaptchaConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CaptchaConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ImmunityTimeProperty != nil {
+		s.WriteStruct(schemas.CaptchaConfig_ImmunityTimeProperty)
+		v.ImmunityTimeProperty.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CaptchaConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CaptchaConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CaptchaConfig_ImmunityTimeProperty:
+			v.ImmunityTimeProperty = &ImmunityTimeProperty{}
+			return v.ImmunityTimeProperty.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // The result from the inspection of the web request for a valid CAPTCHA token.
@@ -686,6 +1785,44 @@ type CaptchaResponse struct {
 	SolveTimestamp *int64
 
 	noSmithyDocumentSerde
+}
+
+func (v *CaptchaResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CaptchaResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CaptchaResponse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FailureReason != "" {
+		s.WriteString(schemas.CaptchaResponse_FailureReason, string(v.FailureReason))
+	}
+	if v.ResponseCode != nil {
+		s.WriteInt32(schemas.CaptchaResponse_ResponseCode, *v.ResponseCode)
+	}
+	if v.SolveTimestamp != nil {
+		s.WriteInt64(schemas.CaptchaResponse_SolveTimestamp, *v.SolveTimestamp)
+	}
+}
+func (v *CaptchaResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CaptchaResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CaptchaResponse_FailureReason:
+			var ev string
+			if err := d.ReadString(schemas.CaptchaResponse_FailureReason, &ev); err != nil {
+				return err
+			}
+			v.FailureReason = FailureReason(ev)
+			return nil
+		case schemas.CaptchaResponse_ResponseCode:
+			v.ResponseCode = new(int32)
+			return d.ReadInt32(schemas.CaptchaResponse_ResponseCode, v.ResponseCode)
+		case schemas.CaptchaResponse_SolveTimestamp:
+			v.SolveTimestamp = new(int64)
+			return d.ReadInt64(schemas.CaptchaResponse_SolveTimestamp, v.SolveTimestamp)
+		}
+		return nil
+	})
 }
 
 // Specifies that WAF should run a Challenge check against the request to verify
@@ -745,6 +1882,30 @@ type ChallengeAction struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ChallengeAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChallengeAction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChallengeAction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomRequestHandling != nil {
+		s.WriteStruct(schemas.ChallengeAction_CustomRequestHandling)
+		v.CustomRequestHandling.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ChallengeAction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChallengeAction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChallengeAction_CustomRequestHandling:
+			v.CustomRequestHandling = &CustomRequestHandling{}
+			return v.CustomRequestHandling.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Specifies how WAF should handle Challenge evaluations. This is available at the
 // web ACL level and in each rule.
 type ChallengeConfig struct {
@@ -754,6 +1915,59 @@ type ChallengeConfig struct {
 	ImmunityTimeProperty *ImmunityTimeProperty
 
 	noSmithyDocumentSerde
+}
+
+func (v *ChallengeConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChallengeConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChallengeConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ImmunityTimeProperty != nil {
+		s.WriteStruct(schemas.ChallengeConfig_ImmunityTimeProperty)
+		v.ImmunityTimeProperty.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ChallengeConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChallengeConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChallengeConfig_ImmunityTimeProperty:
+			v.ImmunityTimeProperty = &ImmunityTimeProperty{}
+			return v.ImmunityTimeProperty.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Specifies whether the associated CloudFront distribution inserts the WAF
+// challenge JavaScript SDK into the HTML responses that it returns. The structure
+// is empty: including it turns insertion on, and removing it turns insertion off.
+//
+// This is used in the ChallengeJavascriptSdkInjection map of the AssociationConfig
+// of the web ACL. The map key identifies the resource type and must be CLOUDFRONT
+// .
+//
+// JSON specification: "CLOUDFRONT": {}
+type ChallengeJavascriptSdkInjectionConfig struct {
+	noSmithyDocumentSerde
+}
+
+func (v *ChallengeJavascriptSdkInjectionConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChallengeJavascriptSdkInjectionConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChallengeJavascriptSdkInjectionConfig) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *ChallengeJavascriptSdkInjectionConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChallengeJavascriptSdkInjectionConfig, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
 }
 
 // The result from the inspection of the web request for a valid challenge token.
@@ -773,6 +1987,44 @@ type ChallengeResponse struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ChallengeResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChallengeResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChallengeResponse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FailureReason != "" {
+		s.WriteString(schemas.ChallengeResponse_FailureReason, string(v.FailureReason))
+	}
+	if v.ResponseCode != nil {
+		s.WriteInt32(schemas.ChallengeResponse_ResponseCode, *v.ResponseCode)
+	}
+	if v.SolveTimestamp != nil {
+		s.WriteInt64(schemas.ChallengeResponse_SolveTimestamp, *v.SolveTimestamp)
+	}
+}
+func (v *ChallengeResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChallengeResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChallengeResponse_FailureReason:
+			var ev string
+			if err := d.ReadString(schemas.ChallengeResponse_FailureReason, &ev); err != nil {
+				return err
+			}
+			v.FailureReason = FailureReason(ev)
+			return nil
+		case schemas.ChallengeResponse_ResponseCode:
+			v.ResponseCode = new(int32)
+			return d.ReadInt32(schemas.ChallengeResponse_ResponseCode, v.ResponseCode)
+		case schemas.ChallengeResponse_SolveTimestamp:
+			v.SolveTimestamp = new(int64)
+			return d.ReadInt64(schemas.ChallengeResponse_SolveTimestamp, v.SolveTimestamp)
+		}
+		return nil
+	})
+}
+
 // This is part of the AWSManagedRulesAntiDDoSRuleSet ClientSideActionConfig
 // configuration in ManagedRuleGroupConfig .
 type ClientSideAction struct {
@@ -784,8 +2036,8 @@ type ClientSideAction struct {
 	//   - If usage is enabled:
 	//
 	//   - The managed rule group adds the label
-	//   awswaf:managed:aws:anti-ddos:challengeable-request to any web request whose
-	//   URL does NOT match the regular expressions provided in the ClientSideAction
+	//   awswaf:managed:aws:anti-ddos:challengeable-request to any web request that
+	//   does not match the regular expressions provided in the ClientSideAction
 	//   setting ExemptUriRegularExpressions .
 	//
 	//   - The two rules are evaluated against web requests for protected resources
@@ -814,18 +2066,26 @@ type ClientSideAction struct {
 	// This member is required.
 	UsageOfAction UsageOfAction
 
-	// The regular expression to match against the web request URI, used to identify
-	// requests that can't handle a silent browser challenge. When the ClientSideAction
-	// setting UsageOfAction is enabled, the managed rule group uses this setting to
-	// determine which requests to label with
-	// awswaf:managed:aws:anti-ddos:challengeable-request . If UsageOfAction is
+	// The regular expression to match against the request's host followed by its
+	// normalized URI path, used to identify requests that can't handle a silent
+	// browser challenge. When the ClientSideAction setting UsageOfAction is enabled,
+	// the managed rule group uses this setting to determine which requests to label
+	// with awswaf:managed:aws:anti-ddos:challengeable-request . If UsageOfAction is
 	// disabled, this setting has no effect and the managed rule group doesn't add the
 	// label to any requests.
 	//
+	// WAF matches against the host immediately followed by the normalized URI path
+	// and doesn't include the scheme, the query string, or the fragment. For example,
+	// www.example.com/api/orders . Because the match begins with the host, a pattern
+	// anchored to the start of the path, such as ^/api/ , never matches. WAF
+	// normalizes the path first, removing empty segments (including a trailing slash)
+	// and single-dot ( . ) segments and resolving double-dot ( .. ) segments, so /api/
+	// is evaluated as /api . Only GET requests are challengeable.
+	//
 	// The anti-DDoS managed rule group doesn't evaluate the rules
-	// ChallengeDDoSRequests or ChallengeAllDuringEvent for web requests whose URIs
-	// match this regex. This is true regardless of whether you override the rule
-	// action for either of the rules in your web ACL configuration.
+	// ChallengeDDoSRequests or ChallengeAllDuringEvent for web requests that match
+	// this regex. This is true regardless of whether you override the rule action for
+	// either of the rules in your web ACL configuration.
 	//
 	// Amazon Web Services recommends using a regular expression.
 	//
@@ -835,7 +2095,7 @@ type ClientSideAction struct {
 	// Amazon Web Services recommends starting with the following setting. Review and
 	// update it for your application's needs:
 	//
-	//     \/api\/|\.(acc|avi|css|gif|jpe?g|js|mp[34]|ogg|otf|pdf|png|tiff?|ttf|webm|webp|woff2?)$
+	//     \/api(\/|$)|\.(acc|avi|css|gif|jpe?g|js|mp[34]|ogg|otf|pdf|png|tiff?|ttf|webm|webp|woff2?)$
 	ExemptUriRegularExpressions []Regex
 
 	// The sensitivity that the rule group rule ChallengeDDoSRequests uses when
@@ -861,6 +2121,47 @@ type ClientSideAction struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ClientSideAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClientSideAction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClientSideAction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExemptUriRegularExpressions != nil {
+		serializeRegularExpressionList(s, schemas.ClientSideAction_ExemptUriRegularExpressions, v.ExemptUriRegularExpressions)
+	}
+	if v.Sensitivity != "" {
+		s.WriteString(schemas.ClientSideAction_Sensitivity, string(v.Sensitivity))
+	}
+	if v.UsageOfAction != "" {
+		s.WriteString(schemas.ClientSideAction_UsageOfAction, string(v.UsageOfAction))
+	}
+}
+func (v *ClientSideAction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClientSideAction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClientSideAction_ExemptUriRegularExpressions:
+			return deserializeRegularExpressionList(d, schemas.ClientSideAction_ExemptUriRegularExpressions, &v.ExemptUriRegularExpressions)
+		case schemas.ClientSideAction_Sensitivity:
+			var ev string
+			if err := d.ReadString(schemas.ClientSideAction_Sensitivity, &ev); err != nil {
+				return err
+			}
+			v.Sensitivity = SensitivityToAct(ev)
+			return nil
+		case schemas.ClientSideAction_UsageOfAction:
+			var ev string
+			if err := d.ReadString(schemas.ClientSideAction_UsageOfAction, &ev); err != nil {
+				return err
+			}
+			v.UsageOfAction = UsageOfAction(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // This is part of the configuration for the managed rules
 // AWSManagedRulesAntiDDoSRuleSet in ManagedRuleGroupConfig .
 type ClientSideActionConfig struct {
@@ -880,6 +2181,30 @@ type ClientSideActionConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ClientSideActionConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClientSideActionConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClientSideActionConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Challenge != nil {
+		s.WriteStruct(schemas.ClientSideActionConfig_Challenge)
+		v.Challenge.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ClientSideActionConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClientSideActionConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClientSideActionConfig_Challenge:
+			v.Challenge = &ClientSideAction{}
+			return v.Challenge.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A single match condition for a Filter.
 type Condition struct {
 
@@ -894,6 +2219,211 @@ type Condition struct {
 	LabelNameCondition *LabelNameCondition
 
 	noSmithyDocumentSerde
+}
+
+func (v *Condition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Condition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Condition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActionCondition != nil {
+		s.WriteStruct(schemas.Condition_ActionCondition)
+		v.ActionCondition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LabelNameCondition != nil {
+		s.WriteStruct(schemas.Condition_LabelNameCondition)
+		v.LabelNameCondition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *Condition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Condition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Condition_ActionCondition:
+			v.ActionCondition = &ActionCondition{}
+			return v.ActionCondition.Deserialize(d)
+		case schemas.Condition_LabelNameCondition:
+			v.LabelNameCondition = &LabelNameCondition{}
+			return v.LabelNameCondition.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A per-network configuration for a connected account, specifying the blockchain
+// network and the price per request. Unlike PaymentNetwork , you do not provide a
+// wallet address; the receiving address is managed for the connected account.
+type ConnectedAccountChainConfig struct {
+
+	// The blockchain network for receiving payments through the connected account.
+	// Test networks are not supported for connected accounts.
+	//
+	// Valid values:
+	//
+	//   - BASE - Base mainnet.
+	//
+	//   - SOLANA - Solana mainnet.
+	//
+	// This member is required.
+	Chain ConnectedAccountChain
+
+	// The price configuration for this network. Currently supports a single price
+	// entry in USDC.
+	//
+	// This member is required.
+	Prices []ConnectedAccountPrice
+
+	noSmithyDocumentSerde
+}
+
+func (v *ConnectedAccountChainConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectedAccountChainConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectedAccountChainConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Chain != "" {
+		s.WriteString(schemas.ConnectedAccountChainConfig_Chain, string(v.Chain))
+	}
+	if v.Prices != nil {
+		serializeConnectedAccountPrices(s, schemas.ConnectedAccountChainConfig_Prices, v.Prices)
+	}
+}
+func (v *ConnectedAccountChainConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectedAccountChainConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectedAccountChainConfig_Chain:
+			var ev string
+			if err := d.ReadString(schemas.ConnectedAccountChainConfig_Chain, &ev); err != nil {
+				return err
+			}
+			v.Chain = ConnectedAccountChain(ev)
+			return nil
+		case schemas.ConnectedAccountChainConfig_Prices:
+			return deserializeConnectedAccountPrices(d, schemas.ConnectedAccountChainConfig_Prices, &v.Prices)
+		}
+		return nil
+	})
+}
+
+// A connected account configuration for AI bot monetization. Specifies the
+// connected account that payments settle to and the per-network pricing.
+// Settlement through a connected account is an alternative to the self-managed
+// wallets in CryptoConfig ; wallet addresses are managed for the connected account
+// rather than configured by you. If the referenced connected account is not active
+// or not enabled for crypto settlement, the CreateWebACL , UpdateWebACL ,
+// CreateRuleGroup , or UpdateRuleGroup request that includes it is rejected.
+// Specifically, a request that references the account is rejected with
+// WAFInvalidOperationException if the account or its crypto settlement capability
+// isn't active, WAFNonexistentItemException if the ARN no longer exists,
+// AccessDeniedException if you don't have payments:GetConnectedAccount , or
+// WAFInvalidParameterException if the ARN is invalid or the partition is
+// unsupported. Connected accounts are available only in the commercial Amazon Web
+// Services partition.
+type ConnectedAccountConfig struct {
+
+	// The Amazon Resource Name (ARN) of the connected account that payments settle
+	// to. You obtain this ARN from Payment preferences > Connected accounts in the
+	// Amazon Web Services Billing and Cost Management console. For more information,
+	// see [Managing connected accounts]. The connected account must be active and enabled for crypto settlement;
+	// otherwise the request is rejected. To use a connected account, you must have the
+	// payments:GetConnectedAccount permission on this ARN.
+	//
+	// [Managing connected accounts]: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-connected-accounts.html
+	//
+	// This member is required.
+	ConnectedAccountArn *string
+
+	// The per-network configurations for the connected account. You can specify 1 to
+	// 2 networks. Each entry specifies a blockchain network and the price for each
+	// request.
+	//
+	// This member is required.
+	PaymentNetworks []ConnectedAccountChainConfig
+
+	noSmithyDocumentSerde
+}
+
+func (v *ConnectedAccountConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectedAccountConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectedAccountConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectedAccountArn != nil {
+		s.WriteString(schemas.ConnectedAccountConfig_ConnectedAccountArn, *v.ConnectedAccountArn)
+	}
+	if v.PaymentNetworks != nil {
+		serializeConnectedAccountPaymentNetworks(s, schemas.ConnectedAccountConfig_PaymentNetworks, v.PaymentNetworks)
+	}
+}
+func (v *ConnectedAccountConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectedAccountConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectedAccountConfig_ConnectedAccountArn:
+			v.ConnectedAccountArn = new(string)
+			return d.ReadString(schemas.ConnectedAccountConfig_ConnectedAccountArn, v.ConnectedAccountArn)
+		case schemas.ConnectedAccountConfig_PaymentNetworks:
+			return deserializeConnectedAccountPaymentNetworks(d, schemas.ConnectedAccountConfig_PaymentNetworks, &v.PaymentNetworks)
+		}
+		return nil
+	})
+}
+
+// The price per request for a connected account payment network, specifying the
+// amount and cryptocurrency.
+type ConnectedAccountPrice struct {
+
+	// The price per request as a decimal string in the specified currency. Valid
+	// values range from 0.01 to 999999.99 USDC, with up to two decimal places.
+	// Sub-cent amounts are not supported.
+	//
+	// This member is required.
+	Amount *string
+
+	// The cryptocurrency for payment. Currently only USDC is supported.
+	//
+	// This member is required.
+	Currency CryptoCurrency
+
+	noSmithyDocumentSerde
+}
+
+func (v *ConnectedAccountPrice) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectedAccountPrice)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectedAccountPrice) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Amount != nil {
+		s.WriteString(schemas.ConnectedAccountPrice_Amount, *v.Amount)
+	}
+	if v.Currency != "" {
+		s.WriteString(schemas.ConnectedAccountPrice_Currency, string(v.Currency))
+	}
+}
+func (v *ConnectedAccountPrice) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectedAccountPrice, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectedAccountPrice_Amount:
+			v.Amount = new(string)
+			return d.ReadString(schemas.ConnectedAccountPrice_Amount, v.Amount)
+		case schemas.ConnectedAccountPrice_Currency:
+			var ev string
+			if err := d.ReadString(schemas.ConnectedAccountPrice_Currency, &ev); err != nil {
+				return err
+			}
+			v.Currency = CryptoCurrency(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // The filter to use to identify the subset of cookies to inspect in a web
@@ -918,6 +2448,40 @@ type CookieMatchPattern struct {
 	IncludedCookies []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CookieMatchPattern) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CookieMatchPattern)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CookieMatchPattern) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.All != nil {
+		s.WriteStruct(schemas.CookieMatchPattern_All)
+		v.All.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ExcludedCookies != nil {
+		serializeCookieNames(s, schemas.CookieMatchPattern_ExcludedCookies, v.ExcludedCookies)
+	}
+	if v.IncludedCookies != nil {
+		serializeCookieNames(s, schemas.CookieMatchPattern_IncludedCookies, v.IncludedCookies)
+	}
+}
+func (v *CookieMatchPattern) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CookieMatchPattern, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CookieMatchPattern_All:
+			v.All = &All{}
+			return v.All.Deserialize(d)
+		case schemas.CookieMatchPattern_ExcludedCookies:
+			return deserializeCookieNames(d, schemas.CookieMatchPattern_ExcludedCookies, &v.ExcludedCookies)
+		case schemas.CookieMatchPattern_IncludedCookies:
+			return deserializeCookieNames(d, schemas.CookieMatchPattern_IncludedCookies, &v.IncludedCookies)
+		}
+		return nil
+	})
 }
 
 // Inspect the cookies in the web request. You can specify the parts of the
@@ -977,6 +2541,50 @@ type Cookies struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Cookies) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Cookies)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Cookies) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MatchPattern != nil {
+		s.WriteStruct(schemas.Cookies_MatchPattern)
+		v.MatchPattern.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MatchScope != "" {
+		s.WriteString(schemas.Cookies_MatchScope, string(v.MatchScope))
+	}
+	if v.OversizeHandling != "" {
+		s.WriteString(schemas.Cookies_OversizeHandling, string(v.OversizeHandling))
+	}
+}
+func (v *Cookies) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Cookies, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Cookies_MatchPattern:
+			v.MatchPattern = &CookieMatchPattern{}
+			return v.MatchPattern.Deserialize(d)
+		case schemas.Cookies_MatchScope:
+			var ev string
+			if err := d.ReadString(schemas.Cookies_MatchScope, &ev); err != nil {
+				return err
+			}
+			v.MatchScope = MapMatchScope(ev)
+			return nil
+		case schemas.Cookies_OversizeHandling:
+			var ev string
+			if err := d.ReadString(schemas.Cookies_OversizeHandling, &ev); err != nil {
+				return err
+			}
+			v.OversizeHandling = OversizeHandling(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Specifies that WAF should count the request. Optionally defines additional
 // custom handling for the request.
 //
@@ -993,6 +2601,66 @@ type CountAction struct {
 	CustomRequestHandling *CustomRequestHandling
 
 	noSmithyDocumentSerde
+}
+
+func (v *CountAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CountAction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CountAction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomRequestHandling != nil {
+		s.WriteStruct(schemas.CountAction_CustomRequestHandling)
+		v.CustomRequestHandling.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CountAction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CountAction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CountAction_CustomRequestHandling:
+			v.CustomRequestHandling = &CustomRequestHandling{}
+			return v.CustomRequestHandling.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The cryptocurrency payment configuration for AI bot monetization. Contains the
+// list of blockchain payment networks where you receive payments.
+type CryptoConfig struct {
+
+	// The blockchain payment networks configured to receive payments. You can specify
+	// 1 to 2 networks. All networks must be in the same environment-either all
+	// production networks (Base, Solana) or all test networks (Base Sepolia, Solana
+	// Devnet).
+	//
+	// This member is required.
+	PaymentNetworks []PaymentNetwork
+
+	noSmithyDocumentSerde
+}
+
+func (v *CryptoConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CryptoConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CryptoConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PaymentNetworks != nil {
+		serializePaymentNetworks(s, schemas.CryptoConfig_PaymentNetworks, v.PaymentNetworks)
+	}
+}
+func (v *CryptoConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CryptoConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CryptoConfig_PaymentNetworks:
+			return deserializePaymentNetworks(d, schemas.CryptoConfig_PaymentNetworks, &v.PaymentNetworks)
+		}
+		return nil
+	})
 }
 
 // A custom header for custom request and response handling. This is used in CustomResponse and CustomRequestHandling.
@@ -1014,6 +2682,34 @@ type CustomHTTPHeader struct {
 	Value *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CustomHTTPHeader) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CustomHTTPHeader)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CustomHTTPHeader) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.CustomHTTPHeader_Name, *v.Name)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.CustomHTTPHeader_Value, *v.Value)
+	}
+}
+func (v *CustomHTTPHeader) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CustomHTTPHeader, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CustomHTTPHeader_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CustomHTTPHeader_Name, v.Name)
+		case schemas.CustomHTTPHeader_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.CustomHTTPHeader_Value, v.Value)
+		}
+		return nil
+	})
 }
 
 // Custom request handling behavior that inserts custom headers into a web
@@ -1039,6 +2735,27 @@ type CustomRequestHandling struct {
 	InsertHeaders []CustomHTTPHeader
 
 	noSmithyDocumentSerde
+}
+
+func (v *CustomRequestHandling) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CustomRequestHandling)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CustomRequestHandling) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InsertHeaders != nil {
+		serializeCustomHTTPHeaders(s, schemas.CustomRequestHandling_InsertHeaders, v.InsertHeaders)
+	}
+}
+func (v *CustomRequestHandling) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CustomRequestHandling, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CustomRequestHandling_InsertHeaders:
+			return deserializeCustomHTTPHeaders(d, schemas.CustomRequestHandling_InsertHeaders, &v.InsertHeaders)
+		}
+		return nil
+	})
 }
 
 // A custom response to send to the client. You can define a custom response for
@@ -1080,6 +2797,39 @@ type CustomResponse struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CustomResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CustomResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CustomResponse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomResponseBodyKey != nil {
+		s.WriteString(schemas.CustomResponse_CustomResponseBodyKey, *v.CustomResponseBodyKey)
+	}
+	if v.ResponseCode != nil {
+		s.WriteInt32(schemas.CustomResponse_ResponseCode, *v.ResponseCode)
+	}
+	if v.ResponseHeaders != nil {
+		serializeCustomHTTPHeaders(s, schemas.CustomResponse_ResponseHeaders, v.ResponseHeaders)
+	}
+}
+func (v *CustomResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CustomResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CustomResponse_CustomResponseBodyKey:
+			v.CustomResponseBodyKey = new(string)
+			return d.ReadString(schemas.CustomResponse_CustomResponseBodyKey, v.CustomResponseBodyKey)
+		case schemas.CustomResponse_ResponseCode:
+			v.ResponseCode = new(int32)
+			return d.ReadInt32(schemas.CustomResponse_ResponseCode, v.ResponseCode)
+		case schemas.CustomResponse_ResponseHeaders:
+			return deserializeCustomHTTPHeaders(d, schemas.CustomResponse_ResponseHeaders, &v.ResponseHeaders)
+		}
+		return nil
+	})
+}
+
 // The response body to use in a custom response to a web request. This is
 // referenced by key from CustomResponseCustomResponseBodyKey .
 type CustomResponseBody struct {
@@ -1103,6 +2853,122 @@ type CustomResponseBody struct {
 	ContentType ResponseContentType
 
 	noSmithyDocumentSerde
+}
+
+func (v *CustomResponseBody) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CustomResponseBody)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CustomResponseBody) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Content != nil {
+		s.WriteString(schemas.CustomResponseBody_Content, *v.Content)
+	}
+	if v.ContentType != "" {
+		s.WriteString(schemas.CustomResponseBody_ContentType, string(v.ContentType))
+	}
+}
+func (v *CustomResponseBody) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CustomResponseBody, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CustomResponseBody_Content:
+			v.Content = new(string)
+			return d.ReadString(schemas.CustomResponseBody_Content, v.Content)
+		case schemas.CustomResponseBody_ContentType:
+			var ev string
+			if err := d.ReadString(schemas.CustomResponseBody_ContentType, &ev); err != nil {
+				return err
+			}
+			v.ContentType = ResponseContentType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A single data point in a revenue time series, representing aggregated
+// monetization metrics for a specific time interval.
+type DataPointEntry struct {
+
+	// The bot category for this data point, when grouped by category.
+	Category *string
+
+	// The timestamp for this data point.
+	Date *time.Time
+
+	// The group-by dimension value for this data point.
+	GroupByValue *string
+
+	// The intent classification for this data point, when grouped by intent.
+	Intent *string
+
+	// The number of HTTP 402 Payment Required responses served during this interval.
+	MonetizeServedCount int64
+
+	// The number of successfully settled payments during this interval.
+	SettledCount int64
+
+	// The total revenue amount during this interval in the specified currency.
+	TotalAmount *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DataPointEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataPointEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataPointEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Category != nil {
+		s.WriteString(schemas.DataPointEntry_Category, *v.Category)
+	}
+	if v.Date != nil {
+		s.WriteTime(schemas.DataPointEntry_Date, *v.Date)
+	}
+	if v.GroupByValue != nil {
+		s.WriteString(schemas.DataPointEntry_GroupByValue, *v.GroupByValue)
+	}
+	if v.Intent != nil {
+		s.WriteString(schemas.DataPointEntry_Intent, *v.Intent)
+	}
+	if v.MonetizeServedCount != 0 {
+		s.WriteInt64(schemas.DataPointEntry_MonetizeServedCount, v.MonetizeServedCount)
+	}
+	if v.SettledCount != 0 {
+		s.WriteInt64(schemas.DataPointEntry_SettledCount, v.SettledCount)
+	}
+	if v.TotalAmount != nil {
+		s.WriteString(schemas.DataPointEntry_TotalAmount, *v.TotalAmount)
+	}
+}
+func (v *DataPointEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataPointEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataPointEntry_Category:
+			v.Category = new(string)
+			return d.ReadString(schemas.DataPointEntry_Category, v.Category)
+		case schemas.DataPointEntry_Date:
+			v.Date = new(time.Time)
+			return d.ReadTime(schemas.DataPointEntry_Date, v.Date)
+		case schemas.DataPointEntry_GroupByValue:
+			v.GroupByValue = new(string)
+			return d.ReadString(schemas.DataPointEntry_GroupByValue, v.GroupByValue)
+		case schemas.DataPointEntry_Intent:
+			v.Intent = new(string)
+			return d.ReadString(schemas.DataPointEntry_Intent, v.Intent)
+		case schemas.DataPointEntry_MonetizeServedCount:
+			return d.ReadInt64(schemas.DataPointEntry_MonetizeServedCount, &v.MonetizeServedCount)
+		case schemas.DataPointEntry_SettledCount:
+			return d.ReadInt64(schemas.DataPointEntry_SettledCount, &v.SettledCount)
+		case schemas.DataPointEntry_TotalAmount:
+			v.TotalAmount = new(string)
+			return d.ReadString(schemas.DataPointEntry_TotalAmount, v.TotalAmount)
+		}
+		return nil
+	})
 }
 
 // Specifies the protection behavior for a field type. This is part of the data
@@ -1148,6 +3014,50 @@ type DataProtection struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DataProtection) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataProtection)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataProtection) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.DataProtection_Action, string(v.Action))
+	}
+	if v.ExcludeRateBasedDetails != false {
+		s.WriteBool(schemas.DataProtection_ExcludeRateBasedDetails, v.ExcludeRateBasedDetails)
+	}
+	if v.ExcludeRuleMatchDetails != false {
+		s.WriteBool(schemas.DataProtection_ExcludeRuleMatchDetails, v.ExcludeRuleMatchDetails)
+	}
+	if v.Field != nil {
+		s.WriteStruct(schemas.DataProtection_Field)
+		v.Field.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DataProtection) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataProtection, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataProtection_Action:
+			var ev string
+			if err := d.ReadString(schemas.DataProtection_Action, &ev); err != nil {
+				return err
+			}
+			v.Action = DataProtectionAction(ev)
+			return nil
+		case schemas.DataProtection_ExcludeRateBasedDetails:
+			return d.ReadBool(schemas.DataProtection_ExcludeRateBasedDetails, &v.ExcludeRateBasedDetails)
+		case schemas.DataProtection_ExcludeRuleMatchDetails:
+			return d.ReadBool(schemas.DataProtection_ExcludeRuleMatchDetails, &v.ExcludeRuleMatchDetails)
+		case schemas.DataProtection_Field:
+			v.Field = &FieldToProtect{}
+			return v.Field.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Specifies data protection to apply to the web request data for the web ACL.
 // This is a web ACL level data protection option.
 //
@@ -1170,6 +3080,27 @@ type DataProtectionConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DataProtectionConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataProtectionConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataProtectionConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataProtections != nil {
+		serializeDataProtections(s, schemas.DataProtectionConfig_DataProtections, v.DataProtections)
+	}
+}
+func (v *DataProtectionConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataProtectionConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataProtectionConfig_DataProtections:
+			return deserializeDataProtections(d, schemas.DataProtectionConfig_DataProtections, &v.DataProtections)
+		}
+		return nil
+	})
+}
+
 // In a WebACL, this is the action that you want WAF to perform when a web request
 // doesn't match any of the rules in the WebACL . The default action must be a
 // terminating action.
@@ -1184,6 +3115,65 @@ type DefaultAction struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DefaultAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DefaultAction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DefaultAction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Allow != nil {
+		s.WriteStruct(schemas.DefaultAction_Allow)
+		v.Allow.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Block != nil {
+		s.WriteStruct(schemas.DefaultAction_Block)
+		v.Block.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DefaultAction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DefaultAction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DefaultAction_Allow:
+			v.Allow = &AllowAction{}
+			return v.Allow.Deserialize(d)
+		case schemas.DefaultAction_Block:
+			v.Block = &BlockAction{}
+			return v.Block.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Turns off the use of Amazon Bedrock Guardrails in the AI security managed rule
+// group. The rule group continues to run its own inspections.
+//
+// This is used in the BedrockGuardrails setting of
+// AWSManagedRulesAISecurityRuleSet .
+//
+// JSON specification: "Disable": {}
+type DisableBedrockGuardrails struct {
+	noSmithyDocumentSerde
+}
+
+func (v *DisableBedrockGuardrails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisableBedrockGuardrails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisableBedrockGuardrails) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DisableBedrockGuardrails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DisableBedrockGuardrails, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
 // A WAF feature that is not supported by the CloudFront pricing plan associated
 // with the web ACL.
 type DisallowedFeature struct {
@@ -1195,6 +3185,34 @@ type DisallowedFeature struct {
 	RequiredPricingPlan *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DisallowedFeature) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisallowedFeature)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisallowedFeature) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Feature != nil {
+		s.WriteString(schemas.DisallowedFeature_Feature, *v.Feature)
+	}
+	if v.RequiredPricingPlan != nil {
+		s.WriteString(schemas.DisallowedFeature_RequiredPricingPlan, *v.RequiredPricingPlan)
+	}
+}
+func (v *DisallowedFeature) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DisallowedFeature, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DisallowedFeature_Feature:
+			v.Feature = new(string)
+			return d.ReadString(schemas.DisallowedFeature_Feature, v.Feature)
+		case schemas.DisallowedFeature_RequiredPricingPlan:
+			v.RequiredPricingPlan = new(string)
+			return d.ReadString(schemas.DisallowedFeature_RequiredPricingPlan, v.RequiredPricingPlan)
+		}
+		return nil
+	})
 }
 
 // The name of the field in the request payload that contains your customer's
@@ -1227,6 +3245,647 @@ type EmailField struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EmailField) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EmailField)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EmailField) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Identifier != nil {
+		s.WriteString(schemas.EmailField_Identifier, *v.Identifier)
+	}
+}
+func (v *EmailField) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EmailField, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EmailField_Identifier:
+			v.Identifier = new(string)
+			return d.ReadString(schemas.EmailField_Identifier, v.Identifier)
+		}
+		return nil
+	})
+}
+
+// A change to the network attributes of an event actor.
+type EventActorChange struct {
+
+	// The autonomous system number (ASN) that is associated with the client IP
+	// address after the change.
+	Asn *string
+
+	// The name of the organization that owns the ASN after the change.
+	AsnOrganization *string
+
+	// The time of the change.
+	ChangeTime *time.Time
+
+	// The client IP address of the event actor after the change.
+	ClientIp *string
+
+	// The country of the client IP address after the change.
+	Country *string
+
+	// The TLS fingerprint of the event actor after the change, such as a JA3 or JA4
+	// fingerprint.
+	TlsFingerprint *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *EventActorChange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EventActorChange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EventActorChange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Asn != nil {
+		s.WriteString(schemas.EventActorChange_Asn, *v.Asn)
+	}
+	if v.AsnOrganization != nil {
+		s.WriteString(schemas.EventActorChange_AsnOrganization, *v.AsnOrganization)
+	}
+	if v.ChangeTime != nil {
+		s.WriteTime(schemas.EventActorChange_ChangeTime, *v.ChangeTime)
+	}
+	if v.ClientIp != nil {
+		s.WriteString(schemas.EventActorChange_ClientIp, *v.ClientIp)
+	}
+	if v.Country != nil {
+		s.WriteString(schemas.EventActorChange_Country, *v.Country)
+	}
+	if v.TlsFingerprint != nil {
+		s.WriteString(schemas.EventActorChange_TlsFingerprint, *v.TlsFingerprint)
+	}
+}
+func (v *EventActorChange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EventActorChange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EventActorChange_Asn:
+			v.Asn = new(string)
+			return d.ReadString(schemas.EventActorChange_Asn, v.Asn)
+		case schemas.EventActorChange_AsnOrganization:
+			v.AsnOrganization = new(string)
+			return d.ReadString(schemas.EventActorChange_AsnOrganization, v.AsnOrganization)
+		case schemas.EventActorChange_ChangeTime:
+			v.ChangeTime = new(time.Time)
+			return d.ReadTime(schemas.EventActorChange_ChangeTime, v.ChangeTime)
+		case schemas.EventActorChange_ClientIp:
+			v.ClientIp = new(string)
+			return d.ReadString(schemas.EventActorChange_ClientIp, v.ClientIp)
+		case schemas.EventActorChange_Country:
+			v.Country = new(string)
+			return d.ReadString(schemas.EventActorChange_Country, v.Country)
+		case schemas.EventActorChange_TlsFingerprint:
+			v.TlsFingerprint = new(string)
+			return d.ReadString(schemas.EventActorChange_TlsFingerprint, v.TlsFingerprint)
+		}
+		return nil
+	})
+}
+
+// The details of an event actor, returned by GetEventActor.
+type EventActorDetail struct {
+
+	// The latest observed attributes of the event actor.
+	//
+	// This member is required.
+	Summary *EventActorDetailSummary
+
+	// The history of changes to the network attributes of the event actor, ordered
+	// from oldest to newest. The list contains up to 20 entries.
+	Changes []EventActorChange
+
+	// The API security events that the event actor is associated with. The list
+	// contains up to 20 events.
+	Events []RelatedEvent
+
+	noSmithyDocumentSerde
+}
+
+func (v *EventActorDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EventActorDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EventActorDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Changes != nil {
+		serializeEventActorChangeList(s, schemas.EventActorDetail_Changes, v.Changes)
+	}
+	if v.Events != nil {
+		serializeRelatedEventList(s, schemas.EventActorDetail_Events, v.Events)
+	}
+	if v.Summary != nil {
+		s.WriteStruct(schemas.EventActorDetail_Summary)
+		v.Summary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *EventActorDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EventActorDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EventActorDetail_Changes:
+			return deserializeEventActorChangeList(d, schemas.EventActorDetail_Changes, &v.Changes)
+		case schemas.EventActorDetail_Events:
+			return deserializeRelatedEventList(d, schemas.EventActorDetail_Events, &v.Events)
+		case schemas.EventActorDetail_Summary:
+			v.Summary = &EventActorDetailSummary{}
+			return v.Summary.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The latest observed attributes of an event actor.
+type EventActorDetailSummary struct {
+
+	// The unique identifier of the event actor.
+	//
+	// This member is required.
+	EventActorId *string
+
+	// The autonomous system number (ASN) that is associated with the client IP
+	// address of the event actor.
+	Asn *string
+
+	// The name of the organization that owns the ASN. For example, AMAZON-02 .
+	AsnOrganization *string
+
+	// A hash of the authentication credentials that the client of the event actor
+	// provides in the request. These can include a JSON Web Token (JWT), a JSON Web
+	// Encryption (JWE) token, an Amazon Web Services Signature Version 4 (SigV4)
+	// signature, or basic authentication credentials. You can use the fingerprint to
+	// match the same client across events and in your WAF logs.
+	AuthFingerprint *string
+
+	// The client IP address of the event actor.
+	ClientIp *string
+
+	// The country of the client IP address of the event actor.
+	Country *string
+
+	// The time when WAF first observed the event actor.
+	CreatedAt *time.Time
+
+	// The TLS fingerprint of the event actor, such as a JA3 or JA4 fingerprint.
+	TlsFingerprint *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *EventActorDetailSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EventActorDetailSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EventActorDetailSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Asn != nil {
+		s.WriteString(schemas.EventActorDetailSummary_Asn, *v.Asn)
+	}
+	if v.AsnOrganization != nil {
+		s.WriteString(schemas.EventActorDetailSummary_AsnOrganization, *v.AsnOrganization)
+	}
+	if v.AuthFingerprint != nil {
+		s.WriteString(schemas.EventActorDetailSummary_AuthFingerprint, *v.AuthFingerprint)
+	}
+	if v.ClientIp != nil {
+		s.WriteString(schemas.EventActorDetailSummary_ClientIp, *v.ClientIp)
+	}
+	if v.Country != nil {
+		s.WriteString(schemas.EventActorDetailSummary_Country, *v.Country)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.EventActorDetailSummary_CreatedAt, *v.CreatedAt)
+	}
+	if v.EventActorId != nil {
+		s.WriteString(schemas.EventActorDetailSummary_EventActorId, *v.EventActorId)
+	}
+	if v.TlsFingerprint != nil {
+		s.WriteString(schemas.EventActorDetailSummary_TlsFingerprint, *v.TlsFingerprint)
+	}
+}
+func (v *EventActorDetailSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EventActorDetailSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EventActorDetailSummary_Asn:
+			v.Asn = new(string)
+			return d.ReadString(schemas.EventActorDetailSummary_Asn, v.Asn)
+		case schemas.EventActorDetailSummary_AsnOrganization:
+			v.AsnOrganization = new(string)
+			return d.ReadString(schemas.EventActorDetailSummary_AsnOrganization, v.AsnOrganization)
+		case schemas.EventActorDetailSummary_AuthFingerprint:
+			v.AuthFingerprint = new(string)
+			return d.ReadString(schemas.EventActorDetailSummary_AuthFingerprint, v.AuthFingerprint)
+		case schemas.EventActorDetailSummary_ClientIp:
+			v.ClientIp = new(string)
+			return d.ReadString(schemas.EventActorDetailSummary_ClientIp, v.ClientIp)
+		case schemas.EventActorDetailSummary_Country:
+			v.Country = new(string)
+			return d.ReadString(schemas.EventActorDetailSummary_Country, v.Country)
+		case schemas.EventActorDetailSummary_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.EventActorDetailSummary_CreatedAt, v.CreatedAt)
+		case schemas.EventActorDetailSummary_EventActorId:
+			v.EventActorId = new(string)
+			return d.ReadString(schemas.EventActorDetailSummary_EventActorId, v.EventActorId)
+		case schemas.EventActorDetailSummary_TlsFingerprint:
+			v.TlsFingerprint = new(string)
+			return d.ReadString(schemas.EventActorDetailSummary_TlsFingerprint, v.TlsFingerprint)
+		}
+		return nil
+	})
+}
+
+// A reference to an event actor that is associated with an API security event.
+type EventActorReference struct {
+
+	// The unique identifier of the event actor. You provide this to GetEventActor to retrieve the
+	// details of the event actor.
+	EventActorId *string
+
+	// The observed identifier of the event actor. For example, a client IP address or
+	// an authentication fingerprint.
+	EventActorValue *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *EventActorReference) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EventActorReference)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EventActorReference) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EventActorId != nil {
+		s.WriteString(schemas.EventActorReference_EventActorId, *v.EventActorId)
+	}
+	if v.EventActorValue != nil {
+		s.WriteString(schemas.EventActorReference_EventActorValue, *v.EventActorValue)
+	}
+}
+func (v *EventActorReference) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EventActorReference, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EventActorReference_EventActorId:
+			v.EventActorId = new(string)
+			return d.ReadString(schemas.EventActorReference_EventActorId, v.EventActorId)
+		case schemas.EventActorReference_EventActorValue:
+			v.EventActorValue = new(string)
+			return d.ReadString(schemas.EventActorReference_EventActorValue, v.EventActorValue)
+		}
+		return nil
+	})
+}
+
+// High-level information about an event actor, returned by ListEventActors.
+type EventActorSummary struct {
+
+	// The unique identifier of the event actor. You provide this to GetEventActor to retrieve the
+	// details of the event actor.
+	//
+	// This member is required.
+	EventActorId *string
+
+	// The autonomous system number (ASN) that is associated with the client IP
+	// address of the event actor.
+	Asn *string
+
+	// The name of the organization that owns the ASN. For example, AMAZON-02 .
+	AsnOrganization *string
+
+	// A hash of the authentication credentials that the client of the event actor
+	// provides in the request. These can include a JSON Web Token (JWT), a JSON Web
+	// Encryption (JWE) token, an Amazon Web Services Signature Version 4 (SigV4)
+	// signature, or basic authentication credentials. You can use the fingerprint to
+	// match the same client across events and in your WAF logs.
+	AuthFingerprint *string
+
+	// The client IP address of the event actor.
+	ClientIp *string
+
+	// The country of the client IP address of the event actor.
+	Country *string
+
+	// The time when WAF first observed the event actor.
+	CreatedAt *time.Time
+
+	// The number of API security events that the event actor is associated with in
+	// the requested time window.
+	EventCount int32
+
+	// The TLS fingerprint of the event actor, such as a JA3 or JA4 fingerprint.
+	TlsFingerprint *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *EventActorSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EventActorSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EventActorSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Asn != nil {
+		s.WriteString(schemas.EventActorSummary_Asn, *v.Asn)
+	}
+	if v.AsnOrganization != nil {
+		s.WriteString(schemas.EventActorSummary_AsnOrganization, *v.AsnOrganization)
+	}
+	if v.AuthFingerprint != nil {
+		s.WriteString(schemas.EventActorSummary_AuthFingerprint, *v.AuthFingerprint)
+	}
+	if v.ClientIp != nil {
+		s.WriteString(schemas.EventActorSummary_ClientIp, *v.ClientIp)
+	}
+	if v.Country != nil {
+		s.WriteString(schemas.EventActorSummary_Country, *v.Country)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.EventActorSummary_CreatedAt, *v.CreatedAt)
+	}
+	if v.EventActorId != nil {
+		s.WriteString(schemas.EventActorSummary_EventActorId, *v.EventActorId)
+	}
+	if v.EventCount != 0 {
+		s.WriteInt32(schemas.EventActorSummary_EventCount, v.EventCount)
+	}
+	if v.TlsFingerprint != nil {
+		s.WriteString(schemas.EventActorSummary_TlsFingerprint, *v.TlsFingerprint)
+	}
+}
+func (v *EventActorSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EventActorSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EventActorSummary_Asn:
+			v.Asn = new(string)
+			return d.ReadString(schemas.EventActorSummary_Asn, v.Asn)
+		case schemas.EventActorSummary_AsnOrganization:
+			v.AsnOrganization = new(string)
+			return d.ReadString(schemas.EventActorSummary_AsnOrganization, v.AsnOrganization)
+		case schemas.EventActorSummary_AuthFingerprint:
+			v.AuthFingerprint = new(string)
+			return d.ReadString(schemas.EventActorSummary_AuthFingerprint, v.AuthFingerprint)
+		case schemas.EventActorSummary_ClientIp:
+			v.ClientIp = new(string)
+			return d.ReadString(schemas.EventActorSummary_ClientIp, v.ClientIp)
+		case schemas.EventActorSummary_Country:
+			v.Country = new(string)
+			return d.ReadString(schemas.EventActorSummary_Country, v.Country)
+		case schemas.EventActorSummary_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.EventActorSummary_CreatedAt, v.CreatedAt)
+		case schemas.EventActorSummary_EventActorId:
+			v.EventActorId = new(string)
+			return d.ReadString(schemas.EventActorSummary_EventActorId, v.EventActorId)
+		case schemas.EventActorSummary_EventCount:
+			return d.ReadInt32(schemas.EventActorSummary_EventCount, &v.EventCount)
+		case schemas.EventActorSummary_TlsFingerprint:
+			v.TlsFingerprint = new(string)
+			return d.ReadString(schemas.EventActorSummary_TlsFingerprint, v.TlsFingerprint)
+		}
+		return nil
+	})
+}
+
+// Information about an API security event, returned by ListEvents, ListEventsByWebACL, and GetEvent.
+type EventDetailSummary struct {
+
+	// The unique identifier of the event. You provide this to GetEvent to retrieve the
+	// details of the event.
+	//
+	// This member is required.
+	EventId *string
+
+	// The API security details of the event, such as the label, category, confidence,
+	// API patterns, and event actors.
+	ApiSecurityEventDetail *ApiSecurityEventDetail
+
+	// The time when the event ended. This is not populated while the event is ongoing.
+	EndTime *time.Time
+
+	// The category of the event. The only supported value is API_SECURITY .
+	EventCategory EventCategory
+
+	// The current status of the event.
+	EventStatus EventStatus
+
+	// The time when the event was last updated.
+	LastUpdatedTime *time.Time
+
+	// The Amazon Resource Name (ARN) of the protected resource that the event is
+	// associated with.
+	ResourceArn *string
+
+	// The time when the event started.
+	StartTime *time.Time
+
+	// The Amazon Resource Name (ARN) of the web ACL that the event is associated with.
+	WebAclArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *EventDetailSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EventDetailSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EventDetailSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApiSecurityEventDetail != nil {
+		s.WriteStruct(schemas.EventDetailSummary_ApiSecurityEventDetail)
+		v.ApiSecurityEventDetail.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EndTime != nil {
+		s.WriteTime(schemas.EventDetailSummary_EndTime, *v.EndTime)
+	}
+	if v.EventCategory != "" {
+		s.WriteString(schemas.EventDetailSummary_EventCategory, string(v.EventCategory))
+	}
+	if v.EventId != nil {
+		s.WriteString(schemas.EventDetailSummary_EventId, *v.EventId)
+	}
+	if v.EventStatus != "" {
+		s.WriteString(schemas.EventDetailSummary_EventStatus, string(v.EventStatus))
+	}
+	if v.LastUpdatedTime != nil {
+		s.WriteTime(schemas.EventDetailSummary_LastUpdatedTime, *v.LastUpdatedTime)
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.EventDetailSummary_ResourceArn, *v.ResourceArn)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.EventDetailSummary_StartTime, *v.StartTime)
+	}
+	if v.WebAclArn != nil {
+		s.WriteString(schemas.EventDetailSummary_WebAclArn, *v.WebAclArn)
+	}
+}
+func (v *EventDetailSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EventDetailSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EventDetailSummary_ApiSecurityEventDetail:
+			v.ApiSecurityEventDetail = &ApiSecurityEventDetail{}
+			return v.ApiSecurityEventDetail.Deserialize(d)
+		case schemas.EventDetailSummary_EndTime:
+			v.EndTime = new(time.Time)
+			return d.ReadTime(schemas.EventDetailSummary_EndTime, v.EndTime)
+		case schemas.EventDetailSummary_EventCategory:
+			var ev string
+			if err := d.ReadString(schemas.EventDetailSummary_EventCategory, &ev); err != nil {
+				return err
+			}
+			v.EventCategory = EventCategory(ev)
+			return nil
+		case schemas.EventDetailSummary_EventId:
+			v.EventId = new(string)
+			return d.ReadString(schemas.EventDetailSummary_EventId, v.EventId)
+		case schemas.EventDetailSummary_EventStatus:
+			var ev string
+			if err := d.ReadString(schemas.EventDetailSummary_EventStatus, &ev); err != nil {
+				return err
+			}
+			v.EventStatus = EventStatus(ev)
+			return nil
+		case schemas.EventDetailSummary_LastUpdatedTime:
+			v.LastUpdatedTime = new(time.Time)
+			return d.ReadTime(schemas.EventDetailSummary_LastUpdatedTime, v.LastUpdatedTime)
+		case schemas.EventDetailSummary_ResourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.EventDetailSummary_ResourceArn, v.ResourceArn)
+		case schemas.EventDetailSummary_StartTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.EventDetailSummary_StartTime, v.StartTime)
+		case schemas.EventDetailSummary_WebAclArn:
+			v.WebAclArn = new(string)
+			return d.ReadString(schemas.EventDetailSummary_WebAclArn, v.WebAclArn)
+		}
+		return nil
+	})
+}
+
+// A filter to narrow the events that are returned by ListEvents and ListEventsByWebACL.
+type EventFilter struct {
+
+	// The name of the field to filter on. Valid values:
+	//
+	//   - EVENT_CATEGORY - Filter by event category. The only supported filter value
+	//   is API_SECURITY .
+	//
+	//   - RESOURCE_ARN - Filter by protected resource. The filter values are the
+	//   Amazon Resource Name (ARN)s of the protected resources.
+	//
+	// This member is required.
+	Name EventFilterKey
+
+	// The values to filter on. You can specify up to 10 values.
+	//
+	// This member is required.
+	Values []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *EventFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EventFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EventFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != "" {
+		s.WriteString(schemas.EventFilter_Name, string(v.Name))
+	}
+	if v.Values != nil {
+		serializeFilterValueList(s, schemas.EventFilter_Values, v.Values)
+	}
+}
+func (v *EventFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EventFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EventFilter_Name:
+			var ev string
+			if err := d.ReadString(schemas.EventFilter_Name, &ev); err != nil {
+				return err
+			}
+			v.Name = EventFilterKey(ev)
+			return nil
+		case schemas.EventFilter_Values:
+			return deserializeFilterValueList(d, schemas.EventFilter_Values, &v.Values)
+		}
+		return nil
+	})
+}
+
+// A change to the label, confidence, or API patterns of an API security event.
+type EventTimelineEntry struct {
+
+	// The API patterns that the event involved at the time of the change.
+	ApiPatterns []ApiPattern
+
+	// The time of the change.
+	ChangeTime *time.Time
+
+	// The confidence level of the event detection at the time of the change: LOW ,
+	// MEDIUM , or HIGH .
+	Confidence Confidence
+
+	// The fully qualified name of the label that was assigned to the event at the
+	// time of the change.
+	Label *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *EventTimelineEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EventTimelineEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EventTimelineEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApiPatterns != nil {
+		serializeApiPatternList(s, schemas.EventTimelineEntry_ApiPatterns, v.ApiPatterns)
+	}
+	if v.ChangeTime != nil {
+		s.WriteTime(schemas.EventTimelineEntry_ChangeTime, *v.ChangeTime)
+	}
+	if v.Confidence != "" {
+		s.WriteString(schemas.EventTimelineEntry_Confidence, string(v.Confidence))
+	}
+	if v.Label != nil {
+		s.WriteString(schemas.EventTimelineEntry_Label, *v.Label)
+	}
+}
+func (v *EventTimelineEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EventTimelineEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EventTimelineEntry_ApiPatterns:
+			return deserializeApiPatternList(d, schemas.EventTimelineEntry_ApiPatterns, &v.ApiPatterns)
+		case schemas.EventTimelineEntry_ChangeTime:
+			v.ChangeTime = new(time.Time)
+			return d.ReadTime(schemas.EventTimelineEntry_ChangeTime, v.ChangeTime)
+		case schemas.EventTimelineEntry_Confidence:
+			var ev string
+			if err := d.ReadString(schemas.EventTimelineEntry_Confidence, &ev); err != nil {
+				return err
+			}
+			v.Confidence = Confidence(ev)
+			return nil
+		case schemas.EventTimelineEntry_Label:
+			v.Label = new(string)
+			return d.ReadString(schemas.EventTimelineEntry_Label, v.Label)
+		}
+		return nil
+	})
+}
+
 // Specifies a single rule in a rule group whose action you want to override to
 // Count .
 //
@@ -1240,6 +3899,28 @@ type ExcludedRule struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ExcludedRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExcludedRule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExcludedRule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.ExcludedRule_Name, *v.Name)
+	}
+}
+func (v *ExcludedRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExcludedRule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExcludedRule_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ExcludedRule_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 // Specifies a web request component to be used in a rule match statement or in a
@@ -1290,13 +3971,15 @@ type FieldToMatch struct {
 	// larger than the limit, the underlying host service only forwards the contents
 	// that are within the limit to WAF for inspection.
 	//
-	//   - For Application Load Balancer and AppSync, the limit is fixed at 8 KB
-	//   (8,192 bytes).
+	//   - For AppSync, the limit is fixed at 8 KB (8,192 bytes).
 	//
-	//   - For CloudFront, API Gateway, Amazon Cognito, App Runner, and Verified
-	//   Access, the default limit is 16 KB (16,384 bytes), and you can increase the
-	//   limit for each resource type in the web ACL AssociationConfig , for additional
-	//   processing fees.
+	//   - For Application Load Balancer, the default limit is 8 KB (8,192 bytes), and
+	//   you can change the limit in the web ACL AssociationConfig .
+	//
+	//   - For CloudFront, API Gateway, Amazon Cognito, App Runner, Verified Access,
+	//   and Elastic Load Balancing for Envoy, the default limit is 16 KB (16,384 bytes),
+	//   and you can increase the limit for each resource type in the web ACL
+	//   AssociationConfig , for additional processing fees.
 	//
 	//   - For Amplify, use the CloudFront limit.
 	//
@@ -1333,16 +4016,17 @@ type FieldToMatch struct {
 	// the underlying host service.
 	Headers *Headers
 
-	// Available for use with Amazon CloudFront distributions and Application Load
-	// Balancers. Match against the request's JA3 fingerprint. The JA3 fingerprint is a
-	// 32-character hash derived from the TLS Client Hello of an incoming request. This
-	// fingerprint serves as a unique identifier for the client's TLS configuration.
-	// WAF calculates and logs this fingerprint for each request that has enough TLS
-	// Client Hello information for the calculation. Almost all web requests include
-	// this information.
+	// Available for use with Amazon CloudFront distributions, Application Load
+	// Balancers, and Elastic Load Balancing for Envoy proxies. Match against the
+	// request's JA3 fingerprint. The JA3 fingerprint is a 32-character hash derived
+	// from the TLS Client Hello of an incoming request. This fingerprint serves as a
+	// unique identifier for the client's TLS configuration. WAF calculates and logs
+	// this fingerprint for each request that has enough TLS Client Hello information
+	// for the calculation. Almost all web requests include this information.
 	//
-	// You can use this choice only with a string match ByteMatchStatement with the
-	// PositionalConstraint set to EXACTLY .
+	// You can use this choice with a ByteMatchStatement , RegexMatchStatement ,
+	// RegexPatternSetReferenceStatement , or SizeConstraintStatement . You can't use
+	// it with SqliMatchStatement or XssMatchStatement .
 	//
 	// You can obtain the JA3 fingerprint for client requests from the web ACL logs.
 	// If WAF is able to calculate the fingerprint, it includes it in the logs. For
@@ -1350,21 +4034,23 @@ type FieldToMatch struct {
 	//
 	// Provide the JA3 fingerprint string from the logs in your string match statement
 	// specification, to match with any future requests that have the same TLS
-	// configuration.
+	// configuration. To match a group of TLS configurations with a single pattern, use
+	// a regex statement.
 	//
 	// [Log fields]: https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html
 	JA3Fingerprint *JA3Fingerprint
 
-	// Available for use with Amazon CloudFront distributions and Application Load
-	// Balancers. Match against the request's JA4 fingerprint. The JA4 fingerprint is a
-	// 36-character hash derived from the TLS Client Hello of an incoming request. This
-	// fingerprint serves as a unique identifier for the client's TLS configuration.
-	// WAF calculates and logs this fingerprint for each request that has enough TLS
-	// Client Hello information for the calculation. Almost all web requests include
-	// this information.
+	// Available for use with Amazon CloudFront distributions, Application Load
+	// Balancers, and Elastic Load Balancing for Envoy proxies. Match against the
+	// request's JA4 fingerprint. The JA4 fingerprint is a 36-character hash derived
+	// from the TLS Client Hello of an incoming request. This fingerprint serves as a
+	// unique identifier for the client's TLS configuration. WAF calculates and logs
+	// this fingerprint for each request that has enough TLS Client Hello information
+	// for the calculation. Almost all web requests include this information.
 	//
-	// You can use this choice only with a string match ByteMatchStatement with the
-	// PositionalConstraint set to EXACTLY .
+	// You can use this choice with a ByteMatchStatement , RegexMatchStatement ,
+	// RegexPatternSetReferenceStatement , or SizeConstraintStatement . You can't use
+	// it with SqliMatchStatement or XssMatchStatement .
 	//
 	// You can obtain the JA4 fingerprint for client requests from the web ACL logs.
 	// If WAF is able to calculate the fingerprint, it includes it in the logs. For
@@ -1372,7 +4058,8 @@ type FieldToMatch struct {
 	//
 	// Provide the JA4 fingerprint string from the logs in your string match statement
 	// specification, to match with any future requests that have the same TLS
-	// configuration.
+	// configuration. To match a group of TLS configurations with a single pattern, use
+	// a regex statement.
 	//
 	// [Log fields]: https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html
 	JA4Fingerprint *JA4Fingerprint
@@ -1387,13 +4074,15 @@ type FieldToMatch struct {
 	// larger than the limit, the underlying host service only forwards the contents
 	// that are within the limit to WAF for inspection.
 	//
-	//   - For Application Load Balancer and AppSync, the limit is fixed at 8 KB
-	//   (8,192 bytes).
+	//   - For AppSync, the limit is fixed at 8 KB (8,192 bytes).
 	//
-	//   - For CloudFront, API Gateway, Amazon Cognito, App Runner, and Verified
-	//   Access, the default limit is 16 KB (16,384 bytes), and you can increase the
-	//   limit for each resource type in the web ACL AssociationConfig , for additional
-	//   processing fees.
+	//   - For Application Load Balancer, the default limit is 8 KB (8,192 bytes), and
+	//   you can change the limit in the web ACL AssociationConfig .
+	//
+	//   - For CloudFront, API Gateway, Amazon Cognito, App Runner, Verified Access,
+	//   and Elastic Load Balancing for Envoy, the default limit is 16 KB (16,384 bytes),
+	//   and you can increase the limit for each resource type in the web ACL
+	//   AssociationConfig , for additional processing fees.
 	//
 	//   - For Amplify, use the CloudFront limit.
 	//
@@ -1443,6 +4132,134 @@ type FieldToMatch struct {
 	noSmithyDocumentSerde
 }
 
+func (v *FieldToMatch) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FieldToMatch)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FieldToMatch) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllQueryArguments != nil {
+		s.WriteStruct(schemas.FieldToMatch_AllQueryArguments)
+		v.AllQueryArguments.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Body != nil {
+		s.WriteStruct(schemas.FieldToMatch_Body)
+		v.Body.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Cookies != nil {
+		s.WriteStruct(schemas.FieldToMatch_Cookies)
+		v.Cookies.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HeaderOrder != nil {
+		s.WriteStruct(schemas.FieldToMatch_HeaderOrder)
+		v.HeaderOrder.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Headers != nil {
+		s.WriteStruct(schemas.FieldToMatch_Headers)
+		v.Headers.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.JA3Fingerprint != nil {
+		s.WriteStruct(schemas.FieldToMatch_JA3Fingerprint)
+		v.JA3Fingerprint.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.JA4Fingerprint != nil {
+		s.WriteStruct(schemas.FieldToMatch_JA4Fingerprint)
+		v.JA4Fingerprint.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.JsonBody != nil {
+		s.WriteStruct(schemas.FieldToMatch_JsonBody)
+		v.JsonBody.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Method != nil {
+		s.WriteStruct(schemas.FieldToMatch_Method)
+		v.Method.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.QueryString != nil {
+		s.WriteStruct(schemas.FieldToMatch_QueryString)
+		v.QueryString.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SingleHeader != nil {
+		s.WriteStruct(schemas.FieldToMatch_SingleHeader)
+		v.SingleHeader.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SingleQueryArgument != nil {
+		s.WriteStruct(schemas.FieldToMatch_SingleQueryArgument)
+		v.SingleQueryArgument.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UriFragment != nil {
+		s.WriteStruct(schemas.FieldToMatch_UriFragment)
+		v.UriFragment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UriPath != nil {
+		s.WriteStruct(schemas.FieldToMatch_UriPath)
+		v.UriPath.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *FieldToMatch) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FieldToMatch, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FieldToMatch_AllQueryArguments:
+			v.AllQueryArguments = &AllQueryArguments{}
+			return v.AllQueryArguments.Deserialize(d)
+		case schemas.FieldToMatch_Body:
+			v.Body = &Body{}
+			return v.Body.Deserialize(d)
+		case schemas.FieldToMatch_Cookies:
+			v.Cookies = &Cookies{}
+			return v.Cookies.Deserialize(d)
+		case schemas.FieldToMatch_HeaderOrder:
+			v.HeaderOrder = &HeaderOrder{}
+			return v.HeaderOrder.Deserialize(d)
+		case schemas.FieldToMatch_Headers:
+			v.Headers = &Headers{}
+			return v.Headers.Deserialize(d)
+		case schemas.FieldToMatch_JA3Fingerprint:
+			v.JA3Fingerprint = &JA3Fingerprint{}
+			return v.JA3Fingerprint.Deserialize(d)
+		case schemas.FieldToMatch_JA4Fingerprint:
+			v.JA4Fingerprint = &JA4Fingerprint{}
+			return v.JA4Fingerprint.Deserialize(d)
+		case schemas.FieldToMatch_JsonBody:
+			v.JsonBody = &JsonBody{}
+			return v.JsonBody.Deserialize(d)
+		case schemas.FieldToMatch_Method:
+			v.Method = &Method{}
+			return v.Method.Deserialize(d)
+		case schemas.FieldToMatch_QueryString:
+			v.QueryString = &QueryString{}
+			return v.QueryString.Deserialize(d)
+		case schemas.FieldToMatch_SingleHeader:
+			v.SingleHeader = &SingleHeader{}
+			return v.SingleHeader.Deserialize(d)
+		case schemas.FieldToMatch_SingleQueryArgument:
+			v.SingleQueryArgument = &SingleQueryArgument{}
+			return v.SingleQueryArgument.Deserialize(d)
+		case schemas.FieldToMatch_UriFragment:
+			v.UriFragment = &UriFragment{}
+			return v.UriFragment.Deserialize(d)
+		case schemas.FieldToMatch_UriPath:
+			v.UriPath = &UriPath{}
+			return v.UriPath.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Specifies a field type and keys to protect in stored web request data. This is
 // part of the data protection configuration for a web ACL.
 type FieldToProtect struct {
@@ -1452,11 +4269,49 @@ type FieldToProtect struct {
 	// This member is required.
 	FieldType FieldToProtectType
 
-	// Specifies the keys to protect for the specified field type. If you don't
-	// specify any key, then all keys for the field type are protected.
+	// Specifies the keys to protect for the specified field type.
+	//
+	// Required for SINGLE_HEADER , SINGLE_COOKIE , and SINGLE_QUERY_ARGUMENT : provide
+	// a non-empty array naming the specific headers, cookies, or query arguments to
+	// protect. There is no option to protect all keys of these field types, so
+	// enumerate each key you intend to protect.
+	//
+	// Must be omitted for QUERY_STRING and BODY : the entire component is protected
+	// and these field types take no keys. Supplying FieldKeys for them is rejected.
 	FieldKeys []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *FieldToProtect) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FieldToProtect)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FieldToProtect) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FieldKeys != nil {
+		serializeFieldToProtectKeys(s, schemas.FieldToProtect_FieldKeys, v.FieldKeys)
+	}
+	if v.FieldType != "" {
+		s.WriteString(schemas.FieldToProtect_FieldType, string(v.FieldType))
+	}
+}
+func (v *FieldToProtect) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FieldToProtect, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FieldToProtect_FieldKeys:
+			return deserializeFieldToProtectKeys(d, schemas.FieldToProtect_FieldKeys, &v.FieldKeys)
+		case schemas.FieldToProtect_FieldType:
+			var ev string
+			if err := d.ReadString(schemas.FieldToProtect_FieldType, &ev); err != nil {
+				return err
+			}
+			v.FieldType = FieldToProtectType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // A single logging filter, used in LoggingFilter.
@@ -1482,6 +4337,47 @@ type Filter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Filter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Filter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Filter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Behavior != "" {
+		s.WriteString(schemas.Filter_Behavior, string(v.Behavior))
+	}
+	if v.Conditions != nil {
+		serializeConditions(s, schemas.Filter_Conditions, v.Conditions)
+	}
+	if v.Requirement != "" {
+		s.WriteString(schemas.Filter_Requirement, string(v.Requirement))
+	}
+}
+func (v *Filter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Filter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Filter_Behavior:
+			var ev string
+			if err := d.ReadString(schemas.Filter_Behavior, &ev); err != nil {
+				return err
+			}
+			v.Behavior = FilterBehavior(ev)
+			return nil
+		case schemas.Filter_Conditions:
+			return deserializeConditions(d, schemas.Filter_Conditions, &v.Conditions)
+		case schemas.Filter_Requirement:
+			var ev string
+			if err := d.ReadString(schemas.Filter_Requirement, &ev); err != nil {
+				return err
+			}
+			v.Requirement = FilterRequirement(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Information about the bot filter that was applied to the request. This
 // structure is populated in the response when you filter by bot category,
 // organization, or name.
@@ -1500,6 +4396,40 @@ type FilterSource struct {
 	BotOrganization *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *FilterSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FilterSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FilterSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BotCategory != nil {
+		s.WriteString(schemas.FilterSource_BotCategory, *v.BotCategory)
+	}
+	if v.BotName != nil {
+		s.WriteString(schemas.FilterSource_BotName, *v.BotName)
+	}
+	if v.BotOrganization != nil {
+		s.WriteString(schemas.FilterSource_BotOrganization, *v.BotOrganization)
+	}
+}
+func (v *FilterSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FilterSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FilterSource_BotCategory:
+			v.BotCategory = new(string)
+			return d.ReadString(schemas.FilterSource_BotCategory, v.BotCategory)
+		case schemas.FilterSource_BotName:
+			v.BotName = new(string)
+			return d.ReadString(schemas.FilterSource_BotName, v.BotName)
+		case schemas.FilterSource_BotOrganization:
+			v.BotOrganization = new(string)
+			return d.ReadString(schemas.FilterSource_BotOrganization, v.BotOrganization)
+		}
+		return nil
+	})
 }
 
 // A rule group that's defined for an Firewall Manager WAF policy.
@@ -1549,6 +4479,55 @@ type FirewallManagerRuleGroup struct {
 	noSmithyDocumentSerde
 }
 
+func (v *FirewallManagerRuleGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FirewallManagerRuleGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FirewallManagerRuleGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FirewallManagerStatement != nil {
+		s.WriteStruct(schemas.FirewallManagerRuleGroup_FirewallManagerStatement)
+		v.FirewallManagerStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.FirewallManagerRuleGroup_Name, *v.Name)
+	}
+	if v.OverrideAction != nil {
+		s.WriteStruct(schemas.FirewallManagerRuleGroup_OverrideAction)
+		v.OverrideAction.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.WriteInt32(schemas.FirewallManagerRuleGroup_Priority, v.Priority)
+	if v.VisibilityConfig != nil {
+		s.WriteStruct(schemas.FirewallManagerRuleGroup_VisibilityConfig)
+		v.VisibilityConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *FirewallManagerRuleGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FirewallManagerRuleGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FirewallManagerRuleGroup_FirewallManagerStatement:
+			v.FirewallManagerStatement = &FirewallManagerStatement{}
+			return v.FirewallManagerStatement.Deserialize(d)
+		case schemas.FirewallManagerRuleGroup_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.FirewallManagerRuleGroup_Name, v.Name)
+		case schemas.FirewallManagerRuleGroup_OverrideAction:
+			v.OverrideAction = &OverrideAction{}
+			return v.OverrideAction.Deserialize(d)
+		case schemas.FirewallManagerRuleGroup_Priority:
+			return d.ReadInt32(schemas.FirewallManagerRuleGroup_Priority, &v.Priority)
+		case schemas.FirewallManagerRuleGroup_VisibilityConfig:
+			v.VisibilityConfig = &VisibilityConfig{}
+			return v.VisibilityConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // The processing guidance for an Firewall Manager rule. This is like a regular
 // rule Statement, but it can only contain a single rule group reference.
 type FirewallManagerStatement struct {
@@ -1564,6 +4543,38 @@ type FirewallManagerStatement struct {
 	RuleGroupReferenceStatement *RuleGroupReferenceStatement
 
 	noSmithyDocumentSerde
+}
+
+func (v *FirewallManagerStatement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FirewallManagerStatement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FirewallManagerStatement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ManagedRuleGroupStatement != nil {
+		s.WriteStruct(schemas.FirewallManagerStatement_ManagedRuleGroupStatement)
+		v.ManagedRuleGroupStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RuleGroupReferenceStatement != nil {
+		s.WriteStruct(schemas.FirewallManagerStatement_RuleGroupReferenceStatement)
+		v.RuleGroupReferenceStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *FirewallManagerStatement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FirewallManagerStatement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FirewallManagerStatement_ManagedRuleGroupStatement:
+			v.ManagedRuleGroupStatement = &ManagedRuleGroupStatement{}
+			return v.ManagedRuleGroupStatement.Deserialize(d)
+		case schemas.FirewallManagerStatement_RuleGroupReferenceStatement:
+			v.RuleGroupReferenceStatement = &RuleGroupReferenceStatement{}
+			return v.RuleGroupReferenceStatement.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // The configuration for inspecting IP addresses in an HTTP header that you
@@ -1605,6 +4616,38 @@ type ForwardedIPConfig struct {
 	HeaderName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ForwardedIPConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ForwardedIPConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ForwardedIPConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FallbackBehavior != "" {
+		s.WriteString(schemas.ForwardedIPConfig_FallbackBehavior, string(v.FallbackBehavior))
+	}
+	if v.HeaderName != nil {
+		s.WriteString(schemas.ForwardedIPConfig_HeaderName, *v.HeaderName)
+	}
+}
+func (v *ForwardedIPConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ForwardedIPConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ForwardedIPConfig_FallbackBehavior:
+			var ev string
+			if err := d.ReadString(schemas.ForwardedIPConfig_FallbackBehavior, &ev); err != nil {
+				return err
+			}
+			v.FallbackBehavior = FallbackBehavior(ev)
+			return nil
+		case schemas.ForwardedIPConfig_HeaderName:
+			v.HeaderName = new(string)
+			return d.ReadString(schemas.ForwardedIPConfig_HeaderName, v.HeaderName)
+		}
+		return nil
+	})
 }
 
 // A rule statement that labels web requests by country and region and that
@@ -1661,6 +4704,35 @@ type GeoMatchStatement struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GeoMatchStatement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GeoMatchStatement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GeoMatchStatement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CountryCodes != nil {
+		serializeCountryCodes(s, schemas.GeoMatchStatement_CountryCodes, v.CountryCodes)
+	}
+	if v.ForwardedIPConfig != nil {
+		s.WriteStruct(schemas.GeoMatchStatement_ForwardedIPConfig)
+		v.ForwardedIPConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GeoMatchStatement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GeoMatchStatement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GeoMatchStatement_CountryCodes:
+			return deserializeCountryCodes(d, schemas.GeoMatchStatement_CountryCodes, &v.CountryCodes)
+		case schemas.GeoMatchStatement_ForwardedIPConfig:
+			v.ForwardedIPConfig = &ForwardedIPConfig{}
+			return v.ForwardedIPConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // The filter to use to identify the subset of headers to inspect in a web
 // request.
 //
@@ -1683,6 +4755,40 @@ type HeaderMatchPattern struct {
 	IncludedHeaders []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *HeaderMatchPattern) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HeaderMatchPattern)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HeaderMatchPattern) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.All != nil {
+		s.WriteStruct(schemas.HeaderMatchPattern_All)
+		v.All.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ExcludedHeaders != nil {
+		serializeHeaderNames(s, schemas.HeaderMatchPattern_ExcludedHeaders, v.ExcludedHeaders)
+	}
+	if v.IncludedHeaders != nil {
+		serializeHeaderNames(s, schemas.HeaderMatchPattern_IncludedHeaders, v.IncludedHeaders)
+	}
+}
+func (v *HeaderMatchPattern) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HeaderMatchPattern, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HeaderMatchPattern_All:
+			v.All = &All{}
+			return v.All.Deserialize(d)
+		case schemas.HeaderMatchPattern_ExcludedHeaders:
+			return deserializeHeaderNames(d, schemas.HeaderMatchPattern_ExcludedHeaders, &v.ExcludedHeaders)
+		case schemas.HeaderMatchPattern_IncludedHeaders:
+			return deserializeHeaderNames(d, schemas.HeaderMatchPattern_IncludedHeaders, &v.IncludedHeaders)
+		}
+		return nil
+	})
 }
 
 // Inspect a string containing the list of the request's header names, ordered as
@@ -1712,6 +4818,32 @@ type HeaderOrder struct {
 	OversizeHandling OversizeHandling
 
 	noSmithyDocumentSerde
+}
+
+func (v *HeaderOrder) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HeaderOrder)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HeaderOrder) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OversizeHandling != "" {
+		s.WriteString(schemas.HeaderOrder_OversizeHandling, string(v.OversizeHandling))
+	}
+}
+func (v *HeaderOrder) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HeaderOrder, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HeaderOrder_OversizeHandling:
+			var ev string
+			if err := d.ReadString(schemas.HeaderOrder_OversizeHandling, &ev); err != nil {
+				return err
+			}
+			v.OversizeHandling = OversizeHandling(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Inspect all headers in the web request. You can specify the parts of the
@@ -1774,6 +4906,50 @@ type Headers struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Headers) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Headers)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Headers) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MatchPattern != nil {
+		s.WriteStruct(schemas.Headers_MatchPattern)
+		v.MatchPattern.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MatchScope != "" {
+		s.WriteString(schemas.Headers_MatchScope, string(v.MatchScope))
+	}
+	if v.OversizeHandling != "" {
+		s.WriteString(schemas.Headers_OversizeHandling, string(v.OversizeHandling))
+	}
+}
+func (v *Headers) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Headers, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Headers_MatchPattern:
+			v.MatchPattern = &HeaderMatchPattern{}
+			return v.MatchPattern.Deserialize(d)
+		case schemas.Headers_MatchScope:
+			var ev string
+			if err := d.ReadString(schemas.Headers_MatchScope, &ev); err != nil {
+				return err
+			}
+			v.MatchScope = MapMatchScope(ev)
+			return nil
+		case schemas.Headers_OversizeHandling:
+			var ev string
+			if err := d.ReadString(schemas.Headers_OversizeHandling, &ev); err != nil {
+				return err
+			}
+			v.OversizeHandling = OversizeHandling(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Part of the response from GetSampledRequests. This is a complex type that appears as Headers in
 // the response syntax. HTTPHeader contains the names and values of all of the
 // headers that appear in one of the web requests.
@@ -1786,6 +4962,34 @@ type HTTPHeader struct {
 	Value *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *HTTPHeader) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HTTPHeader)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HTTPHeader) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.HTTPHeader_Name, *v.Name)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.HTTPHeader_Value, *v.Value)
+	}
+}
+func (v *HTTPHeader) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HTTPHeader, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HTTPHeader_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.HTTPHeader_Name, v.Name)
+		case schemas.HTTPHeader_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.HTTPHeader_Value, v.Value)
+		}
+		return nil
+	})
 }
 
 // Part of the response from GetSampledRequests. This is a complex type that appears as Request in
@@ -1827,6 +5031,57 @@ type HTTPRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *HTTPRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HTTPRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HTTPRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientIP != nil {
+		s.WriteString(schemas.HTTPRequest_ClientIP, *v.ClientIP)
+	}
+	if v.Country != nil {
+		s.WriteString(schemas.HTTPRequest_Country, *v.Country)
+	}
+	if v.HTTPVersion != nil {
+		s.WriteString(schemas.HTTPRequest_HTTPVersion, *v.HTTPVersion)
+	}
+	if v.Headers != nil {
+		serializeHTTPHeaders(s, schemas.HTTPRequest_Headers, v.Headers)
+	}
+	if v.Method != nil {
+		s.WriteString(schemas.HTTPRequest_Method, *v.Method)
+	}
+	if v.URI != nil {
+		s.WriteString(schemas.HTTPRequest_URI, *v.URI)
+	}
+}
+func (v *HTTPRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HTTPRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HTTPRequest_ClientIP:
+			v.ClientIP = new(string)
+			return d.ReadString(schemas.HTTPRequest_ClientIP, v.ClientIP)
+		case schemas.HTTPRequest_Country:
+			v.Country = new(string)
+			return d.ReadString(schemas.HTTPRequest_Country, v.Country)
+		case schemas.HTTPRequest_HTTPVersion:
+			v.HTTPVersion = new(string)
+			return d.ReadString(schemas.HTTPRequest_HTTPVersion, v.HTTPVersion)
+		case schemas.HTTPRequest_Headers:
+			return deserializeHTTPHeaders(d, schemas.HTTPRequest_Headers, &v.Headers)
+		case schemas.HTTPRequest_Method:
+			v.Method = new(string)
+			return d.ReadString(schemas.HTTPRequest_Method, v.Method)
+		case schemas.HTTPRequest_URI:
+			v.URI = new(string)
+			return d.ReadString(schemas.HTTPRequest_URI, v.URI)
+		}
+		return nil
+	})
+}
+
 // Used for CAPTCHA and challenge token settings. Determines how long a CAPTCHA or
 // challenge timestamp remains valid after WAF updates it for a successful CAPTCHA
 // or challenge response.
@@ -1841,6 +5096,28 @@ type ImmunityTimeProperty struct {
 	ImmunityTime *int64
 
 	noSmithyDocumentSerde
+}
+
+func (v *ImmunityTimeProperty) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ImmunityTimeProperty)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ImmunityTimeProperty) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ImmunityTime != nil {
+		s.WriteInt64(schemas.ImmunityTimeProperty_ImmunityTime, *v.ImmunityTime)
+	}
+}
+func (v *ImmunityTimeProperty) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ImmunityTimeProperty, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ImmunityTimeProperty_ImmunityTime:
+			v.ImmunityTime = new(int64)
+			return d.ReadInt64(schemas.ImmunityTimeProperty_ImmunityTime, v.ImmunityTime)
+		}
+		return nil
+	})
 }
 
 // Contains zero or more IP addresses or blocks of IP addresses specified in
@@ -1922,6 +5199,61 @@ type IPSet struct {
 	noSmithyDocumentSerde
 }
 
+func (v *IPSet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IPSet)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IPSet) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.IPSet_ARN, *v.ARN)
+	}
+	if v.Addresses != nil {
+		serializeIPAddresses(s, schemas.IPSet_Addresses, v.Addresses)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.IPSet_Description, *v.Description)
+	}
+	if v.IPAddressVersion != "" {
+		s.WriteString(schemas.IPSet_IPAddressVersion, string(v.IPAddressVersion))
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.IPSet_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.IPSet_Name, *v.Name)
+	}
+}
+func (v *IPSet) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IPSet, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IPSet_ARN:
+			v.ARN = new(string)
+			return d.ReadString(schemas.IPSet_ARN, v.ARN)
+		case schemas.IPSet_Addresses:
+			return deserializeIPAddresses(d, schemas.IPSet_Addresses, &v.Addresses)
+		case schemas.IPSet_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.IPSet_Description, v.Description)
+		case schemas.IPSet_IPAddressVersion:
+			var ev string
+			if err := d.ReadString(schemas.IPSet_IPAddressVersion, &ev); err != nil {
+				return err
+			}
+			v.IPAddressVersion = IPAddressVersion(ev)
+			return nil
+		case schemas.IPSet_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.IPSet_Id, v.Id)
+		case schemas.IPSet_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.IPSet_Name, v.Name)
+		}
+		return nil
+	})
+}
+
 // The configuration for inspecting IP addresses in an HTTP header that you
 // specify, instead of using the IP address that's reported by the web request
 // origin. Commonly, this is the X-Forwarded-For (XFF) header, but you can specify
@@ -1981,6 +5313,48 @@ type IPSetForwardedIPConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *IPSetForwardedIPConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IPSetForwardedIPConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IPSetForwardedIPConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FallbackBehavior != "" {
+		s.WriteString(schemas.IPSetForwardedIPConfig_FallbackBehavior, string(v.FallbackBehavior))
+	}
+	if v.HeaderName != nil {
+		s.WriteString(schemas.IPSetForwardedIPConfig_HeaderName, *v.HeaderName)
+	}
+	if v.Position != "" {
+		s.WriteString(schemas.IPSetForwardedIPConfig_Position, string(v.Position))
+	}
+}
+func (v *IPSetForwardedIPConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IPSetForwardedIPConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IPSetForwardedIPConfig_FallbackBehavior:
+			var ev string
+			if err := d.ReadString(schemas.IPSetForwardedIPConfig_FallbackBehavior, &ev); err != nil {
+				return err
+			}
+			v.FallbackBehavior = FallbackBehavior(ev)
+			return nil
+		case schemas.IPSetForwardedIPConfig_HeaderName:
+			v.HeaderName = new(string)
+			return d.ReadString(schemas.IPSetForwardedIPConfig_HeaderName, v.HeaderName)
+		case schemas.IPSetForwardedIPConfig_Position:
+			var ev string
+			if err := d.ReadString(schemas.IPSetForwardedIPConfig_Position, &ev); err != nil {
+				return err
+			}
+			v.Position = ForwardedIPPosition(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A rule statement used to detect web requests coming from particular IP
 // addresses or address ranges. To use this, create an IPSetthat specifies the
 // addresses you want to detect, then use the ARN of that set in this statement. To
@@ -2007,6 +5381,36 @@ type IPSetReferenceStatement struct {
 	IPSetForwardedIPConfig *IPSetForwardedIPConfig
 
 	noSmithyDocumentSerde
+}
+
+func (v *IPSetReferenceStatement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IPSetReferenceStatement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IPSetReferenceStatement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.IPSetReferenceStatement_ARN, *v.ARN)
+	}
+	if v.IPSetForwardedIPConfig != nil {
+		s.WriteStruct(schemas.IPSetReferenceStatement_IPSetForwardedIPConfig)
+		v.IPSetForwardedIPConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *IPSetReferenceStatement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IPSetReferenceStatement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IPSetReferenceStatement_ARN:
+			v.ARN = new(string)
+			return d.ReadString(schemas.IPSetReferenceStatement_ARN, v.ARN)
+		case schemas.IPSetReferenceStatement_IPSetForwardedIPConfig:
+			v.IPSetForwardedIPConfig = &IPSetForwardedIPConfig{}
+			return v.IPSetForwardedIPConfig.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // High-level information about an IPSet, returned by operations like create and list.
@@ -2040,16 +5444,63 @@ type IPSetSummary struct {
 	noSmithyDocumentSerde
 }
 
-// Available for use with Amazon CloudFront distributions and Application Load
-// Balancers. Match against the request's JA3 fingerprint. The JA3 fingerprint is a
-// 32-character hash derived from the TLS Client Hello of an incoming request. This
-// fingerprint serves as a unique identifier for the client's TLS configuration.
-// WAF calculates and logs this fingerprint for each request that has enough TLS
-// Client Hello information for the calculation. Almost all web requests include
-// this information.
+func (v *IPSetSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IPSetSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IPSetSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.IPSetSummary_ARN, *v.ARN)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.IPSetSummary_Description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.IPSetSummary_Id, *v.Id)
+	}
+	if v.LockToken != nil {
+		s.WriteString(schemas.IPSetSummary_LockToken, *v.LockToken)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.IPSetSummary_Name, *v.Name)
+	}
+}
+func (v *IPSetSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IPSetSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IPSetSummary_ARN:
+			v.ARN = new(string)
+			return d.ReadString(schemas.IPSetSummary_ARN, v.ARN)
+		case schemas.IPSetSummary_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.IPSetSummary_Description, v.Description)
+		case schemas.IPSetSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.IPSetSummary_Id, v.Id)
+		case schemas.IPSetSummary_LockToken:
+			v.LockToken = new(string)
+			return d.ReadString(schemas.IPSetSummary_LockToken, v.LockToken)
+		case schemas.IPSetSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.IPSetSummary_Name, v.Name)
+		}
+		return nil
+	})
+}
+
+// Available for use with Amazon CloudFront distributions, Application Load
+// Balancers, and Elastic Load Balancing for Envoy proxies. Match against the
+// request's JA3 fingerprint. The JA3 fingerprint is a 32-character hash derived
+// from the TLS Client Hello of an incoming request. This fingerprint serves as a
+// unique identifier for the client's TLS configuration. WAF calculates and logs
+// this fingerprint for each request that has enough TLS Client Hello information
+// for the calculation. Almost all web requests include this information.
 //
-// You can use this choice only with a string match ByteMatchStatement with the
-// PositionalConstraint set to EXACTLY .
+// You can use this choice with a ByteMatchStatement , RegexMatchStatement ,
+// RegexPatternSetReferenceStatement , or SizeConstraintStatement . You can't use
+// it with SqliMatchStatement or XssMatchStatement .
 //
 // You can obtain the JA3 fingerprint for client requests from the web ACL logs.
 // If WAF is able to calculate the fingerprint, it includes it in the logs. For
@@ -2057,7 +5508,8 @@ type IPSetSummary struct {
 //
 // Provide the JA3 fingerprint string from the logs in your string match statement
 // specification, to match with any future requests that have the same TLS
-// configuration.
+// configuration. To match a group of TLS configurations with a single pattern, use
+// a regex statement.
 //
 // [Log fields]: https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html
 type JA3Fingerprint struct {
@@ -2078,16 +5530,43 @@ type JA3Fingerprint struct {
 	noSmithyDocumentSerde
 }
 
-// Available for use with Amazon CloudFront distributions and Application Load
-// Balancers. Match against the request's JA4 fingerprint. The JA4 fingerprint is a
-// 36-character hash derived from the TLS Client Hello of an incoming request. This
-// fingerprint serves as a unique identifier for the client's TLS configuration.
-// WAF calculates and logs this fingerprint for each request that has enough TLS
-// Client Hello information for the calculation. Almost all web requests include
-// this information.
+func (v *JA3Fingerprint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.JA3Fingerprint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *JA3Fingerprint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FallbackBehavior != "" {
+		s.WriteString(schemas.JA3Fingerprint_FallbackBehavior, string(v.FallbackBehavior))
+	}
+}
+func (v *JA3Fingerprint) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.JA3Fingerprint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.JA3Fingerprint_FallbackBehavior:
+			var ev string
+			if err := d.ReadString(schemas.JA3Fingerprint_FallbackBehavior, &ev); err != nil {
+				return err
+			}
+			v.FallbackBehavior = FallbackBehavior(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Available for use with Amazon CloudFront distributions, Application Load
+// Balancers, and Elastic Load Balancing for Envoy proxies. Match against the
+// request's JA4 fingerprint. The JA4 fingerprint is a 36-character hash derived
+// from the TLS Client Hello of an incoming request. This fingerprint serves as a
+// unique identifier for the client's TLS configuration. WAF calculates and logs
+// this fingerprint for each request that has enough TLS Client Hello information
+// for the calculation. Almost all web requests include this information.
 //
-// You can use this choice only with a string match ByteMatchStatement with the
-// PositionalConstraint set to EXACTLY .
+// You can use this choice with a ByteMatchStatement , RegexMatchStatement ,
+// RegexPatternSetReferenceStatement , or SizeConstraintStatement . You can't use
+// it with SqliMatchStatement or XssMatchStatement .
 //
 // You can obtain the JA4 fingerprint for client requests from the web ACL logs.
 // If WAF is able to calculate the fingerprint, it includes it in the logs. For
@@ -2095,7 +5574,8 @@ type JA3Fingerprint struct {
 //
 // Provide the JA4 fingerprint string from the logs in your string match statement
 // specification, to match with any future requests that have the same TLS
-// configuration.
+// configuration. To match a group of TLS configurations with a single pattern, use
+// a regex statement.
 //
 // [Log fields]: https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html
 type JA4Fingerprint struct {
@@ -2114,6 +5594,32 @@ type JA4Fingerprint struct {
 	FallbackBehavior FallbackBehavior
 
 	noSmithyDocumentSerde
+}
+
+func (v *JA4Fingerprint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.JA4Fingerprint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *JA4Fingerprint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FallbackBehavior != "" {
+		s.WriteString(schemas.JA4Fingerprint_FallbackBehavior, string(v.FallbackBehavior))
+	}
+}
+func (v *JA4Fingerprint) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.JA4Fingerprint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.JA4Fingerprint_FallbackBehavior:
+			var ev string
+			if err := d.ReadString(schemas.JA4Fingerprint_FallbackBehavior, &ev); err != nil {
+				return err
+			}
+			v.FallbackBehavior = FallbackBehavior(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Inspect the body of the web request as JSON. The body immediately follows the
@@ -2181,13 +5687,15 @@ type JsonBody struct {
 	// larger than the limit, the underlying host service only forwards the contents
 	// that are within the limit to WAF for inspection.
 	//
-	//   - For Application Load Balancer and AppSync, the limit is fixed at 8 KB
-	//   (8,192 bytes).
+	//   - For AppSync, the limit is fixed at 8 KB (8,192 bytes).
 	//
-	//   - For CloudFront, API Gateway, Amazon Cognito, App Runner, and Verified
-	//   Access, the default limit is 16 KB (16,384 bytes), and you can increase the
-	//   limit for each resource type in the web ACL AssociationConfig , for additional
-	//   processing fees.
+	//   - For Application Load Balancer, the default limit is 8 KB (8,192 bytes), and
+	//   you can change the limit in the web ACL AssociationConfig .
+	//
+	//   - For CloudFront, API Gateway, Amazon Cognito, App Runner, Verified Access,
+	//   and Elastic Load Balancing for Envoy, the default limit is 16 KB (16,384 bytes),
+	//   and you can increase the limit for each resource type in the web ACL
+	//   AssociationConfig , for additional processing fees.
 	//
 	//   - For Amplify, use the CloudFront limit.
 	//
@@ -2209,6 +5717,60 @@ type JsonBody struct {
 	OversizeHandling OversizeHandling
 
 	noSmithyDocumentSerde
+}
+
+func (v *JsonBody) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.JsonBody)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *JsonBody) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InvalidFallbackBehavior != "" {
+		s.WriteString(schemas.JsonBody_InvalidFallbackBehavior, string(v.InvalidFallbackBehavior))
+	}
+	if v.MatchPattern != nil {
+		s.WriteStruct(schemas.JsonBody_MatchPattern)
+		v.MatchPattern.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MatchScope != "" {
+		s.WriteString(schemas.JsonBody_MatchScope, string(v.MatchScope))
+	}
+	if v.OversizeHandling != "" {
+		s.WriteString(schemas.JsonBody_OversizeHandling, string(v.OversizeHandling))
+	}
+}
+func (v *JsonBody) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.JsonBody, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.JsonBody_InvalidFallbackBehavior:
+			var ev string
+			if err := d.ReadString(schemas.JsonBody_InvalidFallbackBehavior, &ev); err != nil {
+				return err
+			}
+			v.InvalidFallbackBehavior = BodyParsingFallbackBehavior(ev)
+			return nil
+		case schemas.JsonBody_MatchPattern:
+			v.MatchPattern = &JsonMatchPattern{}
+			return v.MatchPattern.Deserialize(d)
+		case schemas.JsonBody_MatchScope:
+			var ev string
+			if err := d.ReadString(schemas.JsonBody_MatchScope, &ev); err != nil {
+				return err
+			}
+			v.MatchScope = JsonMatchScope(ev)
+			return nil
+		case schemas.JsonBody_OversizeHandling:
+			var ev string
+			if err := d.ReadString(schemas.JsonBody_OversizeHandling, &ev); err != nil {
+				return err
+			}
+			v.OversizeHandling = OversizeHandling(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // The patterns to look for in the JSON body. WAF inspects the results of these
@@ -2237,6 +5799,35 @@ type JsonMatchPattern struct {
 	noSmithyDocumentSerde
 }
 
+func (v *JsonMatchPattern) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.JsonMatchPattern)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *JsonMatchPattern) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.All != nil {
+		s.WriteStruct(schemas.JsonMatchPattern_All)
+		v.All.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IncludedPaths != nil {
+		serializeJsonPointerPaths(s, schemas.JsonMatchPattern_IncludedPaths, v.IncludedPaths)
+	}
+}
+func (v *JsonMatchPattern) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.JsonMatchPattern, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.JsonMatchPattern_All:
+			v.All = &All{}
+			return v.All.Deserialize(d)
+		case schemas.JsonMatchPattern_IncludedPaths:
+			return deserializeJsonPointerPaths(d, schemas.JsonMatchPattern_IncludedPaths, &v.IncludedPaths)
+		}
+		return nil
+	})
+}
+
 // A single label container. This is used as an element of a label array in
 // multiple contexts, for example, in RuleLabels inside a Rule and in Labels inside a SampledHTTPRequest
 // .
@@ -2248,6 +5839,28 @@ type Label struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Label) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Label)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Label) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.Label_Name, *v.Name)
+	}
+}
+func (v *Label) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Label, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Label_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Label_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 // A rule statement to match against labels that have been added to the web
@@ -2287,6 +5900,38 @@ type LabelMatchStatement struct {
 	noSmithyDocumentSerde
 }
 
+func (v *LabelMatchStatement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LabelMatchStatement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LabelMatchStatement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.LabelMatchStatement_Key, *v.Key)
+	}
+	if v.Scope != "" {
+		s.WriteString(schemas.LabelMatchStatement_Scope, string(v.Scope))
+	}
+}
+func (v *LabelMatchStatement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LabelMatchStatement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LabelMatchStatement_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.LabelMatchStatement_Key, v.Key)
+		case schemas.LabelMatchStatement_Scope:
+			var ev string
+			if err := d.ReadString(schemas.LabelMatchStatement_Scope, &ev); err != nil {
+				return err
+			}
+			v.Scope = LabelMatchScope(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A single label name condition for a Condition in a logging filter.
 type LabelNameCondition struct {
 
@@ -2299,6 +5944,28 @@ type LabelNameCondition struct {
 	LabelName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *LabelNameCondition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LabelNameCondition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LabelNameCondition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LabelName != nil {
+		s.WriteString(schemas.LabelNameCondition_LabelName, *v.LabelName)
+	}
+}
+func (v *LabelNameCondition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LabelNameCondition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LabelNameCondition_LabelName:
+			v.LabelName = new(string)
+			return d.ReadString(schemas.LabelNameCondition_LabelName, v.LabelName)
+		}
+		return nil
+	})
 }
 
 // List of labels used by one or more of the rules of a RuleGroup. This summary object is
@@ -2315,6 +5982,28 @@ type LabelSummary struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *LabelSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LabelSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LabelSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.LabelSummary_Name, *v.Name)
+	}
+}
+func (v *LabelSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LabelSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LabelSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.LabelSummary_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 // Defines an association between logging destinations and a web ACL resource, for
@@ -2439,6 +6128,71 @@ type LoggingConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *LoggingConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LoggingConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LoggingConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LogDestinationConfigs != nil {
+		serializeLogDestinationConfigs(s, schemas.LoggingConfiguration_LogDestinationConfigs, v.LogDestinationConfigs)
+	}
+	if v.LogScope != "" {
+		s.WriteString(schemas.LoggingConfiguration_LogScope, string(v.LogScope))
+	}
+	if v.LogType != "" {
+		s.WriteString(schemas.LoggingConfiguration_LogType, string(v.LogType))
+	}
+	if v.LoggingFilter != nil {
+		s.WriteStruct(schemas.LoggingConfiguration_LoggingFilter)
+		v.LoggingFilter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ManagedByFirewallManager != false {
+		s.WriteBool(schemas.LoggingConfiguration_ManagedByFirewallManager, v.ManagedByFirewallManager)
+	}
+	if v.RedactedFields != nil {
+		serializeRedactedFields(s, schemas.LoggingConfiguration_RedactedFields, v.RedactedFields)
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.LoggingConfiguration_ResourceArn, *v.ResourceArn)
+	}
+}
+func (v *LoggingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LoggingConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LoggingConfiguration_LogDestinationConfigs:
+			return deserializeLogDestinationConfigs(d, schemas.LoggingConfiguration_LogDestinationConfigs, &v.LogDestinationConfigs)
+		case schemas.LoggingConfiguration_LogScope:
+			var ev string
+			if err := d.ReadString(schemas.LoggingConfiguration_LogScope, &ev); err != nil {
+				return err
+			}
+			v.LogScope = LogScope(ev)
+			return nil
+		case schemas.LoggingConfiguration_LogType:
+			var ev string
+			if err := d.ReadString(schemas.LoggingConfiguration_LogType, &ev); err != nil {
+				return err
+			}
+			v.LogType = LogType(ev)
+			return nil
+		case schemas.LoggingConfiguration_LoggingFilter:
+			v.LoggingFilter = &LoggingFilter{}
+			return v.LoggingFilter.Deserialize(d)
+		case schemas.LoggingConfiguration_ManagedByFirewallManager:
+			return d.ReadBool(schemas.LoggingConfiguration_ManagedByFirewallManager, &v.ManagedByFirewallManager)
+		case schemas.LoggingConfiguration_RedactedFields:
+			return deserializeRedactedFields(d, schemas.LoggingConfiguration_RedactedFields, &v.RedactedFields)
+		case schemas.LoggingConfiguration_ResourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.LoggingConfiguration_ResourceArn, v.ResourceArn)
+		}
+		return nil
+	})
+}
+
 // Filtering that specifies which web requests are kept in the logs and which are
 // dropped, defined for a web ACL's LoggingConfiguration.
 //
@@ -2458,6 +6212,37 @@ type LoggingFilter struct {
 	Filters []Filter
 
 	noSmithyDocumentSerde
+}
+
+func (v *LoggingFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LoggingFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LoggingFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DefaultBehavior != "" {
+		s.WriteString(schemas.LoggingFilter_DefaultBehavior, string(v.DefaultBehavior))
+	}
+	if v.Filters != nil {
+		serializeFilters(s, schemas.LoggingFilter_Filters, v.Filters)
+	}
+}
+func (v *LoggingFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LoggingFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LoggingFilter_DefaultBehavior:
+			var ev string
+			if err := d.ReadString(schemas.LoggingFilter_DefaultBehavior, &ev); err != nil {
+				return err
+			}
+			v.DefaultBehavior = FilterBehavior(ev)
+			return nil
+		case schemas.LoggingFilter_Filters:
+			return deserializeFilters(d, schemas.LoggingFilter_Filters, &v.Filters)
+		}
+		return nil
+	})
 }
 
 // The properties of a managed product, such as an Amazon Web Services Managed
@@ -2507,6 +6292,74 @@ type ManagedProductDescriptor struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ManagedProductDescriptor) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ManagedProductDescriptor)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ManagedProductDescriptor) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IsAdvancedManagedRuleSet != false {
+		s.WriteBool(schemas.ManagedProductDescriptor_IsAdvancedManagedRuleSet, v.IsAdvancedManagedRuleSet)
+	}
+	if v.IsVersioningSupported != false {
+		s.WriteBool(schemas.ManagedProductDescriptor_IsVersioningSupported, v.IsVersioningSupported)
+	}
+	if v.ManagedRuleSetName != nil {
+		s.WriteString(schemas.ManagedProductDescriptor_ManagedRuleSetName, *v.ManagedRuleSetName)
+	}
+	if v.ProductDescription != nil {
+		s.WriteString(schemas.ManagedProductDescriptor_ProductDescription, *v.ProductDescription)
+	}
+	if v.ProductId != nil {
+		s.WriteString(schemas.ManagedProductDescriptor_ProductId, *v.ProductId)
+	}
+	if v.ProductLink != nil {
+		s.WriteString(schemas.ManagedProductDescriptor_ProductLink, *v.ProductLink)
+	}
+	if v.ProductTitle != nil {
+		s.WriteString(schemas.ManagedProductDescriptor_ProductTitle, *v.ProductTitle)
+	}
+	if v.SnsTopicArn != nil {
+		s.WriteString(schemas.ManagedProductDescriptor_SnsTopicArn, *v.SnsTopicArn)
+	}
+	if v.VendorName != nil {
+		s.WriteString(schemas.ManagedProductDescriptor_VendorName, *v.VendorName)
+	}
+}
+func (v *ManagedProductDescriptor) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ManagedProductDescriptor, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ManagedProductDescriptor_IsAdvancedManagedRuleSet:
+			return d.ReadBool(schemas.ManagedProductDescriptor_IsAdvancedManagedRuleSet, &v.IsAdvancedManagedRuleSet)
+		case schemas.ManagedProductDescriptor_IsVersioningSupported:
+			return d.ReadBool(schemas.ManagedProductDescriptor_IsVersioningSupported, &v.IsVersioningSupported)
+		case schemas.ManagedProductDescriptor_ManagedRuleSetName:
+			v.ManagedRuleSetName = new(string)
+			return d.ReadString(schemas.ManagedProductDescriptor_ManagedRuleSetName, v.ManagedRuleSetName)
+		case schemas.ManagedProductDescriptor_ProductDescription:
+			v.ProductDescription = new(string)
+			return d.ReadString(schemas.ManagedProductDescriptor_ProductDescription, v.ProductDescription)
+		case schemas.ManagedProductDescriptor_ProductId:
+			v.ProductId = new(string)
+			return d.ReadString(schemas.ManagedProductDescriptor_ProductId, v.ProductId)
+		case schemas.ManagedProductDescriptor_ProductLink:
+			v.ProductLink = new(string)
+			return d.ReadString(schemas.ManagedProductDescriptor_ProductLink, v.ProductLink)
+		case schemas.ManagedProductDescriptor_ProductTitle:
+			v.ProductTitle = new(string)
+			return d.ReadString(schemas.ManagedProductDescriptor_ProductTitle, v.ProductTitle)
+		case schemas.ManagedProductDescriptor_SnsTopicArn:
+			v.SnsTopicArn = new(string)
+			return d.ReadString(schemas.ManagedProductDescriptor_SnsTopicArn, v.SnsTopicArn)
+		case schemas.ManagedProductDescriptor_VendorName:
+			v.VendorName = new(string)
+			return d.ReadString(schemas.ManagedProductDescriptor_VendorName, v.VendorName)
+		}
+		return nil
+	})
+}
+
 // Additional information that's used by a managed rule group. Many managed rule
 // groups don't require this.
 //
@@ -2518,6 +6371,11 @@ type ManagedProductDescriptor struct {
 //     the registration and sign-up pages of your application and the locations in the
 //     account creation request payload of data, such as the user email and phone
 //     number fields.
+//
+//   - Use the AWSManagedRulesAISecurityRuleSet configuration object to configure
+//     the AI security managed rule group. The configuration specifies whether the rule
+//     group uses Amazon Bedrock Guardrails to inspect web requests, or web requests
+//     and responses, and the IAM role that WAF uses to call Amazon Bedrock Guardrails.
 //
 //   - Use the AWSManagedRulesAntiDDoSRuleSet configuration object to configure the
 //     anti-DDoS managed rule group. The configuration includes the sensitivity levels
@@ -2548,6 +6406,17 @@ type ManagedRuleGroupConfig struct {
 	// [WAF Fraud Control account creation fraud prevention (ACFP) rule group]: https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-acfp.html
 	// [WAF Fraud Control account creation fraud prevention (ACFP)]: https://docs.aws.amazon.com/waf/latest/developerguide/waf-acfp.html
 	AWSManagedRulesACFPRuleSet *AWSManagedRulesACFPRuleSet
+
+	// Additional configuration for using the AI security managed rule group,
+	// AWSManagedRulesAISecurityRuleSet . Use this to specify whether the rule group
+	// uses Amazon Bedrock Guardrails to inspect web requests, or web requests and
+	// responses.
+	//
+	// For information about the Amazon Web Services Managed Rules rule groups, see [Amazon Web Services Managed Rules rule groups list]
+	// in the WAF Developer Guide.
+	//
+	// [Amazon Web Services Managed Rules rule groups list]: https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-list
+	AWSManagedRulesAISecurityRuleSet *AWSManagedRulesAISecurityRuleSet
 
 	// Additional configuration for using the account takeover prevention (ATP)
 	// managed rule group, AWSManagedRulesATPRuleSet . Use this to provide login
@@ -2617,6 +6486,94 @@ type ManagedRuleGroupConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ManagedRuleGroupConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ManagedRuleGroupConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ManagedRuleGroupConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AWSManagedRulesACFPRuleSet != nil {
+		s.WriteStruct(schemas.ManagedRuleGroupConfig_AWSManagedRulesACFPRuleSet)
+		v.AWSManagedRulesACFPRuleSet.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AWSManagedRulesAISecurityRuleSet != nil {
+		s.WriteStruct(schemas.ManagedRuleGroupConfig_AWSManagedRulesAISecurityRuleSet)
+		v.AWSManagedRulesAISecurityRuleSet.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AWSManagedRulesATPRuleSet != nil {
+		s.WriteStruct(schemas.ManagedRuleGroupConfig_AWSManagedRulesATPRuleSet)
+		v.AWSManagedRulesATPRuleSet.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AWSManagedRulesAntiDDoSRuleSet != nil {
+		s.WriteStruct(schemas.ManagedRuleGroupConfig_AWSManagedRulesAntiDDoSRuleSet)
+		v.AWSManagedRulesAntiDDoSRuleSet.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AWSManagedRulesBotControlRuleSet != nil {
+		s.WriteStruct(schemas.ManagedRuleGroupConfig_AWSManagedRulesBotControlRuleSet)
+		v.AWSManagedRulesBotControlRuleSet.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LoginPath != nil {
+		s.WriteString(schemas.ManagedRuleGroupConfig_LoginPath, *v.LoginPath)
+	}
+	if v.PasswordField != nil {
+		s.WriteStruct(schemas.ManagedRuleGroupConfig_PasswordField)
+		v.PasswordField.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PayloadType != "" {
+		s.WriteString(schemas.ManagedRuleGroupConfig_PayloadType, string(v.PayloadType))
+	}
+	if v.UsernameField != nil {
+		s.WriteStruct(schemas.ManagedRuleGroupConfig_UsernameField)
+		v.UsernameField.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ManagedRuleGroupConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ManagedRuleGroupConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ManagedRuleGroupConfig_AWSManagedRulesACFPRuleSet:
+			v.AWSManagedRulesACFPRuleSet = &AWSManagedRulesACFPRuleSet{}
+			return v.AWSManagedRulesACFPRuleSet.Deserialize(d)
+		case schemas.ManagedRuleGroupConfig_AWSManagedRulesAISecurityRuleSet:
+			v.AWSManagedRulesAISecurityRuleSet = &AWSManagedRulesAISecurityRuleSet{}
+			return v.AWSManagedRulesAISecurityRuleSet.Deserialize(d)
+		case schemas.ManagedRuleGroupConfig_AWSManagedRulesATPRuleSet:
+			v.AWSManagedRulesATPRuleSet = &AWSManagedRulesATPRuleSet{}
+			return v.AWSManagedRulesATPRuleSet.Deserialize(d)
+		case schemas.ManagedRuleGroupConfig_AWSManagedRulesAntiDDoSRuleSet:
+			v.AWSManagedRulesAntiDDoSRuleSet = &AWSManagedRulesAntiDDoSRuleSet{}
+			return v.AWSManagedRulesAntiDDoSRuleSet.Deserialize(d)
+		case schemas.ManagedRuleGroupConfig_AWSManagedRulesBotControlRuleSet:
+			v.AWSManagedRulesBotControlRuleSet = &AWSManagedRulesBotControlRuleSet{}
+			return v.AWSManagedRulesBotControlRuleSet.Deserialize(d)
+		case schemas.ManagedRuleGroupConfig_LoginPath:
+			v.LoginPath = new(string)
+			return d.ReadString(schemas.ManagedRuleGroupConfig_LoginPath, v.LoginPath)
+		case schemas.ManagedRuleGroupConfig_PasswordField:
+			v.PasswordField = &PasswordField{}
+			return v.PasswordField.Deserialize(d)
+		case schemas.ManagedRuleGroupConfig_PayloadType:
+			var ev string
+			if err := d.ReadString(schemas.ManagedRuleGroupConfig_PayloadType, &ev); err != nil {
+				return err
+			}
+			v.PayloadType = PayloadType(ev)
+			return nil
+		case schemas.ManagedRuleGroupConfig_UsernameField:
+			v.UsernameField = &UsernameField{}
+			return v.UsernameField.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A rule statement used to run the rules that are defined in a managed rule
 // group. To use this, provide the vendor name and the name of the rule group in
 // this statement. You can retrieve the required names by calling ListAvailableManagedRuleGroups.
@@ -2665,6 +6622,11 @@ type ManagedRuleGroupStatement struct {
 	//   account creation request payload of data, such as the user email and phone
 	//   number fields.
 	//
+	//   - Use the AWSManagedRulesAISecurityRuleSet configuration object to configure
+	//   the AI security managed rule group. The configuration specifies whether the rule
+	//   group uses Amazon Bedrock Guardrails to inspect web requests, or web requests
+	//   and responses, and the IAM role that WAF uses to call Amazon Bedrock Guardrails.
+	//
 	//   - Use the AWSManagedRulesAntiDDoSRuleSet configuration object to configure the
 	//   anti-DDoS managed rule group. The configuration includes the sensitivity levels
 	//   to use in the rules that typically block and challenge requests that might be
@@ -2712,6 +6674,63 @@ type ManagedRuleGroupStatement struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ManagedRuleGroupStatement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ManagedRuleGroupStatement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ManagedRuleGroupStatement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExcludedRules != nil {
+		serializeExcludedRules(s, schemas.ManagedRuleGroupStatement_ExcludedRules, v.ExcludedRules)
+	}
+	if v.ManagedRuleGroupConfigs != nil {
+		serializeManagedRuleGroupConfigs(s, schemas.ManagedRuleGroupStatement_ManagedRuleGroupConfigs, v.ManagedRuleGroupConfigs)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ManagedRuleGroupStatement_Name, *v.Name)
+	}
+	if v.RuleActionOverrides != nil {
+		serializeRuleActionOverrides(s, schemas.ManagedRuleGroupStatement_RuleActionOverrides, v.RuleActionOverrides)
+	}
+	if v.ScopeDownStatement != nil {
+		s.WriteStruct(schemas.ManagedRuleGroupStatement_ScopeDownStatement)
+		v.ScopeDownStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VendorName != nil {
+		s.WriteString(schemas.ManagedRuleGroupStatement_VendorName, *v.VendorName)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.ManagedRuleGroupStatement_Version, *v.Version)
+	}
+}
+func (v *ManagedRuleGroupStatement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ManagedRuleGroupStatement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ManagedRuleGroupStatement_ExcludedRules:
+			return deserializeExcludedRules(d, schemas.ManagedRuleGroupStatement_ExcludedRules, &v.ExcludedRules)
+		case schemas.ManagedRuleGroupStatement_ManagedRuleGroupConfigs:
+			return deserializeManagedRuleGroupConfigs(d, schemas.ManagedRuleGroupStatement_ManagedRuleGroupConfigs, &v.ManagedRuleGroupConfigs)
+		case schemas.ManagedRuleGroupStatement_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ManagedRuleGroupStatement_Name, v.Name)
+		case schemas.ManagedRuleGroupStatement_RuleActionOverrides:
+			return deserializeRuleActionOverrides(d, schemas.ManagedRuleGroupStatement_RuleActionOverrides, &v.RuleActionOverrides)
+		case schemas.ManagedRuleGroupStatement_ScopeDownStatement:
+			v.ScopeDownStatement = &Statement{}
+			return v.ScopeDownStatement.Deserialize(d)
+		case schemas.ManagedRuleGroupStatement_VendorName:
+			v.VendorName = new(string)
+			return d.ReadString(schemas.ManagedRuleGroupStatement_VendorName, v.VendorName)
+		case schemas.ManagedRuleGroupStatement_Version:
+			v.Version = new(string)
+			return d.ReadString(schemas.ManagedRuleGroupStatement_Version, v.Version)
+		}
+		return nil
+	})
+}
+
 // High-level information about a managed rule group, returned by ListAvailableManagedRuleGroups. This provides
 // information like the name and vendor name, that you provide when you add a ManagedRuleGroupStatementto a
 // web ACL. Managed rule groups include Amazon Web Services Managed Rules rule
@@ -2739,6 +6758,45 @@ type ManagedRuleGroupSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ManagedRuleGroupSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ManagedRuleGroupSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ManagedRuleGroupSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.ManagedRuleGroupSummary_Description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ManagedRuleGroupSummary_Name, *v.Name)
+	}
+	if v.VendorName != nil {
+		s.WriteString(schemas.ManagedRuleGroupSummary_VendorName, *v.VendorName)
+	}
+	if v.VersioningSupported != false {
+		s.WriteBool(schemas.ManagedRuleGroupSummary_VersioningSupported, v.VersioningSupported)
+	}
+}
+func (v *ManagedRuleGroupSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ManagedRuleGroupSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ManagedRuleGroupSummary_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ManagedRuleGroupSummary_Description, v.Description)
+		case schemas.ManagedRuleGroupSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ManagedRuleGroupSummary_Name, v.Name)
+		case schemas.ManagedRuleGroupSummary_VendorName:
+			v.VendorName = new(string)
+			return d.ReadString(schemas.ManagedRuleGroupSummary_VendorName, v.VendorName)
+		case schemas.ManagedRuleGroupSummary_VersioningSupported:
+			return d.ReadBool(schemas.ManagedRuleGroupSummary_VersioningSupported, &v.VersioningSupported)
+		}
+		return nil
+	})
+}
+
 // Describes a single version of a managed rule group.
 type ManagedRuleGroupVersion struct {
 
@@ -2750,6 +6808,34 @@ type ManagedRuleGroupVersion struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ManagedRuleGroupVersion) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ManagedRuleGroupVersion)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ManagedRuleGroupVersion) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LastUpdateTimestamp != nil {
+		s.WriteTime(schemas.ManagedRuleGroupVersion_LastUpdateTimestamp, *v.LastUpdateTimestamp)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ManagedRuleGroupVersion_Name, *v.Name)
+	}
+}
+func (v *ManagedRuleGroupVersion) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ManagedRuleGroupVersion, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ManagedRuleGroupVersion_LastUpdateTimestamp:
+			v.LastUpdateTimestamp = new(time.Time)
+			return d.ReadTime(schemas.ManagedRuleGroupVersion_LastUpdateTimestamp, v.LastUpdateTimestamp)
+		case schemas.ManagedRuleGroupVersion_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ManagedRuleGroupVersion_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 // A set of rules that is managed by Amazon Web Services and Amazon Web Services
@@ -2815,6 +6901,63 @@ type ManagedRuleSet struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ManagedRuleSet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ManagedRuleSet)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ManagedRuleSet) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.ManagedRuleSet_ARN, *v.ARN)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ManagedRuleSet_Description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ManagedRuleSet_Id, *v.Id)
+	}
+	if v.LabelNamespace != nil {
+		s.WriteString(schemas.ManagedRuleSet_LabelNamespace, *v.LabelNamespace)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ManagedRuleSet_Name, *v.Name)
+	}
+	if v.PublishedVersions != nil {
+		serializePublishedVersions(s, schemas.ManagedRuleSet_PublishedVersions, v.PublishedVersions)
+	}
+	if v.RecommendedVersion != nil {
+		s.WriteString(schemas.ManagedRuleSet_RecommendedVersion, *v.RecommendedVersion)
+	}
+}
+func (v *ManagedRuleSet) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ManagedRuleSet, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ManagedRuleSet_ARN:
+			v.ARN = new(string)
+			return d.ReadString(schemas.ManagedRuleSet_ARN, v.ARN)
+		case schemas.ManagedRuleSet_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ManagedRuleSet_Description, v.Description)
+		case schemas.ManagedRuleSet_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ManagedRuleSet_Id, v.Id)
+		case schemas.ManagedRuleSet_LabelNamespace:
+			v.LabelNamespace = new(string)
+			return d.ReadString(schemas.ManagedRuleSet_LabelNamespace, v.LabelNamespace)
+		case schemas.ManagedRuleSet_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ManagedRuleSet_Name, v.Name)
+		case schemas.ManagedRuleSet_PublishedVersions:
+			return deserializePublishedVersions(d, schemas.ManagedRuleSet_PublishedVersions, &v.PublishedVersions)
+		case schemas.ManagedRuleSet_RecommendedVersion:
+			v.RecommendedVersion = new(string)
+			return d.ReadString(schemas.ManagedRuleSet_RecommendedVersion, v.RecommendedVersion)
+		}
+		return nil
+	})
+}
+
 // High-level information for a managed rule set.
 //
 // This is intended for use only by vendors of managed rule sets. Vendors are
@@ -2873,6 +7016,58 @@ type ManagedRuleSetSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ManagedRuleSetSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ManagedRuleSetSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ManagedRuleSetSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.ManagedRuleSetSummary_ARN, *v.ARN)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ManagedRuleSetSummary_Description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ManagedRuleSetSummary_Id, *v.Id)
+	}
+	if v.LabelNamespace != nil {
+		s.WriteString(schemas.ManagedRuleSetSummary_LabelNamespace, *v.LabelNamespace)
+	}
+	if v.LockToken != nil {
+		s.WriteString(schemas.ManagedRuleSetSummary_LockToken, *v.LockToken)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ManagedRuleSetSummary_Name, *v.Name)
+	}
+}
+func (v *ManagedRuleSetSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ManagedRuleSetSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ManagedRuleSetSummary_ARN:
+			v.ARN = new(string)
+			return d.ReadString(schemas.ManagedRuleSetSummary_ARN, v.ARN)
+		case schemas.ManagedRuleSetSummary_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ManagedRuleSetSummary_Description, v.Description)
+		case schemas.ManagedRuleSetSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ManagedRuleSetSummary_Id, v.Id)
+		case schemas.ManagedRuleSetSummary_LabelNamespace:
+			v.LabelNamespace = new(string)
+			return d.ReadString(schemas.ManagedRuleSetSummary_LabelNamespace, v.LabelNamespace)
+		case schemas.ManagedRuleSetSummary_LockToken:
+			v.LockToken = new(string)
+			return d.ReadString(schemas.ManagedRuleSetSummary_LockToken, v.LockToken)
+		case schemas.ManagedRuleSetSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ManagedRuleSetSummary_Name, v.Name)
+		}
+		return nil
+	})
+}
+
 // Information for a single version of a managed rule set.
 //
 // This is intended for use only by vendors of managed rule sets. Vendors are
@@ -2926,6 +7121,58 @@ type ManagedRuleSetVersion struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ManagedRuleSetVersion) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ManagedRuleSetVersion)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ManagedRuleSetVersion) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociatedRuleGroupArn != nil {
+		s.WriteString(schemas.ManagedRuleSetVersion_AssociatedRuleGroupArn, *v.AssociatedRuleGroupArn)
+	}
+	if v.Capacity != nil {
+		s.WriteInt64(schemas.ManagedRuleSetVersion_Capacity, *v.Capacity)
+	}
+	if v.ExpiryTimestamp != nil {
+		s.WriteTime(schemas.ManagedRuleSetVersion_ExpiryTimestamp, *v.ExpiryTimestamp)
+	}
+	if v.ForecastedLifetime != nil {
+		s.WriteInt32(schemas.ManagedRuleSetVersion_ForecastedLifetime, *v.ForecastedLifetime)
+	}
+	if v.LastUpdateTimestamp != nil {
+		s.WriteTime(schemas.ManagedRuleSetVersion_LastUpdateTimestamp, *v.LastUpdateTimestamp)
+	}
+	if v.PublishTimestamp != nil {
+		s.WriteTime(schemas.ManagedRuleSetVersion_PublishTimestamp, *v.PublishTimestamp)
+	}
+}
+func (v *ManagedRuleSetVersion) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ManagedRuleSetVersion, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ManagedRuleSetVersion_AssociatedRuleGroupArn:
+			v.AssociatedRuleGroupArn = new(string)
+			return d.ReadString(schemas.ManagedRuleSetVersion_AssociatedRuleGroupArn, v.AssociatedRuleGroupArn)
+		case schemas.ManagedRuleSetVersion_Capacity:
+			v.Capacity = new(int64)
+			return d.ReadInt64(schemas.ManagedRuleSetVersion_Capacity, v.Capacity)
+		case schemas.ManagedRuleSetVersion_ExpiryTimestamp:
+			v.ExpiryTimestamp = new(time.Time)
+			return d.ReadTime(schemas.ManagedRuleSetVersion_ExpiryTimestamp, v.ExpiryTimestamp)
+		case schemas.ManagedRuleSetVersion_ForecastedLifetime:
+			v.ForecastedLifetime = new(int32)
+			return d.ReadInt32(schemas.ManagedRuleSetVersion_ForecastedLifetime, v.ForecastedLifetime)
+		case schemas.ManagedRuleSetVersion_LastUpdateTimestamp:
+			v.LastUpdateTimestamp = new(time.Time)
+			return d.ReadTime(schemas.ManagedRuleSetVersion_LastUpdateTimestamp, v.LastUpdateTimestamp)
+		case schemas.ManagedRuleSetVersion_PublishTimestamp:
+			v.PublishTimestamp = new(time.Time)
+			return d.ReadTime(schemas.ManagedRuleSetVersion_PublishTimestamp, v.PublishTimestamp)
+		}
+		return nil
+	})
+}
+
 // Inspect the HTTP method of the web request. The method indicates the type of
 // operation that the request is asking the origin to perform.
 //
@@ -2934,6 +7181,22 @@ type ManagedRuleSetVersion struct {
 // JSON specification: "Method": {}
 type Method struct {
 	noSmithyDocumentSerde
+}
+
+func (v *Method) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Method)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Method) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *Method) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Method, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
 }
 
 // Information for a release of the mobile SDK, including release notes and tags.
@@ -2961,6 +7224,263 @@ type MobileSdkRelease struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MobileSdkRelease) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MobileSdkRelease)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MobileSdkRelease) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReleaseNotes != nil {
+		s.WriteString(schemas.MobileSdkRelease_ReleaseNotes, *v.ReleaseNotes)
+	}
+	if v.ReleaseVersion != nil {
+		s.WriteString(schemas.MobileSdkRelease_ReleaseVersion, *v.ReleaseVersion)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.MobileSdkRelease_Tags, v.Tags)
+	}
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.MobileSdkRelease_Timestamp, *v.Timestamp)
+	}
+}
+func (v *MobileSdkRelease) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MobileSdkRelease, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MobileSdkRelease_ReleaseNotes:
+			v.ReleaseNotes = new(string)
+			return d.ReadString(schemas.MobileSdkRelease_ReleaseNotes, v.ReleaseNotes)
+		case schemas.MobileSdkRelease_ReleaseVersion:
+			v.ReleaseVersion = new(string)
+			return d.ReadString(schemas.MobileSdkRelease_ReleaseVersion, v.ReleaseVersion)
+		case schemas.MobileSdkRelease_Tags:
+			return deserializeTagList(d, schemas.MobileSdkRelease_Tags, &v.Tags)
+		case schemas.MobileSdkRelease_Timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.MobileSdkRelease_Timestamp, v.Timestamp)
+		}
+		return nil
+	})
+}
+
+// The monetization configuration for a web ACL or rule group. Specifies the
+// payment settlement options (self-managed crypto wallets in CryptoConfig , a
+// connected account in ConnectedAccountConfigs , or both) and the currency mode
+// for artificial intelligence (AI) bot monetization. You must provide this
+// configuration when any rule in the web ACL or rule group uses the Monetize
+// action.
+type MonetizationConfig struct {
+
+	// The connected account configurations for settling AI bot payments through a
+	// connected account with a supported third-party payment provider (Stripe), as an
+	// alternative to the self-managed wallets in CryptoConfig . You can provide
+	// CryptoConfig , ConnectedAccountConfigs , or both; however, a given blockchain
+	// network (chain) can be used by only one of them. Currently supports exactly one
+	// connected account.
+	ConnectedAccountConfigs []ConnectedAccountConfig
+
+	// The cryptocurrency payment configuration, including the blockchain networks and
+	// wallet addresses where you receive payments.
+	CryptoConfig *CryptoConfig
+
+	// Specifies whether the configuration uses real or test currency. If not
+	// specified, defaults to REAL . Connected account configurations support
+	// production settlement only; TEST is not supported when ConnectedAccountConfigs
+	// is present.
+	//
+	// Valid values:
+	//
+	//   - REAL - Settle payments in USDC on production blockchain networks (Base,
+	//   Solana).
+	//
+	//   - TEST - Settle on testnet networks (Base Sepolia, Solana Devnet) with tokens
+	//   that have no monetary value.
+	CurrencyMode CurrencyMode
+
+	noSmithyDocumentSerde
+}
+
+func (v *MonetizationConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MonetizationConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MonetizationConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectedAccountConfigs != nil {
+		serializeConnectedAccountConfigs(s, schemas.MonetizationConfig_ConnectedAccountConfigs, v.ConnectedAccountConfigs)
+	}
+	if v.CryptoConfig != nil {
+		s.WriteStruct(schemas.MonetizationConfig_CryptoConfig)
+		v.CryptoConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CurrencyMode != "" {
+		s.WriteString(schemas.MonetizationConfig_CurrencyMode, string(v.CurrencyMode))
+	}
+}
+func (v *MonetizationConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MonetizationConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MonetizationConfig_ConnectedAccountConfigs:
+			return deserializeConnectedAccountConfigs(d, schemas.MonetizationConfig_ConnectedAccountConfigs, &v.ConnectedAccountConfigs)
+		case schemas.MonetizationConfig_CryptoConfig:
+			v.CryptoConfig = &CryptoConfig{}
+			return v.CryptoConfig.Deserialize(d)
+		case schemas.MonetizationConfig_CurrencyMode:
+			var ev string
+			if err := d.ReadString(schemas.MonetizationConfig_CurrencyMode, &ev); err != nil {
+				return err
+			}
+			v.CurrencyMode = CurrencyMode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A filter for narrowing monetization statistics and settlement record results.
+// Specify a filter name and one or more values to match.
+//
+// Filter behavior:
+//
+//   - Multiple values within one filter: OR (match any)
+//
+//   - Multiple filters: AND (all must match)
+//
+//   - No duplicate filter names allowed (rejected with error)
+//
+//   - Duplicate values within a filter are silently deduplicated
+//
+//   - If no CurrencyMode filter is specified, defaults to REAL
+type MonetizationFilter struct {
+
+	// The filter name. Format: Key is a string, Value is a list of strings.
+	//
+	// Enum-restricted (invalid values rejected):
+	//
+	//   - CurrencyMode : REAL , TEST
+	//
+	//   - ChainName : BASE , SOLANA , BASE_SEPOLIA , SOLANA_DEVNET
+	//
+	//   - SettlementStatus : SETTLED , PENDING , FAILED , SERVICE_ERROR ,
+	//   SKIPPED_ORIGIN_ERROR , DUPLICATE
+	//
+	//   - HttpSourceName : CF , ALB , APIGW , APPRUNNER , COGNITO , VERIFIED_ACCESS
+	//
+	// ARN-validated:
+	//
+	//   - WebACLArn : valid WAFv2 web ACL ARN
+	//
+	// Free-text (any string up to 256 chars):
+	//
+	//   - SourceName : The name of the bot. Populated from Bot Control verified bot
+	//   labels.
+	//
+	//   - SourceCategory : The category classification of the bot. From Bot Control
+	//   categorization.
+	//
+	//   - Intent : The declared intent of the bot request.
+	//
+	//   - Organization : The organization operating the bot.
+	//
+	//   - UriPathPrefix : The URI path of the request that was monetized.
+	//
+	//   - RequestId : The WAF request ID associated with the transaction. Matches the
+	//   requestId in WAF logs. Pattern: ^[a-zA-Z0-9:._\-=+/]+$
+	//
+	//   - TransactionId : The blockchain transaction identifier. Pattern:
+	//   ^[a-zA-Z0-9:._\-=+/]+$
+	//
+	//   - TerminatingRuleName : The name of the WAF rule that triggered the Monetize
+	//   action.
+	//
+	//   - PayerAddress : The blockchain wallet address of the paying client. Pattern:
+	//   ^[a-zA-Z0-9:._\-=+/]+$
+	//
+	//   - HttpSourceId : The identifier of the Amazon Web Services resource associated
+	//   with the web ACL (for example, CloudFront distribution ID).
+	//
+	// This member is required.
+	Name *string
+
+	// The values to filter on. Specify as a list of strings. Results match any of the
+	// specified values (OR logic). Duplicate values are silently deduplicated.
+	// Maximum: 20 values per filter.
+	//
+	// This member is required.
+	Values []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *MonetizationFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MonetizationFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MonetizationFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.MonetizationFilter_Name, *v.Name)
+	}
+	if v.Values != nil {
+		serializeMonetizationFilterValueList(s, schemas.MonetizationFilter_Values, v.Values)
+	}
+}
+func (v *MonetizationFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MonetizationFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MonetizationFilter_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.MonetizationFilter_Name, v.Name)
+		case schemas.MonetizationFilter_Values:
+			return deserializeMonetizationFilterValueList(d, schemas.MonetizationFilter_Values, &v.Values)
+		}
+		return nil
+	})
+}
+
+// Specifies the monetize action settings for a rule. When WAF applies this
+// action, it returns an HTTP 402 Payment Required response containing pricing
+// information that the requesting client uses to complete payment and gain access
+// to the resource. This is a terminating action-if the client does not complete
+// the 402 payment flow, the request is blocked. This action is available only for
+// web ACLs associated with Amazon CloudFront distributions. You must configure a
+// MonetizationConfig on the web ACL or rule group before adding rules that use
+// this action. You cannot use the Monetize action for rate-based rules.
+type MonetizeAction struct {
+
+	// An integer multiplier applied to the base price defined in the web ACL's
+	// MonetizationConfig . The effective price for the request is the base price
+	// multiplied by this value. Specify as a string. Valid values: 1 to 100.
+	PriceMultiplier *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *MonetizeAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MonetizeAction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MonetizeAction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PriceMultiplier != nil {
+		s.WriteString(schemas.MonetizeAction_PriceMultiplier, *v.PriceMultiplier)
+	}
+}
+func (v *MonetizeAction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MonetizeAction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MonetizeAction_PriceMultiplier:
+			v.PriceMultiplier = new(string)
+			return d.ReadString(schemas.MonetizeAction_PriceMultiplier, v.PriceMultiplier)
+		}
+		return nil
+	})
+}
+
 // Specifies that WAF should do nothing. This is used for the OverrideAction
 // setting on a Rulewhen the rule uses a rule group reference statement.
 //
@@ -2970,6 +7490,22 @@ type MobileSdkRelease struct {
 // JSON specification: "None": {}
 type NoneAction struct {
 	noSmithyDocumentSerde
+}
+
+func (v *NoneAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoneAction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoneAction) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *NoneAction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoneAction, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
 }
 
 // A logical rule statement used to negate the results of another rule statement.
@@ -2982,6 +7518,30 @@ type NotStatement struct {
 	Statement *Statement
 
 	noSmithyDocumentSerde
+}
+
+func (v *NotStatement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NotStatement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NotStatement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Statement != nil {
+		s.WriteStruct(schemas.NotStatement_Statement)
+		v.Statement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *NotStatement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NotStatement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NotStatement_Statement:
+			v.Statement = &Statement{}
+			return v.Statement.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Configures the level of DDoS protection that applies to web ACLs associated
@@ -3005,6 +7565,32 @@ type OnSourceDDoSProtectionConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OnSourceDDoSProtectionConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OnSourceDDoSProtectionConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OnSourceDDoSProtectionConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ALBLowReputationMode != "" {
+		s.WriteString(schemas.OnSourceDDoSProtectionConfig_ALBLowReputationMode, string(v.ALBLowReputationMode))
+	}
+}
+func (v *OnSourceDDoSProtectionConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OnSourceDDoSProtectionConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OnSourceDDoSProtectionConfig_ALBLowReputationMode:
+			var ev string
+			if err := d.ReadString(schemas.OnSourceDDoSProtectionConfig_ALBLowReputationMode, &ev); err != nil {
+				return err
+			}
+			v.ALBLowReputationMode = LowReputationMode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A logical rule statement used to combine other rule statements with OR logic.
 // You provide more than one Statementwithin the OrStatement .
 type OrStatement struct {
@@ -3016,6 +7602,27 @@ type OrStatement struct {
 	Statements []Statement
 
 	noSmithyDocumentSerde
+}
+
+func (v *OrStatement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OrStatement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OrStatement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Statements != nil {
+		serializeStatements(s, schemas.OrStatement_Statements, v.Statements)
+	}
+}
+func (v *OrStatement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OrStatement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OrStatement_Statements:
+			return deserializeStatements(d, schemas.OrStatement_Statements, &v.Statements)
+		}
+		return nil
+	})
 }
 
 // The action to use in the place of the action that results from the rule group
@@ -3044,6 +7651,38 @@ type OverrideAction struct {
 	None *NoneAction
 
 	noSmithyDocumentSerde
+}
+
+func (v *OverrideAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OverrideAction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OverrideAction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Count != nil {
+		s.WriteStruct(schemas.OverrideAction_Count)
+		v.Count.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.None != nil {
+		s.WriteStruct(schemas.OverrideAction_None)
+		v.None.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *OverrideAction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OverrideAction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OverrideAction_Count:
+			v.Count = &CountAction{}
+			return v.Count.Deserialize(d)
+		case schemas.OverrideAction_None:
+			v.None = &NoneAction{}
+			return v.None.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // The name of the field in the request payload that contains your customer's
@@ -3077,6 +7716,28 @@ type PasswordField struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PasswordField) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PasswordField)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PasswordField) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Identifier != nil {
+		s.WriteString(schemas.PasswordField_Identifier, *v.Identifier)
+	}
+}
+func (v *PasswordField) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PasswordField, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PasswordField_Identifier:
+			v.Identifier = new(string)
+			return d.ReadString(schemas.PasswordField_Identifier, v.Identifier)
+		}
+		return nil
+	})
+}
+
 // Statistics about bot traffic to a specific URI path, including the path,
 // request count, percentage of total traffic, and the top bots accessing that
 // path.
@@ -3108,6 +7769,117 @@ type PathStatistics struct {
 	TopBots []BotStatistics
 
 	noSmithyDocumentSerde
+}
+
+func (v *PathStatistics) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PathStatistics)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PathStatistics) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Path != nil {
+		s.WriteString(schemas.PathStatistics_Path, *v.Path)
+	}
+	s.WriteFloat64(schemas.PathStatistics_Percentage, v.Percentage)
+	s.WriteInt64(schemas.PathStatistics_RequestCount, v.RequestCount)
+	if v.Source != nil {
+		s.WriteStruct(schemas.PathStatistics_Source)
+		v.Source.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TopBots != nil {
+		serializeBotStatisticsList(s, schemas.PathStatistics_TopBots, v.TopBots)
+	}
+}
+func (v *PathStatistics) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PathStatistics, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PathStatistics_Path:
+			v.Path = new(string)
+			return d.ReadString(schemas.PathStatistics_Path, v.Path)
+		case schemas.PathStatistics_Percentage:
+			return d.ReadFloat64(schemas.PathStatistics_Percentage, &v.Percentage)
+		case schemas.PathStatistics_RequestCount:
+			return d.ReadInt64(schemas.PathStatistics_RequestCount, &v.RequestCount)
+		case schemas.PathStatistics_Source:
+			v.Source = &FilterSource{}
+			return v.Source.Deserialize(d)
+		case schemas.PathStatistics_TopBots:
+			return deserializeBotStatisticsList(d, schemas.PathStatistics_TopBots, &v.TopBots)
+		}
+		return nil
+	})
+}
+
+// A blockchain payment network configuration for receiving AI bot monetization
+// payments. Specifies the blockchain chain, your wallet address on that chain, and
+// the price per request.
+type PaymentNetwork struct {
+
+	// The blockchain network for receiving payments. Production networks: BASE (Base
+	// mainnet), SOLANA (Solana mainnet). Test networks: BASE_SEPOLIA (Base Sepolia
+	// testnet), SOLANA_DEVNET (Solana Devnet).
+	//
+	// This member is required.
+	Chain BlockchainChain
+
+	// The price configuration for this payment network. Currently supports a single
+	// price entry in USDC.
+	//
+	// This member is required.
+	Prices []Price
+
+	// Your wallet address on the specified blockchain where payments are sent. For
+	// EVM chains (Base, Base Sepolia), provide a valid Ethereum address (42 characters
+	// including 0x prefix). For Solana chains, provide a valid Base58-encoded public
+	// key (32-44 characters).
+	//
+	// For EVM addresses, WAF performs EIP-55 checksum validation for typo detection
+	// when the address uses a mix of lower and upper case letters. You can bypass this
+	// validation by providing the address in all lowercase or all uppercase.
+	//
+	// This member is required.
+	WalletAddress *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PaymentNetwork) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentNetwork)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PaymentNetwork) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Chain != "" {
+		s.WriteString(schemas.PaymentNetwork_Chain, string(v.Chain))
+	}
+	if v.Prices != nil {
+		serializePrices(s, schemas.PaymentNetwork_Prices, v.Prices)
+	}
+	if v.WalletAddress != nil {
+		s.WriteString(schemas.PaymentNetwork_WalletAddress, *v.WalletAddress)
+	}
+}
+func (v *PaymentNetwork) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PaymentNetwork, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PaymentNetwork_Chain:
+			var ev string
+			if err := d.ReadString(schemas.PaymentNetwork_Chain, &ev); err != nil {
+				return err
+			}
+			v.Chain = BlockchainChain(ev)
+			return nil
+		case schemas.PaymentNetwork_Prices:
+			return deserializePrices(d, schemas.PaymentNetwork_Prices, &v.Prices)
+		case schemas.PaymentNetwork_WalletAddress:
+			v.WalletAddress = new(string)
+			return d.ReadString(schemas.PaymentNetwork_WalletAddress, v.WalletAddress)
+		}
+		return nil
+	})
 }
 
 // The name of a field in the request payload that contains part or all of your
@@ -3145,6 +7917,127 @@ type PhoneNumberField struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PhoneNumberField) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PhoneNumberField)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PhoneNumberField) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Identifier != nil {
+		s.WriteString(schemas.PhoneNumberField_Identifier, *v.Identifier)
+	}
+}
+func (v *PhoneNumberField) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PhoneNumberField, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PhoneNumberField_Identifier:
+			v.Identifier = new(string)
+			return d.ReadString(schemas.PhoneNumberField_Identifier, v.Identifier)
+		}
+		return nil
+	})
+}
+
+// A pre-parse text transformation that normalizes the raw query string before WAF
+// parses it into individual query arguments. Pre-parse text transformations are
+// only supported when FieldToMatch is SingleQueryArgument or AllQueryArguments .
+type PreParseTextTransformation struct {
+
+	// Sets the relative processing order for the pre-parse text transformations that
+	// you define. WAF processes all transformations, from lowest priority value to
+	// highest, before inspecting the transformed content.
+	//
+	// This member is required.
+	Priority int32
+
+	// The type of pre-parse text transformation to apply to the raw query string.
+	//
+	// This member is required.
+	Type PreParseTextTransformationType
+
+	noSmithyDocumentSerde
+}
+
+func (v *PreParseTextTransformation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PreParseTextTransformation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PreParseTextTransformation) SerializeMembers(s smithy.ShapeSerializer) {
+	s.WriteInt32(schemas.PreParseTextTransformation_Priority, v.Priority)
+	if v.Type != "" {
+		s.WriteString(schemas.PreParseTextTransformation_Type, string(v.Type))
+	}
+}
+func (v *PreParseTextTransformation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PreParseTextTransformation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PreParseTextTransformation_Priority:
+			return d.ReadInt32(schemas.PreParseTextTransformation_Priority, &v.Priority)
+		case schemas.PreParseTextTransformation_Type:
+			var ev string
+			if err := d.ReadString(schemas.PreParseTextTransformation_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = PreParseTextTransformationType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The price per request for a payment network, specifying the amount and
+// cryptocurrency.
+type Price struct {
+
+	// The price per request as a decimal string in the specified currency. Minimum:
+	// 0.001. Maximum: 999999999.999. Supports up to 3 decimal places.
+	//
+	// This member is required.
+	Amount *string
+
+	// The cryptocurrency for payment. Currently only USDC is supported.
+	//
+	// This member is required.
+	Currency CryptoCurrency
+
+	noSmithyDocumentSerde
+}
+
+func (v *Price) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Price)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Price) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Amount != nil {
+		s.WriteString(schemas.Price_Amount, *v.Amount)
+	}
+	if v.Currency != "" {
+		s.WriteString(schemas.Price_Currency, string(v.Currency))
+	}
+}
+func (v *Price) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Price, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Price_Amount:
+			v.Amount = new(string)
+			return d.ReadString(schemas.Price_Amount, v.Amount)
+		case schemas.Price_Currency:
+			var ev string
+			if err := d.ReadString(schemas.Price_Currency, &ev); err != nil {
+				return err
+			}
+			v.Currency = CryptoCurrency(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Inspect the query string of the web request. This is the part of a URL that
 // appears after a ? character, if any.
 //
@@ -3153,6 +8046,22 @@ type PhoneNumberField struct {
 // JSON specification: "QueryString": {}
 type QueryString struct {
 	noSmithyDocumentSerde
+}
+
+func (v *QueryString) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueryString)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueryString) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *QueryString) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueryString, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
 }
 
 // A rate-based rule counts incoming requests and rate limits requests when they
@@ -3342,6 +8251,64 @@ type RateBasedStatement struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RateBasedStatement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RateBasedStatement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RateBasedStatement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AggregateKeyType != "" {
+		s.WriteString(schemas.RateBasedStatement_AggregateKeyType, string(v.AggregateKeyType))
+	}
+	if v.CustomKeys != nil {
+		serializeRateBasedStatementCustomKeys(s, schemas.RateBasedStatement_CustomKeys, v.CustomKeys)
+	}
+	if v.EvaluationWindowSec != 0 {
+		s.WriteInt64(schemas.RateBasedStatement_EvaluationWindowSec, v.EvaluationWindowSec)
+	}
+	if v.ForwardedIPConfig != nil {
+		s.WriteStruct(schemas.RateBasedStatement_ForwardedIPConfig)
+		v.ForwardedIPConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Limit != nil {
+		s.WriteInt64(schemas.RateBasedStatement_Limit, *v.Limit)
+	}
+	if v.ScopeDownStatement != nil {
+		s.WriteStruct(schemas.RateBasedStatement_ScopeDownStatement)
+		v.ScopeDownStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RateBasedStatement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RateBasedStatement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RateBasedStatement_AggregateKeyType:
+			var ev string
+			if err := d.ReadString(schemas.RateBasedStatement_AggregateKeyType, &ev); err != nil {
+				return err
+			}
+			v.AggregateKeyType = RateBasedStatementAggregateKeyType(ev)
+			return nil
+		case schemas.RateBasedStatement_CustomKeys:
+			return deserializeRateBasedStatementCustomKeys(d, schemas.RateBasedStatement_CustomKeys, &v.CustomKeys)
+		case schemas.RateBasedStatement_EvaluationWindowSec:
+			return d.ReadInt64(schemas.RateBasedStatement_EvaluationWindowSec, &v.EvaluationWindowSec)
+		case schemas.RateBasedStatement_ForwardedIPConfig:
+			v.ForwardedIPConfig = &ForwardedIPConfig{}
+			return v.ForwardedIPConfig.Deserialize(d)
+		case schemas.RateBasedStatement_Limit:
+			v.Limit = new(int64)
+			return d.ReadInt64(schemas.RateBasedStatement_Limit, v.Limit)
+		case schemas.RateBasedStatement_ScopeDownStatement:
+			v.ScopeDownStatement = &Statement{}
+			return v.ScopeDownStatement.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Specifies a single custom aggregate key for a rate-base rule.
 //
 // Web requests that are missing any of the components specified in the
@@ -3433,6 +8400,118 @@ type RateBasedStatementCustomKey struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RateBasedStatementCustomKey) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RateBasedStatementCustomKey)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RateBasedStatementCustomKey) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ASN != nil {
+		s.WriteStruct(schemas.RateBasedStatementCustomKey_ASN)
+		v.ASN.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Cookie != nil {
+		s.WriteStruct(schemas.RateBasedStatementCustomKey_Cookie)
+		v.Cookie.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ForwardedIP != nil {
+		s.WriteStruct(schemas.RateBasedStatementCustomKey_ForwardedIP)
+		v.ForwardedIP.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HTTPMethod != nil {
+		s.WriteStruct(schemas.RateBasedStatementCustomKey_HTTPMethod)
+		v.HTTPMethod.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Header != nil {
+		s.WriteStruct(schemas.RateBasedStatementCustomKey_Header)
+		v.Header.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IP != nil {
+		s.WriteStruct(schemas.RateBasedStatementCustomKey_IP)
+		v.IP.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.JA3Fingerprint != nil {
+		s.WriteStruct(schemas.RateBasedStatementCustomKey_JA3Fingerprint)
+		v.JA3Fingerprint.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.JA4Fingerprint != nil {
+		s.WriteStruct(schemas.RateBasedStatementCustomKey_JA4Fingerprint)
+		v.JA4Fingerprint.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LabelNamespace != nil {
+		s.WriteStruct(schemas.RateBasedStatementCustomKey_LabelNamespace)
+		v.LabelNamespace.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.QueryArgument != nil {
+		s.WriteStruct(schemas.RateBasedStatementCustomKey_QueryArgument)
+		v.QueryArgument.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.QueryString != nil {
+		s.WriteStruct(schemas.RateBasedStatementCustomKey_QueryString)
+		v.QueryString.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UriPath != nil {
+		s.WriteStruct(schemas.RateBasedStatementCustomKey_UriPath)
+		v.UriPath.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RateBasedStatementCustomKey) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RateBasedStatementCustomKey, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RateBasedStatementCustomKey_ASN:
+			v.ASN = &RateLimitAsn{}
+			return v.ASN.Deserialize(d)
+		case schemas.RateBasedStatementCustomKey_Cookie:
+			v.Cookie = &RateLimitCookie{}
+			return v.Cookie.Deserialize(d)
+		case schemas.RateBasedStatementCustomKey_ForwardedIP:
+			v.ForwardedIP = &RateLimitForwardedIP{}
+			return v.ForwardedIP.Deserialize(d)
+		case schemas.RateBasedStatementCustomKey_HTTPMethod:
+			v.HTTPMethod = &RateLimitHTTPMethod{}
+			return v.HTTPMethod.Deserialize(d)
+		case schemas.RateBasedStatementCustomKey_Header:
+			v.Header = &RateLimitHeader{}
+			return v.Header.Deserialize(d)
+		case schemas.RateBasedStatementCustomKey_IP:
+			v.IP = &RateLimitIP{}
+			return v.IP.Deserialize(d)
+		case schemas.RateBasedStatementCustomKey_JA3Fingerprint:
+			v.JA3Fingerprint = &RateLimitJA3Fingerprint{}
+			return v.JA3Fingerprint.Deserialize(d)
+		case schemas.RateBasedStatementCustomKey_JA4Fingerprint:
+			v.JA4Fingerprint = &RateLimitJA4Fingerprint{}
+			return v.JA4Fingerprint.Deserialize(d)
+		case schemas.RateBasedStatementCustomKey_LabelNamespace:
+			v.LabelNamespace = &RateLimitLabelNamespace{}
+			return v.LabelNamespace.Deserialize(d)
+		case schemas.RateBasedStatementCustomKey_QueryArgument:
+			v.QueryArgument = &RateLimitQueryArgument{}
+			return v.QueryArgument.Deserialize(d)
+		case schemas.RateBasedStatementCustomKey_QueryString:
+			v.QueryString = &RateLimitQueryString{}
+			return v.QueryString.Deserialize(d)
+		case schemas.RateBasedStatementCustomKey_UriPath:
+			v.UriPath = &RateLimitUriPath{}
+			return v.UriPath.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // The set of IP addresses that are currently blocked for a RateBasedStatement. This is only
 // available for rate-based rules that aggregate on just the IP address, with the
 // AggregateKeyType set to IP or FORWARDED_IP .
@@ -3458,12 +8537,59 @@ type RateBasedStatementManagedKeysIPSet struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RateBasedStatementManagedKeysIPSet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RateBasedStatementManagedKeysIPSet)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RateBasedStatementManagedKeysIPSet) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Addresses != nil {
+		serializeIPAddresses(s, schemas.RateBasedStatementManagedKeysIPSet_Addresses, v.Addresses)
+	}
+	if v.IPAddressVersion != "" {
+		s.WriteString(schemas.RateBasedStatementManagedKeysIPSet_IPAddressVersion, string(v.IPAddressVersion))
+	}
+}
+func (v *RateBasedStatementManagedKeysIPSet) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RateBasedStatementManagedKeysIPSet, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RateBasedStatementManagedKeysIPSet_Addresses:
+			return deserializeIPAddresses(d, schemas.RateBasedStatementManagedKeysIPSet_Addresses, &v.Addresses)
+		case schemas.RateBasedStatementManagedKeysIPSet_IPAddressVersion:
+			var ev string
+			if err := d.ReadString(schemas.RateBasedStatementManagedKeysIPSet_IPAddressVersion, &ev); err != nil {
+				return err
+			}
+			v.IPAddressVersion = IPAddressVersion(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Specifies an Autonomous System Number (ASN) derived from the request's
 // originating or forwarded IP address as an aggregate key for a rate-based rule.
 // Each distinct ASN contributes to the aggregation instance. If you use a single
 // ASN as your custom key, then each ASN fully defines an aggregation instance.
 type RateLimitAsn struct {
 	noSmithyDocumentSerde
+}
+
+func (v *RateLimitAsn) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RateLimitAsn)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RateLimitAsn) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *RateLimitAsn) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RateLimitAsn, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
 }
 
 // Specifies a cookie as an aggregate key for a rate-based rule. Each distinct
@@ -3492,6 +8618,33 @@ type RateLimitCookie struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RateLimitCookie) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RateLimitCookie)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RateLimitCookie) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.RateLimitCookie_Name, *v.Name)
+	}
+	if v.TextTransformations != nil {
+		serializeTextTransformations(s, schemas.RateLimitCookie_TextTransformations, v.TextTransformations)
+	}
+}
+func (v *RateLimitCookie) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RateLimitCookie, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RateLimitCookie_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RateLimitCookie_Name, v.Name)
+		case schemas.RateLimitCookie_TextTransformations:
+			return deserializeTextTransformations(d, schemas.RateLimitCookie_TextTransformations, &v.TextTransformations)
+		}
+		return nil
+	})
+}
+
 // Specifies the first IP address in an HTTP header as an aggregate key for a
 // rate-based rule. Each distinct forwarded IP address contributes to the
 // aggregation instance.
@@ -3513,6 +8666,22 @@ type RateLimitCookie struct {
 // address in the rate-based statement's ForwardedIPConfig .
 type RateLimitForwardedIP struct {
 	noSmithyDocumentSerde
+}
+
+func (v *RateLimitForwardedIP) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RateLimitForwardedIP)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RateLimitForwardedIP) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *RateLimitForwardedIP) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RateLimitForwardedIP, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
 }
 
 // Specifies a header as an aggregate key for a rate-based rule. Each distinct
@@ -3541,6 +8710,33 @@ type RateLimitHeader struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RateLimitHeader) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RateLimitHeader)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RateLimitHeader) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.RateLimitHeader_Name, *v.Name)
+	}
+	if v.TextTransformations != nil {
+		serializeTextTransformations(s, schemas.RateLimitHeader_TextTransformations, v.TextTransformations)
+	}
+}
+func (v *RateLimitHeader) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RateLimitHeader, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RateLimitHeader_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RateLimitHeader_Name, v.Name)
+		case schemas.RateLimitHeader_TextTransformations:
+			return deserializeTextTransformations(d, schemas.RateLimitHeader_TextTransformations, &v.TextTransformations)
+		}
+		return nil
+	})
+}
+
 // Specifies the request's HTTP method as an aggregate key for a rate-based rule.
 // Each distinct HTTP method contributes to the aggregation instance. If you use
 // just the HTTP method as your custom key, then each method fully defines an
@@ -3549,6 +8745,22 @@ type RateLimitHeader struct {
 // JSON specification: "RateLimitHTTPMethod": {}
 type RateLimitHTTPMethod struct {
 	noSmithyDocumentSerde
+}
+
+func (v *RateLimitHTTPMethod) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RateLimitHTTPMethod)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RateLimitHTTPMethod) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *RateLimitHTTPMethod) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RateLimitHTTPMethod, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
 }
 
 // Specifies the IP address in the web request as an aggregate key for a
@@ -3564,6 +8776,22 @@ type RateLimitHTTPMethod struct {
 // JSON specification: "RateLimitIP": {}
 type RateLimitIP struct {
 	noSmithyDocumentSerde
+}
+
+func (v *RateLimitIP) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RateLimitIP)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RateLimitIP) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *RateLimitIP) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RateLimitIP, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
 }
 
 //	Use the request's JA3 fingerprint derived from the TLS Client Hello of an
@@ -3588,6 +8816,32 @@ type RateLimitJA3Fingerprint struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RateLimitJA3Fingerprint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RateLimitJA3Fingerprint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RateLimitJA3Fingerprint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FallbackBehavior != "" {
+		s.WriteString(schemas.RateLimitJA3Fingerprint_FallbackBehavior, string(v.FallbackBehavior))
+	}
+}
+func (v *RateLimitJA3Fingerprint) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RateLimitJA3Fingerprint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RateLimitJA3Fingerprint_FallbackBehavior:
+			var ev string
+			if err := d.ReadString(schemas.RateLimitJA3Fingerprint_FallbackBehavior, &ev); err != nil {
+				return err
+			}
+			v.FallbackBehavior = FallbackBehavior(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Use the request's JA4 fingerprint derived from the TLS Client Hello of an
 // incoming request as an aggregate key. If you use a single JA4 fingerprint as
 // your custom key, then each value fully defines an aggregation instance.
@@ -3607,6 +8861,32 @@ type RateLimitJA4Fingerprint struct {
 	FallbackBehavior FallbackBehavior
 
 	noSmithyDocumentSerde
+}
+
+func (v *RateLimitJA4Fingerprint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RateLimitJA4Fingerprint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RateLimitJA4Fingerprint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FallbackBehavior != "" {
+		s.WriteString(schemas.RateLimitJA4Fingerprint_FallbackBehavior, string(v.FallbackBehavior))
+	}
+}
+func (v *RateLimitJA4Fingerprint) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RateLimitJA4Fingerprint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RateLimitJA4Fingerprint_FallbackBehavior:
+			var ev string
+			if err := d.ReadString(schemas.RateLimitJA4Fingerprint_FallbackBehavior, &ev); err != nil {
+				return err
+			}
+			v.FallbackBehavior = FallbackBehavior(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Specifies a label namespace to use as an aggregate key for a rate-based rule.
@@ -3629,6 +8909,28 @@ type RateLimitLabelNamespace struct {
 	Namespace *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *RateLimitLabelNamespace) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RateLimitLabelNamespace)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RateLimitLabelNamespace) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Namespace != nil {
+		s.WriteString(schemas.RateLimitLabelNamespace_Namespace, *v.Namespace)
+	}
+}
+func (v *RateLimitLabelNamespace) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RateLimitLabelNamespace, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RateLimitLabelNamespace_Namespace:
+			v.Namespace = new(string)
+			return d.ReadString(schemas.RateLimitLabelNamespace_Namespace, v.Namespace)
+		}
+		return nil
+	})
 }
 
 // Specifies a query argument in the request as an aggregate key for a rate-based
@@ -3657,6 +8959,33 @@ type RateLimitQueryArgument struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RateLimitQueryArgument) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RateLimitQueryArgument)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RateLimitQueryArgument) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.RateLimitQueryArgument_Name, *v.Name)
+	}
+	if v.TextTransformations != nil {
+		serializeTextTransformations(s, schemas.RateLimitQueryArgument_TextTransformations, v.TextTransformations)
+	}
+}
+func (v *RateLimitQueryArgument) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RateLimitQueryArgument, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RateLimitQueryArgument_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RateLimitQueryArgument_Name, v.Name)
+		case schemas.RateLimitQueryArgument_TextTransformations:
+			return deserializeTextTransformations(d, schemas.RateLimitQueryArgument_TextTransformations, &v.TextTransformations)
+		}
+		return nil
+	})
+}
+
 // Specifies the request's query string as an aggregate key for a rate-based rule.
 // Each distinct string contributes to the aggregation instance. If you use just
 // the query string as your custom key, then each string fully defines an
@@ -3676,6 +9005,27 @@ type RateLimitQueryString struct {
 	TextTransformations []TextTransformation
 
 	noSmithyDocumentSerde
+}
+
+func (v *RateLimitQueryString) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RateLimitQueryString)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RateLimitQueryString) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TextTransformations != nil {
+		serializeTextTransformations(s, schemas.RateLimitQueryString_TextTransformations, v.TextTransformations)
+	}
+}
+func (v *RateLimitQueryString) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RateLimitQueryString, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RateLimitQueryString_TextTransformations:
+			return deserializeTextTransformations(d, schemas.RateLimitQueryString_TextTransformations, &v.TextTransformations)
+		}
+		return nil
+	})
 }
 
 // Specifies the request's URI path as an aggregate key for a rate-based rule.
@@ -3699,15 +9049,62 @@ type RateLimitUriPath struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RateLimitUriPath) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RateLimitUriPath)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RateLimitUriPath) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TextTransformations != nil {
+		serializeTextTransformations(s, schemas.RateLimitUriPath_TextTransformations, v.TextTransformations)
+	}
+}
+func (v *RateLimitUriPath) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RateLimitUriPath, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RateLimitUriPath_TextTransformations:
+			return deserializeTextTransformations(d, schemas.RateLimitUriPath_TextTransformations, &v.TextTransformations)
+		}
+		return nil
+	})
+}
+
 // A single regular expression. This is used in a RegexPatternSet and also in the configuration
 // for the Amazon Web Services Managed Rules rule group
 // AWSManagedRulesAntiDDoSRuleSet .
 type Regex struct {
 
-	// The string representing the regular expression.
+	// The string representing the regular expression. WAF enforces a quota on the
+	// maximum number of characters in a regex pattern. For the current limit, see [WAF quotas]in
+	// the WAF Developer Guide.
+	//
+	// [WAF quotas]: https://docs.aws.amazon.com/waf/latest/developerguide/limits.html
 	RegexString *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Regex) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Regex)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Regex) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RegexString != nil {
+		s.WriteString(schemas.Regex_RegexString, *v.RegexString)
+	}
+}
+func (v *Regex) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Regex, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Regex_RegexString:
+			v.RegexString = new(string)
+			return d.ReadString(schemas.Regex_RegexString, v.RegexString)
+		}
+		return nil
+	})
 }
 
 // A rule statement used to search web request components for a match against a
@@ -3719,7 +9116,11 @@ type RegexMatchStatement struct {
 	// This member is required.
 	FieldToMatch *FieldToMatch
 
-	// The string representing the regular expression.
+	// The string representing the regular expression. WAF enforces a quota on the
+	// maximum number of characters in a regex pattern. For the current limit, see [WAF quotas]in
+	// the WAF Developer Guide.
+	//
+	// [WAF quotas]: https://docs.aws.amazon.com/waf/latest/developerguide/limits.html
 	//
 	// This member is required.
 	RegexString *string
@@ -3736,7 +9137,54 @@ type RegexMatchStatement struct {
 	// This member is required.
 	TextTransformations []TextTransformation
 
+	// Pre-parse text transformations normalize the raw query string before WAF parses
+	// it into individual query arguments. They are applied before the standard text
+	// transformations. Pre-parse text transformations are only supported when
+	// FieldToMatch is SingleQueryArgument or AllQueryArguments . You can specify up to
+	// 10 pre-parse text transformations per rule statement.
+	PreParseTextTransformations []PreParseTextTransformation
+
 	noSmithyDocumentSerde
+}
+
+func (v *RegexMatchStatement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegexMatchStatement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegexMatchStatement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FieldToMatch != nil {
+		s.WriteStruct(schemas.RegexMatchStatement_FieldToMatch)
+		v.FieldToMatch.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PreParseTextTransformations != nil {
+		serializePreParseTextTransformations(s, schemas.RegexMatchStatement_PreParseTextTransformations, v.PreParseTextTransformations)
+	}
+	if v.RegexString != nil {
+		s.WriteString(schemas.RegexMatchStatement_RegexString, *v.RegexString)
+	}
+	if v.TextTransformations != nil {
+		serializeTextTransformations(s, schemas.RegexMatchStatement_TextTransformations, v.TextTransformations)
+	}
+}
+func (v *RegexMatchStatement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegexMatchStatement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RegexMatchStatement_FieldToMatch:
+			v.FieldToMatch = &FieldToMatch{}
+			return v.FieldToMatch.Deserialize(d)
+		case schemas.RegexMatchStatement_PreParseTextTransformations:
+			return deserializePreParseTextTransformations(d, schemas.RegexMatchStatement_PreParseTextTransformations, &v.PreParseTextTransformations)
+		case schemas.RegexMatchStatement_RegexString:
+			v.RegexString = new(string)
+			return d.ReadString(schemas.RegexMatchStatement_RegexString, v.RegexString)
+		case schemas.RegexMatchStatement_TextTransformations:
+			return deserializeTextTransformations(d, schemas.RegexMatchStatement_TextTransformations, &v.TextTransformations)
+		}
+		return nil
+	})
 }
 
 // Contains one or more regular expressions.
@@ -3762,6 +9210,51 @@ type RegexPatternSet struct {
 	RegularExpressionList []Regex
 
 	noSmithyDocumentSerde
+}
+
+func (v *RegexPatternSet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegexPatternSet)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegexPatternSet) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.RegexPatternSet_ARN, *v.ARN)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.RegexPatternSet_Description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.RegexPatternSet_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RegexPatternSet_Name, *v.Name)
+	}
+	if v.RegularExpressionList != nil {
+		serializeRegularExpressionList(s, schemas.RegexPatternSet_RegularExpressionList, v.RegularExpressionList)
+	}
+}
+func (v *RegexPatternSet) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegexPatternSet, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RegexPatternSet_ARN:
+			v.ARN = new(string)
+			return d.ReadString(schemas.RegexPatternSet_ARN, v.ARN)
+		case schemas.RegexPatternSet_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.RegexPatternSet_Description, v.Description)
+		case schemas.RegexPatternSet_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.RegexPatternSet_Id, v.Id)
+		case schemas.RegexPatternSet_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RegexPatternSet_Name, v.Name)
+		case schemas.RegexPatternSet_RegularExpressionList:
+			return deserializeRegularExpressionList(d, schemas.RegexPatternSet_RegularExpressionList, &v.RegularExpressionList)
+		}
+		return nil
+	})
 }
 
 // A rule statement used to search web request components for matches with regular
@@ -3798,7 +9291,54 @@ type RegexPatternSetReferenceStatement struct {
 	// This member is required.
 	TextTransformations []TextTransformation
 
+	// Pre-parse text transformations normalize the raw query string before WAF parses
+	// it into individual query arguments. They are applied before the standard text
+	// transformations. Pre-parse text transformations are only supported when
+	// FieldToMatch is SingleQueryArgument or AllQueryArguments . You can specify up to
+	// 10 pre-parse text transformations per rule statement.
+	PreParseTextTransformations []PreParseTextTransformation
+
 	noSmithyDocumentSerde
+}
+
+func (v *RegexPatternSetReferenceStatement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegexPatternSetReferenceStatement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegexPatternSetReferenceStatement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.RegexPatternSetReferenceStatement_ARN, *v.ARN)
+	}
+	if v.FieldToMatch != nil {
+		s.WriteStruct(schemas.RegexPatternSetReferenceStatement_FieldToMatch)
+		v.FieldToMatch.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PreParseTextTransformations != nil {
+		serializePreParseTextTransformations(s, schemas.RegexPatternSetReferenceStatement_PreParseTextTransformations, v.PreParseTextTransformations)
+	}
+	if v.TextTransformations != nil {
+		serializeTextTransformations(s, schemas.RegexPatternSetReferenceStatement_TextTransformations, v.TextTransformations)
+	}
+}
+func (v *RegexPatternSetReferenceStatement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegexPatternSetReferenceStatement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RegexPatternSetReferenceStatement_ARN:
+			v.ARN = new(string)
+			return d.ReadString(schemas.RegexPatternSetReferenceStatement_ARN, v.ARN)
+		case schemas.RegexPatternSetReferenceStatement_FieldToMatch:
+			v.FieldToMatch = &FieldToMatch{}
+			return v.FieldToMatch.Deserialize(d)
+		case schemas.RegexPatternSetReferenceStatement_PreParseTextTransformations:
+			return deserializePreParseTextTransformations(d, schemas.RegexPatternSetReferenceStatement_PreParseTextTransformations, &v.PreParseTextTransformations)
+		case schemas.RegexPatternSetReferenceStatement_TextTransformations:
+			return deserializeTextTransformations(d, schemas.RegexPatternSetReferenceStatement_TextTransformations, &v.TextTransformations)
+		}
+		return nil
+	})
 }
 
 // High-level information about a RegexPatternSet, returned by operations like create and list.
@@ -3833,6 +9373,132 @@ type RegexPatternSetSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RegexPatternSetSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegexPatternSetSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegexPatternSetSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.RegexPatternSetSummary_ARN, *v.ARN)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.RegexPatternSetSummary_Description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.RegexPatternSetSummary_Id, *v.Id)
+	}
+	if v.LockToken != nil {
+		s.WriteString(schemas.RegexPatternSetSummary_LockToken, *v.LockToken)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RegexPatternSetSummary_Name, *v.Name)
+	}
+}
+func (v *RegexPatternSetSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegexPatternSetSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RegexPatternSetSummary_ARN:
+			v.ARN = new(string)
+			return d.ReadString(schemas.RegexPatternSetSummary_ARN, v.ARN)
+		case schemas.RegexPatternSetSummary_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.RegexPatternSetSummary_Description, v.Description)
+		case schemas.RegexPatternSetSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.RegexPatternSetSummary_Id, v.Id)
+		case schemas.RegexPatternSetSummary_LockToken:
+			v.LockToken = new(string)
+			return d.ReadString(schemas.RegexPatternSetSummary_LockToken, v.LockToken)
+		case schemas.RegexPatternSetSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RegexPatternSetSummary_Name, v.Name)
+		}
+		return nil
+	})
+}
+
+// An API security event that an event actor is associated with.
+type RelatedEvent struct {
+
+	// The API patterns that the event involves.
+	ApiPatterns []ApiPattern
+
+	// The API security threat category of the event. For example, API2:2023 .
+	Category *string
+
+	// The confidence level of the event detection: LOW , MEDIUM , or HIGH .
+	Confidence Confidence
+
+	// The unique identifier of the event. You provide this to GetEvent to retrieve the
+	// details of the event.
+	EventId *string
+
+	// The fully qualified name of the label that WAF assigned to the event.
+	Label *string
+
+	// The time when the event started.
+	StartTime *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *RelatedEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RelatedEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RelatedEvent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApiPatterns != nil {
+		serializeApiPatternList(s, schemas.RelatedEvent_ApiPatterns, v.ApiPatterns)
+	}
+	if v.Category != nil {
+		s.WriteString(schemas.RelatedEvent_Category, *v.Category)
+	}
+	if v.Confidence != "" {
+		s.WriteString(schemas.RelatedEvent_Confidence, string(v.Confidence))
+	}
+	if v.EventId != nil {
+		s.WriteString(schemas.RelatedEvent_EventId, *v.EventId)
+	}
+	if v.Label != nil {
+		s.WriteString(schemas.RelatedEvent_Label, *v.Label)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.RelatedEvent_StartTime, *v.StartTime)
+	}
+}
+func (v *RelatedEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RelatedEvent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RelatedEvent_ApiPatterns:
+			return deserializeApiPatternList(d, schemas.RelatedEvent_ApiPatterns, &v.ApiPatterns)
+		case schemas.RelatedEvent_Category:
+			v.Category = new(string)
+			return d.ReadString(schemas.RelatedEvent_Category, v.Category)
+		case schemas.RelatedEvent_Confidence:
+			var ev string
+			if err := d.ReadString(schemas.RelatedEvent_Confidence, &ev); err != nil {
+				return err
+			}
+			v.Confidence = Confidence(ev)
+			return nil
+		case schemas.RelatedEvent_EventId:
+			v.EventId = new(string)
+			return d.ReadString(schemas.RelatedEvent_EventId, v.EventId)
+		case schemas.RelatedEvent_Label:
+			v.Label = new(string)
+			return d.ReadString(schemas.RelatedEvent_Label, v.Label)
+		case schemas.RelatedEvent_StartTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.RelatedEvent_StartTime, v.StartTime)
+		}
+		return nil
+	})
+}
+
 // High level information for an SDK release.
 type ReleaseSummary struct {
 
@@ -3845,18 +9511,48 @@ type ReleaseSummary struct {
 	noSmithyDocumentSerde
 }
 
-// Customizes the maximum size of the request body that your protected CloudFront,
-// API Gateway, Amazon Cognito, App Runner, and Verified Access resources forward
-// to WAF for inspection. The default size is 16 KB (16,384 bytes). You can change
-// the setting for any of the available resource types.
+func (v *ReleaseSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ReleaseSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ReleaseSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReleaseVersion != nil {
+		s.WriteString(schemas.ReleaseSummary_ReleaseVersion, *v.ReleaseVersion)
+	}
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.ReleaseSummary_Timestamp, *v.Timestamp)
+	}
+}
+func (v *ReleaseSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ReleaseSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ReleaseSummary_ReleaseVersion:
+			v.ReleaseVersion = new(string)
+			return d.ReadString(schemas.ReleaseSummary_ReleaseVersion, v.ReleaseVersion)
+		case schemas.ReleaseSummary_Timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.ReleaseSummary_Timestamp, v.Timestamp)
+		}
+		return nil
+	})
+}
+
+// Customizes the maximum size of the request body that your protected Application
+// Load Balancer, CloudFront, API Gateway, Amazon Cognito, App Runner, Verified
+// Access, and Elastic Load Balancing for Envoy resources forward to WAF for
+// inspection. The default size is 8 KB (8,192 bytes) for Application Load Balancer
+// and 16 KB (16,384 bytes) for the other resource types. You can change the
+// setting for any of the available resource types.
 //
 // You are charged additional fees when your protected resources forward body
 // sizes that are larger than the default. For more information, see [WAF Pricing].
 //
-// Example JSON:  { "API_GATEWAY": "KB_48", "APP_RUNNER_SERVICE": "KB_32" }
+// Example JSON:  { "API_GATEWAY": "KB_48", "APP_RUNNER_SERVICE": "KB_32",
+// "APPLICATION_LOAD_BALANCER": "KB_16" }
 //
-// For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192
-// bytes).
+// For AppSync, the limit is fixed at 8 KB (8,192 bytes).
 //
 // This is used in the AssociationConfig of the web ACL.
 //
@@ -3864,16 +9560,47 @@ type ReleaseSummary struct {
 type RequestBodyAssociatedResourceTypeConfig struct {
 
 	// Specifies the maximum size of the web request body component that an associated
-	// CloudFront, API Gateway, Amazon Cognito, App Runner, or Verified Access resource
-	// should send to WAF for inspection. This applies to statements in the web ACL
-	// that inspect the body or JSON body.
+	// Application Load Balancer, CloudFront, API Gateway, Amazon Cognito, App Runner,
+	// Verified Access, or Elastic Load Balancing for Envoy resource should send to WAF
+	// for inspection. This applies to statements in the web ACL that inspect the body
+	// or JSON body.
 	//
-	// Default: 16 KB (16,384 bytes)
+	// You can specify KB_8 only for Application Load Balancer, with the
+	// APPLICATION_LOAD_BALANCER resource type.
+	//
+	// Default: 8 KB (8,192 bytes) for Application Load Balancer and 16 KB (16,384
+	// bytes) for the other resource types
 	//
 	// This member is required.
 	DefaultSizeInspectionLimit SizeInspectionLimit
 
 	noSmithyDocumentSerde
+}
+
+func (v *RequestBodyAssociatedResourceTypeConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RequestBodyAssociatedResourceTypeConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RequestBodyAssociatedResourceTypeConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DefaultSizeInspectionLimit != "" {
+		s.WriteString(schemas.RequestBodyAssociatedResourceTypeConfig_DefaultSizeInspectionLimit, string(v.DefaultSizeInspectionLimit))
+	}
+}
+func (v *RequestBodyAssociatedResourceTypeConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RequestBodyAssociatedResourceTypeConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RequestBodyAssociatedResourceTypeConfig_DefaultSizeInspectionLimit:
+			var ev string
+			if err := d.ReadString(schemas.RequestBodyAssociatedResourceTypeConfig_DefaultSizeInspectionLimit, &ev); err != nil {
+				return err
+			}
+			v.DefaultSizeInspectionLimit = SizeInspectionLimit(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // The criteria for inspecting login requests, used by the ATP rule group to
@@ -3937,6 +9664,48 @@ type RequestInspection struct {
 	UsernameField *UsernameField
 
 	noSmithyDocumentSerde
+}
+
+func (v *RequestInspection) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RequestInspection)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RequestInspection) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PasswordField != nil {
+		s.WriteStruct(schemas.RequestInspection_PasswordField)
+		v.PasswordField.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PayloadType != "" {
+		s.WriteString(schemas.RequestInspection_PayloadType, string(v.PayloadType))
+	}
+	if v.UsernameField != nil {
+		s.WriteStruct(schemas.RequestInspection_UsernameField)
+		v.UsernameField.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RequestInspection) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RequestInspection, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RequestInspection_PasswordField:
+			v.PasswordField = &PasswordField{}
+			return v.PasswordField.Deserialize(d)
+		case schemas.RequestInspection_PayloadType:
+			var ev string
+			if err := d.ReadString(schemas.RequestInspection_PayloadType, &ev); err != nil {
+				return err
+			}
+			v.PayloadType = PayloadType(ev)
+			return nil
+		case schemas.RequestInspection_UsernameField:
+			v.UsernameField = &UsernameField{}
+			return v.UsernameField.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // The criteria for inspecting account creation requests, used by the ACFP rule
@@ -4075,6 +9844,66 @@ type RequestInspectionACFP struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RequestInspectionACFP) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RequestInspectionACFP)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RequestInspectionACFP) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AddressFields != nil {
+		serializeAddressFields(s, schemas.RequestInspectionACFP_AddressFields, v.AddressFields)
+	}
+	if v.EmailField != nil {
+		s.WriteStruct(schemas.RequestInspectionACFP_EmailField)
+		v.EmailField.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PasswordField != nil {
+		s.WriteStruct(schemas.RequestInspectionACFP_PasswordField)
+		v.PasswordField.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PayloadType != "" {
+		s.WriteString(schemas.RequestInspectionACFP_PayloadType, string(v.PayloadType))
+	}
+	if v.PhoneNumberFields != nil {
+		serializePhoneNumberFields(s, schemas.RequestInspectionACFP_PhoneNumberFields, v.PhoneNumberFields)
+	}
+	if v.UsernameField != nil {
+		s.WriteStruct(schemas.RequestInspectionACFP_UsernameField)
+		v.UsernameField.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RequestInspectionACFP) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RequestInspectionACFP, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RequestInspectionACFP_AddressFields:
+			return deserializeAddressFields(d, schemas.RequestInspectionACFP_AddressFields, &v.AddressFields)
+		case schemas.RequestInspectionACFP_EmailField:
+			v.EmailField = &EmailField{}
+			return v.EmailField.Deserialize(d)
+		case schemas.RequestInspectionACFP_PasswordField:
+			v.PasswordField = &PasswordField{}
+			return v.PasswordField.Deserialize(d)
+		case schemas.RequestInspectionACFP_PayloadType:
+			var ev string
+			if err := d.ReadString(schemas.RequestInspectionACFP_PayloadType, &ev); err != nil {
+				return err
+			}
+			v.PayloadType = PayloadType(ev)
+			return nil
+		case schemas.RequestInspectionACFP_PhoneNumberFields:
+			return deserializePhoneNumberFields(d, schemas.RequestInspectionACFP_PhoneNumberFields, &v.PhoneNumberFields)
+		case schemas.RequestInspectionACFP_UsernameField:
+			v.UsernameField = &UsernameField{}
+			return v.UsernameField.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // The criteria for inspecting responses to login requests and account creation
 // requests, used by the ATP and ACFP rule groups to track login and account
 // creation success and failure rates.
@@ -4116,6 +9945,54 @@ type ResponseInspection struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResponseInspection) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseInspection)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseInspection) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BodyContains != nil {
+		s.WriteStruct(schemas.ResponseInspection_BodyContains)
+		v.BodyContains.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Header != nil {
+		s.WriteStruct(schemas.ResponseInspection_Header)
+		v.Header.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Json != nil {
+		s.WriteStruct(schemas.ResponseInspection_Json)
+		v.Json.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StatusCode != nil {
+		s.WriteStruct(schemas.ResponseInspection_StatusCode)
+		v.StatusCode.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ResponseInspection) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseInspection, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseInspection_BodyContains:
+			v.BodyContains = &ResponseInspectionBodyContains{}
+			return v.BodyContains.Deserialize(d)
+		case schemas.ResponseInspection_Header:
+			v.Header = &ResponseInspectionHeader{}
+			return v.Header.Deserialize(d)
+		case schemas.ResponseInspection_Json:
+			v.Json = &ResponseInspectionJson{}
+			return v.Json.Deserialize(d)
+		case schemas.ResponseInspection_StatusCode:
+			v.StatusCode = &ResponseInspectionStatusCode{}
+			return v.StatusCode.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Configures inspection of the response body. WAF can inspect the first 65,536
 // bytes (64 KB) of the response body. This is part of the ResponseInspection
 // configuration for AWSManagedRulesATPRuleSet and AWSManagedRulesACFPRuleSet .
@@ -4146,6 +10023,32 @@ type ResponseInspectionBodyContains struct {
 	SuccessStrings []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResponseInspectionBodyContains) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseInspectionBodyContains)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseInspectionBodyContains) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FailureStrings != nil {
+		serializeResponseInspectionBodyContainsFailureStrings(s, schemas.ResponseInspectionBodyContains_FailureStrings, v.FailureStrings)
+	}
+	if v.SuccessStrings != nil {
+		serializeResponseInspectionBodyContainsSuccessStrings(s, schemas.ResponseInspectionBodyContains_SuccessStrings, v.SuccessStrings)
+	}
+}
+func (v *ResponseInspectionBodyContains) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseInspectionBodyContains, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseInspectionBodyContains_FailureStrings:
+			return deserializeResponseInspectionBodyContainsFailureStrings(d, schemas.ResponseInspectionBodyContains_FailureStrings, &v.FailureStrings)
+		case schemas.ResponseInspectionBodyContains_SuccessStrings:
+			return deserializeResponseInspectionBodyContainsSuccessStrings(d, schemas.ResponseInspectionBodyContains_SuccessStrings, &v.SuccessStrings)
+		}
+		return nil
+	})
 }
 
 // Configures inspection of the response header. This is part of the
@@ -4189,6 +10092,38 @@ type ResponseInspectionHeader struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResponseInspectionHeader) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseInspectionHeader)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseInspectionHeader) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FailureValues != nil {
+		serializeResponseInspectionHeaderFailureValues(s, schemas.ResponseInspectionHeader_FailureValues, v.FailureValues)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ResponseInspectionHeader_Name, *v.Name)
+	}
+	if v.SuccessValues != nil {
+		serializeResponseInspectionHeaderSuccessValues(s, schemas.ResponseInspectionHeader_SuccessValues, v.SuccessValues)
+	}
+}
+func (v *ResponseInspectionHeader) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseInspectionHeader, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseInspectionHeader_FailureValues:
+			return deserializeResponseInspectionHeaderFailureValues(d, schemas.ResponseInspectionHeader_FailureValues, &v.FailureValues)
+		case schemas.ResponseInspectionHeader_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ResponseInspectionHeader_Name, v.Name)
+		case schemas.ResponseInspectionHeader_SuccessValues:
+			return deserializeResponseInspectionHeaderSuccessValues(d, schemas.ResponseInspectionHeader_SuccessValues, &v.SuccessValues)
+		}
+		return nil
+	})
+}
+
 // Configures inspection of the response JSON. WAF can inspect the first 65,536
 // bytes (64 KB) of the response JSON. This is part of the ResponseInspection
 // configuration for AWSManagedRulesATPRuleSet and AWSManagedRulesACFPRuleSet .
@@ -4229,6 +10164,38 @@ type ResponseInspectionJson struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResponseInspectionJson) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseInspectionJson)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseInspectionJson) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FailureValues != nil {
+		serializeResponseInspectionJsonFailureValues(s, schemas.ResponseInspectionJson_FailureValues, v.FailureValues)
+	}
+	if v.Identifier != nil {
+		s.WriteString(schemas.ResponseInspectionJson_Identifier, *v.Identifier)
+	}
+	if v.SuccessValues != nil {
+		serializeResponseInspectionJsonSuccessValues(s, schemas.ResponseInspectionJson_SuccessValues, v.SuccessValues)
+	}
+}
+func (v *ResponseInspectionJson) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseInspectionJson, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseInspectionJson_FailureValues:
+			return deserializeResponseInspectionJsonFailureValues(d, schemas.ResponseInspectionJson_FailureValues, &v.FailureValues)
+		case schemas.ResponseInspectionJson_Identifier:
+			v.Identifier = new(string)
+			return d.ReadString(schemas.ResponseInspectionJson_Identifier, v.Identifier)
+		case schemas.ResponseInspectionJson_SuccessValues:
+			return deserializeResponseInspectionJsonSuccessValues(d, schemas.ResponseInspectionJson_SuccessValues, &v.SuccessValues)
+		}
+		return nil
+	})
+}
+
 // Configures inspection of the response status code. This is part of the
 // ResponseInspection configuration for AWSManagedRulesATPRuleSet and
 // AWSManagedRulesACFPRuleSet .
@@ -4257,6 +10224,172 @@ type ResponseInspectionStatusCode struct {
 	SuccessCodes []int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResponseInspectionStatusCode) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseInspectionStatusCode)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseInspectionStatusCode) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FailureCodes != nil {
+		serializeResponseInspectionStatusCodeFailureCodes(s, schemas.ResponseInspectionStatusCode_FailureCodes, v.FailureCodes)
+	}
+	if v.SuccessCodes != nil {
+		serializeResponseInspectionStatusCodeSuccessCodes(s, schemas.ResponseInspectionStatusCode_SuccessCodes, v.SuccessCodes)
+	}
+}
+func (v *ResponseInspectionStatusCode) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseInspectionStatusCode, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseInspectionStatusCode_FailureCodes:
+			return deserializeResponseInspectionStatusCodeFailureCodes(d, schemas.ResponseInspectionStatusCode_FailureCodes, &v.FailureCodes)
+		case schemas.ResponseInspectionStatusCode_SuccessCodes:
+			return deserializeResponseInspectionStatusCodeSuccessCodes(d, schemas.ResponseInspectionStatusCode_SuccessCodes, &v.SuccessCodes)
+		}
+		return nil
+	})
+}
+
+// A summary of AI bot monetization revenue, including total revenue, revenue by
+// verification tier, and request counts.
+type RevenueBreakdown struct {
+
+	// The currency of the revenue amounts.
+	Currency Currency
+
+	// The total revenue amount in the specified currency.
+	TotalAmount *string
+
+	// The total number of HTTP 402 Payment Required responses served to AI agents.
+	TotalMonetizeServed int64
+
+	// The total number of successfully settled payment transactions.
+	TotalSettled int64
+
+	// The revenue amount from unverified AI bots.
+	UnverifiedAmount *string
+
+	// The revenue amount from verified AI bots.
+	VerifiedAmount *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RevenueBreakdown) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RevenueBreakdown)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RevenueBreakdown) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Currency != "" {
+		s.WriteString(schemas.RevenueBreakdown_Currency, string(v.Currency))
+	}
+	if v.TotalAmount != nil {
+		s.WriteString(schemas.RevenueBreakdown_TotalAmount, *v.TotalAmount)
+	}
+	if v.TotalMonetizeServed != 0 {
+		s.WriteInt64(schemas.RevenueBreakdown_TotalMonetizeServed, v.TotalMonetizeServed)
+	}
+	if v.TotalSettled != 0 {
+		s.WriteInt64(schemas.RevenueBreakdown_TotalSettled, v.TotalSettled)
+	}
+	if v.UnverifiedAmount != nil {
+		s.WriteString(schemas.RevenueBreakdown_UnverifiedAmount, *v.UnverifiedAmount)
+	}
+	if v.VerifiedAmount != nil {
+		s.WriteString(schemas.RevenueBreakdown_VerifiedAmount, *v.VerifiedAmount)
+	}
+}
+func (v *RevenueBreakdown) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RevenueBreakdown, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RevenueBreakdown_Currency:
+			var ev string
+			if err := d.ReadString(schemas.RevenueBreakdown_Currency, &ev); err != nil {
+				return err
+			}
+			v.Currency = Currency(ev)
+			return nil
+		case schemas.RevenueBreakdown_TotalAmount:
+			v.TotalAmount = new(string)
+			return d.ReadString(schemas.RevenueBreakdown_TotalAmount, v.TotalAmount)
+		case schemas.RevenueBreakdown_TotalMonetizeServed:
+			return d.ReadInt64(schemas.RevenueBreakdown_TotalMonetizeServed, &v.TotalMonetizeServed)
+		case schemas.RevenueBreakdown_TotalSettled:
+			return d.ReadInt64(schemas.RevenueBreakdown_TotalSettled, &v.TotalSettled)
+		case schemas.RevenueBreakdown_UnverifiedAmount:
+			v.UnverifiedAmount = new(string)
+			return d.ReadString(schemas.RevenueBreakdown_UnverifiedAmount, v.UnverifiedAmount)
+		case schemas.RevenueBreakdown_VerifiedAmount:
+			v.VerifiedAmount = new(string)
+			return d.ReadString(schemas.RevenueBreakdown_VerifiedAmount, v.VerifiedAmount)
+		}
+		return nil
+	})
+}
+
+// Revenue statistics for a single content path, including the path, revenue
+// amount, and request count.
+type RevenuePathStatistics struct {
+
+	// The total revenue amount from this path in the specified currency.
+	//
+	// This member is required.
+	Amount *string
+
+	// The URI path.
+	//
+	// This member is required.
+	Path *string
+
+	// The percentage of total revenue from this path.
+	//
+	// This member is required.
+	Percentage float64
+
+	// The number of monetized requests to this path.
+	//
+	// This member is required.
+	RequestCount int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *RevenuePathStatistics) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RevenuePathStatistics)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RevenuePathStatistics) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Amount != nil {
+		s.WriteString(schemas.RevenuePathStatistics_Amount, *v.Amount)
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.RevenuePathStatistics_Path, *v.Path)
+	}
+	s.WriteFloat64(schemas.RevenuePathStatistics_Percentage, v.Percentage)
+	s.WriteInt64(schemas.RevenuePathStatistics_RequestCount, v.RequestCount)
+}
+func (v *RevenuePathStatistics) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RevenuePathStatistics, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RevenuePathStatistics_Amount:
+			v.Amount = new(string)
+			return d.ReadString(schemas.RevenuePathStatistics_Amount, v.Amount)
+		case schemas.RevenuePathStatistics_Path:
+			v.Path = new(string)
+			return d.ReadString(schemas.RevenuePathStatistics_Path, v.Path)
+		case schemas.RevenuePathStatistics_Percentage:
+			return d.ReadFloat64(schemas.RevenuePathStatistics_Percentage, &v.Percentage)
+		case schemas.RevenuePathStatistics_RequestCount:
+			return d.ReadInt64(schemas.RevenuePathStatistics_RequestCount, &v.RequestCount)
+		}
+		return nil
+	})
 }
 
 // A single rule, which you can use in a WebACL or RuleGroup to identify web requests that you
@@ -4364,6 +10497,84 @@ type Rule struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Rule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Rule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Rule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != nil {
+		s.WriteStruct(schemas.Rule_Action)
+		v.Action.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CaptchaConfig != nil {
+		s.WriteStruct(schemas.Rule_CaptchaConfig)
+		v.CaptchaConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ChallengeConfig != nil {
+		s.WriteStruct(schemas.Rule_ChallengeConfig)
+		v.ChallengeConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.Rule_Name, *v.Name)
+	}
+	if v.OverrideAction != nil {
+		s.WriteStruct(schemas.Rule_OverrideAction)
+		v.OverrideAction.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.WriteInt32(schemas.Rule_Priority, v.Priority)
+	if v.RuleLabels != nil {
+		serializeLabels(s, schemas.Rule_RuleLabels, v.RuleLabels)
+	}
+	if v.Statement != nil {
+		s.WriteStruct(schemas.Rule_Statement)
+		v.Statement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VisibilityConfig != nil {
+		s.WriteStruct(schemas.Rule_VisibilityConfig)
+		v.VisibilityConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *Rule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Rule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Rule_Action:
+			v.Action = &RuleAction{}
+			return v.Action.Deserialize(d)
+		case schemas.Rule_CaptchaConfig:
+			v.CaptchaConfig = &CaptchaConfig{}
+			return v.CaptchaConfig.Deserialize(d)
+		case schemas.Rule_ChallengeConfig:
+			v.ChallengeConfig = &ChallengeConfig{}
+			return v.ChallengeConfig.Deserialize(d)
+		case schemas.Rule_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Rule_Name, v.Name)
+		case schemas.Rule_OverrideAction:
+			v.OverrideAction = &OverrideAction{}
+			return v.OverrideAction.Deserialize(d)
+		case schemas.Rule_Priority:
+			return d.ReadInt32(schemas.Rule_Priority, &v.Priority)
+		case schemas.Rule_RuleLabels:
+			return deserializeLabels(d, schemas.Rule_RuleLabels, &v.RuleLabels)
+		case schemas.Rule_Statement:
+			v.Statement = &Statement{}
+			return v.Statement.Deserialize(d)
+		case schemas.Rule_VisibilityConfig:
+			v.VisibilityConfig = &VisibilityConfig{}
+			return v.VisibilityConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // The action that WAF should take on a web request when it matches a rule's
 // statement. Settings at the web ACL level can override the rule action setting.
 type RuleAction struct {
@@ -4384,7 +10595,78 @@ type RuleAction struct {
 	// using the remaining rules in the web ACL.
 	Count *CountAction
 
+	// Instructs WAF to return an HTTP 402 Payment Required response with a price
+	// manifest. The requesting client can complete payment and resubmit the request to
+	// gain access. This is a terminating action-requests that do not complete payment
+	// are blocked. This action is available only for web ACLs associated with Amazon
+	// CloudFront distributions and requires a MonetizationConfig on the web ACL.
+	Monetize *MonetizeAction
+
 	noSmithyDocumentSerde
+}
+
+func (v *RuleAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RuleAction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RuleAction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Allow != nil {
+		s.WriteStruct(schemas.RuleAction_Allow)
+		v.Allow.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Block != nil {
+		s.WriteStruct(schemas.RuleAction_Block)
+		v.Block.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Captcha != nil {
+		s.WriteStruct(schemas.RuleAction_Captcha)
+		v.Captcha.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Challenge != nil {
+		s.WriteStruct(schemas.RuleAction_Challenge)
+		v.Challenge.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Count != nil {
+		s.WriteStruct(schemas.RuleAction_Count)
+		v.Count.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Monetize != nil {
+		s.WriteStruct(schemas.RuleAction_Monetize)
+		v.Monetize.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RuleAction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RuleAction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RuleAction_Allow:
+			v.Allow = &AllowAction{}
+			return v.Allow.Deserialize(d)
+		case schemas.RuleAction_Block:
+			v.Block = &BlockAction{}
+			return v.Block.Deserialize(d)
+		case schemas.RuleAction_Captcha:
+			v.Captcha = &CaptchaAction{}
+			return v.Captcha.Deserialize(d)
+		case schemas.RuleAction_Challenge:
+			v.Challenge = &ChallengeAction{}
+			return v.Challenge.Deserialize(d)
+		case schemas.RuleAction_Count:
+			v.Count = &CountAction{}
+			return v.Count.Deserialize(d)
+		case schemas.RuleAction_Monetize:
+			v.Monetize = &MonetizeAction{}
+			return v.Monetize.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Action setting to use in the place of a rule action that is configured inside
@@ -4421,6 +10703,36 @@ type RuleActionOverride struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *RuleActionOverride) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RuleActionOverride)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RuleActionOverride) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActionToUse != nil {
+		s.WriteStruct(schemas.RuleActionOverride_ActionToUse)
+		v.ActionToUse.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RuleActionOverride_Name, *v.Name)
+	}
+}
+func (v *RuleActionOverride) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RuleActionOverride, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RuleActionOverride_ActionToUse:
+			v.ActionToUse = &RuleAction{}
+			return v.ActionToUse.Deserialize(d)
+		case schemas.RuleActionOverride_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RuleActionOverride_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 //	A rule group defines a collection of rules to inspect and control web requests
@@ -4516,12 +10828,106 @@ type RuleGroup struct {
 	// :
 	LabelNamespace *string
 
+	// The monetization configuration for the rule group. Required when any rule in
+	// the rule group uses the Monetize action. When a rule group with a
+	// MonetizationConfig is used in a web ACL, the rule group's configuration applies
+	// to rules within that group unless overridden at the web ACL level.
+	MonetizationConfig *MonetizationConfig
+
 	// The Rule statements used to identify the web requests that you want to manage. Each
 	// rule includes one top-level statement that WAF uses to identify matching web
 	// requests, and parameters that govern how WAF handles them.
 	Rules []Rule
 
 	noSmithyDocumentSerde
+}
+
+func (v *RuleGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RuleGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RuleGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.RuleGroup_ARN, *v.ARN)
+	}
+	if v.AvailableLabels != nil {
+		serializeLabelSummaries(s, schemas.RuleGroup_AvailableLabels, v.AvailableLabels)
+	}
+	if v.Capacity != nil {
+		s.WriteInt64(schemas.RuleGroup_Capacity, *v.Capacity)
+	}
+	if v.ConsumedLabels != nil {
+		serializeLabelSummaries(s, schemas.RuleGroup_ConsumedLabels, v.ConsumedLabels)
+	}
+	if v.CustomResponseBodies != nil {
+		serializeCustomResponseBodies(s, schemas.RuleGroup_CustomResponseBodies, v.CustomResponseBodies)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.RuleGroup_Description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.RuleGroup_Id, *v.Id)
+	}
+	if v.LabelNamespace != nil {
+		s.WriteString(schemas.RuleGroup_LabelNamespace, *v.LabelNamespace)
+	}
+	if v.MonetizationConfig != nil {
+		s.WriteStruct(schemas.RuleGroup_MonetizationConfig)
+		v.MonetizationConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RuleGroup_Name, *v.Name)
+	}
+	if v.Rules != nil {
+		serializeRules(s, schemas.RuleGroup_Rules, v.Rules)
+	}
+	if v.VisibilityConfig != nil {
+		s.WriteStruct(schemas.RuleGroup_VisibilityConfig)
+		v.VisibilityConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RuleGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RuleGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RuleGroup_ARN:
+			v.ARN = new(string)
+			return d.ReadString(schemas.RuleGroup_ARN, v.ARN)
+		case schemas.RuleGroup_AvailableLabels:
+			return deserializeLabelSummaries(d, schemas.RuleGroup_AvailableLabels, &v.AvailableLabels)
+		case schemas.RuleGroup_Capacity:
+			v.Capacity = new(int64)
+			return d.ReadInt64(schemas.RuleGroup_Capacity, v.Capacity)
+		case schemas.RuleGroup_ConsumedLabels:
+			return deserializeLabelSummaries(d, schemas.RuleGroup_ConsumedLabels, &v.ConsumedLabels)
+		case schemas.RuleGroup_CustomResponseBodies:
+			return deserializeCustomResponseBodies(d, schemas.RuleGroup_CustomResponseBodies, &v.CustomResponseBodies)
+		case schemas.RuleGroup_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.RuleGroup_Description, v.Description)
+		case schemas.RuleGroup_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.RuleGroup_Id, v.Id)
+		case schemas.RuleGroup_LabelNamespace:
+			v.LabelNamespace = new(string)
+			return d.ReadString(schemas.RuleGroup_LabelNamespace, v.LabelNamespace)
+		case schemas.RuleGroup_MonetizationConfig:
+			v.MonetizationConfig = &MonetizationConfig{}
+			return v.MonetizationConfig.Deserialize(d)
+		case schemas.RuleGroup_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RuleGroup_Name, v.Name)
+		case schemas.RuleGroup_Rules:
+			return deserializeRules(d, schemas.RuleGroup_Rules, &v.Rules)
+		case schemas.RuleGroup_VisibilityConfig:
+			v.VisibilityConfig = &VisibilityConfig{}
+			return v.VisibilityConfig.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // A rule statement used to run the rules that are defined in a RuleGroup. To use this,
@@ -4564,6 +10970,38 @@ type RuleGroupReferenceStatement struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RuleGroupReferenceStatement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RuleGroupReferenceStatement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RuleGroupReferenceStatement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.RuleGroupReferenceStatement_ARN, *v.ARN)
+	}
+	if v.ExcludedRules != nil {
+		serializeExcludedRules(s, schemas.RuleGroupReferenceStatement_ExcludedRules, v.ExcludedRules)
+	}
+	if v.RuleActionOverrides != nil {
+		serializeRuleActionOverrides(s, schemas.RuleGroupReferenceStatement_RuleActionOverrides, v.RuleActionOverrides)
+	}
+}
+func (v *RuleGroupReferenceStatement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RuleGroupReferenceStatement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RuleGroupReferenceStatement_ARN:
+			v.ARN = new(string)
+			return d.ReadString(schemas.RuleGroupReferenceStatement_ARN, v.ARN)
+		case schemas.RuleGroupReferenceStatement_ExcludedRules:
+			return deserializeExcludedRules(d, schemas.RuleGroupReferenceStatement_ExcludedRules, &v.ExcludedRules)
+		case schemas.RuleGroupReferenceStatement_RuleActionOverrides:
+			return deserializeRuleActionOverrides(d, schemas.RuleGroupReferenceStatement_RuleActionOverrides, &v.RuleActionOverrides)
+		}
+		return nil
+	})
+}
+
 // High-level information about a RuleGroup, returned by operations like create and list.
 // This provides information like the ID, that you can use to retrieve and manage a
 // RuleGroup , and the ARN, that you provide to the RuleGroupReferenceStatement to use the rule group in a Rule.
@@ -4595,6 +11033,52 @@ type RuleGroupSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RuleGroupSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RuleGroupSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RuleGroupSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.RuleGroupSummary_ARN, *v.ARN)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.RuleGroupSummary_Description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.RuleGroupSummary_Id, *v.Id)
+	}
+	if v.LockToken != nil {
+		s.WriteString(schemas.RuleGroupSummary_LockToken, *v.LockToken)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RuleGroupSummary_Name, *v.Name)
+	}
+}
+func (v *RuleGroupSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RuleGroupSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RuleGroupSummary_ARN:
+			v.ARN = new(string)
+			return d.ReadString(schemas.RuleGroupSummary_ARN, v.ARN)
+		case schemas.RuleGroupSummary_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.RuleGroupSummary_Description, v.Description)
+		case schemas.RuleGroupSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.RuleGroupSummary_Id, v.Id)
+		case schemas.RuleGroupSummary_LockToken:
+			v.LockToken = new(string)
+			return d.ReadString(schemas.RuleGroupSummary_LockToken, v.LockToken)
+		case schemas.RuleGroupSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RuleGroupSummary_Name, v.Name)
+		}
+		return nil
+	})
+}
+
 // High-level information about a Rule, returned by operations like DescribeManagedRuleGroup. This provides
 // information like the ID, that you can use to retrieve and manage a RuleGroup ,
 // and the ARN, that you provide to the RuleGroupReferenceStatementto use the rule group in a Rule.
@@ -4608,6 +11092,36 @@ type RuleSummary struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *RuleSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RuleSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RuleSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != nil {
+		s.WriteStruct(schemas.RuleSummary_Action)
+		v.Action.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RuleSummary_Name, *v.Name)
+	}
+}
+func (v *RuleSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RuleSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RuleSummary_Action:
+			v.Action = &RuleAction{}
+			return v.Action.Deserialize(d)
+		case schemas.RuleSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RuleSummary_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 // Represents a single sampled web request. The response from GetSampledRequests includes a
@@ -4673,6 +11187,306 @@ type SampledHTTPRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SampledHTTPRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SampledHTTPRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SampledHTTPRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != nil {
+		s.WriteString(schemas.SampledHTTPRequest_Action, *v.Action)
+	}
+	if v.CaptchaResponse != nil {
+		s.WriteStruct(schemas.SampledHTTPRequest_CaptchaResponse)
+		v.CaptchaResponse.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ChallengeResponse != nil {
+		s.WriteStruct(schemas.SampledHTTPRequest_ChallengeResponse)
+		v.ChallengeResponse.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Labels != nil {
+		serializeLabels(s, schemas.SampledHTTPRequest_Labels, v.Labels)
+	}
+	if v.OverriddenAction != nil {
+		s.WriteString(schemas.SampledHTTPRequest_OverriddenAction, *v.OverriddenAction)
+	}
+	if v.Request != nil {
+		s.WriteStruct(schemas.SampledHTTPRequest_Request)
+		v.Request.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RequestHeadersInserted != nil {
+		serializeHTTPHeaders(s, schemas.SampledHTTPRequest_RequestHeadersInserted, v.RequestHeadersInserted)
+	}
+	if v.ResponseCodeSent != nil {
+		s.WriteInt32(schemas.SampledHTTPRequest_ResponseCodeSent, *v.ResponseCodeSent)
+	}
+	if v.RuleNameWithinRuleGroup != nil {
+		s.WriteString(schemas.SampledHTTPRequest_RuleNameWithinRuleGroup, *v.RuleNameWithinRuleGroup)
+	}
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.SampledHTTPRequest_Timestamp, *v.Timestamp)
+	}
+	s.WriteInt64(schemas.SampledHTTPRequest_Weight, v.Weight)
+}
+func (v *SampledHTTPRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SampledHTTPRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SampledHTTPRequest_Action:
+			v.Action = new(string)
+			return d.ReadString(schemas.SampledHTTPRequest_Action, v.Action)
+		case schemas.SampledHTTPRequest_CaptchaResponse:
+			v.CaptchaResponse = &CaptchaResponse{}
+			return v.CaptchaResponse.Deserialize(d)
+		case schemas.SampledHTTPRequest_ChallengeResponse:
+			v.ChallengeResponse = &ChallengeResponse{}
+			return v.ChallengeResponse.Deserialize(d)
+		case schemas.SampledHTTPRequest_Labels:
+			return deserializeLabels(d, schemas.SampledHTTPRequest_Labels, &v.Labels)
+		case schemas.SampledHTTPRequest_OverriddenAction:
+			v.OverriddenAction = new(string)
+			return d.ReadString(schemas.SampledHTTPRequest_OverriddenAction, v.OverriddenAction)
+		case schemas.SampledHTTPRequest_Request:
+			v.Request = &HTTPRequest{}
+			return v.Request.Deserialize(d)
+		case schemas.SampledHTTPRequest_RequestHeadersInserted:
+			return deserializeHTTPHeaders(d, schemas.SampledHTTPRequest_RequestHeadersInserted, &v.RequestHeadersInserted)
+		case schemas.SampledHTTPRequest_ResponseCodeSent:
+			v.ResponseCodeSent = new(int32)
+			return d.ReadInt32(schemas.SampledHTTPRequest_ResponseCodeSent, v.ResponseCodeSent)
+		case schemas.SampledHTTPRequest_RuleNameWithinRuleGroup:
+			v.RuleNameWithinRuleGroup = new(string)
+			return d.ReadString(schemas.SampledHTTPRequest_RuleNameWithinRuleGroup, v.RuleNameWithinRuleGroup)
+		case schemas.SampledHTTPRequest_Timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.SampledHTTPRequest_Timestamp, v.Timestamp)
+		case schemas.SampledHTTPRequest_Weight:
+			return d.ReadInt64(schemas.SampledHTTPRequest_Weight, &v.Weight)
+		}
+		return nil
+	})
+}
+
+// A single settlement transaction record for AI bot monetization. Contains
+// details about the payment including timestamp, amount, status, and the parties
+// involved.
+type SettlementRecord struct {
+
+	// The payment amount in the specified currency.
+	//
+	// This member is required.
+	Amount *string
+
+	// The status of the settlement. Possible values:
+	//
+	//   - SETTLED - The payment was successfully settled on the blockchain and the
+	//   transfer from the payer's wallet to the publisher's wallet is confirmed. The
+	//   TransactionId field contains the on-chain transaction hash. Content is served
+	//   to the client.
+	//
+	//   - PENDING - The blockchain transaction has been submitted but not yet
+	//   confirmed on-chain. This is a transient state that automatically resolves to
+	//   either SETTLED or FAILED . No action is required. While pending, content is
+	//   not served and the API returns a 402 response. Clients can retry the request.
+	//
+	//   - FAILED - The payment settlement was attempted but failed. Possible causes
+	//   include insufficient funds, an expired payment authorization, or a reverted
+	//   blockchain transaction. The failureReason field contains a machine-readable
+	//   error code. Content is not served.
+	//
+	//   - SERVICE_ERROR - Settlement could not be completed due to an internal service
+	//   issue or an issue with the payment network. Content is not served. The client's
+	//   payment authorization remains valid and the request can be retried.
+	//
+	//   - SKIPPED_ORIGIN_ERROR - The origin returned a non-2xx response, so settlement
+	//   was intentionally skipped. The client is not charged.
+	//
+	//   - DUPLICATE - A prior request with the same payment payload has already been
+	//   settled. This status typically appears when a previous attempt timed out but the
+	//   payment was ultimately processed. The client is not charged again.
+	//
+	// This member is required.
+	Status SettlementStatus
+
+	// The timestamp when the settlement was recorded.
+	//
+	// This member is required.
+	Timestamp *time.Time
+
+	// The content path that was accessed.
+	ContentPath *string
+
+	// The currency of the payment amount.
+	Currency Currency
+
+	// The declared intent of the AI bot request.
+	Intent *string
+
+	// The blockchain network on which the settlement occurred.
+	Network *string
+
+	// The organization associated with the AI bot.
+	Organization *string
+
+	// The blockchain wallet address of the paying AI agent.
+	PayerAddress *string
+
+	// The WAF request ID associated with this settlement.
+	RequestId *string
+
+	// The timestamp of the original web request.
+	RequestTimestamp *time.Time
+
+	// The category of the AI bot source.
+	SourceCategory *string
+
+	// The name of the AI bot that made the payment.
+	SourceName *string
+
+	// The blockchain transaction identifier. You can use this to verify the
+	// transaction on a blockchain explorer.
+	TransactionId *string
+
+	// Whether the AI bot's identity was verified.
+	Verified bool
+
+	// Your receiving wallet address.
+	WalletAddress *string
+
+	// The ARN of the web ACL that processed the request.
+	WebAclArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SettlementRecord) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SettlementRecord)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SettlementRecord) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Amount != nil {
+		s.WriteString(schemas.SettlementRecord_Amount, *v.Amount)
+	}
+	if v.ContentPath != nil {
+		s.WriteString(schemas.SettlementRecord_ContentPath, *v.ContentPath)
+	}
+	if v.Currency != "" {
+		s.WriteString(schemas.SettlementRecord_Currency, string(v.Currency))
+	}
+	if v.Intent != nil {
+		s.WriteString(schemas.SettlementRecord_Intent, *v.Intent)
+	}
+	if v.Network != nil {
+		s.WriteString(schemas.SettlementRecord_Network, *v.Network)
+	}
+	if v.Organization != nil {
+		s.WriteString(schemas.SettlementRecord_Organization, *v.Organization)
+	}
+	if v.PayerAddress != nil {
+		s.WriteString(schemas.SettlementRecord_PayerAddress, *v.PayerAddress)
+	}
+	if v.RequestId != nil {
+		s.WriteString(schemas.SettlementRecord_RequestId, *v.RequestId)
+	}
+	if v.RequestTimestamp != nil {
+		s.WriteTime(schemas.SettlementRecord_RequestTimestamp, *v.RequestTimestamp)
+	}
+	if v.SourceCategory != nil {
+		s.WriteString(schemas.SettlementRecord_SourceCategory, *v.SourceCategory)
+	}
+	if v.SourceName != nil {
+		s.WriteString(schemas.SettlementRecord_SourceName, *v.SourceName)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.SettlementRecord_Status, string(v.Status))
+	}
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.SettlementRecord_Timestamp, *v.Timestamp)
+	}
+	if v.TransactionId != nil {
+		s.WriteString(schemas.SettlementRecord_TransactionId, *v.TransactionId)
+	}
+	if v.Verified != false {
+		s.WriteBool(schemas.SettlementRecord_Verified, v.Verified)
+	}
+	if v.WalletAddress != nil {
+		s.WriteString(schemas.SettlementRecord_WalletAddress, *v.WalletAddress)
+	}
+	if v.WebAclArn != nil {
+		s.WriteString(schemas.SettlementRecord_WebAclArn, *v.WebAclArn)
+	}
+}
+func (v *SettlementRecord) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SettlementRecord, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SettlementRecord_Amount:
+			v.Amount = new(string)
+			return d.ReadString(schemas.SettlementRecord_Amount, v.Amount)
+		case schemas.SettlementRecord_ContentPath:
+			v.ContentPath = new(string)
+			return d.ReadString(schemas.SettlementRecord_ContentPath, v.ContentPath)
+		case schemas.SettlementRecord_Currency:
+			var ev string
+			if err := d.ReadString(schemas.SettlementRecord_Currency, &ev); err != nil {
+				return err
+			}
+			v.Currency = Currency(ev)
+			return nil
+		case schemas.SettlementRecord_Intent:
+			v.Intent = new(string)
+			return d.ReadString(schemas.SettlementRecord_Intent, v.Intent)
+		case schemas.SettlementRecord_Network:
+			v.Network = new(string)
+			return d.ReadString(schemas.SettlementRecord_Network, v.Network)
+		case schemas.SettlementRecord_Organization:
+			v.Organization = new(string)
+			return d.ReadString(schemas.SettlementRecord_Organization, v.Organization)
+		case schemas.SettlementRecord_PayerAddress:
+			v.PayerAddress = new(string)
+			return d.ReadString(schemas.SettlementRecord_PayerAddress, v.PayerAddress)
+		case schemas.SettlementRecord_RequestId:
+			v.RequestId = new(string)
+			return d.ReadString(schemas.SettlementRecord_RequestId, v.RequestId)
+		case schemas.SettlementRecord_RequestTimestamp:
+			v.RequestTimestamp = new(time.Time)
+			return d.ReadTime(schemas.SettlementRecord_RequestTimestamp, v.RequestTimestamp)
+		case schemas.SettlementRecord_SourceCategory:
+			v.SourceCategory = new(string)
+			return d.ReadString(schemas.SettlementRecord_SourceCategory, v.SourceCategory)
+		case schemas.SettlementRecord_SourceName:
+			v.SourceName = new(string)
+			return d.ReadString(schemas.SettlementRecord_SourceName, v.SourceName)
+		case schemas.SettlementRecord_Status:
+			var ev string
+			if err := d.ReadString(schemas.SettlementRecord_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = SettlementStatus(ev)
+			return nil
+		case schemas.SettlementRecord_Timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.SettlementRecord_Timestamp, v.Timestamp)
+		case schemas.SettlementRecord_TransactionId:
+			v.TransactionId = new(string)
+			return d.ReadString(schemas.SettlementRecord_TransactionId, v.TransactionId)
+		case schemas.SettlementRecord_Verified:
+			return d.ReadBool(schemas.SettlementRecord_Verified, &v.Verified)
+		case schemas.SettlementRecord_WalletAddress:
+			v.WalletAddress = new(string)
+			return d.ReadString(schemas.SettlementRecord_WalletAddress, v.WalletAddress)
+		case schemas.SettlementRecord_WebAclArn:
+			v.WebAclArn = new(string)
+			return d.ReadString(schemas.SettlementRecord_WebAclArn, v.WebAclArn)
+		}
+		return nil
+	})
+}
+
 // Inspect one of the headers in the web request, identified by name, for example,
 // User-Agent or Referer . The name isn't case sensitive.
 //
@@ -4692,6 +11506,28 @@ type SingleHeader struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SingleHeader) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SingleHeader)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SingleHeader) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.SingleHeader_Name, *v.Name)
+	}
+}
+func (v *SingleHeader) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SingleHeader, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SingleHeader_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.SingleHeader_Name, v.Name)
+		}
+		return nil
+	})
+}
+
 // Inspect one query argument in the web request, identified by name, for example
 // UserName or SalesRegion. The name isn't case sensitive.
 //
@@ -4707,6 +11543,28 @@ type SingleQueryArgument struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *SingleQueryArgument) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SingleQueryArgument)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SingleQueryArgument) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.SingleQueryArgument_Name, *v.Name)
+	}
+}
+func (v *SingleQueryArgument) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SingleQueryArgument, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SingleQueryArgument_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.SingleQueryArgument_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 // A rule statement that compares a number of bytes against the size of a request
@@ -4754,7 +11612,173 @@ type SizeConstraintStatement struct {
 	// This member is required.
 	TextTransformations []TextTransformation
 
+	// Pre-parse text transformations normalize the raw query string before WAF parses
+	// it into individual query arguments. They are applied before the standard text
+	// transformations. Pre-parse text transformations are only supported when
+	// FieldToMatch is SingleQueryArgument or AllQueryArguments . You can specify up to
+	// 10 pre-parse text transformations per rule statement.
+	PreParseTextTransformations []PreParseTextTransformation
+
 	noSmithyDocumentSerde
+}
+
+func (v *SizeConstraintStatement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SizeConstraintStatement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SizeConstraintStatement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ComparisonOperator != "" {
+		s.WriteString(schemas.SizeConstraintStatement_ComparisonOperator, string(v.ComparisonOperator))
+	}
+	if v.FieldToMatch != nil {
+		s.WriteStruct(schemas.SizeConstraintStatement_FieldToMatch)
+		v.FieldToMatch.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PreParseTextTransformations != nil {
+		serializePreParseTextTransformations(s, schemas.SizeConstraintStatement_PreParseTextTransformations, v.PreParseTextTransformations)
+	}
+	s.WriteInt64(schemas.SizeConstraintStatement_Size, v.Size)
+	if v.TextTransformations != nil {
+		serializeTextTransformations(s, schemas.SizeConstraintStatement_TextTransformations, v.TextTransformations)
+	}
+}
+func (v *SizeConstraintStatement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SizeConstraintStatement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SizeConstraintStatement_ComparisonOperator:
+			var ev string
+			if err := d.ReadString(schemas.SizeConstraintStatement_ComparisonOperator, &ev); err != nil {
+				return err
+			}
+			v.ComparisonOperator = ComparisonOperator(ev)
+			return nil
+		case schemas.SizeConstraintStatement_FieldToMatch:
+			v.FieldToMatch = &FieldToMatch{}
+			return v.FieldToMatch.Deserialize(d)
+		case schemas.SizeConstraintStatement_PreParseTextTransformations:
+			return deserializePreParseTextTransformations(d, schemas.SizeConstraintStatement_PreParseTextTransformations, &v.PreParseTextTransformations)
+		case schemas.SizeConstraintStatement_Size:
+			return d.ReadInt64(schemas.SizeConstraintStatement_Size, &v.Size)
+		case schemas.SizeConstraintStatement_TextTransformations:
+			return deserializeTextTransformations(d, schemas.SizeConstraintStatement_TextTransformations, &v.TextTransformations)
+		}
+		return nil
+	})
+}
+
+// Revenue statistics for a single AI bot source, including the bot name, revenue
+// amount, request count, and verification status.
+type SourceStatistics struct {
+
+	// The total revenue amount from this source in the specified currency.
+	//
+	// This member is required.
+	Amount *string
+
+	// The percentage of total revenue from this source.
+	//
+	// This member is required.
+	Percentage float64
+
+	// The number of monetized requests from this source.
+	//
+	// This member is required.
+	RequestCount int64
+
+	// The name of the AI bot.
+	//
+	// This member is required.
+	SourceName *string
+
+	// The value for the group-by dimension, when grouping is applied.
+	GroupByValue *string
+
+	// The declared intent of the AI bot (for example, summarize, index, or train).
+	Intent *string
+
+	// The organization associated with the AI bot.
+	Organization *string
+
+	// The category of this AI bot source.
+	SourceCategory *string
+
+	// Indicates whether the AI bot's identity was verified — for example, through a
+	// cryptographically signed request (Web Bot Auth) or another published
+	// verification method. This value is meaningful only when GroupBy is NAME, where
+	// each result represents a single, identifiable bot. For all other GroupBy values
+	// (CATEGORY, INTENT, ORGANIZATION, or WEBACL), a result aggregates multiple bots
+	// that may have different verification states, so Verified is always returned as
+	// false and should be ignored. Type and required-ness are unchanged (Boolean,
+	// optional).
+	Verified bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *SourceStatistics) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceStatistics)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SourceStatistics) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Amount != nil {
+		s.WriteString(schemas.SourceStatistics_Amount, *v.Amount)
+	}
+	if v.GroupByValue != nil {
+		s.WriteString(schemas.SourceStatistics_GroupByValue, *v.GroupByValue)
+	}
+	if v.Intent != nil {
+		s.WriteString(schemas.SourceStatistics_Intent, *v.Intent)
+	}
+	if v.Organization != nil {
+		s.WriteString(schemas.SourceStatistics_Organization, *v.Organization)
+	}
+	s.WriteFloat64(schemas.SourceStatistics_Percentage, v.Percentage)
+	s.WriteInt64(schemas.SourceStatistics_RequestCount, v.RequestCount)
+	if v.SourceCategory != nil {
+		s.WriteString(schemas.SourceStatistics_SourceCategory, *v.SourceCategory)
+	}
+	if v.SourceName != nil {
+		s.WriteString(schemas.SourceStatistics_SourceName, *v.SourceName)
+	}
+	if v.Verified != false {
+		s.WriteBool(schemas.SourceStatistics_Verified, v.Verified)
+	}
+}
+func (v *SourceStatistics) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SourceStatistics, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SourceStatistics_Amount:
+			v.Amount = new(string)
+			return d.ReadString(schemas.SourceStatistics_Amount, v.Amount)
+		case schemas.SourceStatistics_GroupByValue:
+			v.GroupByValue = new(string)
+			return d.ReadString(schemas.SourceStatistics_GroupByValue, v.GroupByValue)
+		case schemas.SourceStatistics_Intent:
+			v.Intent = new(string)
+			return d.ReadString(schemas.SourceStatistics_Intent, v.Intent)
+		case schemas.SourceStatistics_Organization:
+			v.Organization = new(string)
+			return d.ReadString(schemas.SourceStatistics_Organization, v.Organization)
+		case schemas.SourceStatistics_Percentage:
+			return d.ReadFloat64(schemas.SourceStatistics_Percentage, &v.Percentage)
+		case schemas.SourceStatistics_RequestCount:
+			return d.ReadInt64(schemas.SourceStatistics_RequestCount, &v.RequestCount)
+		case schemas.SourceStatistics_SourceCategory:
+			v.SourceCategory = new(string)
+			return d.ReadString(schemas.SourceStatistics_SourceCategory, v.SourceCategory)
+		case schemas.SourceStatistics_SourceName:
+			v.SourceName = new(string)
+			return d.ReadString(schemas.SourceStatistics_SourceName, v.SourceName)
+		case schemas.SourceStatistics_Verified:
+			return d.ReadBool(schemas.SourceStatistics_Verified, &v.Verified)
+		}
+		return nil
+	})
 }
 
 // A rule statement that inspects for malicious SQL code. Attackers insert
@@ -4779,6 +11803,13 @@ type SqliMatchStatement struct {
 	// This member is required.
 	TextTransformations []TextTransformation
 
+	// Pre-parse text transformations normalize the raw query string before WAF parses
+	// it into individual query arguments. They are applied before the standard text
+	// transformations. Pre-parse text transformations are only supported when
+	// FieldToMatch is SingleQueryArgument or AllQueryArguments . You can specify up to
+	// 10 pre-parse text transformations per rule statement.
+	PreParseTextTransformations []PreParseTextTransformation
+
 	// The sensitivity that you want WAF to use to inspect for SQL injection attacks.
 	//
 	// HIGH detects more attacks, but might generate more false positives, especially
@@ -4795,6 +11826,50 @@ type SqliMatchStatement struct {
 	SensitivityLevel SensitivityLevel
 
 	noSmithyDocumentSerde
+}
+
+func (v *SqliMatchStatement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SqliMatchStatement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SqliMatchStatement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FieldToMatch != nil {
+		s.WriteStruct(schemas.SqliMatchStatement_FieldToMatch)
+		v.FieldToMatch.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PreParseTextTransformations != nil {
+		serializePreParseTextTransformations(s, schemas.SqliMatchStatement_PreParseTextTransformations, v.PreParseTextTransformations)
+	}
+	if v.SensitivityLevel != "" {
+		s.WriteString(schemas.SqliMatchStatement_SensitivityLevel, string(v.SensitivityLevel))
+	}
+	if v.TextTransformations != nil {
+		serializeTextTransformations(s, schemas.SqliMatchStatement_TextTransformations, v.TextTransformations)
+	}
+}
+func (v *SqliMatchStatement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SqliMatchStatement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SqliMatchStatement_FieldToMatch:
+			v.FieldToMatch = &FieldToMatch{}
+			return v.FieldToMatch.Deserialize(d)
+		case schemas.SqliMatchStatement_PreParseTextTransformations:
+			return deserializePreParseTextTransformations(d, schemas.SqliMatchStatement_PreParseTextTransformations, &v.PreParseTextTransformations)
+		case schemas.SqliMatchStatement_SensitivityLevel:
+			var ev string
+			if err := d.ReadString(schemas.SqliMatchStatement_SensitivityLevel, &ev); err != nil {
+				return err
+			}
+			v.SensitivityLevel = SensitivityLevel(ev)
+			return nil
+		case schemas.SqliMatchStatement_TextTransformations:
+			return deserializeTextTransformations(d, schemas.SqliMatchStatement_TextTransformations, &v.TextTransformations)
+		}
+		return nil
+	})
 }
 
 // The processing guidance for a Rule, used by WAF to determine whether a web request
@@ -5053,6 +12128,150 @@ type Statement struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Statement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Statement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Statement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AndStatement != nil {
+		s.WriteStruct(schemas.Statement_AndStatement)
+		v.AndStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AsnMatchStatement != nil {
+		s.WriteStruct(schemas.Statement_AsnMatchStatement)
+		v.AsnMatchStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ByteMatchStatement != nil {
+		s.WriteStruct(schemas.Statement_ByteMatchStatement)
+		v.ByteMatchStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.GeoMatchStatement != nil {
+		s.WriteStruct(schemas.Statement_GeoMatchStatement)
+		v.GeoMatchStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IPSetReferenceStatement != nil {
+		s.WriteStruct(schemas.Statement_IPSetReferenceStatement)
+		v.IPSetReferenceStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LabelMatchStatement != nil {
+		s.WriteStruct(schemas.Statement_LabelMatchStatement)
+		v.LabelMatchStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ManagedRuleGroupStatement != nil {
+		s.WriteStruct(schemas.Statement_ManagedRuleGroupStatement)
+		v.ManagedRuleGroupStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NotStatement != nil {
+		s.WriteStruct(schemas.Statement_NotStatement)
+		v.NotStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OrStatement != nil {
+		s.WriteStruct(schemas.Statement_OrStatement)
+		v.OrStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RateBasedStatement != nil {
+		s.WriteStruct(schemas.Statement_RateBasedStatement)
+		v.RateBasedStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RegexMatchStatement != nil {
+		s.WriteStruct(schemas.Statement_RegexMatchStatement)
+		v.RegexMatchStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RegexPatternSetReferenceStatement != nil {
+		s.WriteStruct(schemas.Statement_RegexPatternSetReferenceStatement)
+		v.RegexPatternSetReferenceStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RuleGroupReferenceStatement != nil {
+		s.WriteStruct(schemas.Statement_RuleGroupReferenceStatement)
+		v.RuleGroupReferenceStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SizeConstraintStatement != nil {
+		s.WriteStruct(schemas.Statement_SizeConstraintStatement)
+		v.SizeConstraintStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SqliMatchStatement != nil {
+		s.WriteStruct(schemas.Statement_SqliMatchStatement)
+		v.SqliMatchStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.XssMatchStatement != nil {
+		s.WriteStruct(schemas.Statement_XssMatchStatement)
+		v.XssMatchStatement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *Statement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Statement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Statement_AndStatement:
+			v.AndStatement = &AndStatement{}
+			return v.AndStatement.Deserialize(d)
+		case schemas.Statement_AsnMatchStatement:
+			v.AsnMatchStatement = &AsnMatchStatement{}
+			return v.AsnMatchStatement.Deserialize(d)
+		case schemas.Statement_ByteMatchStatement:
+			v.ByteMatchStatement = &ByteMatchStatement{}
+			return v.ByteMatchStatement.Deserialize(d)
+		case schemas.Statement_GeoMatchStatement:
+			v.GeoMatchStatement = &GeoMatchStatement{}
+			return v.GeoMatchStatement.Deserialize(d)
+		case schemas.Statement_IPSetReferenceStatement:
+			v.IPSetReferenceStatement = &IPSetReferenceStatement{}
+			return v.IPSetReferenceStatement.Deserialize(d)
+		case schemas.Statement_LabelMatchStatement:
+			v.LabelMatchStatement = &LabelMatchStatement{}
+			return v.LabelMatchStatement.Deserialize(d)
+		case schemas.Statement_ManagedRuleGroupStatement:
+			v.ManagedRuleGroupStatement = &ManagedRuleGroupStatement{}
+			return v.ManagedRuleGroupStatement.Deserialize(d)
+		case schemas.Statement_NotStatement:
+			v.NotStatement = &NotStatement{}
+			return v.NotStatement.Deserialize(d)
+		case schemas.Statement_OrStatement:
+			v.OrStatement = &OrStatement{}
+			return v.OrStatement.Deserialize(d)
+		case schemas.Statement_RateBasedStatement:
+			v.RateBasedStatement = &RateBasedStatement{}
+			return v.RateBasedStatement.Deserialize(d)
+		case schemas.Statement_RegexMatchStatement:
+			v.RegexMatchStatement = &RegexMatchStatement{}
+			return v.RegexMatchStatement.Deserialize(d)
+		case schemas.Statement_RegexPatternSetReferenceStatement:
+			v.RegexPatternSetReferenceStatement = &RegexPatternSetReferenceStatement{}
+			return v.RegexPatternSetReferenceStatement.Deserialize(d)
+		case schemas.Statement_RuleGroupReferenceStatement:
+			v.RuleGroupReferenceStatement = &RuleGroupReferenceStatement{}
+			return v.RuleGroupReferenceStatement.Deserialize(d)
+		case schemas.Statement_SizeConstraintStatement:
+			v.SizeConstraintStatement = &SizeConstraintStatement{}
+			return v.SizeConstraintStatement.Deserialize(d)
+		case schemas.Statement_SqliMatchStatement:
+			v.SqliMatchStatement = &SqliMatchStatement{}
+			return v.SqliMatchStatement.Deserialize(d)
+		case schemas.Statement_XssMatchStatement:
+			v.XssMatchStatement = &XssMatchStatement{}
+			return v.XssMatchStatement.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A tag associated with an Amazon Web Services resource. Tags are key:value pairs
 // that you can use to categorize and manage your resources, for purposes like
 // billing or other management. Typically, the tag key represents a category, such
@@ -5084,6 +12303,34 @@ type Tag struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Tag) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Tag)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Tag) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.Tag_Key, *v.Key)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.Tag_Value, *v.Value)
+	}
+}
+func (v *Tag) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Tag, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Tag_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.Tag_Key, v.Key)
+		case schemas.Tag_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.Tag_Value, v.Value)
+		}
+		return nil
+	})
+}
+
 // The collection of tagging definitions for an Amazon Web Services resource. Tags
 // are key:value pairs that you can use to categorize and manage your resources,
 // for purposes like billing or other management. Typically, the tag key represents
@@ -5107,6 +12354,33 @@ type TagInfoForResource struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TagInfoForResource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TagInfoForResource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TagInfoForResource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ResourceARN != nil {
+		s.WriteString(schemas.TagInfoForResource_ResourceARN, *v.ResourceARN)
+	}
+	if v.TagList != nil {
+		serializeTagList(s, schemas.TagInfoForResource_TagList, v.TagList)
+	}
+}
+func (v *TagInfoForResource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TagInfoForResource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TagInfoForResource_ResourceARN:
+			v.ResourceARN = new(string)
+			return d.ReadString(schemas.TagInfoForResource_ResourceARN, v.ResourceARN)
+		case schemas.TagInfoForResource_TagList:
+			return deserializeTagList(d, schemas.TagInfoForResource_TagList, &v.TagList)
+		}
+		return nil
+	})
+}
+
 // Text transformations eliminate some of the unusual formatting that attackers
 // use in web requests in an effort to bypass detection.
 type TextTransformation struct {
@@ -5128,6 +12402,35 @@ type TextTransformation struct {
 	Type TextTransformationType
 
 	noSmithyDocumentSerde
+}
+
+func (v *TextTransformation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TextTransformation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TextTransformation) SerializeMembers(s smithy.ShapeSerializer) {
+	s.WriteInt32(schemas.TextTransformation_Priority, v.Priority)
+	if v.Type != "" {
+		s.WriteString(schemas.TextTransformation_Type, string(v.Type))
+	}
+}
+func (v *TextTransformation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TextTransformation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TextTransformation_Priority:
+			return d.ReadInt32(schemas.TextTransformation_Priority, &v.Priority)
+		case schemas.TextTransformation_Type:
+			var ev string
+			if err := d.ReadString(schemas.TextTransformation_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = TextTransformationType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // In a GetSampledRequests request, the StartTime and EndTime objects specify the time range for
@@ -5165,6 +12468,34 @@ type TimeWindow struct {
 	StartTime *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *TimeWindow) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TimeWindow)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TimeWindow) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndTime != nil {
+		s.WriteTime(schemas.TimeWindow_EndTime, *v.EndTime)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.TimeWindow_StartTime, *v.StartTime)
+	}
+}
+func (v *TimeWindow) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TimeWindow, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TimeWindow_EndTime:
+			v.EndTime = new(time.Time)
+			return d.ReadTime(schemas.TimeWindow_EndTime, v.EndTime)
+		case schemas.TimeWindow_StartTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.TimeWindow_StartTime, v.StartTime)
+		}
+		return nil
+	})
 }
 
 // Inspect fragments of the request URI. You can specify the parts of the URI
@@ -5205,6 +12536,32 @@ type UriFragment struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UriFragment) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UriFragment)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UriFragment) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FallbackBehavior != "" {
+		s.WriteString(schemas.UriFragment_FallbackBehavior, string(v.FallbackBehavior))
+	}
+}
+func (v *UriFragment) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UriFragment, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UriFragment_FallbackBehavior:
+			var ev string
+			if err := d.ReadString(schemas.UriFragment_FallbackBehavior, &ev); err != nil {
+				return err
+			}
+			v.FallbackBehavior = FallbackBehavior(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Inspect the path component of the URI of the web request. This is the part of
 // the web request that identifies a resource. For example, /images/daily-ad.jpg .
 //
@@ -5213,6 +12570,22 @@ type UriFragment struct {
 // JSON specification: "UriPath": {}
 type UriPath struct {
 	noSmithyDocumentSerde
+}
+
+func (v *UriPath) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UriPath)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UriPath) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *UriPath) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UriPath, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
 }
 
 // The name of the field in the request payload that contains your customer's
@@ -5246,6 +12619,28 @@ type UsernameField struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UsernameField) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UsernameField)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UsernameField) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Identifier != nil {
+		s.WriteString(schemas.UsernameField_Identifier, *v.Identifier)
+	}
+}
+func (v *UsernameField) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UsernameField, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UsernameField_Identifier:
+			v.Identifier = new(string)
+			return d.ReadString(schemas.UsernameField_Identifier, v.Identifier)
+		}
+		return nil
+	})
+}
+
 // A version of the named managed rule group, that the rule group's vendor
 // publishes for use by customers.
 //
@@ -5267,6 +12662,34 @@ type VersionToPublish struct {
 	ForecastedLifetime *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *VersionToPublish) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VersionToPublish)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VersionToPublish) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociatedRuleGroupArn != nil {
+		s.WriteString(schemas.VersionToPublish_AssociatedRuleGroupArn, *v.AssociatedRuleGroupArn)
+	}
+	if v.ForecastedLifetime != nil {
+		s.WriteInt32(schemas.VersionToPublish_ForecastedLifetime, *v.ForecastedLifetime)
+	}
+}
+func (v *VersionToPublish) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VersionToPublish, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VersionToPublish_AssociatedRuleGroupArn:
+			v.AssociatedRuleGroupArn = new(string)
+			return d.ReadString(schemas.VersionToPublish_AssociatedRuleGroupArn, v.AssociatedRuleGroupArn)
+		case schemas.VersionToPublish_ForecastedLifetime:
+			v.ForecastedLifetime = new(int32)
+			return d.ReadInt32(schemas.VersionToPublish_ForecastedLifetime, v.ForecastedLifetime)
+		}
+		return nil
+	})
 }
 
 // Defines and enables Amazon CloudWatch metrics and web request sample
@@ -5313,6 +12736,34 @@ type VisibilityConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *VisibilityConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VisibilityConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VisibilityConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	s.WriteBool(schemas.VisibilityConfig_CloudWatchMetricsEnabled, v.CloudWatchMetricsEnabled)
+	if v.MetricName != nil {
+		s.WriteString(schemas.VisibilityConfig_MetricName, *v.MetricName)
+	}
+	s.WriteBool(schemas.VisibilityConfig_SampledRequestsEnabled, v.SampledRequestsEnabled)
+}
+func (v *VisibilityConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VisibilityConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VisibilityConfig_CloudWatchMetricsEnabled:
+			return d.ReadBool(schemas.VisibilityConfig_CloudWatchMetricsEnabled, &v.CloudWatchMetricsEnabled)
+		case schemas.VisibilityConfig_MetricName:
+			v.MetricName = new(string)
+			return d.ReadString(schemas.VisibilityConfig_MetricName, v.MetricName)
+		case schemas.VisibilityConfig_SampledRequestsEnabled:
+			return d.ReadBool(schemas.VisibilityConfig_SampledRequestsEnabled, &v.SampledRequestsEnabled)
+		}
+		return nil
+	})
+}
+
 //	A web ACL defines a collection of rules to use to inspect and control web
 //
 // requests. Each rule has a statement that defines what to look for in web
@@ -5322,9 +12773,10 @@ type VisibilityConfig struct {
 // combination of the types Rule, RuleGroup, and managed rule group. You can associate a web
 // ACL with one or more Amazon Web Services resources to protect. The resource
 // types include Amazon CloudFront distribution, Amazon API Gateway REST API,
-// Application Load Balancer, AppSync GraphQL API, Amazon Cognito user pool, App
-// Runner service, Amplify application, and Amazon Web Services Verified Access
-// instance.
+// Application Load Balancer, Elastic Load Balancing for Envoy proxy, AppSync
+// GraphQL API, Amazon Cognito user pool, App Runner service, Amplify application,
+// Amazon Web Services Amplify Gen 3 application, Amazon Web Services Verified
+// Access instance, and Amazon Bedrock AgentCore Gateway.
 type WebACL struct {
 
 	// The Amazon Resource Name (ARN) of the web ACL that you want to associate with
@@ -5357,6 +12809,10 @@ type WebACL struct {
 	// This member is required.
 	VisibilityConfig *VisibilityConfig
 
+	// The security analytics configuration for the web ACL. For more information, see AnalyticsConfig
+	// .
+	AnalyticsConfig *AnalyticsConfig
+
 	// Returns a list of ApplicationAttribute s.
 	ApplicationConfig *ApplicationConfig
 
@@ -5365,14 +12821,19 @@ type WebACL struct {
 	//
 	// Use this to customize the maximum size of the request body that your protected
 	// resources forward to WAF for inspection. You can customize this setting for
-	// CloudFront, API Gateway, Amazon Cognito, App Runner, or Verified Access
-	// resources. The default setting is 16 KB (16,384 bytes).
+	// Application Load Balancer, CloudFront, API Gateway, Amazon Cognito, App Runner,
+	// Verified Access, or Elastic Load Balancing for Envoy resources. The default
+	// setting is 8 KB (8,192 bytes) for Application Load Balancer and 16 KB (16,384
+	// bytes) for the other resource types.
 	//
 	// You are charged additional fees when your protected resources forward body
 	// sizes that are larger than the default. For more information, see [WAF Pricing].
 	//
-	// For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192
-	// bytes).
+	// For AppSync, the limit is fixed at 8 KB (8,192 bytes).
+	//
+	// You can also use this to have your CloudFront distributions insert the WAF
+	// challenge JavaScript SDK into the HTML responses that they return. For more
+	// information, see the ChallengeJavascriptSdkInjection setting.
 	//
 	// [WAF Pricing]: http://aws.amazon.com/waf/pricing/
 	AssociationConfig *AssociationConfig
@@ -5450,6 +12911,11 @@ type WebACL struct {
 	// and PostProcessFirewallManagerRuleGroups .
 	ManagedByFirewallManager bool
 
+	// The monetization configuration for the web ACL. Required when any rule in the
+	// web ACL uses the Monetize action. Specifies the payment settlement options and
+	// currency mode for AI bot monetization.
+	MonetizationConfig *MonetizationConfig
+
 	// Configures the level of DDoS protection that applies to web ACLs associated
 	// with Application Load Balancers.
 	OnSourceDDoSProtectionConfig *OnSourceDDoSProtectionConfig
@@ -5501,6 +12967,172 @@ type WebACL struct {
 	noSmithyDocumentSerde
 }
 
+func (v *WebACL) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WebACL)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WebACL) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.WebACL_ARN, *v.ARN)
+	}
+	if v.AnalyticsConfig != nil {
+		s.WriteStruct(schemas.WebACL_AnalyticsConfig)
+		v.AnalyticsConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ApplicationConfig != nil {
+		s.WriteStruct(schemas.WebACL_ApplicationConfig)
+		v.ApplicationConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AssociationConfig != nil {
+		s.WriteStruct(schemas.WebACL_AssociationConfig)
+		v.AssociationConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Capacity != 0 {
+		s.WriteInt64(schemas.WebACL_Capacity, v.Capacity)
+	}
+	if v.CaptchaConfig != nil {
+		s.WriteStruct(schemas.WebACL_CaptchaConfig)
+		v.CaptchaConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ChallengeConfig != nil {
+		s.WriteStruct(schemas.WebACL_ChallengeConfig)
+		v.ChallengeConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CustomResponseBodies != nil {
+		serializeCustomResponseBodies(s, schemas.WebACL_CustomResponseBodies, v.CustomResponseBodies)
+	}
+	if v.DataProtectionConfig != nil {
+		s.WriteStruct(schemas.WebACL_DataProtectionConfig)
+		v.DataProtectionConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DefaultAction != nil {
+		s.WriteStruct(schemas.WebACL_DefaultAction)
+		v.DefaultAction.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.WebACL_Description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.WebACL_Id, *v.Id)
+	}
+	if v.LabelNamespace != nil {
+		s.WriteString(schemas.WebACL_LabelNamespace, *v.LabelNamespace)
+	}
+	if v.ManagedByFirewallManager != false {
+		s.WriteBool(schemas.WebACL_ManagedByFirewallManager, v.ManagedByFirewallManager)
+	}
+	if v.MonetizationConfig != nil {
+		s.WriteStruct(schemas.WebACL_MonetizationConfig)
+		v.MonetizationConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.WebACL_Name, *v.Name)
+	}
+	if v.OnSourceDDoSProtectionConfig != nil {
+		s.WriteStruct(schemas.WebACL_OnSourceDDoSProtectionConfig)
+		v.OnSourceDDoSProtectionConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PostProcessFirewallManagerRuleGroups != nil {
+		serializeFirewallManagerRuleGroups(s, schemas.WebACL_PostProcessFirewallManagerRuleGroups, v.PostProcessFirewallManagerRuleGroups)
+	}
+	if v.PreProcessFirewallManagerRuleGroups != nil {
+		serializeFirewallManagerRuleGroups(s, schemas.WebACL_PreProcessFirewallManagerRuleGroups, v.PreProcessFirewallManagerRuleGroups)
+	}
+	if v.RetrofittedByFirewallManager != false {
+		s.WriteBool(schemas.WebACL_RetrofittedByFirewallManager, v.RetrofittedByFirewallManager)
+	}
+	if v.Rules != nil {
+		serializeRules(s, schemas.WebACL_Rules, v.Rules)
+	}
+	if v.TokenDomains != nil {
+		serializeTokenDomains(s, schemas.WebACL_TokenDomains, v.TokenDomains)
+	}
+	if v.VisibilityConfig != nil {
+		s.WriteStruct(schemas.WebACL_VisibilityConfig)
+		v.VisibilityConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *WebACL) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WebACL, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WebACL_ARN:
+			v.ARN = new(string)
+			return d.ReadString(schemas.WebACL_ARN, v.ARN)
+		case schemas.WebACL_AnalyticsConfig:
+			v.AnalyticsConfig = &AnalyticsConfig{}
+			return v.AnalyticsConfig.Deserialize(d)
+		case schemas.WebACL_ApplicationConfig:
+			v.ApplicationConfig = &ApplicationConfig{}
+			return v.ApplicationConfig.Deserialize(d)
+		case schemas.WebACL_AssociationConfig:
+			v.AssociationConfig = &AssociationConfig{}
+			return v.AssociationConfig.Deserialize(d)
+		case schemas.WebACL_Capacity:
+			return d.ReadInt64(schemas.WebACL_Capacity, &v.Capacity)
+		case schemas.WebACL_CaptchaConfig:
+			v.CaptchaConfig = &CaptchaConfig{}
+			return v.CaptchaConfig.Deserialize(d)
+		case schemas.WebACL_ChallengeConfig:
+			v.ChallengeConfig = &ChallengeConfig{}
+			return v.ChallengeConfig.Deserialize(d)
+		case schemas.WebACL_CustomResponseBodies:
+			return deserializeCustomResponseBodies(d, schemas.WebACL_CustomResponseBodies, &v.CustomResponseBodies)
+		case schemas.WebACL_DataProtectionConfig:
+			v.DataProtectionConfig = &DataProtectionConfig{}
+			return v.DataProtectionConfig.Deserialize(d)
+		case schemas.WebACL_DefaultAction:
+			v.DefaultAction = &DefaultAction{}
+			return v.DefaultAction.Deserialize(d)
+		case schemas.WebACL_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.WebACL_Description, v.Description)
+		case schemas.WebACL_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.WebACL_Id, v.Id)
+		case schemas.WebACL_LabelNamespace:
+			v.LabelNamespace = new(string)
+			return d.ReadString(schemas.WebACL_LabelNamespace, v.LabelNamespace)
+		case schemas.WebACL_ManagedByFirewallManager:
+			return d.ReadBool(schemas.WebACL_ManagedByFirewallManager, &v.ManagedByFirewallManager)
+		case schemas.WebACL_MonetizationConfig:
+			v.MonetizationConfig = &MonetizationConfig{}
+			return v.MonetizationConfig.Deserialize(d)
+		case schemas.WebACL_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.WebACL_Name, v.Name)
+		case schemas.WebACL_OnSourceDDoSProtectionConfig:
+			v.OnSourceDDoSProtectionConfig = &OnSourceDDoSProtectionConfig{}
+			return v.OnSourceDDoSProtectionConfig.Deserialize(d)
+		case schemas.WebACL_PostProcessFirewallManagerRuleGroups:
+			return deserializeFirewallManagerRuleGroups(d, schemas.WebACL_PostProcessFirewallManagerRuleGroups, &v.PostProcessFirewallManagerRuleGroups)
+		case schemas.WebACL_PreProcessFirewallManagerRuleGroups:
+			return deserializeFirewallManagerRuleGroups(d, schemas.WebACL_PreProcessFirewallManagerRuleGroups, &v.PreProcessFirewallManagerRuleGroups)
+		case schemas.WebACL_RetrofittedByFirewallManager:
+			return d.ReadBool(schemas.WebACL_RetrofittedByFirewallManager, &v.RetrofittedByFirewallManager)
+		case schemas.WebACL_Rules:
+			return deserializeRules(d, schemas.WebACL_Rules, &v.Rules)
+		case schemas.WebACL_TokenDomains:
+			return deserializeTokenDomains(d, schemas.WebACL_TokenDomains, &v.TokenDomains)
+		case schemas.WebACL_VisibilityConfig:
+			v.VisibilityConfig = &VisibilityConfig{}
+			return v.VisibilityConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // High-level information about a WebACL, returned by operations like create and list.
 // This provides information like the ID, that you can use to retrieve and manage a
 // WebACL , and the ARN, that you provide to operations like AssociateWebACL.
@@ -5532,6 +13164,52 @@ type WebACLSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *WebACLSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WebACLSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WebACLSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.WebACLSummary_ARN, *v.ARN)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.WebACLSummary_Description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.WebACLSummary_Id, *v.Id)
+	}
+	if v.LockToken != nil {
+		s.WriteString(schemas.WebACLSummary_LockToken, *v.LockToken)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.WebACLSummary_Name, *v.Name)
+	}
+}
+func (v *WebACLSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WebACLSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WebACLSummary_ARN:
+			v.ARN = new(string)
+			return d.ReadString(schemas.WebACLSummary_ARN, v.ARN)
+		case schemas.WebACLSummary_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.WebACLSummary_Description, v.Description)
+		case schemas.WebACLSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.WebACLSummary_Id, v.Id)
+		case schemas.WebACLSummary_LockToken:
+			v.LockToken = new(string)
+			return d.ReadString(schemas.WebACLSummary_LockToken, v.LockToken)
+		case schemas.WebACLSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.WebACLSummary_Name, v.Name)
+		}
+		return nil
+	})
+}
+
 // A rule statement that inspects for cross-site scripting (XSS) attacks. In XSS
 // attacks, the attacker uses vulnerabilities in a benign website as a vehicle to
 // inject malicious client-site scripts into other legitimate web browsers.
@@ -5554,7 +13232,48 @@ type XssMatchStatement struct {
 	// This member is required.
 	TextTransformations []TextTransformation
 
+	// Pre-parse text transformations normalize the raw query string before WAF parses
+	// it into individual query arguments. They are applied before the standard text
+	// transformations. Pre-parse text transformations are only supported when
+	// FieldToMatch is SingleQueryArgument or AllQueryArguments . You can specify up to
+	// 10 pre-parse text transformations per rule statement.
+	PreParseTextTransformations []PreParseTextTransformation
+
 	noSmithyDocumentSerde
+}
+
+func (v *XssMatchStatement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.XssMatchStatement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *XssMatchStatement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FieldToMatch != nil {
+		s.WriteStruct(schemas.XssMatchStatement_FieldToMatch)
+		v.FieldToMatch.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PreParseTextTransformations != nil {
+		serializePreParseTextTransformations(s, schemas.XssMatchStatement_PreParseTextTransformations, v.PreParseTextTransformations)
+	}
+	if v.TextTransformations != nil {
+		serializeTextTransformations(s, schemas.XssMatchStatement_TextTransformations, v.TextTransformations)
+	}
+}
+func (v *XssMatchStatement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.XssMatchStatement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.XssMatchStatement_FieldToMatch:
+			v.FieldToMatch = &FieldToMatch{}
+			return v.FieldToMatch.Deserialize(d)
+		case schemas.XssMatchStatement_PreParseTextTransformations:
+			return deserializePreParseTextTransformations(d, schemas.XssMatchStatement_PreParseTextTransformations, &v.PreParseTextTransformations)
+		case schemas.XssMatchStatement_TextTransformations:
+			return deserializeTextTransformations(d, schemas.XssMatchStatement_TextTransformations, &v.TextTransformations)
+		}
+		return nil
+	})
 }
 
 type noSmithyDocumentSerde = smithydocument.NoSerde

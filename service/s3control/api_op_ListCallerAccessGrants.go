@@ -5,7 +5,6 @@ package s3control
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
@@ -18,19 +17,37 @@ import (
 
 // Use this API to list the access grants that grant the caller access to Amazon
 // S3 data through S3 Access Grants. The caller (grantee) can be an Identity and
-// Access Management (IAM) identity or Amazon Web Services Identity Center
-// corporate directory identity. You must pass the Amazon Web Services account of
-// the S3 data owner (grantor) in the request. You can, optionally, narrow the
-// results by GrantScope , using a fragment of the data's S3 path, and S3 Access
-// Grants will return only the grants with a path that contains the path fragment.
-// You can also pass the AllowedByApplication filter in the request, which returns
-// only the grants authorized for applications, whether the application is the
-// caller's Identity Center application or any other application ( ALL ). For more
-// information, see [List the caller's access grants]in the Amazon S3 User Guide.
+// Access Management (IAM) identity or a corporate directory identity from IAM
+// Identity Center or IAM federation. You must pass the Amazon Web Services account
+// of the S3 data owner (grantor) in the request. By default, S3 Access Grants
+// returns grants from the instance of the Amazon Web Services account ID in the
+// request. To return grants from all instances shared with the caller's account
+// through Amazon Web Services Resource Access Manager (RAM), set the InstanceScope
+// parameter to ALL . You can, optionally, narrow the results by GrantScope , using
+// a fragment of the data's S3 path, and S3 Access Grants will return only the
+// grants with a path that contains the path fragment. You can also pass the
+// AllowedByApplication filter in the request, which returns only the grants
+// authorized for applications, whether the application is the caller's Identity
+// Center application or any other application ( ALL ). For more information, see [List the caller's access grants]
+// in the Amazon S3 User Guide.
+//
+// For a corporate user, the results include grants for the IAM role, the user,
+// and the user's groups. For users who sign in through IAM federation, they also
+// include grants for the user's attributes. S3 Access Grants denies the request if
+// it can't find the user in IAM Identity Center. This applies when your IAM
+// identity provider is configured for [group-based access], or when your IAM Identity Center instance
+// uses the simplified experience.
+//
+// Some sessions come from IAM federation or from an IAM Identity Center instance
+// that uses the simplified experience for trusted identity propagation. The
+// results for these sessions don't include grants with an application ARN, because
+// those grants don't match them. For these sessions, the AllowedByApplication
+// filter doesn't change the results.
 //
 // Permissions You must have the s3:ListCallerAccessGrants permission to use this
 // operation.
 //
+// [group-based access]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html
 // [List the caller's access grants]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-list-grants.html
 func (c *Client) ListCallerAccessGrants(ctx context.Context, params *ListCallerAccessGrantsInput, optFns ...func(*Options)) (*ListCallerAccessGrantsOutput, error) {
 	if params == nil {
@@ -57,12 +74,27 @@ type ListCallerAccessGrantsInput struct {
 	// If this optional parameter is passed in the request, a filter is applied to the
 	// results. The results will include only the access grants for the caller's
 	// Identity Center application or for any other applications ( ALL ).
+	//
+	// Some sessions come from IAM federation or from an IAM Identity Center instance
+	// that uses the simplified experience for trusted identity propagation. The
+	// results for these sessions never include grants with an application ARN, so this
+	// filter doesn't change them.
 	AllowedByApplication bool
 
 	// The S3 path of the data that you would like to access. Must start with s3:// .
 	// You can optionally pass only the beginning characters of a path, and S3 Access
 	// Grants will search for all applicable grants for the path fragment.
 	GrantScope *string
+
+	// The scope of S3 Access Grants instances to list grants from.
+	//
+	//   - SELF – Lists grants from the instance of the Amazon Web Services account ID
+	//   in the request.
+	//
+	//   - ALL – Lists grants from the instance of the Amazon Web Services account ID
+	//   in the request and all instances shared with the caller's account through Amazon
+	//   Web Services Resource Access Manager (RAM).
+	InstanceScope types.InstanceScope
 
 	// The maximum number of access grants that you would like returned in the List
 	// Caller Access Grants response. If the results include the pagination token
@@ -73,6 +105,10 @@ type ListCallerAccessGrantsInput struct {
 	// A pagination token to request the next page of results. Pass this value into a
 	// subsequent List Caller Access Grants request in order to retrieve the next page
 	// of results.
+	//
+	// If the caller's identity changes between requests, the request fails with an
+	// InvalidNextToken error. For example, this happens when the user is renamed.
+	// Start a new request without NextToken .
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -103,9 +139,6 @@ type ListCallerAccessGrantsOutput struct {
 }
 
 func (c *Client) addOperationListCallerAccessGrantsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
-		return err
-	}
 	err = stack.Serialize.Add(&awsRestxml_serializeOpListCallerAccessGrants{}, middleware.After)
 	if err != nil {
 		return err
@@ -114,56 +147,17 @@ func (c *Client) addOperationListCallerAccessGrantsMiddlewares(stack *middleware
 	if err != nil {
 		return err
 	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListCallerAccessGrants"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
-	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = s3controlcust.AddUpdateOutpostARN(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -178,13 +172,7 @@ func (c *Client) addOperationListCallerAccessGrantsMiddlewares(stack *middleware
 	if err = addOpListCallerAccessGrantsValidationMiddleware(stack); err != nil {
 		return err
 	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListCallerAccessGrants(options.Region), middleware.Before); err != nil {
-		return err
-	}
 	if err = addMetadataRetrieverMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addListCallerAccessGrantsUpdateEndpoint(stack, options); err != nil {
@@ -206,12 +194,6 @@ func (c *Client) addOperationListCallerAccessGrantsMiddlewares(stack *middleware
 		return err
 	}
 	if err = s3controlcust.AddDisableHostPrefixMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -354,14 +336,6 @@ type ListCallerAccessGrantsAPIClient interface {
 }
 
 var _ ListCallerAccessGrantsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListCallerAccessGrants(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListCallerAccessGrants",
-	}
-}
 
 func copyListCallerAccessGrantsInputForUpdateEndpoint(params interface{}) (interface{}, error) {
 	input, ok := params.(*ListCallerAccessGrantsInput)

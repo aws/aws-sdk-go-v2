@@ -1,0 +1,7 @@
+POST /service/Comprehend_20171127/operation/BatchDetectTargetedSentiment
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿lLanguageCodebenhTextListŸj__Member__j__Member__ÿÿ

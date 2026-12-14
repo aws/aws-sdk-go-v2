@@ -4,10 +4,9 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -55,6 +54,24 @@ type GetConsoleOutputInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetConsoleOutputInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetConsoleOutputRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetConsoleOutputInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.GetConsoleOutputRequest_DryRun, *v.DryRun)
+	}
+	if v.InstanceId != nil {
+		s.WriteString(schemas.GetConsoleOutputRequest_InstanceId, *v.InstanceId)
+	}
+	if v.Latest != nil {
+		s.WriteBool(schemas.GetConsoleOutputRequest_Latest, *v.Latest)
+	}
+}
+
 type GetConsoleOutputOutput struct {
 
 	// The ID of the instance.
@@ -73,77 +90,60 @@ type GetConsoleOutputOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetConsoleOutputOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetConsoleOutputResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetConsoleOutputOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InstanceId != nil {
+		s.WriteString(schemas.GetConsoleOutputResult_InstanceId, *v.InstanceId)
+	}
+	if v.Output != nil {
+		s.WriteString(schemas.GetConsoleOutputResult_Output, *v.Output)
+	}
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.GetConsoleOutputResult_Timestamp, *v.Timestamp)
+	}
+}
+func (v *GetConsoleOutputOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetConsoleOutputResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetConsoleOutputResult_InstanceId:
+			v.InstanceId = new(string)
+			return d.ReadString(schemas.GetConsoleOutputResult_InstanceId, v.InstanceId)
+		case schemas.GetConsoleOutputResult_Output:
+			v.Output = new(string)
+			return d.ReadString(schemas.GetConsoleOutputResult_Output, v.Output)
+		case schemas.GetConsoleOutputResult_Timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.GetConsoleOutputResult_Timestamp, v.Timestamp)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetConsoleOutputMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetConsoleOutput, schemas.GetConsoleOutputRequest, schemas.GetConsoleOutputResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpGetConsoleOutput{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetConsoleOutput, schemas.GetConsoleOutputRequest, schemas.GetConsoleOutputResult), output: &GetConsoleOutputOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpGetConsoleOutput{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetConsoleOutput"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetConsoleOutputValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetConsoleOutput(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -158,22 +158,8 @@ func (c *Client) addOperationGetConsoleOutputMiddlewares(stack *middleware.Stack
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetConsoleOutput(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetConsoleOutput",
-	}
 }

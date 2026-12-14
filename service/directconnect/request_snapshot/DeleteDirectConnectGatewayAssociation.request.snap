@@ -1,0 +1,7 @@
+POST /service/OvertureService/operation/DeleteDirectConnectGatewayAssociation
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿massociationIdq__AssociationId__vdirectConnectGatewayIdx__DirectConnectGatewayId__pvirtualGatewayIdt__VirtualGatewayId__ÿ

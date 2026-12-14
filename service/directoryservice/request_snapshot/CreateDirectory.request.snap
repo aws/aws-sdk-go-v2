@@ -1,0 +1,7 @@
+POST /service/DirectoryService_20150416/operation/CreateDirectory
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kDescriptiono__Description__dNameh__Name__kNetworkTypejDual-stackhPasswordl__Password__iShortNamem__ShortName__dSizeeSmalldTagsŸ¿cKeyg__Key__eValuei__Value__ÿ¿cKeyg__Key__eValuei__Value__ÿÿkVpcSettings¿iSubnetIdsŸj__Member__j__Member__ÿeVpcIdi__VpcId__ÿÿ

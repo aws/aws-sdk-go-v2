@@ -1,0 +1,5 @@
+PATCH /system-tables/configurations/ALL
+
+Content-Type: application/json
+
+{"KmsKeyArn":"__KmsKeyArn__"}

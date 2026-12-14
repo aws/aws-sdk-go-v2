@@ -1,0 +1,7 @@
+POST /service/NetworkFirewall_20201112/operation/ListFlowOperations
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿pAvailabilityZonet__AvailabilityZone__rAvailabilityZoneIdv__AvailabilityZoneId__kFirewallArno__FirewallArn__qFlowOperationTypejFLOW_FLUSHjMaxResultsiNextTokenm__NextToken__xVpcEndpointAssociationArnx__VpcEndpointAssociationArn__mVpcEndpointIdq__VpcEndpointId__ÿ

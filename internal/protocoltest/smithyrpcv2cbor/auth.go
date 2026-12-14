@@ -164,7 +164,7 @@ func (m *resolveAuthSchemeMiddleware) selectScheme(options []*smithyauth.Option)
 		}
 
 		for _, scheme := range m.options.AuthSchemes {
-			if scheme.SchemeID() != option.SchemeID {
+			if !matchSchemeID(scheme.SchemeID(), option.SchemeID) {
 				continue
 			}
 
@@ -175,6 +175,16 @@ func (m *resolveAuthSchemeMiddleware) selectScheme(options []*smithyauth.Option)
 	}
 
 	return nil, false
+}
+
+func matchSchemeID(registered, option string) bool {
+	if registered == option {
+		return true
+	}
+	if i := strings.LastIndex(registered, "#"); i != -1 {
+		return registered[i+1:] == option
+	}
+	return false
 }
 
 func sortAuthOptions(options []*smithyauth.Option, preferred []string) []*smithyauth.Option {
@@ -263,7 +273,11 @@ func (m *getIdentityMiddleware) HandleFinalize(ctx context.Context, in middlewar
 	ctx = setIdentity(ctx, identity)
 
 	span.End()
-	return next.HandleFinalize(ctx, in)
+	out, metadata, err = next.HandleFinalize(ctx, in)
+	if v, ok := resolver.(smithyauth.IdentityInvalidator); ok && err != nil {
+		v.InvalidateIdentity(ctx, identity, err)
+	}
+	return out, metadata, err
 }
 
 type identityKey struct{}

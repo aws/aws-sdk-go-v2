@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/RejectAccountLinkInvitation
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kClientTokeno__ClientToken__fLinkIdj__LinkId__ÿ

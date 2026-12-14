@@ -1,0 +1,7 @@
+POST /service/AWS242ServiceCatalogService/operation/GetProvisionedProductOutputs
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nAcceptLanguager__AcceptLanguage__jOutputKeysŸj__Member__j__Member__ÿhPageSizeiPageTokenm__PageToken__tProvisionedProductIdx__ProvisionedProductId__vProvisionedProductNamex__ProvisionedProductName__ÿ

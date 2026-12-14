@@ -10,6 +10,46 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
+type validateOpBatchCreateCertificateAuthorityReplica struct {
+}
+
+func (*validateOpBatchCreateCertificateAuthorityReplica) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchCreateCertificateAuthorityReplica) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchCreateCertificateAuthorityReplicaInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchCreateCertificateAuthorityReplicaInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateCertificateAuthorityAssociation struct {
+}
+
+func (*validateOpCreateCertificateAuthorityAssociation) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateCertificateAuthorityAssociation) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateCertificateAuthorityAssociationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateCertificateAuthorityAssociationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateCertificateAuthorityAuditReport struct {
 }
 
@@ -50,6 +90,26 @@ func (m *validateOpCreateCertificateAuthority) HandleInitialize(ctx context.Cont
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateCertificateAuthorityReplica struct {
+}
+
+func (*validateOpCreateCertificateAuthorityReplica) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateCertificateAuthorityReplica) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateCertificateAuthorityReplicaInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateCertificateAuthorityReplicaInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreatePermission struct {
 }
 
@@ -65,6 +125,26 @@ func (m *validateOpCreatePermission) HandleInitialize(ctx context.Context, in mi
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpCreatePermissionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteCertificateAuthorityAssociation struct {
+}
+
+func (*validateOpDeleteCertificateAuthorityAssociation) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteCertificateAuthorityAssociation) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteCertificateAuthorityAssociationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteCertificateAuthorityAssociationInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -290,6 +370,46 @@ func (m *validateOpIssueCertificate) HandleInitialize(ctx context.Context, in mi
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpListCertificateAuthorityAssociations struct {
+}
+
+func (*validateOpListCertificateAuthorityAssociations) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListCertificateAuthorityAssociations) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListCertificateAuthorityAssociationsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListCertificateAuthorityAssociationsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListCertificateAuthorityReplicas struct {
+}
+
+func (*validateOpListCertificateAuthorityReplicas) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListCertificateAuthorityReplicas) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListCertificateAuthorityReplicasInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListCertificateAuthorityReplicasInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListPermissions struct {
 }
 
@@ -450,6 +570,14 @@ func (m *validateOpUpdateCertificateAuthority) HandleInitialize(ctx context.Cont
 	return next.HandleInitialize(ctx, in)
 }
 
+func addOpBatchCreateCertificateAuthorityReplicaValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchCreateCertificateAuthorityReplica{}, middleware.After)
+}
+
+func addOpCreateCertificateAuthorityAssociationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateCertificateAuthorityAssociation{}, middleware.After)
+}
+
 func addOpCreateCertificateAuthorityAuditReportValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateCertificateAuthorityAuditReport{}, middleware.After)
 }
@@ -458,8 +586,16 @@ func addOpCreateCertificateAuthorityValidationMiddleware(stack *middleware.Stack
 	return stack.Initialize.Add(&validateOpCreateCertificateAuthority{}, middleware.After)
 }
 
+func addOpCreateCertificateAuthorityReplicaValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateCertificateAuthorityReplica{}, middleware.After)
+}
+
 func addOpCreatePermissionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreatePermission{}, middleware.After)
+}
+
+func addOpDeleteCertificateAuthorityAssociationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteCertificateAuthorityAssociation{}, middleware.After)
 }
 
 func addOpDeleteCertificateAuthorityValidationMiddleware(stack *middleware.Stack) error {
@@ -504,6 +640,14 @@ func addOpImportCertificateAuthorityCertificateValidationMiddleware(stack *middl
 
 func addOpIssueCertificateValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpIssueCertificate{}, middleware.After)
+}
+
+func addOpListCertificateAuthorityAssociationsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListCertificateAuthorityAssociations{}, middleware.After)
+}
+
+func addOpListCertificateAuthorityReplicasValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListCertificateAuthorityReplicas{}, middleware.After)
 }
 
 func addOpListPermissionsValidationMiddleware(stack *middleware.Stack) error {
@@ -607,6 +751,46 @@ func validateASN1Subject(v *types.ASN1Subject) error {
 	if v.CustomAttributes != nil {
 		if err := validateCustomAttributeList(v.CustomAttributes); err != nil {
 			invalidParams.AddNested("CustomAttributes", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateBatchCreateCertificateAuthorityReplicaRequestEntry(v *types.BatchCreateCertificateAuthorityReplicaRequestEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchCreateCertificateAuthorityReplicaRequestEntry"}
+	if v.ReplicaRegion == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ReplicaRegion"))
+	}
+	if v.Tags != nil {
+		if err := validateTagList(v.Tags); err != nil {
+			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.IdempotencyToken == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IdempotencyToken"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateBatchCreateCertificateAuthorityReplicaRequestEntryList(v []types.BatchCreateCertificateAuthorityReplicaRequestEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchCreateCertificateAuthorityReplicaRequestEntryList"}
+	for i := range v {
+		if err := validateBatchCreateCertificateAuthorityReplicaRequestEntry(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -1000,6 +1184,21 @@ func validateRevocationConfiguration(v *types.RevocationConfiguration) error {
 	}
 }
 
+func validateServiceAffiliation(v *types.ServiceAffiliation) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ServiceAffiliation"}
+	if v.ServiceAffiliationCode == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ServiceAffiliationCode"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateTag(v *types.Tag) error {
 	if v == nil {
 		return nil
@@ -1042,6 +1241,46 @@ func validateValidity(v *types.Validity) error {
 	}
 	if len(v.Type) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("Type"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchCreateCertificateAuthorityReplicaInput(v *BatchCreateCertificateAuthorityReplicaInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchCreateCertificateAuthorityReplicaInput"}
+	if v.CertificateAuthorityArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CertificateAuthorityArn"))
+	}
+	if v.Replicas == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Replicas"))
+	} else if v.Replicas != nil {
+		if err := validateBatchCreateCertificateAuthorityReplicaRequestEntryList(v.Replicas); err != nil {
+			invalidParams.AddNested("Replicas", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateCertificateAuthorityAssociationInput(v *CreateCertificateAuthorityAssociationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateCertificateAuthorityAssociationInput"}
+	if v.CertificateAuthorityArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CertificateAuthorityArn"))
+	}
+	if v.AssociatedResourceArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AssociatedResourceArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1096,6 +1335,34 @@ func validateOpCreateCertificateAuthorityInput(v *CreateCertificateAuthorityInpu
 			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.ServiceAffiliation != nil {
+		if err := validateServiceAffiliation(v.ServiceAffiliation); err != nil {
+			invalidParams.AddNested("ServiceAffiliation", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateCertificateAuthorityReplicaInput(v *CreateCertificateAuthorityReplicaInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateCertificateAuthorityReplicaInput"}
+	if v.CertificateAuthorityArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CertificateAuthorityArn"))
+	}
+	if v.ReplicaRegion == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ReplicaRegion"))
+	}
+	if v.Tags != nil {
+		if err := validateTagList(v.Tags); err != nil {
+			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -1116,6 +1383,24 @@ func validateOpCreatePermissionInput(v *CreatePermissionInput) error {
 	}
 	if v.Actions == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Actions"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteCertificateAuthorityAssociationInput(v *DeleteCertificateAuthorityAssociationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteCertificateAuthorityAssociationInput"}
+	if v.CertificateAuthorityArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CertificateAuthorityArn"))
+	}
+	if v.AssociatedResourceArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AssociatedResourceArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1316,6 +1601,36 @@ func validateOpIssueCertificateInput(v *IssueCertificateInput) error {
 		if err := validateValidity(v.ValidityNotBefore); err != nil {
 			invalidParams.AddNested("ValidityNotBefore", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListCertificateAuthorityAssociationsInput(v *ListCertificateAuthorityAssociationsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListCertificateAuthorityAssociationsInput"}
+	if v.CertificateAuthorityArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CertificateAuthorityArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListCertificateAuthorityReplicasInput(v *ListCertificateAuthorityReplicasInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListCertificateAuthorityReplicasInput"}
+	if v.CertificateAuthorityArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CertificateAuthorityArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

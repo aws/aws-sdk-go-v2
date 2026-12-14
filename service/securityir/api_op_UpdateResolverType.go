@@ -4,16 +4,17 @@ package securityir
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/securityir/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/securityir/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Updates the resolver type for a case.
 //
-// This is a one-way action and cannot be reversed.
+// This operation only supports changing a case from Self-managed to AWS-supported
+// resolution. Once a case is changed to AWS-supported, it cannot be changed back
+// to Self-managed.
 func (c *Client) UpdateResolverType(ctx context.Context, params *UpdateResolverTypeInput, optFns ...func(*Options)) (*UpdateResolverTypeOutput, error) {
 	if params == nil {
 		params = &UpdateResolverTypeInput{}
@@ -38,10 +39,29 @@ type UpdateResolverTypeInput struct {
 
 	// Required element for UpdateResolverType to identify the new resolver.
 	//
+	// Valid values are AWS (for AWS-supported) or Self (for Self-managed). Note that
+	// you can only transition from Self-managed to AWS-supported. Attempting to change
+	// an AWS-supported case to Self-managed will result in an error.
+	//
 	// This member is required.
 	ResolverType types.ResolverType
 
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateResolverTypeInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateResolverTypeRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateResolverTypeInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CaseId != nil {
+		s.WriteString(schemas.UpdateResolverTypeRequest_caseId, *v.CaseId)
+	}
+	if v.ResolverType != "" {
+		s.WriteString(schemas.UpdateResolverTypeRequest_resolverType, string(v.ResolverType))
+	}
 }
 
 type UpdateResolverTypeOutput struct {
@@ -56,6 +76,9 @@ type UpdateResolverTypeOutput struct {
 
 	// Response element for UpdateResolver identifying the current resolver of the
 	// case.
+	//
+	// This value will be AWS after a successful transition from Self-managed to
+	// AWS-supported.
 	ResolverType types.ResolverType
 
 	// Metadata pertaining to the operation's result.
@@ -64,77 +87,68 @@ type UpdateResolverTypeOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateResolverTypeOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateResolverTypeResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateResolverTypeOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CaseId != nil {
+		s.WriteString(schemas.UpdateResolverTypeResponse_caseId, *v.CaseId)
+	}
+	if v.CaseStatus != "" {
+		s.WriteString(schemas.UpdateResolverTypeResponse_caseStatus, string(v.CaseStatus))
+	}
+	if v.ResolverType != "" {
+		s.WriteString(schemas.UpdateResolverTypeResponse_resolverType, string(v.ResolverType))
+	}
+}
+func (v *UpdateResolverTypeOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateResolverTypeResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateResolverTypeResponse_caseId:
+			v.CaseId = new(string)
+			return d.ReadString(schemas.UpdateResolverTypeResponse_caseId, v.CaseId)
+		case schemas.UpdateResolverTypeResponse_caseStatus:
+			var ev string
+			if err := d.ReadString(schemas.UpdateResolverTypeResponse_caseStatus, &ev); err != nil {
+				return err
+			}
+			v.CaseStatus = types.CaseStatus(ev)
+			return nil
+		case schemas.UpdateResolverTypeResponse_resolverType:
+			var ev string
+			if err := d.ReadString(schemas.UpdateResolverTypeResponse_resolverType, &ev); err != nil {
+				return err
+			}
+			v.ResolverType = types.ResolverType(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateResolverTypeMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateResolverType, schemas.UpdateResolverTypeRequest, schemas.UpdateResolverTypeResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpUpdateResolverType{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateResolverType, schemas.UpdateResolverTypeRequest, schemas.UpdateResolverTypeResponse), output: &UpdateResolverTypeOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpUpdateResolverType{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateResolverType"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateResolverTypeValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateResolverType(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -149,22 +163,8 @@ func (c *Client) addOperationUpdateResolverTypeMiddlewares(stack *middleware.Sta
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateResolverType(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateResolverType",
-	}
 }

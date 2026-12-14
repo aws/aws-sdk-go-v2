@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeVpcBlockPublicAccessOptionsResponse><vpcBlockPublicAccessOptions><awsAccountId>__AwsAccountId__</awsAccountId><awsRegion>__AwsRegion__</awsRegion><exclusionsAllowed>allowed</exclusionsAllowed><internetGatewayBlockMode>off</internetGatewayBlockMode><lastUpdateTimestamp>2000-01-01T00:00:00Z</lastUpdateTimestamp><managedBy>account</managedBy><reason>__Reason__</reason><state>default-state</state></vpcBlockPublicAccessOptions></DescribeVpcBlockPublicAccessOptionsResponse>

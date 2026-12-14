@@ -3,6 +3,8 @@
 package types
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/iam/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
 	"time"
 )
@@ -72,6 +74,58 @@ type AccessDetail struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AccessDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccessDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccessDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EntityPath != nil {
+		s.WriteString(schemas.AccessDetail_EntityPath, *v.EntityPath)
+	}
+	if v.LastAuthenticatedTime != nil {
+		s.WriteTime(schemas.AccessDetail_LastAuthenticatedTime, *v.LastAuthenticatedTime)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.AccessDetail_Region, *v.Region)
+	}
+	if v.ServiceName != nil {
+		s.WriteString(schemas.AccessDetail_ServiceName, *v.ServiceName)
+	}
+	if v.ServiceNamespace != nil {
+		s.WriteString(schemas.AccessDetail_ServiceNamespace, *v.ServiceNamespace)
+	}
+	if v.TotalAuthenticatedEntities != nil {
+		s.WriteInt32(schemas.AccessDetail_TotalAuthenticatedEntities, *v.TotalAuthenticatedEntities)
+	}
+}
+func (v *AccessDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccessDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccessDetail_EntityPath:
+			v.EntityPath = new(string)
+			return d.ReadString(schemas.AccessDetail_EntityPath, v.EntityPath)
+		case schemas.AccessDetail_LastAuthenticatedTime:
+			v.LastAuthenticatedTime = new(time.Time)
+			return d.ReadTime(schemas.AccessDetail_LastAuthenticatedTime, v.LastAuthenticatedTime)
+		case schemas.AccessDetail_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.AccessDetail_Region, v.Region)
+		case schemas.AccessDetail_ServiceName:
+			v.ServiceName = new(string)
+			return d.ReadString(schemas.AccessDetail_ServiceName, v.ServiceName)
+		case schemas.AccessDetail_ServiceNamespace:
+			v.ServiceNamespace = new(string)
+			return d.ReadString(schemas.AccessDetail_ServiceNamespace, v.ServiceNamespace)
+		case schemas.AccessDetail_TotalAuthenticatedEntities:
+			v.TotalAuthenticatedEntities = new(int32)
+			return d.ReadInt32(schemas.AccessDetail_TotalAuthenticatedEntities, v.TotalAuthenticatedEntities)
+		}
+		return nil
+	})
+}
+
 // Contains information about an Amazon Web Services access key.
 //
 // This data type is used as a response element in the [CreateAccessKey] and [ListAccessKeys] operations.
@@ -110,6 +164,56 @@ type AccessKey struct {
 	CreateDate *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *AccessKey) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccessKey)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccessKey) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessKeyId != nil {
+		s.WriteString(schemas.AccessKey_AccessKeyId, *v.AccessKeyId)
+	}
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.AccessKey_CreateDate, *v.CreateDate)
+	}
+	if v.SecretAccessKey != nil {
+		s.WriteString(schemas.AccessKey_SecretAccessKey, *v.SecretAccessKey)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.AccessKey_Status, string(v.Status))
+	}
+	if v.UserName != nil {
+		s.WriteString(schemas.AccessKey_UserName, *v.UserName)
+	}
+}
+func (v *AccessKey) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccessKey, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccessKey_AccessKeyId:
+			v.AccessKeyId = new(string)
+			return d.ReadString(schemas.AccessKey_AccessKeyId, v.AccessKeyId)
+		case schemas.AccessKey_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.AccessKey_CreateDate, v.CreateDate)
+		case schemas.AccessKey_SecretAccessKey:
+			v.SecretAccessKey = new(string)
+			return d.ReadString(schemas.AccessKey_SecretAccessKey, v.SecretAccessKey)
+		case schemas.AccessKey_Status:
+			var ev string
+			if err := d.ReadString(schemas.AccessKey_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = StatusType(ev)
+			return nil
+		case schemas.AccessKey_UserName:
+			v.UserName = new(string)
+			return d.ReadString(schemas.AccessKey_UserName, v.UserName)
+		}
+		return nil
+	})
 }
 
 // Contains information about the last time an Amazon Web Services access key was
@@ -167,6 +271,40 @@ type AccessKeyLastUsed struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AccessKeyLastUsed) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccessKeyLastUsed)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccessKeyLastUsed) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LastUsedDate != nil {
+		s.WriteTime(schemas.AccessKeyLastUsed_LastUsedDate, *v.LastUsedDate)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.AccessKeyLastUsed_Region, *v.Region)
+	}
+	if v.ServiceName != nil {
+		s.WriteString(schemas.AccessKeyLastUsed_ServiceName, *v.ServiceName)
+	}
+}
+func (v *AccessKeyLastUsed) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccessKeyLastUsed, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccessKeyLastUsed_LastUsedDate:
+			v.LastUsedDate = new(time.Time)
+			return d.ReadTime(schemas.AccessKeyLastUsed_LastUsedDate, v.LastUsedDate)
+		case schemas.AccessKeyLastUsed_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.AccessKeyLastUsed_Region, v.Region)
+		case schemas.AccessKeyLastUsed_ServiceName:
+			v.ServiceName = new(string)
+			return d.ReadString(schemas.AccessKeyLastUsed_ServiceName, v.ServiceName)
+		}
+		return nil
+	})
+}
+
 // Contains information about an Amazon Web Services access key, without its
 // secret key.
 //
@@ -191,6 +329,50 @@ type AccessKeyMetadata struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AccessKeyMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccessKeyMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccessKeyMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessKeyId != nil {
+		s.WriteString(schemas.AccessKeyMetadata_AccessKeyId, *v.AccessKeyId)
+	}
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.AccessKeyMetadata_CreateDate, *v.CreateDate)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.AccessKeyMetadata_Status, string(v.Status))
+	}
+	if v.UserName != nil {
+		s.WriteString(schemas.AccessKeyMetadata_UserName, *v.UserName)
+	}
+}
+func (v *AccessKeyMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccessKeyMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccessKeyMetadata_AccessKeyId:
+			v.AccessKeyId = new(string)
+			return d.ReadString(schemas.AccessKeyMetadata_AccessKeyId, v.AccessKeyId)
+		case schemas.AccessKeyMetadata_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.AccessKeyMetadata_CreateDate, v.CreateDate)
+		case schemas.AccessKeyMetadata_Status:
+			var ev string
+			if err := d.ReadString(schemas.AccessKeyMetadata_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = StatusType(ev)
+			return nil
+		case schemas.AccessKeyMetadata_UserName:
+			v.UserName = new(string)
+			return d.ReadString(schemas.AccessKeyMetadata_UserName, v.UserName)
+		}
+		return nil
+	})
+}
+
 // Contains information about an attached permissions boundary.
 //
 // An attached permissions boundary is a managed policy that has been attached to
@@ -211,6 +393,38 @@ type AttachedPermissionsBoundary struct {
 	PermissionsBoundaryType PermissionsBoundaryAttachmentType
 
 	noSmithyDocumentSerde
+}
+
+func (v *AttachedPermissionsBoundary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AttachedPermissionsBoundary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AttachedPermissionsBoundary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PermissionsBoundaryArn != nil {
+		s.WriteString(schemas.AttachedPermissionsBoundary_PermissionsBoundaryArn, *v.PermissionsBoundaryArn)
+	}
+	if v.PermissionsBoundaryType != "" {
+		s.WriteString(schemas.AttachedPermissionsBoundary_PermissionsBoundaryType, string(v.PermissionsBoundaryType))
+	}
+}
+func (v *AttachedPermissionsBoundary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AttachedPermissionsBoundary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AttachedPermissionsBoundary_PermissionsBoundaryArn:
+			v.PermissionsBoundaryArn = new(string)
+			return d.ReadString(schemas.AttachedPermissionsBoundary_PermissionsBoundaryArn, v.PermissionsBoundaryArn)
+		case schemas.AttachedPermissionsBoundary_PermissionsBoundaryType:
+			var ev string
+			if err := d.ReadString(schemas.AttachedPermissionsBoundary_PermissionsBoundaryType, &ev); err != nil {
+				return err
+			}
+			v.PermissionsBoundaryType = PermissionsBoundaryAttachmentType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Contains information about an attached policy.
@@ -243,6 +457,34 @@ type AttachedPolicy struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AttachedPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AttachedPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AttachedPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PolicyArn != nil {
+		s.WriteString(schemas.AttachedPolicy_PolicyArn, *v.PolicyArn)
+	}
+	if v.PolicyName != nil {
+		s.WriteString(schemas.AttachedPolicy_PolicyName, *v.PolicyName)
+	}
+}
+func (v *AttachedPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AttachedPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AttachedPolicy_PolicyArn:
+			v.PolicyArn = new(string)
+			return d.ReadString(schemas.AttachedPolicy_PolicyArn, v.PolicyArn)
+		case schemas.AttachedPolicy_PolicyName:
+			v.PolicyName = new(string)
+			return d.ReadString(schemas.AttachedPolicy_PolicyName, v.PolicyName)
+		}
+		return nil
+	})
+}
+
 // Contains information about a condition context key. It includes the name of the
 // key and specifies the value (or values, if the context key supports multiple
 // values) to use in the simulation. This information is used when evaluating the
@@ -270,6 +512,190 @@ type ContextEntry struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ContextEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContextEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContextEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContextKeyName != nil {
+		s.WriteString(schemas.ContextEntry_ContextKeyName, *v.ContextKeyName)
+	}
+	if v.ContextKeyType != "" {
+		s.WriteString(schemas.ContextEntry_ContextKeyType, string(v.ContextKeyType))
+	}
+	if v.ContextKeyValues != nil {
+		serializeContextKeyValueListType(s, schemas.ContextEntry_ContextKeyValues, v.ContextKeyValues)
+	}
+}
+func (v *ContextEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContextEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContextEntry_ContextKeyName:
+			v.ContextKeyName = new(string)
+			return d.ReadString(schemas.ContextEntry_ContextKeyName, v.ContextKeyName)
+		case schemas.ContextEntry_ContextKeyType:
+			var ev string
+			if err := d.ReadString(schemas.ContextEntry_ContextKeyType, &ev); err != nil {
+				return err
+			}
+			v.ContextKeyType = ContextKeyTypeEnum(ev)
+			return nil
+		case schemas.ContextEntry_ContextKeyValues:
+			return deserializeContextKeyValueListType(d, schemas.ContextEntry_ContextKeyValues, &v.ContextKeyValues)
+		}
+		return nil
+	})
+}
+
+// Contains the trusted identity propagation context provider configuration for a
+// SAML or OpenID Connect (OIDC) identity provider. The context provider defines
+// how the subject is derived and how keys from the external identity provider's
+// assertion or token are mapped into trusted context keys.
+//
+// This data type is used as a request parameter in the [CreateOpenIDConnectProvider], [UpdateOpenIDConnectProvider], [CreateSAMLProvider], and [UpdateSAMLProvider] operations, and
+// as a response element in the [GetOpenIDConnectProvider]and [GetSAMLProvider] operations.
+//
+// [UpdateSAMLProvider]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateSAMLProvider.html
+// [CreateOpenIDConnectProvider]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html
+// [GetOpenIDConnectProvider]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetOpenIDConnectProvider.html
+// [UpdateOpenIDConnectProvider]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateOpenIDConnectProvider.html
+// [CreateSAMLProvider]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateSAMLProvider.html
+// [GetSAMLProvider]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetSAMLProvider.html
+type ContextProvider struct {
+
+	// The source key that is used to derive the subject for the injected trusted
+	// context. This value identifies the claim or attribute in the external identity
+	// provider's assertion or token that supplies the subject.
+	//
+	// The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single
+	// spaces, and the following characters: _ . : / = + - @ # . It can't start or end
+	// with a space or contain two spaces in a row.
+	//
+	// This member is required.
+	SubjectSourceKey *string
+
+	// A list of source-to-target key mappings that define how keys from the external
+	// identity provider's assertion or token are mapped into trusted context keys. You
+	// can specify from 0 to 10 mappings.
+	KeyDefinitionList []ContextProviderKeyDefinition
+
+	// The source key that supplies the subject type from the external identity
+	// provider's assertion or token.
+	//
+	// The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single
+	// spaces, and the following characters: _ . : / = + - @ # . It can't start or end
+	// with a space or contain two spaces in a row.
+	//
+	// This parameter is mutually exclusive with SubjectTypeValue . Specify either
+	// SubjectTypeSourceKey or SubjectTypeValue , but not both.
+	SubjectTypeSourceKey *string
+
+	// A static value for the subject type, such as user or workload .
+	//
+	// This parameter is optional and is mutually exclusive with SubjectTypeSourceKey .
+	// Specify either SubjectTypeValue or SubjectTypeSourceKey , but not both.
+	SubjectTypeValue *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContextProvider) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContextProvider)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContextProvider) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KeyDefinitionList != nil {
+		serializekeyDefinitionListType(s, schemas.ContextProvider_KeyDefinitionList, v.KeyDefinitionList)
+	}
+	if v.SubjectSourceKey != nil {
+		s.WriteString(schemas.ContextProvider_SubjectSourceKey, *v.SubjectSourceKey)
+	}
+	if v.SubjectTypeSourceKey != nil {
+		s.WriteString(schemas.ContextProvider_SubjectTypeSourceKey, *v.SubjectTypeSourceKey)
+	}
+	if v.SubjectTypeValue != nil {
+		s.WriteString(schemas.ContextProvider_SubjectTypeValue, *v.SubjectTypeValue)
+	}
+}
+func (v *ContextProvider) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContextProvider, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContextProvider_KeyDefinitionList:
+			return deserializekeyDefinitionListType(d, schemas.ContextProvider_KeyDefinitionList, &v.KeyDefinitionList)
+		case schemas.ContextProvider_SubjectSourceKey:
+			v.SubjectSourceKey = new(string)
+			return d.ReadString(schemas.ContextProvider_SubjectSourceKey, v.SubjectSourceKey)
+		case schemas.ContextProvider_SubjectTypeSourceKey:
+			v.SubjectTypeSourceKey = new(string)
+			return d.ReadString(schemas.ContextProvider_SubjectTypeSourceKey, v.SubjectTypeSourceKey)
+		case schemas.ContextProvider_SubjectTypeValue:
+			v.SubjectTypeValue = new(string)
+			return d.ReadString(schemas.ContextProvider_SubjectTypeValue, v.SubjectTypeValue)
+		}
+		return nil
+	})
+}
+
+// Defines a single mapping from a source key in the external identity provider's
+// assertion or token to a target trusted context key.
+//
+// This data type is used as a member of the [ContextProvider] data type.
+//
+// [ContextProvider]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html
+type ContextProviderKeyDefinition struct {
+
+	// The key in the external identity provider's assertion or token to read the
+	// value from.
+	//
+	// The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single
+	// spaces, and the following characters: _ . : / = + - @ # . It can't start or end
+	// with a space or contain two spaces in a row.
+	//
+	// This member is required.
+	SourceKey *string
+
+	// The trusted context key to map the source value into.
+	//
+	// The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single
+	// spaces, and the following characters: _ . : / = + - @ # . It can't start or end
+	// with a space or contain two spaces in a row.
+	TargetKey *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContextProviderKeyDefinition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContextProviderKeyDefinition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContextProviderKeyDefinition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SourceKey != nil {
+		s.WriteString(schemas.ContextProviderKeyDefinition_SourceKey, *v.SourceKey)
+	}
+	if v.TargetKey != nil {
+		s.WriteString(schemas.ContextProviderKeyDefinition_TargetKey, *v.TargetKey)
+	}
+}
+func (v *ContextProviderKeyDefinition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContextProviderKeyDefinition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContextProviderKeyDefinition_SourceKey:
+			v.SourceKey = new(string)
+			return d.ReadString(schemas.ContextProviderKeyDefinition_SourceKey, v.SourceKey)
+		case schemas.ContextProviderKeyDefinition_TargetKey:
+			v.TargetKey = new(string)
+			return d.ReadString(schemas.ContextProviderKeyDefinition_TargetKey, v.TargetKey)
+		}
+		return nil
+	})
+}
+
 // Contains information about the permissions being delegated in a delegation
 // request.
 type DelegationPermission struct {
@@ -283,6 +709,33 @@ type DelegationPermission struct {
 	PolicyTemplateArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DelegationPermission) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DelegationPermission)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DelegationPermission) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Parameters != nil {
+		serializepolicyParameterListType(s, schemas.DelegationPermission_Parameters, v.Parameters)
+	}
+	if v.PolicyTemplateArn != nil {
+		s.WriteString(schemas.DelegationPermission_PolicyTemplateArn, *v.PolicyTemplateArn)
+	}
+}
+func (v *DelegationPermission) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DelegationPermission, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DelegationPermission_Parameters:
+			return deserializepolicyParameterListType(d, schemas.DelegationPermission_Parameters, &v.Parameters)
+		case schemas.DelegationPermission_PolicyTemplateArn:
+			v.PolicyTemplateArn = new(string)
+			return d.ReadString(schemas.DelegationPermission_PolicyTemplateArn, v.PolicyTemplateArn)
+		}
+		return nil
+	})
 }
 
 // Contains information about a delegation request, including its status,
@@ -387,6 +840,146 @@ type DelegationRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DelegationRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DelegationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DelegationRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApproverId != nil {
+		s.WriteString(schemas.DelegationRequest_ApproverId, *v.ApproverId)
+	}
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.DelegationRequest_CreateDate, *v.CreateDate)
+	}
+	if v.DelegationRequestId != nil {
+		s.WriteString(schemas.DelegationRequest_DelegationRequestId, *v.DelegationRequestId)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.DelegationRequest_Description, *v.Description)
+	}
+	if v.ExpirationTime != nil {
+		s.WriteTime(schemas.DelegationRequest_ExpirationTime, *v.ExpirationTime)
+	}
+	if v.Notes != nil {
+		s.WriteString(schemas.DelegationRequest_Notes, *v.Notes)
+	}
+	if v.OnlySendByOwner != false {
+		s.WriteBool(schemas.DelegationRequest_OnlySendByOwner, v.OnlySendByOwner)
+	}
+	if v.OwnerAccountId != nil {
+		s.WriteString(schemas.DelegationRequest_OwnerAccountId, *v.OwnerAccountId)
+	}
+	if v.OwnerId != nil {
+		s.WriteString(schemas.DelegationRequest_OwnerId, *v.OwnerId)
+	}
+	if v.PermissionPolicy != nil {
+		s.WriteString(schemas.DelegationRequest_PermissionPolicy, *v.PermissionPolicy)
+	}
+	if v.Permissions != nil {
+		s.WriteStruct(schemas.DelegationRequest_Permissions)
+		v.Permissions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RedirectUrl != nil {
+		s.WriteString(schemas.DelegationRequest_RedirectUrl, *v.RedirectUrl)
+	}
+	if v.RejectionReason != nil {
+		s.WriteString(schemas.DelegationRequest_RejectionReason, *v.RejectionReason)
+	}
+	if v.RequestMessage != nil {
+		s.WriteString(schemas.DelegationRequest_RequestMessage, *v.RequestMessage)
+	}
+	if v.RequestorId != nil {
+		s.WriteString(schemas.DelegationRequest_RequestorId, *v.RequestorId)
+	}
+	if v.RequestorName != nil {
+		s.WriteString(schemas.DelegationRequest_RequestorName, *v.RequestorName)
+	}
+	if v.RolePermissionRestrictionArns != nil {
+		serializerolePermissionRestrictionArnListType(s, schemas.DelegationRequest_RolePermissionRestrictionArns, v.RolePermissionRestrictionArns)
+	}
+	if v.SessionDuration != nil {
+		s.WriteInt32(schemas.DelegationRequest_SessionDuration, *v.SessionDuration)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.DelegationRequest_State, string(v.State))
+	}
+	if v.UpdatedTime != nil {
+		s.WriteTime(schemas.DelegationRequest_UpdatedTime, *v.UpdatedTime)
+	}
+}
+func (v *DelegationRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DelegationRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DelegationRequest_ApproverId:
+			v.ApproverId = new(string)
+			return d.ReadString(schemas.DelegationRequest_ApproverId, v.ApproverId)
+		case schemas.DelegationRequest_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.DelegationRequest_CreateDate, v.CreateDate)
+		case schemas.DelegationRequest_DelegationRequestId:
+			v.DelegationRequestId = new(string)
+			return d.ReadString(schemas.DelegationRequest_DelegationRequestId, v.DelegationRequestId)
+		case schemas.DelegationRequest_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.DelegationRequest_Description, v.Description)
+		case schemas.DelegationRequest_ExpirationTime:
+			v.ExpirationTime = new(time.Time)
+			return d.ReadTime(schemas.DelegationRequest_ExpirationTime, v.ExpirationTime)
+		case schemas.DelegationRequest_Notes:
+			v.Notes = new(string)
+			return d.ReadString(schemas.DelegationRequest_Notes, v.Notes)
+		case schemas.DelegationRequest_OnlySendByOwner:
+			return d.ReadBool(schemas.DelegationRequest_OnlySendByOwner, &v.OnlySendByOwner)
+		case schemas.DelegationRequest_OwnerAccountId:
+			v.OwnerAccountId = new(string)
+			return d.ReadString(schemas.DelegationRequest_OwnerAccountId, v.OwnerAccountId)
+		case schemas.DelegationRequest_OwnerId:
+			v.OwnerId = new(string)
+			return d.ReadString(schemas.DelegationRequest_OwnerId, v.OwnerId)
+		case schemas.DelegationRequest_PermissionPolicy:
+			v.PermissionPolicy = new(string)
+			return d.ReadString(schemas.DelegationRequest_PermissionPolicy, v.PermissionPolicy)
+		case schemas.DelegationRequest_Permissions:
+			v.Permissions = &DelegationPermission{}
+			return v.Permissions.Deserialize(d)
+		case schemas.DelegationRequest_RedirectUrl:
+			v.RedirectUrl = new(string)
+			return d.ReadString(schemas.DelegationRequest_RedirectUrl, v.RedirectUrl)
+		case schemas.DelegationRequest_RejectionReason:
+			v.RejectionReason = new(string)
+			return d.ReadString(schemas.DelegationRequest_RejectionReason, v.RejectionReason)
+		case schemas.DelegationRequest_RequestMessage:
+			v.RequestMessage = new(string)
+			return d.ReadString(schemas.DelegationRequest_RequestMessage, v.RequestMessage)
+		case schemas.DelegationRequest_RequestorId:
+			v.RequestorId = new(string)
+			return d.ReadString(schemas.DelegationRequest_RequestorId, v.RequestorId)
+		case schemas.DelegationRequest_RequestorName:
+			v.RequestorName = new(string)
+			return d.ReadString(schemas.DelegationRequest_RequestorName, v.RequestorName)
+		case schemas.DelegationRequest_RolePermissionRestrictionArns:
+			return deserializerolePermissionRestrictionArnListType(d, schemas.DelegationRequest_RolePermissionRestrictionArns, &v.RolePermissionRestrictionArns)
+		case schemas.DelegationRequest_SessionDuration:
+			v.SessionDuration = new(int32)
+			return d.ReadInt32(schemas.DelegationRequest_SessionDuration, v.SessionDuration)
+		case schemas.DelegationRequest_State:
+			var ev string
+			if err := d.ReadString(schemas.DelegationRequest_State, &ev); err != nil {
+				return err
+			}
+			v.State = StateType(ev)
+			return nil
+		case schemas.DelegationRequest_UpdatedTime:
+			v.UpdatedTime = new(time.Time)
+			return d.ReadTime(schemas.DelegationRequest_UpdatedTime, v.UpdatedTime)
+		}
+		return nil
+	})
+}
+
 // The reason that the service-linked role deletion failed.
 //
 // This data type is used as a response element in the [GetServiceLinkedRoleDeletionStatus] operation.
@@ -406,6 +999,33 @@ type DeletionTaskFailureReasonType struct {
 	RoleUsageList []RoleUsageType
 
 	noSmithyDocumentSerde
+}
+
+func (v *DeletionTaskFailureReasonType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeletionTaskFailureReasonType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeletionTaskFailureReasonType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Reason != nil {
+		s.WriteString(schemas.DeletionTaskFailureReasonType_Reason, *v.Reason)
+	}
+	if v.RoleUsageList != nil {
+		serializeRoleUsageListType(s, schemas.DeletionTaskFailureReasonType_RoleUsageList, v.RoleUsageList)
+	}
+}
+func (v *DeletionTaskFailureReasonType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeletionTaskFailureReasonType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeletionTaskFailureReasonType_Reason:
+			v.Reason = new(string)
+			return d.ReadString(schemas.DeletionTaskFailureReasonType_Reason, v.Reason)
+		case schemas.DeletionTaskFailureReasonType_RoleUsageList:
+			return deserializeRoleUsageListType(d, schemas.DeletionTaskFailureReasonType_RoleUsageList, &v.RoleUsageList)
+		}
+		return nil
+	})
 }
 
 // An object that contains details about when the IAM entities (users or roles)
@@ -434,6 +1054,36 @@ type EntityDetails struct {
 	LastAuthenticated *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *EntityDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EntityDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EntityInfo != nil {
+		s.WriteStruct(schemas.EntityDetails_EntityInfo)
+		v.EntityInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastAuthenticated != nil {
+		s.WriteTime(schemas.EntityDetails_LastAuthenticated, *v.LastAuthenticated)
+	}
+}
+func (v *EntityDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EntityDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EntityDetails_EntityInfo:
+			v.EntityInfo = &EntityInfo{}
+			return v.EntityInfo.Deserialize(d)
+		case schemas.EntityDetails_LastAuthenticated:
+			v.LastAuthenticated = new(time.Time)
+			return d.ReadTime(schemas.EntityDetails_LastAuthenticated, v.LastAuthenticated)
+		}
+		return nil
+	})
 }
 
 // Contains details about the specified entity (user or role).
@@ -478,6 +1128,56 @@ type EntityInfo struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EntityInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EntityInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.EntityInfo_Arn, *v.Arn)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.EntityInfo_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.EntityInfo_Name, *v.Name)
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.EntityInfo_Path, *v.Path)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.EntityInfo_Type, string(v.Type))
+	}
+}
+func (v *EntityInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EntityInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EntityInfo_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.EntityInfo_Arn, v.Arn)
+		case schemas.EntityInfo_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.EntityInfo_Id, v.Id)
+		case schemas.EntityInfo_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.EntityInfo_Name, v.Name)
+		case schemas.EntityInfo_Path:
+			v.Path = new(string)
+			return d.ReadString(schemas.EntityInfo_Path, v.Path)
+		case schemas.EntityInfo_Type:
+			var ev string
+			if err := d.ReadString(schemas.EntityInfo_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = PolicyOwnerEntityType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Contains information about the reason that the operation failed.
 //
 // This data type is used as a response element in the [GetOrganizationsAccessReport], [GetServiceLastAccessedDetails], and [GetServiceLastAccessedDetailsWithEntities] operations.
@@ -500,9 +1200,51 @@ type ErrorDetails struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ErrorDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ErrorDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ErrorDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != nil {
+		s.WriteString(schemas.ErrorDetails_Code, *v.Code)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.ErrorDetails_Message, *v.Message)
+	}
+}
+func (v *ErrorDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ErrorDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ErrorDetails_Code:
+			v.Code = new(string)
+			return d.ReadString(schemas.ErrorDetails_Code, v.Code)
+		case schemas.ErrorDetails_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ErrorDetails_Message, v.Message)
+		}
+		return nil
+	})
+}
+
 // Contains the results of a simulation.
 //
 // This data type is used by the return parameter of [SimulateCustomPolicy] and [SimulatePrincipalPolicy].
+//
+// The simulator now returns a single EvaluationResult per action, regardless of
+// how many resource ARNs are provided. Previously, simulating one action against N
+// resources returned N evaluation results, each containing the same aggregate
+// decision. The top-level fields ( EvalDecision , MatchedStatements ,
+// MissingContextValues , EvalDecisionDetails ) now represent the aggregate
+// decision across all requested resources. The top-level EvalDecision reflects
+// the most restrictive decision across all resources (for example, if any resource
+// produces explicitDeny , the top-level decision is explicitDeny ).
+//
+// To see the decision for each individual resource, use ResourceSpecificResults .
+// If your application parses evaluation results per resource ARN, update your code
+// to read per-resource decisions from ResourceSpecificResults rather than from
+// the top-level result.
 //
 // [SimulatePrincipalPolicy]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_SimulatePrincipalPolicy.html
 // [SimulateCustomPolicy]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_SimulateCustomPolicy.html
@@ -523,6 +1265,9 @@ type EvaluationResult struct {
 	// brief summary of how each policy type contributes to the final evaluation
 	// decision.
 	//
+	// In the top-level result, this map reports the most restrictive decision per
+	// policy type across all requested resources.
+	//
 	// If the simulation evaluates policies within the same account and includes a
 	// resource ARN, then the parameter is present but the response is empty. If the
 	// simulation evaluates policies within the same account and specifies all
@@ -540,7 +1285,14 @@ type EvaluationResult struct {
 	// [Evaluating policies within a single account]: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html#policy-eval-basics
 	EvalDecisionDetails map[string]PolicyEvaluationDecisionType
 
-	// The ARN of the resource that the indicated API operation was tested on.
+	// The ARN template for the simulated resource type (for example,
+	// arn:${Partition}:s3:::${BucketName}/${KeyName} ), or * if no ARN format is
+	// defined for the action. This is not a specific customer-provided resource ARN.
+	// To find the decision for a specific resource, use ResourceSpecificResults .
+	//
+	// If you previously relied on EvalResourceName to identify which specific
+	// resource a result applies to, you must now use the EvalResourceName field
+	// within individual entries in ResourceSpecificResults instead.
 	EvalResourceName *string
 
 	// A list of the statements in the input policies that determine the result for
@@ -548,6 +1300,13 @@ type EvaluationResult struct {
 	// the resource, if only one statement denies that operation, then the explicit
 	// deny overrides any allow. In addition, the deny statement is the only entry
 	// included in the result.
+	//
+	// In the top-level result, this field contains the union of matched statements
+	// across all requested resources. Only statements that contributed to the reported
+	// decision are included. For per-resource matched statements, see
+	// ResourceSpecificResults . This field doesn't include statements from service
+	// control policies (SCPs). Only statements from identity-based and resource-based
+	// policies appear here.
 	MatchedStatements []Statement
 
 	// A list of context keys that are required by the included input policies but
@@ -557,6 +1316,11 @@ type EvaluationResult struct {
 	// values are instead included under the ResourceSpecificResults section. To
 	// discover the context keys used by a set of policies, you can call [GetContextKeysForCustomPolicy]or [GetContextKeysForPrincipalPolicy].
 	//
+	// In the top-level result, this field contains the deduplicated set of missing
+	// context values across all requested resources. This field doesn't include
+	// context keys referenced by service control policies (SCPs). Only context keys
+	// referenced by identity-based and resource-based policies appear here.
+	//
 	// [GetContextKeysForPrincipalPolicy]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetContextKeysForPrincipalPolicy.html
 	// [GetContextKeysForCustomPolicy]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetContextKeysForCustomPolicy.html
 	MissingContextValues []string
@@ -564,6 +1328,10 @@ type EvaluationResult struct {
 	// A structure that details how Organizations and its service control policies
 	// affect the results of the simulation. Only applies if the simulated user's
 	// account is part of an organization.
+	//
+	// For resources that don't support organization-level evaluation, this field is
+	// omitted from the top-level result. For per-resource details, see
+	// ResourceSpecificResults .
 	OrganizationsDecisionDetail *OrganizationsDecisionDetail
 
 	// Contains information about the effect that a permissions boundary has on a
@@ -575,6 +1343,80 @@ type EvaluationResult struct {
 	ResourceSpecificResults []ResourceSpecificResult
 
 	noSmithyDocumentSerde
+}
+
+func (v *EvaluationResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvaluationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EvaluationResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EvalActionName != nil {
+		s.WriteString(schemas.EvaluationResult_EvalActionName, *v.EvalActionName)
+	}
+	if v.EvalDecision != "" {
+		s.WriteString(schemas.EvaluationResult_EvalDecision, string(v.EvalDecision))
+	}
+	if v.EvalDecisionDetails != nil {
+		serializeEvalDecisionDetailsType(s, schemas.EvaluationResult_EvalDecisionDetails, v.EvalDecisionDetails)
+	}
+	if v.EvalResourceName != nil {
+		s.WriteString(schemas.EvaluationResult_EvalResourceName, *v.EvalResourceName)
+	}
+	if v.MatchedStatements != nil {
+		serializeStatementListType(s, schemas.EvaluationResult_MatchedStatements, v.MatchedStatements)
+	}
+	if v.MissingContextValues != nil {
+		serializeContextKeyNamesResultListType(s, schemas.EvaluationResult_MissingContextValues, v.MissingContextValues)
+	}
+	if v.OrganizationsDecisionDetail != nil {
+		s.WriteStruct(schemas.EvaluationResult_OrganizationsDecisionDetail)
+		v.OrganizationsDecisionDetail.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PermissionsBoundaryDecisionDetail != nil {
+		s.WriteStruct(schemas.EvaluationResult_PermissionsBoundaryDecisionDetail)
+		v.PermissionsBoundaryDecisionDetail.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ResourceSpecificResults != nil {
+		serializeResourceSpecificResultListType(s, schemas.EvaluationResult_ResourceSpecificResults, v.ResourceSpecificResults)
+	}
+}
+func (v *EvaluationResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EvaluationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EvaluationResult_EvalActionName:
+			v.EvalActionName = new(string)
+			return d.ReadString(schemas.EvaluationResult_EvalActionName, v.EvalActionName)
+		case schemas.EvaluationResult_EvalDecision:
+			var ev string
+			if err := d.ReadString(schemas.EvaluationResult_EvalDecision, &ev); err != nil {
+				return err
+			}
+			v.EvalDecision = PolicyEvaluationDecisionType(ev)
+			return nil
+		case schemas.EvaluationResult_EvalDecisionDetails:
+			return deserializeEvalDecisionDetailsType(d, schemas.EvaluationResult_EvalDecisionDetails, &v.EvalDecisionDetails)
+		case schemas.EvaluationResult_EvalResourceName:
+			v.EvalResourceName = new(string)
+			return d.ReadString(schemas.EvaluationResult_EvalResourceName, v.EvalResourceName)
+		case schemas.EvaluationResult_MatchedStatements:
+			return deserializeStatementListType(d, schemas.EvaluationResult_MatchedStatements, &v.MatchedStatements)
+		case schemas.EvaluationResult_MissingContextValues:
+			return deserializeContextKeyNamesResultListType(d, schemas.EvaluationResult_MissingContextValues, &v.MissingContextValues)
+		case schemas.EvaluationResult_OrganizationsDecisionDetail:
+			v.OrganizationsDecisionDetail = &OrganizationsDecisionDetail{}
+			return v.OrganizationsDecisionDetail.Deserialize(d)
+		case schemas.EvaluationResult_PermissionsBoundaryDecisionDetail:
+			v.PermissionsBoundaryDecisionDetail = &PermissionsBoundaryDecisionDetail{}
+			return v.PermissionsBoundaryDecisionDetail.Deserialize(d)
+		case schemas.EvaluationResult_ResourceSpecificResults:
+			return deserializeResourceSpecificResultListType(d, schemas.EvaluationResult_ResourceSpecificResults, &v.ResourceSpecificResults)
+		}
+		return nil
+	})
 }
 
 // Contains information about an IAM group entity.
@@ -631,6 +1473,52 @@ type Group struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Group) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Group)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Group) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.Group_Arn, *v.Arn)
+	}
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.Group_CreateDate, *v.CreateDate)
+	}
+	if v.GroupId != nil {
+		s.WriteString(schemas.Group_GroupId, *v.GroupId)
+	}
+	if v.GroupName != nil {
+		s.WriteString(schemas.Group_GroupName, *v.GroupName)
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.Group_Path, *v.Path)
+	}
+}
+func (v *Group) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Group, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Group_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.Group_Arn, v.Arn)
+		case schemas.Group_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.Group_CreateDate, v.CreateDate)
+		case schemas.Group_GroupId:
+			v.GroupId = new(string)
+			return d.ReadString(schemas.Group_GroupId, v.GroupId)
+		case schemas.Group_GroupName:
+			v.GroupName = new(string)
+			return d.ReadString(schemas.Group_GroupName, v.GroupName)
+		case schemas.Group_Path:
+			v.Path = new(string)
+			return d.ReadString(schemas.Group_Path, v.Path)
+		}
+		return nil
+	})
+}
+
 // Contains information about an IAM group, including all of the group's policies.
 //
 // This data type is used as a response element in the [GetAccountAuthorizationDetails] operation.
@@ -674,6 +1562,173 @@ type GroupDetail struct {
 	Path *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GroupDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GroupDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GroupDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.GroupDetail_Arn, *v.Arn)
+	}
+	if v.AttachedManagedPolicies != nil {
+		serializeattachedPoliciesListType(s, schemas.GroupDetail_AttachedManagedPolicies, v.AttachedManagedPolicies)
+	}
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.GroupDetail_CreateDate, *v.CreateDate)
+	}
+	if v.GroupId != nil {
+		s.WriteString(schemas.GroupDetail_GroupId, *v.GroupId)
+	}
+	if v.GroupName != nil {
+		s.WriteString(schemas.GroupDetail_GroupName, *v.GroupName)
+	}
+	if v.GroupPolicyList != nil {
+		serializepolicyDetailListType(s, schemas.GroupDetail_GroupPolicyList, v.GroupPolicyList)
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.GroupDetail_Path, *v.Path)
+	}
+}
+func (v *GroupDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GroupDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GroupDetail_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.GroupDetail_Arn, v.Arn)
+		case schemas.GroupDetail_AttachedManagedPolicies:
+			return deserializeattachedPoliciesListType(d, schemas.GroupDetail_AttachedManagedPolicies, &v.AttachedManagedPolicies)
+		case schemas.GroupDetail_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.GroupDetail_CreateDate, v.CreateDate)
+		case schemas.GroupDetail_GroupId:
+			v.GroupId = new(string)
+			return d.ReadString(schemas.GroupDetail_GroupId, v.GroupId)
+		case schemas.GroupDetail_GroupName:
+			v.GroupName = new(string)
+			return d.ReadString(schemas.GroupDetail_GroupName, v.GroupName)
+		case schemas.GroupDetail_GroupPolicyList:
+			return deserializepolicyDetailListType(d, schemas.GroupDetail_GroupPolicyList, &v.GroupPolicyList)
+		case schemas.GroupDetail_Path:
+			v.Path = new(string)
+			return d.ReadString(schemas.GroupDetail_Path, v.Path)
+		}
+		return nil
+	})
+}
+
+// Contains an inline policy template that the service embeds in roles that you
+// create from a role template.
+type InlinePolicy struct {
+
+	// The inline policy document.
+	//
+	// This member is required.
+	PolicyDocument *string
+
+	// The name of the inline policy.
+	//
+	// This member is required.
+	PolicyName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *InlinePolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InlinePolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InlinePolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PolicyDocument != nil {
+		s.WriteString(schemas.InlinePolicy_PolicyDocument, *v.PolicyDocument)
+	}
+	if v.PolicyName != nil {
+		s.WriteString(schemas.InlinePolicy_PolicyName, *v.PolicyName)
+	}
+}
+func (v *InlinePolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InlinePolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InlinePolicy_PolicyDocument:
+			v.PolicyDocument = new(string)
+			return d.ReadString(schemas.InlinePolicy_PolicyDocument, v.PolicyDocument)
+		case schemas.InlinePolicy_PolicyName:
+			v.PolicyName = new(string)
+			return d.ReadString(schemas.InlinePolicy_PolicyName, v.PolicyName)
+		}
+		return nil
+	})
+}
+
+// Identifies one or more inline policies that are embedded in IAM users, groups,
+// or roles, by the name of the policy together with the type and name of the
+// entity that it is attached to. Wildcard characters in the entity name can match
+// multiple entities, so a single identifier can select more than one attached
+// inline policy.
+type InlinePolicyIdentifierType struct {
+
+	// The name of the IAM user, group, or role that the inline policy is attached to.
+	// Wildcard characters are supported to match multiple entities: use at most one *
+	// (matches any sequence of characters, including none), and any number of ? (each
+	// matches exactly one character).
+	//
+	// This member is required.
+	AttachmentName *string
+
+	// The type of IAM entity that the inline policy is attached to.
+	//
+	// This member is required.
+	AttachmentType AttachmentType
+
+	// The name of the inline policy.
+	//
+	// This member is required.
+	PolicyName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *InlinePolicyIdentifierType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InlinePolicyIdentifierType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InlinePolicyIdentifierType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttachmentName != nil {
+		s.WriteString(schemas.InlinePolicyIdentifierType_AttachmentName, *v.AttachmentName)
+	}
+	if v.AttachmentType != "" {
+		s.WriteString(schemas.InlinePolicyIdentifierType_AttachmentType, string(v.AttachmentType))
+	}
+	if v.PolicyName != nil {
+		s.WriteString(schemas.InlinePolicyIdentifierType_PolicyName, *v.PolicyName)
+	}
+}
+func (v *InlinePolicyIdentifierType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InlinePolicyIdentifierType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InlinePolicyIdentifierType_AttachmentName:
+			v.AttachmentName = new(string)
+			return d.ReadString(schemas.InlinePolicyIdentifierType_AttachmentName, v.AttachmentName)
+		case schemas.InlinePolicyIdentifierType_AttachmentType:
+			var ev string
+			if err := d.ReadString(schemas.InlinePolicyIdentifierType_AttachmentType, &ev); err != nil {
+				return err
+			}
+			v.AttachmentType = AttachmentType(ev)
+			return nil
+		case schemas.InlinePolicyIdentifierType_PolicyName:
+			v.PolicyName = new(string)
+			return d.ReadString(schemas.InlinePolicyIdentifierType_PolicyName, v.PolicyName)
+		}
+		return nil
+	})
 }
 
 // Contains information about an instance profile.
@@ -743,6 +1798,62 @@ type InstanceProfile struct {
 	noSmithyDocumentSerde
 }
 
+func (v *InstanceProfile) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InstanceProfile)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InstanceProfile) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.InstanceProfile_Arn, *v.Arn)
+	}
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.InstanceProfile_CreateDate, *v.CreateDate)
+	}
+	if v.InstanceProfileId != nil {
+		s.WriteString(schemas.InstanceProfile_InstanceProfileId, *v.InstanceProfileId)
+	}
+	if v.InstanceProfileName != nil {
+		s.WriteString(schemas.InstanceProfile_InstanceProfileName, *v.InstanceProfileName)
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.InstanceProfile_Path, *v.Path)
+	}
+	if v.Roles != nil {
+		serializeroleListType(s, schemas.InstanceProfile_Roles, v.Roles)
+	}
+	if v.Tags != nil {
+		serializetagListType(s, schemas.InstanceProfile_Tags, v.Tags)
+	}
+}
+func (v *InstanceProfile) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InstanceProfile, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InstanceProfile_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.InstanceProfile_Arn, v.Arn)
+		case schemas.InstanceProfile_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.InstanceProfile_CreateDate, v.CreateDate)
+		case schemas.InstanceProfile_InstanceProfileId:
+			v.InstanceProfileId = new(string)
+			return d.ReadString(schemas.InstanceProfile_InstanceProfileId, v.InstanceProfileId)
+		case schemas.InstanceProfile_InstanceProfileName:
+			v.InstanceProfileName = new(string)
+			return d.ReadString(schemas.InstanceProfile_InstanceProfileName, v.InstanceProfileName)
+		case schemas.InstanceProfile_Path:
+			v.Path = new(string)
+			return d.ReadString(schemas.InstanceProfile_Path, v.Path)
+		case schemas.InstanceProfile_Roles:
+			return deserializeroleListType(d, schemas.InstanceProfile_Roles, &v.Roles)
+		case schemas.InstanceProfile_Tags:
+			return deserializetagListType(d, schemas.InstanceProfile_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
 // Contains details about the permissions policies that are attached to the
 // specified identity (user, group, or role).
 //
@@ -769,6 +1880,33 @@ type ListPoliciesGrantingServiceAccessEntry struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListPoliciesGrantingServiceAccessEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListPoliciesGrantingServiceAccessEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListPoliciesGrantingServiceAccessEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Policies != nil {
+		serializepolicyGrantingServiceAccessListType(s, schemas.ListPoliciesGrantingServiceAccessEntry_Policies, v.Policies)
+	}
+	if v.ServiceNamespace != nil {
+		s.WriteString(schemas.ListPoliciesGrantingServiceAccessEntry_ServiceNamespace, *v.ServiceNamespace)
+	}
+}
+func (v *ListPoliciesGrantingServiceAccessEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListPoliciesGrantingServiceAccessEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListPoliciesGrantingServiceAccessEntry_Policies:
+			return deserializepolicyGrantingServiceAccessListType(d, schemas.ListPoliciesGrantingServiceAccessEntry_Policies, &v.Policies)
+		case schemas.ListPoliciesGrantingServiceAccessEntry_ServiceNamespace:
+			v.ServiceNamespace = new(string)
+			return d.ReadString(schemas.ListPoliciesGrantingServiceAccessEntry_ServiceNamespace, v.ServiceNamespace)
+		}
+		return nil
+	})
+}
+
 // Contains the user name and password create date for a user.
 //
 // This data type is used as a response element in the [CreateLoginProfile] and [GetLoginProfile] operations.
@@ -788,10 +1926,59 @@ type LoginProfile struct {
 	// This member is required.
 	UserName *string
 
+	// The maximum duration (in seconds) of an Amazon Web Services Sign-In session
+	// that uses this login profile (the user name and password).
+	//
+	// This setting applies only to sessions created through OAuth-based flows (
+	// signin:CreateOAuth2Token ). It does not affect Amazon Web Services Management
+	// Console browser sessions or traditional STS sessions.
+	//
+	// If no value is configured, the existing sign-in session behavior applies.
+	MaxSigninSessionDuration *int32
+
 	// Specifies whether the user is required to set a new password on next sign-in.
 	PasswordResetRequired bool
 
 	noSmithyDocumentSerde
+}
+
+func (v *LoginProfile) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LoginProfile)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LoginProfile) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.LoginProfile_CreateDate, *v.CreateDate)
+	}
+	if v.MaxSigninSessionDuration != nil {
+		s.WriteInt32(schemas.LoginProfile_MaxSigninSessionDuration, *v.MaxSigninSessionDuration)
+	}
+	if v.PasswordResetRequired != false {
+		s.WriteBool(schemas.LoginProfile_PasswordResetRequired, v.PasswordResetRequired)
+	}
+	if v.UserName != nil {
+		s.WriteString(schemas.LoginProfile_UserName, *v.UserName)
+	}
+}
+func (v *LoginProfile) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LoginProfile, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LoginProfile_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.LoginProfile_CreateDate, v.CreateDate)
+		case schemas.LoginProfile_MaxSigninSessionDuration:
+			v.MaxSigninSessionDuration = new(int32)
+			return d.ReadInt32(schemas.LoginProfile_MaxSigninSessionDuration, v.MaxSigninSessionDuration)
+		case schemas.LoginProfile_PasswordResetRequired:
+			return d.ReadBool(schemas.LoginProfile_PasswordResetRequired, &v.PasswordResetRequired)
+		case schemas.LoginProfile_UserName:
+			v.UserName = new(string)
+			return d.ReadString(schemas.LoginProfile_UserName, v.UserName)
+		}
+		return nil
+	})
 }
 
 // Contains information about a managed policy, including the policy's ARN,
@@ -878,6 +2065,92 @@ type ManagedPolicyDetail struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ManagedPolicyDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ManagedPolicyDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ManagedPolicyDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.ManagedPolicyDetail_Arn, *v.Arn)
+	}
+	if v.AttachmentCount != nil {
+		s.WriteInt32(schemas.ManagedPolicyDetail_AttachmentCount, *v.AttachmentCount)
+	}
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.ManagedPolicyDetail_CreateDate, *v.CreateDate)
+	}
+	if v.DefaultVersionId != nil {
+		s.WriteString(schemas.ManagedPolicyDetail_DefaultVersionId, *v.DefaultVersionId)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ManagedPolicyDetail_Description, *v.Description)
+	}
+	if v.IsAttachable != false {
+		s.WriteBool(schemas.ManagedPolicyDetail_IsAttachable, v.IsAttachable)
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.ManagedPolicyDetail_Path, *v.Path)
+	}
+	if v.PermissionsBoundaryUsageCount != nil {
+		s.WriteInt32(schemas.ManagedPolicyDetail_PermissionsBoundaryUsageCount, *v.PermissionsBoundaryUsageCount)
+	}
+	if v.PolicyId != nil {
+		s.WriteString(schemas.ManagedPolicyDetail_PolicyId, *v.PolicyId)
+	}
+	if v.PolicyName != nil {
+		s.WriteString(schemas.ManagedPolicyDetail_PolicyName, *v.PolicyName)
+	}
+	if v.PolicyVersionList != nil {
+		serializepolicyDocumentVersionListType(s, schemas.ManagedPolicyDetail_PolicyVersionList, v.PolicyVersionList)
+	}
+	if v.UpdateDate != nil {
+		s.WriteTime(schemas.ManagedPolicyDetail_UpdateDate, *v.UpdateDate)
+	}
+}
+func (v *ManagedPolicyDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ManagedPolicyDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ManagedPolicyDetail_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ManagedPolicyDetail_Arn, v.Arn)
+		case schemas.ManagedPolicyDetail_AttachmentCount:
+			v.AttachmentCount = new(int32)
+			return d.ReadInt32(schemas.ManagedPolicyDetail_AttachmentCount, v.AttachmentCount)
+		case schemas.ManagedPolicyDetail_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.ManagedPolicyDetail_CreateDate, v.CreateDate)
+		case schemas.ManagedPolicyDetail_DefaultVersionId:
+			v.DefaultVersionId = new(string)
+			return d.ReadString(schemas.ManagedPolicyDetail_DefaultVersionId, v.DefaultVersionId)
+		case schemas.ManagedPolicyDetail_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ManagedPolicyDetail_Description, v.Description)
+		case schemas.ManagedPolicyDetail_IsAttachable:
+			return d.ReadBool(schemas.ManagedPolicyDetail_IsAttachable, &v.IsAttachable)
+		case schemas.ManagedPolicyDetail_Path:
+			v.Path = new(string)
+			return d.ReadString(schemas.ManagedPolicyDetail_Path, v.Path)
+		case schemas.ManagedPolicyDetail_PermissionsBoundaryUsageCount:
+			v.PermissionsBoundaryUsageCount = new(int32)
+			return d.ReadInt32(schemas.ManagedPolicyDetail_PermissionsBoundaryUsageCount, v.PermissionsBoundaryUsageCount)
+		case schemas.ManagedPolicyDetail_PolicyId:
+			v.PolicyId = new(string)
+			return d.ReadString(schemas.ManagedPolicyDetail_PolicyId, v.PolicyId)
+		case schemas.ManagedPolicyDetail_PolicyName:
+			v.PolicyName = new(string)
+			return d.ReadString(schemas.ManagedPolicyDetail_PolicyName, v.PolicyName)
+		case schemas.ManagedPolicyDetail_PolicyVersionList:
+			return deserializepolicyDocumentVersionListType(d, schemas.ManagedPolicyDetail_PolicyVersionList, &v.PolicyVersionList)
+		case schemas.ManagedPolicyDetail_UpdateDate:
+			v.UpdateDate = new(time.Time)
+			return d.ReadTime(schemas.ManagedPolicyDetail_UpdateDate, v.UpdateDate)
+		}
+		return nil
+	})
+}
+
 // Contains information about an MFA device.
 //
 // This data type is used as a response element in the [ListMFADevices] operation.
@@ -904,6 +2177,40 @@ type MFADevice struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MFADevice) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MFADevice)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MFADevice) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EnableDate != nil {
+		s.WriteTime(schemas.MFADevice_EnableDate, *v.EnableDate)
+	}
+	if v.SerialNumber != nil {
+		s.WriteString(schemas.MFADevice_SerialNumber, *v.SerialNumber)
+	}
+	if v.UserName != nil {
+		s.WriteString(schemas.MFADevice_UserName, *v.UserName)
+	}
+}
+func (v *MFADevice) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MFADevice, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MFADevice_EnableDate:
+			v.EnableDate = new(time.Time)
+			return d.ReadTime(schemas.MFADevice_EnableDate, v.EnableDate)
+		case schemas.MFADevice_SerialNumber:
+			v.SerialNumber = new(string)
+			return d.ReadString(schemas.MFADevice_SerialNumber, v.SerialNumber)
+		case schemas.MFADevice_UserName:
+			v.UserName = new(string)
+			return d.ReadString(schemas.MFADevice_UserName, v.UserName)
+		}
+		return nil
+	})
+}
+
 // Contains the Amazon Resource Name (ARN) for an IAM OpenID Connect provider.
 type OpenIDConnectProviderListEntry struct {
 
@@ -916,7 +2223,79 @@ type OpenIDConnectProviderListEntry struct {
 	// [Amazon Resource Names (ARNs)]: https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html
 	Arn *string
 
+	// Specifies whether trusted identity propagation is enabled for the OpenID
+	// Connect (OIDC) provider. This is true when an IAM Identity Center instance is
+	// associated with the provider.
+	IsTrustedIdentityPropagationEnabled bool
+
 	noSmithyDocumentSerde
+}
+
+func (v *OpenIDConnectProviderListEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OpenIDConnectProviderListEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OpenIDConnectProviderListEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.OpenIDConnectProviderListEntry_Arn, *v.Arn)
+	}
+	if v.IsTrustedIdentityPropagationEnabled != false {
+		s.WriteBool(schemas.OpenIDConnectProviderListEntry_IsTrustedIdentityPropagationEnabled, v.IsTrustedIdentityPropagationEnabled)
+	}
+}
+func (v *OpenIDConnectProviderListEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OpenIDConnectProviderListEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OpenIDConnectProviderListEntry_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.OpenIDConnectProviderListEntry_Arn, v.Arn)
+		case schemas.OpenIDConnectProviderListEntry_IsTrustedIdentityPropagationEnabled:
+			return d.ReadBool(schemas.OpenIDConnectProviderListEntry_IsTrustedIdentityPropagationEnabled, &v.IsTrustedIdentityPropagationEnabled)
+		}
+		return nil
+	})
+}
+
+// Represents one level of an Organizations hierarchy—the organization root, an
+// organizational unit (OU), or an account—together with the service control
+// policies (SCPs) that apply at that level. Each element in the list represents
+// one level of the hierarchy, ordered from the organization root down to the
+// account.
+//
+// For more information about SCPs, see [Service control policies (SCPs)] in the Organizations User Guide.
+//
+// [Service control policies (SCPs)]: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+type OrderedOrganizationPolicyType struct {
+
+	// A list of SCP documents that apply at this level of the Organizations
+	// hierarchy. Each document is specified as a string containing the complete, valid
+	// JSON text of an SCP.
+	ServiceControlPolicyInputList []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *OrderedOrganizationPolicyType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OrderedOrganizationPolicyType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OrderedOrganizationPolicyType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ServiceControlPolicyInputList != nil {
+		serializeSimulationPolicyListType(s, schemas.OrderedOrganizationPolicyType_ServiceControlPolicyInputList, v.ServiceControlPolicyInputList)
+	}
+}
+func (v *OrderedOrganizationPolicyType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OrderedOrganizationPolicyType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OrderedOrganizationPolicyType_ServiceControlPolicyInputList:
+			return deserializeSimulationPolicyListType(d, schemas.OrderedOrganizationPolicyType_ServiceControlPolicyInputList, &v.ServiceControlPolicyInputList)
+		}
+		return nil
+	})
 }
 
 // Contains information about the effect that Organizations has on a policy
@@ -928,6 +2307,124 @@ type OrganizationsDecisionDetail struct {
 	AllowedByOrganizations bool
 
 	noSmithyDocumentSerde
+}
+
+func (v *OrganizationsDecisionDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OrganizationsDecisionDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OrganizationsDecisionDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllowedByOrganizations != false {
+		s.WriteBool(schemas.OrganizationsDecisionDetail_AllowedByOrganizations, v.AllowedByOrganizations)
+	}
+}
+func (v *OrganizationsDecisionDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OrganizationsDecisionDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OrganizationsDecisionDetail_AllowedByOrganizations:
+			return d.ReadBool(schemas.OrganizationsDecisionDetail_AllowedByOrganizations, &v.AllowedByOrganizations)
+		}
+		return nil
+	})
+}
+
+// Defines a parameter that a role template accepts. You supply values for these
+// parameters when you create a role with [AcquireRole].
+//
+// [AcquireRole]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_AcquireRole.html
+type ParameterDefinition struct {
+
+	// The name of the parameter.
+	//
+	// This member is required.
+	Name *string
+
+	// The data type of the parameter. Valid values are String , StringList , Number ,
+	// NumberList , Arn , and ArnList .
+	//
+	// This member is required.
+	Type ParameterTypeType
+
+	// The value that the service uses for the parameter when you do not supply one.
+	DefaultValue *string
+
+	// A description of the parameter.
+	Description *string
+
+	// Specifies whether you can change the parameter value after you create the role.
+	Immutable bool
+
+	// Specifies whether you must supply a value for the parameter when you create a
+	// role from the template.
+	IsRequired bool
+
+	// An optional subtype that further constrains the values that are allowed for the
+	// parameter.
+	SubType *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ParameterDefinition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ParameterDefinition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ParameterDefinition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DefaultValue != nil {
+		s.WriteString(schemas.ParameterDefinition_DefaultValue, *v.DefaultValue)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ParameterDefinition_Description, *v.Description)
+	}
+	if v.Immutable != false {
+		s.WriteBool(schemas.ParameterDefinition_Immutable, v.Immutable)
+	}
+	if v.IsRequired != false {
+		s.WriteBool(schemas.ParameterDefinition_IsRequired, v.IsRequired)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ParameterDefinition_Name, *v.Name)
+	}
+	if v.SubType != nil {
+		s.WriteString(schemas.ParameterDefinition_SubType, *v.SubType)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.ParameterDefinition_Type, string(v.Type))
+	}
+}
+func (v *ParameterDefinition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ParameterDefinition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ParameterDefinition_DefaultValue:
+			v.DefaultValue = new(string)
+			return d.ReadString(schemas.ParameterDefinition_DefaultValue, v.DefaultValue)
+		case schemas.ParameterDefinition_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ParameterDefinition_Description, v.Description)
+		case schemas.ParameterDefinition_Immutable:
+			return d.ReadBool(schemas.ParameterDefinition_Immutable, &v.Immutable)
+		case schemas.ParameterDefinition_IsRequired:
+			return d.ReadBool(schemas.ParameterDefinition_IsRequired, &v.IsRequired)
+		case schemas.ParameterDefinition_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ParameterDefinition_Name, v.Name)
+		case schemas.ParameterDefinition_SubType:
+			v.SubType = new(string)
+			return d.ReadString(schemas.ParameterDefinition_SubType, v.SubType)
+		case schemas.ParameterDefinition_Type:
+			var ev string
+			if err := d.ReadString(schemas.ParameterDefinition_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = ParameterTypeType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Contains information about the account password policy.
@@ -987,6 +2484,76 @@ type PasswordPolicy struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PasswordPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PasswordPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PasswordPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllowUsersToChangePassword != false {
+		s.WriteBool(schemas.PasswordPolicy_AllowUsersToChangePassword, v.AllowUsersToChangePassword)
+	}
+	if v.ExpirePasswords != false {
+		s.WriteBool(schemas.PasswordPolicy_ExpirePasswords, v.ExpirePasswords)
+	}
+	if v.HardExpiry != nil {
+		s.WriteBool(schemas.PasswordPolicy_HardExpiry, *v.HardExpiry)
+	}
+	if v.MaxPasswordAge != nil {
+		s.WriteInt32(schemas.PasswordPolicy_MaxPasswordAge, *v.MaxPasswordAge)
+	}
+	if v.MinimumPasswordLength != nil {
+		s.WriteInt32(schemas.PasswordPolicy_MinimumPasswordLength, *v.MinimumPasswordLength)
+	}
+	if v.PasswordReusePrevention != nil {
+		s.WriteInt32(schemas.PasswordPolicy_PasswordReusePrevention, *v.PasswordReusePrevention)
+	}
+	if v.RequireLowercaseCharacters != false {
+		s.WriteBool(schemas.PasswordPolicy_RequireLowercaseCharacters, v.RequireLowercaseCharacters)
+	}
+	if v.RequireNumbers != false {
+		s.WriteBool(schemas.PasswordPolicy_RequireNumbers, v.RequireNumbers)
+	}
+	if v.RequireSymbols != false {
+		s.WriteBool(schemas.PasswordPolicy_RequireSymbols, v.RequireSymbols)
+	}
+	if v.RequireUppercaseCharacters != false {
+		s.WriteBool(schemas.PasswordPolicy_RequireUppercaseCharacters, v.RequireUppercaseCharacters)
+	}
+}
+func (v *PasswordPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PasswordPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PasswordPolicy_AllowUsersToChangePassword:
+			return d.ReadBool(schemas.PasswordPolicy_AllowUsersToChangePassword, &v.AllowUsersToChangePassword)
+		case schemas.PasswordPolicy_ExpirePasswords:
+			return d.ReadBool(schemas.PasswordPolicy_ExpirePasswords, &v.ExpirePasswords)
+		case schemas.PasswordPolicy_HardExpiry:
+			v.HardExpiry = new(bool)
+			return d.ReadBool(schemas.PasswordPolicy_HardExpiry, v.HardExpiry)
+		case schemas.PasswordPolicy_MaxPasswordAge:
+			v.MaxPasswordAge = new(int32)
+			return d.ReadInt32(schemas.PasswordPolicy_MaxPasswordAge, v.MaxPasswordAge)
+		case schemas.PasswordPolicy_MinimumPasswordLength:
+			v.MinimumPasswordLength = new(int32)
+			return d.ReadInt32(schemas.PasswordPolicy_MinimumPasswordLength, v.MinimumPasswordLength)
+		case schemas.PasswordPolicy_PasswordReusePrevention:
+			v.PasswordReusePrevention = new(int32)
+			return d.ReadInt32(schemas.PasswordPolicy_PasswordReusePrevention, v.PasswordReusePrevention)
+		case schemas.PasswordPolicy_RequireLowercaseCharacters:
+			return d.ReadBool(schemas.PasswordPolicy_RequireLowercaseCharacters, &v.RequireLowercaseCharacters)
+		case schemas.PasswordPolicy_RequireNumbers:
+			return d.ReadBool(schemas.PasswordPolicy_RequireNumbers, &v.RequireNumbers)
+		case schemas.PasswordPolicy_RequireSymbols:
+			return d.ReadBool(schemas.PasswordPolicy_RequireSymbols, &v.RequireSymbols)
+		case schemas.PasswordPolicy_RequireUppercaseCharacters:
+			return d.ReadBool(schemas.PasswordPolicy_RequireUppercaseCharacters, &v.RequireUppercaseCharacters)
+		}
+		return nil
+	})
+}
+
 // Contains information about the effect that a permissions boundary has on a
 // policy simulation when the boundary is applied to an IAM entity.
 type PermissionsBoundaryDecisionDetail struct {
@@ -1002,6 +2569,27 @@ type PermissionsBoundaryDecisionDetail struct {
 	AllowedByPermissionsBoundary bool
 
 	noSmithyDocumentSerde
+}
+
+func (v *PermissionsBoundaryDecisionDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PermissionsBoundaryDecisionDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PermissionsBoundaryDecisionDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllowedByPermissionsBoundary != false {
+		s.WriteBool(schemas.PermissionsBoundaryDecisionDetail_AllowedByPermissionsBoundary, v.AllowedByPermissionsBoundary)
+	}
+}
+func (v *PermissionsBoundaryDecisionDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PermissionsBoundaryDecisionDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PermissionsBoundaryDecisionDetail_AllowedByPermissionsBoundary:
+			return d.ReadBool(schemas.PermissionsBoundaryDecisionDetail_AllowedByPermissionsBoundary, &v.AllowedByPermissionsBoundary)
+		}
+		return nil
+	})
 }
 
 // Contains information about a managed policy.
@@ -1092,6 +2680,92 @@ type Policy struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Policy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Policy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Policy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.Policy_Arn, *v.Arn)
+	}
+	if v.AttachmentCount != nil {
+		s.WriteInt32(schemas.Policy_AttachmentCount, *v.AttachmentCount)
+	}
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.Policy_CreateDate, *v.CreateDate)
+	}
+	if v.DefaultVersionId != nil {
+		s.WriteString(schemas.Policy_DefaultVersionId, *v.DefaultVersionId)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.Policy_Description, *v.Description)
+	}
+	if v.IsAttachable != false {
+		s.WriteBool(schemas.Policy_IsAttachable, v.IsAttachable)
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.Policy_Path, *v.Path)
+	}
+	if v.PermissionsBoundaryUsageCount != nil {
+		s.WriteInt32(schemas.Policy_PermissionsBoundaryUsageCount, *v.PermissionsBoundaryUsageCount)
+	}
+	if v.PolicyId != nil {
+		s.WriteString(schemas.Policy_PolicyId, *v.PolicyId)
+	}
+	if v.PolicyName != nil {
+		s.WriteString(schemas.Policy_PolicyName, *v.PolicyName)
+	}
+	if v.Tags != nil {
+		serializetagListType(s, schemas.Policy_Tags, v.Tags)
+	}
+	if v.UpdateDate != nil {
+		s.WriteTime(schemas.Policy_UpdateDate, *v.UpdateDate)
+	}
+}
+func (v *Policy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Policy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Policy_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.Policy_Arn, v.Arn)
+		case schemas.Policy_AttachmentCount:
+			v.AttachmentCount = new(int32)
+			return d.ReadInt32(schemas.Policy_AttachmentCount, v.AttachmentCount)
+		case schemas.Policy_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.Policy_CreateDate, v.CreateDate)
+		case schemas.Policy_DefaultVersionId:
+			v.DefaultVersionId = new(string)
+			return d.ReadString(schemas.Policy_DefaultVersionId, v.DefaultVersionId)
+		case schemas.Policy_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.Policy_Description, v.Description)
+		case schemas.Policy_IsAttachable:
+			return d.ReadBool(schemas.Policy_IsAttachable, &v.IsAttachable)
+		case schemas.Policy_Path:
+			v.Path = new(string)
+			return d.ReadString(schemas.Policy_Path, v.Path)
+		case schemas.Policy_PermissionsBoundaryUsageCount:
+			v.PermissionsBoundaryUsageCount = new(int32)
+			return d.ReadInt32(schemas.Policy_PermissionsBoundaryUsageCount, v.PermissionsBoundaryUsageCount)
+		case schemas.Policy_PolicyId:
+			v.PolicyId = new(string)
+			return d.ReadString(schemas.Policy_PolicyId, v.PolicyId)
+		case schemas.Policy_PolicyName:
+			v.PolicyName = new(string)
+			return d.ReadString(schemas.Policy_PolicyName, v.PolicyName)
+		case schemas.Policy_Tags:
+			return deserializetagListType(d, schemas.Policy_Tags, &v.Tags)
+		case schemas.Policy_UpdateDate:
+			v.UpdateDate = new(time.Time)
+			return d.ReadTime(schemas.Policy_UpdateDate, v.UpdateDate)
+		}
+		return nil
+	})
+}
+
 // Contains information about an IAM policy, including the policy document.
 //
 // This data type is used as a response element in the [GetAccountAuthorizationDetails] operation.
@@ -1106,6 +2780,34 @@ type PolicyDetail struct {
 	PolicyName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *PolicyDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PolicyDocument != nil {
+		s.WriteString(schemas.PolicyDetail_PolicyDocument, *v.PolicyDocument)
+	}
+	if v.PolicyName != nil {
+		s.WriteString(schemas.PolicyDetail_PolicyName, *v.PolicyName)
+	}
+}
+func (v *PolicyDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyDetail_PolicyDocument:
+			v.PolicyDocument = new(string)
+			return d.ReadString(schemas.PolicyDetail_PolicyDocument, v.PolicyDocument)
+		case schemas.PolicyDetail_PolicyName:
+			v.PolicyName = new(string)
+			return d.ReadString(schemas.PolicyDetail_PolicyName, v.PolicyName)
+		}
+		return nil
+	})
 }
 
 // Contains details about the permissions policies that are attached to the
@@ -1158,6 +2860,60 @@ type PolicyGrantingServiceAccess struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PolicyGrantingServiceAccess) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyGrantingServiceAccess)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyGrantingServiceAccess) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EntityName != nil {
+		s.WriteString(schemas.PolicyGrantingServiceAccess_EntityName, *v.EntityName)
+	}
+	if v.EntityType != "" {
+		s.WriteString(schemas.PolicyGrantingServiceAccess_EntityType, string(v.EntityType))
+	}
+	if v.PolicyArn != nil {
+		s.WriteString(schemas.PolicyGrantingServiceAccess_PolicyArn, *v.PolicyArn)
+	}
+	if v.PolicyName != nil {
+		s.WriteString(schemas.PolicyGrantingServiceAccess_PolicyName, *v.PolicyName)
+	}
+	if v.PolicyType != "" {
+		s.WriteString(schemas.PolicyGrantingServiceAccess_PolicyType, string(v.PolicyType))
+	}
+}
+func (v *PolicyGrantingServiceAccess) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyGrantingServiceAccess, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyGrantingServiceAccess_EntityName:
+			v.EntityName = new(string)
+			return d.ReadString(schemas.PolicyGrantingServiceAccess_EntityName, v.EntityName)
+		case schemas.PolicyGrantingServiceAccess_EntityType:
+			var ev string
+			if err := d.ReadString(schemas.PolicyGrantingServiceAccess_EntityType, &ev); err != nil {
+				return err
+			}
+			v.EntityType = PolicyOwnerEntityType(ev)
+			return nil
+		case schemas.PolicyGrantingServiceAccess_PolicyArn:
+			v.PolicyArn = new(string)
+			return d.ReadString(schemas.PolicyGrantingServiceAccess_PolicyArn, v.PolicyArn)
+		case schemas.PolicyGrantingServiceAccess_PolicyName:
+			v.PolicyName = new(string)
+			return d.ReadString(schemas.PolicyGrantingServiceAccess_PolicyName, v.PolicyName)
+		case schemas.PolicyGrantingServiceAccess_PolicyType:
+			var ev string
+			if err := d.ReadString(schemas.PolicyGrantingServiceAccess_PolicyType, &ev); err != nil {
+				return err
+			}
+			v.PolicyType = PolicyType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Contains information about a group that a managed policy is attached to.
 //
 // This data type is used as a response element in the [ListEntitiesForPolicy] operation.
@@ -1180,6 +2936,112 @@ type PolicyGroup struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PolicyGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GroupId != nil {
+		s.WriteString(schemas.PolicyGroup_GroupId, *v.GroupId)
+	}
+	if v.GroupName != nil {
+		s.WriteString(schemas.PolicyGroup_GroupName, *v.GroupName)
+	}
+}
+func (v *PolicyGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyGroup_GroupId:
+			v.GroupId = new(string)
+			return d.ReadString(schemas.PolicyGroup_GroupId, v.GroupId)
+		case schemas.PolicyGroup_GroupName:
+			v.GroupName = new(string)
+			return d.ReadString(schemas.PolicyGroup_GroupName, v.GroupName)
+		}
+		return nil
+	})
+}
+
+// Identifies one or more policies as a union type. Specify exactly one of
+// PolicyType , PolicyArn , or InlinePolicyIdentifier to identify policies by
+// their type, by Amazon Resource Name (ARN), or by the name of an inline policy
+// and the entity it is attached to.
+//
+// The following types satisfy this interface:
+//
+//	PolicyIdentifierMemberInlinePolicyIdentifier
+//	PolicyIdentifierMemberPolicyArn
+//	PolicyIdentifierMemberPolicyType
+type PolicyIdentifier interface {
+	isPolicyIdentifier()
+}
+
+// An inline policy identifier consisting of a policy name and the entity it is
+// attached to. Wildcard characters ( * and ? ) in the entity name can match
+// multiple entities.
+type PolicyIdentifierMemberInlinePolicyIdentifier struct {
+	Value InlinePolicyIdentifierType
+
+	noSmithyDocumentSerde
+}
+
+func (*PolicyIdentifierMemberInlinePolicyIdentifier) isPolicyIdentifier() {}
+func (v *PolicyIdentifierMemberInlinePolicyIdentifier) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyIdentifier_InlinePolicyIdentifier)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PolicyIdentifierMemberInlinePolicyIdentifier) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The Amazon Resource Name (ARN) of an Amazon Web Services managed policy or a
+// customer managed policy that is attached to an IAM user, group, or role.
+// Wildcard characters are supported in the resource name portion of the ARN to
+// match multiple managed policies: use at most one * (matches any sequence of
+// characters, including none), and any number of ? (each matches exactly one
+// character).
+//
+// For more information about ARNs, see [Amazon Resource Names (ARNs)] in the Amazon Web Services General
+// Reference.
+//
+// [Amazon Resource Names (ARNs)]: https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html
+type PolicyIdentifierMemberPolicyArn struct {
+	Value string
+
+	noSmithyDocumentSerde
+}
+
+func (*PolicyIdentifierMemberPolicyArn) isPolicyIdentifier() {}
+func (v *PolicyIdentifierMemberPolicyArn) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.PolicyIdentifier_PolicyArn, v.Value)
+}
+func (v *PolicyIdentifierMemberPolicyArn) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.PolicyIdentifier_PolicyArn, &v.Value)
+}
+
+// The policy type to identify. All policies of the specified type are matched.
+type PolicyIdentifierMemberPolicyType struct {
+	Value PolicyIdentifierPolicyType
+
+	noSmithyDocumentSerde
+}
+
+func (*PolicyIdentifierMemberPolicyType) isPolicyIdentifier() {}
+func (v *PolicyIdentifierMemberPolicyType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.PolicyIdentifier_PolicyType, string(v.Value))
+}
+func (v *PolicyIdentifierMemberPolicyType) Deserialize(d smithy.ShapeDeserializer) error {
+	var s string
+	if err := d.ReadString(schemas.PolicyIdentifier_PolicyType, &s); err != nil {
+		return err
+	}
+	v.Value = PolicyIdentifierPolicyType(s)
+	return nil
+}
+
 // Contains information about a policy parameter used to customize delegated
 // permissions.
 type PolicyParameter struct {
@@ -1194,6 +3056,43 @@ type PolicyParameter struct {
 	Values []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *PolicyParameter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyParameter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyParameter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.PolicyParameter_Name, *v.Name)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.PolicyParameter_Type, string(v.Type))
+	}
+	if v.Values != nil {
+		serializepolicyParameterValuesListType(s, schemas.PolicyParameter_Values, v.Values)
+	}
+}
+func (v *PolicyParameter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyParameter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyParameter_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.PolicyParameter_Name, v.Name)
+		case schemas.PolicyParameter_Type:
+			var ev string
+			if err := d.ReadString(schemas.PolicyParameter_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = PolicyParameterTypeEnum(ev)
+			return nil
+		case schemas.PolicyParameter_Values:
+			return deserializepolicyParameterValuesListType(d, schemas.PolicyParameter_Values, &v.Values)
+		}
+		return nil
+	})
 }
 
 // Contains information about a role that a managed policy is attached to.
@@ -1218,6 +3117,34 @@ type PolicyRole struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PolicyRole) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyRole)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyRole) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RoleId != nil {
+		s.WriteString(schemas.PolicyRole_RoleId, *v.RoleId)
+	}
+	if v.RoleName != nil {
+		s.WriteString(schemas.PolicyRole_RoleName, *v.RoleName)
+	}
+}
+func (v *PolicyRole) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyRole, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyRole_RoleId:
+			v.RoleId = new(string)
+			return d.ReadString(schemas.PolicyRole_RoleId, v.RoleId)
+		case schemas.PolicyRole_RoleName:
+			v.RoleName = new(string)
+			return d.ReadString(schemas.PolicyRole_RoleName, v.RoleName)
+		}
+		return nil
+	})
+}
+
 // Contains information about a user that a managed policy is attached to.
 //
 // This data type is used as a response element in the [ListEntitiesForPolicy] operation.
@@ -1238,6 +3165,34 @@ type PolicyUser struct {
 	UserName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *PolicyUser) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyUser)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyUser) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.UserId != nil {
+		s.WriteString(schemas.PolicyUser_UserId, *v.UserId)
+	}
+	if v.UserName != nil {
+		s.WriteString(schemas.PolicyUser_UserName, *v.UserName)
+	}
+}
+func (v *PolicyUser) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyUser, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyUser_UserId:
+			v.UserId = new(string)
+			return d.ReadString(schemas.PolicyUser_UserId, v.UserId)
+		case schemas.PolicyUser_UserName:
+			v.UserName = new(string)
+			return d.ReadString(schemas.PolicyUser_UserName, v.UserName)
+		}
+		return nil
+	})
 }
 
 // Contains information about a version of a managed policy.
@@ -1288,6 +3243,45 @@ type PolicyVersion struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PolicyVersion) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyVersion)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyVersion) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.PolicyVersion_CreateDate, *v.CreateDate)
+	}
+	if v.Document != nil {
+		s.WriteString(schemas.PolicyVersion_Document, *v.Document)
+	}
+	if v.IsDefaultVersion != false {
+		s.WriteBool(schemas.PolicyVersion_IsDefaultVersion, v.IsDefaultVersion)
+	}
+	if v.VersionId != nil {
+		s.WriteString(schemas.PolicyVersion_VersionId, *v.VersionId)
+	}
+}
+func (v *PolicyVersion) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyVersion, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyVersion_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.PolicyVersion_CreateDate, v.CreateDate)
+		case schemas.PolicyVersion_Document:
+			v.Document = new(string)
+			return d.ReadString(schemas.PolicyVersion_Document, v.Document)
+		case schemas.PolicyVersion_IsDefaultVersion:
+			return d.ReadBool(schemas.PolicyVersion_IsDefaultVersion, &v.IsDefaultVersion)
+		case schemas.PolicyVersion_VersionId:
+			v.VersionId = new(string)
+			return d.ReadString(schemas.PolicyVersion_VersionId, v.VersionId)
+		}
+		return nil
+	})
+}
+
 // Contains the row and column of a location of a Statement element in a policy
 // document.
 //
@@ -1303,6 +3297,65 @@ type Position struct {
 	Line int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *Position) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Position)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Position) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Column != 0 {
+		s.WriteInt32(schemas.Position_Column, v.Column)
+	}
+	if v.Line != 0 {
+		s.WriteInt32(schemas.Position_Line, v.Line)
+	}
+}
+func (v *Position) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Position, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Position_Column:
+			return d.ReadInt32(schemas.Position_Column, &v.Column)
+		case schemas.Position_Line:
+			return d.ReadInt32(schemas.Position_Line, &v.Line)
+		}
+		return nil
+	})
+}
+
+// Contains the list of replacement values for a single template parameter used
+// when creating a role from a role template.
+type ReplacementValueEntry struct {
+
+	// The list of replacement values for the template parameter.
+	//
+	// This member is required.
+	Values []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ReplacementValueEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ReplacementValueEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ReplacementValueEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Values != nil {
+		serializereplacementValueListType(s, schemas.ReplacementValueEntry_Values, v.Values)
+	}
+}
+func (v *ReplacementValueEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ReplacementValueEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ReplacementValueEntry_Values:
+			return deserializereplacementValueListType(d, schemas.ReplacementValueEntry_Values, &v.Values)
+		}
+		return nil
+	})
 }
 
 // Contains the result of the simulation of a single API operation call on a
@@ -1356,6 +3409,61 @@ type ResourceSpecificResult struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResourceSpecificResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceSpecificResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResourceSpecificResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EvalDecisionDetails != nil {
+		serializeEvalDecisionDetailsType(s, schemas.ResourceSpecificResult_EvalDecisionDetails, v.EvalDecisionDetails)
+	}
+	if v.EvalResourceDecision != "" {
+		s.WriteString(schemas.ResourceSpecificResult_EvalResourceDecision, string(v.EvalResourceDecision))
+	}
+	if v.EvalResourceName != nil {
+		s.WriteString(schemas.ResourceSpecificResult_EvalResourceName, *v.EvalResourceName)
+	}
+	if v.MatchedStatements != nil {
+		serializeStatementListType(s, schemas.ResourceSpecificResult_MatchedStatements, v.MatchedStatements)
+	}
+	if v.MissingContextValues != nil {
+		serializeContextKeyNamesResultListType(s, schemas.ResourceSpecificResult_MissingContextValues, v.MissingContextValues)
+	}
+	if v.PermissionsBoundaryDecisionDetail != nil {
+		s.WriteStruct(schemas.ResourceSpecificResult_PermissionsBoundaryDecisionDetail)
+		v.PermissionsBoundaryDecisionDetail.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ResourceSpecificResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResourceSpecificResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResourceSpecificResult_EvalDecisionDetails:
+			return deserializeEvalDecisionDetailsType(d, schemas.ResourceSpecificResult_EvalDecisionDetails, &v.EvalDecisionDetails)
+		case schemas.ResourceSpecificResult_EvalResourceDecision:
+			var ev string
+			if err := d.ReadString(schemas.ResourceSpecificResult_EvalResourceDecision, &ev); err != nil {
+				return err
+			}
+			v.EvalResourceDecision = PolicyEvaluationDecisionType(ev)
+			return nil
+		case schemas.ResourceSpecificResult_EvalResourceName:
+			v.EvalResourceName = new(string)
+			return d.ReadString(schemas.ResourceSpecificResult_EvalResourceName, v.EvalResourceName)
+		case schemas.ResourceSpecificResult_MatchedStatements:
+			return deserializeStatementListType(d, schemas.ResourceSpecificResult_MatchedStatements, &v.MatchedStatements)
+		case schemas.ResourceSpecificResult_MissingContextValues:
+			return deserializeContextKeyNamesResultListType(d, schemas.ResourceSpecificResult_MissingContextValues, &v.MissingContextValues)
+		case schemas.ResourceSpecificResult_PermissionsBoundaryDecisionDetail:
+			v.PermissionsBoundaryDecisionDetail = &PermissionsBoundaryDecisionDetail{}
+			return v.PermissionsBoundaryDecisionDetail.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Contains information about an IAM role. This structure is returned as a
 // response element in several API operations that interact with roles.
 type Role struct {
@@ -1407,6 +3515,15 @@ type Role struct {
 	// optional DurationSeconds API parameter or duration-seconds CLI parameter.
 	MaxSessionDuration *int32
 
+	// The maximum Amazon Web Services Sign-In duration (in seconds) for users who
+	// authenticate with the specified role through OAuth-based flows (
+	// signin:CreateOAuth2Token ), such as the AWS CLI ( aws login ), Amazon Web
+	// Services SDKs, and MCP clients. This setting does not affect Amazon Web Services
+	// Management Console browser sessions or traditional STS sessions. This setting is
+	// independent of MaxSessionDuration . If this setting is not set, the existing
+	// session duration behavior applies.
+	MaxSigninSessionDuration *int32
+
 	// The ARN of the policy used to set the permissions boundary for the role.
 	//
 	// For more information about permissions boundaries, see [Permissions boundaries for IAM identities] in the IAM User Guide.
@@ -1424,6 +3541,12 @@ type Role struct {
 	// [Regions where data is tracked]: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_access-advisor.html#access-advisor_tracking-period
 	RoleLastUsed *RoleLastUsed
 
+	// Contains information about the role template that this role was created from.
+	// This member is present only for roles created with [AcquireRole].
+	//
+	// [AcquireRole]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_AcquireRole.html
+	SourceRoleTemplate *SourceRoleTemplate
+
 	// A list of tags that are attached to the role. For more information about
 	// tagging, see [Tagging IAM resources]in the IAM User Guide.
 	//
@@ -1431,6 +3554,105 @@ type Role struct {
 	Tags []Tag
 
 	noSmithyDocumentSerde
+}
+
+func (v *Role) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Role)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Role) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.Role_Arn, *v.Arn)
+	}
+	if v.AssumeRolePolicyDocument != nil {
+		s.WriteString(schemas.Role_AssumeRolePolicyDocument, *v.AssumeRolePolicyDocument)
+	}
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.Role_CreateDate, *v.CreateDate)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.Role_Description, *v.Description)
+	}
+	if v.MaxSessionDuration != nil {
+		s.WriteInt32(schemas.Role_MaxSessionDuration, *v.MaxSessionDuration)
+	}
+	if v.MaxSigninSessionDuration != nil {
+		s.WriteInt32(schemas.Role_MaxSigninSessionDuration, *v.MaxSigninSessionDuration)
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.Role_Path, *v.Path)
+	}
+	if v.PermissionsBoundary != nil {
+		s.WriteStruct(schemas.Role_PermissionsBoundary)
+		v.PermissionsBoundary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RoleId != nil {
+		s.WriteString(schemas.Role_RoleId, *v.RoleId)
+	}
+	if v.RoleLastUsed != nil {
+		s.WriteStruct(schemas.Role_RoleLastUsed)
+		v.RoleLastUsed.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RoleName != nil {
+		s.WriteString(schemas.Role_RoleName, *v.RoleName)
+	}
+	if v.SourceRoleTemplate != nil {
+		s.WriteStruct(schemas.Role_SourceRoleTemplate)
+		v.SourceRoleTemplate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializetagListType(s, schemas.Role_Tags, v.Tags)
+	}
+}
+func (v *Role) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Role, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Role_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.Role_Arn, v.Arn)
+		case schemas.Role_AssumeRolePolicyDocument:
+			v.AssumeRolePolicyDocument = new(string)
+			return d.ReadString(schemas.Role_AssumeRolePolicyDocument, v.AssumeRolePolicyDocument)
+		case schemas.Role_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.Role_CreateDate, v.CreateDate)
+		case schemas.Role_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.Role_Description, v.Description)
+		case schemas.Role_MaxSessionDuration:
+			v.MaxSessionDuration = new(int32)
+			return d.ReadInt32(schemas.Role_MaxSessionDuration, v.MaxSessionDuration)
+		case schemas.Role_MaxSigninSessionDuration:
+			v.MaxSigninSessionDuration = new(int32)
+			return d.ReadInt32(schemas.Role_MaxSigninSessionDuration, v.MaxSigninSessionDuration)
+		case schemas.Role_Path:
+			v.Path = new(string)
+			return d.ReadString(schemas.Role_Path, v.Path)
+		case schemas.Role_PermissionsBoundary:
+			v.PermissionsBoundary = &AttachedPermissionsBoundary{}
+			return v.PermissionsBoundary.Deserialize(d)
+		case schemas.Role_RoleId:
+			v.RoleId = new(string)
+			return d.ReadString(schemas.Role_RoleId, v.RoleId)
+		case schemas.Role_RoleLastUsed:
+			v.RoleLastUsed = &RoleLastUsed{}
+			return v.RoleLastUsed.Deserialize(d)
+		case schemas.Role_RoleName:
+			v.RoleName = new(string)
+			return d.ReadString(schemas.Role_RoleName, v.RoleName)
+		case schemas.Role_SourceRoleTemplate:
+			v.SourceRoleTemplate = &SourceRoleTemplate{}
+			return v.SourceRoleTemplate.Deserialize(d)
+		case schemas.Role_Tags:
+			return deserializetagListType(d, schemas.Role_Tags, &v.Tags)
+		}
+		return nil
+	})
 }
 
 // Contains information about an IAM role, including all of the role's policies.
@@ -1509,6 +3731,94 @@ type RoleDetail struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RoleDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RoleDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RoleDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.RoleDetail_Arn, *v.Arn)
+	}
+	if v.AssumeRolePolicyDocument != nil {
+		s.WriteString(schemas.RoleDetail_AssumeRolePolicyDocument, *v.AssumeRolePolicyDocument)
+	}
+	if v.AttachedManagedPolicies != nil {
+		serializeattachedPoliciesListType(s, schemas.RoleDetail_AttachedManagedPolicies, v.AttachedManagedPolicies)
+	}
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.RoleDetail_CreateDate, *v.CreateDate)
+	}
+	if v.InstanceProfileList != nil {
+		serializeinstanceProfileListType(s, schemas.RoleDetail_InstanceProfileList, v.InstanceProfileList)
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.RoleDetail_Path, *v.Path)
+	}
+	if v.PermissionsBoundary != nil {
+		s.WriteStruct(schemas.RoleDetail_PermissionsBoundary)
+		v.PermissionsBoundary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RoleId != nil {
+		s.WriteString(schemas.RoleDetail_RoleId, *v.RoleId)
+	}
+	if v.RoleLastUsed != nil {
+		s.WriteStruct(schemas.RoleDetail_RoleLastUsed)
+		v.RoleLastUsed.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RoleName != nil {
+		s.WriteString(schemas.RoleDetail_RoleName, *v.RoleName)
+	}
+	if v.RolePolicyList != nil {
+		serializepolicyDetailListType(s, schemas.RoleDetail_RolePolicyList, v.RolePolicyList)
+	}
+	if v.Tags != nil {
+		serializetagListType(s, schemas.RoleDetail_Tags, v.Tags)
+	}
+}
+func (v *RoleDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RoleDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RoleDetail_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.RoleDetail_Arn, v.Arn)
+		case schemas.RoleDetail_AssumeRolePolicyDocument:
+			v.AssumeRolePolicyDocument = new(string)
+			return d.ReadString(schemas.RoleDetail_AssumeRolePolicyDocument, v.AssumeRolePolicyDocument)
+		case schemas.RoleDetail_AttachedManagedPolicies:
+			return deserializeattachedPoliciesListType(d, schemas.RoleDetail_AttachedManagedPolicies, &v.AttachedManagedPolicies)
+		case schemas.RoleDetail_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.RoleDetail_CreateDate, v.CreateDate)
+		case schemas.RoleDetail_InstanceProfileList:
+			return deserializeinstanceProfileListType(d, schemas.RoleDetail_InstanceProfileList, &v.InstanceProfileList)
+		case schemas.RoleDetail_Path:
+			v.Path = new(string)
+			return d.ReadString(schemas.RoleDetail_Path, v.Path)
+		case schemas.RoleDetail_PermissionsBoundary:
+			v.PermissionsBoundary = &AttachedPermissionsBoundary{}
+			return v.PermissionsBoundary.Deserialize(d)
+		case schemas.RoleDetail_RoleId:
+			v.RoleId = new(string)
+			return d.ReadString(schemas.RoleDetail_RoleId, v.RoleId)
+		case schemas.RoleDetail_RoleLastUsed:
+			v.RoleLastUsed = &RoleLastUsed{}
+			return v.RoleLastUsed.Deserialize(d)
+		case schemas.RoleDetail_RoleName:
+			v.RoleName = new(string)
+			return d.ReadString(schemas.RoleDetail_RoleName, v.RoleName)
+		case schemas.RoleDetail_RolePolicyList:
+			return deserializepolicyDetailListType(d, schemas.RoleDetail_RolePolicyList, &v.RolePolicyList)
+		case schemas.RoleDetail_Tags:
+			return deserializetagListType(d, schemas.RoleDetail_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
 // Contains information about the last time that an IAM role was used. This
 // includes the date and time and the Region in which the role was last used.
 // Activity is only reported for the trailing 400 days. This period can be shorter
@@ -1539,6 +3849,298 @@ type RoleLastUsed struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RoleLastUsed) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RoleLastUsed)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RoleLastUsed) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LastUsedDate != nil {
+		s.WriteTime(schemas.RoleLastUsed_LastUsedDate, *v.LastUsedDate)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.RoleLastUsed_Region, *v.Region)
+	}
+}
+func (v *RoleLastUsed) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RoleLastUsed, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RoleLastUsed_LastUsedDate:
+			v.LastUsedDate = new(time.Time)
+			return d.ReadTime(schemas.RoleLastUsed_LastUsedDate, v.LastUsedDate)
+		case schemas.RoleLastUsed_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.RoleLastUsed_Region, v.Region)
+		}
+		return nil
+	})
+}
+
+// Contains information about a version of an IAM role template, including the
+// configuration that is used to create roles with [AcquireRole]. This structure is returned as
+// a response element by the [GetRoleTemplateVersion]operation.
+//
+// [GetRoleTemplateVersion]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetRoleTemplateVersion.html
+// [AcquireRole]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_AcquireRole.html
+type RoleTemplateVersion struct {
+
+	// The trust policy template that grants an entity permission to assume roles that
+	// you create from this template.
+	AssumeRolePolicyDocumentTemplate *string
+
+	// The date and time, in [ISO 8601 date-time format], when the role template version was created.
+	//
+	// [ISO 8601 date-time format]: http://www.iso.org/iso/iso8601
+	CreateTimestamp *time.Time
+
+	// The minor version that the service uses by default when you create a role from
+	// this template without specifying a minor version.
+	DefaultMinorVersion *int32
+
+	// The description of the role template.
+	Description *string
+
+	// Specifies whether the role template is enabled. When a template is disabled,
+	// you cannot create roles from it.
+	Enabled bool
+
+	// A list of inline policy templates that the service embeds in roles that you
+	// create from this template.
+	InlinePolicyTemplates []InlinePolicy
+
+	// The major version number of the role template.
+	MajorVersion *int32
+
+	// Indicates that the role template is managed by an Amazon Web Services service.
+	ManagedByType ManagedByTypeType
+
+	// The identifier of the Amazon Web Services service that manages the role
+	// template.
+	ManagedByValue *string
+
+	// A list of the ARNs of the managed policies that the service attaches to roles
+	// that you create from this template.
+	ManagedPolicyArns []string
+
+	// The maximum session duration (in seconds) for roles that are created from this
+	// template.
+	MaxSessionDuration *int32
+
+	// The minor version number of this role template version.
+	MinorVersion *int32
+
+	// A list of the parameters that are defined for this role template version. You
+	// supply values for these parameters when you create a role with [AcquireRole].
+	//
+	// [AcquireRole]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_AcquireRole.html
+	ParametersDefinition []ParameterDefinition
+
+	// The ARN of the policy that sets the permissions boundary for roles that you
+	// create from this template.
+	//
+	// For more information about ARNs, see [Amazon Resource Names (ARNs)] in the Amazon Web Services General
+	// Reference.
+	//
+	// [Amazon Resource Names (ARNs)]: https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html
+	PermissionBoundaryArn *string
+
+	// The pattern that is used to generate the description of a role that is created
+	// from this template.
+	RoleDescriptionPattern *string
+
+	// The pattern that is used to generate the name of a role that is created from
+	// this template. The pattern can include @{parameter} placeholders that are
+	// replaced with the values you supply in the ReplacementValues parameter of [AcquireRole].
+	//
+	// [AcquireRole]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_AcquireRole.html
+	RoleNamePattern *string
+
+	// The pattern that is used to generate the path of a role that is created from
+	// this template.
+	RolePathPattern *string
+
+	// A list of tag templates that are applied to roles that are created from this
+	// template.
+	RoleTagsTemplate []TagTemplate
+
+	// The Amazon Resource Name (ARN) that identifies the role template.
+	//
+	// For more information about ARNs, see [Amazon Resource Names (ARNs)] in the Amazon Web Services General
+	// Reference.
+	//
+	// [Amazon Resource Names (ARNs)]: https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html
+	TemplateArn *string
+
+	// The friendly name that identifies the role template.
+	TemplateName *string
+
+	// The identifier of the role template version.
+	TemplateVersionId *string
+
+	// The date and time, in [ISO 8601 date-time format], when the role template version was last updated.
+	//
+	// [ISO 8601 date-time format]: http://www.iso.org/iso/iso8601
+	UpdateTimestamp *time.Time
+
+	// Specifies whether this specific minor version of the role template is enabled.
+	VersionEnabled bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *RoleTemplateVersion) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RoleTemplateVersion)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RoleTemplateVersion) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssumeRolePolicyDocumentTemplate != nil {
+		s.WriteString(schemas.RoleTemplateVersion_AssumeRolePolicyDocumentTemplate, *v.AssumeRolePolicyDocumentTemplate)
+	}
+	if v.CreateTimestamp != nil {
+		s.WriteTime(schemas.RoleTemplateVersion_CreateTimestamp, *v.CreateTimestamp)
+	}
+	if v.DefaultMinorVersion != nil {
+		s.WriteInt32(schemas.RoleTemplateVersion_DefaultMinorVersion, *v.DefaultMinorVersion)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.RoleTemplateVersion_Description, *v.Description)
+	}
+	if v.Enabled != false {
+		s.WriteBool(schemas.RoleTemplateVersion_Enabled, v.Enabled)
+	}
+	if v.InlinePolicyTemplates != nil {
+		serializeinlinePolicyTemplateListType(s, schemas.RoleTemplateVersion_InlinePolicyTemplates, v.InlinePolicyTemplates)
+	}
+	if v.MajorVersion != nil {
+		s.WriteInt32(schemas.RoleTemplateVersion_MajorVersion, *v.MajorVersion)
+	}
+	if v.ManagedByType != "" {
+		s.WriteString(schemas.RoleTemplateVersion_ManagedByType, string(v.ManagedByType))
+	}
+	if v.ManagedByValue != nil {
+		s.WriteString(schemas.RoleTemplateVersion_ManagedByValue, *v.ManagedByValue)
+	}
+	if v.ManagedPolicyArns != nil {
+		serializemanagedPolicyArnListType(s, schemas.RoleTemplateVersion_ManagedPolicyArns, v.ManagedPolicyArns)
+	}
+	if v.MaxSessionDuration != nil {
+		s.WriteInt32(schemas.RoleTemplateVersion_MaxSessionDuration, *v.MaxSessionDuration)
+	}
+	if v.MinorVersion != nil {
+		s.WriteInt32(schemas.RoleTemplateVersion_MinorVersion, *v.MinorVersion)
+	}
+	if v.ParametersDefinition != nil {
+		serializeparametersDefinitionListType(s, schemas.RoleTemplateVersion_ParametersDefinition, v.ParametersDefinition)
+	}
+	if v.PermissionBoundaryArn != nil {
+		s.WriteString(schemas.RoleTemplateVersion_PermissionBoundaryArn, *v.PermissionBoundaryArn)
+	}
+	if v.RoleDescriptionPattern != nil {
+		s.WriteString(schemas.RoleTemplateVersion_RoleDescriptionPattern, *v.RoleDescriptionPattern)
+	}
+	if v.RoleNamePattern != nil {
+		s.WriteString(schemas.RoleTemplateVersion_RoleNamePattern, *v.RoleNamePattern)
+	}
+	if v.RolePathPattern != nil {
+		s.WriteString(schemas.RoleTemplateVersion_RolePathPattern, *v.RolePathPattern)
+	}
+	if v.RoleTagsTemplate != nil {
+		serializetagTemplateListType(s, schemas.RoleTemplateVersion_RoleTagsTemplate, v.RoleTagsTemplate)
+	}
+	if v.TemplateArn != nil {
+		s.WriteString(schemas.RoleTemplateVersion_TemplateArn, *v.TemplateArn)
+	}
+	if v.TemplateName != nil {
+		s.WriteString(schemas.RoleTemplateVersion_TemplateName, *v.TemplateName)
+	}
+	if v.TemplateVersionId != nil {
+		s.WriteString(schemas.RoleTemplateVersion_TemplateVersionId, *v.TemplateVersionId)
+	}
+	if v.UpdateTimestamp != nil {
+		s.WriteTime(schemas.RoleTemplateVersion_UpdateTimestamp, *v.UpdateTimestamp)
+	}
+	if v.VersionEnabled != false {
+		s.WriteBool(schemas.RoleTemplateVersion_VersionEnabled, v.VersionEnabled)
+	}
+}
+func (v *RoleTemplateVersion) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RoleTemplateVersion, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RoleTemplateVersion_AssumeRolePolicyDocumentTemplate:
+			v.AssumeRolePolicyDocumentTemplate = new(string)
+			return d.ReadString(schemas.RoleTemplateVersion_AssumeRolePolicyDocumentTemplate, v.AssumeRolePolicyDocumentTemplate)
+		case schemas.RoleTemplateVersion_CreateTimestamp:
+			v.CreateTimestamp = new(time.Time)
+			return d.ReadTime(schemas.RoleTemplateVersion_CreateTimestamp, v.CreateTimestamp)
+		case schemas.RoleTemplateVersion_DefaultMinorVersion:
+			v.DefaultMinorVersion = new(int32)
+			return d.ReadInt32(schemas.RoleTemplateVersion_DefaultMinorVersion, v.DefaultMinorVersion)
+		case schemas.RoleTemplateVersion_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.RoleTemplateVersion_Description, v.Description)
+		case schemas.RoleTemplateVersion_Enabled:
+			return d.ReadBool(schemas.RoleTemplateVersion_Enabled, &v.Enabled)
+		case schemas.RoleTemplateVersion_InlinePolicyTemplates:
+			return deserializeinlinePolicyTemplateListType(d, schemas.RoleTemplateVersion_InlinePolicyTemplates, &v.InlinePolicyTemplates)
+		case schemas.RoleTemplateVersion_MajorVersion:
+			v.MajorVersion = new(int32)
+			return d.ReadInt32(schemas.RoleTemplateVersion_MajorVersion, v.MajorVersion)
+		case schemas.RoleTemplateVersion_ManagedByType:
+			var ev string
+			if err := d.ReadString(schemas.RoleTemplateVersion_ManagedByType, &ev); err != nil {
+				return err
+			}
+			v.ManagedByType = ManagedByTypeType(ev)
+			return nil
+		case schemas.RoleTemplateVersion_ManagedByValue:
+			v.ManagedByValue = new(string)
+			return d.ReadString(schemas.RoleTemplateVersion_ManagedByValue, v.ManagedByValue)
+		case schemas.RoleTemplateVersion_ManagedPolicyArns:
+			return deserializemanagedPolicyArnListType(d, schemas.RoleTemplateVersion_ManagedPolicyArns, &v.ManagedPolicyArns)
+		case schemas.RoleTemplateVersion_MaxSessionDuration:
+			v.MaxSessionDuration = new(int32)
+			return d.ReadInt32(schemas.RoleTemplateVersion_MaxSessionDuration, v.MaxSessionDuration)
+		case schemas.RoleTemplateVersion_MinorVersion:
+			v.MinorVersion = new(int32)
+			return d.ReadInt32(schemas.RoleTemplateVersion_MinorVersion, v.MinorVersion)
+		case schemas.RoleTemplateVersion_ParametersDefinition:
+			return deserializeparametersDefinitionListType(d, schemas.RoleTemplateVersion_ParametersDefinition, &v.ParametersDefinition)
+		case schemas.RoleTemplateVersion_PermissionBoundaryArn:
+			v.PermissionBoundaryArn = new(string)
+			return d.ReadString(schemas.RoleTemplateVersion_PermissionBoundaryArn, v.PermissionBoundaryArn)
+		case schemas.RoleTemplateVersion_RoleDescriptionPattern:
+			v.RoleDescriptionPattern = new(string)
+			return d.ReadString(schemas.RoleTemplateVersion_RoleDescriptionPattern, v.RoleDescriptionPattern)
+		case schemas.RoleTemplateVersion_RoleNamePattern:
+			v.RoleNamePattern = new(string)
+			return d.ReadString(schemas.RoleTemplateVersion_RoleNamePattern, v.RoleNamePattern)
+		case schemas.RoleTemplateVersion_RolePathPattern:
+			v.RolePathPattern = new(string)
+			return d.ReadString(schemas.RoleTemplateVersion_RolePathPattern, v.RolePathPattern)
+		case schemas.RoleTemplateVersion_RoleTagsTemplate:
+			return deserializetagTemplateListType(d, schemas.RoleTemplateVersion_RoleTagsTemplate, &v.RoleTagsTemplate)
+		case schemas.RoleTemplateVersion_TemplateArn:
+			v.TemplateArn = new(string)
+			return d.ReadString(schemas.RoleTemplateVersion_TemplateArn, v.TemplateArn)
+		case schemas.RoleTemplateVersion_TemplateName:
+			v.TemplateName = new(string)
+			return d.ReadString(schemas.RoleTemplateVersion_TemplateName, v.TemplateName)
+		case schemas.RoleTemplateVersion_TemplateVersionId:
+			v.TemplateVersionId = new(string)
+			return d.ReadString(schemas.RoleTemplateVersion_TemplateVersionId, v.TemplateVersionId)
+		case schemas.RoleTemplateVersion_UpdateTimestamp:
+			v.UpdateTimestamp = new(time.Time)
+			return d.ReadTime(schemas.RoleTemplateVersion_UpdateTimestamp, v.UpdateTimestamp)
+		case schemas.RoleTemplateVersion_VersionEnabled:
+			return d.ReadBool(schemas.RoleTemplateVersion_VersionEnabled, &v.VersionEnabled)
+		}
+		return nil
+	})
+}
+
 // An object that contains details about how a service-linked role is used, if
 // that information is returned by the service.
 //
@@ -1554,6 +4156,78 @@ type RoleUsageType struct {
 	Resources []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *RoleUsageType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RoleUsageType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RoleUsageType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Region != nil {
+		s.WriteString(schemas.RoleUsageType_Region, *v.Region)
+	}
+	if v.Resources != nil {
+		serializeArnListType(s, schemas.RoleUsageType_Resources, v.Resources)
+	}
+}
+func (v *RoleUsageType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RoleUsageType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RoleUsageType_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.RoleUsageType_Region, v.Region)
+		case schemas.RoleUsageType_Resources:
+			return deserializeArnListType(d, schemas.RoleUsageType_Resources, &v.Resources)
+		}
+		return nil
+	})
+}
+
+// Contains the key hashes that are associated with a SAML identity provider
+// issuer.
+//
+// This data type is used as a response element in the [GetSAMLProvider] operation.
+//
+// [GetSAMLProvider]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetSAMLProvider.html
+type SAMLKeyHashEntry struct {
+
+	// The issuer URL of the SAML identity provider that the key hashes are associated
+	// with.
+	IssuerURL *string
+
+	// The list of key hashes for the SAML identity provider issuer.
+	KeyHashes []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SAMLKeyHashEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SAMLKeyHashEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SAMLKeyHashEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IssuerURL != nil {
+		s.WriteString(schemas.SAMLKeyHashEntry_IssuerURL, *v.IssuerURL)
+	}
+	if v.KeyHashes != nil {
+		serializeKeyHashListType(s, schemas.SAMLKeyHashEntry_KeyHashes, v.KeyHashes)
+	}
+}
+func (v *SAMLKeyHashEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SAMLKeyHashEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SAMLKeyHashEntry_IssuerURL:
+			v.IssuerURL = new(string)
+			return d.ReadString(schemas.SAMLKeyHashEntry_IssuerURL, v.IssuerURL)
+		case schemas.SAMLKeyHashEntry_KeyHashes:
+			return deserializeKeyHashListType(d, schemas.SAMLKeyHashEntry_KeyHashes, &v.KeyHashes)
+		}
+		return nil
+	})
 }
 
 // Contains the private keys for the SAML provider.
@@ -1574,6 +4248,34 @@ type SAMLPrivateKey struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SAMLPrivateKey) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SAMLPrivateKey)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SAMLPrivateKey) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KeyId != nil {
+		s.WriteString(schemas.SAMLPrivateKey_KeyId, *v.KeyId)
+	}
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.SAMLPrivateKey_Timestamp, *v.Timestamp)
+	}
+}
+func (v *SAMLPrivateKey) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SAMLPrivateKey, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SAMLPrivateKey_KeyId:
+			v.KeyId = new(string)
+			return d.ReadString(schemas.SAMLPrivateKey_KeyId, v.KeyId)
+		case schemas.SAMLPrivateKey_Timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.SAMLPrivateKey_Timestamp, v.Timestamp)
+		}
+		return nil
+	})
+}
+
 // Contains the list of SAML providers for this account.
 type SAMLProviderListEntry struct {
 
@@ -1583,10 +4285,54 @@ type SAMLProviderListEntry struct {
 	// The date and time when the SAML provider was created.
 	CreateDate *time.Time
 
+	// Specifies whether trusted identity propagation is enabled for the SAML
+	// provider. This is true when an IAM Identity Center instance is associated with
+	// the provider.
+	IsTrustedIdentityPropagationEnabled bool
+
 	// The expiration date and time for the SAML provider.
 	ValidUntil *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *SAMLProviderListEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SAMLProviderListEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SAMLProviderListEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.SAMLProviderListEntry_Arn, *v.Arn)
+	}
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.SAMLProviderListEntry_CreateDate, *v.CreateDate)
+	}
+	if v.IsTrustedIdentityPropagationEnabled != false {
+		s.WriteBool(schemas.SAMLProviderListEntry_IsTrustedIdentityPropagationEnabled, v.IsTrustedIdentityPropagationEnabled)
+	}
+	if v.ValidUntil != nil {
+		s.WriteTime(schemas.SAMLProviderListEntry_ValidUntil, *v.ValidUntil)
+	}
+}
+func (v *SAMLProviderListEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SAMLProviderListEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SAMLProviderListEntry_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.SAMLProviderListEntry_Arn, v.Arn)
+		case schemas.SAMLProviderListEntry_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.SAMLProviderListEntry_CreateDate, v.CreateDate)
+		case schemas.SAMLProviderListEntry_IsTrustedIdentityPropagationEnabled:
+			return d.ReadBool(schemas.SAMLProviderListEntry_IsTrustedIdentityPropagationEnabled, &v.IsTrustedIdentityPropagationEnabled)
+		case schemas.SAMLProviderListEntry_ValidUntil:
+			v.ValidUntil = new(time.Time)
+			return d.ReadTime(schemas.SAMLProviderListEntry_ValidUntil, v.ValidUntil)
+		}
+		return nil
+	})
 }
 
 // Contains information about a server certificate.
@@ -1617,6 +4363,47 @@ type ServerCertificate struct {
 	Tags []Tag
 
 	noSmithyDocumentSerde
+}
+
+func (v *ServerCertificate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServerCertificate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServerCertificate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CertificateBody != nil {
+		s.WriteString(schemas.ServerCertificate_CertificateBody, *v.CertificateBody)
+	}
+	if v.CertificateChain != nil {
+		s.WriteString(schemas.ServerCertificate_CertificateChain, *v.CertificateChain)
+	}
+	if v.ServerCertificateMetadata != nil {
+		s.WriteStruct(schemas.ServerCertificate_ServerCertificateMetadata)
+		v.ServerCertificateMetadata.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializetagListType(s, schemas.ServerCertificate_Tags, v.Tags)
+	}
+}
+func (v *ServerCertificate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServerCertificate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServerCertificate_CertificateBody:
+			v.CertificateBody = new(string)
+			return d.ReadString(schemas.ServerCertificate_CertificateBody, v.CertificateBody)
+		case schemas.ServerCertificate_CertificateChain:
+			v.CertificateChain = new(string)
+			return d.ReadString(schemas.ServerCertificate_CertificateChain, v.CertificateChain)
+		case schemas.ServerCertificate_ServerCertificateMetadata:
+			v.ServerCertificateMetadata = &ServerCertificateMetadata{}
+			return v.ServerCertificateMetadata.Deserialize(d)
+		case schemas.ServerCertificate_Tags:
+			return deserializetagListType(d, schemas.ServerCertificate_Tags, &v.Tags)
+		}
+		return nil
+	})
 }
 
 // Contains information about a server certificate without its certificate body,
@@ -1665,6 +4452,58 @@ type ServerCertificateMetadata struct {
 	UploadDate *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *ServerCertificateMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServerCertificateMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServerCertificateMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.ServerCertificateMetadata_Arn, *v.Arn)
+	}
+	if v.Expiration != nil {
+		s.WriteTime(schemas.ServerCertificateMetadata_Expiration, *v.Expiration)
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.ServerCertificateMetadata_Path, *v.Path)
+	}
+	if v.ServerCertificateId != nil {
+		s.WriteString(schemas.ServerCertificateMetadata_ServerCertificateId, *v.ServerCertificateId)
+	}
+	if v.ServerCertificateName != nil {
+		s.WriteString(schemas.ServerCertificateMetadata_ServerCertificateName, *v.ServerCertificateName)
+	}
+	if v.UploadDate != nil {
+		s.WriteTime(schemas.ServerCertificateMetadata_UploadDate, *v.UploadDate)
+	}
+}
+func (v *ServerCertificateMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServerCertificateMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServerCertificateMetadata_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ServerCertificateMetadata_Arn, v.Arn)
+		case schemas.ServerCertificateMetadata_Expiration:
+			v.Expiration = new(time.Time)
+			return d.ReadTime(schemas.ServerCertificateMetadata_Expiration, v.Expiration)
+		case schemas.ServerCertificateMetadata_Path:
+			v.Path = new(string)
+			return d.ReadString(schemas.ServerCertificateMetadata_Path, v.Path)
+		case schemas.ServerCertificateMetadata_ServerCertificateId:
+			v.ServerCertificateId = new(string)
+			return d.ReadString(schemas.ServerCertificateMetadata_ServerCertificateId, v.ServerCertificateId)
+		case schemas.ServerCertificateMetadata_ServerCertificateName:
+			v.ServerCertificateName = new(string)
+			return d.ReadString(schemas.ServerCertificateMetadata_ServerCertificateName, v.ServerCertificateName)
+		case schemas.ServerCertificateMetadata_UploadDate:
+			v.UploadDate = new(time.Time)
+			return d.ReadTime(schemas.ServerCertificateMetadata_UploadDate, v.UploadDate)
+		}
+		return nil
+	})
 }
 
 // Contains details about the most recent attempt to access the service.
@@ -1747,6 +4586,63 @@ type ServiceLastAccessed struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ServiceLastAccessed) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServiceLastAccessed)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServiceLastAccessed) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LastAuthenticated != nil {
+		s.WriteTime(schemas.ServiceLastAccessed_LastAuthenticated, *v.LastAuthenticated)
+	}
+	if v.LastAuthenticatedEntity != nil {
+		s.WriteString(schemas.ServiceLastAccessed_LastAuthenticatedEntity, *v.LastAuthenticatedEntity)
+	}
+	if v.LastAuthenticatedRegion != nil {
+		s.WriteString(schemas.ServiceLastAccessed_LastAuthenticatedRegion, *v.LastAuthenticatedRegion)
+	}
+	if v.ServiceName != nil {
+		s.WriteString(schemas.ServiceLastAccessed_ServiceName, *v.ServiceName)
+	}
+	if v.ServiceNamespace != nil {
+		s.WriteString(schemas.ServiceLastAccessed_ServiceNamespace, *v.ServiceNamespace)
+	}
+	if v.TotalAuthenticatedEntities != nil {
+		s.WriteInt32(schemas.ServiceLastAccessed_TotalAuthenticatedEntities, *v.TotalAuthenticatedEntities)
+	}
+	if v.TrackedActionsLastAccessed != nil {
+		serializeTrackedActionsLastAccessed(s, schemas.ServiceLastAccessed_TrackedActionsLastAccessed, v.TrackedActionsLastAccessed)
+	}
+}
+func (v *ServiceLastAccessed) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServiceLastAccessed, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServiceLastAccessed_LastAuthenticated:
+			v.LastAuthenticated = new(time.Time)
+			return d.ReadTime(schemas.ServiceLastAccessed_LastAuthenticated, v.LastAuthenticated)
+		case schemas.ServiceLastAccessed_LastAuthenticatedEntity:
+			v.LastAuthenticatedEntity = new(string)
+			return d.ReadString(schemas.ServiceLastAccessed_LastAuthenticatedEntity, v.LastAuthenticatedEntity)
+		case schemas.ServiceLastAccessed_LastAuthenticatedRegion:
+			v.LastAuthenticatedRegion = new(string)
+			return d.ReadString(schemas.ServiceLastAccessed_LastAuthenticatedRegion, v.LastAuthenticatedRegion)
+		case schemas.ServiceLastAccessed_ServiceName:
+			v.ServiceName = new(string)
+			return d.ReadString(schemas.ServiceLastAccessed_ServiceName, v.ServiceName)
+		case schemas.ServiceLastAccessed_ServiceNamespace:
+			v.ServiceNamespace = new(string)
+			return d.ReadString(schemas.ServiceLastAccessed_ServiceNamespace, v.ServiceNamespace)
+		case schemas.ServiceLastAccessed_TotalAuthenticatedEntities:
+			v.TotalAuthenticatedEntities = new(int32)
+			return d.ReadInt32(schemas.ServiceLastAccessed_TotalAuthenticatedEntities, v.TotalAuthenticatedEntities)
+		case schemas.ServiceLastAccessed_TrackedActionsLastAccessed:
+			return deserializeTrackedActionsLastAccessed(d, schemas.ServiceLastAccessed_TrackedActionsLastAccessed, &v.TrackedActionsLastAccessed)
+		}
+		return nil
+	})
+}
+
 // Contains the details of a service-specific credential.
 type ServiceSpecificCredential struct {
 
@@ -1805,6 +4701,86 @@ type ServiceSpecificCredential struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ServiceSpecificCredential) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServiceSpecificCredential)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServiceSpecificCredential) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.ServiceSpecificCredential_CreateDate, *v.CreateDate)
+	}
+	if v.ExpirationDate != nil {
+		s.WriteTime(schemas.ServiceSpecificCredential_ExpirationDate, *v.ExpirationDate)
+	}
+	if v.ServiceCredentialAlias != nil {
+		s.WriteString(schemas.ServiceSpecificCredential_ServiceCredentialAlias, *v.ServiceCredentialAlias)
+	}
+	if v.ServiceCredentialSecret != nil {
+		s.WriteString(schemas.ServiceSpecificCredential_ServiceCredentialSecret, *v.ServiceCredentialSecret)
+	}
+	if v.ServiceName != nil {
+		s.WriteString(schemas.ServiceSpecificCredential_ServiceName, *v.ServiceName)
+	}
+	if v.ServicePassword != nil {
+		s.WriteString(schemas.ServiceSpecificCredential_ServicePassword, *v.ServicePassword)
+	}
+	if v.ServiceSpecificCredentialId != nil {
+		s.WriteString(schemas.ServiceSpecificCredential_ServiceSpecificCredentialId, *v.ServiceSpecificCredentialId)
+	}
+	if v.ServiceUserName != nil {
+		s.WriteString(schemas.ServiceSpecificCredential_ServiceUserName, *v.ServiceUserName)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ServiceSpecificCredential_Status, string(v.Status))
+	}
+	if v.UserName != nil {
+		s.WriteString(schemas.ServiceSpecificCredential_UserName, *v.UserName)
+	}
+}
+func (v *ServiceSpecificCredential) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServiceSpecificCredential, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServiceSpecificCredential_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.ServiceSpecificCredential_CreateDate, v.CreateDate)
+		case schemas.ServiceSpecificCredential_ExpirationDate:
+			v.ExpirationDate = new(time.Time)
+			return d.ReadTime(schemas.ServiceSpecificCredential_ExpirationDate, v.ExpirationDate)
+		case schemas.ServiceSpecificCredential_ServiceCredentialAlias:
+			v.ServiceCredentialAlias = new(string)
+			return d.ReadString(schemas.ServiceSpecificCredential_ServiceCredentialAlias, v.ServiceCredentialAlias)
+		case schemas.ServiceSpecificCredential_ServiceCredentialSecret:
+			v.ServiceCredentialSecret = new(string)
+			return d.ReadString(schemas.ServiceSpecificCredential_ServiceCredentialSecret, v.ServiceCredentialSecret)
+		case schemas.ServiceSpecificCredential_ServiceName:
+			v.ServiceName = new(string)
+			return d.ReadString(schemas.ServiceSpecificCredential_ServiceName, v.ServiceName)
+		case schemas.ServiceSpecificCredential_ServicePassword:
+			v.ServicePassword = new(string)
+			return d.ReadString(schemas.ServiceSpecificCredential_ServicePassword, v.ServicePassword)
+		case schemas.ServiceSpecificCredential_ServiceSpecificCredentialId:
+			v.ServiceSpecificCredentialId = new(string)
+			return d.ReadString(schemas.ServiceSpecificCredential_ServiceSpecificCredentialId, v.ServiceSpecificCredentialId)
+		case schemas.ServiceSpecificCredential_ServiceUserName:
+			v.ServiceUserName = new(string)
+			return d.ReadString(schemas.ServiceSpecificCredential_ServiceUserName, v.ServiceUserName)
+		case schemas.ServiceSpecificCredential_Status:
+			var ev string
+			if err := d.ReadString(schemas.ServiceSpecificCredential_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = StatusType(ev)
+			return nil
+		case schemas.ServiceSpecificCredential_UserName:
+			v.UserName = new(string)
+			return d.ReadString(schemas.ServiceSpecificCredential_UserName, v.UserName)
+		}
+		return nil
+	})
+}
+
 // Contains additional details about a service-specific credential.
 type ServiceSpecificCredentialMetadata struct {
 
@@ -1852,6 +4828,74 @@ type ServiceSpecificCredentialMetadata struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ServiceSpecificCredentialMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServiceSpecificCredentialMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServiceSpecificCredentialMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.ServiceSpecificCredentialMetadata_CreateDate, *v.CreateDate)
+	}
+	if v.ExpirationDate != nil {
+		s.WriteTime(schemas.ServiceSpecificCredentialMetadata_ExpirationDate, *v.ExpirationDate)
+	}
+	if v.ServiceCredentialAlias != nil {
+		s.WriteString(schemas.ServiceSpecificCredentialMetadata_ServiceCredentialAlias, *v.ServiceCredentialAlias)
+	}
+	if v.ServiceName != nil {
+		s.WriteString(schemas.ServiceSpecificCredentialMetadata_ServiceName, *v.ServiceName)
+	}
+	if v.ServiceSpecificCredentialId != nil {
+		s.WriteString(schemas.ServiceSpecificCredentialMetadata_ServiceSpecificCredentialId, *v.ServiceSpecificCredentialId)
+	}
+	if v.ServiceUserName != nil {
+		s.WriteString(schemas.ServiceSpecificCredentialMetadata_ServiceUserName, *v.ServiceUserName)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ServiceSpecificCredentialMetadata_Status, string(v.Status))
+	}
+	if v.UserName != nil {
+		s.WriteString(schemas.ServiceSpecificCredentialMetadata_UserName, *v.UserName)
+	}
+}
+func (v *ServiceSpecificCredentialMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServiceSpecificCredentialMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServiceSpecificCredentialMetadata_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.ServiceSpecificCredentialMetadata_CreateDate, v.CreateDate)
+		case schemas.ServiceSpecificCredentialMetadata_ExpirationDate:
+			v.ExpirationDate = new(time.Time)
+			return d.ReadTime(schemas.ServiceSpecificCredentialMetadata_ExpirationDate, v.ExpirationDate)
+		case schemas.ServiceSpecificCredentialMetadata_ServiceCredentialAlias:
+			v.ServiceCredentialAlias = new(string)
+			return d.ReadString(schemas.ServiceSpecificCredentialMetadata_ServiceCredentialAlias, v.ServiceCredentialAlias)
+		case schemas.ServiceSpecificCredentialMetadata_ServiceName:
+			v.ServiceName = new(string)
+			return d.ReadString(schemas.ServiceSpecificCredentialMetadata_ServiceName, v.ServiceName)
+		case schemas.ServiceSpecificCredentialMetadata_ServiceSpecificCredentialId:
+			v.ServiceSpecificCredentialId = new(string)
+			return d.ReadString(schemas.ServiceSpecificCredentialMetadata_ServiceSpecificCredentialId, v.ServiceSpecificCredentialId)
+		case schemas.ServiceSpecificCredentialMetadata_ServiceUserName:
+			v.ServiceUserName = new(string)
+			return d.ReadString(schemas.ServiceSpecificCredentialMetadata_ServiceUserName, v.ServiceUserName)
+		case schemas.ServiceSpecificCredentialMetadata_Status:
+			var ev string
+			if err := d.ReadString(schemas.ServiceSpecificCredentialMetadata_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = StatusType(ev)
+			return nil
+		case schemas.ServiceSpecificCredentialMetadata_UserName:
+			v.UserName = new(string)
+			return d.ReadString(schemas.ServiceSpecificCredentialMetadata_UserName, v.UserName)
+		}
+		return nil
+	})
+}
+
 // Contains information about an X.509 signing certificate.
 //
 // This data type is used as a response element in the [UploadSigningCertificate] and [ListSigningCertificates] operations.
@@ -1885,6 +4929,101 @@ type SigningCertificate struct {
 	UploadDate *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *SigningCertificate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SigningCertificate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SigningCertificate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CertificateBody != nil {
+		s.WriteString(schemas.SigningCertificate_CertificateBody, *v.CertificateBody)
+	}
+	if v.CertificateId != nil {
+		s.WriteString(schemas.SigningCertificate_CertificateId, *v.CertificateId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.SigningCertificate_Status, string(v.Status))
+	}
+	if v.UploadDate != nil {
+		s.WriteTime(schemas.SigningCertificate_UploadDate, *v.UploadDate)
+	}
+	if v.UserName != nil {
+		s.WriteString(schemas.SigningCertificate_UserName, *v.UserName)
+	}
+}
+func (v *SigningCertificate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SigningCertificate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SigningCertificate_CertificateBody:
+			v.CertificateBody = new(string)
+			return d.ReadString(schemas.SigningCertificate_CertificateBody, v.CertificateBody)
+		case schemas.SigningCertificate_CertificateId:
+			v.CertificateId = new(string)
+			return d.ReadString(schemas.SigningCertificate_CertificateId, v.CertificateId)
+		case schemas.SigningCertificate_Status:
+			var ev string
+			if err := d.ReadString(schemas.SigningCertificate_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = StatusType(ev)
+			return nil
+		case schemas.SigningCertificate_UploadDate:
+			v.UploadDate = new(time.Time)
+			return d.ReadTime(schemas.SigningCertificate_UploadDate, v.UploadDate)
+		case schemas.SigningCertificate_UserName:
+			v.UserName = new(string)
+			return d.ReadString(schemas.SigningCertificate_UserName, v.UserName)
+		}
+		return nil
+	})
+}
+
+// Contains information about the role template that a role was created from.
+type SourceRoleTemplate struct {
+
+	// The Amazon Resource Name (ARN) of the role template that the role was created
+	// from.
+	//
+	// This member is required.
+	TemplateArn *string
+
+	// The minor version of the role template that was used to create the role.
+	//
+	// This member is required.
+	TemplateMinorVersion *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *SourceRoleTemplate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceRoleTemplate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SourceRoleTemplate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TemplateArn != nil {
+		s.WriteString(schemas.SourceRoleTemplate_TemplateArn, *v.TemplateArn)
+	}
+	if v.TemplateMinorVersion != nil {
+		s.WriteInt32(schemas.SourceRoleTemplate_TemplateMinorVersion, *v.TemplateMinorVersion)
+	}
+}
+func (v *SourceRoleTemplate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SourceRoleTemplate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SourceRoleTemplate_TemplateArn:
+			v.TemplateArn = new(string)
+			return d.ReadString(schemas.SourceRoleTemplate_TemplateArn, v.TemplateArn)
+		case schemas.SourceRoleTemplate_TemplateMinorVersion:
+			v.TemplateMinorVersion = new(int32)
+			return d.ReadInt32(schemas.SourceRoleTemplate_TemplateMinorVersion, v.TemplateMinorVersion)
+		}
+		return nil
+	})
 }
 
 // Contains information about an SSH public key.
@@ -1930,6 +5069,62 @@ type SSHPublicKey struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SSHPublicKey) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SSHPublicKey)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SSHPublicKey) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Fingerprint != nil {
+		s.WriteString(schemas.SSHPublicKey_Fingerprint, *v.Fingerprint)
+	}
+	if v.SSHPublicKeyBody != nil {
+		s.WriteString(schemas.SSHPublicKey_SSHPublicKeyBody, *v.SSHPublicKeyBody)
+	}
+	if v.SSHPublicKeyId != nil {
+		s.WriteString(schemas.SSHPublicKey_SSHPublicKeyId, *v.SSHPublicKeyId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.SSHPublicKey_Status, string(v.Status))
+	}
+	if v.UploadDate != nil {
+		s.WriteTime(schemas.SSHPublicKey_UploadDate, *v.UploadDate)
+	}
+	if v.UserName != nil {
+		s.WriteString(schemas.SSHPublicKey_UserName, *v.UserName)
+	}
+}
+func (v *SSHPublicKey) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SSHPublicKey, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SSHPublicKey_Fingerprint:
+			v.Fingerprint = new(string)
+			return d.ReadString(schemas.SSHPublicKey_Fingerprint, v.Fingerprint)
+		case schemas.SSHPublicKey_SSHPublicKeyBody:
+			v.SSHPublicKeyBody = new(string)
+			return d.ReadString(schemas.SSHPublicKey_SSHPublicKeyBody, v.SSHPublicKeyBody)
+		case schemas.SSHPublicKey_SSHPublicKeyId:
+			v.SSHPublicKeyId = new(string)
+			return d.ReadString(schemas.SSHPublicKey_SSHPublicKeyId, v.SSHPublicKeyId)
+		case schemas.SSHPublicKey_Status:
+			var ev string
+			if err := d.ReadString(schemas.SSHPublicKey_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = StatusType(ev)
+			return nil
+		case schemas.SSHPublicKey_UploadDate:
+			v.UploadDate = new(time.Time)
+			return d.ReadTime(schemas.SSHPublicKey_UploadDate, v.UploadDate)
+		case schemas.SSHPublicKey_UserName:
+			v.UserName = new(string)
+			return d.ReadString(schemas.SSHPublicKey_UserName, v.UserName)
+		}
+		return nil
+	})
+}
+
 // Contains information about an SSH public key, without the key's body or
 // fingerprint.
 //
@@ -1965,6 +5160,50 @@ type SSHPublicKeyMetadata struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SSHPublicKeyMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SSHPublicKeyMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SSHPublicKeyMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SSHPublicKeyId != nil {
+		s.WriteString(schemas.SSHPublicKeyMetadata_SSHPublicKeyId, *v.SSHPublicKeyId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.SSHPublicKeyMetadata_Status, string(v.Status))
+	}
+	if v.UploadDate != nil {
+		s.WriteTime(schemas.SSHPublicKeyMetadata_UploadDate, *v.UploadDate)
+	}
+	if v.UserName != nil {
+		s.WriteString(schemas.SSHPublicKeyMetadata_UserName, *v.UserName)
+	}
+}
+func (v *SSHPublicKeyMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SSHPublicKeyMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SSHPublicKeyMetadata_SSHPublicKeyId:
+			v.SSHPublicKeyId = new(string)
+			return d.ReadString(schemas.SSHPublicKeyMetadata_SSHPublicKeyId, v.SSHPublicKeyId)
+		case schemas.SSHPublicKeyMetadata_Status:
+			var ev string
+			if err := d.ReadString(schemas.SSHPublicKeyMetadata_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = StatusType(ev)
+			return nil
+		case schemas.SSHPublicKeyMetadata_UploadDate:
+			v.UploadDate = new(time.Time)
+			return d.ReadTime(schemas.SSHPublicKeyMetadata_UploadDate, v.UploadDate)
+		case schemas.SSHPublicKeyMetadata_UserName:
+			v.UserName = new(string)
+			return d.ReadString(schemas.SSHPublicKeyMetadata_UserName, v.UserName)
+		}
+		return nil
+	})
+}
+
 // Contains a reference to a Statement element in a policy document that
 // determines the result of the simulation.
 //
@@ -1986,6 +5225,54 @@ type Statement struct {
 	StartPosition *Position
 
 	noSmithyDocumentSerde
+}
+
+func (v *Statement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Statement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Statement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndPosition != nil {
+		s.WriteStruct(schemas.Statement_EndPosition)
+		v.EndPosition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourcePolicyId != nil {
+		s.WriteString(schemas.Statement_SourcePolicyId, *v.SourcePolicyId)
+	}
+	if v.SourcePolicyType != "" {
+		s.WriteString(schemas.Statement_SourcePolicyType, string(v.SourcePolicyType))
+	}
+	if v.StartPosition != nil {
+		s.WriteStruct(schemas.Statement_StartPosition)
+		v.StartPosition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *Statement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Statement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Statement_EndPosition:
+			v.EndPosition = &Position{}
+			return v.EndPosition.Deserialize(d)
+		case schemas.Statement_SourcePolicyId:
+			v.SourcePolicyId = new(string)
+			return d.ReadString(schemas.Statement_SourcePolicyId, v.SourcePolicyId)
+		case schemas.Statement_SourcePolicyType:
+			var ev string
+			if err := d.ReadString(schemas.Statement_SourcePolicyType, &ev); err != nil {
+				return err
+			}
+			v.SourcePolicyType = PolicySourceType(ev)
+			return nil
+		case schemas.Statement_StartPosition:
+			v.StartPosition = &Position{}
+			return v.StartPosition.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // A structure that represents user-provided metadata that can be associated with
@@ -2010,6 +5297,80 @@ type Tag struct {
 	Value *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Tag) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Tag)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Tag) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.Tag_Key, *v.Key)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.Tag_Value, *v.Value)
+	}
+}
+func (v *Tag) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Tag, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Tag_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.Tag_Key, v.Key)
+		case schemas.Tag_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.Tag_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// Represents a tag that is applied to roles that are created from a role
+// template. The key and value can include @{parameter} placeholders that are
+// replaced with template parameter values when the role is created.
+type TagTemplate struct {
+
+	// The key name of the tag.
+	//
+	// This member is required.
+	Key *string
+
+	// The value associated with the tag key.
+	//
+	// This member is required.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TagTemplate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TagTemplate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TagTemplate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.TagTemplate_Key, *v.Key)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.TagTemplate_Value, *v.Value)
+	}
+}
+func (v *TagTemplate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TagTemplate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TagTemplate_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.TagTemplate_Key, v.Key)
+		case schemas.TagTemplate_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.TagTemplate_Value, v.Value)
+		}
+		return nil
+	})
 }
 
 // Contains details about the most recent attempt to access an action within the
@@ -2055,6 +5416,46 @@ type TrackedActionLastAccessed struct {
 	LastAccessedTime *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *TrackedActionLastAccessed) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrackedActionLastAccessed)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrackedActionLastAccessed) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActionName != nil {
+		s.WriteString(schemas.TrackedActionLastAccessed_ActionName, *v.ActionName)
+	}
+	if v.LastAccessedEntity != nil {
+		s.WriteString(schemas.TrackedActionLastAccessed_LastAccessedEntity, *v.LastAccessedEntity)
+	}
+	if v.LastAccessedRegion != nil {
+		s.WriteString(schemas.TrackedActionLastAccessed_LastAccessedRegion, *v.LastAccessedRegion)
+	}
+	if v.LastAccessedTime != nil {
+		s.WriteTime(schemas.TrackedActionLastAccessed_LastAccessedTime, *v.LastAccessedTime)
+	}
+}
+func (v *TrackedActionLastAccessed) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrackedActionLastAccessed, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrackedActionLastAccessed_ActionName:
+			v.ActionName = new(string)
+			return d.ReadString(schemas.TrackedActionLastAccessed_ActionName, v.ActionName)
+		case schemas.TrackedActionLastAccessed_LastAccessedEntity:
+			v.LastAccessedEntity = new(string)
+			return d.ReadString(schemas.TrackedActionLastAccessed_LastAccessedEntity, v.LastAccessedEntity)
+		case schemas.TrackedActionLastAccessed_LastAccessedRegion:
+			v.LastAccessedRegion = new(string)
+			return d.ReadString(schemas.TrackedActionLastAccessed_LastAccessedRegion, v.LastAccessedRegion)
+		case schemas.TrackedActionLastAccessed_LastAccessedTime:
+			v.LastAccessedTime = new(time.Time)
+			return d.ReadTime(schemas.TrackedActionLastAccessed_LastAccessedTime, v.LastAccessedTime)
+		}
+		return nil
+	})
 }
 
 // Contains information about an IAM user entity.
@@ -2148,6 +5549,71 @@ type User struct {
 	noSmithyDocumentSerde
 }
 
+func (v *User) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.User)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *User) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.User_Arn, *v.Arn)
+	}
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.User_CreateDate, *v.CreateDate)
+	}
+	if v.PasswordLastUsed != nil {
+		s.WriteTime(schemas.User_PasswordLastUsed, *v.PasswordLastUsed)
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.User_Path, *v.Path)
+	}
+	if v.PermissionsBoundary != nil {
+		s.WriteStruct(schemas.User_PermissionsBoundary)
+		v.PermissionsBoundary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializetagListType(s, schemas.User_Tags, v.Tags)
+	}
+	if v.UserId != nil {
+		s.WriteString(schemas.User_UserId, *v.UserId)
+	}
+	if v.UserName != nil {
+		s.WriteString(schemas.User_UserName, *v.UserName)
+	}
+}
+func (v *User) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.User, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.User_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.User_Arn, v.Arn)
+		case schemas.User_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.User_CreateDate, v.CreateDate)
+		case schemas.User_PasswordLastUsed:
+			v.PasswordLastUsed = new(time.Time)
+			return d.ReadTime(schemas.User_PasswordLastUsed, v.PasswordLastUsed)
+		case schemas.User_Path:
+			v.Path = new(string)
+			return d.ReadString(schemas.User_Path, v.Path)
+		case schemas.User_PermissionsBoundary:
+			v.PermissionsBoundary = &AttachedPermissionsBoundary{}
+			return v.PermissionsBoundary.Deserialize(d)
+		case schemas.User_Tags:
+			return deserializetagListType(d, schemas.User_Tags, &v.Tags)
+		case schemas.User_UserId:
+			v.UserId = new(string)
+			return d.ReadString(schemas.User_UserId, v.UserId)
+		case schemas.User_UserName:
+			v.UserName = new(string)
+			return d.ReadString(schemas.User_UserName, v.UserName)
+		}
+		return nil
+	})
+}
+
 // Contains information about an IAM user, including all the user's policies and
 // all the IAM groups the user is in.
 //
@@ -2210,6 +5676,80 @@ type UserDetail struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UserDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UserDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UserDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.UserDetail_Arn, *v.Arn)
+	}
+	if v.AttachedManagedPolicies != nil {
+		serializeattachedPoliciesListType(s, schemas.UserDetail_AttachedManagedPolicies, v.AttachedManagedPolicies)
+	}
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.UserDetail_CreateDate, *v.CreateDate)
+	}
+	if v.GroupList != nil {
+		serializegroupNameListType(s, schemas.UserDetail_GroupList, v.GroupList)
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.UserDetail_Path, *v.Path)
+	}
+	if v.PermissionsBoundary != nil {
+		s.WriteStruct(schemas.UserDetail_PermissionsBoundary)
+		v.PermissionsBoundary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializetagListType(s, schemas.UserDetail_Tags, v.Tags)
+	}
+	if v.UserId != nil {
+		s.WriteString(schemas.UserDetail_UserId, *v.UserId)
+	}
+	if v.UserName != nil {
+		s.WriteString(schemas.UserDetail_UserName, *v.UserName)
+	}
+	if v.UserPolicyList != nil {
+		serializepolicyDetailListType(s, schemas.UserDetail_UserPolicyList, v.UserPolicyList)
+	}
+}
+func (v *UserDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UserDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UserDetail_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.UserDetail_Arn, v.Arn)
+		case schemas.UserDetail_AttachedManagedPolicies:
+			return deserializeattachedPoliciesListType(d, schemas.UserDetail_AttachedManagedPolicies, &v.AttachedManagedPolicies)
+		case schemas.UserDetail_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.UserDetail_CreateDate, v.CreateDate)
+		case schemas.UserDetail_GroupList:
+			return deserializegroupNameListType(d, schemas.UserDetail_GroupList, &v.GroupList)
+		case schemas.UserDetail_Path:
+			v.Path = new(string)
+			return d.ReadString(schemas.UserDetail_Path, v.Path)
+		case schemas.UserDetail_PermissionsBoundary:
+			v.PermissionsBoundary = &AttachedPermissionsBoundary{}
+			return v.PermissionsBoundary.Deserialize(d)
+		case schemas.UserDetail_Tags:
+			return deserializetagListType(d, schemas.UserDetail_Tags, &v.Tags)
+		case schemas.UserDetail_UserId:
+			v.UserId = new(string)
+			return d.ReadString(schemas.UserDetail_UserId, v.UserId)
+		case schemas.UserDetail_UserName:
+			v.UserName = new(string)
+			return d.ReadString(schemas.UserDetail_UserName, v.UserName)
+		case schemas.UserDetail_UserPolicyList:
+			return deserializepolicyDetailListType(d, schemas.UserDetail_UserPolicyList, &v.UserPolicyList)
+		}
+		return nil
+	})
+}
+
 // Contains information about a virtual MFA device.
 type VirtualMFADevice struct {
 
@@ -2246,4 +5786,939 @@ type VirtualMFADevice struct {
 	noSmithyDocumentSerde
 }
 
+func (v *VirtualMFADevice) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VirtualMFADevice)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VirtualMFADevice) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Base32StringSeed != nil {
+		s.WriteBlob(schemas.VirtualMFADevice_Base32StringSeed, v.Base32StringSeed)
+	}
+	if v.EnableDate != nil {
+		s.WriteTime(schemas.VirtualMFADevice_EnableDate, *v.EnableDate)
+	}
+	if v.QRCodePNG != nil {
+		s.WriteBlob(schemas.VirtualMFADevice_QRCodePNG, v.QRCodePNG)
+	}
+	if v.SerialNumber != nil {
+		s.WriteString(schemas.VirtualMFADevice_SerialNumber, *v.SerialNumber)
+	}
+	if v.Tags != nil {
+		serializetagListType(s, schemas.VirtualMFADevice_Tags, v.Tags)
+	}
+	if v.User != nil {
+		s.WriteStruct(schemas.VirtualMFADevice_User)
+		v.User.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *VirtualMFADevice) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VirtualMFADevice, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VirtualMFADevice_Base32StringSeed:
+			return d.ReadBlob(schemas.VirtualMFADevice_Base32StringSeed, &v.Base32StringSeed)
+		case schemas.VirtualMFADevice_EnableDate:
+			v.EnableDate = new(time.Time)
+			return d.ReadTime(schemas.VirtualMFADevice_EnableDate, v.EnableDate)
+		case schemas.VirtualMFADevice_QRCodePNG:
+			return d.ReadBlob(schemas.VirtualMFADevice_QRCodePNG, &v.QRCodePNG)
+		case schemas.VirtualMFADevice_SerialNumber:
+			v.SerialNumber = new(string)
+			return d.ReadString(schemas.VirtualMFADevice_SerialNumber, v.SerialNumber)
+		case schemas.VirtualMFADevice_Tags:
+			return deserializetagListType(d, schemas.VirtualMFADevice_Tags, &v.Tags)
+		case schemas.VirtualMFADevice_User:
+			v.User = &User{}
+			return v.User.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Contains the read-only form of one JWT outbound signer, as reported in the Jwt
+// member of a [WorkloadIdentityOutboundSigners]object.
+//
+// IAM creates these keys with the provider and rotates them on its own schedule,
+// so you attach nothing here. What you read back is which algorithm each key signs
+// under, and since when.
+//
+// This data type carries no status and no retirement times, unlike the X.509
+// signer detail, because these keys are never disabled, deleted or scheduled to
+// stop. Every key reported is signing.
+//
+// [WorkloadIdentityOutboundSigners]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityOutboundSigners.html
+type WorkloadIdentityJwtOutboundSignerDetail struct {
+
+	// The key's own configuration.
+	Configuration *WorkloadIdentityJwtSignerConfiguration
+
+	// The JSON Web Signature (JWS) algorithm, alg , that the key signs under. It
+	// matches both the alg header of the credentials this key issues and the alg of
+	// its JWKS entry.
+	SigningAlgorithm *string
+
+	// The date and time, in ISO 8601 date-time format, when the provider was created.
+	// These keys sign from the moment the provider exists, with no propagation wait.
+	StartSigningTime *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityJwtOutboundSignerDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityJwtOutboundSignerDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityJwtOutboundSignerDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Configuration != nil {
+		s.WriteStruct(schemas.WorkloadIdentityJwtOutboundSignerDetail_Configuration)
+		v.Configuration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SigningAlgorithm != nil {
+		s.WriteString(schemas.WorkloadIdentityJwtOutboundSignerDetail_SigningAlgorithm, *v.SigningAlgorithm)
+	}
+	if v.StartSigningTime != nil {
+		s.WriteTime(schemas.WorkloadIdentityJwtOutboundSignerDetail_StartSigningTime, *v.StartSigningTime)
+	}
+}
+func (v *WorkloadIdentityJwtOutboundSignerDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityJwtOutboundSignerDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityJwtOutboundSignerDetail_Configuration:
+			v.Configuration = &WorkloadIdentityJwtSignerConfiguration{}
+			return v.Configuration.Deserialize(d)
+		case schemas.WorkloadIdentityJwtOutboundSignerDetail_SigningAlgorithm:
+			v.SigningAlgorithm = new(string)
+			return d.ReadString(schemas.WorkloadIdentityJwtOutboundSignerDetail_SigningAlgorithm, v.SigningAlgorithm)
+		case schemas.WorkloadIdentityJwtOutboundSignerDetail_StartSigningTime:
+			v.StartSigningTime = new(time.Time)
+			return d.ReadTime(schemas.WorkloadIdentityJwtOutboundSignerDetail_StartSigningTime, v.StartSigningTime)
+		}
+		return nil
+	})
+}
+
+// Contains the configuration of an IAM-managed JWT signing key.
+type WorkloadIdentityJwtSignerConfiguration struct {
+
+	// The key's algorithm, for example ECC_NIST_P384 .
+	//
+	// This member is required.
+	KeyAlgorithm *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityJwtSignerConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityJwtSignerConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityJwtSignerConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KeyAlgorithm != nil {
+		s.WriteString(schemas.WorkloadIdentityJwtSignerConfiguration_KeyAlgorithm, *v.KeyAlgorithm)
+	}
+}
+func (v *WorkloadIdentityJwtSignerConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityJwtSignerConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityJwtSignerConfiguration_KeyAlgorithm:
+			v.KeyAlgorithm = new(string)
+			return d.ReadString(schemas.WorkloadIdentityJwtSignerConfiguration_KeyAlgorithm, v.KeyAlgorithm)
+		}
+		return nil
+	})
+}
+
+// Contains the certificate authority of an X.509 outbound signer, as you specify
+// it on the [CreateWorkloadIdentityProviderOutboundSigner], [UpdateWorkloadIdentityProviderOutboundSigner] and [DeleteWorkloadIdentityProviderOutboundSigner] operations.
+//
+// This data type is a union, and X509 is its only member. There is no JWT member,
+// because IAM manages JWT signing keys itself.
+//
+// The following types satisfy this interface:
+//
+//	WorkloadIdentityOutboundSignerConfigurationMemberX509
+//
+// [CreateWorkloadIdentityProviderOutboundSigner]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html
+// [UpdateWorkloadIdentityProviderOutboundSigner]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateWorkloadIdentityProviderOutboundSigner.html
+// [DeleteWorkloadIdentityProviderOutboundSigner]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderOutboundSigner.html
+type WorkloadIdentityOutboundSignerConfiguration interface {
+	isWorkloadIdentityOutboundSignerConfiguration()
+}
+
+// The Amazon Web Services Private CA certificate authority of the X.509 signer.
+type WorkloadIdentityOutboundSignerConfigurationMemberX509 struct {
+	Value WorkloadIdentityPrivateCa
+
+	noSmithyDocumentSerde
+}
+
+func (*WorkloadIdentityOutboundSignerConfigurationMemberX509) isWorkloadIdentityOutboundSignerConfiguration() {
+}
+func (v *WorkloadIdentityOutboundSignerConfigurationMemberX509) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityOutboundSignerConfiguration_X509)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *WorkloadIdentityOutboundSignerConfigurationMemberX509) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Contains the authority of a listed outbound signer.
+//
+// This data type is a union: only one member is set, and SignerType on the
+// enclosing [WorkloadIdentityOutboundSignerSummary]says which one.
+//
+// The following types satisfy this interface:
+//
+//	WorkloadIdentityOutboundSignerDetailConfigurationMemberJwt
+//	WorkloadIdentityOutboundSignerDetailConfigurationMemberX509
+//
+// [WorkloadIdentityOutboundSignerSummary]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityOutboundSignerSummary.html
+type WorkloadIdentityOutboundSignerDetailConfiguration interface {
+	isWorkloadIdentityOutboundSignerDetailConfiguration()
+}
+
+// The IAM-managed signing key of the signer. Set when SignerType is JWT .
+type WorkloadIdentityOutboundSignerDetailConfigurationMemberJwt struct {
+	Value WorkloadIdentityJwtSignerConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*WorkloadIdentityOutboundSignerDetailConfigurationMemberJwt) isWorkloadIdentityOutboundSignerDetailConfiguration() {
+}
+func (v *WorkloadIdentityOutboundSignerDetailConfigurationMemberJwt) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityOutboundSignerDetailConfiguration_Jwt)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *WorkloadIdentityOutboundSignerDetailConfigurationMemberJwt) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The Amazon Web Services Private CA certificate authority of the signer. Set
+// when SignerType is X509 .
+type WorkloadIdentityOutboundSignerDetailConfigurationMemberX509 struct {
+	Value WorkloadIdentityPrivateCa
+
+	noSmithyDocumentSerde
+}
+
+func (*WorkloadIdentityOutboundSignerDetailConfigurationMemberX509) isWorkloadIdentityOutboundSignerDetailConfiguration() {
+}
+func (v *WorkloadIdentityOutboundSignerDetailConfigurationMemberX509) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityOutboundSignerDetailConfiguration_X509)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *WorkloadIdentityOutboundSignerDetailConfigurationMemberX509) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Contains a workload identity provider's outbound signing material. An outbound
+// signer is the signing authority a provider uses to issue credentials of one
+// format.
+//
+// This data type is used as a response element in the [CreateWorkloadIdentityProvider] and [GetWorkloadIdentityProvider] operations. None of
+// the outbound signer operations returns it.
+//
+// The two format members are named X509 and Jwt , after the credential the signers
+// under them issue, and they are spelled the way the SignerType enumeration
+// spells them. A format with no signer reports an empty list, a format in the
+// middle of a rotation reports both entries, and retired entries are omitted.
+// There is one OidcIssuerUri and one BundleEndpointUrl per provider, covering
+// every signer reported here.
+//
+// [GetWorkloadIdentityProvider]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html
+// [CreateWorkloadIdentityProvider]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProvider.html
+type WorkloadIdentityOutboundSigners struct {
+
+	// The SPIFFE trust bundle endpoint for the provider's trust domain.
+	BundleEndpointUrl *string
+
+	// The provider's JSON Web Token (JWT) outbound signers, one for each supported
+	// signing algorithm, created with the provider.
+	Jwt []WorkloadIdentityJwtOutboundSignerDetail
+
+	// The issuer URI of the provider. It matches the iss claim of the JWT SPIFFE
+	// Verifiable Identity Document (SVID) credentials that the provider issues, and it
+	// is the OpenID Connect (OIDC) discovery root for the provider's JSON Web Key Set
+	// (JWKS).
+	OidcIssuerUri *string
+
+	// The provider's X.509 outbound signers. The list is empty until a certificate
+	// authority is attached.
+	X509 []WorkloadIdentityX509OutboundSignerDetail
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityOutboundSigners) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityOutboundSigners)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityOutboundSigners) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BundleEndpointUrl != nil {
+		s.WriteString(schemas.WorkloadIdentityOutboundSigners_BundleEndpointUrl, *v.BundleEndpointUrl)
+	}
+	if v.Jwt != nil {
+		serializeworkloadIdentityJwtOutboundSignerListType(s, schemas.WorkloadIdentityOutboundSigners_Jwt, v.Jwt)
+	}
+	if v.OidcIssuerUri != nil {
+		s.WriteString(schemas.WorkloadIdentityOutboundSigners_OidcIssuerUri, *v.OidcIssuerUri)
+	}
+	if v.X509 != nil {
+		serializeworkloadIdentityX509OutboundSignerListType(s, schemas.WorkloadIdentityOutboundSigners_X509, v.X509)
+	}
+}
+func (v *WorkloadIdentityOutboundSigners) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityOutboundSigners, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityOutboundSigners_BundleEndpointUrl:
+			v.BundleEndpointUrl = new(string)
+			return d.ReadString(schemas.WorkloadIdentityOutboundSigners_BundleEndpointUrl, v.BundleEndpointUrl)
+		case schemas.WorkloadIdentityOutboundSigners_Jwt:
+			return deserializeworkloadIdentityJwtOutboundSignerListType(d, schemas.WorkloadIdentityOutboundSigners_Jwt, &v.Jwt)
+		case schemas.WorkloadIdentityOutboundSigners_OidcIssuerUri:
+			v.OidcIssuerUri = new(string)
+			return d.ReadString(schemas.WorkloadIdentityOutboundSigners_OidcIssuerUri, v.OidcIssuerUri)
+		case schemas.WorkloadIdentityOutboundSigners_X509:
+			return deserializeworkloadIdentityX509OutboundSignerListType(d, schemas.WorkloadIdentityOutboundSigners_X509, &v.X509)
+		}
+		return nil
+	})
+}
+
+// Contains information about one outbound signer of a workload identity provider.
+//
+// This data type is used as a response element in the [ListWorkloadIdentityProviderOutboundSigners] operation. It is the flat
+// form of what [WorkloadIdentityOutboundSigners]reports per credential format, so SignerType tells you an entry's
+// format and which member of Configuration is set.
+//
+// [ListWorkloadIdentityProviderOutboundSigners]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviderOutboundSigners.html
+// [WorkloadIdentityOutboundSigners]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityOutboundSigners.html
+type WorkloadIdentityOutboundSignerSummary struct {
+
+	// The credential format of the signer. It is also the value you pass to [DisableWorkloadIdentityProviderOutboundSigner] or [EnableWorkloadIdentityProviderOutboundSigner] to
+	// act on the signers of that format.
+	//
+	// [EnableWorkloadIdentityProviderOutboundSigner]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableWorkloadIdentityProviderOutboundSigner.html
+	// [DisableWorkloadIdentityProviderOutboundSigner]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html
+	//
+	// This member is required.
+	SignerType WorkloadIdentityOutboundSignerTypeType
+
+	// The date and time, in ISO 8601 date-time format, when the signer starts or
+	// started signing. For JWT signers, this is when the provider was created.
+	//
+	// This member is required.
+	StartSigningTime *time.Time
+
+	// The signer's authority. The X509 member is set for X.509 signers and the Jwt
+	// member for JWT signers.
+	Configuration WorkloadIdentityOutboundSignerDetailConfiguration
+
+	// The date and time, in ISO 8601 date-time format, when the signer's trust
+	// material stops being published. Absent while the trust material remains
+	// published. Returned for X.509 signers only.
+	DiscoveryExpirationTime *time.Time
+
+	// The date and time, in ISO 8601 date-time format, when the signer stops or
+	// stopped signing. Absent while there is no end to the signing window. Returned
+	// for X.509 signers only.
+	EndSigningTime *time.Time
+
+	// The JSON Web Signature (JWS) algorithm, alg , that the signer uses. Returned for
+	// JWT signers only.
+	SigningAlgorithm *string
+
+	// The signer's status. IAM calculates it from the signer's times rather than
+	// storing it. The start time counts as inside the signing window and the end time
+	// as outside it. Returned for X.509 signers only.
+	//
+	//   - IN_TRANSITION – Attached, but StartSigningTime has not arrived. IAM
+	//   publishes the signer's trust material so that verifiers can obtain it before the
+	//   signer starts signing.
+	//
+	//   - ACTIVE – Signing new credentials. This is the only status that issues
+	//   credentials.
+	//
+	//   - VALIDATING – No longer signing, but IAM still publishes the signer's trust
+	//   material, so credentials it issued still verify.
+	//
+	//   - INACTIVE – Retired. The signer neither signs nor verifies.
+	Status WorkloadIdentityOutboundSignerStatusType
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityOutboundSignerSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityOutboundSignerSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityOutboundSignerSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Configuration != nil {
+		serializeWorkloadIdentityOutboundSignerDetailConfiguration(s, schemas.WorkloadIdentityOutboundSignerSummary_Configuration, v.Configuration)
+	}
+	if v.DiscoveryExpirationTime != nil {
+		s.WriteTime(schemas.WorkloadIdentityOutboundSignerSummary_DiscoveryExpirationTime, *v.DiscoveryExpirationTime)
+	}
+	if v.EndSigningTime != nil {
+		s.WriteTime(schemas.WorkloadIdentityOutboundSignerSummary_EndSigningTime, *v.EndSigningTime)
+	}
+	if v.SignerType != "" {
+		s.WriteString(schemas.WorkloadIdentityOutboundSignerSummary_SignerType, string(v.SignerType))
+	}
+	if v.SigningAlgorithm != nil {
+		s.WriteString(schemas.WorkloadIdentityOutboundSignerSummary_SigningAlgorithm, *v.SigningAlgorithm)
+	}
+	if v.StartSigningTime != nil {
+		s.WriteTime(schemas.WorkloadIdentityOutboundSignerSummary_StartSigningTime, *v.StartSigningTime)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.WorkloadIdentityOutboundSignerSummary_Status, string(v.Status))
+	}
+}
+func (v *WorkloadIdentityOutboundSignerSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityOutboundSignerSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityOutboundSignerSummary_Configuration:
+			return deserializeWorkloadIdentityOutboundSignerDetailConfiguration(d, schemas.WorkloadIdentityOutboundSignerSummary_Configuration, &v.Configuration)
+		case schemas.WorkloadIdentityOutboundSignerSummary_DiscoveryExpirationTime:
+			v.DiscoveryExpirationTime = new(time.Time)
+			return d.ReadTime(schemas.WorkloadIdentityOutboundSignerSummary_DiscoveryExpirationTime, v.DiscoveryExpirationTime)
+		case schemas.WorkloadIdentityOutboundSignerSummary_EndSigningTime:
+			v.EndSigningTime = new(time.Time)
+			return d.ReadTime(schemas.WorkloadIdentityOutboundSignerSummary_EndSigningTime, v.EndSigningTime)
+		case schemas.WorkloadIdentityOutboundSignerSummary_SignerType:
+			var ev string
+			if err := d.ReadString(schemas.WorkloadIdentityOutboundSignerSummary_SignerType, &ev); err != nil {
+				return err
+			}
+			v.SignerType = WorkloadIdentityOutboundSignerTypeType(ev)
+			return nil
+		case schemas.WorkloadIdentityOutboundSignerSummary_SigningAlgorithm:
+			v.SigningAlgorithm = new(string)
+			return d.ReadString(schemas.WorkloadIdentityOutboundSignerSummary_SigningAlgorithm, v.SigningAlgorithm)
+		case schemas.WorkloadIdentityOutboundSignerSummary_StartSigningTime:
+			v.StartSigningTime = new(time.Time)
+			return d.ReadTime(schemas.WorkloadIdentityOutboundSignerSummary_StartSigningTime, v.StartSigningTime)
+		case schemas.WorkloadIdentityOutboundSignerSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.WorkloadIdentityOutboundSignerSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = WorkloadIdentityOutboundSignerStatusType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Contains an Amazon Web Services Private CA certificate authority, identified by
+// its ID and its owning account.
+type WorkloadIdentityPrivateCa struct {
+
+	// The account that owns the certificate authority. You must specify it even when
+	// the certificate authority is in your own account.
+	//
+	// This member is required.
+	AccountId *string
+
+	// The certificate authority's ID, which is the last segment of its Amazon
+	// Resource Name (ARN), for example a1b2c3d4-5678-90ab-cdef-EXAMPLE11111 . IAM
+	// looks the certificate authority up in the Amazon Web Services Region of the IAM
+	// endpoint you call.
+	//
+	// This member is required.
+	CertificateAuthorityId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityPrivateCa) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityPrivateCa)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityPrivateCa) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.WorkloadIdentityPrivateCa_AccountId, *v.AccountId)
+	}
+	if v.CertificateAuthorityId != nil {
+		s.WriteString(schemas.WorkloadIdentityPrivateCa_CertificateAuthorityId, *v.CertificateAuthorityId)
+	}
+}
+func (v *WorkloadIdentityPrivateCa) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityPrivateCa, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityPrivateCa_AccountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.WorkloadIdentityPrivateCa_AccountId, v.AccountId)
+		case schemas.WorkloadIdentityPrivateCa_CertificateAuthorityId:
+			v.CertificateAuthorityId = new(string)
+			return d.ReadString(schemas.WorkloadIdentityPrivateCa_CertificateAuthorityId, v.CertificateAuthorityId)
+		}
+		return nil
+	})
+}
+
+// Contains information about one workload identity provider. This data type is
+// used as a response element in the [ListWorkloadIdentityProviders]operation.
+//
+// The entry is trimmed for enumeration, so a principal that is granted the list
+// operation does not thereby read every provider's full configuration. To read a
+// provider whole, call [GetWorkloadIdentityProvider].
+//
+// [GetWorkloadIdentityProvider]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html
+// [ListWorkloadIdentityProviders]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviders.html
+type WorkloadIdentityProviderListEntry struct {
+
+	// The Amazon Resource Name (ARN) specifying the provider. For more information
+	// about ARNs, see [Amazon Resource Names (ARNs)]in the Amazon Web Services General Reference.
+	//
+	// [Amazon Resource Names (ARNs)]: https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html
+	//
+	// This member is required.
+	Arn *string
+
+	// The date and time, in ISO 8601 date-time format, when the provider was created.
+	//
+	// This member is required.
+	CreateDate *time.Time
+
+	// The unique identifier of the provider, which does not change for the life of
+	// the provider. IAM prefixes it with AWPA for an account-scoped provider and AWPO
+	// for an organization-scoped provider.
+	//
+	// This member is required.
+	ProviderId *string
+
+	// The friendly name that identifies the provider.
+	//
+	// This member is required.
+	ProviderName *string
+
+	// The scope the provider was created at.
+	//
+	// This member is required.
+	ResourceScope WorkloadIdentityProviderScopeType
+
+	// The naming scheme of the identifiers minted under the provider. SPIFFE roots
+	// every identifier at the provider's domain, and NONE renders the path alone.
+	//
+	// This member is required.
+	Scheme WorkloadIdentityProviderSchemeType
+
+	// The description of the provider. Present only when the provider carries one.
+	Description *string
+
+	// The rendered naming root of the provider. Present only when a domain is claimed.
+	WorkloadIdentityDomain *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityProviderListEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityProviderListEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityProviderListEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.WorkloadIdentityProviderListEntry_Arn, *v.Arn)
+	}
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.WorkloadIdentityProviderListEntry_CreateDate, *v.CreateDate)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.WorkloadIdentityProviderListEntry_Description, *v.Description)
+	}
+	if v.ProviderId != nil {
+		s.WriteString(schemas.WorkloadIdentityProviderListEntry_ProviderId, *v.ProviderId)
+	}
+	if v.ProviderName != nil {
+		s.WriteString(schemas.WorkloadIdentityProviderListEntry_ProviderName, *v.ProviderName)
+	}
+	if v.ResourceScope != "" {
+		s.WriteString(schemas.WorkloadIdentityProviderListEntry_ResourceScope, string(v.ResourceScope))
+	}
+	if v.Scheme != "" {
+		s.WriteString(schemas.WorkloadIdentityProviderListEntry_Scheme, string(v.Scheme))
+	}
+	if v.WorkloadIdentityDomain != nil {
+		s.WriteString(schemas.WorkloadIdentityProviderListEntry_WorkloadIdentityDomain, *v.WorkloadIdentityDomain)
+	}
+}
+func (v *WorkloadIdentityProviderListEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityProviderListEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityProviderListEntry_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.WorkloadIdentityProviderListEntry_Arn, v.Arn)
+		case schemas.WorkloadIdentityProviderListEntry_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.WorkloadIdentityProviderListEntry_CreateDate, v.CreateDate)
+		case schemas.WorkloadIdentityProviderListEntry_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.WorkloadIdentityProviderListEntry_Description, v.Description)
+		case schemas.WorkloadIdentityProviderListEntry_ProviderId:
+			v.ProviderId = new(string)
+			return d.ReadString(schemas.WorkloadIdentityProviderListEntry_ProviderId, v.ProviderId)
+		case schemas.WorkloadIdentityProviderListEntry_ProviderName:
+			v.ProviderName = new(string)
+			return d.ReadString(schemas.WorkloadIdentityProviderListEntry_ProviderName, v.ProviderName)
+		case schemas.WorkloadIdentityProviderListEntry_ResourceScope:
+			var ev string
+			if err := d.ReadString(schemas.WorkloadIdentityProviderListEntry_ResourceScope, &ev); err != nil {
+				return err
+			}
+			v.ResourceScope = WorkloadIdentityProviderScopeType(ev)
+			return nil
+		case schemas.WorkloadIdentityProviderListEntry_Scheme:
+			var ev string
+			if err := d.ReadString(schemas.WorkloadIdentityProviderListEntry_Scheme, &ev); err != nil {
+				return err
+			}
+			v.Scheme = WorkloadIdentityProviderSchemeType(ev)
+			return nil
+		case schemas.WorkloadIdentityProviderListEntry_WorkloadIdentityDomain:
+			v.WorkloadIdentityDomain = new(string)
+			return d.ReadString(schemas.WorkloadIdentityProviderListEntry_WorkloadIdentityDomain, v.WorkloadIdentityDomain)
+		}
+		return nil
+	})
+}
+
+// Contains one entry of the ReplacementValues map of a [WorkloadIdentityTemplateDefinitionType] object.
+//
+// [WorkloadIdentityTemplateDefinitionType]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplateDefinitionType.html
+type WorkloadIdentityReplacementValueEntry struct {
+
+	// The values this entry supplies to the template definition.
+	//
+	// The value is a list rather than a single string because a policy condition
+	// routinely takes several values.
+	//
+	// This member is required.
+	Values []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityReplacementValueEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityReplacementValueEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityReplacementValueEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Values != nil {
+		serializeworkloadIdentityReplacementValueListType(s, schemas.WorkloadIdentityReplacementValueEntry_Values, v.Values)
+	}
+}
+func (v *WorkloadIdentityReplacementValueEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityReplacementValueEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityReplacementValueEntry_Values:
+			return deserializeworkloadIdentityReplacementValueListType(d, schemas.WorkloadIdentityReplacementValueEntry_Values, &v.Values)
+		}
+		return nil
+	})
+}
+
+// Names a service-owned template definition and carries only the values that
+// definition leaves open.
+//
+// This data type is used as a request parameter in the [CreateWorkloadIdentityTemplate] operation, where
+// supplying it selects the template definition mode. In that mode the service
+// renders PathPattern and AttestationPolicy from the definition, so you author
+// neither.
+//
+// There is no Tags member here. Tags are the request's top-level Tags parameter
+// in both modes, as on every other create operation, so a definition carries only
+// the values it leaves open and ReplacementValues is never a channel for tags.
+//
+// [CreateWorkloadIdentityTemplate]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityTemplate.html
+type WorkloadIdentityTemplateDefinitionType struct {
+
+	// The Amazon Resource Name (ARN) of the service-owned template definition to
+	// render from.
+	//
+	// This member is required.
+	TemplateDefinitionArn *string
+
+	// The values the definition leaves open, keyed by the name the definition gives
+	// each one.
+	ReplacementValues map[string]WorkloadIdentityReplacementValueEntry
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityTemplateDefinitionType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityTemplateDefinitionType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityTemplateDefinitionType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReplacementValues != nil {
+		serializemapStringWorkloadIdentityReplacementValueEntry(s, schemas.WorkloadIdentityTemplateDefinitionType_ReplacementValues, v.ReplacementValues)
+	}
+	if v.TemplateDefinitionArn != nil {
+		s.WriteString(schemas.WorkloadIdentityTemplateDefinitionType_TemplateDefinitionArn, *v.TemplateDefinitionArn)
+	}
+}
+func (v *WorkloadIdentityTemplateDefinitionType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityTemplateDefinitionType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityTemplateDefinitionType_ReplacementValues:
+			return deserializemapStringWorkloadIdentityReplacementValueEntry(d, schemas.WorkloadIdentityTemplateDefinitionType_ReplacementValues, &v.ReplacementValues)
+		case schemas.WorkloadIdentityTemplateDefinitionType_TemplateDefinitionArn:
+			v.TemplateDefinitionArn = new(string)
+			return d.ReadString(schemas.WorkloadIdentityTemplateDefinitionType_TemplateDefinitionArn, v.TemplateDefinitionArn)
+		}
+		return nil
+	})
+}
+
+// Contains information about one workload identity template, as the template
+// appears on a [ListWorkloadIdentityTemplates]page.
+//
+// The summary does not carry the attestation policy or the tags. Both are read
+// through their own operations, [GetWorkloadIdentityTemplateAttestationPolicy]and [ListWorkloadIdentityTemplateTags].
+//
+// [ListWorkloadIdentityTemplates]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityTemplates.html
+// [GetWorkloadIdentityTemplateAttestationPolicy]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityTemplateAttestationPolicy.html
+// [ListWorkloadIdentityTemplateTags]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityTemplateTags.html
+type WorkloadIdentityTemplateSummary struct {
+
+	// The template's own Amazon Resource Name (ARN). For more information about ARNs,
+	// see [Amazon Resource Names (ARNs)]in the Amazon Web Services General Reference.
+	//
+	// [Amazon Resource Names (ARNs)]: https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html
+	//
+	// This member is required.
+	Arn *string
+
+	// The date and time, in ISO 8601 date-time format, when the template was created.
+	//
+	// This member is required.
+	CreateDate *time.Time
+
+	// The name of the template, and the leaf of its own resource ARN.
+	//
+	// This member is required.
+	Name *string
+
+	// The pattern that workload identifiers are rendered from.
+	//
+	// This member is required.
+	PathPattern *string
+
+	// The scope the template is stored at.
+	//
+	// This member is required.
+	ResourceScope WorkloadIdentityResourceScopeType
+
+	// The Amazon Resource Name (ARN) of the provider the template was created under.
+	//
+	// This member is required.
+	WorkloadIdentityProviderArn *string
+
+	// The description of the template.
+	Description *string
+
+	// The namespace the pattern sits under.
+	PathPrefix *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityTemplateSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityTemplateSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityTemplateSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.WorkloadIdentityTemplateSummary_Arn, *v.Arn)
+	}
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.WorkloadIdentityTemplateSummary_CreateDate, *v.CreateDate)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.WorkloadIdentityTemplateSummary_Description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.WorkloadIdentityTemplateSummary_Name, *v.Name)
+	}
+	if v.PathPattern != nil {
+		s.WriteString(schemas.WorkloadIdentityTemplateSummary_PathPattern, *v.PathPattern)
+	}
+	if v.PathPrefix != nil {
+		s.WriteString(schemas.WorkloadIdentityTemplateSummary_PathPrefix, *v.PathPrefix)
+	}
+	if v.ResourceScope != "" {
+		s.WriteString(schemas.WorkloadIdentityTemplateSummary_ResourceScope, string(v.ResourceScope))
+	}
+	if v.WorkloadIdentityProviderArn != nil {
+		s.WriteString(schemas.WorkloadIdentityTemplateSummary_WorkloadIdentityProviderArn, *v.WorkloadIdentityProviderArn)
+	}
+}
+func (v *WorkloadIdentityTemplateSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityTemplateSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityTemplateSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.WorkloadIdentityTemplateSummary_Arn, v.Arn)
+		case schemas.WorkloadIdentityTemplateSummary_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.WorkloadIdentityTemplateSummary_CreateDate, v.CreateDate)
+		case schemas.WorkloadIdentityTemplateSummary_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.WorkloadIdentityTemplateSummary_Description, v.Description)
+		case schemas.WorkloadIdentityTemplateSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.WorkloadIdentityTemplateSummary_Name, v.Name)
+		case schemas.WorkloadIdentityTemplateSummary_PathPattern:
+			v.PathPattern = new(string)
+			return d.ReadString(schemas.WorkloadIdentityTemplateSummary_PathPattern, v.PathPattern)
+		case schemas.WorkloadIdentityTemplateSummary_PathPrefix:
+			v.PathPrefix = new(string)
+			return d.ReadString(schemas.WorkloadIdentityTemplateSummary_PathPrefix, v.PathPrefix)
+		case schemas.WorkloadIdentityTemplateSummary_ResourceScope:
+			var ev string
+			if err := d.ReadString(schemas.WorkloadIdentityTemplateSummary_ResourceScope, &ev); err != nil {
+				return err
+			}
+			v.ResourceScope = WorkloadIdentityResourceScopeType(ev)
+			return nil
+		case schemas.WorkloadIdentityTemplateSummary_WorkloadIdentityProviderArn:
+			v.WorkloadIdentityProviderArn = new(string)
+			return d.ReadString(schemas.WorkloadIdentityTemplateSummary_WorkloadIdentityProviderArn, v.WorkloadIdentityProviderArn)
+		}
+		return nil
+	})
+}
+
+// Contains the read-only form of one X.509 outbound signer, as reported in the
+// X509 member of a [WorkloadIdentityOutboundSigners] object.
+//
+// The times and the status say the same thing two ways. The times are
+// authoritative, so you can always reconstruct the state by comparing them to the
+// current time. Status is IAM's own reading of those times, so the common
+// question of whether a signer is signing does not require the arithmetic.
+//
+// [WorkloadIdentityOutboundSigners]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityOutboundSigners.html
+type WorkloadIdentityX509OutboundSignerDetail struct {
+
+	// The certificate authority that you attached, read back.
+	Configuration *WorkloadIdentityPrivateCa
+
+	// The date and time, in ISO 8601 date-time format, when the signer's trust
+	// material stops being published. Absent while the trust material stays published.
+	// Once set, it is later than EndSigningTime , because the trust material outlives
+	// the signing window so that credentials the signer already issued keep verifying
+	// until they expire.
+	DiscoveryExpirationTime *time.Time
+
+	// The date and time, in ISO 8601 date-time format, when the signer stops or
+	// stopped signing. Absent while the signer has no scheduled end, which is the
+	// steady state. It is set once a rotation, a disable or a delete takes the signer
+	// out of service.
+	EndSigningTime *time.Time
+
+	// The date and time, in ISO 8601 date-time format, when the signer begins or
+	// began signing.
+	StartSigningTime *time.Time
+
+	// The signer's status, which IAM derives from the signer's times rather than
+	// storing. For what each value means, see [WorkloadIdentityOutboundSignerSummary].
+	//
+	// [WorkloadIdentityOutboundSignerSummary]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityOutboundSignerSummary.html
+	Status WorkloadIdentityOutboundSignerStatusType
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityX509OutboundSignerDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityX509OutboundSignerDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityX509OutboundSignerDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Configuration != nil {
+		s.WriteStruct(schemas.WorkloadIdentityX509OutboundSignerDetail_Configuration)
+		v.Configuration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DiscoveryExpirationTime != nil {
+		s.WriteTime(schemas.WorkloadIdentityX509OutboundSignerDetail_DiscoveryExpirationTime, *v.DiscoveryExpirationTime)
+	}
+	if v.EndSigningTime != nil {
+		s.WriteTime(schemas.WorkloadIdentityX509OutboundSignerDetail_EndSigningTime, *v.EndSigningTime)
+	}
+	if v.StartSigningTime != nil {
+		s.WriteTime(schemas.WorkloadIdentityX509OutboundSignerDetail_StartSigningTime, *v.StartSigningTime)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.WorkloadIdentityX509OutboundSignerDetail_Status, string(v.Status))
+	}
+}
+func (v *WorkloadIdentityX509OutboundSignerDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityX509OutboundSignerDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityX509OutboundSignerDetail_Configuration:
+			v.Configuration = &WorkloadIdentityPrivateCa{}
+			return v.Configuration.Deserialize(d)
+		case schemas.WorkloadIdentityX509OutboundSignerDetail_DiscoveryExpirationTime:
+			v.DiscoveryExpirationTime = new(time.Time)
+			return d.ReadTime(schemas.WorkloadIdentityX509OutboundSignerDetail_DiscoveryExpirationTime, v.DiscoveryExpirationTime)
+		case schemas.WorkloadIdentityX509OutboundSignerDetail_EndSigningTime:
+			v.EndSigningTime = new(time.Time)
+			return d.ReadTime(schemas.WorkloadIdentityX509OutboundSignerDetail_EndSigningTime, v.EndSigningTime)
+		case schemas.WorkloadIdentityX509OutboundSignerDetail_StartSigningTime:
+			v.StartSigningTime = new(time.Time)
+			return d.ReadTime(schemas.WorkloadIdentityX509OutboundSignerDetail_StartSigningTime, v.StartSigningTime)
+		case schemas.WorkloadIdentityX509OutboundSignerDetail_Status:
+			var ev string
+			if err := d.ReadString(schemas.WorkloadIdentityX509OutboundSignerDetail_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = WorkloadIdentityOutboundSignerStatusType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 type noSmithyDocumentSerde = smithydocument.NoSerde
+
+// UnknownUnionMember is returned when a union member is returned over the wire,
+// but has an unknown tag.
+type UnknownUnionMember struct {
+	Tag   string
+	Value []byte
+
+	noSmithyDocumentSerde
+}
+
+func (*UnknownUnionMember) isPolicyIdentifier()                                  {}
+func (*UnknownUnionMember) isWorkloadIdentityOutboundSignerConfiguration()       {}
+func (*UnknownUnionMember) isWorkloadIdentityOutboundSignerDetailConfiguration() {}

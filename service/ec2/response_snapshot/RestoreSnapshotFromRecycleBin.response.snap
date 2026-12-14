@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<RestoreSnapshotFromRecycleBinResponse><description>__Description__</description><encrypted>true</encrypted><outpostArn>__OutpostArn__</outpostArn><ownerId>__OwnerId__</ownerId><progress>__Progress__</progress><snapshotId>__SnapshotId__</snapshotId><sseType>sse-ebs</sseType><startTime>2000-01-01T00:00:00Z</startTime><status>pending</status><volumeId>__VolumeId__</volumeId><volumeSize>1</volumeSize></RestoreSnapshotFromRecycleBinResponse>

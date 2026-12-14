@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyInstanceMetadataDefaultsResponse><return>true</return></ModifyInstanceMetadataDefaultsResponse>

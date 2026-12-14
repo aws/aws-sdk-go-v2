@@ -1,0 +1,7 @@
+POST /service/Route53AutoNaming_v20170314/operation/RegisterInstance
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿jAttributes¿dkey0i__Value__ÿpCreatorRequestIdt__CreatorRequestId__jInstanceIdn__InstanceId__iServiceIdm__ServiceId__ÿ

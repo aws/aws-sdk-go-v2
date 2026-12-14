@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Describes one or more network interface trunk associations.
@@ -55,6 +55,30 @@ type DescribeTrunkInterfaceAssociationsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeTrunkInterfaceAssociationsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeTrunkInterfaceAssociationsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeTrunkInterfaceAssociationsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociationIds != nil {
+		serializeTrunkInterfaceAssociationIdList(s, schemas.DescribeTrunkInterfaceAssociationsRequest_AssociationIds, v.AssociationIds)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeTrunkInterfaceAssociationsRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeTrunkInterfaceAssociationsRequest_Filters, v.Filters)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeTrunkInterfaceAssociationsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeTrunkInterfaceAssociationsRequest_NextToken, *v.NextToken)
+	}
+}
+
 type DescribeTrunkInterfaceAssociationsOutput struct {
 
 	// Information about the trunk associations.
@@ -70,74 +94,50 @@ type DescribeTrunkInterfaceAssociationsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeTrunkInterfaceAssociationsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeTrunkInterfaceAssociationsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeTrunkInterfaceAssociationsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InterfaceAssociations != nil {
+		serializeTrunkInterfaceAssociationList(s, schemas.DescribeTrunkInterfaceAssociationsResult_InterfaceAssociations, v.InterfaceAssociations)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeTrunkInterfaceAssociationsResult_NextToken, *v.NextToken)
+	}
+}
+func (v *DescribeTrunkInterfaceAssociationsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeTrunkInterfaceAssociationsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeTrunkInterfaceAssociationsResult_InterfaceAssociations:
+			return deserializeTrunkInterfaceAssociationList(d, schemas.DescribeTrunkInterfaceAssociationsResult_InterfaceAssociations, &v.InterfaceAssociations)
+		case schemas.DescribeTrunkInterfaceAssociationsResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeTrunkInterfaceAssociationsResult_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeTrunkInterfaceAssociationsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeTrunkInterfaceAssociations, schemas.DescribeTrunkInterfaceAssociationsRequest, schemas.DescribeTrunkInterfaceAssociationsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeTrunkInterfaceAssociations{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeTrunkInterfaceAssociations, schemas.DescribeTrunkInterfaceAssociationsRequest, schemas.DescribeTrunkInterfaceAssociationsResult), output: &DescribeTrunkInterfaceAssociationsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeTrunkInterfaceAssociations{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeTrunkInterfaceAssociations"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeTrunkInterfaceAssociations(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -150,12 +150,6 @@ func (c *Client) addOperationDescribeTrunkInterfaceAssociationsMiddlewares(stack
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -260,11 +254,3 @@ type DescribeTrunkInterfaceAssociationsAPIClient interface {
 }
 
 var _ DescribeTrunkInterfaceAssociationsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeTrunkInterfaceAssociations(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeTrunkInterfaceAssociations",
-	}
-}

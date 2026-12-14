@@ -5,8 +5,9 @@ package omics
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/omics/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/omics/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
@@ -37,6 +38,18 @@ type GetBatchInput struct {
 	BatchId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetBatchInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetBatchRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetBatchInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BatchId != nil {
+		s.WriteString(schemas.GetBatchRequest_batchId, *v.BatchId)
+	}
 }
 
 type GetBatchOutput struct {
@@ -75,7 +88,8 @@ type GetBatchOutput struct {
 	// PENDING (ready to submit runs), SUBMITTING (submitting runs), INPROGRESS (runs
 	// executing), STOPPING (cancellation in progress), PROCESSED (all runs
 	// completed), CANCELLED (batch cancelled), FAILED (batch failed), RUNS_DELETING
-	// (deleting runs), RUNS_DELETED (runs deleted).
+	// (deleting runs), RUNS_DELETE_FAILED (run deletion failed for some or all runs),
+	// RUNS_DELETED (runs deleted).
 	Status types.BatchStatus
 
 	// A summary of run submission outcomes. See SubmissionSummary .
@@ -84,7 +98,7 @@ type GetBatchOutput struct {
 	// The timestamp when all run submissions completed.
 	SubmittedTime *time.Time
 
-	// AWS tags associated with the run batch.
+	// Amazon Web Services tags associated with the run batch.
 	Tags map[string]string
 
 	// The total number of runs in the batch.
@@ -99,65 +113,135 @@ type GetBatchOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetBatchOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetBatchResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetBatchOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.GetBatchResponse_arn, *v.Arn)
+	}
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.GetBatchResponse_creationTime, *v.CreationTime)
+	}
+	if v.DefaultRunSetting != nil {
+		s.WriteStruct(schemas.GetBatchResponse_defaultRunSetting)
+		v.DefaultRunSetting.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FailedTime != nil {
+		s.WriteTime(schemas.GetBatchResponse_failedTime, *v.FailedTime)
+	}
+	if v.FailureReason != nil {
+		s.WriteString(schemas.GetBatchResponse_failureReason, *v.FailureReason)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.GetBatchResponse_id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GetBatchResponse_name, *v.Name)
+	}
+	if v.ProcessedTime != nil {
+		s.WriteTime(schemas.GetBatchResponse_processedTime, *v.ProcessedTime)
+	}
+	if v.RunSummary != nil {
+		s.WriteStruct(schemas.GetBatchResponse_runSummary)
+		v.RunSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GetBatchResponse_status, string(v.Status))
+	}
+	if v.SubmissionSummary != nil {
+		s.WriteStruct(schemas.GetBatchResponse_submissionSummary)
+		v.SubmissionSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SubmittedTime != nil {
+		s.WriteTime(schemas.GetBatchResponse_submittedTime, *v.SubmittedTime)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.GetBatchResponse_tags, v.Tags)
+	}
+	if v.TotalRuns != nil {
+		s.WriteInt32(schemas.GetBatchResponse_totalRuns, *v.TotalRuns)
+	}
+	if v.Uuid != nil {
+		s.WriteString(schemas.GetBatchResponse_uuid, *v.Uuid)
+	}
+}
+func (v *GetBatchOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetBatchResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetBatchResponse_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.GetBatchResponse_arn, v.Arn)
+		case schemas.GetBatchResponse_creationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.GetBatchResponse_creationTime, v.CreationTime)
+		case schemas.GetBatchResponse_defaultRunSetting:
+			v.DefaultRunSetting = &types.DefaultRunSetting{}
+			return v.DefaultRunSetting.Deserialize(d)
+		case schemas.GetBatchResponse_failedTime:
+			v.FailedTime = new(time.Time)
+			return d.ReadTime(schemas.GetBatchResponse_failedTime, v.FailedTime)
+		case schemas.GetBatchResponse_failureReason:
+			v.FailureReason = new(string)
+			return d.ReadString(schemas.GetBatchResponse_failureReason, v.FailureReason)
+		case schemas.GetBatchResponse_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.GetBatchResponse_id, v.Id)
+		case schemas.GetBatchResponse_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GetBatchResponse_name, v.Name)
+		case schemas.GetBatchResponse_processedTime:
+			v.ProcessedTime = new(time.Time)
+			return d.ReadTime(schemas.GetBatchResponse_processedTime, v.ProcessedTime)
+		case schemas.GetBatchResponse_runSummary:
+			v.RunSummary = &types.RunSummary{}
+			return v.RunSummary.Deserialize(d)
+		case schemas.GetBatchResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.GetBatchResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.BatchStatus(ev)
+			return nil
+		case schemas.GetBatchResponse_submissionSummary:
+			v.SubmissionSummary = &types.SubmissionSummary{}
+			return v.SubmissionSummary.Deserialize(d)
+		case schemas.GetBatchResponse_submittedTime:
+			v.SubmittedTime = new(time.Time)
+			return d.ReadTime(schemas.GetBatchResponse_submittedTime, v.SubmittedTime)
+		case schemas.GetBatchResponse_tags:
+			return deserializeTagMap(d, schemas.GetBatchResponse_tags, &v.Tags)
+		case schemas.GetBatchResponse_totalRuns:
+			v.TotalRuns = new(int32)
+			return d.ReadInt32(schemas.GetBatchResponse_totalRuns, v.TotalRuns)
+		case schemas.GetBatchResponse_uuid:
+			v.Uuid = new(string)
+			return d.ReadString(schemas.GetBatchResponse_uuid, v.Uuid)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetBatchMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetBatch, schemas.GetBatchRequest, schemas.GetBatchResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetBatch{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetBatch, schemas.GetBatchRequest, schemas.GetBatchResponse), output: &GetBatchOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetBatch{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetBatch"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -167,12 +251,6 @@ func (c *Client) addOperationGetBatchMiddlewares(stack *middleware.Stack, option
 		return err
 	}
 	if err = addOpGetBatchValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetBatch(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -185,12 +263,6 @@ func (c *Client) addOperationGetBatchMiddlewares(stack *middleware.Stack, option
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -224,12 +296,4 @@ func (m *endpointPrefix_opGetBatchMiddleware) HandleFinalize(ctx context.Context
 }
 func addEndpointPrefix_opGetBatchMiddleware(stack *middleware.Stack) error {
 	return stack.Finalize.Insert(&endpointPrefix_opGetBatchMiddleware{}, "ResolveEndpointV2", middleware.After)
-}
-
-func newServiceMetadataMiddleware_opGetBatch(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetBatch",
-	}
 }

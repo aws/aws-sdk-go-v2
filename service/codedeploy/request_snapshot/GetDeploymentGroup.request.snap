@@ -1,0 +1,7 @@
+POST /service/CodeDeploy_20141006/operation/GetDeploymentGroup
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿oapplicationNames__ApplicationName__sdeploymentGroupNamew__DeploymentGroupName__ÿ

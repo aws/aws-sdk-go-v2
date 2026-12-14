@@ -5,11 +5,11 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithytime "github.com/aws/smithy-go/time"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	smithywaiter "github.com/aws/smithy-go/waiter"
 	"time"
 )
@@ -82,6 +82,33 @@ type DescribeImageUsageReportsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeImageUsageReportsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeImageUsageReportsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeImageUsageReportsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeImageUsageReportsRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeImageUsageReportsRequest_Filters, v.Filters)
+	}
+	if v.ImageIds != nil {
+		serializeDescribeImageUsageReportsImageIdStringList(s, schemas.DescribeImageUsageReportsRequest_ImageIds, v.ImageIds)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeImageUsageReportsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeImageUsageReportsRequest_NextToken, *v.NextToken)
+	}
+	if v.ReportIds != nil {
+		serializeImageUsageReportIdStringList(s, schemas.DescribeImageUsageReportsRequest_ReportIds, v.ReportIds)
+	}
+}
+
 type DescribeImageUsageReportsOutput struct {
 
 	// The image usage reports.
@@ -97,74 +124,50 @@ type DescribeImageUsageReportsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeImageUsageReportsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeImageUsageReportsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeImageUsageReportsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ImageUsageReports != nil {
+		serializeImageUsageReportList(s, schemas.DescribeImageUsageReportsResult_ImageUsageReports, v.ImageUsageReports)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeImageUsageReportsResult_NextToken, *v.NextToken)
+	}
+}
+func (v *DescribeImageUsageReportsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeImageUsageReportsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeImageUsageReportsResult_ImageUsageReports:
+			return deserializeImageUsageReportList(d, schemas.DescribeImageUsageReportsResult_ImageUsageReports, &v.ImageUsageReports)
+		case schemas.DescribeImageUsageReportsResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeImageUsageReportsResult_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeImageUsageReportsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeImageUsageReports, schemas.DescribeImageUsageReportsRequest, schemas.DescribeImageUsageReportsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeImageUsageReports{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeImageUsageReports, schemas.DescribeImageUsageReportsRequest, schemas.DescribeImageUsageReportsResult), output: &DescribeImageUsageReportsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeImageUsageReports{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeImageUsageReports"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeImageUsageReports(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -177,12 +180,6 @@ func (c *Client) addOperationDescribeImageUsageReportsMiddlewares(stack *middlew
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -503,11 +500,3 @@ type DescribeImageUsageReportsAPIClient interface {
 }
 
 var _ DescribeImageUsageReportsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeImageUsageReports(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeImageUsageReports",
-	}
-}

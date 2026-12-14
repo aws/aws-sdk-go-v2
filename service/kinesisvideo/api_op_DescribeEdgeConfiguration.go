@@ -4,11 +4,10 @@ package kinesisvideo
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/kinesisvideo/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/kinesisvideo/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -43,6 +42,21 @@ type DescribeEdgeConfigurationInput struct {
 	StreamName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DescribeEdgeConfigurationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeEdgeConfigurationInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeEdgeConfigurationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StreamARN != nil {
+		s.WriteString(schemas.DescribeEdgeConfigurationInput_StreamARN, *v.StreamARN)
+	}
+	if v.StreamName != nil {
+		s.WriteString(schemas.DescribeEdgeConfigurationInput_StreamName, *v.StreamName)
+	}
 }
 
 type DescribeEdgeConfigurationOutput struct {
@@ -81,74 +95,95 @@ type DescribeEdgeConfigurationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeEdgeConfigurationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeEdgeConfigurationOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeEdgeConfigurationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.DescribeEdgeConfigurationOutput_CreationTime, *v.CreationTime)
+	}
+	if v.EdgeAgentStatus != nil {
+		s.WriteStruct(schemas.DescribeEdgeConfigurationOutput_EdgeAgentStatus)
+		v.EdgeAgentStatus.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EdgeConfig != nil {
+		s.WriteStruct(schemas.DescribeEdgeConfigurationOutput_EdgeConfig)
+		v.EdgeConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FailedStatusDetails != nil {
+		s.WriteString(schemas.DescribeEdgeConfigurationOutput_FailedStatusDetails, *v.FailedStatusDetails)
+	}
+	if v.LastUpdatedTime != nil {
+		s.WriteTime(schemas.DescribeEdgeConfigurationOutput_LastUpdatedTime, *v.LastUpdatedTime)
+	}
+	if v.StreamARN != nil {
+		s.WriteString(schemas.DescribeEdgeConfigurationOutput_StreamARN, *v.StreamARN)
+	}
+	if v.StreamName != nil {
+		s.WriteString(schemas.DescribeEdgeConfigurationOutput_StreamName, *v.StreamName)
+	}
+	if v.SyncStatus != "" {
+		s.WriteString(schemas.DescribeEdgeConfigurationOutput_SyncStatus, string(v.SyncStatus))
+	}
+}
+func (v *DescribeEdgeConfigurationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeEdgeConfigurationOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeEdgeConfigurationOutput_CreationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.DescribeEdgeConfigurationOutput_CreationTime, v.CreationTime)
+		case schemas.DescribeEdgeConfigurationOutput_EdgeAgentStatus:
+			v.EdgeAgentStatus = &types.EdgeAgentStatus{}
+			return v.EdgeAgentStatus.Deserialize(d)
+		case schemas.DescribeEdgeConfigurationOutput_EdgeConfig:
+			v.EdgeConfig = &types.EdgeConfig{}
+			return v.EdgeConfig.Deserialize(d)
+		case schemas.DescribeEdgeConfigurationOutput_FailedStatusDetails:
+			v.FailedStatusDetails = new(string)
+			return d.ReadString(schemas.DescribeEdgeConfigurationOutput_FailedStatusDetails, v.FailedStatusDetails)
+		case schemas.DescribeEdgeConfigurationOutput_LastUpdatedTime:
+			v.LastUpdatedTime = new(time.Time)
+			return d.ReadTime(schemas.DescribeEdgeConfigurationOutput_LastUpdatedTime, v.LastUpdatedTime)
+		case schemas.DescribeEdgeConfigurationOutput_StreamARN:
+			v.StreamARN = new(string)
+			return d.ReadString(schemas.DescribeEdgeConfigurationOutput_StreamARN, v.StreamARN)
+		case schemas.DescribeEdgeConfigurationOutput_StreamName:
+			v.StreamName = new(string)
+			return d.ReadString(schemas.DescribeEdgeConfigurationOutput_StreamName, v.StreamName)
+		case schemas.DescribeEdgeConfigurationOutput_SyncStatus:
+			var ev string
+			if err := d.ReadString(schemas.DescribeEdgeConfigurationOutput_SyncStatus, &ev); err != nil {
+				return err
+			}
+			v.SyncStatus = types.SyncStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeEdgeConfigurationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeEdgeConfiguration, schemas.DescribeEdgeConfigurationInput, schemas.DescribeEdgeConfigurationOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpDescribeEdgeConfiguration{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeEdgeConfiguration, schemas.DescribeEdgeConfigurationInput, schemas.DescribeEdgeConfigurationOutput), output: &DescribeEdgeConfigurationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpDescribeEdgeConfiguration{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeEdgeConfiguration"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeEdgeConfiguration(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -163,22 +198,8 @@ func (c *Client) addOperationDescribeEdgeConfigurationMiddlewares(stack *middlew
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDescribeEdgeConfiguration(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeEdgeConfiguration",
-	}
 }

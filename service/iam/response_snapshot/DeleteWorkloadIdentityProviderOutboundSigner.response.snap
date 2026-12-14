@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteWorkloadIdentityProviderOutboundSignerResponse><DeleteWorkloadIdentityProviderOutboundSignerResult><OutboundSigner><X509><AccountId>__AccountId__</AccountId><CertificateAuthorityId>__CertificateAuthorityId__</CertificateAuthorityId></X509></OutboundSigner><Status>SUCCEEDED</Status><WorkloadIdentityProviderArn>__WorkloadIdentityProviderArn__</WorkloadIdentityProviderArn></DeleteWorkloadIdentityProviderOutboundSignerResult></DeleteWorkloadIdentityProviderOutboundSignerResponse>

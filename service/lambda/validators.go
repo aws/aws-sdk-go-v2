@@ -190,6 +190,26 @@ func (m *validateOpCreateFunctionUrlConfig) HandleInitialize(ctx context.Context
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateLayer struct {
+}
+
+func (*validateOpCreateLayer) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateLayer) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateLayerInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateLayerInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteAlias struct {
 }
 
@@ -245,6 +265,26 @@ func (m *validateOpDeleteCodeSigningConfig) HandleInitialize(ctx context.Context
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteCodeSigningConfigInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteDurableExecution struct {
+}
+
+func (*validateOpDeleteDurableExecution) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteDurableExecution) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteDurableExecutionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteDurableExecutionInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -370,6 +410,26 @@ func (m *validateOpDeleteFunctionUrlConfig) HandleInitialize(ctx context.Context
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteLayer struct {
+}
+
+func (*validateOpDeleteLayer) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteLayer) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteLayerInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteLayerInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteLayerVersion struct {
 }
 
@@ -405,6 +465,26 @@ func (m *validateOpDeleteProvisionedConcurrencyConfig) HandleInitialize(ctx cont
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteProvisionedConcurrencyConfigInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteResourcePolicy struct {
+}
+
+func (*validateOpDeleteResourcePolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteResourcePolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteResourcePolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteResourcePolicyInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -710,6 +790,26 @@ func (m *validateOpGetFunctionUrlConfig) HandleInitialize(ctx context.Context, i
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetLayer struct {
+}
+
+func (*validateOpGetLayer) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetLayer) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetLayerInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetLayerInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetLayerVersionByArn struct {
 }
 
@@ -805,6 +905,26 @@ func (m *validateOpGetProvisionedConcurrencyConfig) HandleInitialize(ctx context
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetProvisionedConcurrencyConfigInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetResourcePolicy struct {
+}
+
+func (*validateOpGetResourcePolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetResourcePolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetResourcePolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetResourcePolicyInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1090,6 +1210,26 @@ func (m *validateOpListVersionsByFunction) HandleInitialize(ctx context.Context,
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpPauseDurableExecution struct {
+}
+
+func (*validateOpPauseDurableExecution) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPauseDurableExecution) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PauseDurableExecutionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPauseDurableExecutionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpPublishLayerVersion struct {
 }
 
@@ -1250,6 +1390,26 @@ func (m *validateOpPutProvisionedConcurrencyConfig) HandleInitialize(ctx context
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpPutResourcePolicy struct {
+}
+
+func (*validateOpPutResourcePolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutResourcePolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutResourcePolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutResourcePolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpPutRuntimeManagementConfig struct {
 }
 
@@ -1305,6 +1465,26 @@ func (m *validateOpRemovePermission) HandleInitialize(ctx context.Context, in mi
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpRemovePermissionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpResumeDurableExecution struct {
+}
+
+func (*validateOpResumeDurableExecution) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpResumeDurableExecution) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ResumeDurableExecutionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpResumeDurableExecutionInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1590,6 +1770,26 @@ func (m *validateOpUpdateFunctionUrlConfig) HandleInitialize(ctx context.Context
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateLayer struct {
+}
+
+func (*validateOpUpdateLayer) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateLayer) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateLayerInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateLayerInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 func addOpAddLayerVersionPermissionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAddLayerVersionPermission{}, middleware.After)
 }
@@ -1626,6 +1826,10 @@ func addOpCreateFunctionUrlConfigValidationMiddleware(stack *middleware.Stack) e
 	return stack.Initialize.Add(&validateOpCreateFunctionUrlConfig{}, middleware.After)
 }
 
+func addOpCreateLayerValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateLayer{}, middleware.After)
+}
+
 func addOpDeleteAliasValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteAlias{}, middleware.After)
 }
@@ -1636,6 +1840,10 @@ func addOpDeleteCapacityProviderValidationMiddleware(stack *middleware.Stack) er
 
 func addOpDeleteCodeSigningConfigValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteCodeSigningConfig{}, middleware.After)
+}
+
+func addOpDeleteDurableExecutionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteDurableExecution{}, middleware.After)
 }
 
 func addOpDeleteEventSourceMappingValidationMiddleware(stack *middleware.Stack) error {
@@ -1662,12 +1870,20 @@ func addOpDeleteFunctionUrlConfigValidationMiddleware(stack *middleware.Stack) e
 	return stack.Initialize.Add(&validateOpDeleteFunctionUrlConfig{}, middleware.After)
 }
 
+func addOpDeleteLayerValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteLayer{}, middleware.After)
+}
+
 func addOpDeleteLayerVersionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteLayerVersion{}, middleware.After)
 }
 
 func addOpDeleteProvisionedConcurrencyConfigValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteProvisionedConcurrencyConfig{}, middleware.After)
+}
+
+func addOpDeleteResourcePolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteResourcePolicy{}, middleware.After)
 }
 
 func addOpGetAliasValidationMiddleware(stack *middleware.Stack) error {
@@ -1730,6 +1946,10 @@ func addOpGetFunctionUrlConfigValidationMiddleware(stack *middleware.Stack) erro
 	return stack.Initialize.Add(&validateOpGetFunctionUrlConfig{}, middleware.After)
 }
 
+func addOpGetLayerValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetLayer{}, middleware.After)
+}
+
 func addOpGetLayerVersionByArnValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetLayerVersionByArn{}, middleware.After)
 }
@@ -1748,6 +1968,10 @@ func addOpGetPolicyValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpGetProvisionedConcurrencyConfigValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetProvisionedConcurrencyConfig{}, middleware.After)
+}
+
+func addOpGetResourcePolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetResourcePolicy{}, middleware.After)
 }
 
 func addOpGetRuntimeManagementConfigValidationMiddleware(stack *middleware.Stack) error {
@@ -1806,6 +2030,10 @@ func addOpListVersionsByFunctionValidationMiddleware(stack *middleware.Stack) er
 	return stack.Initialize.Add(&validateOpListVersionsByFunction{}, middleware.After)
 }
 
+func addOpPauseDurableExecutionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPauseDurableExecution{}, middleware.After)
+}
+
 func addOpPublishLayerVersionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpPublishLayerVersion{}, middleware.After)
 }
@@ -1838,6 +2066,10 @@ func addOpPutProvisionedConcurrencyConfigValidationMiddleware(stack *middleware.
 	return stack.Initialize.Add(&validateOpPutProvisionedConcurrencyConfig{}, middleware.After)
 }
 
+func addOpPutResourcePolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutResourcePolicy{}, middleware.After)
+}
+
 func addOpPutRuntimeManagementConfigValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpPutRuntimeManagementConfig{}, middleware.After)
 }
@@ -1848,6 +2080,10 @@ func addOpRemoveLayerVersionPermissionValidationMiddleware(stack *middleware.Sta
 
 func addOpRemovePermissionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpRemovePermission{}, middleware.After)
+}
+
+func addOpResumeDurableExecutionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpResumeDurableExecution{}, middleware.After)
 }
 
 func addOpSendDurableExecutionCallbackFailureValidationMiddleware(stack *middleware.Stack) error {
@@ -1904,6 +2140,22 @@ func addOpUpdateFunctionEventInvokeConfigValidationMiddleware(stack *middleware.
 
 func addOpUpdateFunctionUrlConfigValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateFunctionUrlConfig{}, middleware.After)
+}
+
+func addOpUpdateLayerValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateLayer{}, middleware.After)
+}
+
+func validateAcceleratorConfig(v *types.AcceleratorConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AcceleratorConfig"}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
 }
 
 func validateAllowedPublishers(v *types.AllowedPublishers) error {
@@ -2064,6 +2316,24 @@ func validateFileSystemConfigList(v []types.FileSystemConfig) error {
 		if err := validateFileSystemConfig(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateFunctionRuntimeConfig(v *types.FunctionRuntimeConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "FunctionRuntimeConfig"}
+	if v.RuntimeArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RuntimeArn"))
+	}
+	if v.RuntimeAlias == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RuntimeAlias"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2350,14 +2620,24 @@ func validateOpCreateFunctionInput(v *CreateFunctionInput) error {
 			invalidParams.AddNested("EphemeralStorage", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.TenancyConfig != nil {
+		if err := validateTenancyConfig(v.TenancyConfig); err != nil {
+			invalidParams.AddNested("TenancyConfig", err.(smithy.InvalidParamsError))
+		}
+	}
 	if v.CapacityProviderConfig != nil {
 		if err := validateCapacityProviderConfig(v.CapacityProviderConfig); err != nil {
 			invalidParams.AddNested("CapacityProviderConfig", err.(smithy.InvalidParamsError))
 		}
 	}
-	if v.TenancyConfig != nil {
-		if err := validateTenancyConfig(v.TenancyConfig); err != nil {
-			invalidParams.AddNested("TenancyConfig", err.(smithy.InvalidParamsError))
+	if v.RuntimeConfig != nil {
+		if err := validateFunctionRuntimeConfig(v.RuntimeConfig); err != nil {
+			invalidParams.AddNested("RuntimeConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.AcceleratorConfig != nil {
+		if err := validateAcceleratorConfig(v.AcceleratorConfig); err != nil {
+			invalidParams.AddNested("AcceleratorConfig", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -2377,6 +2657,21 @@ func validateOpCreateFunctionUrlConfigInput(v *CreateFunctionUrlConfigInput) err
 	}
 	if len(v.AuthType) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("AuthType"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateLayerInput(v *CreateLayerInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateLayerInput"}
+	if v.LayerName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("LayerName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2425,6 +2720,21 @@ func validateOpDeleteCodeSigningConfigInput(v *DeleteCodeSigningConfigInput) err
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteCodeSigningConfigInput"}
 	if v.CodeSigningConfigArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("CodeSigningConfigArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteDurableExecutionInput(v *DeleteDurableExecutionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteDurableExecutionInput"}
+	if v.DurableExecutionArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DurableExecutionArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2523,6 +2833,21 @@ func validateOpDeleteFunctionUrlConfigInput(v *DeleteFunctionUrlConfigInput) err
 	}
 }
 
+func validateOpDeleteLayerInput(v *DeleteLayerInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteLayerInput"}
+	if v.LayerName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("LayerName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteLayerVersionInput(v *DeleteLayerVersionInput) error {
 	if v == nil {
 		return nil
@@ -2551,6 +2876,21 @@ func validateOpDeleteProvisionedConcurrencyConfigInput(v *DeleteProvisionedConcu
 	}
 	if v.Qualifier == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Qualifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteResourcePolicyInput(v *DeleteResourcePolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteResourcePolicyInput"}
+	if v.ResourceArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2793,6 +3133,21 @@ func validateOpGetFunctionUrlConfigInput(v *GetFunctionUrlConfigInput) error {
 	}
 }
 
+func validateOpGetLayerInput(v *GetLayerInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetLayerInput"}
+	if v.LayerName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("LayerName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetLayerVersionByArnInput(v *GetLayerVersionByArnInput) error {
 	if v == nil {
 		return nil
@@ -2869,6 +3224,21 @@ func validateOpGetProvisionedConcurrencyConfigInput(v *GetProvisionedConcurrency
 	}
 	if v.Qualifier == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Qualifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetResourcePolicyInput(v *GetResourcePolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetResourcePolicyInput"}
+	if v.ResourceArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3090,6 +3460,21 @@ func validateOpListVersionsByFunctionInput(v *ListVersionsByFunctionInput) error
 	}
 }
 
+func validateOpPauseDurableExecutionInput(v *PauseDurableExecutionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PauseDurableExecutionInput"}
+	if v.DurableExecutionArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DurableExecutionArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpPublishLayerVersionInput(v *PublishLayerVersionInput) error {
 	if v == nil {
 		return nil
@@ -3231,6 +3616,24 @@ func validateOpPutProvisionedConcurrencyConfigInput(v *PutProvisionedConcurrency
 	}
 }
 
+func validateOpPutResourcePolicyInput(v *PutResourcePolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutResourcePolicyInput"}
+	if v.ResourceArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceArn"))
+	}
+	if v.Policy == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Policy"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpPutRuntimeManagementConfigInput(v *PutRuntimeManagementConfigInput) error {
 	if v == nil {
 		return nil
@@ -3280,6 +3683,21 @@ func validateOpRemovePermissionInput(v *RemovePermissionInput) error {
 	}
 	if v.StatementId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("StatementId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpResumeDurableExecutionInput(v *ResumeDurableExecutionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ResumeDurableExecutionInput"}
+	if v.DurableExecutionArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DurableExecutionArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3495,6 +3913,16 @@ func validateOpUpdateFunctionConfigurationInput(v *UpdateFunctionConfigurationIn
 			invalidParams.AddNested("CapacityProviderConfig", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.RuntimeConfig != nil {
+		if err := validateFunctionRuntimeConfig(v.RuntimeConfig); err != nil {
+			invalidParams.AddNested("RuntimeConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.AcceleratorConfig != nil {
+		if err := validateAcceleratorConfig(v.AcceleratorConfig); err != nil {
+			invalidParams.AddNested("AcceleratorConfig", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -3524,6 +3952,21 @@ func validateOpUpdateFunctionUrlConfigInput(v *UpdateFunctionUrlConfigInput) err
 	invalidParams := smithy.InvalidParamsError{Context: "UpdateFunctionUrlConfigInput"}
 	if v.FunctionName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("FunctionName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateLayerInput(v *UpdateLayerInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateLayerInput"}
+	if v.LayerName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("LayerName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

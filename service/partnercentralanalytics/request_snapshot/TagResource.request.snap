@@ -1,0 +1,5 @@
+POST /TagResource
+
+Content-Type: application/json
+
+{"catalog":"__Catalog__","resourceArn":"__ResourceArn__","tags":{"key0":"__Value__"}}

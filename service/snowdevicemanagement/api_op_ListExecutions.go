@@ -5,10 +5,10 @@ package snowdevicemanagement
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/snowdevicemanagement/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/snowdevicemanagement/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns the status of tasks for one or more target devices.
@@ -46,6 +46,50 @@ type ListExecutionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListExecutionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListExecutionsInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListExecutionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListExecutionsInput_maxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListExecutionsInput_nextToken, *v.NextToken)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.ListExecutionsInput_state, string(v.State))
+	}
+	if v.TaskId != nil {
+		s.WriteString(schemas.ListExecutionsInput_taskId, *v.TaskId)
+	}
+}
+func (v *ListExecutionsInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListExecutionsInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListExecutionsInput_maxResults:
+			v.MaxResults = new(int32)
+			return d.ReadInt32(schemas.ListExecutionsInput_maxResults, v.MaxResults)
+		case schemas.ListExecutionsInput_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListExecutionsInput_nextToken, v.NextToken)
+		case schemas.ListExecutionsInput_state:
+			var ev string
+			if err := d.ReadString(schemas.ListExecutionsInput_state, &ev); err != nil {
+				return err
+			}
+			v.State = types.ExecutionState(ev)
+			return nil
+		case schemas.ListExecutionsInput_taskId:
+			v.TaskId = new(string)
+			return d.ReadString(schemas.ListExecutionsInput_taskId, v.TaskId)
+		}
+		return nil
+	})
+}
+
 type ListExecutionsOutput struct {
 
 	// A list of executions. Each execution contains the task ID, the device that the
@@ -61,77 +105,53 @@ type ListExecutionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListExecutionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListExecutionsOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListExecutionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Executions != nil {
+		serializeExecutionSummaryList(s, schemas.ListExecutionsOutput_executions, v.Executions)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListExecutionsOutput_nextToken, *v.NextToken)
+	}
+}
+func (v *ListExecutionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListExecutionsOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListExecutionsOutput_executions:
+			return deserializeExecutionSummaryList(d, schemas.ListExecutionsOutput_executions, &v.Executions)
+		case schemas.ListExecutionsOutput_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListExecutionsOutput_nextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListExecutionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListExecutions, schemas.ListExecutionsInput, schemas.ListExecutionsOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpListExecutions{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListExecutions, schemas.ListExecutionsInput, schemas.ListExecutionsOutput), output: &ListExecutionsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpListExecutions{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListExecutions"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpListExecutionsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListExecutions(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -144,12 +164,6 @@ func (c *Client) addOperationListExecutionsMiddlewares(stack *middleware.Stack, 
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -250,11 +264,3 @@ type ListExecutionsAPIClient interface {
 }
 
 var _ ListExecutionsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListExecutions(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListExecutions",
-	}
-}

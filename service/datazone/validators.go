@@ -390,6 +390,26 @@ func (m *validateOpCreateDataSource) HandleInitialize(ctx context.Context, in mi
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateDesignation struct {
+}
+
+func (*validateOpCreateDesignation) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateDesignation) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateDesignationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateDesignationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateDomain struct {
 }
 
@@ -950,6 +970,26 @@ func (m *validateOpDeleteDataSource) HandleInitialize(ctx context.Context, in mi
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteDesignation struct {
+}
+
+func (*validateOpDeleteDesignation) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteDesignation) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteDesignationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteDesignationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteDomain struct {
 }
 
@@ -1145,6 +1185,26 @@ func (m *validateOpDeleteGlossaryTerm) HandleInitialize(ctx context.Context, in 
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteGlossaryTermInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteLineageEvent struct {
+}
+
+func (*validateOpDeleteLineageEvent) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteLineageEvent) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteLineageEventInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteLineageEventInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1565,6 +1625,26 @@ func (m *validateOpGetDataSourceRun) HandleInitialize(ctx context.Context, in mi
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetDataSourceRunInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetDesignation struct {
+}
+
+func (*validateOpGetDesignation) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetDesignation) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetDesignationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetDesignationInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -2345,6 +2425,26 @@ func (m *validateOpListDataSources) HandleInitialize(ctx context.Context, in mid
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListDataSourcesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListDesignations struct {
+}
+
+func (*validateOpListDesignations) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListDesignations) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListDesignationsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListDesignationsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -3250,6 +3350,26 @@ func (m *validateOpStartNotebookRun) HandleInitialize(ctx context.Context, in mi
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpStartNotebookSync struct {
+}
+
+func (*validateOpStartNotebookSync) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStartNotebookSync) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StartNotebookSyncInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStartNotebookSyncInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpStopNotebookRun struct {
 }
 
@@ -3350,6 +3470,26 @@ func (m *validateOpUpdateAssetFilter) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateAssetOwner struct {
+}
+
+func (*validateOpUpdateAssetOwner) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateAssetOwner) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateAssetOwnerInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateAssetOwnerInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateConnection struct {
 }
 
@@ -3385,6 +3525,26 @@ func (m *validateOpUpdateDataSource) HandleInitialize(ctx context.Context, in mi
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpUpdateDataSourceInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateDesignation struct {
+}
+
+func (*validateOpUpdateDesignation) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateDesignation) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateDesignationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateDesignationInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -3826,6 +3986,10 @@ func addOpCreateDataSourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateDataSource{}, middleware.After)
 }
 
+func addOpCreateDesignationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateDesignation{}, middleware.After)
+}
+
 func addOpCreateDomainValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateDomain{}, middleware.After)
 }
@@ -3938,6 +4102,10 @@ func addOpDeleteDataSourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteDataSource{}, middleware.After)
 }
 
+func addOpDeleteDesignationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteDesignation{}, middleware.After)
+}
+
 func addOpDeleteDomainValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteDomain{}, middleware.After)
 }
@@ -3976,6 +4144,10 @@ func addOpDeleteGlossaryValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpDeleteGlossaryTermValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteGlossaryTerm{}, middleware.After)
+}
+
+func addOpDeleteLineageEventValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteLineageEvent{}, middleware.After)
 }
 
 func addOpDeleteListingValidationMiddleware(stack *middleware.Stack) error {
@@ -4060,6 +4232,10 @@ func addOpGetDataSourceValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpGetDataSourceRunValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetDataSourceRun{}, middleware.After)
+}
+
+func addOpGetDesignationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetDesignation{}, middleware.After)
 }
 
 func addOpGetDomainValidationMiddleware(stack *middleware.Stack) error {
@@ -4216,6 +4392,10 @@ func addOpListDataSourceRunsValidationMiddleware(stack *middleware.Stack) error 
 
 func addOpListDataSourcesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListDataSources{}, middleware.After)
+}
+
+func addOpListDesignationsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListDesignations{}, middleware.After)
 }
 
 func addOpListDomainUnitsForParentValidationMiddleware(stack *middleware.Stack) error {
@@ -4398,6 +4578,10 @@ func addOpStartNotebookRunValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpStartNotebookRun{}, middleware.After)
 }
 
+func addOpStartNotebookSyncValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStartNotebookSync{}, middleware.After)
+}
+
 func addOpStopNotebookRunValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpStopNotebookRun{}, middleware.After)
 }
@@ -4418,12 +4602,20 @@ func addOpUpdateAssetFilterValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateAssetFilter{}, middleware.After)
 }
 
+func addOpUpdateAssetOwnerValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateAssetOwner{}, middleware.After)
+}
+
 func addOpUpdateConnectionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateConnection{}, middleware.After)
 }
 
 func addOpUpdateDataSourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateDataSource{}, middleware.After)
+}
+
+func addOpUpdateDesignationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateDesignation{}, middleware.After)
 }
 
 func addOpUpdateDomainValidationMiddleware(stack *middleware.Stack) error {
@@ -4855,6 +5047,11 @@ func validateConnectionPropertiesInput(v types.ConnectionPropertiesInput) error 
 			invalidParams.AddNested("[amazonQProperties]", err.(smithy.InvalidParamsError))
 		}
 
+	case *types.ConnectionPropertiesInputMemberGitProperties:
+		if err := validateGitPropertiesInput(&uv.Value); err != nil {
+			invalidParams.AddNested("[gitProperties]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.ConnectionPropertiesInputMemberHyperPodProperties:
 		if err := validateHyperPodPropertiesInput(&uv.Value); err != nil {
 			invalidParams.AddNested("[hyperPodProperties]", err.(smithy.InvalidParamsError))
@@ -4868,6 +5065,16 @@ func validateConnectionPropertiesInput(v types.ConnectionPropertiesInput) error 
 	case *types.ConnectionPropertiesInputMemberS3Properties:
 		if err := validateS3PropertiesInput(&uv.Value); err != nil {
 			invalidParams.AddNested("[s3Properties]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.ConnectionPropertiesInputMemberSnowflakeProperties:
+		if err := validateSnowflakePropertiesInput(&uv.Value); err != nil {
+			invalidParams.AddNested("[snowflakeProperties]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.ConnectionPropertiesInputMemberVpcProperties:
+		if err := validateVpcPropertiesInput(&uv.Value); err != nil {
+			invalidParams.AddNested("[vpcProperties]", err.(smithy.InvalidParamsError))
 		}
 
 	}
@@ -4897,6 +5104,11 @@ func validateConnectionPropertiesPatch(v types.ConnectionPropertiesPatch) error 
 	case *types.ConnectionPropertiesPatchMemberS3Properties:
 		if err := validateS3PropertiesPatch(&uv.Value); err != nil {
 			invalidParams.AddNested("[s3Properties]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.ConnectionPropertiesPatchMemberSnowflakeProperties:
+		if err := validateSnowflakePropertiesPatch(&uv.Value); err != nil {
+			invalidParams.AddNested("[snowflakeProperties]", err.(smithy.InvalidParamsError))
 		}
 
 	}
@@ -5441,6 +5653,51 @@ func validateFormsInputMap(v map[string]types.FormEntryInput) error {
 	}
 }
 
+func validateGitMetadata(v *types.GitMetadata) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GitMetadata"}
+	if v.ConnectionId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ConnectionId"))
+	}
+	if v.Repository == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Repository"))
+	}
+	if v.Branch == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Branch"))
+	}
+	if v.CommitHash == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CommitHash"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateGitPropertiesInput(v *types.GitPropertiesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GitPropertiesInput"}
+	if v.CodeConnectionArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CodeConnectionArn"))
+	}
+	if v.RepositoryId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RepositoryId"))
+	}
+	if v.DefaultBranch == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DefaultBranch"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateGlueRunConfigurationInput(v *types.GlueRunConfigurationInput) error {
 	if v == nil {
 		return nil
@@ -5522,6 +5779,21 @@ func validateHyperPodPropertiesInput(v *types.HyperPodPropertiesInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "HyperPodPropertiesInput"}
 	if v.ClusterName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ClusterName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIdentityMapping(v *types.IdentityMapping) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IdentityMapping"}
+	if v.UsernameAttribute == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UsernameAttribute"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -5624,6 +5896,21 @@ func validateLikeExpression(v *types.LikeExpression) error {
 	}
 	if v.Value == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Value"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateLineageSyncInput(v *types.LineageSyncInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LineageSyncInput"}
+	if v.Enabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Enabled"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -5786,6 +6073,21 @@ func validateNotEqualToExpression(v *types.NotEqualToExpression) error {
 	}
 	if v.Value == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Value"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateNotificationConfig(v *types.NotificationConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "NotificationConfig"}
+	if v.NotifyOn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("NotifyOn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -6040,6 +6342,44 @@ func validateProvisioningProperties(v types.ProvisioningProperties) error {
 			invalidParams.AddNested("[cloudFormation]", err.(smithy.InvalidParamsError))
 		}
 
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePutResourceConfiguration(v *types.PutResourceConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutResourceConfiguration"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Region == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Region"))
+	}
+	if v.Parameters == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Parameters"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePutResourceConfigurations(v []types.PutResourceConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutResourceConfigurations"}
+	for i := range v {
+		if err := validatePutResourceConfiguration(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -6523,6 +6863,60 @@ func validateRuleTarget(v types.RuleTarget) error {
 	}
 }
 
+func validateS3File(v *types.S3File) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "S3File"}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateS3FileList(v []types.S3File) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "S3FileList"}
+	for i := range v {
+		if err := validateS3File(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateS3FilesLocation(v *types.S3FilesLocation) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "S3FilesLocation"}
+	if v.Bucket == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Bucket"))
+	}
+	if v.FileList == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FileList"))
+	} else if v.FileList != nil {
+		if err := validateS3FileList(v.FileList); err != nil {
+			invalidParams.AddNested("FileList", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateS3PropertiesInput(v *types.S3PropertiesInput) error {
 	if v == nil {
 		return nil
@@ -6615,6 +7009,69 @@ func validateSearchSort(v *types.SearchSort) error {
 	}
 }
 
+func validateSnowflakePropertiesInput(v *types.SnowflakePropertiesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SnowflakePropertiesInput"}
+	if v.SnowflakeRole == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SnowflakeRole"))
+	}
+	if v.IdentityMapping == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IdentityMapping"))
+	} else if v.IdentityMapping != nil {
+		if err := validateIdentityMapping(v.IdentityMapping); err != nil {
+			invalidParams.AddNested("IdentityMapping", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.LineageSync != nil {
+		if err := validateLineageSyncInput(v.LineageSync); err != nil {
+			invalidParams.AddNested("LineageSync", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSnowflakePropertiesPatch(v *types.SnowflakePropertiesPatch) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SnowflakePropertiesPatch"}
+	if v.LineageSync != nil {
+		if err := validateLineageSyncInput(v.LineageSync); err != nil {
+			invalidParams.AddNested("LineageSync", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSourceLocation(v types.SourceLocation) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SourceLocation"}
+	switch uv := v.(type) {
+	case *types.SourceLocationMemberS3Files:
+		if err := validateS3FilesLocation(&uv.Value); err != nil {
+			invalidParams.AddNested("[s3Files]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateSubscribedListingInput(v *types.SubscribedListingInput) error {
 	if v == nil {
 		return nil
@@ -6639,6 +7096,24 @@ func validateSubscribedListingInputs(v []types.SubscribedListingInput) error {
 		if err := validateSubscribedListingInput(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSubscribedLocation(v *types.SubscribedLocation) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SubscribedLocation"}
+	if v.AccountId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AccountId"))
+	}
+	if v.Region == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Region"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -6730,6 +7205,24 @@ func validateUsernamePassword(v *types.UsernamePassword) error {
 	}
 	if v.Username == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Username"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateVpcPropertiesInput(v *types.VpcPropertiesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VpcPropertiesInput"}
+	if v.VpcId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VpcId"))
+	}
+	if v.SubnetIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SubnetIds"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -7242,6 +7735,27 @@ func validateOpCreateDataSourceInput(v *CreateDataSourceInput) error {
 	}
 }
 
+func validateOpCreateDesignationInput(v *CreateDesignationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateDesignationInput"}
+	if v.DomainIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainIdentifier"))
+	}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Policy == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Policy"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateDomainInput(v *CreateDomainInput) error {
 	if v == nil {
 		return nil
@@ -7648,6 +8162,11 @@ func validateOpCreateSubscriptionGrantInput(v *CreateSubscriptionGrantInput) err
 			invalidParams.AddNested("AssetTargetNames", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.SubscribedLocation != nil {
+		if err := validateSubscribedLocation(v.SubscribedLocation); err != nil {
+			invalidParams.AddNested("SubscribedLocation", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -7689,6 +8208,11 @@ func validateOpCreateSubscriptionRequestInput(v *CreateSubscriptionRequestInput)
 	if v.AssetScopes != nil {
 		if err := validateAcceptedAssetScopes(v.AssetScopes); err != nil {
 			invalidParams.AddNested("AssetScopes", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.DefaultSubscribedLocation != nil {
+		if err := validateSubscribedLocation(v.DefaultSubscribedLocation); err != nil {
+			invalidParams.AddNested("DefaultSubscribedLocation", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -7900,6 +8424,24 @@ func validateOpDeleteDataSourceInput(v *DeleteDataSourceInput) error {
 	}
 }
 
+func validateOpDeleteDesignationInput(v *DeleteDesignationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteDesignationInput"}
+	if v.DomainIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainIdentifier"))
+	}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteDomainInput(v *DeleteDomainInput) error {
 	if v == nil {
 		return nil
@@ -8067,6 +8609,24 @@ func validateOpDeleteGlossaryTermInput(v *DeleteGlossaryTermInput) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteGlossaryTermInput"}
+	if v.DomainIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainIdentifier"))
+	}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteLineageEventInput(v *DeleteLineageEventInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteLineageEventInput"}
 	if v.DomainIdentifier == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DomainIdentifier"))
 	}
@@ -8466,6 +9026,24 @@ func validateOpGetDataSourceRunInput(v *GetDataSourceRunInput) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "GetDataSourceRunInput"}
+	if v.DomainIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainIdentifier"))
+	}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetDesignationInput(v *GetDesignationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetDesignationInput"}
 	if v.DomainIdentifier == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DomainIdentifier"))
 	}
@@ -9184,6 +9762,21 @@ func validateOpListDataSourcesInput(v *ListDataSourcesInput) error {
 	}
 }
 
+func validateOpListDesignationsInput(v *ListDesignationsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListDesignationsInput"}
+	if v.DomainIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListDomainUnitsForParentInput(v *ListDomainUnitsForParentInput) error {
 	if v == nil {
 		return nil
@@ -9697,6 +10290,11 @@ func validateOpPutEnvironmentBlueprintConfigurationInput(v *PutEnvironmentBluepr
 	if v.EnabledRegions == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("EnabledRegions"))
 	}
+	if v.ResourceConfigurations != nil {
+		if err := validatePutResourceConfigurations(v.ResourceConfigurations); err != nil {
+			invalidParams.AddNested("ResourceConfigurations", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -10064,6 +10662,10 @@ func validateOpStartNotebookImportInput(v *StartNotebookImportInput) error {
 	}
 	if v.SourceLocation == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SourceLocation"))
+	} else if v.SourceLocation != nil {
+		if err := validateSourceLocation(v.SourceLocation); err != nil {
+			invalidParams.AddNested("SourceLocation", err.(smithy.InvalidParamsError))
+		}
 	}
 	if v.Name == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Name"))
@@ -10092,6 +10694,41 @@ func validateOpStartNotebookRunInput(v *StartNotebookRunInput) error {
 	if v.NetworkConfiguration != nil {
 		if err := validateNetworkConfig(v.NetworkConfiguration); err != nil {
 			invalidParams.AddNested("NetworkConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.NotificationConfiguration != nil {
+		if err := validateNotificationConfig(v.NotificationConfiguration); err != nil {
+			invalidParams.AddNested("NotificationConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpStartNotebookSyncInput(v *StartNotebookSyncInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StartNotebookSyncInput"}
+	if v.DomainIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainIdentifier"))
+	}
+	if v.OwningProjectIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("OwningProjectIdentifier"))
+	}
+	if v.SourceLocation == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SourceLocation"))
+	} else if v.SourceLocation != nil {
+		if err := validateSourceLocation(v.SourceLocation); err != nil {
+			invalidParams.AddNested("SourceLocation", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.GitMetadata != nil {
+		if err := validateGitMetadata(v.GitMetadata); err != nil {
+			invalidParams.AddNested("GitMetadata", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -10204,6 +10841,27 @@ func validateOpUpdateAssetFilterInput(v *UpdateAssetFilterInput) error {
 	}
 }
 
+func validateOpUpdateAssetOwnerInput(v *UpdateAssetOwnerInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateAssetOwnerInput"}
+	if v.DomainIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainIdentifier"))
+	}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if v.TargetProjectIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetProjectIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUpdateConnectionInput(v *UpdateConnectionInput) error {
 	if v == nil {
 		return nil
@@ -10247,6 +10905,24 @@ func validateOpUpdateDataSourceInput(v *UpdateDataSourceInput) error {
 		if err := validateDataSourceConfigurationInput(v.Configuration); err != nil {
 			invalidParams.AddNested("Configuration", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateDesignationInput(v *UpdateDesignationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateDesignationInput"}
+	if v.DomainIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainIdentifier"))
+	}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

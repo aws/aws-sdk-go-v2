@@ -198,6 +198,116 @@ func (DesiredState) Values() []DesiredState {
 	}
 }
 
+type DestinationEndpointConnectionState string
+
+// Enum values for DestinationEndpointConnectionState
+const (
+	DestinationEndpointConnectionStateConnected     DestinationEndpointConnectionState = "CONNECTED"
+	DestinationEndpointConnectionStateDisconnected  DestinationEndpointConnectionState = "DISCONNECTED"
+	DestinationEndpointConnectionStateConnecting    DestinationEndpointConnectionState = "CONNECTING"
+	DestinationEndpointConnectionStateDisconnecting DestinationEndpointConnectionState = "DISCONNECTING"
+)
+
+// Values returns all known values for DestinationEndpointConnectionState. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DestinationEndpointConnectionState) Values() []DestinationEndpointConnectionState {
+	return []DestinationEndpointConnectionState{
+		"CONNECTED",
+		"DISCONNECTED",
+		"CONNECTING",
+		"DISCONNECTING",
+	}
+}
+
+type DestinationEndpointNetworkingType string
+
+// Enum values for DestinationEndpointNetworkingType
+const (
+	DestinationEndpointNetworkingTypePublic DestinationEndpointNetworkingType = "PUBLIC"
+	DestinationEndpointNetworkingTypeVpc    DestinationEndpointNetworkingType = "VPC"
+)
+
+// Values returns all known values for DestinationEndpointNetworkingType. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DestinationEndpointNetworkingType) Values() []DestinationEndpointNetworkingType {
+	return []DestinationEndpointNetworkingType{
+		"PUBLIC",
+		"VPC",
+	}
+}
+
+type DestinationEndpointProtocol string
+
+// Enum values for DestinationEndpointProtocol
+const (
+	DestinationEndpointProtocolRtp         DestinationEndpointProtocol = "RTP"
+	DestinationEndpointProtocolRist        DestinationEndpointProtocol = "RIST"
+	DestinationEndpointProtocolSrtCaller   DestinationEndpointProtocol = "SRT_CALLER"
+	DestinationEndpointProtocolSrtListener DestinationEndpointProtocol = "SRT_LISTENER"
+)
+
+// Values returns all known values for DestinationEndpointProtocol. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DestinationEndpointProtocol) Values() []DestinationEndpointProtocol {
+	return []DestinationEndpointProtocol{
+		"RTP",
+		"RIST",
+		"SRT_CALLER",
+		"SRT_LISTENER",
+	}
+}
+
+type DestinationEndpointRegistrationState string
+
+// Enum values for DestinationEndpointRegistrationState
+const (
+	DestinationEndpointRegistrationStateRegistered         DestinationEndpointRegistrationState = "REGISTERED"
+	DestinationEndpointRegistrationStateRegistering        DestinationEndpointRegistrationState = "REGISTERING"
+	DestinationEndpointRegistrationStateDeregistering      DestinationEndpointRegistrationState = "DEREGISTERING"
+	DestinationEndpointRegistrationStateRegistrationFailed DestinationEndpointRegistrationState = "REGISTRATION_FAILED"
+)
+
+// Values returns all known values for DestinationEndpointRegistrationState. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DestinationEndpointRegistrationState) Values() []DestinationEndpointRegistrationState {
+	return []DestinationEndpointRegistrationState{
+		"REGISTERED",
+		"REGISTERING",
+		"DEREGISTERING",
+		"REGISTRATION_FAILED",
+	}
+}
+
+type DestinationEndpointType string
+
+// Enum values for DestinationEndpointType
+const (
+	DestinationEndpointTypeStandard    DestinationEndpointType = "STANDARD"
+	DestinationEndpointTypeRouterInput DestinationEndpointType = "ROUTER_INPUT"
+)
+
+// Values returns all known values for DestinationEndpointType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DestinationEndpointType) Values() []DestinationEndpointType {
+	return []DestinationEndpointType{
+		"STANDARD",
+		"ROUTER_INPUT",
+	}
+}
+
 type DurationUnits string
 
 // Enum values for DurationUnits
@@ -276,6 +386,68 @@ func (EncodingProfile) Values() []EncodingProfile {
 	}
 }
 
+type EndpointEncryptionSecretType string
+
+// Enum values for EndpointEncryptionSecretType
+const (
+	EndpointEncryptionSecretTypeAes128Key     EndpointEncryptionSecretType = "AES_128_KEY"
+	EndpointEncryptionSecretTypeAes192Key     EndpointEncryptionSecretType = "AES_192_KEY"
+	EndpointEncryptionSecretTypeAes256Key     EndpointEncryptionSecretType = "AES_256_KEY"
+	EndpointEncryptionSecretTypeSrtPassphrase EndpointEncryptionSecretType = "SRT_PASSPHRASE"
+)
+
+// Values returns all known values for EndpointEncryptionSecretType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EndpointEncryptionSecretType) Values() []EndpointEncryptionSecretType {
+	return []EndpointEncryptionSecretType{
+		"AES_128_KEY",
+		"AES_192_KEY",
+		"AES_256_KEY",
+		"SRT_PASSPHRASE",
+	}
+}
+
+type EndpointEncryptionType string
+
+// Enum values for EndpointEncryptionType
+const (
+	EndpointEncryptionTypeSecretsManager EndpointEncryptionType = "SECRETS_MANAGER"
+	EndpointEncryptionTypeAutomatic      EndpointEncryptionType = "AUTOMATIC"
+)
+
+// Values returns all known values for EndpointEncryptionType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EndpointEncryptionType) Values() []EndpointEncryptionType {
+	return []EndpointEncryptionType{
+		"SECRETS_MANAGER",
+		"AUTOMATIC",
+	}
+}
+
+type EndpointLifecycle string
+
+// Enum values for EndpointLifecycle
+const (
+	EndpointLifecycleManaged   EndpointLifecycle = "MANAGED"
+	EndpointLifecycleUnmanaged EndpointLifecycle = "UNMANAGED"
+)
+
+// Values returns all known values for EndpointLifecycle. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EndpointLifecycle) Values() []EndpointLifecycle {
+	return []EndpointLifecycle{
+		"MANAGED",
+		"UNMANAGED",
+	}
+}
+
 type EntitlementStatus string
 
 // Enum values for EntitlementStatus
@@ -292,6 +464,44 @@ func (EntitlementStatus) Values() []EntitlementStatus {
 	return []EntitlementStatus{
 		"ENABLED",
 		"DISABLED",
+	}
+}
+
+type FabricLatencyMode string
+
+// Enum values for FabricLatencyMode
+const (
+	FabricLatencyModeBalanced   FabricLatencyMode = "BALANCED"
+	FabricLatencyModeLowLatency FabricLatencyMode = "LOW_LATENCY"
+)
+
+// Values returns all known values for FabricLatencyMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FabricLatencyMode) Values() []FabricLatencyMode {
+	return []FabricLatencyMode{
+		"BALANCED",
+		"LOW_LATENCY",
+	}
+}
+
+type FabricSwitchingMode string
+
+// Enum values for FabricSwitchingMode
+const (
+	FabricSwitchingModeImmediate FabricSwitchingMode = "IMMEDIATE"
+	FabricSwitchingModeKeyFrame  FabricSwitchingMode = "KEY_FRAME"
+)
+
+// Values returns all known values for FabricSwitchingMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FabricSwitchingMode) Values() []FabricSwitchingMode {
+	return []FabricSwitchingMode{
+		"IMMEDIATE",
+		"KEY_FRAME",
 	}
 }
 
@@ -613,6 +823,25 @@ func (MediaStreamType) Values() []MediaStreamType {
 	}
 }
 
+type NdiOutputTimecodeSource string
+
+// Enum values for NdiOutputTimecodeSource
+const (
+	NdiOutputTimecodeSourceEmbeddedTimecode NdiOutputTimecodeSource = "EMBEDDED_TIMECODE"
+	NdiOutputTimecodeSourceUtcSystemTime    NdiOutputTimecodeSource = "UTC_SYSTEM_TIME"
+)
+
+// Values returns all known values for NdiOutputTimecodeSource. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NdiOutputTimecodeSource) Values() []NdiOutputTimecodeSource {
+	return []NdiOutputTimecodeSource{
+		"EMBEDDED_TIMECODE",
+		"UTC_SYSTEM_TIME",
+	}
+}
+
 type NdiState string
 
 // Enum values for NdiState
@@ -703,6 +932,7 @@ const (
 	ProtocolFujitsuQos   Protocol = "fujitsu-qos"
 	ProtocolUdp          Protocol = "udp"
 	ProtocolNdiSpeedHq   Protocol = "ndi-speed-hq"
+	ProtocolRtmpPush     Protocol = "rtmp-push"
 )
 
 // Values returns all known values for Protocol. Note that this can be expanded in
@@ -723,6 +953,7 @@ func (Protocol) Values() []Protocol {
 		"fujitsu-qos",
 		"udp",
 		"ndi-speed-hq",
+		"rtmp-push",
 	}
 }
 
@@ -770,6 +1001,44 @@ func (ReservationState) Values() []ReservationState {
 	}
 }
 
+type ResourceShareOwnership string
+
+// Enum values for ResourceShareOwnership
+const (
+	ResourceShareOwnershipOwned    ResourceShareOwnership = "OWNED"
+	ResourceShareOwnershipConsumed ResourceShareOwnership = "CONSUMED"
+)
+
+// Values returns all known values for ResourceShareOwnership. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ResourceShareOwnership) Values() []ResourceShareOwnership {
+	return []ResourceShareOwnership{
+		"OWNED",
+		"CONSUMED",
+	}
+}
+
+type ResourceShareState string
+
+// Enum values for ResourceShareState
+const (
+	ResourceShareStateShared   ResourceShareState = "SHARED"
+	ResourceShareStateUnshared ResourceShareState = "UNSHARED"
+)
+
+// Values returns all known values for ResourceShareState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ResourceShareState) Values() []ResourceShareState {
+	return []ResourceShareState{
+		"SHARED",
+		"UNSHARED",
+	}
+}
+
 type ResourceType string
 
 // Enum values for ResourceType
@@ -787,6 +1056,24 @@ func (ResourceType) Values() []ResourceType {
 	}
 }
 
+type RouterContentQualityAnalysisType string
+
+// Enum values for RouterContentQualityAnalysisType
+const (
+	RouterContentQualityAnalysisTypeContentLevel RouterContentQualityAnalysisType = "CONTENT_LEVEL"
+)
+
+// Values returns all known values for RouterContentQualityAnalysisType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RouterContentQualityAnalysisType) Values() []RouterContentQualityAnalysisType {
+	return []RouterContentQualityAnalysisType{
+		"CONTENT_LEVEL",
+	}
+}
+
 type RouterInputProtocol string
 
 // Enum values for RouterInputProtocol
@@ -795,6 +1082,7 @@ const (
 	RouterInputProtocolRist        RouterInputProtocol = "RIST"
 	RouterInputProtocolSrtCaller   RouterInputProtocol = "SRT_CALLER"
 	RouterInputProtocolSrtListener RouterInputProtocol = "SRT_LISTENER"
+	RouterInputProtocolRtmpPush    RouterInputProtocol = "RTMP_PUSH"
 )
 
 // Values returns all known values for RouterInputProtocol. Note that this can be
@@ -807,6 +1095,7 @@ func (RouterInputProtocol) Values() []RouterInputProtocol {
 		"RIST",
 		"SRT_CALLER",
 		"SRT_LISTENER",
+		"RTMP_PUSH",
 	}
 }
 
@@ -852,6 +1141,8 @@ const (
 	RouterInputTierInput100 RouterInputTier = "INPUT_100"
 	RouterInputTierInput50  RouterInputTier = "INPUT_50"
 	RouterInputTierInput20  RouterInputTier = "INPUT_20"
+	RouterInputTierInput500 RouterInputTier = "INPUT_500"
+	RouterInputTierInput250 RouterInputTier = "INPUT_250"
 )
 
 // Values returns all known values for RouterInputTier. Note that this can be
@@ -863,6 +1154,8 @@ func (RouterInputTier) Values() []RouterInputTier {
 		"INPUT_100",
 		"INPUT_50",
 		"INPUT_20",
+		"INPUT_500",
+		"INPUT_250",
 	}
 }
 
@@ -890,11 +1183,12 @@ type RouterInputType string
 
 // Enum values for RouterInputType
 const (
-	RouterInputTypeStandard         RouterInputType = "STANDARD"
-	RouterInputTypeFailover         RouterInputType = "FAILOVER"
-	RouterInputTypeMerge            RouterInputType = "MERGE"
-	RouterInputTypeMediaconnectFlow RouterInputType = "MEDIACONNECT_FLOW"
-	RouterInputTypeMedialiveChannel RouterInputType = "MEDIALIVE_CHANNEL"
+	RouterInputTypeStandard            RouterInputType = "STANDARD"
+	RouterInputTypeFailover            RouterInputType = "FAILOVER"
+	RouterInputTypeMerge               RouterInputType = "MERGE"
+	RouterInputTypeMediaconnectFlow    RouterInputType = "MEDIACONNECT_FLOW"
+	RouterInputTypeMedialiveChannel    RouterInputType = "MEDIALIVE_CHANNEL"
+	RouterInputTypeDestinationEndpoint RouterInputType = "DESTINATION_ENDPOINT"
 )
 
 // Values returns all known values for RouterInputType. Note that this can be
@@ -908,6 +1202,7 @@ func (RouterInputType) Values() []RouterInputType {
 		"MERGE",
 		"MEDIACONNECT_FLOW",
 		"MEDIALIVE_CHANNEL",
+		"DESTINATION_ENDPOINT",
 	}
 }
 
@@ -965,6 +1260,7 @@ const (
 	RouterOutputProtocolRist        RouterOutputProtocol = "RIST"
 	RouterOutputProtocolSrtCaller   RouterOutputProtocol = "SRT_CALLER"
 	RouterOutputProtocolSrtListener RouterOutputProtocol = "SRT_LISTENER"
+	RouterOutputProtocolRtmpPush    RouterOutputProtocol = "RTMP_PUSH"
 )
 
 // Values returns all known values for RouterOutputProtocol. Note that this can be
@@ -977,6 +1273,7 @@ func (RouterOutputProtocol) Values() []RouterOutputProtocol {
 		"RIST",
 		"SRT_CALLER",
 		"SRT_LISTENER",
+		"RTMP_PUSH",
 	}
 }
 
@@ -1043,6 +1340,8 @@ const (
 	RouterOutputTierOutput100 RouterOutputTier = "OUTPUT_100"
 	RouterOutputTierOutput50  RouterOutputTier = "OUTPUT_50"
 	RouterOutputTierOutput20  RouterOutputTier = "OUTPUT_20"
+	RouterOutputTierOutput500 RouterOutputTier = "OUTPUT_500"
+	RouterOutputTierOutput250 RouterOutputTier = "OUTPUT_250"
 )
 
 // Values returns all known values for RouterOutputTier. Note that this can be
@@ -1054,6 +1353,8 @@ func (RouterOutputTier) Values() []RouterOutputTier {
 		"OUTPUT_100",
 		"OUTPUT_50",
 		"OUTPUT_20",
+		"OUTPUT_500",
+		"OUTPUT_250",
 	}
 }
 
@@ -1064,6 +1365,7 @@ const (
 	RouterOutputTypeStandard         RouterOutputType = "STANDARD"
 	RouterOutputTypeMediaconnectFlow RouterOutputType = "MEDIACONNECT_FLOW"
 	RouterOutputTypeMedialiveInput   RouterOutputType = "MEDIALIVE_INPUT"
+	RouterOutputTypeSourceEndpoint   RouterOutputType = "SOURCE_ENDPOINT"
 )
 
 // Values returns all known values for RouterOutputType. Note that this can be
@@ -1075,6 +1377,7 @@ func (RouterOutputType) Values() []RouterOutputType {
 		"STANDARD",
 		"MEDIACONNECT_FLOW",
 		"MEDIALIVE_INPUT",
+		"SOURCE_ENDPOINT",
 	}
 }
 
@@ -1097,6 +1400,25 @@ func (RoutingScope) Values() []RoutingScope {
 	}
 }
 
+type RtmpPushNamingType string
+
+// Enum values for RtmpPushNamingType
+const (
+	RtmpPushNamingTypeManual    RtmpPushNamingType = "MANUAL"
+	RtmpPushNamingTypeAutomatic RtmpPushNamingType = "AUTOMATIC"
+)
+
+// Values returns all known values for RtmpPushNamingType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RtmpPushNamingType) Values() []RtmpPushNamingType {
+	return []RtmpPushNamingType{
+		"MANUAL",
+		"AUTOMATIC",
+	}
+}
+
 type ScanMode string
 
 // Enum values for ScanMode
@@ -1115,6 +1437,139 @@ func (ScanMode) Values() []ScanMode {
 		"progressive",
 		"interlace",
 		"progressive-segmented-frame",
+	}
+}
+
+type SourceEndpointConnectionState string
+
+// Enum values for SourceEndpointConnectionState
+const (
+	SourceEndpointConnectionStateConnected     SourceEndpointConnectionState = "CONNECTED"
+	SourceEndpointConnectionStateDisconnected  SourceEndpointConnectionState = "DISCONNECTED"
+	SourceEndpointConnectionStateConnecting    SourceEndpointConnectionState = "CONNECTING"
+	SourceEndpointConnectionStateDisconnecting SourceEndpointConnectionState = "DISCONNECTING"
+)
+
+// Values returns all known values for SourceEndpointConnectionState. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SourceEndpointConnectionState) Values() []SourceEndpointConnectionState {
+	return []SourceEndpointConnectionState{
+		"CONNECTED",
+		"DISCONNECTED",
+		"CONNECTING",
+		"DISCONNECTING",
+	}
+}
+
+type SourceEndpointNetworkingType string
+
+// Enum values for SourceEndpointNetworkingType
+const (
+	SourceEndpointNetworkingTypePublic SourceEndpointNetworkingType = "PUBLIC"
+	SourceEndpointNetworkingTypeVpc    SourceEndpointNetworkingType = "VPC"
+)
+
+// Values returns all known values for SourceEndpointNetworkingType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SourceEndpointNetworkingType) Values() []SourceEndpointNetworkingType {
+	return []SourceEndpointNetworkingType{
+		"PUBLIC",
+		"VPC",
+	}
+}
+
+type SourceEndpointProtocol string
+
+// Enum values for SourceEndpointProtocol
+const (
+	SourceEndpointProtocolRtp         SourceEndpointProtocol = "RTP"
+	SourceEndpointProtocolRist        SourceEndpointProtocol = "RIST"
+	SourceEndpointProtocolSrtCaller   SourceEndpointProtocol = "SRT_CALLER"
+	SourceEndpointProtocolSrtListener SourceEndpointProtocol = "SRT_LISTENER"
+)
+
+// Values returns all known values for SourceEndpointProtocol. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SourceEndpointProtocol) Values() []SourceEndpointProtocol {
+	return []SourceEndpointProtocol{
+		"RTP",
+		"RIST",
+		"SRT_CALLER",
+		"SRT_LISTENER",
+	}
+}
+
+type SourceEndpointRegistrationState string
+
+// Enum values for SourceEndpointRegistrationState
+const (
+	SourceEndpointRegistrationStateRegistered         SourceEndpointRegistrationState = "REGISTERED"
+	SourceEndpointRegistrationStateRegistering        SourceEndpointRegistrationState = "REGISTERING"
+	SourceEndpointRegistrationStateDeregistering      SourceEndpointRegistrationState = "DEREGISTERING"
+	SourceEndpointRegistrationStateRegistrationFailed SourceEndpointRegistrationState = "REGISTRATION_FAILED"
+)
+
+// Values returns all known values for SourceEndpointRegistrationState. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SourceEndpointRegistrationState) Values() []SourceEndpointRegistrationState {
+	return []SourceEndpointRegistrationState{
+		"REGISTERED",
+		"REGISTERING",
+		"DEREGISTERING",
+		"REGISTRATION_FAILED",
+	}
+}
+
+type SourceEndpointType string
+
+// Enum values for SourceEndpointType
+const (
+	SourceEndpointTypeStandard     SourceEndpointType = "STANDARD"
+	SourceEndpointTypeRouterOutput SourceEndpointType = "ROUTER_OUTPUT"
+)
+
+// Values returns all known values for SourceEndpointType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SourceEndpointType) Values() []SourceEndpointType {
+	return []SourceEndpointType{
+		"STANDARD",
+		"ROUTER_OUTPUT",
+	}
+}
+
+type SourceMediaStreamType string
+
+// Enum values for SourceMediaStreamType
+const (
+	SourceMediaStreamTypeVideo   SourceMediaStreamType = "VIDEO"
+	SourceMediaStreamTypeAudio   SourceMediaStreamType = "AUDIO"
+	SourceMediaStreamTypeData    SourceMediaStreamType = "DATA"
+	SourceMediaStreamTypeUnknown SourceMediaStreamType = "UNKNOWN"
+)
+
+// Values returns all known values for SourceMediaStreamType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SourceMediaStreamType) Values() []SourceMediaStreamType {
+	return []SourceMediaStreamType{
+		"VIDEO",
+		"AUDIO",
+		"DATA",
+		"UNKNOWN",
 	}
 }
 
@@ -1234,5 +1689,148 @@ func (ThumbnailState) Values() []ThumbnailState {
 	return []ThumbnailState{
 		"ENABLED",
 		"DISABLED",
+	}
+}
+
+type TlsEncryptionType string
+
+// Enum values for TlsEncryptionType
+const (
+	TlsEncryptionTypePublic TlsEncryptionType = "PUBLIC"
+)
+
+// Values returns all known values for TlsEncryptionType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TlsEncryptionType) Values() []TlsEncryptionType {
+	return []TlsEncryptionType{
+		"PUBLIC",
+	}
+}
+
+type VideoColorimetry string
+
+// Enum values for VideoColorimetry
+const (
+	VideoColorimetryBt709       VideoColorimetry = "BT709"
+	VideoColorimetryBt470m      VideoColorimetry = "BT470M"
+	VideoColorimetryBt470bg     VideoColorimetry = "BT470BG"
+	VideoColorimetryBt601       VideoColorimetry = "BT601"
+	VideoColorimetrySmpte240m   VideoColorimetry = "SMPTE240M"
+	VideoColorimetryGenericFilm VideoColorimetry = "GENERIC_FILM"
+	VideoColorimetryBt2020      VideoColorimetry = "BT2020"
+	VideoColorimetrySmpte428    VideoColorimetry = "SMPTE428"
+	VideoColorimetrySmpte431    VideoColorimetry = "SMPTE431"
+	VideoColorimetrySmpte432    VideoColorimetry = "SMPTE432"
+)
+
+// Values returns all known values for VideoColorimetry. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VideoColorimetry) Values() []VideoColorimetry {
+	return []VideoColorimetry{
+		"BT709",
+		"BT470M",
+		"BT470BG",
+		"BT601",
+		"SMPTE240M",
+		"GENERIC_FILM",
+		"BT2020",
+		"SMPTE428",
+		"SMPTE431",
+		"SMPTE432",
+	}
+}
+
+type VideoMatrixCoefficients string
+
+// Enum values for VideoMatrixCoefficients
+const (
+	VideoMatrixCoefficientsIdentity               VideoMatrixCoefficients = "IDENTITY"
+	VideoMatrixCoefficientsBt709                  VideoMatrixCoefficients = "BT709"
+	VideoMatrixCoefficientsFcc                    VideoMatrixCoefficients = "FCC"
+	VideoMatrixCoefficientsBt470bg                VideoMatrixCoefficients = "BT470BG"
+	VideoMatrixCoefficientsBt601                  VideoMatrixCoefficients = "BT601"
+	VideoMatrixCoefficientsSmpte240m              VideoMatrixCoefficients = "SMPTE240M"
+	VideoMatrixCoefficientsYcgco                  VideoMatrixCoefficients = "YCGCO"
+	VideoMatrixCoefficientsBt2020Ncl              VideoMatrixCoefficients = "BT2020_NCL"
+	VideoMatrixCoefficientsBt2020Cl               VideoMatrixCoefficients = "BT2020_CL"
+	VideoMatrixCoefficientsSmpte2085              VideoMatrixCoefficients = "SMPTE2085"
+	VideoMatrixCoefficientsChromaticityDerivedNcl VideoMatrixCoefficients = "CHROMATICITY_DERIVED_NCL"
+	VideoMatrixCoefficientsChromaticityDerivedCl  VideoMatrixCoefficients = "CHROMATICITY_DERIVED_CL"
+	VideoMatrixCoefficientsBt2100Ictcp            VideoMatrixCoefficients = "BT2100_ICTCP"
+	VideoMatrixCoefficientsIptC2                  VideoMatrixCoefficients = "IPT_C2"
+)
+
+// Values returns all known values for VideoMatrixCoefficients. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VideoMatrixCoefficients) Values() []VideoMatrixCoefficients {
+	return []VideoMatrixCoefficients{
+		"IDENTITY",
+		"BT709",
+		"FCC",
+		"BT470BG",
+		"BT601",
+		"SMPTE240M",
+		"YCGCO",
+		"BT2020_NCL",
+		"BT2020_CL",
+		"SMPTE2085",
+		"CHROMATICITY_DERIVED_NCL",
+		"CHROMATICITY_DERIVED_CL",
+		"BT2100_ICTCP",
+		"IPT_C2",
+	}
+}
+
+type VideoTransferCharacteristics string
+
+// Enum values for VideoTransferCharacteristics
+const (
+	VideoTransferCharacteristicsBt709      VideoTransferCharacteristics = "BT709"
+	VideoTransferCharacteristicsBt470m     VideoTransferCharacteristics = "BT470M"
+	VideoTransferCharacteristicsBt470bg    VideoTransferCharacteristics = "BT470BG"
+	VideoTransferCharacteristicsBt601      VideoTransferCharacteristics = "BT601"
+	VideoTransferCharacteristicsSmpte240m  VideoTransferCharacteristics = "SMPTE240M"
+	VideoTransferCharacteristicsLinear     VideoTransferCharacteristics = "LINEAR"
+	VideoTransferCharacteristicsLog100     VideoTransferCharacteristics = "LOG100"
+	VideoTransferCharacteristicsLog316     VideoTransferCharacteristics = "LOG316"
+	VideoTransferCharacteristicsIec6196624 VideoTransferCharacteristics = "IEC61966_2_4"
+	VideoTransferCharacteristicsBt1361Ecg  VideoTransferCharacteristics = "BT1361_ECG"
+	VideoTransferCharacteristicsIec6196621 VideoTransferCharacteristics = "IEC61966_2_1"
+	VideoTransferCharacteristicsBt202010   VideoTransferCharacteristics = "BT2020_10"
+	VideoTransferCharacteristicsBt202012   VideoTransferCharacteristics = "BT2020_12"
+	VideoTransferCharacteristicsBt2100Pq   VideoTransferCharacteristics = "BT2100_PQ"
+	VideoTransferCharacteristicsSmpte428   VideoTransferCharacteristics = "SMPTE428"
+	VideoTransferCharacteristicsBt2100Hlg  VideoTransferCharacteristics = "BT2100_HLG"
+)
+
+// Values returns all known values for VideoTransferCharacteristics. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VideoTransferCharacteristics) Values() []VideoTransferCharacteristics {
+	return []VideoTransferCharacteristics{
+		"BT709",
+		"BT470M",
+		"BT470BG",
+		"BT601",
+		"SMPTE240M",
+		"LINEAR",
+		"LOG100",
+		"LOG316",
+		"IEC61966_2_4",
+		"BT1361_ECG",
+		"IEC61966_2_1",
+		"BT2020_10",
+		"BT2020_12",
+		"BT2100_PQ",
+		"SMPTE428",
+		"BT2100_HLG",
 	}
 }

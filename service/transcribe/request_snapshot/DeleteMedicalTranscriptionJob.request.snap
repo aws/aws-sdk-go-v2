@@ -1,0 +1,7 @@
+POST /service/Transcribe/operation/DeleteMedicalTranscriptionJob
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿xMedicalTranscriptionJobNamex__MedicalTranscriptionJobName__ÿ

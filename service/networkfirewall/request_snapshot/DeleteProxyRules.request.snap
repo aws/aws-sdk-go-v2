@@ -1,0 +1,7 @@
+POST /service/NetworkFirewall_20201112/operation/DeleteProxyRules
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿qProxyRuleGroupArnu__ProxyRuleGroupArn__rProxyRuleGroupNamev__ProxyRuleGroupName__eRulesŸj__Member__j__Member__ÿÿ

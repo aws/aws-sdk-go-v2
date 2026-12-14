@@ -4,11 +4,10 @@ package cloudformation
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudformation/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Sends a signal to the specified resource with a success or failure status. You
@@ -53,15 +52,36 @@ type SignalResourceInput struct {
 	// This member is required.
 	Status types.ResourceSignalStatus
 
-	// A unique ID of the signal. When you signal Amazon EC2 instances or Amazon EC2
-	// Auto Scaling groups, specify the instance ID that you are signaling as the
-	// unique ID. If you send multiple signals to a single resource (such as signaling
-	// a wait condition), each signal requires a different unique ID.
+	// A unique ID of the signal. When you signal Amazon EC2 instances or Auto Scaling
+	// groups, specify the instance ID that you are signaling as the unique ID. If you
+	// send multiple signals to a single resource (such as signaling a wait condition),
+	// each signal requires a different unique ID.
 	//
 	// This member is required.
 	UniqueId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *SignalResourceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SignalResourceInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SignalResourceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LogicalResourceId != nil {
+		s.WriteString(schemas.SignalResourceInput_LogicalResourceId, *v.LogicalResourceId)
+	}
+	if v.StackName != nil {
+		s.WriteString(schemas.SignalResourceInput_StackName, *v.StackName)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.SignalResourceInput_Status, string(v.Status))
+	}
+	if v.UniqueId != nil {
+		s.WriteString(schemas.SignalResourceInput_UniqueId, *v.UniqueId)
+	}
 }
 
 type SignalResourceOutput struct {
@@ -71,77 +91,42 @@ type SignalResourceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SignalResourceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SignalResourceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *SignalResourceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationSignalResourceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SignalResource, schemas.SignalResourceInput, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpSignalResource{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SignalResource, schemas.SignalResourceInput, nil), output: &SignalResourceOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpSignalResource{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "SignalResource"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpSignalResourceValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opSignalResource(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -156,22 +141,8 @@ func (c *Client) addOperationSignalResourceMiddlewares(stack *middleware.Stack, 
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opSignalResource(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "SignalResource",
-	}
 }

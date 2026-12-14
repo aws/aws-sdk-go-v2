@@ -1,0 +1,7 @@
+POST /service/Context/operation/ExecuteSql
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nagentContextIdr__AgentContextId__lconnectionIdp__ConnectionId__equery¡csql¿istatementm__Statement__ftablesŸ¡lglueTableArnx'__SqlTableReferenceMemberGlueTableArn__¡lglueTableArnx'__SqlTableReferenceMemberGlueTableArn__ÿÿÿ

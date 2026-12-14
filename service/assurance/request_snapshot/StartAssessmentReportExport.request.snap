@@ -1,0 +1,7 @@
+POST /service/Assurance/operation/StartAssessmentReportExport
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿jcontrolIdsŸj__Member__j__Member__ÿnenvironmentArnr__EnvironmentArn__iframeworkm__Framework__pframeworkVersiont__FrameworkVersion__gprojectk__Project__ÿ

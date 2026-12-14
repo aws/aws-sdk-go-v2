@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a subnet CIDR reservation. For more information, see [Subnet CIDR reservations] in the Amazon VPC
@@ -69,6 +68,33 @@ type CreateSubnetCidrReservationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateSubnetCidrReservationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateSubnetCidrReservationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateSubnetCidrReservationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Cidr != nil {
+		s.WriteString(schemas.CreateSubnetCidrReservationRequest_Cidr, *v.Cidr)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateSubnetCidrReservationRequest_Description, *v.Description)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateSubnetCidrReservationRequest_DryRun, *v.DryRun)
+	}
+	if v.ReservationType != "" {
+		s.WriteString(schemas.CreateSubnetCidrReservationRequest_ReservationType, string(v.ReservationType))
+	}
+	if v.SubnetId != nil {
+		s.WriteString(schemas.CreateSubnetCidrReservationRequest_SubnetId, *v.SubnetId)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateSubnetCidrReservationRequest_TagSpecifications, v.TagSpecifications)
+	}
+}
+
 type CreateSubnetCidrReservationOutput struct {
 
 	// Information about the created subnet CIDR reservation.
@@ -80,77 +106,50 @@ type CreateSubnetCidrReservationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateSubnetCidrReservationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateSubnetCidrReservationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateSubnetCidrReservationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SubnetCidrReservation != nil {
+		s.WriteStruct(schemas.CreateSubnetCidrReservationResult_SubnetCidrReservation)
+		v.SubnetCidrReservation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateSubnetCidrReservationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateSubnetCidrReservationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateSubnetCidrReservationResult_SubnetCidrReservation:
+			v.SubnetCidrReservation = &types.SubnetCidrReservation{}
+			return v.SubnetCidrReservation.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateSubnetCidrReservationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateSubnetCidrReservation, schemas.CreateSubnetCidrReservationRequest, schemas.CreateSubnetCidrReservationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateSubnetCidrReservation{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateSubnetCidrReservation, schemas.CreateSubnetCidrReservationRequest, schemas.CreateSubnetCidrReservationResult), output: &CreateSubnetCidrReservationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateSubnetCidrReservation{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateSubnetCidrReservation"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateSubnetCidrReservationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateSubnetCidrReservation(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -165,22 +164,8 @@ func (c *Client) addOperationCreateSubnetCidrReservationMiddlewares(stack *middl
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateSubnetCidrReservation(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateSubnetCidrReservation",
-	}
 }

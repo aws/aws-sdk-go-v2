@@ -1,0 +1,5 @@
+PUT /apps/__AppId__/one-time-price/__OneTimePriceId__
+
+Content-Type: application/json
+
+{"clientToken":"__ClientToken__","definition":{"capacity":1,"metricId":"__MetricId__","name":"__Name__","price":{"amount":"__Amount__","currencyCode":"__CurrencyCode__"}}}

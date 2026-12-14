@@ -15,6 +15,7 @@ import (
 	smithy "github.com/aws/smithy-go"
 	smithyauth "github.com/aws/smithy-go/auth"
 	smithyendpoints "github.com/aws/smithy-go/endpoints"
+	"github.com/aws/smithy-go/endpoints/private/bdd"
 	"github.com/aws/smithy-go/endpoints/private/rulesfn"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -230,6 +231,8 @@ func bindRegion(region string) (*string, error) {
 	return aws.String(endpoints.MapFIPSRegion(region)), nil
 }
 
+var _ = rulesfn.StringSlice(nil)
+
 // EndpointParameters provides the parameters that influence how endpoints are
 // resolved.
 type EndpointParameters struct {
@@ -293,6 +296,12 @@ type EndpointParameters struct {
 	//
 	// Parameter is required.
 	ResourceArnList []string
+
+	// Set to true for SearchVectors to route to the Search FQDN
+	//
+	// Parameter is
+	// required.
+	IsSearchOperation *bool
 }
 
 // ValidateRequired validates required parameters are set.
@@ -321,21 +330,657 @@ func (p EndpointParameters) WithDefaults() EndpointParameters {
 	return p
 }
 
-type stringSlice []string
+const bddRoot int32 = 2
 
-func (s stringSlice) Get(i int) *string {
-	if i < 0 || i >= len(s) {
-		return nil
+var bddNodes = [270]int32{
+	-1, 1, -1, 0, 6, 3, 1, 4, 100000035, 2, 100000001, 5, 3, 100000002, 100000004, 1, 85, 7, 2, 69, 8, 3, 38, 9, 4, 10, 100000035, 5, 100000007, 11, 11, 12, 77, 12, 18, 13, 13, 18, 14, 14, 18, 15, 15, 18, 16, 16, 18, 17, 32, 100000017, 77, 17, 37, 19, 18, 20, 25, 19, 21, 25, 20, 22, 25, 21, 23, 25, 22, 24, 25, 23, 36, 25, 24, 26, 32, 25, 27, 32, 26, 28, 32, 27, 29, 32, 28, 30, 32, 29, 31, 32, 30, 35, 32, 31, 33, 37, 33, 34, 100000026, 35, 100000033, 100000034, 35, 100000031, 100000032, 35, 100000029, 100000030, 32, 100000027, 77, 4, 39, 100000035, 5, 100000006, 40, 9, 41, 100000028, 11, 42, 68, 12, 48, 43, 13, 48, 44, 14, 48, 45, 15, 48, 46, 16, 48, 47, 32, 100000017, 68, 17, 67, 49, 18, 50, 55, 19, 51, 55, 20, 52, 55, 21, 53, 55, 22, 54, 55, 23, 66, 55, 24, 56, 62, 25, 57, 62, 26, 58, 62, 27, 59, 62, 28, 60, 62, 29, 61, 62, 30, 65, 62, 31, 63, 67, 33, 64, 100000026, 35, 100000024, 100000025, 35, 100000022, 100000023, 35, 100000020, 100000021, 32, 100000027, 68, 35, 100000018, 100000019, 3, 78, 70, 4, 71, 100000035, 5, 100000005, 72, 6, 73, 100000016, 11, 74, 75, 32, 100000008, 75, 34, 77, 76, 35, 100000014, 100000015, 35, 100000012, 100000013, 4, 79, 100000035, 5, 100000005, 80, 6, 81, 100000011, 9, 82, 100000011, 11, 83, 84, 32, 100000008, 84, 35, 100000009, 100000010, 2, 100000001, 86, 3, 100000002, 87, 4, 88, 100000004, 7, 89, 100000004, 8, 100000003, 90, 10, 100000003, 100000004}
+
+type conditionContext struct {
+	PartitionResult *awsrulesfn.PartitionConfig
+	parsedEndpoint  *rulesfn.URL
+	ParsedArn_ssa_2 *awsrulesfn.ARN
+	FirstArn        *string
+	ParsedArn_ssa_1 *awsrulesfn.ARN
+}
+
+func evalCondition(idx int, params *EndpointParameters, c *conditionContext) bool {
+	switch idx {
+	case 0:
+		return params.Region != nil
+	case 1:
+		return params.Endpoint != nil
+	case 2:
+		return *params.UseFIPS == true
+	case 3:
+		return *params.UseDualStack == true
+	case 4:
+		if v := awsrulesfn.GetPartition(*params.Region); v != nil {
+			c.PartitionResult = v
+			return true
+		}
+		return false
+	case 5:
+		return *params.Region == "local"
+	case 6:
+		return c.PartitionResult.SupportsFIPS == true
+	case 7:
+		if v := rulesfn.ParseURL(*params.Endpoint); v != nil {
+			c.parsedEndpoint = v
+			return true
+		}
+		return false
+	case 8:
+		return func() string {
+			var out strings.Builder
+			out.WriteString("dynamodb.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}() == c.parsedEndpoint.Authority
+	case 9:
+		return c.PartitionResult.SupportsDualStack == true
+	case 10:
+		return func() string {
+			var out strings.Builder
+			out.WriteString("search-dynamodb.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}() == c.parsedEndpoint.Authority
+	case 11:
+		return params.AccountIdEndpointMode != nil
+	case 12:
+		return *params.Region == "us-gov-east-1"
+	case 13:
+		return *params.Region == "cn-north-1"
+	case 14:
+		return *params.Region == "cn-northwest-1"
+	case 15:
+		return *params.Region == "us-gov-west-1"
+	case 16:
+		return c.PartitionResult.Name == "aws"
+	case 17:
+		return *params.AccountIdEndpointMode == "disabled"
+	case 18:
+		return params.ResourceArn != nil
+	case 19:
+		if v := awsrulesfn.ParseARN(*params.ResourceArn); v != nil {
+			c.ParsedArn_ssa_2 = v
+			return true
+		}
+		return false
+	case 20:
+		return c.ParsedArn_ssa_2.Service == "dynamodb"
+	case 21:
+		return c.ParsedArn_ssa_2.Region == *params.Region
+	case 22:
+		return rulesfn.IsValidHostLabel(c.ParsedArn_ssa_2.AccountId, false)
+	case 23:
+		return rulesfn.IsValidHostLabel(c.ParsedArn_ssa_2.Region, false)
+	case 24:
+		return params.ResourceArnList != nil
+	case 25:
+		if v := rulesfn.StringSlice(params.ResourceArnList).Get(0); v != nil {
+			c.FirstArn = v
+			return true
+		}
+		return false
+	case 26:
+		if v := awsrulesfn.ParseARN(*c.FirstArn); v != nil {
+			c.ParsedArn_ssa_1 = v
+			return true
+		}
+		return false
+	case 27:
+		return c.ParsedArn_ssa_1.Region == *params.Region
+	case 28:
+		return c.ParsedArn_ssa_1.Service == "dynamodb"
+	case 29:
+		return rulesfn.IsValidHostLabel(c.ParsedArn_ssa_1.AccountId, false)
+	case 30:
+		return rulesfn.IsValidHostLabel(c.ParsedArn_ssa_1.Region, false)
+	case 31:
+		return params.AccountId != nil
+	case 32:
+		return *params.AccountIdEndpointMode == "required"
+	case 33:
+		return rulesfn.IsValidHostLabel(*params.AccountId, false)
+	case 34:
+		return c.PartitionResult.Name == "aws-us-gov"
+	case 35:
+		return func() bool {
+			if v := params.IsSearchOperation; v != nil {
+				return *v
+			}
+			return false
+		}() == true
 	}
+	return false
+}
 
-	v := s[i]
-	return &v
+func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (smithyendpoints.Endpoint, error) {
+	switch idx {
+	case 0:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint resolution failed: no matching rule")
+	case 1:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: FIPS and custom endpoint are not supported")
+	case 2:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: Dualstack and custom endpoint are not supported")
+	case 3:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Endpoint override is not supported for dual-stack endpoints. Please enable dual-stack functionality by enabling the configuration. For more details, see: https://docs.aws.amazon.com/sdkref/latest/guide/feature-endpoints.html")
+	case 4:
+		uriString := *params.Endpoint
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 5:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: FIPS and local endpoint are not supported")
+	case 6:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: Dualstack and local endpoint are not supported")
+	case 7:
+		uriString := "http://localhost:8000"
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				smithyauth.SetAuthOptions(&out, []*smithyauth.Option{
+					{
+						SchemeID: "sigv4",
+						SignerProperties: func() smithy.Properties {
+							var sp smithy.Properties
+							smithyhttp.SetSigV4SigningName(&sp, "dynamodb")
+							smithyhttp.SetSigV4ASigningName(&sp, "dynamodb")
+
+							smithyhttp.SetSigV4SigningRegion(&sp, "us-east-1")
+							return sp
+						}(),
+					},
+				})
+				return out
+			}(),
+		}, nil
+	case 8:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: AccountIdEndpointMode is required and FIPS is enabled, but FIPS account endpoints are not supported")
+	case 9:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://search-dynamodb-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 10:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://dynamodb-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 11:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "FIPS and DualStack are enabled, but this partition does not support one or both")
+	case 12:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://search-dynamodb.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 13:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://dynamodb.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 14:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://search-dynamodb-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 15:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://dynamodb-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 16:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled but this partition does not support FIPS")
+	case 17:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region")
+	case 18:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://search-dynamodb.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 19:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://dynamodb.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 20:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.ParsedArn_ssa_2.AccountId)
+			out.WriteString(".search-ddb.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				out.Set("metricValues", []interface{}{
+					"O",
+				})
+				return out
+			}(),
+		}, nil
+	case 21:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.ParsedArn_ssa_2.AccountId)
+			out.WriteString(".ddb.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				out.Set("metricValues", []interface{}{
+					"O",
+				})
+				return out
+			}(),
+		}, nil
+	case 22:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.ParsedArn_ssa_1.AccountId)
+			out.WriteString(".search-ddb.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				out.Set("metricValues", []interface{}{
+					"O",
+				})
+				return out
+			}(),
+		}, nil
+	case 23:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.ParsedArn_ssa_1.AccountId)
+			out.WriteString(".ddb.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				out.Set("metricValues", []interface{}{
+					"O",
+				})
+				return out
+			}(),
+		}, nil
+	case 24:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*params.AccountId)
+			out.WriteString(".search-ddb.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				out.Set("metricValues", []interface{}{
+					"O",
+				})
+				return out
+			}(),
+		}, nil
+	case 25:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*params.AccountId)
+			out.WriteString(".ddb.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				out.Set("metricValues", []interface{}{
+					"O",
+				})
+				return out
+			}(),
+		}, nil
+	case 26:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Credentials-sourced account ID parameter is invalid")
+	case 27:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "AccountIdEndpointMode is required but no AccountID was provided or able to be loaded")
+	case 28:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled but this partition does not support DualStack")
+	case 29:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.ParsedArn_ssa_2.AccountId)
+			out.WriteString(".search-ddb.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				out.Set("metricValues", []interface{}{
+					"O",
+				})
+				return out
+			}(),
+		}, nil
+	case 30:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.ParsedArn_ssa_2.AccountId)
+			out.WriteString(".ddb.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				out.Set("metricValues", []interface{}{
+					"O",
+				})
+				return out
+			}(),
+		}, nil
+	case 31:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.ParsedArn_ssa_1.AccountId)
+			out.WriteString(".search-ddb.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				out.Set("metricValues", []interface{}{
+					"O",
+				})
+				return out
+			}(),
+		}, nil
+	case 32:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.ParsedArn_ssa_1.AccountId)
+			out.WriteString(".ddb.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				out.Set("metricValues", []interface{}{
+					"O",
+				})
+				return out
+			}(),
+		}, nil
+	case 33:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*params.AccountId)
+			out.WriteString(".search-ddb.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				out.Set("metricValues", []interface{}{
+					"O",
+				})
+				return out
+			}(),
+		}, nil
+	case 34:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*params.AccountId)
+			out.WriteString(".ddb.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				out.Set("metricValues", []interface{}{
+					"O",
+				})
+				return out
+			}(),
+		}, nil
+	case 35:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: Missing Region")
+	}
+	return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, invalid result index: %d", idx)
 }
 
 // EndpointResolverV2 provides the interface for resolving service endpoints.
 type EndpointResolverV2 interface {
-	// ResolveEndpoint attempts to resolve the endpoint with the provided options,
-	// returning the endpoint if found. Otherwise an error is returned.
 	ResolveEndpoint(ctx context.Context, params EndpointParameters) (
 		smithyendpoints.Endpoint, error,
 	)
@@ -359,583 +1004,12 @@ func (r *resolver) ResolveEndpoint(
 	if err = params.ValidateRequired(); err != nil {
 		return endpoint, fmt.Errorf("endpoint parameters are not valid, %w", err)
 	}
-	_UseDualStack := *params.UseDualStack
-	_ = _UseDualStack
-	_UseFIPS := *params.UseFIPS
-	_ = _UseFIPS
 
-	if exprVal := params.Endpoint; exprVal != nil {
-		_Endpoint := *exprVal
-		_ = _Endpoint
-		if exprVal := params.Region; exprVal != nil {
-			_Region := *exprVal
-			_ = _Region
-			if exprVal := awsrulesfn.GetPartition(_Region); exprVal != nil {
-				_PartitionResult := *exprVal
-				_ = _PartitionResult
-				if _UseFIPS == true {
-					return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: FIPS and custom endpoint are not supported")
-				}
-				if _UseDualStack == true {
-					return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: Dualstack and custom endpoint are not supported")
-				}
-				if _Endpoint == func() string {
-					var out strings.Builder
-					out.WriteString("https://dynamodb.")
-					out.WriteString(_Region)
-					out.WriteString(".")
-					out.WriteString(_PartitionResult.DualStackDnsSuffix)
-					return out.String()
-				}() {
-					return endpoint, fmt.Errorf("endpoint rule error, %s", "Endpoint override is not supported for dual-stack endpoints. Please enable dual-stack functionality by enabling the configuration. For more details, see: https://docs.aws.amazon.com/sdkref/latest/guide/feature-endpoints.html")
-				}
-				uriString := _Endpoint
-
-				uri, err := url.Parse(uriString)
-				if err != nil {
-					return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-				}
-
-				return smithyendpoints.Endpoint{
-					URI:     *uri,
-					Headers: http.Header{},
-				}, nil
-			}
-		}
-	}
-	if exprVal := params.Endpoint; exprVal != nil {
-		_Endpoint := *exprVal
-		_ = _Endpoint
-		if _UseFIPS == true {
-			return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: FIPS and custom endpoint are not supported")
-		}
-		if _UseDualStack == true {
-			return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: Dualstack and custom endpoint are not supported")
-		}
-		uriString := _Endpoint
-
-		uri, err := url.Parse(uriString)
-		if err != nil {
-			return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-		}
-
-		return smithyendpoints.Endpoint{
-			URI:     *uri,
-			Headers: http.Header{},
-		}, nil
-	}
-	if exprVal := params.Region; exprVal != nil {
-		_Region := *exprVal
-		_ = _Region
-		if exprVal := awsrulesfn.GetPartition(_Region); exprVal != nil {
-			_PartitionResult := *exprVal
-			_ = _PartitionResult
-			if _Region == "local" {
-				if _UseFIPS == true {
-					return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: FIPS and local endpoint are not supported")
-				}
-				if _UseDualStack == true {
-					return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: Dualstack and local endpoint are not supported")
-				}
-				uriString := "http://localhost:8000"
-
-				uri, err := url.Parse(uriString)
-				if err != nil {
-					return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-				}
-
-				return smithyendpoints.Endpoint{
-					URI:     *uri,
-					Headers: http.Header{},
-					Properties: func() smithy.Properties {
-						var out smithy.Properties
-						smithyauth.SetAuthOptions(&out, []*smithyauth.Option{
-							{
-								SchemeID: "aws.auth#sigv4",
-								SignerProperties: func() smithy.Properties {
-									var sp smithy.Properties
-									smithyhttp.SetSigV4SigningName(&sp, "dynamodb")
-									smithyhttp.SetSigV4ASigningName(&sp, "dynamodb")
-
-									smithyhttp.SetSigV4SigningRegion(&sp, "us-east-1")
-									return sp
-								}(),
-							},
-						})
-						return out
-					}(),
-				}, nil
-			}
-			if _UseFIPS == true {
-				if _UseDualStack == true {
-					if _PartitionResult.SupportsFIPS == true {
-						if _PartitionResult.SupportsDualStack == true {
-							if exprVal := params.AccountIdEndpointMode; exprVal != nil {
-								_AccountIdEndpointMode := *exprVal
-								_ = _AccountIdEndpointMode
-								if _AccountIdEndpointMode == "required" {
-									return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: AccountIdEndpointMode is required and FIPS is enabled, but FIPS account endpoints are not supported")
-								}
-							}
-							uriString := func() string {
-								var out strings.Builder
-								out.WriteString("https://dynamodb-fips.")
-								out.WriteString(_Region)
-								out.WriteString(".")
-								out.WriteString(_PartitionResult.DualStackDnsSuffix)
-								return out.String()
-							}()
-
-							uri, err := url.Parse(uriString)
-							if err != nil {
-								return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-							}
-
-							return smithyendpoints.Endpoint{
-								URI:     *uri,
-								Headers: http.Header{},
-							}, nil
-						}
-					}
-					return endpoint, fmt.Errorf("endpoint rule error, %s", "FIPS and DualStack are enabled, but this partition does not support one or both")
-				}
-			}
-			if _UseFIPS == true {
-				if _PartitionResult.SupportsFIPS == true {
-					if _PartitionResult.Name == "aws-us-gov" {
-						if exprVal := params.AccountIdEndpointMode; exprVal != nil {
-							_AccountIdEndpointMode := *exprVal
-							_ = _AccountIdEndpointMode
-							if _AccountIdEndpointMode == "required" {
-								return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: AccountIdEndpointMode is required and FIPS is enabled, but FIPS account endpoints are not supported")
-							}
-						}
-						uriString := func() string {
-							var out strings.Builder
-							out.WriteString("https://dynamodb.")
-							out.WriteString(_Region)
-							out.WriteString(".")
-							out.WriteString(_PartitionResult.DnsSuffix)
-							return out.String()
-						}()
-
-						uri, err := url.Parse(uriString)
-						if err != nil {
-							return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-						}
-
-						return smithyendpoints.Endpoint{
-							URI:     *uri,
-							Headers: http.Header{},
-						}, nil
-					}
-					if exprVal := params.AccountIdEndpointMode; exprVal != nil {
-						_AccountIdEndpointMode := *exprVal
-						_ = _AccountIdEndpointMode
-						if _AccountIdEndpointMode == "required" {
-							return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: AccountIdEndpointMode is required and FIPS is enabled, but FIPS account endpoints are not supported")
-						}
-					}
-					uriString := func() string {
-						var out strings.Builder
-						out.WriteString("https://dynamodb-fips.")
-						out.WriteString(_Region)
-						out.WriteString(".")
-						out.WriteString(_PartitionResult.DnsSuffix)
-						return out.String()
-					}()
-
-					uri, err := url.Parse(uriString)
-					if err != nil {
-						return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-					}
-
-					return smithyendpoints.Endpoint{
-						URI:     *uri,
-						Headers: http.Header{},
-					}, nil
-				}
-				return endpoint, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled but this partition does not support FIPS")
-			}
-			if _UseDualStack == true {
-				if _PartitionResult.SupportsDualStack == true {
-					if exprVal := params.AccountIdEndpointMode; exprVal != nil {
-						_AccountIdEndpointMode := *exprVal
-						_ = _AccountIdEndpointMode
-						if !(_AccountIdEndpointMode == "disabled") {
-							if _PartitionResult.Name == "aws" {
-								if !(_UseFIPS == true) {
-									if exprVal := params.ResourceArn; exprVal != nil {
-										_ResourceArn := *exprVal
-										_ = _ResourceArn
-										if exprVal := awsrulesfn.ParseARN(_ResourceArn); exprVal != nil {
-											_ParsedArn := *exprVal
-											_ = _ParsedArn
-											if _ParsedArn.Service == "dynamodb" {
-												if rulesfn.IsValidHostLabel(_ParsedArn.Region, false) {
-													if _ParsedArn.Region == _Region {
-														if rulesfn.IsValidHostLabel(_ParsedArn.AccountId, false) {
-															uriString := func() string {
-																var out strings.Builder
-																out.WriteString("https://")
-																out.WriteString(_ParsedArn.AccountId)
-																out.WriteString(".ddb.")
-																out.WriteString(_Region)
-																out.WriteString(".")
-																out.WriteString(_PartitionResult.DualStackDnsSuffix)
-																return out.String()
-															}()
-
-															uri, err := url.Parse(uriString)
-															if err != nil {
-																return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-															}
-
-															return smithyendpoints.Endpoint{
-																URI:     *uri,
-																Headers: http.Header{},
-																Properties: func() smithy.Properties {
-																	var out smithy.Properties
-																	out.Set("metricValues", []interface{}{
-																		"O",
-																	})
-																	return out
-																}(),
-															}, nil
-														}
-													}
-												}
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-					if exprVal := params.AccountIdEndpointMode; exprVal != nil {
-						_AccountIdEndpointMode := *exprVal
-						_ = _AccountIdEndpointMode
-						if !(_AccountIdEndpointMode == "disabled") {
-							if _PartitionResult.Name == "aws" {
-								if !(_UseFIPS == true) {
-									if exprVal := params.ResourceArnList; exprVal != nil {
-										_ResourceArnList := stringSlice(exprVal)
-										_ = _ResourceArnList
-										if exprVal := _ResourceArnList.Get(0); exprVal != nil {
-											_FirstArn := *exprVal
-											_ = _FirstArn
-											if exprVal := awsrulesfn.ParseARN(_FirstArn); exprVal != nil {
-												_ParsedArn := *exprVal
-												_ = _ParsedArn
-												if _ParsedArn.Service == "dynamodb" {
-													if rulesfn.IsValidHostLabel(_ParsedArn.Region, false) {
-														if _ParsedArn.Region == _Region {
-															if rulesfn.IsValidHostLabel(_ParsedArn.AccountId, false) {
-																uriString := func() string {
-																	var out strings.Builder
-																	out.WriteString("https://")
-																	out.WriteString(_ParsedArn.AccountId)
-																	out.WriteString(".ddb.")
-																	out.WriteString(_Region)
-																	out.WriteString(".")
-																	out.WriteString(_PartitionResult.DualStackDnsSuffix)
-																	return out.String()
-																}()
-
-																uri, err := url.Parse(uriString)
-																if err != nil {
-																	return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																}
-
-																return smithyendpoints.Endpoint{
-																	URI:     *uri,
-																	Headers: http.Header{},
-																	Properties: func() smithy.Properties {
-																		var out smithy.Properties
-																		out.Set("metricValues", []interface{}{
-																			"O",
-																		})
-																		return out
-																	}(),
-																}, nil
-															}
-														}
-													}
-												}
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-					if exprVal := params.AccountIdEndpointMode; exprVal != nil {
-						_AccountIdEndpointMode := *exprVal
-						_ = _AccountIdEndpointMode
-						if !(_AccountIdEndpointMode == "disabled") {
-							if _PartitionResult.Name == "aws" {
-								if !(_UseFIPS == true) {
-									if exprVal := params.AccountId; exprVal != nil {
-										_AccountId := *exprVal
-										_ = _AccountId
-										if rulesfn.IsValidHostLabel(_AccountId, false) {
-											uriString := func() string {
-												var out strings.Builder
-												out.WriteString("https://")
-												out.WriteString(_AccountId)
-												out.WriteString(".ddb.")
-												out.WriteString(_Region)
-												out.WriteString(".")
-												out.WriteString(_PartitionResult.DualStackDnsSuffix)
-												return out.String()
-											}()
-
-											uri, err := url.Parse(uriString)
-											if err != nil {
-												return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-											}
-
-											return smithyendpoints.Endpoint{
-												URI:     *uri,
-												Headers: http.Header{},
-												Properties: func() smithy.Properties {
-													var out smithy.Properties
-													out.Set("metricValues", []interface{}{
-														"O",
-													})
-													return out
-												}(),
-											}, nil
-										}
-										return endpoint, fmt.Errorf("endpoint rule error, %s", "Credentials-sourced account ID parameter is invalid")
-									}
-								}
-							}
-						}
-					}
-					if exprVal := params.AccountIdEndpointMode; exprVal != nil {
-						_AccountIdEndpointMode := *exprVal
-						_ = _AccountIdEndpointMode
-						if _AccountIdEndpointMode == "required" {
-							if !(_UseFIPS == true) {
-								if _PartitionResult.Name == "aws" {
-									return endpoint, fmt.Errorf("endpoint rule error, %s", "AccountIdEndpointMode is required but no AccountID was provided or able to be loaded")
-								}
-								return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this partition")
-							}
-							return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: AccountIdEndpointMode is required and FIPS is enabled, but FIPS account endpoints are not supported")
-						}
-					}
-					uriString := func() string {
-						var out strings.Builder
-						out.WriteString("https://dynamodb.")
-						out.WriteString(_Region)
-						out.WriteString(".")
-						out.WriteString(_PartitionResult.DualStackDnsSuffix)
-						return out.String()
-					}()
-
-					uri, err := url.Parse(uriString)
-					if err != nil {
-						return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-					}
-
-					return smithyendpoints.Endpoint{
-						URI:     *uri,
-						Headers: http.Header{},
-					}, nil
-				}
-				return endpoint, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled but this partition does not support DualStack")
-			}
-			if exprVal := params.AccountIdEndpointMode; exprVal != nil {
-				_AccountIdEndpointMode := *exprVal
-				_ = _AccountIdEndpointMode
-				if !(_AccountIdEndpointMode == "disabled") {
-					if _PartitionResult.Name == "aws" {
-						if !(_UseFIPS == true) {
-							if exprVal := params.ResourceArn; exprVal != nil {
-								_ResourceArn := *exprVal
-								_ = _ResourceArn
-								if exprVal := awsrulesfn.ParseARN(_ResourceArn); exprVal != nil {
-									_ParsedArn := *exprVal
-									_ = _ParsedArn
-									if _ParsedArn.Service == "dynamodb" {
-										if rulesfn.IsValidHostLabel(_ParsedArn.Region, false) {
-											if _ParsedArn.Region == _Region {
-												if rulesfn.IsValidHostLabel(_ParsedArn.AccountId, false) {
-													uriString := func() string {
-														var out strings.Builder
-														out.WriteString("https://")
-														out.WriteString(_ParsedArn.AccountId)
-														out.WriteString(".ddb.")
-														out.WriteString(_Region)
-														out.WriteString(".")
-														out.WriteString(_PartitionResult.DnsSuffix)
-														return out.String()
-													}()
-
-													uri, err := url.Parse(uriString)
-													if err != nil {
-														return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-													}
-
-													return smithyendpoints.Endpoint{
-														URI:     *uri,
-														Headers: http.Header{},
-														Properties: func() smithy.Properties {
-															var out smithy.Properties
-															out.Set("metricValues", []interface{}{
-																"O",
-															})
-															return out
-														}(),
-													}, nil
-												}
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-			if exprVal := params.AccountIdEndpointMode; exprVal != nil {
-				_AccountIdEndpointMode := *exprVal
-				_ = _AccountIdEndpointMode
-				if !(_AccountIdEndpointMode == "disabled") {
-					if _PartitionResult.Name == "aws" {
-						if !(_UseFIPS == true) {
-							if exprVal := params.ResourceArnList; exprVal != nil {
-								_ResourceArnList := stringSlice(exprVal)
-								_ = _ResourceArnList
-								if exprVal := _ResourceArnList.Get(0); exprVal != nil {
-									_FirstArn := *exprVal
-									_ = _FirstArn
-									if exprVal := awsrulesfn.ParseARN(_FirstArn); exprVal != nil {
-										_ParsedArn := *exprVal
-										_ = _ParsedArn
-										if _ParsedArn.Service == "dynamodb" {
-											if rulesfn.IsValidHostLabel(_ParsedArn.Region, false) {
-												if _ParsedArn.Region == _Region {
-													if rulesfn.IsValidHostLabel(_ParsedArn.AccountId, false) {
-														uriString := func() string {
-															var out strings.Builder
-															out.WriteString("https://")
-															out.WriteString(_ParsedArn.AccountId)
-															out.WriteString(".ddb.")
-															out.WriteString(_Region)
-															out.WriteString(".")
-															out.WriteString(_PartitionResult.DnsSuffix)
-															return out.String()
-														}()
-
-														uri, err := url.Parse(uriString)
-														if err != nil {
-															return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-														}
-
-														return smithyendpoints.Endpoint{
-															URI:     *uri,
-															Headers: http.Header{},
-															Properties: func() smithy.Properties {
-																var out smithy.Properties
-																out.Set("metricValues", []interface{}{
-																	"O",
-																})
-																return out
-															}(),
-														}, nil
-													}
-												}
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-			if exprVal := params.AccountIdEndpointMode; exprVal != nil {
-				_AccountIdEndpointMode := *exprVal
-				_ = _AccountIdEndpointMode
-				if !(_AccountIdEndpointMode == "disabled") {
-					if _PartitionResult.Name == "aws" {
-						if !(_UseFIPS == true) {
-							if exprVal := params.AccountId; exprVal != nil {
-								_AccountId := *exprVal
-								_ = _AccountId
-								if rulesfn.IsValidHostLabel(_AccountId, false) {
-									uriString := func() string {
-										var out strings.Builder
-										out.WriteString("https://")
-										out.WriteString(_AccountId)
-										out.WriteString(".ddb.")
-										out.WriteString(_Region)
-										out.WriteString(".")
-										out.WriteString(_PartitionResult.DnsSuffix)
-										return out.String()
-									}()
-
-									uri, err := url.Parse(uriString)
-									if err != nil {
-										return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-									}
-
-									return smithyendpoints.Endpoint{
-										URI:     *uri,
-										Headers: http.Header{},
-										Properties: func() smithy.Properties {
-											var out smithy.Properties
-											out.Set("metricValues", []interface{}{
-												"O",
-											})
-											return out
-										}(),
-									}, nil
-								}
-								return endpoint, fmt.Errorf("endpoint rule error, %s", "Credentials-sourced account ID parameter is invalid")
-							}
-						}
-					}
-				}
-			}
-			if exprVal := params.AccountIdEndpointMode; exprVal != nil {
-				_AccountIdEndpointMode := *exprVal
-				_ = _AccountIdEndpointMode
-				if _AccountIdEndpointMode == "required" {
-					if !(_UseFIPS == true) {
-						if _PartitionResult.Name == "aws" {
-							return endpoint, fmt.Errorf("endpoint rule error, %s", "AccountIdEndpointMode is required but no AccountID was provided or able to be loaded")
-						}
-						return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this partition")
-					}
-					return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: AccountIdEndpointMode is required and FIPS is enabled, but FIPS account endpoints are not supported")
-				}
-			}
-			uriString := func() string {
-				var out strings.Builder
-				out.WriteString("https://dynamodb.")
-				out.WriteString(_Region)
-				out.WriteString(".")
-				out.WriteString(_PartitionResult.DnsSuffix)
-				return out.String()
-			}()
-
-			uri, err := url.Parse(uriString)
-			if err != nil {
-				return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-			}
-
-			return smithyendpoints.Endpoint{
-				URI:     *uri,
-				Headers: http.Header{},
-			}, nil
-		}
-		return endpoint, fmt.Errorf("Endpoint resolution failed. Invalid operation or environment input.")
-	}
-	return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: Missing Region")
+	c := &conditionContext{}
+	ref := bdd.Evaluate(bddNodes[:], bddRoot, func(idx int) bool {
+		return evalCondition(idx, &params, c)
+	})
+	return resolveResult(ref, &params, c)
 }
 
 type endpointParamsBinder interface {

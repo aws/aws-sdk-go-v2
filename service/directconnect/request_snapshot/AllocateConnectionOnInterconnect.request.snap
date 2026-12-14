@@ -1,0 +1,7 @@
+POST /service/OvertureService/operation/AllocateConnectionOnInterconnect
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿ibandwidthm__Bandwidth__nconnectionNamer__ConnectionName__ninterconnectIdr__InterconnectId__lownerAccountp__OwnerAccount__dvlanÿ

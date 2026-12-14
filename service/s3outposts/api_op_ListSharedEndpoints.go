@@ -5,10 +5,10 @@ package s3outposts
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/s3outposts/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3outposts/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Lists all endpoints associated with an Outpost that has been shared by Amazon
@@ -54,6 +54,24 @@ type ListSharedEndpointsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListSharedEndpointsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListSharedEndpointsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListSharedEndpointsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxResults != 0 {
+		s.WriteInt32(schemas.ListSharedEndpointsRequest_MaxResults, v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListSharedEndpointsRequest_NextToken, *v.NextToken)
+	}
+	if v.OutpostId != nil {
+		s.WriteString(schemas.ListSharedEndpointsRequest_OutpostId, *v.OutpostId)
+	}
+}
+
 type ListSharedEndpointsOutput struct {
 
 	// The list of endpoints associated with the specified Outpost that have been
@@ -71,77 +89,53 @@ type ListSharedEndpointsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListSharedEndpointsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListSharedEndpointsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListSharedEndpointsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Endpoints != nil {
+		serializeEndpoints(s, schemas.ListSharedEndpointsResult_Endpoints, v.Endpoints)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListSharedEndpointsResult_NextToken, *v.NextToken)
+	}
+}
+func (v *ListSharedEndpointsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListSharedEndpointsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListSharedEndpointsResult_Endpoints:
+			return deserializeEndpoints(d, schemas.ListSharedEndpointsResult_Endpoints, &v.Endpoints)
+		case schemas.ListSharedEndpointsResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListSharedEndpointsResult_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListSharedEndpointsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListSharedEndpoints, schemas.ListSharedEndpointsRequest, schemas.ListSharedEndpointsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpListSharedEndpoints{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListSharedEndpoints, schemas.ListSharedEndpointsRequest, schemas.ListSharedEndpointsResult), output: &ListSharedEndpointsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpListSharedEndpoints{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListSharedEndpoints"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpListSharedEndpointsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListSharedEndpoints(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -154,12 +148,6 @@ func (c *Client) addOperationListSharedEndpointsMiddlewares(stack *middleware.St
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -257,11 +245,3 @@ type ListSharedEndpointsAPIClient interface {
 }
 
 var _ ListSharedEndpointsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListSharedEndpoints(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListSharedEndpoints",
-	}
-}

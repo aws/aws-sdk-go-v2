@@ -1,0 +1,7 @@
+POST /service/NetworkFirewall_20201112/operation/DescribeProxyConfiguration
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿uProxyConfigurationArnx__ProxyConfigurationArn__vProxyConfigurationNamex__ProxyConfigurationName__ÿ

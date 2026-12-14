@@ -5,8 +5,9 @@ package medicalimaging
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/medicalimaging/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/medicalimaging/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
@@ -44,6 +45,24 @@ type GetImageSetInput struct {
 	VersionId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetImageSetInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetImageSetRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetImageSetInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DatastoreId != nil {
+		s.WriteString(schemas.GetImageSetRequest_datastoreId, *v.DatastoreId)
+	}
+	if v.ImageSetId != nil {
+		s.WriteString(schemas.GetImageSetRequest_imageSetId, *v.ImageSetId)
+	}
+	if v.VersionId != nil {
+		s.WriteString(schemas.GetImageSetRequest_versionId, *v.VersionId)
+	}
 }
 
 type GetImageSetOutput struct {
@@ -106,65 +125,134 @@ type GetImageSetOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetImageSetOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetImageSetResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetImageSetOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GetImageSetResponse_createdAt, *v.CreatedAt)
+	}
+	if v.DatastoreId != nil {
+		s.WriteString(schemas.GetImageSetResponse_datastoreId, *v.DatastoreId)
+	}
+	if v.DeletedAt != nil {
+		s.WriteTime(schemas.GetImageSetResponse_deletedAt, *v.DeletedAt)
+	}
+	if v.ImageSetArn != nil {
+		s.WriteString(schemas.GetImageSetResponse_imageSetArn, *v.ImageSetArn)
+	}
+	if v.ImageSetId != nil {
+		s.WriteString(schemas.GetImageSetResponse_imageSetId, *v.ImageSetId)
+	}
+	if v.ImageSetState != "" {
+		s.WriteString(schemas.GetImageSetResponse_imageSetState, string(v.ImageSetState))
+	}
+	if v.ImageSetWorkflowStatus != "" {
+		s.WriteString(schemas.GetImageSetResponse_imageSetWorkflowStatus, string(v.ImageSetWorkflowStatus))
+	}
+	if v.IsPrimary != nil {
+		s.WriteBool(schemas.GetImageSetResponse_isPrimary, *v.IsPrimary)
+	}
+	if v.LastAccessedAt != nil {
+		s.WriteTime(schemas.GetImageSetResponse_lastAccessedAt, *v.LastAccessedAt)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.GetImageSetResponse_message, *v.Message)
+	}
+	if v.Overrides != nil {
+		s.WriteStruct(schemas.GetImageSetResponse_overrides)
+		v.Overrides.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StorageTier != "" {
+		s.WriteString(schemas.GetImageSetResponse_storageTier, string(v.StorageTier))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.GetImageSetResponse_updatedAt, *v.UpdatedAt)
+	}
+	if v.VersionId != nil {
+		s.WriteString(schemas.GetImageSetResponse_versionId, *v.VersionId)
+	}
+}
+func (v *GetImageSetOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetImageSetResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetImageSetResponse_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetImageSetResponse_createdAt, v.CreatedAt)
+		case schemas.GetImageSetResponse_datastoreId:
+			v.DatastoreId = new(string)
+			return d.ReadString(schemas.GetImageSetResponse_datastoreId, v.DatastoreId)
+		case schemas.GetImageSetResponse_deletedAt:
+			v.DeletedAt = new(time.Time)
+			return d.ReadTime(schemas.GetImageSetResponse_deletedAt, v.DeletedAt)
+		case schemas.GetImageSetResponse_imageSetArn:
+			v.ImageSetArn = new(string)
+			return d.ReadString(schemas.GetImageSetResponse_imageSetArn, v.ImageSetArn)
+		case schemas.GetImageSetResponse_imageSetId:
+			v.ImageSetId = new(string)
+			return d.ReadString(schemas.GetImageSetResponse_imageSetId, v.ImageSetId)
+		case schemas.GetImageSetResponse_imageSetState:
+			var ev string
+			if err := d.ReadString(schemas.GetImageSetResponse_imageSetState, &ev); err != nil {
+				return err
+			}
+			v.ImageSetState = types.ImageSetState(ev)
+			return nil
+		case schemas.GetImageSetResponse_imageSetWorkflowStatus:
+			var ev string
+			if err := d.ReadString(schemas.GetImageSetResponse_imageSetWorkflowStatus, &ev); err != nil {
+				return err
+			}
+			v.ImageSetWorkflowStatus = types.ImageSetWorkflowStatus(ev)
+			return nil
+		case schemas.GetImageSetResponse_isPrimary:
+			v.IsPrimary = new(bool)
+			return d.ReadBool(schemas.GetImageSetResponse_isPrimary, v.IsPrimary)
+		case schemas.GetImageSetResponse_lastAccessedAt:
+			v.LastAccessedAt = new(time.Time)
+			return d.ReadTime(schemas.GetImageSetResponse_lastAccessedAt, v.LastAccessedAt)
+		case schemas.GetImageSetResponse_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.GetImageSetResponse_message, v.Message)
+		case schemas.GetImageSetResponse_overrides:
+			v.Overrides = &types.Overrides{}
+			return v.Overrides.Deserialize(d)
+		case schemas.GetImageSetResponse_storageTier:
+			var ev string
+			if err := d.ReadString(schemas.GetImageSetResponse_storageTier, &ev); err != nil {
+				return err
+			}
+			v.StorageTier = types.StorageTier(ev)
+			return nil
+		case schemas.GetImageSetResponse_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetImageSetResponse_updatedAt, v.UpdatedAt)
+		case schemas.GetImageSetResponse_versionId:
+			v.VersionId = new(string)
+			return d.ReadString(schemas.GetImageSetResponse_versionId, v.VersionId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetImageSetMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetImageSet, schemas.GetImageSetRequest, schemas.GetImageSetResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetImageSet{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetImageSet, schemas.GetImageSetRequest, schemas.GetImageSetResponse), output: &GetImageSetOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetImageSet{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetImageSet"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -174,12 +262,6 @@ func (c *Client) addOperationGetImageSetMiddlewares(stack *middleware.Stack, opt
 		return err
 	}
 	if err = addOpGetImageSetValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetImageSet(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -192,12 +274,6 @@ func (c *Client) addOperationGetImageSetMiddlewares(stack *middleware.Stack, opt
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -231,12 +307,4 @@ func (m *endpointPrefix_opGetImageSetMiddleware) HandleFinalize(ctx context.Cont
 }
 func addEndpointPrefix_opGetImageSetMiddleware(stack *middleware.Stack) error {
 	return stack.Finalize.Insert(&endpointPrefix_opGetImageSetMiddleware{}, "ResolveEndpointV2", middleware.After)
-}
-
-func newServiceMetadataMiddleware_opGetImageSet(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetImageSet",
-	}
 }

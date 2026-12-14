@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies the specified Amazon Web Services Verified Access group policy.
@@ -58,6 +58,35 @@ type ModifyVerifiedAccessGroupPolicyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyVerifiedAccessGroupPolicyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyVerifiedAccessGroupPolicyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyVerifiedAccessGroupPolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.ModifyVerifiedAccessGroupPolicyRequest_ClientToken, *v.ClientToken)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyVerifiedAccessGroupPolicyRequest_DryRun, *v.DryRun)
+	}
+	if v.PolicyDocument != nil {
+		s.WriteString(schemas.ModifyVerifiedAccessGroupPolicyRequest_PolicyDocument, *v.PolicyDocument)
+	}
+	if v.PolicyEnabled != nil {
+		s.WriteBool(schemas.ModifyVerifiedAccessGroupPolicyRequest_PolicyEnabled, *v.PolicyEnabled)
+	}
+	if v.SseSpecification != nil {
+		s.WriteStruct(schemas.ModifyVerifiedAccessGroupPolicyRequest_SseSpecification)
+		v.SseSpecification.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VerifiedAccessGroupId != nil {
+		s.WriteString(schemas.ModifyVerifiedAccessGroupPolicyRequest_VerifiedAccessGroupId, *v.VerifiedAccessGroupId)
+	}
+}
+
 type ModifyVerifiedAccessGroupPolicyOutput struct {
 
 	// The Verified Access policy document.
@@ -75,65 +104,56 @@ type ModifyVerifiedAccessGroupPolicyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyVerifiedAccessGroupPolicyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyVerifiedAccessGroupPolicyResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyVerifiedAccessGroupPolicyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PolicyDocument != nil {
+		s.WriteString(schemas.ModifyVerifiedAccessGroupPolicyResult_PolicyDocument, *v.PolicyDocument)
+	}
+	if v.PolicyEnabled != nil {
+		s.WriteBool(schemas.ModifyVerifiedAccessGroupPolicyResult_PolicyEnabled, *v.PolicyEnabled)
+	}
+	if v.SseSpecification != nil {
+		s.WriteStruct(schemas.ModifyVerifiedAccessGroupPolicyResult_SseSpecification)
+		v.SseSpecification.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ModifyVerifiedAccessGroupPolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyVerifiedAccessGroupPolicyResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyVerifiedAccessGroupPolicyResult_PolicyDocument:
+			v.PolicyDocument = new(string)
+			return d.ReadString(schemas.ModifyVerifiedAccessGroupPolicyResult_PolicyDocument, v.PolicyDocument)
+		case schemas.ModifyVerifiedAccessGroupPolicyResult_PolicyEnabled:
+			v.PolicyEnabled = new(bool)
+			return d.ReadBool(schemas.ModifyVerifiedAccessGroupPolicyResult_PolicyEnabled, v.PolicyEnabled)
+		case schemas.ModifyVerifiedAccessGroupPolicyResult_SseSpecification:
+			v.SseSpecification = &types.VerifiedAccessSseSpecificationResponse{}
+			return v.SseSpecification.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyVerifiedAccessGroupPolicyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyVerifiedAccessGroupPolicy, schemas.ModifyVerifiedAccessGroupPolicyRequest, schemas.ModifyVerifiedAccessGroupPolicyResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyVerifiedAccessGroupPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyVerifiedAccessGroupPolicy, schemas.ModifyVerifiedAccessGroupPolicyRequest, schemas.ModifyVerifiedAccessGroupPolicyResult), output: &ModifyVerifiedAccessGroupPolicyOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyVerifiedAccessGroupPolicy{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyVerifiedAccessGroupPolicy"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -143,12 +163,6 @@ func (c *Client) addOperationModifyVerifiedAccessGroupPolicyMiddlewares(stack *m
 		return err
 	}
 	if err = addOpModifyVerifiedAccessGroupPolicyValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyVerifiedAccessGroupPolicy(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -161,12 +175,6 @@ func (c *Client) addOperationModifyVerifiedAccessGroupPolicyMiddlewares(stack *m
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -206,12 +214,4 @@ func (m *idempotencyToken_initializeOpModifyVerifiedAccessGroupPolicy) HandleIni
 }
 func addIdempotencyToken_opModifyVerifiedAccessGroupPolicyMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpModifyVerifiedAccessGroupPolicy{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opModifyVerifiedAccessGroupPolicy(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyVerifiedAccessGroupPolicy",
-	}
 }

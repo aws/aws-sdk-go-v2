@@ -4,21 +4,28 @@ package polly
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/polly/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/polly/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
-// Allows the creation of an asynchronous synthesis task, by starting a new
-// SpeechSynthesisTask . This operation requires all the standard information
-// needed for speech synthesis, plus the name of an Amazon S3 bucket for the
-// service to store the output of the synthesis task and two optional parameters (
-// OutputS3KeyPrefix and SnsTopicArn ). Once the synthesis task is created, this
-// operation will return a SpeechSynthesisTask object, which will include an
-// identifier of this task as well as the current status. The SpeechSynthesisTask
-// object is available for 72 hours after starting the asynchronous synthesis task.
+// Starts an asynchronous synthesis task by creating a new SpeechSynthesisTask .
+// This operation requires all the standard information needed for speech
+// synthesis, plus the name of an Amazon S3 bucket for the service to store the
+// output of the synthesis task and two optional parameters ( OutputS3KeyPrefix
+// and SnsTopicArn ). After Amazon Polly creates the synthesis task, the operation
+// returns a SpeechSynthesisTask object that includes an identifier for the task
+// and its current status. The SpeechSynthesisTask object is available for 72
+// hours after you start the asynchronous synthesis task.
+//
+// To use a custom voice, specify its ID in VoiceId . The voice must be in active
+// status. If the voice is in pending or failed status, the request fails with
+// ConflictException . If no custom voice with the specified ID exists in your
+// account and Region, the request fails with ResourceNotFoundException . If the
+// custom voice uses a customer managed key, you need kms:Decrypt permission on
+// the key. If you disable the key or schedule it for deletion before the task
+// runs, the task fails and TaskStatusReason describes the cause.
 func (c *Client) StartSpeechSynthesisTask(ctx context.Context, params *StartSpeechSynthesisTaskInput, optFns ...func(*Options)) (*StartSpeechSynthesisTaskOutput, error) {
 	if params == nil {
 		params = &StartSpeechSynthesisTaskInput{}
@@ -54,7 +61,9 @@ type StartSpeechSynthesisTaskInput struct {
 	// This member is required.
 	Text *string
 
-	// Voice ID to use for the synthesis.
+	// The voice ID to use for the synthesis. To use a custom voice, specify the voice
+	// ID that CreateVoice returned, for example, vc-9a8fa85dd3 . You can't specify the
+	// ARN of a voice.
 	//
 	// This member is required.
 	VoiceId types.VoiceId
@@ -113,6 +122,51 @@ type StartSpeechSynthesisTaskInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartSpeechSynthesisTaskInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartSpeechSynthesisTaskInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartSpeechSynthesisTaskInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Engine != "" {
+		s.WriteString(schemas.StartSpeechSynthesisTaskInput_Engine, string(v.Engine))
+	}
+	if v.LanguageCode != "" {
+		s.WriteString(schemas.StartSpeechSynthesisTaskInput_LanguageCode, string(v.LanguageCode))
+	}
+	if v.LexiconNames != nil {
+		serializeLexiconNameList(s, schemas.StartSpeechSynthesisTaskInput_LexiconNames, v.LexiconNames)
+	}
+	if v.OutputFormat != "" {
+		s.WriteString(schemas.StartSpeechSynthesisTaskInput_OutputFormat, string(v.OutputFormat))
+	}
+	if v.OutputS3BucketName != nil {
+		s.WriteString(schemas.StartSpeechSynthesisTaskInput_OutputS3BucketName, *v.OutputS3BucketName)
+	}
+	if v.OutputS3KeyPrefix != nil {
+		s.WriteString(schemas.StartSpeechSynthesisTaskInput_OutputS3KeyPrefix, *v.OutputS3KeyPrefix)
+	}
+	if v.SampleRate != nil {
+		s.WriteString(schemas.StartSpeechSynthesisTaskInput_SampleRate, *v.SampleRate)
+	}
+	if v.SnsTopicArn != nil {
+		s.WriteString(schemas.StartSpeechSynthesisTaskInput_SnsTopicArn, *v.SnsTopicArn)
+	}
+	if v.SpeechMarkTypes != nil {
+		serializeSpeechMarkTypeList(s, schemas.StartSpeechSynthesisTaskInput_SpeechMarkTypes, v.SpeechMarkTypes)
+	}
+	if v.Text != nil {
+		s.WriteString(schemas.StartSpeechSynthesisTaskInput_Text, *v.Text)
+	}
+	if v.TextType != "" {
+		s.WriteString(schemas.StartSpeechSynthesisTaskInput_TextType, string(v.TextType))
+	}
+	if v.VoiceId != "" {
+		s.WriteString(schemas.StartSpeechSynthesisTaskInput_VoiceId, string(v.VoiceId))
+	}
+}
+
 type StartSpeechSynthesisTaskOutput struct {
 
 	// SynthesisTask object that provides information and attributes about a newly
@@ -125,77 +179,50 @@ type StartSpeechSynthesisTaskOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartSpeechSynthesisTaskOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartSpeechSynthesisTaskOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartSpeechSynthesisTaskOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SynthesisTask != nil {
+		s.WriteStruct(schemas.StartSpeechSynthesisTaskOutput_SynthesisTask)
+		v.SynthesisTask.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *StartSpeechSynthesisTaskOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StartSpeechSynthesisTaskOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StartSpeechSynthesisTaskOutput_SynthesisTask:
+			v.SynthesisTask = &types.SynthesisTask{}
+			return v.SynthesisTask.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationStartSpeechSynthesisTaskMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartSpeechSynthesisTask, schemas.StartSpeechSynthesisTaskInput, schemas.StartSpeechSynthesisTaskOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpStartSpeechSynthesisTask{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartSpeechSynthesisTask, schemas.StartSpeechSynthesisTaskInput, schemas.StartSpeechSynthesisTaskOutput), output: &StartSpeechSynthesisTaskOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpStartSpeechSynthesisTask{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "StartSpeechSynthesisTask"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpStartSpeechSynthesisTaskValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opStartSpeechSynthesisTask(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -210,22 +237,8 @@ func (c *Client) addOperationStartSpeechSynthesisTaskMiddlewares(stack *middlewa
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opStartSpeechSynthesisTask(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "StartSpeechSynthesisTask",
-	}
 }

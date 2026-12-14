@@ -1,0 +1,7 @@
+POST /service/Comprehend_20171127/operation/ImportModel
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿qDataAccessRoleArnu__DataAccessRoleArn__mModelKmsKeyIdq__ModelKmsKeyId__iModelNamem__ModelName__nSourceModelArnr__SourceModelArn__dTagsŸ¿cKeyg__Key__eValuei__Value__ÿ¿cKeyg__Key__eValuei__Value__ÿÿkVersionNameo__VersionName__ÿ

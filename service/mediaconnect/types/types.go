@@ -3,6 +3,8 @@
 package types
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/mediaconnect/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
 	"time"
 )
@@ -26,6 +28,42 @@ type AddBridgeFlowSourceRequest struct {
 	FlowVpcInterfaceAttachment *VpcInterfaceAttachment
 
 	noSmithyDocumentSerde
+}
+
+func (v *AddBridgeFlowSourceRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AddBridgeFlowSourceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AddBridgeFlowSourceRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FlowArn != nil {
+		s.WriteString(schemas.AddBridgeFlowSourceRequest_FlowArn, *v.FlowArn)
+	}
+	if v.FlowVpcInterfaceAttachment != nil {
+		s.WriteStruct(schemas.AddBridgeFlowSourceRequest_FlowVpcInterfaceAttachment)
+		v.FlowVpcInterfaceAttachment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AddBridgeFlowSourceRequest_Name, *v.Name)
+	}
+}
+func (v *AddBridgeFlowSourceRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AddBridgeFlowSourceRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AddBridgeFlowSourceRequest_FlowArn:
+			v.FlowArn = new(string)
+			return d.ReadString(schemas.AddBridgeFlowSourceRequest_FlowArn, v.FlowArn)
+		case schemas.AddBridgeFlowSourceRequest_FlowVpcInterfaceAttachment:
+			v.FlowVpcInterfaceAttachment = &VpcInterfaceAttachment{}
+			return v.FlowVpcInterfaceAttachment.Deserialize(d)
+		case schemas.AddBridgeFlowSourceRequest_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AddBridgeFlowSourceRequest_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 // Add a network output to an existing bridge.
@@ -68,6 +106,62 @@ type AddBridgeNetworkOutputRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AddBridgeNetworkOutputRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AddBridgeNetworkOutputRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AddBridgeNetworkOutputRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IpAddress != nil {
+		s.WriteString(schemas.AddBridgeNetworkOutputRequest_IpAddress, *v.IpAddress)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AddBridgeNetworkOutputRequest_Name, *v.Name)
+	}
+	if v.NetworkName != nil {
+		s.WriteString(schemas.AddBridgeNetworkOutputRequest_NetworkName, *v.NetworkName)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.AddBridgeNetworkOutputRequest_Port, *v.Port)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.AddBridgeNetworkOutputRequest_Protocol, string(v.Protocol))
+	}
+	if v.Ttl != nil {
+		s.WriteInt32(schemas.AddBridgeNetworkOutputRequest_Ttl, *v.Ttl)
+	}
+}
+func (v *AddBridgeNetworkOutputRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AddBridgeNetworkOutputRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AddBridgeNetworkOutputRequest_IpAddress:
+			v.IpAddress = new(string)
+			return d.ReadString(schemas.AddBridgeNetworkOutputRequest_IpAddress, v.IpAddress)
+		case schemas.AddBridgeNetworkOutputRequest_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AddBridgeNetworkOutputRequest_Name, v.Name)
+		case schemas.AddBridgeNetworkOutputRequest_NetworkName:
+			v.NetworkName = new(string)
+			return d.ReadString(schemas.AddBridgeNetworkOutputRequest_NetworkName, v.NetworkName)
+		case schemas.AddBridgeNetworkOutputRequest_Port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.AddBridgeNetworkOutputRequest_Port, v.Port)
+		case schemas.AddBridgeNetworkOutputRequest_Protocol:
+			var ev string
+			if err := d.ReadString(schemas.AddBridgeNetworkOutputRequest_Protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = Protocol(ev)
+			return nil
+		case schemas.AddBridgeNetworkOutputRequest_Ttl:
+			v.Ttl = new(int32)
+			return d.ReadInt32(schemas.AddBridgeNetworkOutputRequest_Ttl, v.Ttl)
+		}
+		return nil
+	})
+}
+
 // Add a network source to an existing bridge.
 type AddBridgeNetworkSourceRequest struct {
 
@@ -106,6 +200,64 @@ type AddBridgeNetworkSourceRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AddBridgeNetworkSourceRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AddBridgeNetworkSourceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AddBridgeNetworkSourceRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MulticastIp != nil {
+		s.WriteString(schemas.AddBridgeNetworkSourceRequest_MulticastIp, *v.MulticastIp)
+	}
+	if v.MulticastSourceSettings != nil {
+		s.WriteStruct(schemas.AddBridgeNetworkSourceRequest_MulticastSourceSettings)
+		v.MulticastSourceSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AddBridgeNetworkSourceRequest_Name, *v.Name)
+	}
+	if v.NetworkName != nil {
+		s.WriteString(schemas.AddBridgeNetworkSourceRequest_NetworkName, *v.NetworkName)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.AddBridgeNetworkSourceRequest_Port, *v.Port)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.AddBridgeNetworkSourceRequest_Protocol, string(v.Protocol))
+	}
+}
+func (v *AddBridgeNetworkSourceRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AddBridgeNetworkSourceRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AddBridgeNetworkSourceRequest_MulticastIp:
+			v.MulticastIp = new(string)
+			return d.ReadString(schemas.AddBridgeNetworkSourceRequest_MulticastIp, v.MulticastIp)
+		case schemas.AddBridgeNetworkSourceRequest_MulticastSourceSettings:
+			v.MulticastSourceSettings = &MulticastSourceSettings{}
+			return v.MulticastSourceSettings.Deserialize(d)
+		case schemas.AddBridgeNetworkSourceRequest_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AddBridgeNetworkSourceRequest_Name, v.Name)
+		case schemas.AddBridgeNetworkSourceRequest_NetworkName:
+			v.NetworkName = new(string)
+			return d.ReadString(schemas.AddBridgeNetworkSourceRequest_NetworkName, v.NetworkName)
+		case schemas.AddBridgeNetworkSourceRequest_Port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.AddBridgeNetworkSourceRequest_Port, v.Port)
+		case schemas.AddBridgeNetworkSourceRequest_Protocol:
+			var ev string
+			if err := d.ReadString(schemas.AddBridgeNetworkSourceRequest_Protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = Protocol(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Add outputs to the specified bridge.
 type AddBridgeOutputRequest struct {
 
@@ -114,6 +266,30 @@ type AddBridgeOutputRequest struct {
 	NetworkOutput *AddBridgeNetworkOutputRequest
 
 	noSmithyDocumentSerde
+}
+
+func (v *AddBridgeOutputRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AddBridgeOutputRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AddBridgeOutputRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NetworkOutput != nil {
+		s.WriteStruct(schemas.AddBridgeOutputRequest_NetworkOutput)
+		v.NetworkOutput.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AddBridgeOutputRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AddBridgeOutputRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AddBridgeOutputRequest_NetworkOutput:
+			v.NetworkOutput = &AddBridgeNetworkOutputRequest{}
+			return v.NetworkOutput.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Add an output to a bridge.
@@ -128,6 +304,38 @@ type AddBridgeSourceRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AddBridgeSourceRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AddBridgeSourceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AddBridgeSourceRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FlowSource != nil {
+		s.WriteStruct(schemas.AddBridgeSourceRequest_FlowSource)
+		v.FlowSource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NetworkSource != nil {
+		s.WriteStruct(schemas.AddBridgeSourceRequest_NetworkSource)
+		v.NetworkSource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AddBridgeSourceRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AddBridgeSourceRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AddBridgeSourceRequest_FlowSource:
+			v.FlowSource = &AddBridgeFlowSourceRequest{}
+			return v.FlowSource.Deserialize(d)
+		case schemas.AddBridgeSourceRequest_NetworkSource:
+			v.NetworkSource = &AddBridgeNetworkSourceRequest{}
+			return v.NetworkSource.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 //	Create a bridge with the egress bridge type. An egress bridge is a
 //
 // cloud-to-ground bridge. The content comes from an existing MediaConnect flow and
@@ -140,6 +348,28 @@ type AddEgressGatewayBridgeRequest struct {
 	MaxBitrate *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *AddEgressGatewayBridgeRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AddEgressGatewayBridgeRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AddEgressGatewayBridgeRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxBitrate != nil {
+		s.WriteInt32(schemas.AddEgressGatewayBridgeRequest_MaxBitrate, *v.MaxBitrate)
+	}
+}
+func (v *AddEgressGatewayBridgeRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AddEgressGatewayBridgeRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AddEgressGatewayBridgeRequest_MaxBitrate:
+			v.MaxBitrate = new(int32)
+			return d.ReadInt32(schemas.AddEgressGatewayBridgeRequest_MaxBitrate, v.MaxBitrate)
+		}
+		return nil
+	})
 }
 
 // Create a bridge with the ingress bridge type. An ingress bridge is a
@@ -158,6 +388,34 @@ type AddIngressGatewayBridgeRequest struct {
 	MaxOutputs *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *AddIngressGatewayBridgeRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AddIngressGatewayBridgeRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AddIngressGatewayBridgeRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxBitrate != nil {
+		s.WriteInt32(schemas.AddIngressGatewayBridgeRequest_MaxBitrate, *v.MaxBitrate)
+	}
+	if v.MaxOutputs != nil {
+		s.WriteInt32(schemas.AddIngressGatewayBridgeRequest_MaxOutputs, *v.MaxOutputs)
+	}
+}
+func (v *AddIngressGatewayBridgeRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AddIngressGatewayBridgeRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AddIngressGatewayBridgeRequest_MaxBitrate:
+			v.MaxBitrate = new(int32)
+			return d.ReadInt32(schemas.AddIngressGatewayBridgeRequest_MaxBitrate, v.MaxBitrate)
+		case schemas.AddIngressGatewayBridgeRequest_MaxOutputs:
+			v.MaxOutputs = new(int32)
+			return d.ReadInt32(schemas.AddIngressGatewayBridgeRequest_MaxOutputs, v.MaxOutputs)
+		}
+		return nil
+	})
 }
 
 // Create a maintenance setting for a flow.
@@ -182,6 +440,38 @@ type AddMaintenance struct {
 	MaintenanceStartHour *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *AddMaintenance) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AddMaintenance)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AddMaintenance) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaintenanceDay != "" {
+		s.WriteString(schemas.AddMaintenance_MaintenanceDay, string(v.MaintenanceDay))
+	}
+	if v.MaintenanceStartHour != nil {
+		s.WriteString(schemas.AddMaintenance_MaintenanceStartHour, *v.MaintenanceStartHour)
+	}
+}
+func (v *AddMaintenance) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AddMaintenance, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AddMaintenance_MaintenanceDay:
+			var ev string
+			if err := d.ReadString(schemas.AddMaintenance_MaintenanceDay, &ev); err != nil {
+				return err
+			}
+			v.MaintenanceDay = MaintenanceDay(ev)
+			return nil
+		case schemas.AddMaintenance_MaintenanceStartHour:
+			v.MaintenanceStartHour = new(string)
+			return d.ReadString(schemas.AddMaintenance_MaintenanceStartHour, v.MaintenanceStartHour)
+		}
+		return nil
+	})
 }
 
 // The media stream that you want to add to the flow.
@@ -223,6 +513,75 @@ type AddMediaStreamRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AddMediaStreamRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AddMediaStreamRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AddMediaStreamRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attributes != nil {
+		s.WriteStruct(schemas.AddMediaStreamRequest_Attributes)
+		v.Attributes.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ClockRate != nil {
+		s.WriteInt32(schemas.AddMediaStreamRequest_ClockRate, *v.ClockRate)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.AddMediaStreamRequest_Description, *v.Description)
+	}
+	if v.MediaStreamId != nil {
+		s.WriteInt32(schemas.AddMediaStreamRequest_MediaStreamId, *v.MediaStreamId)
+	}
+	if v.MediaStreamName != nil {
+		s.WriteString(schemas.AddMediaStreamRequest_MediaStreamName, *v.MediaStreamName)
+	}
+	if v.MediaStreamTags != nil {
+		serialize__mapOfString(s, schemas.AddMediaStreamRequest_MediaStreamTags, v.MediaStreamTags)
+	}
+	if v.MediaStreamType != "" {
+		s.WriteString(schemas.AddMediaStreamRequest_MediaStreamType, string(v.MediaStreamType))
+	}
+	if v.VideoFormat != nil {
+		s.WriteString(schemas.AddMediaStreamRequest_VideoFormat, *v.VideoFormat)
+	}
+}
+func (v *AddMediaStreamRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AddMediaStreamRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AddMediaStreamRequest_Attributes:
+			v.Attributes = &MediaStreamAttributesRequest{}
+			return v.Attributes.Deserialize(d)
+		case schemas.AddMediaStreamRequest_ClockRate:
+			v.ClockRate = new(int32)
+			return d.ReadInt32(schemas.AddMediaStreamRequest_ClockRate, v.ClockRate)
+		case schemas.AddMediaStreamRequest_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.AddMediaStreamRequest_Description, v.Description)
+		case schemas.AddMediaStreamRequest_MediaStreamId:
+			v.MediaStreamId = new(int32)
+			return d.ReadInt32(schemas.AddMediaStreamRequest_MediaStreamId, v.MediaStreamId)
+		case schemas.AddMediaStreamRequest_MediaStreamName:
+			v.MediaStreamName = new(string)
+			return d.ReadString(schemas.AddMediaStreamRequest_MediaStreamName, v.MediaStreamName)
+		case schemas.AddMediaStreamRequest_MediaStreamTags:
+			return deserialize__mapOfString(d, schemas.AddMediaStreamRequest_MediaStreamTags, &v.MediaStreamTags)
+		case schemas.AddMediaStreamRequest_MediaStreamType:
+			var ev string
+			if err := d.ReadString(schemas.AddMediaStreamRequest_MediaStreamType, &ev); err != nil {
+				return err
+			}
+			v.MediaStreamType = MediaStreamType(ev)
+			return nil
+		case schemas.AddMediaStreamRequest_VideoFormat:
+			v.VideoFormat = new(string)
+			return d.ReadString(schemas.AddMediaStreamRequest_VideoFormat, v.VideoFormat)
+		}
+		return nil
+	})
+}
+
 // A request to add an output to a flow.
 type AddOutputRequest struct {
 
@@ -261,6 +620,23 @@ type AddOutputRequest struct {
 	//  The name of the output. This value must be unique within the current flow.
 	Name *string
 
+	// The audio reference level of the NDI receiver, in decibels relative to full
+	// scale (dBFS). Common values are -20 (NDI and SMPTE) and -18 (EBU). If you don't
+	// specify this field, MediaConnect uses -20 .
+	NdiAudioReferenceLevel *int32
+
+	// Controls how MediaConnect generates timecodes for NDI output frames. If you
+	// don't specify this field, MediaConnect uses EMBEDDED_TIMECODE .
+	//
+	//   - EMBEDDED_TIMECODE (default) - Preserves timecodes from the input transport
+	//   stream. The timecodes must be embedded in the video stream as SEI timing
+	//   messages. If no embedded timecode is detected, MediaConnect uses the UTC system
+	//   time instead.
+	//
+	//   - UTC_SYSTEM_TIME - Generates timecodes based on the system clock time when
+	//   each frame is sent.
+	NdiOutputTimecodeSource NdiOutputTimecodeSource
+
 	//  A suffix for the name of the NDI® sender that the flow creates. If a custom
 	// name isn't specified, MediaConnect uses the output name.
 	NdiProgramName *string
@@ -296,6 +672,11 @@ type AddOutputRequest struct {
 	// the MediaConnect router and a MediaConnect flow.
 	RouterIntegrationTransitEncryption *FlowTransitEncryption
 
+	// The settings for an output that pushes a stream to a destination using the RTMP
+	// (Real-Time Messaging Protocol) protocol, or RTMPS (RTMP over TLS) when TLS
+	// encryption is specified.
+	RtmpPushSettings *RtmpPushOutputSettings
+
 	//  The port that the flow uses to send outbound requests to initiate connection
 	// with the sender.
 	SenderControlPort *int32
@@ -313,6 +694,187 @@ type AddOutputRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AddOutputRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AddOutputRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AddOutputRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CidrAllowList != nil {
+		serialize__listOfString(s, schemas.AddOutputRequest_CidrAllowList, v.CidrAllowList)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.AddOutputRequest_Description, *v.Description)
+	}
+	if v.Destination != nil {
+		s.WriteString(schemas.AddOutputRequest_Destination, *v.Destination)
+	}
+	if v.Encryption != nil {
+		s.WriteStruct(schemas.AddOutputRequest_Encryption)
+		v.Encryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MaxLatency != nil {
+		s.WriteInt32(schemas.AddOutputRequest_MaxLatency, *v.MaxLatency)
+	}
+	if v.MediaStreamOutputConfigurations != nil {
+		serialize__listOfMediaStreamOutputConfigurationRequest(s, schemas.AddOutputRequest_MediaStreamOutputConfigurations, v.MediaStreamOutputConfigurations)
+	}
+	if v.MinLatency != nil {
+		s.WriteInt32(schemas.AddOutputRequest_MinLatency, *v.MinLatency)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AddOutputRequest_Name, *v.Name)
+	}
+	if v.NdiAudioReferenceLevel != nil {
+		s.WriteInt32(schemas.AddOutputRequest_NdiAudioReferenceLevel, *v.NdiAudioReferenceLevel)
+	}
+	if v.NdiOutputTimecodeSource != "" {
+		s.WriteString(schemas.AddOutputRequest_NdiOutputTimecodeSource, string(v.NdiOutputTimecodeSource))
+	}
+	if v.NdiProgramName != nil {
+		s.WriteString(schemas.AddOutputRequest_NdiProgramName, *v.NdiProgramName)
+	}
+	if v.NdiSpeedHqQuality != nil {
+		s.WriteInt32(schemas.AddOutputRequest_NdiSpeedHqQuality, *v.NdiSpeedHqQuality)
+	}
+	if v.OutputStatus != "" {
+		s.WriteString(schemas.AddOutputRequest_OutputStatus, string(v.OutputStatus))
+	}
+	if v.OutputTags != nil {
+		serialize__mapOfString(s, schemas.AddOutputRequest_OutputTags, v.OutputTags)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.AddOutputRequest_Port, *v.Port)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.AddOutputRequest_Protocol, string(v.Protocol))
+	}
+	if v.RemoteId != nil {
+		s.WriteString(schemas.AddOutputRequest_RemoteId, *v.RemoteId)
+	}
+	if v.RouterIntegrationState != "" {
+		s.WriteString(schemas.AddOutputRequest_RouterIntegrationState, string(v.RouterIntegrationState))
+	}
+	if v.RouterIntegrationTransitEncryption != nil {
+		s.WriteStruct(schemas.AddOutputRequest_RouterIntegrationTransitEncryption)
+		v.RouterIntegrationTransitEncryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RtmpPushSettings != nil {
+		s.WriteStruct(schemas.AddOutputRequest_RtmpPushSettings)
+		v.RtmpPushSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SenderControlPort != nil {
+		s.WriteInt32(schemas.AddOutputRequest_SenderControlPort, *v.SenderControlPort)
+	}
+	if v.SmoothingLatency != nil {
+		s.WriteInt32(schemas.AddOutputRequest_SmoothingLatency, *v.SmoothingLatency)
+	}
+	if v.StreamId != nil {
+		s.WriteString(schemas.AddOutputRequest_StreamId, *v.StreamId)
+	}
+	if v.VpcInterfaceAttachment != nil {
+		s.WriteStruct(schemas.AddOutputRequest_VpcInterfaceAttachment)
+		v.VpcInterfaceAttachment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AddOutputRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AddOutputRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AddOutputRequest_CidrAllowList:
+			return deserialize__listOfString(d, schemas.AddOutputRequest_CidrAllowList, &v.CidrAllowList)
+		case schemas.AddOutputRequest_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.AddOutputRequest_Description, v.Description)
+		case schemas.AddOutputRequest_Destination:
+			v.Destination = new(string)
+			return d.ReadString(schemas.AddOutputRequest_Destination, v.Destination)
+		case schemas.AddOutputRequest_Encryption:
+			v.Encryption = &Encryption{}
+			return v.Encryption.Deserialize(d)
+		case schemas.AddOutputRequest_MaxLatency:
+			v.MaxLatency = new(int32)
+			return d.ReadInt32(schemas.AddOutputRequest_MaxLatency, v.MaxLatency)
+		case schemas.AddOutputRequest_MediaStreamOutputConfigurations:
+			return deserialize__listOfMediaStreamOutputConfigurationRequest(d, schemas.AddOutputRequest_MediaStreamOutputConfigurations, &v.MediaStreamOutputConfigurations)
+		case schemas.AddOutputRequest_MinLatency:
+			v.MinLatency = new(int32)
+			return d.ReadInt32(schemas.AddOutputRequest_MinLatency, v.MinLatency)
+		case schemas.AddOutputRequest_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AddOutputRequest_Name, v.Name)
+		case schemas.AddOutputRequest_NdiAudioReferenceLevel:
+			v.NdiAudioReferenceLevel = new(int32)
+			return d.ReadInt32(schemas.AddOutputRequest_NdiAudioReferenceLevel, v.NdiAudioReferenceLevel)
+		case schemas.AddOutputRequest_NdiOutputTimecodeSource:
+			var ev string
+			if err := d.ReadString(schemas.AddOutputRequest_NdiOutputTimecodeSource, &ev); err != nil {
+				return err
+			}
+			v.NdiOutputTimecodeSource = NdiOutputTimecodeSource(ev)
+			return nil
+		case schemas.AddOutputRequest_NdiProgramName:
+			v.NdiProgramName = new(string)
+			return d.ReadString(schemas.AddOutputRequest_NdiProgramName, v.NdiProgramName)
+		case schemas.AddOutputRequest_NdiSpeedHqQuality:
+			v.NdiSpeedHqQuality = new(int32)
+			return d.ReadInt32(schemas.AddOutputRequest_NdiSpeedHqQuality, v.NdiSpeedHqQuality)
+		case schemas.AddOutputRequest_OutputStatus:
+			var ev string
+			if err := d.ReadString(schemas.AddOutputRequest_OutputStatus, &ev); err != nil {
+				return err
+			}
+			v.OutputStatus = OutputStatus(ev)
+			return nil
+		case schemas.AddOutputRequest_OutputTags:
+			return deserialize__mapOfString(d, schemas.AddOutputRequest_OutputTags, &v.OutputTags)
+		case schemas.AddOutputRequest_Port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.AddOutputRequest_Port, v.Port)
+		case schemas.AddOutputRequest_Protocol:
+			var ev string
+			if err := d.ReadString(schemas.AddOutputRequest_Protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = Protocol(ev)
+			return nil
+		case schemas.AddOutputRequest_RemoteId:
+			v.RemoteId = new(string)
+			return d.ReadString(schemas.AddOutputRequest_RemoteId, v.RemoteId)
+		case schemas.AddOutputRequest_RouterIntegrationState:
+			var ev string
+			if err := d.ReadString(schemas.AddOutputRequest_RouterIntegrationState, &ev); err != nil {
+				return err
+			}
+			v.RouterIntegrationState = State(ev)
+			return nil
+		case schemas.AddOutputRequest_RouterIntegrationTransitEncryption:
+			v.RouterIntegrationTransitEncryption = &FlowTransitEncryption{}
+			return v.RouterIntegrationTransitEncryption.Deserialize(d)
+		case schemas.AddOutputRequest_RtmpPushSettings:
+			v.RtmpPushSettings = &RtmpPushOutputSettings{}
+			return v.RtmpPushSettings.Deserialize(d)
+		case schemas.AddOutputRequest_SenderControlPort:
+			v.SenderControlPort = new(int32)
+			return d.ReadInt32(schemas.AddOutputRequest_SenderControlPort, v.SenderControlPort)
+		case schemas.AddOutputRequest_SmoothingLatency:
+			v.SmoothingLatency = new(int32)
+			return d.ReadInt32(schemas.AddOutputRequest_SmoothingLatency, v.SmoothingLatency)
+		case schemas.AddOutputRequest_StreamId:
+			v.StreamId = new(string)
+			return d.ReadString(schemas.AddOutputRequest_StreamId, v.StreamId)
+		case schemas.AddOutputRequest_VpcInterfaceAttachment:
+			v.VpcInterfaceAttachment = &VpcInterfaceAttachment{}
+			return v.VpcInterfaceAttachment.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Specifies the configuration for audio stream metrics monitoring.
 type AudioMonitoringSetting struct {
 
@@ -322,10 +884,199 @@ type AudioMonitoringSetting struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AudioMonitoringSetting) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AudioMonitoringSetting)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AudioMonitoringSetting) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SilentAudio != nil {
+		s.WriteStruct(schemas.AudioMonitoringSetting_SilentAudio)
+		v.SilentAudio.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AudioMonitoringSetting) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AudioMonitoringSetting, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AudioMonitoringSetting_SilentAudio:
+			v.SilentAudio = &SilentAudio{}
+			return v.SilentAudio.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Configuration settings for automatic encryption key management, where
 // MediaConnect handles key creation and rotation.
 type AutomaticEncryptionKeyConfiguration struct {
 	noSmithyDocumentSerde
+}
+
+func (v *AutomaticEncryptionKeyConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutomaticEncryptionKeyConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutomaticEncryptionKeyConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *AutomaticEncryptionKeyConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutomaticEncryptionKeyConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// The configuration for automatic endpoint encryption. In this mode, MediaConnect
+// determines the encryption key when the endpoint connects. This type does not
+// require any additional settings.
+type AutomaticEndpointEncryptionConfiguration struct {
+	noSmithyDocumentSerde
+}
+
+func (v *AutomaticEndpointEncryptionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutomaticEndpointEncryptionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutomaticEndpointEncryptionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *AutomaticEndpointEncryptionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutomaticEndpointEncryptionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// The automatic RTMP naming configuration, where MediaConnect generates the
+// application and stream names. This type does not require any additional
+// settings.
+type AutomaticRtmpPushNamingConfiguration struct {
+	noSmithyDocumentSerde
+}
+
+func (v *AutomaticRtmpPushNamingConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutomaticRtmpPushNamingConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutomaticRtmpPushNamingConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *AutomaticRtmpPushNamingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutomaticRtmpPushNamingConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// The configuration settings for automatic Packet ID (PID) assignment. These
+// settings apply to any PID mapping rule that uses the auto action, including the
+// default action.
+type AutoPidMapConfiguration struct {
+
+	// The number of PIDs in the range for automatic PID assignment.
+	//
+	// This member is required.
+	PidsPerProgram *int32
+
+	// The first PID in the range for automatic PID assignment.
+	//
+	// This member is required.
+	StartPid *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *AutoPidMapConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutoPidMapConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutoPidMapConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PidsPerProgram != nil {
+		s.WriteInt32(schemas.AutoPidMapConfiguration_PidsPerProgram, *v.PidsPerProgram)
+	}
+	if v.StartPid != nil {
+		s.WriteInt32(schemas.AutoPidMapConfiguration_StartPid, *v.StartPid)
+	}
+}
+func (v *AutoPidMapConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutoPidMapConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AutoPidMapConfiguration_PidsPerProgram:
+			v.PidsPerProgram = new(int32)
+			return d.ReadInt32(schemas.AutoPidMapConfiguration_PidsPerProgram, v.PidsPerProgram)
+		case schemas.AutoPidMapConfiguration_StartPid:
+			v.StartPid = new(int32)
+			return d.ReadInt32(schemas.AutoPidMapConfiguration_StartPid, v.StartPid)
+		}
+		return nil
+	})
+}
+
+// An error for a destination endpoint that MediaConnect couldn't retrieve in a
+// BatchGetDestinationEndpoint request.
+type BatchGetDestinationEndpointError struct {
+
+	// The Amazon Resource Name (ARN) of the destination endpoint that MediaConnect
+	// couldn't retrieve.
+	//
+	// This member is required.
+	Arn *string
+
+	// The error code.
+	//
+	// This member is required.
+	Code *string
+
+	// A description of the error.
+	//
+	// This member is required.
+	Message *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *BatchGetDestinationEndpointError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchGetDestinationEndpointError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchGetDestinationEndpointError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.BatchGetDestinationEndpointError_Arn, *v.Arn)
+	}
+	if v.Code != nil {
+		s.WriteString(schemas.BatchGetDestinationEndpointError_Code, *v.Code)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.BatchGetDestinationEndpointError_Message, *v.Message)
+	}
+}
+func (v *BatchGetDestinationEndpointError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchGetDestinationEndpointError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchGetDestinationEndpointError_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.BatchGetDestinationEndpointError_Arn, v.Arn)
+		case schemas.BatchGetDestinationEndpointError_Code:
+			v.Code = new(string)
+			return d.ReadString(schemas.BatchGetDestinationEndpointError_Code, v.Code)
+		case schemas.BatchGetDestinationEndpointError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.BatchGetDestinationEndpointError_Message, v.Message)
+		}
+		return nil
+	})
 }
 
 // An error that occurred when retrieving multiple router inputs in the
@@ -348,6 +1099,40 @@ type BatchGetRouterInputError struct {
 	Message *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *BatchGetRouterInputError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchGetRouterInputError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchGetRouterInputError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.BatchGetRouterInputError_Arn, *v.Arn)
+	}
+	if v.Code != nil {
+		s.WriteString(schemas.BatchGetRouterInputError_Code, *v.Code)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.BatchGetRouterInputError_Message, *v.Message)
+	}
+}
+func (v *BatchGetRouterInputError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchGetRouterInputError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchGetRouterInputError_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.BatchGetRouterInputError_Arn, v.Arn)
+		case schemas.BatchGetRouterInputError_Code:
+			v.Code = new(string)
+			return d.ReadString(schemas.BatchGetRouterInputError_Code, v.Code)
+		case schemas.BatchGetRouterInputError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.BatchGetRouterInputError_Message, v.Message)
+		}
+		return nil
+	})
 }
 
 // An error that occurred when retrieving multiple router network interfaces in
@@ -374,6 +1159,40 @@ type BatchGetRouterNetworkInterfaceError struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchGetRouterNetworkInterfaceError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchGetRouterNetworkInterfaceError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchGetRouterNetworkInterfaceError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.BatchGetRouterNetworkInterfaceError_Arn, *v.Arn)
+	}
+	if v.Code != nil {
+		s.WriteString(schemas.BatchGetRouterNetworkInterfaceError_Code, *v.Code)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.BatchGetRouterNetworkInterfaceError_Message, *v.Message)
+	}
+}
+func (v *BatchGetRouterNetworkInterfaceError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchGetRouterNetworkInterfaceError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchGetRouterNetworkInterfaceError_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.BatchGetRouterNetworkInterfaceError_Arn, v.Arn)
+		case schemas.BatchGetRouterNetworkInterfaceError_Code:
+			v.Code = new(string)
+			return d.ReadString(schemas.BatchGetRouterNetworkInterfaceError_Code, v.Code)
+		case schemas.BatchGetRouterNetworkInterfaceError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.BatchGetRouterNetworkInterfaceError_Message, v.Message)
+		}
+		return nil
+	})
+}
+
 // An error that occurred when retrieving multiple router outputs in the
 // BatchGetRouterOutput operation, including the ARN, error code, and error
 // message.
@@ -398,10 +1217,101 @@ type BatchGetRouterOutputError struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchGetRouterOutputError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchGetRouterOutputError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchGetRouterOutputError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.BatchGetRouterOutputError_Arn, *v.Arn)
+	}
+	if v.Code != nil {
+		s.WriteString(schemas.BatchGetRouterOutputError_Code, *v.Code)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.BatchGetRouterOutputError_Message, *v.Message)
+	}
+}
+func (v *BatchGetRouterOutputError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchGetRouterOutputError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchGetRouterOutputError_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.BatchGetRouterOutputError_Arn, v.Arn)
+		case schemas.BatchGetRouterOutputError_Code:
+			v.Code = new(string)
+			return d.ReadString(schemas.BatchGetRouterOutputError_Code, v.Code)
+		case schemas.BatchGetRouterOutputError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.BatchGetRouterOutputError_Message, v.Message)
+		}
+		return nil
+	})
+}
+
+// An error for a source endpoint that MediaConnect couldn't retrieve in a
+// BatchGetSourceEndpoint request.
+type BatchGetSourceEndpointError struct {
+
+	// The Amazon Resource Name (ARN) of the source endpoint that MediaConnect
+	// couldn't retrieve.
+	//
+	// This member is required.
+	Arn *string
+
+	// The error code.
+	//
+	// This member is required.
+	Code *string
+
+	// A description of the error.
+	//
+	// This member is required.
+	Message *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *BatchGetSourceEndpointError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchGetSourceEndpointError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchGetSourceEndpointError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.BatchGetSourceEndpointError_Arn, *v.Arn)
+	}
+	if v.Code != nil {
+		s.WriteString(schemas.BatchGetSourceEndpointError_Code, *v.Code)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.BatchGetSourceEndpointError_Message, *v.Message)
+	}
+}
+func (v *BatchGetSourceEndpointError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchGetSourceEndpointError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchGetSourceEndpointError_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.BatchGetSourceEndpointError_Arn, v.Arn)
+		case schemas.BatchGetSourceEndpointError_Code:
+			v.Code = new(string)
+			return d.ReadString(schemas.BatchGetSourceEndpointError_Code, v.Code)
+		case schemas.BatchGetSourceEndpointError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.BatchGetSourceEndpointError_Message, v.Message)
+		}
+		return nil
+	})
+}
+
 // Configures settings for the BlackFrames metric.
 type BlackFrames struct {
 
-	//  Indicates whether the BlackFrames metric is enabled or disabled..
+	//  Indicates whether the BlackFrames metric is enabled or disabled.
 	State State
 
 	//  Specifies the number of consecutive seconds of black frames that triggers an
@@ -409,6 +1319,88 @@ type BlackFrames struct {
 	ThresholdSeconds *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *BlackFrames) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BlackFrames)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BlackFrames) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.State != "" {
+		s.WriteString(schemas.BlackFrames_State, string(v.State))
+	}
+	if v.ThresholdSeconds != nil {
+		s.WriteInt32(schemas.BlackFrames_ThresholdSeconds, *v.ThresholdSeconds)
+	}
+}
+func (v *BlackFrames) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BlackFrames, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BlackFrames_State:
+			var ev string
+			if err := d.ReadString(schemas.BlackFrames_State, &ev); err != nil {
+				return err
+			}
+			v.State = State(ev)
+			return nil
+		case schemas.BlackFrames_ThresholdSeconds:
+			v.ThresholdSeconds = new(int32)
+			return d.ReadInt32(schemas.BlackFrames_ThresholdSeconds, v.ThresholdSeconds)
+		}
+		return nil
+	})
+}
+
+// Detects black frames in the router input's source content and reports them
+// through a CloudWatch metric, an EventBridge event, and a router input message.
+type BlackFramesConfiguration struct {
+
+	// Indicates whether black frames detection is enabled or disabled.
+	//
+	// This member is required.
+	State ContentQualityAnalysisState
+
+	// The number of consecutive seconds of black frames that MediaConnect must detect
+	// before it reports an issue.
+	//
+	// This member is required.
+	ThresholdSeconds *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *BlackFramesConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BlackFramesConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BlackFramesConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.State != "" {
+		s.WriteString(schemas.BlackFramesConfiguration_State, string(v.State))
+	}
+	if v.ThresholdSeconds != nil {
+		s.WriteInt32(schemas.BlackFramesConfiguration_ThresholdSeconds, *v.ThresholdSeconds)
+	}
+}
+func (v *BlackFramesConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BlackFramesConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BlackFramesConfiguration_State:
+			var ev string
+			if err := d.ReadString(schemas.BlackFramesConfiguration_State, &ev); err != nil {
+				return err
+			}
+			v.State = ContentQualityAnalysisState(ev)
+			return nil
+		case schemas.BlackFramesConfiguration_ThresholdSeconds:
+			v.ThresholdSeconds = new(int32)
+			return d.ReadInt32(schemas.BlackFramesConfiguration_ThresholdSeconds, v.ThresholdSeconds)
+		}
+		return nil
+	})
 }
 
 //	A Bridge is the connection between your data center's Instances and the Amazon
@@ -461,6 +1453,89 @@ type Bridge struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Bridge) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Bridge)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Bridge) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BridgeArn != nil {
+		s.WriteString(schemas.Bridge_BridgeArn, *v.BridgeArn)
+	}
+	if v.BridgeMessages != nil {
+		serialize__listOfMessageDetail(s, schemas.Bridge_BridgeMessages, v.BridgeMessages)
+	}
+	if v.BridgeState != "" {
+		s.WriteString(schemas.Bridge_BridgeState, string(v.BridgeState))
+	}
+	if v.EgressGatewayBridge != nil {
+		s.WriteStruct(schemas.Bridge_EgressGatewayBridge)
+		v.EgressGatewayBridge.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IngressGatewayBridge != nil {
+		s.WriteStruct(schemas.Bridge_IngressGatewayBridge)
+		v.IngressGatewayBridge.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.Bridge_Name, *v.Name)
+	}
+	if v.Outputs != nil {
+		serialize__listOfBridgeOutput(s, schemas.Bridge_Outputs, v.Outputs)
+	}
+	if v.PlacementArn != nil {
+		s.WriteString(schemas.Bridge_PlacementArn, *v.PlacementArn)
+	}
+	if v.SourceFailoverConfig != nil {
+		s.WriteStruct(schemas.Bridge_SourceFailoverConfig)
+		v.SourceFailoverConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Sources != nil {
+		serialize__listOfBridgeSource(s, schemas.Bridge_Sources, v.Sources)
+	}
+}
+func (v *Bridge) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Bridge, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Bridge_BridgeArn:
+			v.BridgeArn = new(string)
+			return d.ReadString(schemas.Bridge_BridgeArn, v.BridgeArn)
+		case schemas.Bridge_BridgeMessages:
+			return deserialize__listOfMessageDetail(d, schemas.Bridge_BridgeMessages, &v.BridgeMessages)
+		case schemas.Bridge_BridgeState:
+			var ev string
+			if err := d.ReadString(schemas.Bridge_BridgeState, &ev); err != nil {
+				return err
+			}
+			v.BridgeState = BridgeState(ev)
+			return nil
+		case schemas.Bridge_EgressGatewayBridge:
+			v.EgressGatewayBridge = &EgressGatewayBridge{}
+			return v.EgressGatewayBridge.Deserialize(d)
+		case schemas.Bridge_IngressGatewayBridge:
+			v.IngressGatewayBridge = &IngressGatewayBridge{}
+			return v.IngressGatewayBridge.Deserialize(d)
+		case schemas.Bridge_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Bridge_Name, v.Name)
+		case schemas.Bridge_Outputs:
+			return deserialize__listOfBridgeOutput(d, schemas.Bridge_Outputs, &v.Outputs)
+		case schemas.Bridge_PlacementArn:
+			v.PlacementArn = new(string)
+			return d.ReadString(schemas.Bridge_PlacementArn, v.PlacementArn)
+		case schemas.Bridge_SourceFailoverConfig:
+			v.SourceFailoverConfig = &FailoverConfig{}
+			return v.SourceFailoverConfig.Deserialize(d)
+		case schemas.Bridge_Sources:
+			return deserialize__listOfBridgeSource(d, schemas.Bridge_Sources, &v.Sources)
+		}
+		return nil
+	})
+}
+
 //	The output of the bridge. A flow output is delivered to the Amazon Web
 //
 // Services cloud.
@@ -482,6 +1557,40 @@ type BridgeFlowOutput struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *BridgeFlowOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BridgeFlowOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BridgeFlowOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FlowArn != nil {
+		s.WriteString(schemas.BridgeFlowOutput_FlowArn, *v.FlowArn)
+	}
+	if v.FlowSourceArn != nil {
+		s.WriteString(schemas.BridgeFlowOutput_FlowSourceArn, *v.FlowSourceArn)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.BridgeFlowOutput_Name, *v.Name)
+	}
+}
+func (v *BridgeFlowOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BridgeFlowOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BridgeFlowOutput_FlowArn:
+			v.FlowArn = new(string)
+			return d.ReadString(schemas.BridgeFlowOutput_FlowArn, v.FlowArn)
+		case schemas.BridgeFlowOutput_FlowSourceArn:
+			v.FlowSourceArn = new(string)
+			return d.ReadString(schemas.BridgeFlowOutput_FlowSourceArn, v.FlowSourceArn)
+		case schemas.BridgeFlowOutput_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.BridgeFlowOutput_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 //	The source of the bridge. A flow source originates in MediaConnect as an
@@ -506,6 +1615,48 @@ type BridgeFlowSource struct {
 	OutputArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *BridgeFlowSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BridgeFlowSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BridgeFlowSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FlowArn != nil {
+		s.WriteString(schemas.BridgeFlowSource_FlowArn, *v.FlowArn)
+	}
+	if v.FlowVpcInterfaceAttachment != nil {
+		s.WriteStruct(schemas.BridgeFlowSource_FlowVpcInterfaceAttachment)
+		v.FlowVpcInterfaceAttachment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.BridgeFlowSource_Name, *v.Name)
+	}
+	if v.OutputArn != nil {
+		s.WriteString(schemas.BridgeFlowSource_OutputArn, *v.OutputArn)
+	}
+}
+func (v *BridgeFlowSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BridgeFlowSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BridgeFlowSource_FlowArn:
+			v.FlowArn = new(string)
+			return d.ReadString(schemas.BridgeFlowSource_FlowArn, v.FlowArn)
+		case schemas.BridgeFlowSource_FlowVpcInterfaceAttachment:
+			v.FlowVpcInterfaceAttachment = &VpcInterfaceAttachment{}
+			return v.FlowVpcInterfaceAttachment.Deserialize(d)
+		case schemas.BridgeFlowSource_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.BridgeFlowSource_Name, v.Name)
+		case schemas.BridgeFlowSource_OutputArn:
+			v.OutputArn = new(string)
+			return d.ReadString(schemas.BridgeFlowSource_OutputArn, v.OutputArn)
+		}
+		return nil
+	})
 }
 
 // The output of the bridge. A network output is delivered to your premises.
@@ -547,6 +1698,62 @@ type BridgeNetworkOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BridgeNetworkOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BridgeNetworkOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BridgeNetworkOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IpAddress != nil {
+		s.WriteString(schemas.BridgeNetworkOutput_IpAddress, *v.IpAddress)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.BridgeNetworkOutput_Name, *v.Name)
+	}
+	if v.NetworkName != nil {
+		s.WriteString(schemas.BridgeNetworkOutput_NetworkName, *v.NetworkName)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.BridgeNetworkOutput_Port, *v.Port)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.BridgeNetworkOutput_Protocol, string(v.Protocol))
+	}
+	if v.Ttl != nil {
+		s.WriteInt32(schemas.BridgeNetworkOutput_Ttl, *v.Ttl)
+	}
+}
+func (v *BridgeNetworkOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BridgeNetworkOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BridgeNetworkOutput_IpAddress:
+			v.IpAddress = new(string)
+			return d.ReadString(schemas.BridgeNetworkOutput_IpAddress, v.IpAddress)
+		case schemas.BridgeNetworkOutput_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.BridgeNetworkOutput_Name, v.Name)
+		case schemas.BridgeNetworkOutput_NetworkName:
+			v.NetworkName = new(string)
+			return d.ReadString(schemas.BridgeNetworkOutput_NetworkName, v.NetworkName)
+		case schemas.BridgeNetworkOutput_Port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.BridgeNetworkOutput_Port, v.Port)
+		case schemas.BridgeNetworkOutput_Protocol:
+			var ev string
+			if err := d.ReadString(schemas.BridgeNetworkOutput_Protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = Protocol(ev)
+			return nil
+		case schemas.BridgeNetworkOutput_Ttl:
+			v.Ttl = new(int32)
+			return d.ReadInt32(schemas.BridgeNetworkOutput_Ttl, v.Ttl)
+		}
+		return nil
+	})
+}
+
 // The source of the bridge. A network source originates at your premises.
 type BridgeNetworkSource struct {
 
@@ -584,6 +1791,64 @@ type BridgeNetworkSource struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BridgeNetworkSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BridgeNetworkSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BridgeNetworkSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MulticastIp != nil {
+		s.WriteString(schemas.BridgeNetworkSource_MulticastIp, *v.MulticastIp)
+	}
+	if v.MulticastSourceSettings != nil {
+		s.WriteStruct(schemas.BridgeNetworkSource_MulticastSourceSettings)
+		v.MulticastSourceSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.BridgeNetworkSource_Name, *v.Name)
+	}
+	if v.NetworkName != nil {
+		s.WriteString(schemas.BridgeNetworkSource_NetworkName, *v.NetworkName)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.BridgeNetworkSource_Port, *v.Port)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.BridgeNetworkSource_Protocol, string(v.Protocol))
+	}
+}
+func (v *BridgeNetworkSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BridgeNetworkSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BridgeNetworkSource_MulticastIp:
+			v.MulticastIp = new(string)
+			return d.ReadString(schemas.BridgeNetworkSource_MulticastIp, v.MulticastIp)
+		case schemas.BridgeNetworkSource_MulticastSourceSettings:
+			v.MulticastSourceSettings = &MulticastSourceSettings{}
+			return v.MulticastSourceSettings.Deserialize(d)
+		case schemas.BridgeNetworkSource_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.BridgeNetworkSource_Name, v.Name)
+		case schemas.BridgeNetworkSource_NetworkName:
+			v.NetworkName = new(string)
+			return d.ReadString(schemas.BridgeNetworkSource_NetworkName, v.NetworkName)
+		case schemas.BridgeNetworkSource_Port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.BridgeNetworkSource_Port, v.Port)
+		case schemas.BridgeNetworkSource_Protocol:
+			var ev string
+			if err := d.ReadString(schemas.BridgeNetworkSource_Protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = Protocol(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The output of the bridge.
 type BridgeOutput struct {
 
@@ -594,6 +1859,38 @@ type BridgeOutput struct {
 	NetworkOutput *BridgeNetworkOutput
 
 	noSmithyDocumentSerde
+}
+
+func (v *BridgeOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BridgeOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BridgeOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FlowOutput != nil {
+		s.WriteStruct(schemas.BridgeOutput_FlowOutput)
+		v.FlowOutput.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NetworkOutput != nil {
+		s.WriteStruct(schemas.BridgeOutput_NetworkOutput)
+		v.NetworkOutput.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *BridgeOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BridgeOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BridgeOutput_FlowOutput:
+			v.FlowOutput = &BridgeFlowOutput{}
+			return v.FlowOutput.Deserialize(d)
+		case schemas.BridgeOutput_NetworkOutput:
+			v.NetworkOutput = &BridgeNetworkOutput{}
+			return v.NetworkOutput.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // The bridge's source.
@@ -608,9 +1905,209 @@ type BridgeSource struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BridgeSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BridgeSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BridgeSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FlowSource != nil {
+		s.WriteStruct(schemas.BridgeSource_FlowSource)
+		v.FlowSource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NetworkSource != nil {
+		s.WriteStruct(schemas.BridgeSource_NetworkSource)
+		v.NetworkSource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *BridgeSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BridgeSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BridgeSource_FlowSource:
+			v.FlowSource = &BridgeFlowSource{}
+			return v.FlowSource.Deserialize(d)
+		case schemas.BridgeSource_NetworkSource:
+			v.NetworkSource = &BridgeNetworkSource{}
+			return v.NetworkSource.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The color signaling of the video stream.
+type ColorInformation struct {
+
+	// The color primaries that the video stream uses (for example, BT709 or BT2020 ).
+	Colorimetry VideoColorimetry
+
+	// The YCbCr matrix coefficients that the video stream uses (for example, BT709 or
+	// BT2020_NCL ).
+	MatrixCoefficients VideoMatrixCoefficients
+
+	// The transfer characteristics that the video stream uses (for example, BT601 ,
+	// BT709 , BT2100_PQ , or BT2100_HLG ).
+	TransferCharacteristics VideoTransferCharacteristics
+
+	noSmithyDocumentSerde
+}
+
+func (v *ColorInformation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ColorInformation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ColorInformation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Colorimetry != "" {
+		s.WriteString(schemas.ColorInformation_Colorimetry, string(v.Colorimetry))
+	}
+	if v.MatrixCoefficients != "" {
+		s.WriteString(schemas.ColorInformation_MatrixCoefficients, string(v.MatrixCoefficients))
+	}
+	if v.TransferCharacteristics != "" {
+		s.WriteString(schemas.ColorInformation_TransferCharacteristics, string(v.TransferCharacteristics))
+	}
+}
+func (v *ColorInformation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ColorInformation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ColorInformation_Colorimetry:
+			var ev string
+			if err := d.ReadString(schemas.ColorInformation_Colorimetry, &ev); err != nil {
+				return err
+			}
+			v.Colorimetry = VideoColorimetry(ev)
+			return nil
+		case schemas.ColorInformation_MatrixCoefficients:
+			var ev string
+			if err := d.ReadString(schemas.ColorInformation_MatrixCoefficients, &ev); err != nil {
+				return err
+			}
+			v.MatrixCoefficients = VideoMatrixCoefficients(ev)
+			return nil
+		case schemas.ColorInformation_TransferCharacteristics:
+			var ev string
+			if err := d.ReadString(schemas.ColorInformation_TransferCharacteristics, &ev); err != nil {
+				return err
+			}
+			v.TransferCharacteristics = VideoTransferCharacteristics(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The cross-account sharing details for an endpoint that another account shares
+// with this account.
+type ConsumedResourceShareDetails struct {
+
+	// The ID of the Amazon Web Services account that owns the shared endpoint.
+	//
+	// This member is required.
+	OwnerAccountId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ConsumedResourceShareDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConsumedResourceShareDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConsumedResourceShareDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OwnerAccountId != nil {
+		s.WriteString(schemas.ConsumedResourceShareDetails_OwnerAccountId, *v.OwnerAccountId)
+	}
+}
+func (v *ConsumedResourceShareDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConsumedResourceShareDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConsumedResourceShareDetails_OwnerAccountId:
+			v.OwnerAccountId = new(string)
+			return d.ReadString(schemas.ConsumedResourceShareDetails_OwnerAccountId, v.OwnerAccountId)
+		}
+		return nil
+	})
+}
+
+// Configures the content quality analysis features for the router input.
+type ContentQualityAnalysisFeatureConfiguration struct {
+
+	// Settings for black frames detection.
+	BlackFrames *BlackFramesConfiguration
+
+	// Settings for frozen frames detection.
+	FrozenFrames *FrozenFramesConfiguration
+
+	// Settings for silent audio detection.
+	SilentAudio *SilentAudioConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContentQualityAnalysisFeatureConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContentQualityAnalysisFeatureConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContentQualityAnalysisFeatureConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BlackFrames != nil {
+		s.WriteStruct(schemas.ContentQualityAnalysisFeatureConfiguration_BlackFrames)
+		v.BlackFrames.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FrozenFrames != nil {
+		s.WriteStruct(schemas.ContentQualityAnalysisFeatureConfiguration_FrozenFrames)
+		v.FrozenFrames.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SilentAudio != nil {
+		s.WriteStruct(schemas.ContentQualityAnalysisFeatureConfiguration_SilentAudio)
+		v.SilentAudio.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ContentQualityAnalysisFeatureConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContentQualityAnalysisFeatureConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContentQualityAnalysisFeatureConfiguration_BlackFrames:
+			v.BlackFrames = &BlackFramesConfiguration{}
+			return v.BlackFrames.Deserialize(d)
+		case schemas.ContentQualityAnalysisFeatureConfiguration_FrozenFrames:
+			v.FrozenFrames = &FrozenFramesConfiguration{}
+			return v.FrozenFrames.Deserialize(d)
+		case schemas.ContentQualityAnalysisFeatureConfiguration_SilentAudio:
+			v.SilentAudio = &SilentAudioConfiguration{}
+			return v.SilentAudio.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Configuration settings for default maintenance scheduling.
 type DefaultMaintenanceConfiguration struct {
 	noSmithyDocumentSerde
+}
+
+func (v *DefaultMaintenanceConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DefaultMaintenanceConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DefaultMaintenanceConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DefaultMaintenanceConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DefaultMaintenanceConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
 }
 
 //	The transport parameters that you want to associate with an outbound media
@@ -646,6 +2143,48 @@ type DestinationConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DestinationConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DestinationConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DestinationConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationIp != nil {
+		s.WriteString(schemas.DestinationConfiguration_DestinationIp, *v.DestinationIp)
+	}
+	if v.DestinationPort != nil {
+		s.WriteInt32(schemas.DestinationConfiguration_DestinationPort, *v.DestinationPort)
+	}
+	if v.Interface != nil {
+		s.WriteStruct(schemas.DestinationConfiguration_Interface)
+		v.Interface.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OutboundIp != nil {
+		s.WriteString(schemas.DestinationConfiguration_OutboundIp, *v.OutboundIp)
+	}
+}
+func (v *DestinationConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DestinationConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DestinationConfiguration_DestinationIp:
+			v.DestinationIp = new(string)
+			return d.ReadString(schemas.DestinationConfiguration_DestinationIp, v.DestinationIp)
+		case schemas.DestinationConfiguration_DestinationPort:
+			v.DestinationPort = new(int32)
+			return d.ReadInt32(schemas.DestinationConfiguration_DestinationPort, v.DestinationPort)
+		case schemas.DestinationConfiguration_Interface:
+			v.Interface = &Interface{}
+			return v.Interface.Deserialize(d)
+		case schemas.DestinationConfiguration_OutboundIp:
+			v.OutboundIp = new(string)
+			return d.ReadString(schemas.DestinationConfiguration_OutboundIp, v.OutboundIp)
+		}
+		return nil
+	})
+}
+
 // The definition of a media stream that you want to associate with the output.
 type DestinationConfigurationRequest struct {
 
@@ -669,6 +2208,706 @@ type DestinationConfigurationRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DestinationConfigurationRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DestinationConfigurationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DestinationConfigurationRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationIp != nil {
+		s.WriteString(schemas.DestinationConfigurationRequest_DestinationIp, *v.DestinationIp)
+	}
+	if v.DestinationPort != nil {
+		s.WriteInt32(schemas.DestinationConfigurationRequest_DestinationPort, *v.DestinationPort)
+	}
+	if v.Interface != nil {
+		s.WriteStruct(schemas.DestinationConfigurationRequest_Interface)
+		v.Interface.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DestinationConfigurationRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DestinationConfigurationRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DestinationConfigurationRequest_DestinationIp:
+			v.DestinationIp = new(string)
+			return d.ReadString(schemas.DestinationConfigurationRequest_DestinationIp, v.DestinationIp)
+		case schemas.DestinationConfigurationRequest_DestinationPort:
+			v.DestinationPort = new(int32)
+			return d.ReadInt32(schemas.DestinationConfigurationRequest_DestinationPort, v.DestinationPort)
+		case schemas.DestinationConfigurationRequest_Interface:
+			v.Interface = &InterfaceRequest{}
+			return v.Interface.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The details of a destination endpoint in MediaConnect, including its
+// configuration, state, and connection details.
+type DestinationEndpoint struct {
+
+	// The Amazon Resource Name (ARN) of the destination endpoint.
+	//
+	// This member is required.
+	Arn *string
+
+	// The details of the resource that is associated with the destination endpoint.
+	//
+	// This member is required.
+	AssociatedResourceDetails DestinationEndpointAssociatedResourceDetails
+
+	// The configuration settings for the destination endpoint.
+	//
+	// This member is required.
+	Configuration DestinationEndpointConfiguration
+
+	// The connection state of the destination endpoint. Valid values include the
+	// following:
+	//
+	//   - CONNECTED – The destination endpoint is connected to a source endpoint.
+	//
+	//   - DISCONNECTED – The destination endpoint isn't connected to a source endpoint.
+	//
+	//   - CONNECTING – The destination endpoint is connecting to a source endpoint.
+	//
+	//   - DISCONNECTING – The destination endpoint is disconnecting from a source
+	//   endpoint.
+	//
+	// This member is required.
+	ConnectionState DestinationEndpointConnectionState
+
+	// The date and time when the destination endpoint was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The description of the destination endpoint.
+	//
+	// This member is required.
+	Description *string
+
+	// The type of the destination endpoint. Valid values include the following:
+	//
+	//   - STANDARD – A destination endpoint that represents an external destination
+	//   over a standard protocol, such as RTP, RIST, or SRT.
+	//
+	//   - ROUTER_INPUT – A destination endpoint that represents a router input.
+	//
+	// This member is required.
+	DestinationType DestinationEndpointType
+
+	// The unique identifier of the destination endpoint.
+	//
+	// This member is required.
+	Id *string
+
+	// The entity that manages the lifecycle of the destination endpoint.
+	//
+	// This member is required.
+	LifecycleManagement EndpointLifecycle
+
+	// The status messages for the destination endpoint.
+	//
+	// This member is required.
+	Messages []DestinationEndpointMessage
+
+	// The name of the destination endpoint.
+	//
+	// This member is required.
+	Name *string
+
+	// The name of the Amazon Web Services Region in which the destination endpoint is
+	// located.
+	//
+	// This member is required.
+	RegionName *string
+
+	// The registration state of the destination endpoint. Valid values include the
+	// following:
+	//
+	//   - REGISTERED – The destination endpoint is registered and ready to use.
+	//
+	//   - REGISTERING – MediaConnect is registering the destination endpoint.
+	//
+	//   - DEREGISTERING – MediaConnect is deregistering the destination endpoint.
+	//
+	//   - REGISTRATION_FAILED – MediaConnect couldn't register the destination
+	//   endpoint.
+	//
+	// This member is required.
+	RegistrationState DestinationEndpointRegistrationState
+
+	// The cross-account sharing details for an endpoint. Endpoints are shared through
+	// Resource Access Manager (RAM). This is a union type, so exactly one of its
+	// members is set: owned when this account owns the endpoint and shares it with
+	// other accounts, or consumed when this account consumes an endpoint that another
+	// account shares. To change how an endpoint is shared, use RAM.
+	//
+	// This member is required.
+	ResourceShareDetails ResourceShareDetails
+
+	// Indicates whether this account owns the destination endpoint or consumes it
+	// from another account through RAM.
+	//
+	// This member is required.
+	ResourceShareOwnership ResourceShareOwnership
+
+	// The tags associated with the destination endpoint. Each tag is a key-value pair.
+	//
+	// This member is required.
+	Tags map[string]string
+
+	// The date and time when the destination endpoint was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The Availability Zone in which the destination endpoint is located.
+	AvailabilityZone *string
+
+	// The ID of the Availability Zone in which the destination endpoint is located.
+	AvailabilityZoneId *string
+
+	// The Amazon Resource Name (ARN) of the source endpoint that is connected to the
+	// destination endpoint.
+	ConnectedSource *string
+
+	// The connection details for the destination endpoint.
+	ConnectionDetails DestinationEndpointConnectionDetails
+
+	// The encryption settings for an endpoint connection. This is a union type, so
+	// exactly one of its members is set: secretsManager when you store the encryption
+	// key or passphrase in Secrets Manager, or automatic when you let MediaConnect
+	// determine the encryption key when the endpoint connects.
+	DecryptionConfiguration EndpointEncryptionConfiguration
+
+	// The type of decryption used for the destination endpoint connection.
+	DecryptionType EndpointEncryptionType
+
+	noSmithyDocumentSerde
+}
+
+func (v *DestinationEndpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DestinationEndpoint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DestinationEndpoint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.DestinationEndpoint_Arn, *v.Arn)
+	}
+	if v.AssociatedResourceDetails != nil {
+		serializeDestinationEndpointAssociatedResourceDetails(s, schemas.DestinationEndpoint_AssociatedResourceDetails, v.AssociatedResourceDetails)
+	}
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.DestinationEndpoint_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.DestinationEndpoint_AvailabilityZoneId, *v.AvailabilityZoneId)
+	}
+	if v.Configuration != nil {
+		serializeDestinationEndpointConfiguration(s, schemas.DestinationEndpoint_Configuration, v.Configuration)
+	}
+	if v.ConnectedSource != nil {
+		s.WriteString(schemas.DestinationEndpoint_ConnectedSource, *v.ConnectedSource)
+	}
+	if v.ConnectionDetails != nil {
+		serializeDestinationEndpointConnectionDetails(s, schemas.DestinationEndpoint_ConnectionDetails, v.ConnectionDetails)
+	}
+	if v.ConnectionState != "" {
+		s.WriteString(schemas.DestinationEndpoint_ConnectionState, string(v.ConnectionState))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.DestinationEndpoint_CreatedAt, *v.CreatedAt)
+	}
+	if v.DecryptionConfiguration != nil {
+		serializeEndpointEncryptionConfiguration(s, schemas.DestinationEndpoint_DecryptionConfiguration, v.DecryptionConfiguration)
+	}
+	if v.DecryptionType != "" {
+		s.WriteString(schemas.DestinationEndpoint_DecryptionType, string(v.DecryptionType))
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.DestinationEndpoint_Description, *v.Description)
+	}
+	if v.DestinationType != "" {
+		s.WriteString(schemas.DestinationEndpoint_DestinationType, string(v.DestinationType))
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.DestinationEndpoint_Id, *v.Id)
+	}
+	if v.LifecycleManagement != "" {
+		s.WriteString(schemas.DestinationEndpoint_LifecycleManagement, string(v.LifecycleManagement))
+	}
+	if v.Messages != nil {
+		serializeDestinationEndpointMessageList(s, schemas.DestinationEndpoint_Messages, v.Messages)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.DestinationEndpoint_Name, *v.Name)
+	}
+	if v.RegionName != nil {
+		s.WriteString(schemas.DestinationEndpoint_RegionName, *v.RegionName)
+	}
+	if v.RegistrationState != "" {
+		s.WriteString(schemas.DestinationEndpoint_RegistrationState, string(v.RegistrationState))
+	}
+	if v.ResourceShareDetails != nil {
+		serializeResourceShareDetails(s, schemas.DestinationEndpoint_ResourceShareDetails, v.ResourceShareDetails)
+	}
+	if v.ResourceShareOwnership != "" {
+		s.WriteString(schemas.DestinationEndpoint_ResourceShareOwnership, string(v.ResourceShareOwnership))
+	}
+	if v.Tags != nil {
+		serialize__mapOfString(s, schemas.DestinationEndpoint_Tags, v.Tags)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.DestinationEndpoint_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *DestinationEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DestinationEndpoint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DestinationEndpoint_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.DestinationEndpoint_Arn, v.Arn)
+		case schemas.DestinationEndpoint_AssociatedResourceDetails:
+			return deserializeDestinationEndpointAssociatedResourceDetails(d, schemas.DestinationEndpoint_AssociatedResourceDetails, &v.AssociatedResourceDetails)
+		case schemas.DestinationEndpoint_AvailabilityZone:
+			v.AvailabilityZone = new(string)
+			return d.ReadString(schemas.DestinationEndpoint_AvailabilityZone, v.AvailabilityZone)
+		case schemas.DestinationEndpoint_AvailabilityZoneId:
+			v.AvailabilityZoneId = new(string)
+			return d.ReadString(schemas.DestinationEndpoint_AvailabilityZoneId, v.AvailabilityZoneId)
+		case schemas.DestinationEndpoint_Configuration:
+			return deserializeDestinationEndpointConfiguration(d, schemas.DestinationEndpoint_Configuration, &v.Configuration)
+		case schemas.DestinationEndpoint_ConnectedSource:
+			v.ConnectedSource = new(string)
+			return d.ReadString(schemas.DestinationEndpoint_ConnectedSource, v.ConnectedSource)
+		case schemas.DestinationEndpoint_ConnectionDetails:
+			return deserializeDestinationEndpointConnectionDetails(d, schemas.DestinationEndpoint_ConnectionDetails, &v.ConnectionDetails)
+		case schemas.DestinationEndpoint_ConnectionState:
+			var ev string
+			if err := d.ReadString(schemas.DestinationEndpoint_ConnectionState, &ev); err != nil {
+				return err
+			}
+			v.ConnectionState = DestinationEndpointConnectionState(ev)
+			return nil
+		case schemas.DestinationEndpoint_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.DestinationEndpoint_CreatedAt, v.CreatedAt)
+		case schemas.DestinationEndpoint_DecryptionConfiguration:
+			return deserializeEndpointEncryptionConfiguration(d, schemas.DestinationEndpoint_DecryptionConfiguration, &v.DecryptionConfiguration)
+		case schemas.DestinationEndpoint_DecryptionType:
+			var ev string
+			if err := d.ReadString(schemas.DestinationEndpoint_DecryptionType, &ev); err != nil {
+				return err
+			}
+			v.DecryptionType = EndpointEncryptionType(ev)
+			return nil
+		case schemas.DestinationEndpoint_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.DestinationEndpoint_Description, v.Description)
+		case schemas.DestinationEndpoint_DestinationType:
+			var ev string
+			if err := d.ReadString(schemas.DestinationEndpoint_DestinationType, &ev); err != nil {
+				return err
+			}
+			v.DestinationType = DestinationEndpointType(ev)
+			return nil
+		case schemas.DestinationEndpoint_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.DestinationEndpoint_Id, v.Id)
+		case schemas.DestinationEndpoint_LifecycleManagement:
+			var ev string
+			if err := d.ReadString(schemas.DestinationEndpoint_LifecycleManagement, &ev); err != nil {
+				return err
+			}
+			v.LifecycleManagement = EndpointLifecycle(ev)
+			return nil
+		case schemas.DestinationEndpoint_Messages:
+			return deserializeDestinationEndpointMessageList(d, schemas.DestinationEndpoint_Messages, &v.Messages)
+		case schemas.DestinationEndpoint_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.DestinationEndpoint_Name, v.Name)
+		case schemas.DestinationEndpoint_RegionName:
+			v.RegionName = new(string)
+			return d.ReadString(schemas.DestinationEndpoint_RegionName, v.RegionName)
+		case schemas.DestinationEndpoint_RegistrationState:
+			var ev string
+			if err := d.ReadString(schemas.DestinationEndpoint_RegistrationState, &ev); err != nil {
+				return err
+			}
+			v.RegistrationState = DestinationEndpointRegistrationState(ev)
+			return nil
+		case schemas.DestinationEndpoint_ResourceShareDetails:
+			return deserializeResourceShareDetails(d, schemas.DestinationEndpoint_ResourceShareDetails, &v.ResourceShareDetails)
+		case schemas.DestinationEndpoint_ResourceShareOwnership:
+			var ev string
+			if err := d.ReadString(schemas.DestinationEndpoint_ResourceShareOwnership, &ev); err != nil {
+				return err
+			}
+			v.ResourceShareOwnership = ResourceShareOwnership(ev)
+			return nil
+		case schemas.DestinationEndpoint_Tags:
+			return deserialize__mapOfString(d, schemas.DestinationEndpoint_Tags, &v.Tags)
+		case schemas.DestinationEndpoint_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.DestinationEndpoint_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// The details of the resource that is associated with a destination endpoint.
+// This is a union type, so exactly one of its members is set, depending on the
+// type of the destination endpoint.
+//
+// The following types satisfy this interface:
+//
+//	DestinationEndpointAssociatedResourceDetailsMemberRouterInput
+//	DestinationEndpointAssociatedResourceDetailsMemberStandard
+type DestinationEndpointAssociatedResourceDetails interface {
+	isDestinationEndpointAssociatedResourceDetails()
+}
+
+// The associated resource details for a destination endpoint that represents a
+// router input.
+type DestinationEndpointAssociatedResourceDetailsMemberRouterInput struct {
+	Value RouterInputDestinationEndpointAssociatedResourceDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*DestinationEndpointAssociatedResourceDetailsMemberRouterInput) isDestinationEndpointAssociatedResourceDetails() {
+}
+func (v *DestinationEndpointAssociatedResourceDetailsMemberRouterInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DestinationEndpointAssociatedResourceDetails_RouterInput)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *DestinationEndpointAssociatedResourceDetailsMemberRouterInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The associated resource details for a standard destination endpoint.
+type DestinationEndpointAssociatedResourceDetailsMemberStandard struct {
+	Value StandardDestinationEndpointAssociatedResourceDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*DestinationEndpointAssociatedResourceDetailsMemberStandard) isDestinationEndpointAssociatedResourceDetails() {
+}
+func (v *DestinationEndpointAssociatedResourceDetailsMemberStandard) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DestinationEndpointAssociatedResourceDetails_Standard)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *DestinationEndpointAssociatedResourceDetailsMemberStandard) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration settings for a destination endpoint. This is a union type, so
+// exactly one of its members is set, depending on the type of the destination
+// endpoint.
+//
+// The following types satisfy this interface:
+//
+//	DestinationEndpointConfigurationMemberRouterInput
+//	DestinationEndpointConfigurationMemberStandard
+type DestinationEndpointConfiguration interface {
+	isDestinationEndpointConfiguration()
+}
+
+// The configuration settings for a destination endpoint that represents a router
+// input.
+type DestinationEndpointConfigurationMemberRouterInput struct {
+	Value RouterInputDestinationEndpointConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*DestinationEndpointConfigurationMemberRouterInput) isDestinationEndpointConfiguration() {}
+func (v *DestinationEndpointConfigurationMemberRouterInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DestinationEndpointConfiguration_RouterInput)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *DestinationEndpointConfigurationMemberRouterInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration settings for a standard destination endpoint, which
+// represents an external destination.
+type DestinationEndpointConfigurationMemberStandard struct {
+	Value StandardDestinationEndpointConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*DestinationEndpointConfigurationMemberStandard) isDestinationEndpointConfiguration() {}
+func (v *DestinationEndpointConfigurationMemberStandard) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DestinationEndpointConfiguration_Standard)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *DestinationEndpointConfigurationMemberStandard) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The connection details for a destination endpoint. After the destination
+// endpoint connects to a source endpoint, MediaConnect populates these details to
+// describe the connected source. This is a union type, so exactly one of its
+// members is set, depending on the destination endpoint type.
+//
+// The following types satisfy this interface:
+//
+//	DestinationEndpointConnectionDetailsMemberRouterInput
+//	DestinationEndpointConnectionDetailsMemberStandard
+type DestinationEndpointConnectionDetails interface {
+	isDestinationEndpointConnectionDetails()
+}
+
+// The connection details for a destination endpoint that represents a router
+// input.
+type DestinationEndpointConnectionDetailsMemberRouterInput struct {
+	Value RouterInputDestinationEndpointConnectionDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*DestinationEndpointConnectionDetailsMemberRouterInput) isDestinationEndpointConnectionDetails() {
+}
+func (v *DestinationEndpointConnectionDetailsMemberRouterInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DestinationEndpointConnectionDetails_RouterInput)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *DestinationEndpointConnectionDetailsMemberRouterInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The connection details for a standard destination endpoint.
+type DestinationEndpointConnectionDetailsMemberStandard struct {
+	Value StandardDestinationEndpointConnectionDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*DestinationEndpointConnectionDetailsMemberStandard) isDestinationEndpointConnectionDetails() {}
+func (v *DestinationEndpointConnectionDetailsMemberStandard) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DestinationEndpointConnectionDetails_Standard)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *DestinationEndpointConnectionDetailsMemberStandard) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A filter to apply when listing destination endpoints. This is a union type, so
+// exactly one of its members is set.
+//
+// The following types satisfy this interface:
+//
+//	DestinationEndpointFilterMemberDestinationTypes
+//	DestinationEndpointFilterMemberNameContains
+//	DestinationEndpointFilterMemberRegionNames
+type DestinationEndpointFilter interface {
+	isDestinationEndpointFilter()
+}
+
+// Filters the results to destination endpoints of the specified types.
+type DestinationEndpointFilterMemberDestinationTypes struct {
+	Value []DestinationEndpointType
+
+	noSmithyDocumentSerde
+}
+
+func (*DestinationEndpointFilterMemberDestinationTypes) isDestinationEndpointFilter() {}
+func (v *DestinationEndpointFilterMemberDestinationTypes) Serialize(s smithy.ShapeSerializer) {
+	serializeDestinationEndpointTypeList(s, schemas.DestinationEndpointFilter_DestinationTypes, v.Value)
+}
+func (v *DestinationEndpointFilterMemberDestinationTypes) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeDestinationEndpointTypeList(d, schemas.DestinationEndpointFilter_DestinationTypes, &v.Value)
+}
+
+// Filters the results to destination endpoints whose names contain the specified
+// strings.
+type DestinationEndpointFilterMemberNameContains struct {
+	Value []string
+
+	noSmithyDocumentSerde
+}
+
+func (*DestinationEndpointFilterMemberNameContains) isDestinationEndpointFilter() {}
+func (v *DestinationEndpointFilterMemberNameContains) Serialize(s smithy.ShapeSerializer) {
+	serializeStringList(s, schemas.DestinationEndpointFilter_NameContains, v.Value)
+}
+func (v *DestinationEndpointFilterMemberNameContains) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeStringList(d, schemas.DestinationEndpointFilter_NameContains, &v.Value)
+}
+
+// Filters the results to destination endpoints in the specified Amazon Web
+// Services Regions.
+type DestinationEndpointFilterMemberRegionNames struct {
+	Value []string
+
+	noSmithyDocumentSerde
+}
+
+func (*DestinationEndpointFilterMemberRegionNames) isDestinationEndpointFilter() {}
+func (v *DestinationEndpointFilterMemberRegionNames) Serialize(s smithy.ShapeSerializer) {
+	serializeStringList(s, schemas.DestinationEndpointFilter_RegionNames, v.Value)
+}
+func (v *DestinationEndpointFilterMemberRegionNames) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeStringList(d, schemas.DestinationEndpointFilter_RegionNames, &v.Value)
+}
+
+// A status message for a destination endpoint.
+type DestinationEndpointMessage struct {
+
+	// The message code.
+	//
+	// This member is required.
+	Code *string
+
+	// The message text.
+	//
+	// This member is required.
+	Message *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DestinationEndpointMessage) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DestinationEndpointMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DestinationEndpointMessage) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != nil {
+		s.WriteString(schemas.DestinationEndpointMessage_Code, *v.Code)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.DestinationEndpointMessage_Message, *v.Message)
+	}
+}
+func (v *DestinationEndpointMessage) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DestinationEndpointMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DestinationEndpointMessage_Code:
+			v.Code = new(string)
+			return d.ReadString(schemas.DestinationEndpointMessage_Code, v.Code)
+		case schemas.DestinationEndpointMessage_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DestinationEndpointMessage_Message, v.Message)
+		}
+		return nil
+	})
+}
+
+// Configuration settings for a router input that is represented by a destination
+// endpoint.
+type DestinationEndpointRouterInputConfiguration struct {
+
+	// The entity that manages the lifecycle of the associated destination endpoint.
+	// Valid values include the following:
+	//
+	//   - MANAGED – MediaConnect manages the lifecycle of the associated destination
+	//   endpoint.
+	//
+	//   - UNMANAGED – You manage the lifecycle of the associated destination endpoint.
+	//
+	// This member is required.
+	EndpointLifecycleManagement EndpointLifecycle
+
+	// The encryption settings for an endpoint connection. This is a union type, so
+	// exactly one of its members is set: secretsManager when you store the encryption
+	// key or passphrase in Secrets Manager, or automatic when you let MediaConnect
+	// determine the encryption key when the endpoint connects.
+	//
+	// This member is required.
+	SourceTransitDecryption EndpointEncryptionConfiguration
+
+	// The type of transit decryption applied to the source content that this router
+	// input receives. Valid values include the following:
+	//
+	//   - SECRETS_MANAGER – The decryption key or passphrase is stored in Secrets
+	//   Manager.
+	//
+	//   - AUTOMATIC – MediaConnect determines the decryption key when the endpoint
+	//   connects.
+	SourceTransitDecryptionType EndpointEncryptionType
+
+	noSmithyDocumentSerde
+}
+
+func (v *DestinationEndpointRouterInputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DestinationEndpointRouterInputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DestinationEndpointRouterInputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndpointLifecycleManagement != "" {
+		s.WriteString(schemas.DestinationEndpointRouterInputConfiguration_EndpointLifecycleManagement, string(v.EndpointLifecycleManagement))
+	}
+	if v.SourceTransitDecryption != nil {
+		serializeEndpointEncryptionConfiguration(s, schemas.DestinationEndpointRouterInputConfiguration_SourceTransitDecryption, v.SourceTransitDecryption)
+	}
+	if v.SourceTransitDecryptionType != "" {
+		s.WriteString(schemas.DestinationEndpointRouterInputConfiguration_SourceTransitDecryptionType, string(v.SourceTransitDecryptionType))
+	}
+}
+func (v *DestinationEndpointRouterInputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DestinationEndpointRouterInputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DestinationEndpointRouterInputConfiguration_EndpointLifecycleManagement:
+			var ev string
+			if err := d.ReadString(schemas.DestinationEndpointRouterInputConfiguration_EndpointLifecycleManagement, &ev); err != nil {
+				return err
+			}
+			v.EndpointLifecycleManagement = EndpointLifecycle(ev)
+			return nil
+		case schemas.DestinationEndpointRouterInputConfiguration_SourceTransitDecryption:
+			return deserializeEndpointEncryptionConfiguration(d, schemas.DestinationEndpointRouterInputConfiguration_SourceTransitDecryption, &v.SourceTransitDecryption)
+		case schemas.DestinationEndpointRouterInputConfiguration_SourceTransitDecryptionType:
+			var ev string
+			if err := d.ReadString(schemas.DestinationEndpointRouterInputConfiguration_SourceTransitDecryptionType, &ev); err != nil {
+				return err
+			}
+			v.SourceTransitDecryptionType = EndpointEncryptionType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Configuration details for a router input stream that is represented by a
+// destination endpoint.
+type DestinationEndpointRouterInputStreamDetails struct {
+	noSmithyDocumentSerde
+}
+
+func (v *DestinationEndpointRouterInputStreamDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DestinationEndpointRouterInputStreamDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DestinationEndpointRouterInputStreamDetails) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DestinationEndpointRouterInputStreamDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DestinationEndpointRouterInputStreamDetails, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
 //	Create a bridge with the egress bridge type. An egress bridge is a
 //
 // cloud-to-ground bridge. The content comes from an existing MediaConnect flow and
@@ -684,6 +2923,34 @@ type EgressGatewayBridge struct {
 	InstanceId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *EgressGatewayBridge) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EgressGatewayBridge)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EgressGatewayBridge) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InstanceId != nil {
+		s.WriteString(schemas.EgressGatewayBridge_InstanceId, *v.InstanceId)
+	}
+	if v.MaxBitrate != nil {
+		s.WriteInt32(schemas.EgressGatewayBridge_MaxBitrate, *v.MaxBitrate)
+	}
+}
+func (v *EgressGatewayBridge) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EgressGatewayBridge, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EgressGatewayBridge_InstanceId:
+			v.InstanceId = new(string)
+			return d.ReadString(schemas.EgressGatewayBridge_InstanceId, v.InstanceId)
+		case schemas.EgressGatewayBridge_MaxBitrate:
+			v.MaxBitrate = new(int32)
+			return d.ReadInt32(schemas.EgressGatewayBridge_MaxBitrate, v.MaxBitrate)
+		}
+		return nil
+	})
 }
 
 //	The encoding configuration to apply to the NDI® source when transcoding it to
@@ -705,6 +2972,38 @@ type EncodingConfig struct {
 	VideoMaxBitrate *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *EncodingConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EncodingConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EncodingConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncodingProfile != "" {
+		s.WriteString(schemas.EncodingConfig_EncodingProfile, string(v.EncodingProfile))
+	}
+	if v.VideoMaxBitrate != nil {
+		s.WriteInt32(schemas.EncodingConfig_VideoMaxBitrate, *v.VideoMaxBitrate)
+	}
+}
+func (v *EncodingConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EncodingConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EncodingConfig_EncodingProfile:
+			var ev string
+			if err := d.ReadString(schemas.EncodingConfig_EncodingProfile, &ev); err != nil {
+				return err
+			}
+			v.EncodingProfile = EncodingProfile(ev)
+			return nil
+		case schemas.EncodingConfig_VideoMaxBitrate:
+			v.VideoMaxBitrate = new(int32)
+			return d.ReadInt32(schemas.EncodingConfig_VideoMaxBitrate, v.VideoMaxBitrate)
+		}
+		return nil
+	})
 }
 
 //	A collection of parameters that determine how MediaConnect will convert the
@@ -731,6 +3030,38 @@ type EncodingParameters struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EncodingParameters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EncodingParameters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EncodingParameters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CompressionFactor != nil {
+		s.WriteFloat64(schemas.EncodingParameters_CompressionFactor, *v.CompressionFactor)
+	}
+	if v.EncoderProfile != "" {
+		s.WriteString(schemas.EncodingParameters_EncoderProfile, string(v.EncoderProfile))
+	}
+}
+func (v *EncodingParameters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EncodingParameters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EncodingParameters_CompressionFactor:
+			v.CompressionFactor = new(float64)
+			return d.ReadFloat64(schemas.EncodingParameters_CompressionFactor, v.CompressionFactor)
+		case schemas.EncodingParameters_EncoderProfile:
+			var ev string
+			if err := d.ReadString(schemas.EncodingParameters_EncoderProfile, &ev); err != nil {
+				return err
+			}
+			v.EncoderProfile = EncoderProfile(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 //	A collection of parameters that determine how MediaConnect will convert the
 //
 // content. These fields only apply to outputs on flows that have a CDI source.
@@ -753,6 +3084,38 @@ type EncodingParametersRequest struct {
 	EncoderProfile EncoderProfile
 
 	noSmithyDocumentSerde
+}
+
+func (v *EncodingParametersRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EncodingParametersRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EncodingParametersRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CompressionFactor != nil {
+		s.WriteFloat64(schemas.EncodingParametersRequest_CompressionFactor, *v.CompressionFactor)
+	}
+	if v.EncoderProfile != "" {
+		s.WriteString(schemas.EncodingParametersRequest_EncoderProfile, string(v.EncoderProfile))
+	}
+}
+func (v *EncodingParametersRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EncodingParametersRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EncodingParametersRequest_CompressionFactor:
+			v.CompressionFactor = new(float64)
+			return d.ReadFloat64(schemas.EncodingParametersRequest_CompressionFactor, v.CompressionFactor)
+		case schemas.EncodingParametersRequest_EncoderProfile:
+			var ev string
+			if err := d.ReadString(schemas.EncodingParametersRequest_EncoderProfile, &ev); err != nil {
+				return err
+			}
+			v.EncoderProfile = EncoderProfile(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Encryption information.
@@ -806,6 +3169,171 @@ type Encryption struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Encryption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Encryption)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Encryption) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Algorithm != "" {
+		s.WriteString(schemas.Encryption_Algorithm, string(v.Algorithm))
+	}
+	if v.ConstantInitializationVector != nil {
+		s.WriteString(schemas.Encryption_ConstantInitializationVector, *v.ConstantInitializationVector)
+	}
+	if v.DeviceId != nil {
+		s.WriteString(schemas.Encryption_DeviceId, *v.DeviceId)
+	}
+	if v.KeyType != "" {
+		s.WriteString(schemas.Encryption_KeyType, string(v.KeyType))
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.Encryption_Region, *v.Region)
+	}
+	if v.ResourceId != nil {
+		s.WriteString(schemas.Encryption_ResourceId, *v.ResourceId)
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.Encryption_RoleArn, *v.RoleArn)
+	}
+	if v.SecretArn != nil {
+		s.WriteString(schemas.Encryption_SecretArn, *v.SecretArn)
+	}
+	if v.Url != nil {
+		s.WriteString(schemas.Encryption_Url, *v.Url)
+	}
+}
+func (v *Encryption) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Encryption, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Encryption_Algorithm:
+			var ev string
+			if err := d.ReadString(schemas.Encryption_Algorithm, &ev); err != nil {
+				return err
+			}
+			v.Algorithm = Algorithm(ev)
+			return nil
+		case schemas.Encryption_ConstantInitializationVector:
+			v.ConstantInitializationVector = new(string)
+			return d.ReadString(schemas.Encryption_ConstantInitializationVector, v.ConstantInitializationVector)
+		case schemas.Encryption_DeviceId:
+			v.DeviceId = new(string)
+			return d.ReadString(schemas.Encryption_DeviceId, v.DeviceId)
+		case schemas.Encryption_KeyType:
+			var ev string
+			if err := d.ReadString(schemas.Encryption_KeyType, &ev); err != nil {
+				return err
+			}
+			v.KeyType = KeyType(ev)
+			return nil
+		case schemas.Encryption_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.Encryption_Region, v.Region)
+		case schemas.Encryption_ResourceId:
+			v.ResourceId = new(string)
+			return d.ReadString(schemas.Encryption_ResourceId, v.ResourceId)
+		case schemas.Encryption_RoleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.Encryption_RoleArn, v.RoleArn)
+		case schemas.Encryption_SecretArn:
+			v.SecretArn = new(string)
+			return d.ReadString(schemas.Encryption_SecretArn, v.SecretArn)
+		case schemas.Encryption_Url:
+			v.Url = new(string)
+			return d.ReadString(schemas.Encryption_Url, v.Url)
+		}
+		return nil
+	})
+}
+
+// The encryption settings for an endpoint connection. This is a union type, so
+// exactly one of its members is set: secretsManager when you store the encryption
+// key or passphrase in Secrets Manager, or automatic when you let MediaConnect
+// determine the encryption key when the endpoint connects.
+//
+// The following types satisfy this interface:
+//
+//	EndpointEncryptionConfigurationMemberAutomatic
+//	EndpointEncryptionConfigurationMemberSecretsManager
+type EndpointEncryptionConfiguration interface {
+	isEndpointEncryptionConfiguration()
+}
+
+// The configuration for automatic encryption, where MediaConnect determines the
+// encryption key when the endpoint connects.
+type EndpointEncryptionConfigurationMemberAutomatic struct {
+	Value AutomaticEndpointEncryptionConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*EndpointEncryptionConfigurationMemberAutomatic) isEndpointEncryptionConfiguration() {}
+func (v *EndpointEncryptionConfigurationMemberAutomatic) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EndpointEncryptionConfiguration_Automatic)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EndpointEncryptionConfigurationMemberAutomatic) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The encryption configuration for a connection that uses a key or passphrase
+// that you store in Secrets Manager.
+type EndpointEncryptionConfigurationMemberSecretsManager struct {
+	Value SecretsManagerEndpointEncryptionConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*EndpointEncryptionConfigurationMemberSecretsManager) isEndpointEncryptionConfiguration() {}
+func (v *EndpointEncryptionConfigurationMemberSecretsManager) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EndpointEncryptionConfiguration_SecretsManager)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EndpointEncryptionConfigurationMemberSecretsManager) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration for the Secrets Manager secret that holds the key or
+// passphrase used to encrypt an endpoint connection.
+type EndpointEncryptionSecretConfiguration struct {
+
+	// The ARN of the Secrets Manager secret that holds the key or passphrase. The
+	// secret must be encrypted with a customer managed Amazon Web Services KMS key
+	// that is enabled and symmetric; it cannot use the Amazon Web Services managed key
+	// aws/secretsmanager . The secret must be in the same Amazon Web Services account
+	// and Region as the endpoint.
+	//
+	// This member is required.
+	SecretArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *EndpointEncryptionSecretConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EndpointEncryptionSecretConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EndpointEncryptionSecretConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SecretArn != nil {
+		s.WriteString(schemas.EndpointEncryptionSecretConfiguration_SecretArn, *v.SecretArn)
+	}
+}
+func (v *EndpointEncryptionSecretConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EndpointEncryptionSecretConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EndpointEncryptionSecretConfiguration_SecretArn:
+			v.SecretArn = new(string)
+			return d.ReadString(schemas.EndpointEncryptionSecretConfiguration_SecretArn, v.SecretArn)
+		}
+		return nil
+	})
+}
+
 // The settings for a flow entitlement.
 type Entitlement struct {
 
@@ -842,6 +3370,186 @@ type Entitlement struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Entitlement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Entitlement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Entitlement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataTransferSubscriberFeePercent != nil {
+		s.WriteInt32(schemas.Entitlement_DataTransferSubscriberFeePercent, *v.DataTransferSubscriberFeePercent)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.Entitlement_Description, *v.Description)
+	}
+	if v.Encryption != nil {
+		s.WriteStruct(schemas.Entitlement_Encryption)
+		v.Encryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EntitlementArn != nil {
+		s.WriteString(schemas.Entitlement_EntitlementArn, *v.EntitlementArn)
+	}
+	if v.EntitlementStatus != "" {
+		s.WriteString(schemas.Entitlement_EntitlementStatus, string(v.EntitlementStatus))
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.Entitlement_Name, *v.Name)
+	}
+	if v.Subscribers != nil {
+		serialize__listOfString(s, schemas.Entitlement_Subscribers, v.Subscribers)
+	}
+}
+func (v *Entitlement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Entitlement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Entitlement_DataTransferSubscriberFeePercent:
+			v.DataTransferSubscriberFeePercent = new(int32)
+			return d.ReadInt32(schemas.Entitlement_DataTransferSubscriberFeePercent, v.DataTransferSubscriberFeePercent)
+		case schemas.Entitlement_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.Entitlement_Description, v.Description)
+		case schemas.Entitlement_Encryption:
+			v.Encryption = &Encryption{}
+			return v.Encryption.Deserialize(d)
+		case schemas.Entitlement_EntitlementArn:
+			v.EntitlementArn = new(string)
+			return d.ReadString(schemas.Entitlement_EntitlementArn, v.EntitlementArn)
+		case schemas.Entitlement_EntitlementStatus:
+			var ev string
+			if err := d.ReadString(schemas.Entitlement_EntitlementStatus, &ev); err != nil {
+				return err
+			}
+			v.EntitlementStatus = EntitlementStatus(ev)
+			return nil
+		case schemas.Entitlement_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Entitlement_Name, v.Name)
+		case schemas.Entitlement_Subscribers:
+			return deserialize__listOfString(d, schemas.Entitlement_Subscribers, &v.Subscribers)
+		}
+		return nil
+	})
+}
+
+// The fabric configuration settings for the router output.
+type FabricConfiguration struct {
+
+	// The recovery latency mode for the router fabric connection. Valid values
+	// include the following:
+	//
+	//   - BALANCED (default) – Optimizes for stream quality.
+	//
+	//   - LOW_LATENCY – Reduces latency at the potential cost of stream quality under
+	//   adverse network conditions.
+	//
+	// This member is required.
+	RecoveryLatencyMode FabricLatencyMode
+
+	// The configuration settings for the switching mode.
+	SwitchingConfiguration FabricSwitchingConfiguration
+
+	// The switching mode that the router output uses when it switches to a new router
+	// input. Valid values include the following:
+	//
+	//   - IMMEDIATE (default) – Switches to the new router input immediately.
+	//
+	//   - KEY_FRAME – Waits for a key frame on the new router input before it switches.
+	//
+	// If you specify it, it must match the switching configuration.
+	SwitchingMode FabricSwitchingMode
+
+	noSmithyDocumentSerde
+}
+
+func (v *FabricConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FabricConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FabricConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RecoveryLatencyMode != "" {
+		s.WriteString(schemas.FabricConfiguration_RecoveryLatencyMode, string(v.RecoveryLatencyMode))
+	}
+	if v.SwitchingConfiguration != nil {
+		serializeFabricSwitchingConfiguration(s, schemas.FabricConfiguration_SwitchingConfiguration, v.SwitchingConfiguration)
+	}
+	if v.SwitchingMode != "" {
+		s.WriteString(schemas.FabricConfiguration_SwitchingMode, string(v.SwitchingMode))
+	}
+}
+func (v *FabricConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FabricConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FabricConfiguration_RecoveryLatencyMode:
+			var ev string
+			if err := d.ReadString(schemas.FabricConfiguration_RecoveryLatencyMode, &ev); err != nil {
+				return err
+			}
+			v.RecoveryLatencyMode = FabricLatencyMode(ev)
+			return nil
+		case schemas.FabricConfiguration_SwitchingConfiguration:
+			return deserializeFabricSwitchingConfiguration(d, schemas.FabricConfiguration_SwitchingConfiguration, &v.SwitchingConfiguration)
+		case schemas.FabricConfiguration_SwitchingMode:
+			var ev string
+			if err := d.ReadString(schemas.FabricConfiguration_SwitchingMode, &ev); err != nil {
+				return err
+			}
+			v.SwitchingMode = FabricSwitchingMode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The configuration settings for switching between router inputs.
+//
+// The following types satisfy this interface:
+//
+//	FabricSwitchingConfigurationMemberImmediate
+//	FabricSwitchingConfigurationMemberKeyFrame
+type FabricSwitchingConfiguration interface {
+	isFabricSwitchingConfiguration()
+}
+
+// The switching configuration where the router output switches to the new router
+// input immediately.
+type FabricSwitchingConfigurationMemberImmediate struct {
+	Value ImmediateFabricSwitchingConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*FabricSwitchingConfigurationMemberImmediate) isFabricSwitchingConfiguration() {}
+func (v *FabricSwitchingConfigurationMemberImmediate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FabricSwitchingConfiguration_Immediate)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FabricSwitchingConfigurationMemberImmediate) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The switching configuration where the router output waits for a key frame on
+// the new router input before it switches.
+type FabricSwitchingConfigurationMemberKeyFrame struct {
+	Value KeyFrameFabricSwitchingConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*FabricSwitchingConfigurationMemberKeyFrame) isFabricSwitchingConfiguration() {}
+func (v *FabricSwitchingConfigurationMemberKeyFrame) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FabricSwitchingConfiguration_KeyFrame)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FabricSwitchingConfigurationMemberKeyFrame) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // The settings for source failover.
 type FailoverConfig struct {
 
@@ -863,6 +3571,56 @@ type FailoverConfig struct {
 	State State
 
 	noSmithyDocumentSerde
+}
+
+func (v *FailoverConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailoverConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailoverConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FailoverMode != "" {
+		s.WriteString(schemas.FailoverConfig_FailoverMode, string(v.FailoverMode))
+	}
+	if v.RecoveryWindow != nil {
+		s.WriteInt32(schemas.FailoverConfig_RecoveryWindow, *v.RecoveryWindow)
+	}
+	if v.SourcePriority != nil {
+		s.WriteStruct(schemas.FailoverConfig_SourcePriority)
+		v.SourcePriority.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.State != "" {
+		s.WriteString(schemas.FailoverConfig_State, string(v.State))
+	}
+}
+func (v *FailoverConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailoverConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailoverConfig_FailoverMode:
+			var ev string
+			if err := d.ReadString(schemas.FailoverConfig_FailoverMode, &ev); err != nil {
+				return err
+			}
+			v.FailoverMode = FailoverMode(ev)
+			return nil
+		case schemas.FailoverConfig_RecoveryWindow:
+			v.RecoveryWindow = new(int32)
+			return d.ReadInt32(schemas.FailoverConfig_RecoveryWindow, v.RecoveryWindow)
+		case schemas.FailoverConfig_SourcePriority:
+			v.SourcePriority = &SourcePriority{}
+			return v.SourcePriority.Deserialize(d)
+		case schemas.FailoverConfig_State:
+			var ev string
+			if err := d.ReadString(schemas.FailoverConfig_State, &ev); err != nil {
+				return err
+			}
+			v.State = State(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Configuration settings for a failover router input that allows switching
@@ -894,6 +3652,49 @@ type FailoverRouterInputConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *FailoverRouterInputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailoverRouterInputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailoverRouterInputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NetworkInterfaceArn != nil {
+		s.WriteString(schemas.FailoverRouterInputConfiguration_NetworkInterfaceArn, *v.NetworkInterfaceArn)
+	}
+	if v.PrimarySourceIndex != nil {
+		s.WriteInt32(schemas.FailoverRouterInputConfiguration_PrimarySourceIndex, *v.PrimarySourceIndex)
+	}
+	if v.ProtocolConfigurations != nil {
+		serializeFailoverRouterInputProtocolConfigurationList(s, schemas.FailoverRouterInputConfiguration_ProtocolConfigurations, v.ProtocolConfigurations)
+	}
+	if v.SourcePriorityMode != "" {
+		s.WriteString(schemas.FailoverRouterInputConfiguration_SourcePriorityMode, string(v.SourcePriorityMode))
+	}
+}
+func (v *FailoverRouterInputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailoverRouterInputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailoverRouterInputConfiguration_NetworkInterfaceArn:
+			v.NetworkInterfaceArn = new(string)
+			return d.ReadString(schemas.FailoverRouterInputConfiguration_NetworkInterfaceArn, v.NetworkInterfaceArn)
+		case schemas.FailoverRouterInputConfiguration_PrimarySourceIndex:
+			v.PrimarySourceIndex = new(int32)
+			return d.ReadInt32(schemas.FailoverRouterInputConfiguration_PrimarySourceIndex, v.PrimarySourceIndex)
+		case schemas.FailoverRouterInputConfiguration_ProtocolConfigurations:
+			return deserializeFailoverRouterInputProtocolConfigurationList(d, schemas.FailoverRouterInputConfiguration_ProtocolConfigurations, &v.ProtocolConfigurations)
+		case schemas.FailoverRouterInputConfiguration_SourcePriorityMode:
+			var ev string
+			if err := d.ReadString(schemas.FailoverRouterInputConfiguration_SourcePriorityMode, &ev); err != nil {
+				return err
+			}
+			v.SourcePriorityMode = FailoverInputSourcePriorityMode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Configuration details for an indexed stream in a failover router input setup.
 type FailoverRouterInputIndexedStreamDetails struct {
 
@@ -902,10 +3703,50 @@ type FailoverRouterInputIndexedStreamDetails struct {
 	// This member is required.
 	SourceIndex *int32
 
+	// The RTMP stream details for this indexed stream, including the application and
+	// stream names.
+	RtmpPush *RtmpPushStreamDetails
+
 	// The IP address of the source for this indexed stream.
 	SourceIpAddress *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *FailoverRouterInputIndexedStreamDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailoverRouterInputIndexedStreamDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailoverRouterInputIndexedStreamDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RtmpPush != nil {
+		s.WriteStruct(schemas.FailoverRouterInputIndexedStreamDetails_RtmpPush)
+		v.RtmpPush.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourceIndex != nil {
+		s.WriteInt32(schemas.FailoverRouterInputIndexedStreamDetails_SourceIndex, *v.SourceIndex)
+	}
+	if v.SourceIpAddress != nil {
+		s.WriteString(schemas.FailoverRouterInputIndexedStreamDetails_SourceIpAddress, *v.SourceIpAddress)
+	}
+}
+func (v *FailoverRouterInputIndexedStreamDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailoverRouterInputIndexedStreamDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailoverRouterInputIndexedStreamDetails_RtmpPush:
+			v.RtmpPush = &RtmpPushStreamDetails{}
+			return v.RtmpPush.Deserialize(d)
+		case schemas.FailoverRouterInputIndexedStreamDetails_SourceIndex:
+			v.SourceIndex = new(int32)
+			return d.ReadInt32(schemas.FailoverRouterInputIndexedStreamDetails_SourceIndex, v.SourceIndex)
+		case schemas.FailoverRouterInputIndexedStreamDetails_SourceIpAddress:
+			v.SourceIpAddress = new(string)
+			return d.ReadString(schemas.FailoverRouterInputIndexedStreamDetails_SourceIpAddress, v.SourceIpAddress)
+		}
+		return nil
+	})
 }
 
 // Protocol configuration settings for failover router inputs.
@@ -913,6 +3754,7 @@ type FailoverRouterInputIndexedStreamDetails struct {
 // The following types satisfy this interface:
 //
 //	FailoverRouterInputProtocolConfigurationMemberRist
+//	FailoverRouterInputProtocolConfigurationMemberRtmpPush
 //	FailoverRouterInputProtocolConfigurationMemberRtp
 //	FailoverRouterInputProtocolConfigurationMemberSrtCaller
 //	FailoverRouterInputProtocolConfigurationMemberSrtListener
@@ -930,6 +3772,33 @@ type FailoverRouterInputProtocolConfigurationMemberRist struct {
 
 func (*FailoverRouterInputProtocolConfigurationMemberRist) isFailoverRouterInputProtocolConfiguration() {
 }
+func (v *FailoverRouterInputProtocolConfigurationMemberRist) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailoverRouterInputProtocolConfiguration_Rist)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FailoverRouterInputProtocolConfigurationMemberRist) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration settings for a failover router input that uses the RTMP
+// protocol.
+type FailoverRouterInputProtocolConfigurationMemberRtmpPush struct {
+	Value RtmpPushRouterInputConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*FailoverRouterInputProtocolConfigurationMemberRtmpPush) isFailoverRouterInputProtocolConfiguration() {
+}
+func (v *FailoverRouterInputProtocolConfigurationMemberRtmpPush) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailoverRouterInputProtocolConfiguration_RtmpPush)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FailoverRouterInputProtocolConfigurationMemberRtmpPush) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The configuration settings for a Router Input using the RTP (Real-Time
 // Transport Protocol) protocol, including the port and forward error correction
@@ -941,6 +3810,14 @@ type FailoverRouterInputProtocolConfigurationMemberRtp struct {
 }
 
 func (*FailoverRouterInputProtocolConfigurationMemberRtp) isFailoverRouterInputProtocolConfiguration() {
+}
+func (v *FailoverRouterInputProtocolConfigurationMemberRtp) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailoverRouterInputProtocolConfiguration_Rtp)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FailoverRouterInputProtocolConfigurationMemberRtp) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // The configuration settings for a router input using the SRT (Secure Reliable
@@ -954,6 +3831,14 @@ type FailoverRouterInputProtocolConfigurationMemberSrtCaller struct {
 
 func (*FailoverRouterInputProtocolConfigurationMemberSrtCaller) isFailoverRouterInputProtocolConfiguration() {
 }
+func (v *FailoverRouterInputProtocolConfigurationMemberSrtCaller) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailoverRouterInputProtocolConfiguration_SrtCaller)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FailoverRouterInputProtocolConfigurationMemberSrtCaller) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The configuration settings for a router input using the SRT (Secure Reliable
 // Transport) protocol in listener mode, including the port, minimum latency, and
@@ -965,6 +3850,14 @@ type FailoverRouterInputProtocolConfigurationMemberSrtListener struct {
 }
 
 func (*FailoverRouterInputProtocolConfigurationMemberSrtListener) isFailoverRouterInputProtocolConfiguration() {
+}
+func (v *FailoverRouterInputProtocolConfigurationMemberSrtListener) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailoverRouterInputProtocolConfiguration_SrtListener)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FailoverRouterInputProtocolConfigurationMemberSrtListener) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // Configuration details for a failover router input that can automatically switch
@@ -982,6 +3875,38 @@ type FailoverRouterInputStreamDetails struct {
 	SourceIndexZeroStreamDetails *FailoverRouterInputIndexedStreamDetails
 
 	noSmithyDocumentSerde
+}
+
+func (v *FailoverRouterInputStreamDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailoverRouterInputStreamDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailoverRouterInputStreamDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SourceIndexOneStreamDetails != nil {
+		s.WriteStruct(schemas.FailoverRouterInputStreamDetails_SourceIndexOneStreamDetails)
+		v.SourceIndexOneStreamDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourceIndexZeroStreamDetails != nil {
+		s.WriteStruct(schemas.FailoverRouterInputStreamDetails_SourceIndexZeroStreamDetails)
+		v.SourceIndexZeroStreamDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *FailoverRouterInputStreamDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailoverRouterInputStreamDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailoverRouterInputStreamDetails_SourceIndexOneStreamDetails:
+			v.SourceIndexOneStreamDetails = &FailoverRouterInputIndexedStreamDetails{}
+			return v.SourceIndexOneStreamDetails.Deserialize(d)
+		case schemas.FailoverRouterInputStreamDetails_SourceIndexZeroStreamDetails:
+			v.SourceIndexZeroStreamDetails = &FailoverRouterInputIndexedStreamDetails{}
+			return v.SourceIndexZeroStreamDetails.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // The settings for a flow, including its source, outputs, and entitlements.
@@ -1063,6 +3988,145 @@ type Flow struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Flow) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Flow)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Flow) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.Flow_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.Flow_Description, *v.Description)
+	}
+	if v.EgressIp != nil {
+		s.WriteString(schemas.Flow_EgressIp, *v.EgressIp)
+	}
+	if v.EncodingConfig != nil {
+		s.WriteStruct(schemas.Flow_EncodingConfig)
+		v.EncodingConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Entitlements != nil {
+		serialize__listOfEntitlement(s, schemas.Flow_Entitlements, v.Entitlements)
+	}
+	if v.FlowArn != nil {
+		s.WriteString(schemas.Flow_FlowArn, *v.FlowArn)
+	}
+	if v.FlowSize != "" {
+		s.WriteString(schemas.Flow_FlowSize, string(v.FlowSize))
+	}
+	if v.Maintenance != nil {
+		s.WriteStruct(schemas.Flow_Maintenance)
+		v.Maintenance.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MediaStreams != nil {
+		serialize__listOfMediaStream(s, schemas.Flow_MediaStreams, v.MediaStreams)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.Flow_Name, *v.Name)
+	}
+	if v.NdiConfig != nil {
+		s.WriteStruct(schemas.Flow_NdiConfig)
+		v.NdiConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Outputs != nil {
+		serialize__listOfOutput(s, schemas.Flow_Outputs, v.Outputs)
+	}
+	if v.Source != nil {
+		s.WriteStruct(schemas.Flow_Source)
+		v.Source.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourceFailoverConfig != nil {
+		s.WriteStruct(schemas.Flow_SourceFailoverConfig)
+		v.SourceFailoverConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourceMonitoringConfig != nil {
+		s.WriteStruct(schemas.Flow_SourceMonitoringConfig)
+		v.SourceMonitoringConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Sources != nil {
+		serialize__listOfSource(s, schemas.Flow_Sources, v.Sources)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.Flow_Status, string(v.Status))
+	}
+	if v.VpcInterfaces != nil {
+		serialize__listOfVpcInterface(s, schemas.Flow_VpcInterfaces, v.VpcInterfaces)
+	}
+}
+func (v *Flow) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Flow, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Flow_AvailabilityZone:
+			v.AvailabilityZone = new(string)
+			return d.ReadString(schemas.Flow_AvailabilityZone, v.AvailabilityZone)
+		case schemas.Flow_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.Flow_Description, v.Description)
+		case schemas.Flow_EgressIp:
+			v.EgressIp = new(string)
+			return d.ReadString(schemas.Flow_EgressIp, v.EgressIp)
+		case schemas.Flow_EncodingConfig:
+			v.EncodingConfig = &EncodingConfig{}
+			return v.EncodingConfig.Deserialize(d)
+		case schemas.Flow_Entitlements:
+			return deserialize__listOfEntitlement(d, schemas.Flow_Entitlements, &v.Entitlements)
+		case schemas.Flow_FlowArn:
+			v.FlowArn = new(string)
+			return d.ReadString(schemas.Flow_FlowArn, v.FlowArn)
+		case schemas.Flow_FlowSize:
+			var ev string
+			if err := d.ReadString(schemas.Flow_FlowSize, &ev); err != nil {
+				return err
+			}
+			v.FlowSize = FlowSize(ev)
+			return nil
+		case schemas.Flow_Maintenance:
+			v.Maintenance = &Maintenance{}
+			return v.Maintenance.Deserialize(d)
+		case schemas.Flow_MediaStreams:
+			return deserialize__listOfMediaStream(d, schemas.Flow_MediaStreams, &v.MediaStreams)
+		case schemas.Flow_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Flow_Name, v.Name)
+		case schemas.Flow_NdiConfig:
+			v.NdiConfig = &NdiConfig{}
+			return v.NdiConfig.Deserialize(d)
+		case schemas.Flow_Outputs:
+			return deserialize__listOfOutput(d, schemas.Flow_Outputs, &v.Outputs)
+		case schemas.Flow_Source:
+			v.Source = &Source{}
+			return v.Source.Deserialize(d)
+		case schemas.Flow_SourceFailoverConfig:
+			v.SourceFailoverConfig = &FailoverConfig{}
+			return v.SourceFailoverConfig.Deserialize(d)
+		case schemas.Flow_SourceMonitoringConfig:
+			v.SourceMonitoringConfig = &MonitoringConfig{}
+			return v.SourceMonitoringConfig.Deserialize(d)
+		case schemas.Flow_Sources:
+			return deserialize__listOfSource(d, schemas.Flow_Sources, &v.Sources)
+		case schemas.Flow_Status:
+			var ev string
+			if err := d.ReadString(schemas.Flow_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = Status(ev)
+			return nil
+		case schemas.Flow_VpcInterfaces:
+			return deserialize__listOfVpcInterface(d, schemas.Flow_VpcInterfaces, &v.VpcInterfaces)
+		}
+		return nil
+	})
+}
+
 // The configuration that defines how content is encrypted during transit between
 // the MediaConnect router and a MediaConnect flow.
 type FlowTransitEncryption struct {
@@ -1076,6 +4140,37 @@ type FlowTransitEncryption struct {
 	EncryptionKeyType FlowTransitEncryptionKeyType
 
 	noSmithyDocumentSerde
+}
+
+func (v *FlowTransitEncryption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FlowTransitEncryption)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FlowTransitEncryption) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionKeyConfiguration != nil {
+		serializeFlowTransitEncryptionKeyConfiguration(s, schemas.FlowTransitEncryption_EncryptionKeyConfiguration, v.EncryptionKeyConfiguration)
+	}
+	if v.EncryptionKeyType != "" {
+		s.WriteString(schemas.FlowTransitEncryption_EncryptionKeyType, string(v.EncryptionKeyType))
+	}
+}
+func (v *FlowTransitEncryption) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FlowTransitEncryption, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FlowTransitEncryption_EncryptionKeyConfiguration:
+			return deserializeFlowTransitEncryptionKeyConfiguration(d, schemas.FlowTransitEncryption_EncryptionKeyConfiguration, &v.EncryptionKeyConfiguration)
+		case schemas.FlowTransitEncryption_EncryptionKeyType:
+			var ev string
+			if err := d.ReadString(schemas.FlowTransitEncryption_EncryptionKeyType, &ev); err != nil {
+				return err
+			}
+			v.EncryptionKeyType = FlowTransitEncryptionKeyType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Configuration settings for flow transit encryption keys.
@@ -1098,6 +4193,14 @@ type FlowTransitEncryptionKeyConfigurationMemberAutomatic struct {
 
 func (*FlowTransitEncryptionKeyConfigurationMemberAutomatic) isFlowTransitEncryptionKeyConfiguration() {
 }
+func (v *FlowTransitEncryptionKeyConfigurationMemberAutomatic) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FlowTransitEncryptionKeyConfiguration_Automatic)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FlowTransitEncryptionKeyConfigurationMemberAutomatic) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The configuration settings for transit encryption using Secrets Manager,
 // including the secret ARN and role ARN.
@@ -1108,6 +4211,14 @@ type FlowTransitEncryptionKeyConfigurationMemberSecretsManager struct {
 }
 
 func (*FlowTransitEncryptionKeyConfigurationMemberSecretsManager) isFlowTransitEncryptionKeyConfiguration() {
+}
+func (v *FlowTransitEncryptionKeyConfigurationMemberSecretsManager) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FlowTransitEncryptionKeyConfiguration_SecretsManager)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FlowTransitEncryptionKeyConfigurationMemberSecretsManager) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // A set of parameters that define the media stream.
@@ -1135,6 +4246,80 @@ type Fmtp struct {
 	Tcs Tcs
 
 	noSmithyDocumentSerde
+}
+
+func (v *Fmtp) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Fmtp)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Fmtp) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChannelOrder != nil {
+		s.WriteString(schemas.Fmtp_ChannelOrder, *v.ChannelOrder)
+	}
+	if v.Colorimetry != "" {
+		s.WriteString(schemas.Fmtp_Colorimetry, string(v.Colorimetry))
+	}
+	if v.ExactFramerate != nil {
+		s.WriteString(schemas.Fmtp_ExactFramerate, *v.ExactFramerate)
+	}
+	if v.Par != nil {
+		s.WriteString(schemas.Fmtp_Par, *v.Par)
+	}
+	if v.Range != "" {
+		s.WriteString(schemas.Fmtp_Range, string(v.Range))
+	}
+	if v.ScanMode != "" {
+		s.WriteString(schemas.Fmtp_ScanMode, string(v.ScanMode))
+	}
+	if v.Tcs != "" {
+		s.WriteString(schemas.Fmtp_Tcs, string(v.Tcs))
+	}
+}
+func (v *Fmtp) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Fmtp, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Fmtp_ChannelOrder:
+			v.ChannelOrder = new(string)
+			return d.ReadString(schemas.Fmtp_ChannelOrder, v.ChannelOrder)
+		case schemas.Fmtp_Colorimetry:
+			var ev string
+			if err := d.ReadString(schemas.Fmtp_Colorimetry, &ev); err != nil {
+				return err
+			}
+			v.Colorimetry = Colorimetry(ev)
+			return nil
+		case schemas.Fmtp_ExactFramerate:
+			v.ExactFramerate = new(string)
+			return d.ReadString(schemas.Fmtp_ExactFramerate, v.ExactFramerate)
+		case schemas.Fmtp_Par:
+			v.Par = new(string)
+			return d.ReadString(schemas.Fmtp_Par, v.Par)
+		case schemas.Fmtp_Range:
+			var ev string
+			if err := d.ReadString(schemas.Fmtp_Range, &ev); err != nil {
+				return err
+			}
+			v.Range = Range(ev)
+			return nil
+		case schemas.Fmtp_ScanMode:
+			var ev string
+			if err := d.ReadString(schemas.Fmtp_ScanMode, &ev); err != nil {
+				return err
+			}
+			v.ScanMode = ScanMode(ev)
+			return nil
+		case schemas.Fmtp_Tcs:
+			var ev string
+			if err := d.ReadString(schemas.Fmtp_Tcs, &ev); err != nil {
+				return err
+			}
+			v.Tcs = Tcs(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // The settings that you want to use to define the media stream.
@@ -1166,6 +4351,80 @@ type FmtpRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *FmtpRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FmtpRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FmtpRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChannelOrder != nil {
+		s.WriteString(schemas.FmtpRequest_ChannelOrder, *v.ChannelOrder)
+	}
+	if v.Colorimetry != "" {
+		s.WriteString(schemas.FmtpRequest_Colorimetry, string(v.Colorimetry))
+	}
+	if v.ExactFramerate != nil {
+		s.WriteString(schemas.FmtpRequest_ExactFramerate, *v.ExactFramerate)
+	}
+	if v.Par != nil {
+		s.WriteString(schemas.FmtpRequest_Par, *v.Par)
+	}
+	if v.Range != "" {
+		s.WriteString(schemas.FmtpRequest_Range, string(v.Range))
+	}
+	if v.ScanMode != "" {
+		s.WriteString(schemas.FmtpRequest_ScanMode, string(v.ScanMode))
+	}
+	if v.Tcs != "" {
+		s.WriteString(schemas.FmtpRequest_Tcs, string(v.Tcs))
+	}
+}
+func (v *FmtpRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FmtpRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FmtpRequest_ChannelOrder:
+			v.ChannelOrder = new(string)
+			return d.ReadString(schemas.FmtpRequest_ChannelOrder, v.ChannelOrder)
+		case schemas.FmtpRequest_Colorimetry:
+			var ev string
+			if err := d.ReadString(schemas.FmtpRequest_Colorimetry, &ev); err != nil {
+				return err
+			}
+			v.Colorimetry = Colorimetry(ev)
+			return nil
+		case schemas.FmtpRequest_ExactFramerate:
+			v.ExactFramerate = new(string)
+			return d.ReadString(schemas.FmtpRequest_ExactFramerate, v.ExactFramerate)
+		case schemas.FmtpRequest_Par:
+			v.Par = new(string)
+			return d.ReadString(schemas.FmtpRequest_Par, v.Par)
+		case schemas.FmtpRequest_Range:
+			var ev string
+			if err := d.ReadString(schemas.FmtpRequest_Range, &ev); err != nil {
+				return err
+			}
+			v.Range = Range(ev)
+			return nil
+		case schemas.FmtpRequest_ScanMode:
+			var ev string
+			if err := d.ReadString(schemas.FmtpRequest_ScanMode, &ev); err != nil {
+				return err
+			}
+			v.ScanMode = ScanMode(ev)
+			return nil
+		case schemas.FmtpRequest_Tcs:
+			var ev string
+			if err := d.ReadString(schemas.FmtpRequest_Tcs, &ev); err != nil {
+				return err
+			}
+			v.Tcs = Tcs(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The frame resolution used by the video stream.
 type FrameResolution struct {
 
@@ -1182,6 +4441,34 @@ type FrameResolution struct {
 	noSmithyDocumentSerde
 }
 
+func (v *FrameResolution) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FrameResolution)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FrameResolution) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FrameHeight != nil {
+		s.WriteInt32(schemas.FrameResolution_FrameHeight, *v.FrameHeight)
+	}
+	if v.FrameWidth != nil {
+		s.WriteInt32(schemas.FrameResolution_FrameWidth, *v.FrameWidth)
+	}
+}
+func (v *FrameResolution) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FrameResolution, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FrameResolution_FrameHeight:
+			v.FrameHeight = new(int32)
+			return d.ReadInt32(schemas.FrameResolution_FrameHeight, v.FrameHeight)
+		case schemas.FrameResolution_FrameWidth:
+			v.FrameWidth = new(int32)
+			return d.ReadInt32(schemas.FrameResolution_FrameWidth, v.FrameWidth)
+		}
+		return nil
+	})
+}
+
 // Configures settings for the FrozenFrames metric.
 type FrozenFrames struct {
 
@@ -1193,6 +4480,89 @@ type FrozenFrames struct {
 	ThresholdSeconds *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *FrozenFrames) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FrozenFrames)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FrozenFrames) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.State != "" {
+		s.WriteString(schemas.FrozenFrames_State, string(v.State))
+	}
+	if v.ThresholdSeconds != nil {
+		s.WriteInt32(schemas.FrozenFrames_ThresholdSeconds, *v.ThresholdSeconds)
+	}
+}
+func (v *FrozenFrames) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FrozenFrames, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FrozenFrames_State:
+			var ev string
+			if err := d.ReadString(schemas.FrozenFrames_State, &ev); err != nil {
+				return err
+			}
+			v.State = State(ev)
+			return nil
+		case schemas.FrozenFrames_ThresholdSeconds:
+			v.ThresholdSeconds = new(int32)
+			return d.ReadInt32(schemas.FrozenFrames_ThresholdSeconds, v.ThresholdSeconds)
+		}
+		return nil
+	})
+}
+
+// Detects frozen video frames in the router input's source content and reports
+// them through a CloudWatch metric, an EventBridge event, and a router input
+// message.
+type FrozenFramesConfiguration struct {
+
+	// Indicates whether frozen frames detection is enabled or disabled.
+	//
+	// This member is required.
+	State ContentQualityAnalysisState
+
+	// The number of consecutive seconds of a frozen frame that MediaConnect must
+	// detect before it reports an issue.
+	//
+	// This member is required.
+	ThresholdSeconds *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *FrozenFramesConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FrozenFramesConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FrozenFramesConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.State != "" {
+		s.WriteString(schemas.FrozenFramesConfiguration_State, string(v.State))
+	}
+	if v.ThresholdSeconds != nil {
+		s.WriteInt32(schemas.FrozenFramesConfiguration_ThresholdSeconds, *v.ThresholdSeconds)
+	}
+}
+func (v *FrozenFramesConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FrozenFramesConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FrozenFramesConfiguration_State:
+			var ev string
+			if err := d.ReadString(schemas.FrozenFramesConfiguration_State, &ev); err != nil {
+				return err
+			}
+			v.State = ContentQualityAnalysisState(ev)
+			return nil
+		case schemas.FrozenFramesConfiguration_ThresholdSeconds:
+			v.ThresholdSeconds = new(int32)
+			return d.ReadInt32(schemas.FrozenFramesConfiguration_ThresholdSeconds, v.ThresholdSeconds)
+		}
+		return nil
+	})
 }
 
 // The settings for a gateway, including its networks.
@@ -1230,6 +4600,59 @@ type Gateway struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Gateway) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Gateway)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Gateway) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EgressCidrBlocks != nil {
+		serialize__listOfString(s, schemas.Gateway_EgressCidrBlocks, v.EgressCidrBlocks)
+	}
+	if v.GatewayArn != nil {
+		s.WriteString(schemas.Gateway_GatewayArn, *v.GatewayArn)
+	}
+	if v.GatewayMessages != nil {
+		serialize__listOfMessageDetail(s, schemas.Gateway_GatewayMessages, v.GatewayMessages)
+	}
+	if v.GatewayState != "" {
+		s.WriteString(schemas.Gateway_GatewayState, string(v.GatewayState))
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.Gateway_Name, *v.Name)
+	}
+	if v.Networks != nil {
+		serialize__listOfGatewayNetwork(s, schemas.Gateway_Networks, v.Networks)
+	}
+}
+func (v *Gateway) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Gateway, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Gateway_EgressCidrBlocks:
+			return deserialize__listOfString(d, schemas.Gateway_EgressCidrBlocks, &v.EgressCidrBlocks)
+		case schemas.Gateway_GatewayArn:
+			v.GatewayArn = new(string)
+			return d.ReadString(schemas.Gateway_GatewayArn, v.GatewayArn)
+		case schemas.Gateway_GatewayMessages:
+			return deserialize__listOfMessageDetail(d, schemas.Gateway_GatewayMessages, &v.GatewayMessages)
+		case schemas.Gateway_GatewayState:
+			var ev string
+			if err := d.ReadString(schemas.Gateway_GatewayState, &ev); err != nil {
+				return err
+			}
+			v.GatewayState = GatewayState(ev)
+			return nil
+		case schemas.Gateway_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Gateway_Name, v.Name)
+		case schemas.Gateway_Networks:
+			return deserialize__listOfGatewayNetwork(d, schemas.Gateway_Networks, &v.Networks)
+		}
+		return nil
+	})
+}
+
 // The source configuration for cloud flows receiving a stream from a bridge.
 type GatewayBridgeSource struct {
 
@@ -1242,6 +4665,36 @@ type GatewayBridgeSource struct {
 	VpcInterfaceAttachment *VpcInterfaceAttachment
 
 	noSmithyDocumentSerde
+}
+
+func (v *GatewayBridgeSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GatewayBridgeSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GatewayBridgeSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BridgeArn != nil {
+		s.WriteString(schemas.GatewayBridgeSource_BridgeArn, *v.BridgeArn)
+	}
+	if v.VpcInterfaceAttachment != nil {
+		s.WriteStruct(schemas.GatewayBridgeSource_VpcInterfaceAttachment)
+		v.VpcInterfaceAttachment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GatewayBridgeSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GatewayBridgeSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GatewayBridgeSource_BridgeArn:
+			v.BridgeArn = new(string)
+			return d.ReadString(schemas.GatewayBridgeSource_BridgeArn, v.BridgeArn)
+		case schemas.GatewayBridgeSource_VpcInterfaceAttachment:
+			v.VpcInterfaceAttachment = &VpcInterfaceAttachment{}
+			return v.VpcInterfaceAttachment.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // The settings for an instance in a gateway.
@@ -1291,6 +4744,81 @@ type GatewayInstance struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GatewayInstance) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GatewayInstance)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GatewayInstance) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BridgePlacement != "" {
+		s.WriteString(schemas.GatewayInstance_BridgePlacement, string(v.BridgePlacement))
+	}
+	if v.ConnectionStatus != "" {
+		s.WriteString(schemas.GatewayInstance_ConnectionStatus, string(v.ConnectionStatus))
+	}
+	if v.GatewayArn != nil {
+		s.WriteString(schemas.GatewayInstance_GatewayArn, *v.GatewayArn)
+	}
+	if v.GatewayInstanceArn != nil {
+		s.WriteString(schemas.GatewayInstance_GatewayInstanceArn, *v.GatewayInstanceArn)
+	}
+	if v.InstanceId != nil {
+		s.WriteString(schemas.GatewayInstance_InstanceId, *v.InstanceId)
+	}
+	if v.InstanceMessages != nil {
+		serialize__listOfMessageDetail(s, schemas.GatewayInstance_InstanceMessages, v.InstanceMessages)
+	}
+	if v.InstanceState != "" {
+		s.WriteString(schemas.GatewayInstance_InstanceState, string(v.InstanceState))
+	}
+	if v.RunningBridgeCount != nil {
+		s.WriteInt32(schemas.GatewayInstance_RunningBridgeCount, *v.RunningBridgeCount)
+	}
+}
+func (v *GatewayInstance) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GatewayInstance, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GatewayInstance_BridgePlacement:
+			var ev string
+			if err := d.ReadString(schemas.GatewayInstance_BridgePlacement, &ev); err != nil {
+				return err
+			}
+			v.BridgePlacement = BridgePlacement(ev)
+			return nil
+		case schemas.GatewayInstance_ConnectionStatus:
+			var ev string
+			if err := d.ReadString(schemas.GatewayInstance_ConnectionStatus, &ev); err != nil {
+				return err
+			}
+			v.ConnectionStatus = ConnectionStatus(ev)
+			return nil
+		case schemas.GatewayInstance_GatewayArn:
+			v.GatewayArn = new(string)
+			return d.ReadString(schemas.GatewayInstance_GatewayArn, v.GatewayArn)
+		case schemas.GatewayInstance_GatewayInstanceArn:
+			v.GatewayInstanceArn = new(string)
+			return d.ReadString(schemas.GatewayInstance_GatewayInstanceArn, v.GatewayInstanceArn)
+		case schemas.GatewayInstance_InstanceId:
+			v.InstanceId = new(string)
+			return d.ReadString(schemas.GatewayInstance_InstanceId, v.InstanceId)
+		case schemas.GatewayInstance_InstanceMessages:
+			return deserialize__listOfMessageDetail(d, schemas.GatewayInstance_InstanceMessages, &v.InstanceMessages)
+		case schemas.GatewayInstance_InstanceState:
+			var ev string
+			if err := d.ReadString(schemas.GatewayInstance_InstanceState, &ev); err != nil {
+				return err
+			}
+			v.InstanceState = InstanceState(ev)
+			return nil
+		case schemas.GatewayInstance_RunningBridgeCount:
+			v.RunningBridgeCount = new(int32)
+			return d.ReadInt32(schemas.GatewayInstance_RunningBridgeCount, v.RunningBridgeCount)
+		}
+		return nil
+	})
+}
+
 // The network settings for a gateway.
 type GatewayNetwork struct {
 
@@ -1308,6 +4836,34 @@ type GatewayNetwork struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GatewayNetwork) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GatewayNetwork)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GatewayNetwork) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CidrBlock != nil {
+		s.WriteString(schemas.GatewayNetwork_CidrBlock, *v.CidrBlock)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GatewayNetwork_Name, *v.Name)
+	}
+}
+func (v *GatewayNetwork) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GatewayNetwork, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GatewayNetwork_CidrBlock:
+			v.CidrBlock = new(string)
+			return d.ReadString(schemas.GatewayNetwork_CidrBlock, v.CidrBlock)
+		case schemas.GatewayNetwork_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GatewayNetwork_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 // The entitlements that you want to grant on a flow.
@@ -1345,6 +4901,90 @@ type GrantEntitlementRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GrantEntitlementRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GrantEntitlementRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GrantEntitlementRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataTransferSubscriberFeePercent != nil {
+		s.WriteInt32(schemas.GrantEntitlementRequest_DataTransferSubscriberFeePercent, *v.DataTransferSubscriberFeePercent)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.GrantEntitlementRequest_Description, *v.Description)
+	}
+	if v.Encryption != nil {
+		s.WriteStruct(schemas.GrantEntitlementRequest_Encryption)
+		v.Encryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EntitlementStatus != "" {
+		s.WriteString(schemas.GrantEntitlementRequest_EntitlementStatus, string(v.EntitlementStatus))
+	}
+	if v.EntitlementTags != nil {
+		serialize__mapOfString(s, schemas.GrantEntitlementRequest_EntitlementTags, v.EntitlementTags)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GrantEntitlementRequest_Name, *v.Name)
+	}
+	if v.Subscribers != nil {
+		serialize__listOfString(s, schemas.GrantEntitlementRequest_Subscribers, v.Subscribers)
+	}
+}
+func (v *GrantEntitlementRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GrantEntitlementRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GrantEntitlementRequest_DataTransferSubscriberFeePercent:
+			v.DataTransferSubscriberFeePercent = new(int32)
+			return d.ReadInt32(schemas.GrantEntitlementRequest_DataTransferSubscriberFeePercent, v.DataTransferSubscriberFeePercent)
+		case schemas.GrantEntitlementRequest_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.GrantEntitlementRequest_Description, v.Description)
+		case schemas.GrantEntitlementRequest_Encryption:
+			v.Encryption = &Encryption{}
+			return v.Encryption.Deserialize(d)
+		case schemas.GrantEntitlementRequest_EntitlementStatus:
+			var ev string
+			if err := d.ReadString(schemas.GrantEntitlementRequest_EntitlementStatus, &ev); err != nil {
+				return err
+			}
+			v.EntitlementStatus = EntitlementStatus(ev)
+			return nil
+		case schemas.GrantEntitlementRequest_EntitlementTags:
+			return deserialize__mapOfString(d, schemas.GrantEntitlementRequest_EntitlementTags, &v.EntitlementTags)
+		case schemas.GrantEntitlementRequest_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GrantEntitlementRequest_Name, v.Name)
+		case schemas.GrantEntitlementRequest_Subscribers:
+			return deserialize__listOfString(d, schemas.GrantEntitlementRequest_Subscribers, &v.Subscribers)
+		}
+		return nil
+	})
+}
+
+// The switching configuration where the router output switches to the new router
+// input immediately. This type does not require any additional settings.
+type ImmediateFabricSwitchingConfiguration struct {
+	noSmithyDocumentSerde
+}
+
+func (v *ImmediateFabricSwitchingConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ImmediateFabricSwitchingConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ImmediateFabricSwitchingConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *ImmediateFabricSwitchingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ImmediateFabricSwitchingConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
 // Create a bridge with the ingress bridge type. An ingress bridge is a
 // ground-to-cloud bridge. The content originates at your premises and is delivered
 // to the cloud.
@@ -1364,6 +5004,40 @@ type IngressGatewayBridge struct {
 	InstanceId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *IngressGatewayBridge) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IngressGatewayBridge)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IngressGatewayBridge) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InstanceId != nil {
+		s.WriteString(schemas.IngressGatewayBridge_InstanceId, *v.InstanceId)
+	}
+	if v.MaxBitrate != nil {
+		s.WriteInt32(schemas.IngressGatewayBridge_MaxBitrate, *v.MaxBitrate)
+	}
+	if v.MaxOutputs != nil {
+		s.WriteInt32(schemas.IngressGatewayBridge_MaxOutputs, *v.MaxOutputs)
+	}
+}
+func (v *IngressGatewayBridge) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IngressGatewayBridge, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IngressGatewayBridge_InstanceId:
+			v.InstanceId = new(string)
+			return d.ReadString(schemas.IngressGatewayBridge_InstanceId, v.InstanceId)
+		case schemas.IngressGatewayBridge_MaxBitrate:
+			v.MaxBitrate = new(int32)
+			return d.ReadInt32(schemas.IngressGatewayBridge_MaxBitrate, v.MaxBitrate)
+		case schemas.IngressGatewayBridge_MaxOutputs:
+			v.MaxOutputs = new(int32)
+			return d.ReadInt32(schemas.IngressGatewayBridge_MaxOutputs, v.MaxOutputs)
+		}
+		return nil
+	})
 }
 
 // The transport parameters that are associated with an incoming media stream.
@@ -1388,6 +5062,42 @@ type InputConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *InputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InputIp != nil {
+		s.WriteString(schemas.InputConfiguration_InputIp, *v.InputIp)
+	}
+	if v.InputPort != nil {
+		s.WriteInt32(schemas.InputConfiguration_InputPort, *v.InputPort)
+	}
+	if v.Interface != nil {
+		s.WriteStruct(schemas.InputConfiguration_Interface)
+		v.Interface.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *InputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InputConfiguration_InputIp:
+			v.InputIp = new(string)
+			return d.ReadString(schemas.InputConfiguration_InputIp, v.InputIp)
+		case schemas.InputConfiguration_InputPort:
+			v.InputPort = new(int32)
+			return d.ReadInt32(schemas.InputConfiguration_InputPort, v.InputPort)
+		case schemas.InputConfiguration_Interface:
+			v.Interface = &Interface{}
+			return v.Interface.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 //	The transport parameters that you want to associate with an incoming media
 //
 // stream.
@@ -1406,6 +5116,36 @@ type InputConfigurationRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *InputConfigurationRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InputConfigurationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InputConfigurationRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InputPort != nil {
+		s.WriteInt32(schemas.InputConfigurationRequest_InputPort, *v.InputPort)
+	}
+	if v.Interface != nil {
+		s.WriteStruct(schemas.InputConfigurationRequest_Interface)
+		v.Interface.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *InputConfigurationRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InputConfigurationRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InputConfigurationRequest_InputPort:
+			v.InputPort = new(int32)
+			return d.ReadInt32(schemas.InputConfigurationRequest_InputPort, v.InputPort)
+		case schemas.InputConfigurationRequest_Interface:
+			v.Interface = &InterfaceRequest{}
+			return v.Interface.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 //	The VPC interface that is used for the media stream associated with the source
 //
 // or output.
@@ -1419,6 +5159,28 @@ type Interface struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Interface) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Interface)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Interface) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.Interface_Name, *v.Name)
+	}
+}
+func (v *Interface) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Interface, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Interface_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Interface_Name, v.Name)
+		}
+		return nil
+	})
+}
+
 //	The VPC interface that you want to designate where the media stream is coming
 //
 // from or going to.
@@ -1430,6 +5192,64 @@ type InterfaceRequest struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *InterfaceRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InterfaceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InterfaceRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.InterfaceRequest_Name, *v.Name)
+	}
+}
+func (v *InterfaceRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InterfaceRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InterfaceRequest_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.InterfaceRequest_Name, v.Name)
+		}
+		return nil
+	})
+}
+
+// The switching configuration where the router output waits for a key frame on
+// the new router input before it switches.
+type KeyFrameFabricSwitchingConfiguration struct {
+
+	// The maximum time, in milliseconds, that the router output waits for a key frame
+	// on the new input before it switches. Set this value to at least the GOP (Group
+	// of Pictures) duration of your content, which your upstream encoder determines.
+	// If the wait time is shorter than the GOP duration, MediaConnect makes a best
+	// effort to switch without a key frame. The default is 3000.
+	KeyFrameWaitMilliseconds *int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *KeyFrameFabricSwitchingConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KeyFrameFabricSwitchingConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KeyFrameFabricSwitchingConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KeyFrameWaitMilliseconds != nil {
+		s.WriteInt64(schemas.KeyFrameFabricSwitchingConfiguration_KeyFrameWaitMilliseconds, *v.KeyFrameWaitMilliseconds)
+	}
+}
+func (v *KeyFrameFabricSwitchingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KeyFrameFabricSwitchingConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KeyFrameFabricSwitchingConfiguration_KeyFrameWaitMilliseconds:
+			v.KeyFrameWaitMilliseconds = new(int64)
+			return d.ReadInt64(schemas.KeyFrameFabricSwitchingConfiguration_KeyFrameWaitMilliseconds, v.KeyFrameWaitMilliseconds)
+		}
+		return nil
+	})
 }
 
 // Displays details of the selected bridge.
@@ -1463,6 +5283,324 @@ type ListedBridge struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListedBridge) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListedBridge)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListedBridge) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BridgeArn != nil {
+		s.WriteString(schemas.ListedBridge_BridgeArn, *v.BridgeArn)
+	}
+	if v.BridgeState != "" {
+		s.WriteString(schemas.ListedBridge_BridgeState, string(v.BridgeState))
+	}
+	if v.BridgeType != nil {
+		s.WriteString(schemas.ListedBridge_BridgeType, *v.BridgeType)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ListedBridge_Name, *v.Name)
+	}
+	if v.PlacementArn != nil {
+		s.WriteString(schemas.ListedBridge_PlacementArn, *v.PlacementArn)
+	}
+}
+func (v *ListedBridge) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListedBridge, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListedBridge_BridgeArn:
+			v.BridgeArn = new(string)
+			return d.ReadString(schemas.ListedBridge_BridgeArn, v.BridgeArn)
+		case schemas.ListedBridge_BridgeState:
+			var ev string
+			if err := d.ReadString(schemas.ListedBridge_BridgeState, &ev); err != nil {
+				return err
+			}
+			v.BridgeState = BridgeState(ev)
+			return nil
+		case schemas.ListedBridge_BridgeType:
+			v.BridgeType = new(string)
+			return d.ReadString(schemas.ListedBridge_BridgeType, v.BridgeType)
+		case schemas.ListedBridge_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ListedBridge_Name, v.Name)
+		case schemas.ListedBridge_PlacementArn:
+			v.PlacementArn = new(string)
+			return d.ReadString(schemas.ListedBridge_PlacementArn, v.PlacementArn)
+		}
+		return nil
+	})
+}
+
+// A summary of a destination endpoint that the ListDestinationEndpoints operation
+// returns.
+type ListedDestinationEndpoint struct {
+
+	// The Amazon Resource Name (ARN) of the destination endpoint.
+	//
+	// This member is required.
+	Arn *string
+
+	// The connection state of the destination endpoint. Valid values include the
+	// following:
+	//
+	//   - CONNECTED – The destination endpoint is connected to a source endpoint.
+	//
+	//   - DISCONNECTED – The destination endpoint isn't connected to a source endpoint.
+	//
+	//   - CONNECTING – The destination endpoint is connecting to a source endpoint.
+	//
+	//   - DISCONNECTING – The destination endpoint is disconnecting from a source
+	//   endpoint.
+	//
+	// This member is required.
+	ConnectionState DestinationEndpointConnectionState
+
+	// The date and time when the destination endpoint was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The type of the destination endpoint. Valid values include the following:
+	//
+	//   - STANDARD – A destination endpoint that represents an external destination
+	//   over a standard protocol, such as RTP, RIST, or SRT.
+	//
+	//   - ROUTER_INPUT – A destination endpoint that represents a router input.
+	//
+	// This member is required.
+	DestinationType DestinationEndpointType
+
+	// The unique identifier of the destination endpoint.
+	//
+	// This member is required.
+	Id *string
+
+	// The entity that manages the lifecycle of the destination endpoint.
+	//
+	// This member is required.
+	LifecycleManagement EndpointLifecycle
+
+	// The number of status messages for the destination endpoint.
+	//
+	// This member is required.
+	MessageCount *int32
+
+	// The name of the destination endpoint.
+	//
+	// This member is required.
+	Name *string
+
+	// The name of the Amazon Web Services Region in which the destination endpoint is
+	// located.
+	//
+	// This member is required.
+	RegionName *string
+
+	// The registration state of the destination endpoint. Valid values include the
+	// following:
+	//
+	//   - REGISTERED – The destination endpoint is registered and ready to use.
+	//
+	//   - REGISTERING – MediaConnect is registering the destination endpoint.
+	//
+	//   - DEREGISTERING – MediaConnect is deregistering the destination endpoint.
+	//
+	//   - REGISTRATION_FAILED – MediaConnect couldn't register the destination
+	//   endpoint.
+	//
+	// This member is required.
+	RegistrationState DestinationEndpointRegistrationState
+
+	// Indicates whether this account owns the destination endpoint or consumes it
+	// from another account through RAM.
+	//
+	// This member is required.
+	ResourceShareOwnership ResourceShareOwnership
+
+	// The sharing state of the destination endpoint.
+	//
+	// This member is required.
+	ResourceShareState ResourceShareState
+
+	// The date and time when the destination endpoint was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The Amazon Resource Name (ARN) of the resource that is associated with the
+	// destination endpoint.
+	AssociatedResourceArn *string
+
+	// The Availability Zone in which the destination endpoint is located.
+	AvailabilityZone *string
+
+	// The ID of the Availability Zone in which the destination endpoint is located.
+	AvailabilityZoneId *string
+
+	// The Amazon Resource Name (ARN) of the source endpoint that is connected to the
+	// destination endpoint.
+	ConnectedSource *string
+
+	// The type of decryption used for the destination endpoint connection.
+	DecryptionType EndpointEncryptionType
+
+	noSmithyDocumentSerde
+}
+
+func (v *ListedDestinationEndpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListedDestinationEndpoint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListedDestinationEndpoint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.ListedDestinationEndpoint_Arn, *v.Arn)
+	}
+	if v.AssociatedResourceArn != nil {
+		s.WriteString(schemas.ListedDestinationEndpoint_AssociatedResourceArn, *v.AssociatedResourceArn)
+	}
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.ListedDestinationEndpoint_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.ListedDestinationEndpoint_AvailabilityZoneId, *v.AvailabilityZoneId)
+	}
+	if v.ConnectedSource != nil {
+		s.WriteString(schemas.ListedDestinationEndpoint_ConnectedSource, *v.ConnectedSource)
+	}
+	if v.ConnectionState != "" {
+		s.WriteString(schemas.ListedDestinationEndpoint_ConnectionState, string(v.ConnectionState))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ListedDestinationEndpoint_CreatedAt, *v.CreatedAt)
+	}
+	if v.DecryptionType != "" {
+		s.WriteString(schemas.ListedDestinationEndpoint_DecryptionType, string(v.DecryptionType))
+	}
+	if v.DestinationType != "" {
+		s.WriteString(schemas.ListedDestinationEndpoint_DestinationType, string(v.DestinationType))
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ListedDestinationEndpoint_Id, *v.Id)
+	}
+	if v.LifecycleManagement != "" {
+		s.WriteString(schemas.ListedDestinationEndpoint_LifecycleManagement, string(v.LifecycleManagement))
+	}
+	if v.MessageCount != nil {
+		s.WriteInt32(schemas.ListedDestinationEndpoint_MessageCount, *v.MessageCount)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ListedDestinationEndpoint_Name, *v.Name)
+	}
+	if v.RegionName != nil {
+		s.WriteString(schemas.ListedDestinationEndpoint_RegionName, *v.RegionName)
+	}
+	if v.RegistrationState != "" {
+		s.WriteString(schemas.ListedDestinationEndpoint_RegistrationState, string(v.RegistrationState))
+	}
+	if v.ResourceShareOwnership != "" {
+		s.WriteString(schemas.ListedDestinationEndpoint_ResourceShareOwnership, string(v.ResourceShareOwnership))
+	}
+	if v.ResourceShareState != "" {
+		s.WriteString(schemas.ListedDestinationEndpoint_ResourceShareState, string(v.ResourceShareState))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.ListedDestinationEndpoint_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *ListedDestinationEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListedDestinationEndpoint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListedDestinationEndpoint_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ListedDestinationEndpoint_Arn, v.Arn)
+		case schemas.ListedDestinationEndpoint_AssociatedResourceArn:
+			v.AssociatedResourceArn = new(string)
+			return d.ReadString(schemas.ListedDestinationEndpoint_AssociatedResourceArn, v.AssociatedResourceArn)
+		case schemas.ListedDestinationEndpoint_AvailabilityZone:
+			v.AvailabilityZone = new(string)
+			return d.ReadString(schemas.ListedDestinationEndpoint_AvailabilityZone, v.AvailabilityZone)
+		case schemas.ListedDestinationEndpoint_AvailabilityZoneId:
+			v.AvailabilityZoneId = new(string)
+			return d.ReadString(schemas.ListedDestinationEndpoint_AvailabilityZoneId, v.AvailabilityZoneId)
+		case schemas.ListedDestinationEndpoint_ConnectedSource:
+			v.ConnectedSource = new(string)
+			return d.ReadString(schemas.ListedDestinationEndpoint_ConnectedSource, v.ConnectedSource)
+		case schemas.ListedDestinationEndpoint_ConnectionState:
+			var ev string
+			if err := d.ReadString(schemas.ListedDestinationEndpoint_ConnectionState, &ev); err != nil {
+				return err
+			}
+			v.ConnectionState = DestinationEndpointConnectionState(ev)
+			return nil
+		case schemas.ListedDestinationEndpoint_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ListedDestinationEndpoint_CreatedAt, v.CreatedAt)
+		case schemas.ListedDestinationEndpoint_DecryptionType:
+			var ev string
+			if err := d.ReadString(schemas.ListedDestinationEndpoint_DecryptionType, &ev); err != nil {
+				return err
+			}
+			v.DecryptionType = EndpointEncryptionType(ev)
+			return nil
+		case schemas.ListedDestinationEndpoint_DestinationType:
+			var ev string
+			if err := d.ReadString(schemas.ListedDestinationEndpoint_DestinationType, &ev); err != nil {
+				return err
+			}
+			v.DestinationType = DestinationEndpointType(ev)
+			return nil
+		case schemas.ListedDestinationEndpoint_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ListedDestinationEndpoint_Id, v.Id)
+		case schemas.ListedDestinationEndpoint_LifecycleManagement:
+			var ev string
+			if err := d.ReadString(schemas.ListedDestinationEndpoint_LifecycleManagement, &ev); err != nil {
+				return err
+			}
+			v.LifecycleManagement = EndpointLifecycle(ev)
+			return nil
+		case schemas.ListedDestinationEndpoint_MessageCount:
+			v.MessageCount = new(int32)
+			return d.ReadInt32(schemas.ListedDestinationEndpoint_MessageCount, v.MessageCount)
+		case schemas.ListedDestinationEndpoint_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ListedDestinationEndpoint_Name, v.Name)
+		case schemas.ListedDestinationEndpoint_RegionName:
+			v.RegionName = new(string)
+			return d.ReadString(schemas.ListedDestinationEndpoint_RegionName, v.RegionName)
+		case schemas.ListedDestinationEndpoint_RegistrationState:
+			var ev string
+			if err := d.ReadString(schemas.ListedDestinationEndpoint_RegistrationState, &ev); err != nil {
+				return err
+			}
+			v.RegistrationState = DestinationEndpointRegistrationState(ev)
+			return nil
+		case schemas.ListedDestinationEndpoint_ResourceShareOwnership:
+			var ev string
+			if err := d.ReadString(schemas.ListedDestinationEndpoint_ResourceShareOwnership, &ev); err != nil {
+				return err
+			}
+			v.ResourceShareOwnership = ResourceShareOwnership(ev)
+			return nil
+		case schemas.ListedDestinationEndpoint_ResourceShareState:
+			var ev string
+			if err := d.ReadString(schemas.ListedDestinationEndpoint_ResourceShareState, &ev); err != nil {
+				return err
+			}
+			v.ResourceShareState = ResourceShareState(ev)
+			return nil
+		case schemas.ListedDestinationEndpoint_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.ListedDestinationEndpoint_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 //	An entitlement that has been granted to you from other Amazon Web Services
 //
 // accounts.
@@ -1482,6 +5620,40 @@ type ListedEntitlement struct {
 	DataTransferSubscriberFeePercent *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *ListedEntitlement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListedEntitlement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListedEntitlement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataTransferSubscriberFeePercent != nil {
+		s.WriteInt32(schemas.ListedEntitlement_DataTransferSubscriberFeePercent, *v.DataTransferSubscriberFeePercent)
+	}
+	if v.EntitlementArn != nil {
+		s.WriteString(schemas.ListedEntitlement_EntitlementArn, *v.EntitlementArn)
+	}
+	if v.EntitlementName != nil {
+		s.WriteString(schemas.ListedEntitlement_EntitlementName, *v.EntitlementName)
+	}
+}
+func (v *ListedEntitlement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListedEntitlement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListedEntitlement_DataTransferSubscriberFeePercent:
+			v.DataTransferSubscriberFeePercent = new(int32)
+			return d.ReadInt32(schemas.ListedEntitlement_DataTransferSubscriberFeePercent, v.DataTransferSubscriberFeePercent)
+		case schemas.ListedEntitlement_EntitlementArn:
+			v.EntitlementArn = new(string)
+			return d.ReadString(schemas.ListedEntitlement_EntitlementArn, v.EntitlementArn)
+		case schemas.ListedEntitlement_EntitlementName:
+			v.EntitlementName = new(string)
+			return d.ReadString(schemas.ListedEntitlement_EntitlementName, v.EntitlementName)
+		}
+		return nil
+	})
 }
 
 // A summary of a flow, including its ARN, Availability Zone, and source type.
@@ -1526,6 +5698,74 @@ type ListedFlow struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListedFlow) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListedFlow)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListedFlow) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.ListedFlow_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ListedFlow_Description, *v.Description)
+	}
+	if v.FlowArn != nil {
+		s.WriteString(schemas.ListedFlow_FlowArn, *v.FlowArn)
+	}
+	if v.Maintenance != nil {
+		s.WriteStruct(schemas.ListedFlow_Maintenance)
+		v.Maintenance.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ListedFlow_Name, *v.Name)
+	}
+	if v.SourceType != "" {
+		s.WriteString(schemas.ListedFlow_SourceType, string(v.SourceType))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ListedFlow_Status, string(v.Status))
+	}
+}
+func (v *ListedFlow) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListedFlow, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListedFlow_AvailabilityZone:
+			v.AvailabilityZone = new(string)
+			return d.ReadString(schemas.ListedFlow_AvailabilityZone, v.AvailabilityZone)
+		case schemas.ListedFlow_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ListedFlow_Description, v.Description)
+		case schemas.ListedFlow_FlowArn:
+			v.FlowArn = new(string)
+			return d.ReadString(schemas.ListedFlow_FlowArn, v.FlowArn)
+		case schemas.ListedFlow_Maintenance:
+			v.Maintenance = &Maintenance{}
+			return v.Maintenance.Deserialize(d)
+		case schemas.ListedFlow_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ListedFlow_Name, v.Name)
+		case schemas.ListedFlow_SourceType:
+			var ev string
+			if err := d.ReadString(schemas.ListedFlow_SourceType, &ev); err != nil {
+				return err
+			}
+			v.SourceType = SourceType(ev)
+			return nil
+		case schemas.ListedFlow_Status:
+			var ev string
+			if err := d.ReadString(schemas.ListedFlow_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = Status(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A summary of a gateway, including its name, ARN, and status.
 type ListedGateway struct {
 
@@ -1545,6 +5785,44 @@ type ListedGateway struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ListedGateway) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListedGateway)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListedGateway) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GatewayArn != nil {
+		s.WriteString(schemas.ListedGateway_GatewayArn, *v.GatewayArn)
+	}
+	if v.GatewayState != "" {
+		s.WriteString(schemas.ListedGateway_GatewayState, string(v.GatewayState))
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ListedGateway_Name, *v.Name)
+	}
+}
+func (v *ListedGateway) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListedGateway, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListedGateway_GatewayArn:
+			v.GatewayArn = new(string)
+			return d.ReadString(schemas.ListedGateway_GatewayArn, v.GatewayArn)
+		case schemas.ListedGateway_GatewayState:
+			var ev string
+			if err := d.ReadString(schemas.ListedGateway_GatewayState, &ev); err != nil {
+				return err
+			}
+			v.GatewayState = GatewayState(ev)
+			return nil
+		case schemas.ListedGateway_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ListedGateway_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 // A summary of an instance.
@@ -1570,6 +5848,50 @@ type ListedGatewayInstance struct {
 	InstanceState InstanceState
 
 	noSmithyDocumentSerde
+}
+
+func (v *ListedGatewayInstance) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListedGatewayInstance)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListedGatewayInstance) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GatewayArn != nil {
+		s.WriteString(schemas.ListedGatewayInstance_GatewayArn, *v.GatewayArn)
+	}
+	if v.GatewayInstanceArn != nil {
+		s.WriteString(schemas.ListedGatewayInstance_GatewayInstanceArn, *v.GatewayInstanceArn)
+	}
+	if v.InstanceId != nil {
+		s.WriteString(schemas.ListedGatewayInstance_InstanceId, *v.InstanceId)
+	}
+	if v.InstanceState != "" {
+		s.WriteString(schemas.ListedGatewayInstance_InstanceState, string(v.InstanceState))
+	}
+}
+func (v *ListedGatewayInstance) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListedGatewayInstance, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListedGatewayInstance_GatewayArn:
+			v.GatewayArn = new(string)
+			return d.ReadString(schemas.ListedGatewayInstance_GatewayArn, v.GatewayArn)
+		case schemas.ListedGatewayInstance_GatewayInstanceArn:
+			v.GatewayInstanceArn = new(string)
+			return d.ReadString(schemas.ListedGatewayInstance_GatewayInstanceArn, v.GatewayInstanceArn)
+		case schemas.ListedGatewayInstance_InstanceId:
+			v.InstanceId = new(string)
+			return d.ReadString(schemas.ListedGatewayInstance_InstanceId, v.InstanceId)
+		case schemas.ListedGatewayInstance_InstanceState:
+			var ev string
+			if err := d.ReadString(schemas.ListedGatewayInstance_InstanceState, &ev); err != nil {
+				return err
+			}
+			v.InstanceState = InstanceState(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // A summary of a router input, including its name, type, ARN, ID, state, and
@@ -1655,6 +5977,133 @@ type ListedRouterInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListedRouterInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListedRouterInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListedRouterInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.ListedRouterInput_Arn, *v.Arn)
+	}
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.ListedRouterInput_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ListedRouterInput_CreatedAt, *v.CreatedAt)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ListedRouterInput_Id, *v.Id)
+	}
+	if v.InputType != "" {
+		s.WriteString(schemas.ListedRouterInput_InputType, string(v.InputType))
+	}
+	if v.MaintenanceSchedule != nil {
+		serializeMaintenanceSchedule(s, schemas.ListedRouterInput_MaintenanceSchedule, v.MaintenanceSchedule)
+	}
+	if v.MaintenanceScheduleType != "" {
+		s.WriteString(schemas.ListedRouterInput_MaintenanceScheduleType, string(v.MaintenanceScheduleType))
+	}
+	if v.MaximumBitrate != nil {
+		s.WriteInt64(schemas.ListedRouterInput_MaximumBitrate, *v.MaximumBitrate)
+	}
+	if v.MessageCount != nil {
+		s.WriteInt32(schemas.ListedRouterInput_MessageCount, *v.MessageCount)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ListedRouterInput_Name, *v.Name)
+	}
+	if v.NetworkInterfaceArn != nil {
+		s.WriteString(schemas.ListedRouterInput_NetworkInterfaceArn, *v.NetworkInterfaceArn)
+	}
+	if v.RegionName != nil {
+		s.WriteString(schemas.ListedRouterInput_RegionName, *v.RegionName)
+	}
+	if v.RoutedOutputs != nil {
+		s.WriteInt32(schemas.ListedRouterInput_RoutedOutputs, *v.RoutedOutputs)
+	}
+	if v.RoutingScope != "" {
+		s.WriteString(schemas.ListedRouterInput_RoutingScope, string(v.RoutingScope))
+	}
+	if v.State != "" {
+		s.WriteString(schemas.ListedRouterInput_State, string(v.State))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.ListedRouterInput_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *ListedRouterInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListedRouterInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListedRouterInput_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ListedRouterInput_Arn, v.Arn)
+		case schemas.ListedRouterInput_AvailabilityZone:
+			v.AvailabilityZone = new(string)
+			return d.ReadString(schemas.ListedRouterInput_AvailabilityZone, v.AvailabilityZone)
+		case schemas.ListedRouterInput_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ListedRouterInput_CreatedAt, v.CreatedAt)
+		case schemas.ListedRouterInput_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ListedRouterInput_Id, v.Id)
+		case schemas.ListedRouterInput_InputType:
+			var ev string
+			if err := d.ReadString(schemas.ListedRouterInput_InputType, &ev); err != nil {
+				return err
+			}
+			v.InputType = RouterInputType(ev)
+			return nil
+		case schemas.ListedRouterInput_MaintenanceSchedule:
+			return deserializeMaintenanceSchedule(d, schemas.ListedRouterInput_MaintenanceSchedule, &v.MaintenanceSchedule)
+		case schemas.ListedRouterInput_MaintenanceScheduleType:
+			var ev string
+			if err := d.ReadString(schemas.ListedRouterInput_MaintenanceScheduleType, &ev); err != nil {
+				return err
+			}
+			v.MaintenanceScheduleType = MaintenanceScheduleType(ev)
+			return nil
+		case schemas.ListedRouterInput_MaximumBitrate:
+			v.MaximumBitrate = new(int64)
+			return d.ReadInt64(schemas.ListedRouterInput_MaximumBitrate, v.MaximumBitrate)
+		case schemas.ListedRouterInput_MessageCount:
+			v.MessageCount = new(int32)
+			return d.ReadInt32(schemas.ListedRouterInput_MessageCount, v.MessageCount)
+		case schemas.ListedRouterInput_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ListedRouterInput_Name, v.Name)
+		case schemas.ListedRouterInput_NetworkInterfaceArn:
+			v.NetworkInterfaceArn = new(string)
+			return d.ReadString(schemas.ListedRouterInput_NetworkInterfaceArn, v.NetworkInterfaceArn)
+		case schemas.ListedRouterInput_RegionName:
+			v.RegionName = new(string)
+			return d.ReadString(schemas.ListedRouterInput_RegionName, v.RegionName)
+		case schemas.ListedRouterInput_RoutedOutputs:
+			v.RoutedOutputs = new(int32)
+			return d.ReadInt32(schemas.ListedRouterInput_RoutedOutputs, v.RoutedOutputs)
+		case schemas.ListedRouterInput_RoutingScope:
+			var ev string
+			if err := d.ReadString(schemas.ListedRouterInput_RoutingScope, &ev); err != nil {
+				return err
+			}
+			v.RoutingScope = RoutingScope(ev)
+			return nil
+		case schemas.ListedRouterInput_State:
+			var ev string
+			if err := d.ReadString(schemas.ListedRouterInput_State, &ev); err != nil {
+				return err
+			}
+			v.State = RouterInputState(ev)
+			return nil
+		case schemas.ListedRouterInput_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.ListedRouterInput_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // A summary of a router network interface, including its name, type, ARN, ID,
 // associated input/output counts, state, and other key details. This structure is
 // used in the response of the ListRouterNetworkInterfaces operation.
@@ -1711,6 +6160,90 @@ type ListedRouterNetworkInterface struct {
 	UpdatedAt *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *ListedRouterNetworkInterface) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListedRouterNetworkInterface)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListedRouterNetworkInterface) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.ListedRouterNetworkInterface_Arn, *v.Arn)
+	}
+	if v.AssociatedInputCount != nil {
+		s.WriteInt32(schemas.ListedRouterNetworkInterface_AssociatedInputCount, *v.AssociatedInputCount)
+	}
+	if v.AssociatedOutputCount != nil {
+		s.WriteInt32(schemas.ListedRouterNetworkInterface_AssociatedOutputCount, *v.AssociatedOutputCount)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ListedRouterNetworkInterface_CreatedAt, *v.CreatedAt)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ListedRouterNetworkInterface_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ListedRouterNetworkInterface_Name, *v.Name)
+	}
+	if v.NetworkInterfaceType != "" {
+		s.WriteString(schemas.ListedRouterNetworkInterface_NetworkInterfaceType, string(v.NetworkInterfaceType))
+	}
+	if v.RegionName != nil {
+		s.WriteString(schemas.ListedRouterNetworkInterface_RegionName, *v.RegionName)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.ListedRouterNetworkInterface_State, string(v.State))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.ListedRouterNetworkInterface_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *ListedRouterNetworkInterface) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListedRouterNetworkInterface, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListedRouterNetworkInterface_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ListedRouterNetworkInterface_Arn, v.Arn)
+		case schemas.ListedRouterNetworkInterface_AssociatedInputCount:
+			v.AssociatedInputCount = new(int32)
+			return d.ReadInt32(schemas.ListedRouterNetworkInterface_AssociatedInputCount, v.AssociatedInputCount)
+		case schemas.ListedRouterNetworkInterface_AssociatedOutputCount:
+			v.AssociatedOutputCount = new(int32)
+			return d.ReadInt32(schemas.ListedRouterNetworkInterface_AssociatedOutputCount, v.AssociatedOutputCount)
+		case schemas.ListedRouterNetworkInterface_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ListedRouterNetworkInterface_CreatedAt, v.CreatedAt)
+		case schemas.ListedRouterNetworkInterface_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ListedRouterNetworkInterface_Id, v.Id)
+		case schemas.ListedRouterNetworkInterface_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ListedRouterNetworkInterface_Name, v.Name)
+		case schemas.ListedRouterNetworkInterface_NetworkInterfaceType:
+			var ev string
+			if err := d.ReadString(schemas.ListedRouterNetworkInterface_NetworkInterfaceType, &ev); err != nil {
+				return err
+			}
+			v.NetworkInterfaceType = RouterNetworkInterfaceType(ev)
+			return nil
+		case schemas.ListedRouterNetworkInterface_RegionName:
+			v.RegionName = new(string)
+			return d.ReadString(schemas.ListedRouterNetworkInterface_RegionName, v.RegionName)
+		case schemas.ListedRouterNetworkInterface_State:
+			var ev string
+			if err := d.ReadString(schemas.ListedRouterNetworkInterface_State, &ev); err != nil {
+				return err
+			}
+			v.State = RouterNetworkInterfaceState(ev)
+			return nil
+		case schemas.ListedRouterNetworkInterface_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.ListedRouterNetworkInterface_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
 }
 
 // A summary of a router output, including its name, type, ARN, ID, state, routed
@@ -1800,6 +6333,409 @@ type ListedRouterOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListedRouterOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListedRouterOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListedRouterOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.ListedRouterOutput_Arn, *v.Arn)
+	}
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.ListedRouterOutput_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ListedRouterOutput_CreatedAt, *v.CreatedAt)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ListedRouterOutput_Id, *v.Id)
+	}
+	if v.MaintenanceSchedule != nil {
+		serializeMaintenanceSchedule(s, schemas.ListedRouterOutput_MaintenanceSchedule, v.MaintenanceSchedule)
+	}
+	if v.MaintenanceScheduleType != "" {
+		s.WriteString(schemas.ListedRouterOutput_MaintenanceScheduleType, string(v.MaintenanceScheduleType))
+	}
+	if v.MaximumBitrate != nil {
+		s.WriteInt64(schemas.ListedRouterOutput_MaximumBitrate, *v.MaximumBitrate)
+	}
+	if v.MessageCount != nil {
+		s.WriteInt32(schemas.ListedRouterOutput_MessageCount, *v.MessageCount)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ListedRouterOutput_Name, *v.Name)
+	}
+	if v.NetworkInterfaceArn != nil {
+		s.WriteString(schemas.ListedRouterOutput_NetworkInterfaceArn, *v.NetworkInterfaceArn)
+	}
+	if v.OutputType != "" {
+		s.WriteString(schemas.ListedRouterOutput_OutputType, string(v.OutputType))
+	}
+	if v.RegionName != nil {
+		s.WriteString(schemas.ListedRouterOutput_RegionName, *v.RegionName)
+	}
+	if v.RoutedInputArn != nil {
+		s.WriteString(schemas.ListedRouterOutput_RoutedInputArn, *v.RoutedInputArn)
+	}
+	if v.RoutedState != "" {
+		s.WriteString(schemas.ListedRouterOutput_RoutedState, string(v.RoutedState))
+	}
+	if v.RoutingScope != "" {
+		s.WriteString(schemas.ListedRouterOutput_RoutingScope, string(v.RoutingScope))
+	}
+	if v.State != "" {
+		s.WriteString(schemas.ListedRouterOutput_State, string(v.State))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.ListedRouterOutput_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *ListedRouterOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListedRouterOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListedRouterOutput_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ListedRouterOutput_Arn, v.Arn)
+		case schemas.ListedRouterOutput_AvailabilityZone:
+			v.AvailabilityZone = new(string)
+			return d.ReadString(schemas.ListedRouterOutput_AvailabilityZone, v.AvailabilityZone)
+		case schemas.ListedRouterOutput_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ListedRouterOutput_CreatedAt, v.CreatedAt)
+		case schemas.ListedRouterOutput_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ListedRouterOutput_Id, v.Id)
+		case schemas.ListedRouterOutput_MaintenanceSchedule:
+			return deserializeMaintenanceSchedule(d, schemas.ListedRouterOutput_MaintenanceSchedule, &v.MaintenanceSchedule)
+		case schemas.ListedRouterOutput_MaintenanceScheduleType:
+			var ev string
+			if err := d.ReadString(schemas.ListedRouterOutput_MaintenanceScheduleType, &ev); err != nil {
+				return err
+			}
+			v.MaintenanceScheduleType = MaintenanceScheduleType(ev)
+			return nil
+		case schemas.ListedRouterOutput_MaximumBitrate:
+			v.MaximumBitrate = new(int64)
+			return d.ReadInt64(schemas.ListedRouterOutput_MaximumBitrate, v.MaximumBitrate)
+		case schemas.ListedRouterOutput_MessageCount:
+			v.MessageCount = new(int32)
+			return d.ReadInt32(schemas.ListedRouterOutput_MessageCount, v.MessageCount)
+		case schemas.ListedRouterOutput_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ListedRouterOutput_Name, v.Name)
+		case schemas.ListedRouterOutput_NetworkInterfaceArn:
+			v.NetworkInterfaceArn = new(string)
+			return d.ReadString(schemas.ListedRouterOutput_NetworkInterfaceArn, v.NetworkInterfaceArn)
+		case schemas.ListedRouterOutput_OutputType:
+			var ev string
+			if err := d.ReadString(schemas.ListedRouterOutput_OutputType, &ev); err != nil {
+				return err
+			}
+			v.OutputType = RouterOutputType(ev)
+			return nil
+		case schemas.ListedRouterOutput_RegionName:
+			v.RegionName = new(string)
+			return d.ReadString(schemas.ListedRouterOutput_RegionName, v.RegionName)
+		case schemas.ListedRouterOutput_RoutedInputArn:
+			v.RoutedInputArn = new(string)
+			return d.ReadString(schemas.ListedRouterOutput_RoutedInputArn, v.RoutedInputArn)
+		case schemas.ListedRouterOutput_RoutedState:
+			var ev string
+			if err := d.ReadString(schemas.ListedRouterOutput_RoutedState, &ev); err != nil {
+				return err
+			}
+			v.RoutedState = RouterOutputRoutedState(ev)
+			return nil
+		case schemas.ListedRouterOutput_RoutingScope:
+			var ev string
+			if err := d.ReadString(schemas.ListedRouterOutput_RoutingScope, &ev); err != nil {
+				return err
+			}
+			v.RoutingScope = RoutingScope(ev)
+			return nil
+		case schemas.ListedRouterOutput_State:
+			var ev string
+			if err := d.ReadString(schemas.ListedRouterOutput_State, &ev); err != nil {
+				return err
+			}
+			v.State = RouterOutputState(ev)
+			return nil
+		case schemas.ListedRouterOutput_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.ListedRouterOutput_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// A summary of a source endpoint that the ListSourceEndpoints operation returns.
+type ListedSourceEndpoint struct {
+
+	// The Amazon Resource Name (ARN) of the source endpoint.
+	//
+	// This member is required.
+	Arn *string
+
+	// The number of destination endpoints that are connected to the source endpoint.
+	//
+	// This member is required.
+	ConnectedDestinationCount *int32
+
+	// The connection state of the source endpoint. Valid values include the following:
+	//
+	//   - CONNECTED – The source endpoint is connected to a destination endpoint.
+	//
+	//   - DISCONNECTED – The source endpoint isn't connected to a destination endpoint.
+	//
+	//   - CONNECTING – The source endpoint is connecting to a destination endpoint.
+	//
+	//   - DISCONNECTING – The source endpoint is disconnecting from a destination
+	//   endpoint.
+	//
+	// This member is required.
+	ConnectionState SourceEndpointConnectionState
+
+	// The date and time when the source endpoint was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The unique identifier of the source endpoint.
+	//
+	// This member is required.
+	Id *string
+
+	// The entity that manages the lifecycle of the source endpoint.
+	//
+	// This member is required.
+	LifecycleManagement EndpointLifecycle
+
+	// The number of status messages for the source endpoint.
+	//
+	// This member is required.
+	MessageCount *int32
+
+	// The name of the source endpoint.
+	//
+	// This member is required.
+	Name *string
+
+	// The name of the Amazon Web Services Region in which the source endpoint is
+	// located.
+	//
+	// This member is required.
+	RegionName *string
+
+	// The registration state of the source endpoint. Valid values include the
+	// following:
+	//
+	//   - REGISTERED – The source endpoint is registered and ready to use.
+	//
+	//   - REGISTERING – MediaConnect is registering the source endpoint.
+	//
+	//   - DEREGISTERING – MediaConnect is deregistering the source endpoint.
+	//
+	//   - REGISTRATION_FAILED – MediaConnect couldn't register the source endpoint.
+	//
+	// This member is required.
+	RegistrationState SourceEndpointRegistrationState
+
+	// Indicates whether this account owns the source endpoint or consumes it from
+	// another account through RAM.
+	//
+	// This member is required.
+	ResourceShareOwnership ResourceShareOwnership
+
+	// The sharing state of the source endpoint.
+	//
+	// This member is required.
+	ResourceShareState ResourceShareState
+
+	// The type of the source endpoint. Valid values include the following:
+	//
+	//   - STANDARD – A source endpoint that represents an external source over a
+	//   standard protocol, such as RTP, RIST, or SRT.
+	//
+	//   - ROUTER_OUTPUT – A source endpoint that represents a router output.
+	//
+	// This member is required.
+	SourceType SourceEndpointType
+
+	// The date and time when the source endpoint was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The Amazon Resource Name (ARN) of the resource that is associated with the
+	// source endpoint.
+	AssociatedResourceArn *string
+
+	// The Availability Zone in which the source endpoint is located.
+	AvailabilityZone *string
+
+	// The ID of the Availability Zone in which the source endpoint is located.
+	AvailabilityZoneId *string
+
+	// The type of encryption used for the source endpoint connection.
+	EncryptionType EndpointEncryptionType
+
+	noSmithyDocumentSerde
+}
+
+func (v *ListedSourceEndpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListedSourceEndpoint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListedSourceEndpoint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.ListedSourceEndpoint_Arn, *v.Arn)
+	}
+	if v.AssociatedResourceArn != nil {
+		s.WriteString(schemas.ListedSourceEndpoint_AssociatedResourceArn, *v.AssociatedResourceArn)
+	}
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.ListedSourceEndpoint_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.ListedSourceEndpoint_AvailabilityZoneId, *v.AvailabilityZoneId)
+	}
+	if v.ConnectedDestinationCount != nil {
+		s.WriteInt32(schemas.ListedSourceEndpoint_ConnectedDestinationCount, *v.ConnectedDestinationCount)
+	}
+	if v.ConnectionState != "" {
+		s.WriteString(schemas.ListedSourceEndpoint_ConnectionState, string(v.ConnectionState))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ListedSourceEndpoint_CreatedAt, *v.CreatedAt)
+	}
+	if v.EncryptionType != "" {
+		s.WriteString(schemas.ListedSourceEndpoint_EncryptionType, string(v.EncryptionType))
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ListedSourceEndpoint_Id, *v.Id)
+	}
+	if v.LifecycleManagement != "" {
+		s.WriteString(schemas.ListedSourceEndpoint_LifecycleManagement, string(v.LifecycleManagement))
+	}
+	if v.MessageCount != nil {
+		s.WriteInt32(schemas.ListedSourceEndpoint_MessageCount, *v.MessageCount)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ListedSourceEndpoint_Name, *v.Name)
+	}
+	if v.RegionName != nil {
+		s.WriteString(schemas.ListedSourceEndpoint_RegionName, *v.RegionName)
+	}
+	if v.RegistrationState != "" {
+		s.WriteString(schemas.ListedSourceEndpoint_RegistrationState, string(v.RegistrationState))
+	}
+	if v.ResourceShareOwnership != "" {
+		s.WriteString(schemas.ListedSourceEndpoint_ResourceShareOwnership, string(v.ResourceShareOwnership))
+	}
+	if v.ResourceShareState != "" {
+		s.WriteString(schemas.ListedSourceEndpoint_ResourceShareState, string(v.ResourceShareState))
+	}
+	if v.SourceType != "" {
+		s.WriteString(schemas.ListedSourceEndpoint_SourceType, string(v.SourceType))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.ListedSourceEndpoint_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *ListedSourceEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListedSourceEndpoint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListedSourceEndpoint_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ListedSourceEndpoint_Arn, v.Arn)
+		case schemas.ListedSourceEndpoint_AssociatedResourceArn:
+			v.AssociatedResourceArn = new(string)
+			return d.ReadString(schemas.ListedSourceEndpoint_AssociatedResourceArn, v.AssociatedResourceArn)
+		case schemas.ListedSourceEndpoint_AvailabilityZone:
+			v.AvailabilityZone = new(string)
+			return d.ReadString(schemas.ListedSourceEndpoint_AvailabilityZone, v.AvailabilityZone)
+		case schemas.ListedSourceEndpoint_AvailabilityZoneId:
+			v.AvailabilityZoneId = new(string)
+			return d.ReadString(schemas.ListedSourceEndpoint_AvailabilityZoneId, v.AvailabilityZoneId)
+		case schemas.ListedSourceEndpoint_ConnectedDestinationCount:
+			v.ConnectedDestinationCount = new(int32)
+			return d.ReadInt32(schemas.ListedSourceEndpoint_ConnectedDestinationCount, v.ConnectedDestinationCount)
+		case schemas.ListedSourceEndpoint_ConnectionState:
+			var ev string
+			if err := d.ReadString(schemas.ListedSourceEndpoint_ConnectionState, &ev); err != nil {
+				return err
+			}
+			v.ConnectionState = SourceEndpointConnectionState(ev)
+			return nil
+		case schemas.ListedSourceEndpoint_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ListedSourceEndpoint_CreatedAt, v.CreatedAt)
+		case schemas.ListedSourceEndpoint_EncryptionType:
+			var ev string
+			if err := d.ReadString(schemas.ListedSourceEndpoint_EncryptionType, &ev); err != nil {
+				return err
+			}
+			v.EncryptionType = EndpointEncryptionType(ev)
+			return nil
+		case schemas.ListedSourceEndpoint_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ListedSourceEndpoint_Id, v.Id)
+		case schemas.ListedSourceEndpoint_LifecycleManagement:
+			var ev string
+			if err := d.ReadString(schemas.ListedSourceEndpoint_LifecycleManagement, &ev); err != nil {
+				return err
+			}
+			v.LifecycleManagement = EndpointLifecycle(ev)
+			return nil
+		case schemas.ListedSourceEndpoint_MessageCount:
+			v.MessageCount = new(int32)
+			return d.ReadInt32(schemas.ListedSourceEndpoint_MessageCount, v.MessageCount)
+		case schemas.ListedSourceEndpoint_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ListedSourceEndpoint_Name, v.Name)
+		case schemas.ListedSourceEndpoint_RegionName:
+			v.RegionName = new(string)
+			return d.ReadString(schemas.ListedSourceEndpoint_RegionName, v.RegionName)
+		case schemas.ListedSourceEndpoint_RegistrationState:
+			var ev string
+			if err := d.ReadString(schemas.ListedSourceEndpoint_RegistrationState, &ev); err != nil {
+				return err
+			}
+			v.RegistrationState = SourceEndpointRegistrationState(ev)
+			return nil
+		case schemas.ListedSourceEndpoint_ResourceShareOwnership:
+			var ev string
+			if err := d.ReadString(schemas.ListedSourceEndpoint_ResourceShareOwnership, &ev); err != nil {
+				return err
+			}
+			v.ResourceShareOwnership = ResourceShareOwnership(ev)
+			return nil
+		case schemas.ListedSourceEndpoint_ResourceShareState:
+			var ev string
+			if err := d.ReadString(schemas.ListedSourceEndpoint_ResourceShareState, &ev); err != nil {
+				return err
+			}
+			v.ResourceShareState = ResourceShareState(ev)
+			return nil
+		case schemas.ListedSourceEndpoint_SourceType:
+			var ev string
+			if err := d.ReadString(schemas.ListedSourceEndpoint_SourceType, &ev); err != nil {
+				return err
+			}
+			v.SourceType = SourceEndpointType(ev)
+			return nil
+		case schemas.ListedSourceEndpoint_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.ListedSourceEndpoint_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // The maintenance setting of a flow.
 type Maintenance struct {
 
@@ -1822,6 +6758,50 @@ type Maintenance struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Maintenance) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Maintenance)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Maintenance) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaintenanceDay != "" {
+		s.WriteString(schemas.Maintenance_MaintenanceDay, string(v.MaintenanceDay))
+	}
+	if v.MaintenanceDeadline != nil {
+		s.WriteString(schemas.Maintenance_MaintenanceDeadline, *v.MaintenanceDeadline)
+	}
+	if v.MaintenanceScheduledDate != nil {
+		s.WriteString(schemas.Maintenance_MaintenanceScheduledDate, *v.MaintenanceScheduledDate)
+	}
+	if v.MaintenanceStartHour != nil {
+		s.WriteString(schemas.Maintenance_MaintenanceStartHour, *v.MaintenanceStartHour)
+	}
+}
+func (v *Maintenance) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Maintenance, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Maintenance_MaintenanceDay:
+			var ev string
+			if err := d.ReadString(schemas.Maintenance_MaintenanceDay, &ev); err != nil {
+				return err
+			}
+			v.MaintenanceDay = MaintenanceDay(ev)
+			return nil
+		case schemas.Maintenance_MaintenanceDeadline:
+			v.MaintenanceDeadline = new(string)
+			return d.ReadString(schemas.Maintenance_MaintenanceDeadline, v.MaintenanceDeadline)
+		case schemas.Maintenance_MaintenanceScheduledDate:
+			v.MaintenanceScheduledDate = new(string)
+			return d.ReadString(schemas.Maintenance_MaintenanceScheduledDate, v.MaintenanceScheduledDate)
+		case schemas.Maintenance_MaintenanceStartHour:
+			v.MaintenanceStartHour = new(string)
+			return d.ReadString(schemas.Maintenance_MaintenanceStartHour, v.MaintenanceStartHour)
+		}
+		return nil
+	})
+}
+
 // The configuration settings for maintenance operations, including preferred
 // maintenance windows and schedules.
 //
@@ -1841,6 +6821,14 @@ type MaintenanceConfigurationMemberDefault struct {
 }
 
 func (*MaintenanceConfigurationMemberDefault) isMaintenanceConfiguration() {}
+func (v *MaintenanceConfigurationMemberDefault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MaintenanceConfiguration_Default)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MaintenanceConfigurationMemberDefault) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Preferred day and time maintenance configuration settings.
 type MaintenanceConfigurationMemberPreferredDayTime struct {
@@ -1850,6 +6838,14 @@ type MaintenanceConfigurationMemberPreferredDayTime struct {
 }
 
 func (*MaintenanceConfigurationMemberPreferredDayTime) isMaintenanceConfiguration() {}
+func (v *MaintenanceConfigurationMemberPreferredDayTime) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MaintenanceConfiguration_PreferredDayTime)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MaintenanceConfigurationMemberPreferredDayTime) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The details of the maintenance schedule.
 //
@@ -1868,8 +6864,72 @@ type MaintenanceScheduleMemberWindow struct {
 }
 
 func (*MaintenanceScheduleMemberWindow) isMaintenanceSchedule() {}
+func (v *MaintenanceScheduleMemberWindow) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MaintenanceSchedule_Window)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MaintenanceScheduleMemberWindow) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The manual RTMP naming configuration, where you specify the application and
+// stream names.
+type ManualRtmpPushNamingConfiguration struct {
+
+	// The name of the RTMP application. Together with the stream name, the
+	// application name forms the RTMP URL path, in the pattern
+	// rtmp://ingestAddress/applicationName/streamName .
+	//
+	// This member is required.
+	ApplicationName *string
+
+	// The name of the RTMP stream. The stream name forms the final segment of the
+	// RTMP URL path.
+	//
+	// This member is required.
+	StreamName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ManualRtmpPushNamingConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ManualRtmpPushNamingConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ManualRtmpPushNamingConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplicationName != nil {
+		s.WriteString(schemas.ManualRtmpPushNamingConfiguration_ApplicationName, *v.ApplicationName)
+	}
+	if v.StreamName != nil {
+		s.WriteString(schemas.ManualRtmpPushNamingConfiguration_StreamName, *v.StreamName)
+	}
+}
+func (v *ManualRtmpPushNamingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ManualRtmpPushNamingConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ManualRtmpPushNamingConfiguration_ApplicationName:
+			v.ApplicationName = new(string)
+			return d.ReadString(schemas.ManualRtmpPushNamingConfiguration_ApplicationName, v.ApplicationName)
+		case schemas.ManualRtmpPushNamingConfiguration_StreamName:
+			v.StreamName = new(string)
+			return d.ReadString(schemas.ManualRtmpPushNamingConfiguration_StreamName, v.StreamName)
+		}
+		return nil
+	})
+}
 
 // Configuration settings for connecting a router input to a flow output.
+//
+// To connect the router input to the flow output, provide both flowArn and
+// flowOutputArn . To disconnect it, call the update operation and omit both fields
+// while keeping this configuration object.
+//
+// You can't change sourceTransitDecryption while the router input is connected to
+// a flow output. To change it, first disconnect the router input, then update the
+// decryption.
 type MediaConnectFlowRouterInputConfiguration struct {
 
 	// The decryption configuration for the flow source when connected to this router
@@ -1887,14 +6947,74 @@ type MediaConnectFlowRouterInputConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MediaConnectFlowRouterInputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MediaConnectFlowRouterInputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MediaConnectFlowRouterInputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FlowArn != nil {
+		s.WriteString(schemas.MediaConnectFlowRouterInputConfiguration_FlowArn, *v.FlowArn)
+	}
+	if v.FlowOutputArn != nil {
+		s.WriteString(schemas.MediaConnectFlowRouterInputConfiguration_FlowOutputArn, *v.FlowOutputArn)
+	}
+	if v.SourceTransitDecryption != nil {
+		s.WriteStruct(schemas.MediaConnectFlowRouterInputConfiguration_SourceTransitDecryption)
+		v.SourceTransitDecryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *MediaConnectFlowRouterInputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MediaConnectFlowRouterInputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MediaConnectFlowRouterInputConfiguration_FlowArn:
+			v.FlowArn = new(string)
+			return d.ReadString(schemas.MediaConnectFlowRouterInputConfiguration_FlowArn, v.FlowArn)
+		case schemas.MediaConnectFlowRouterInputConfiguration_FlowOutputArn:
+			v.FlowOutputArn = new(string)
+			return d.ReadString(schemas.MediaConnectFlowRouterInputConfiguration_FlowOutputArn, v.FlowOutputArn)
+		case schemas.MediaConnectFlowRouterInputConfiguration_SourceTransitDecryption:
+			v.SourceTransitDecryption = &FlowTransitEncryption{}
+			return v.SourceTransitDecryption.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Configuration details for a MediaConnect flow when used as a router input
 // source.
 type MediaConnectFlowRouterInputStreamDetails struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MediaConnectFlowRouterInputStreamDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MediaConnectFlowRouterInputStreamDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MediaConnectFlowRouterInputStreamDetails) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *MediaConnectFlowRouterInputStreamDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MediaConnectFlowRouterInputStreamDetails, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
 // Configuration settings for connecting a router output to a MediaConnect flow
 // source.
+//
+// To connect the router output to the flow source, provide both flowArn and
+// flowSourceArn . To disconnect it, call the update operation and omit both fields
+// while keeping this configuration object.
+//
+// You can't change destinationTransitEncryption while the router output is
+// connected to a flow source. To change it, first disconnect the router output,
+// then update the encryption.
 type MediaConnectFlowRouterOutputConfiguration struct {
 
 	// The encryption configuration for the flow destination when connected to this
@@ -1912,14 +7032,75 @@ type MediaConnectFlowRouterOutputConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MediaConnectFlowRouterOutputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MediaConnectFlowRouterOutputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MediaConnectFlowRouterOutputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationTransitEncryption != nil {
+		s.WriteStruct(schemas.MediaConnectFlowRouterOutputConfiguration_DestinationTransitEncryption)
+		v.DestinationTransitEncryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FlowArn != nil {
+		s.WriteString(schemas.MediaConnectFlowRouterOutputConfiguration_FlowArn, *v.FlowArn)
+	}
+	if v.FlowSourceArn != nil {
+		s.WriteString(schemas.MediaConnectFlowRouterOutputConfiguration_FlowSourceArn, *v.FlowSourceArn)
+	}
+}
+func (v *MediaConnectFlowRouterOutputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MediaConnectFlowRouterOutputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MediaConnectFlowRouterOutputConfiguration_DestinationTransitEncryption:
+			v.DestinationTransitEncryption = &FlowTransitEncryption{}
+			return v.DestinationTransitEncryption.Deserialize(d)
+		case schemas.MediaConnectFlowRouterOutputConfiguration_FlowArn:
+			v.FlowArn = new(string)
+			return d.ReadString(schemas.MediaConnectFlowRouterOutputConfiguration_FlowArn, v.FlowArn)
+		case schemas.MediaConnectFlowRouterOutputConfiguration_FlowSourceArn:
+			v.FlowSourceArn = new(string)
+			return d.ReadString(schemas.MediaConnectFlowRouterOutputConfiguration_FlowSourceArn, v.FlowSourceArn)
+		}
+		return nil
+	})
+}
+
 // Configuration details for a MediaConnect flow when used as a router output
 // destination.
 type MediaConnectFlowRouterOutputStreamDetails struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MediaConnectFlowRouterOutputStreamDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MediaConnectFlowRouterOutputStreamDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MediaConnectFlowRouterOutputStreamDetails) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *MediaConnectFlowRouterOutputStreamDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MediaConnectFlowRouterOutputStreamDetails, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
 // Configuration settings for connecting a router input to a MediaLive channel
 // output.
+//
+// To connect the router input to the MediaLive channel output, provide all three
+// of mediaLiveChannelArn , mediaLivePipelineId , and mediaLiveChannelOutputName .
+// To disconnect it, call the update operation and omit all three fields while
+// keeping this configuration object.
+//
+// You can't change sourceTransitDecryption while the router input is connected to
+// a MediaLive channel output. To change it, first disconnect the router input,
+// then update the decryption.
 type MediaLiveChannelRouterInputConfiguration struct {
 
 	// The encryption configuration that defines how content is encrypted during
@@ -1942,13 +7123,83 @@ type MediaLiveChannelRouterInputConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MediaLiveChannelRouterInputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MediaLiveChannelRouterInputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MediaLiveChannelRouterInputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MediaLiveChannelArn != nil {
+		s.WriteString(schemas.MediaLiveChannelRouterInputConfiguration_MediaLiveChannelArn, *v.MediaLiveChannelArn)
+	}
+	if v.MediaLiveChannelOutputName != nil {
+		s.WriteString(schemas.MediaLiveChannelRouterInputConfiguration_MediaLiveChannelOutputName, *v.MediaLiveChannelOutputName)
+	}
+	if v.MediaLivePipelineId != "" {
+		s.WriteString(schemas.MediaLiveChannelRouterInputConfiguration_MediaLivePipelineId, string(v.MediaLivePipelineId))
+	}
+	if v.SourceTransitDecryption != nil {
+		s.WriteStruct(schemas.MediaLiveChannelRouterInputConfiguration_SourceTransitDecryption)
+		v.SourceTransitDecryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *MediaLiveChannelRouterInputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MediaLiveChannelRouterInputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MediaLiveChannelRouterInputConfiguration_MediaLiveChannelArn:
+			v.MediaLiveChannelArn = new(string)
+			return d.ReadString(schemas.MediaLiveChannelRouterInputConfiguration_MediaLiveChannelArn, v.MediaLiveChannelArn)
+		case schemas.MediaLiveChannelRouterInputConfiguration_MediaLiveChannelOutputName:
+			v.MediaLiveChannelOutputName = new(string)
+			return d.ReadString(schemas.MediaLiveChannelRouterInputConfiguration_MediaLiveChannelOutputName, v.MediaLiveChannelOutputName)
+		case schemas.MediaLiveChannelRouterInputConfiguration_MediaLivePipelineId:
+			var ev string
+			if err := d.ReadString(schemas.MediaLiveChannelRouterInputConfiguration_MediaLivePipelineId, &ev); err != nil {
+				return err
+			}
+			v.MediaLivePipelineId = MediaLiveChannelPipelineId(ev)
+			return nil
+		case schemas.MediaLiveChannelRouterInputConfiguration_SourceTransitDecryption:
+			v.SourceTransitDecryption = &MediaLiveTransitEncryption{}
+			return v.SourceTransitDecryption.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Configuration details for a MediaLive channel when used as a router input
 // source.
 type MediaLiveChannelRouterInputStreamDetails struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MediaLiveChannelRouterInputStreamDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MediaLiveChannelRouterInputStreamDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MediaLiveChannelRouterInputStreamDetails) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *MediaLiveChannelRouterInputStreamDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MediaLiveChannelRouterInputStreamDetails, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
 // Configuration settings for connecting a router output to a MediaLive input.
+//
+// To connect the router output to the MediaLive input, provide both
+// mediaLiveInputArn and mediaLivePipelineId . To disconnect it, call the update
+// operation and omit both fields while keeping this configuration object.
+//
+// You can't change destinationTransitEncryption while the router output is
+// connected to a MediaLive input. To change it, first disconnect the router
+// output, then update the encryption.
 type MediaLiveInputRouterOutputConfiguration struct {
 
 	// The encryption configuration for the MediaLive input when connected to this
@@ -1966,10 +7217,66 @@ type MediaLiveInputRouterOutputConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MediaLiveInputRouterOutputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MediaLiveInputRouterOutputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MediaLiveInputRouterOutputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationTransitEncryption != nil {
+		s.WriteStruct(schemas.MediaLiveInputRouterOutputConfiguration_DestinationTransitEncryption)
+		v.DestinationTransitEncryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MediaLiveInputArn != nil {
+		s.WriteString(schemas.MediaLiveInputRouterOutputConfiguration_MediaLiveInputArn, *v.MediaLiveInputArn)
+	}
+	if v.MediaLivePipelineId != "" {
+		s.WriteString(schemas.MediaLiveInputRouterOutputConfiguration_MediaLivePipelineId, string(v.MediaLivePipelineId))
+	}
+}
+func (v *MediaLiveInputRouterOutputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MediaLiveInputRouterOutputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MediaLiveInputRouterOutputConfiguration_DestinationTransitEncryption:
+			v.DestinationTransitEncryption = &MediaLiveTransitEncryption{}
+			return v.DestinationTransitEncryption.Deserialize(d)
+		case schemas.MediaLiveInputRouterOutputConfiguration_MediaLiveInputArn:
+			v.MediaLiveInputArn = new(string)
+			return d.ReadString(schemas.MediaLiveInputRouterOutputConfiguration_MediaLiveInputArn, v.MediaLiveInputArn)
+		case schemas.MediaLiveInputRouterOutputConfiguration_MediaLivePipelineId:
+			var ev string
+			if err := d.ReadString(schemas.MediaLiveInputRouterOutputConfiguration_MediaLivePipelineId, &ev); err != nil {
+				return err
+			}
+			v.MediaLivePipelineId = MediaLiveInputPipelineId(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Configuration details for a MediaLive input when used as a router output
 // destination.
 type MediaLiveInputRouterOutputStreamDetails struct {
 	noSmithyDocumentSerde
+}
+
+func (v *MediaLiveInputRouterOutputStreamDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MediaLiveInputRouterOutputStreamDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MediaLiveInputRouterOutputStreamDetails) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *MediaLiveInputRouterOutputStreamDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MediaLiveInputRouterOutputStreamDetails, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
 }
 
 // The encryption configuration that defines how content is encrypted during
@@ -1987,6 +7294,37 @@ type MediaLiveTransitEncryption struct {
 	EncryptionKeyType MediaLiveTransitEncryptionKeyType
 
 	noSmithyDocumentSerde
+}
+
+func (v *MediaLiveTransitEncryption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MediaLiveTransitEncryption)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MediaLiveTransitEncryption) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionKeyConfiguration != nil {
+		serializeMediaLiveTransitEncryptionKeyConfiguration(s, schemas.MediaLiveTransitEncryption_EncryptionKeyConfiguration, v.EncryptionKeyConfiguration)
+	}
+	if v.EncryptionKeyType != "" {
+		s.WriteString(schemas.MediaLiveTransitEncryption_EncryptionKeyType, string(v.EncryptionKeyType))
+	}
+}
+func (v *MediaLiveTransitEncryption) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MediaLiveTransitEncryption, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MediaLiveTransitEncryption_EncryptionKeyConfiguration:
+			return deserializeMediaLiveTransitEncryptionKeyConfiguration(d, schemas.MediaLiveTransitEncryption_EncryptionKeyConfiguration, &v.EncryptionKeyConfiguration)
+		case schemas.MediaLiveTransitEncryption_EncryptionKeyType:
+			var ev string
+			if err := d.ReadString(schemas.MediaLiveTransitEncryption_EncryptionKeyType, &ev); err != nil {
+				return err
+			}
+			v.EncryptionKeyType = MediaLiveTransitEncryptionKeyType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Configuration settings for the MediaLive transit encryption key.
@@ -2009,6 +7347,14 @@ type MediaLiveTransitEncryptionKeyConfigurationMemberAutomatic struct {
 
 func (*MediaLiveTransitEncryptionKeyConfigurationMemberAutomatic) isMediaLiveTransitEncryptionKeyConfiguration() {
 }
+func (v *MediaLiveTransitEncryptionKeyConfigurationMemberAutomatic) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MediaLiveTransitEncryptionKeyConfiguration_Automatic)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MediaLiveTransitEncryptionKeyConfigurationMemberAutomatic) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The configuration settings for transit encryption using Secrets Manager,
 // including the secret ARN and role ARN.
@@ -2019,6 +7365,14 @@ type MediaLiveTransitEncryptionKeyConfigurationMemberSecretsManager struct {
 }
 
 func (*MediaLiveTransitEncryptionKeyConfigurationMemberSecretsManager) isMediaLiveTransitEncryptionKeyConfiguration() {
+}
+func (v *MediaLiveTransitEncryptionKeyConfigurationMemberSecretsManager) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MediaLiveTransitEncryptionKeyConfiguration_SecretsManager)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MediaLiveTransitEncryptionKeyConfigurationMemberSecretsManager) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 //	A media stream represents one component of your content, such as video, audio,
@@ -2065,6 +7419,76 @@ type MediaStream struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MediaStream) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MediaStream)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MediaStream) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attributes != nil {
+		s.WriteStruct(schemas.MediaStream_Attributes)
+		v.Attributes.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ClockRate != nil {
+		s.WriteInt32(schemas.MediaStream_ClockRate, *v.ClockRate)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.MediaStream_Description, *v.Description)
+	}
+	if v.Fmt != nil {
+		s.WriteInt32(schemas.MediaStream_Fmt, *v.Fmt)
+	}
+	if v.MediaStreamId != nil {
+		s.WriteInt32(schemas.MediaStream_MediaStreamId, *v.MediaStreamId)
+	}
+	if v.MediaStreamName != nil {
+		s.WriteString(schemas.MediaStream_MediaStreamName, *v.MediaStreamName)
+	}
+	if v.MediaStreamType != "" {
+		s.WriteString(schemas.MediaStream_MediaStreamType, string(v.MediaStreamType))
+	}
+	if v.VideoFormat != nil {
+		s.WriteString(schemas.MediaStream_VideoFormat, *v.VideoFormat)
+	}
+}
+func (v *MediaStream) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MediaStream, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MediaStream_Attributes:
+			v.Attributes = &MediaStreamAttributes{}
+			return v.Attributes.Deserialize(d)
+		case schemas.MediaStream_ClockRate:
+			v.ClockRate = new(int32)
+			return d.ReadInt32(schemas.MediaStream_ClockRate, v.ClockRate)
+		case schemas.MediaStream_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.MediaStream_Description, v.Description)
+		case schemas.MediaStream_Fmt:
+			v.Fmt = new(int32)
+			return d.ReadInt32(schemas.MediaStream_Fmt, v.Fmt)
+		case schemas.MediaStream_MediaStreamId:
+			v.MediaStreamId = new(int32)
+			return d.ReadInt32(schemas.MediaStream_MediaStreamId, v.MediaStreamId)
+		case schemas.MediaStream_MediaStreamName:
+			v.MediaStreamName = new(string)
+			return d.ReadString(schemas.MediaStream_MediaStreamName, v.MediaStreamName)
+		case schemas.MediaStream_MediaStreamType:
+			var ev string
+			if err := d.ReadString(schemas.MediaStream_MediaStreamType, &ev); err != nil {
+				return err
+			}
+			v.MediaStreamType = MediaStreamType(ev)
+			return nil
+		case schemas.MediaStream_VideoFormat:
+			v.VideoFormat = new(string)
+			return d.ReadString(schemas.MediaStream_VideoFormat, v.VideoFormat)
+		}
+		return nil
+	})
+}
+
 // Attributes that are related to the media stream.
 type MediaStreamAttributes struct {
 
@@ -2079,6 +7503,36 @@ type MediaStreamAttributes struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MediaStreamAttributes) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MediaStreamAttributes)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MediaStreamAttributes) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Fmtp != nil {
+		s.WriteStruct(schemas.MediaStreamAttributes_Fmtp)
+		v.Fmtp.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Lang != nil {
+		s.WriteString(schemas.MediaStreamAttributes_Lang, *v.Lang)
+	}
+}
+func (v *MediaStreamAttributes) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MediaStreamAttributes, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MediaStreamAttributes_Fmtp:
+			v.Fmtp = &Fmtp{}
+			return v.Fmtp.Deserialize(d)
+		case schemas.MediaStreamAttributes_Lang:
+			v.Lang = new(string)
+			return d.ReadString(schemas.MediaStreamAttributes_Lang, v.Lang)
+		}
+		return nil
+	})
+}
+
 // Attributes that are related to the media stream.
 type MediaStreamAttributesRequest struct {
 
@@ -2089,6 +7543,36 @@ type MediaStreamAttributesRequest struct {
 	Lang *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *MediaStreamAttributesRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MediaStreamAttributesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MediaStreamAttributesRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Fmtp != nil {
+		s.WriteStruct(schemas.MediaStreamAttributesRequest_Fmtp)
+		v.Fmtp.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Lang != nil {
+		s.WriteString(schemas.MediaStreamAttributesRequest_Lang, *v.Lang)
+	}
+}
+func (v *MediaStreamAttributesRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MediaStreamAttributesRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MediaStreamAttributesRequest_Fmtp:
+			v.Fmtp = &FmtpRequest{}
+			return v.Fmtp.Deserialize(d)
+		case schemas.MediaStreamAttributesRequest_Lang:
+			v.Lang = new(string)
+			return d.ReadString(schemas.MediaStreamAttributesRequest_Lang, v.Lang)
+		}
+		return nil
+	})
 }
 
 //	The media stream that is associated with the output, and the parameters for
@@ -2119,6 +7603,51 @@ type MediaStreamOutputConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MediaStreamOutputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MediaStreamOutputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MediaStreamOutputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationConfigurations != nil {
+		serialize__listOfDestinationConfiguration(s, schemas.MediaStreamOutputConfiguration_DestinationConfigurations, v.DestinationConfigurations)
+	}
+	if v.EncodingName != "" {
+		s.WriteString(schemas.MediaStreamOutputConfiguration_EncodingName, string(v.EncodingName))
+	}
+	if v.EncodingParameters != nil {
+		s.WriteStruct(schemas.MediaStreamOutputConfiguration_EncodingParameters)
+		v.EncodingParameters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MediaStreamName != nil {
+		s.WriteString(schemas.MediaStreamOutputConfiguration_MediaStreamName, *v.MediaStreamName)
+	}
+}
+func (v *MediaStreamOutputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MediaStreamOutputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MediaStreamOutputConfiguration_DestinationConfigurations:
+			return deserialize__listOfDestinationConfiguration(d, schemas.MediaStreamOutputConfiguration_DestinationConfigurations, &v.DestinationConfigurations)
+		case schemas.MediaStreamOutputConfiguration_EncodingName:
+			var ev string
+			if err := d.ReadString(schemas.MediaStreamOutputConfiguration_EncodingName, &ev); err != nil {
+				return err
+			}
+			v.EncodingName = EncodingName(ev)
+			return nil
+		case schemas.MediaStreamOutputConfiguration_EncodingParameters:
+			v.EncodingParameters = &EncodingParameters{}
+			return v.EncodingParameters.Deserialize(d)
+		case schemas.MediaStreamOutputConfiguration_MediaStreamName:
+			v.MediaStreamName = new(string)
+			return d.ReadString(schemas.MediaStreamOutputConfiguration_MediaStreamName, v.MediaStreamName)
+		}
+		return nil
+	})
+}
+
 //	The media stream that you want to associate with the output, and the
 //
 // parameters for that association.
@@ -2147,6 +7676,51 @@ type MediaStreamOutputConfigurationRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MediaStreamOutputConfigurationRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MediaStreamOutputConfigurationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MediaStreamOutputConfigurationRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationConfigurations != nil {
+		serialize__listOfDestinationConfigurationRequest(s, schemas.MediaStreamOutputConfigurationRequest_DestinationConfigurations, v.DestinationConfigurations)
+	}
+	if v.EncodingName != "" {
+		s.WriteString(schemas.MediaStreamOutputConfigurationRequest_EncodingName, string(v.EncodingName))
+	}
+	if v.EncodingParameters != nil {
+		s.WriteStruct(schemas.MediaStreamOutputConfigurationRequest_EncodingParameters)
+		v.EncodingParameters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MediaStreamName != nil {
+		s.WriteString(schemas.MediaStreamOutputConfigurationRequest_MediaStreamName, *v.MediaStreamName)
+	}
+}
+func (v *MediaStreamOutputConfigurationRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MediaStreamOutputConfigurationRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MediaStreamOutputConfigurationRequest_DestinationConfigurations:
+			return deserialize__listOfDestinationConfigurationRequest(d, schemas.MediaStreamOutputConfigurationRequest_DestinationConfigurations, &v.DestinationConfigurations)
+		case schemas.MediaStreamOutputConfigurationRequest_EncodingName:
+			var ev string
+			if err := d.ReadString(schemas.MediaStreamOutputConfigurationRequest_EncodingName, &ev); err != nil {
+				return err
+			}
+			v.EncodingName = EncodingName(ev)
+			return nil
+		case schemas.MediaStreamOutputConfigurationRequest_EncodingParameters:
+			v.EncodingParameters = &EncodingParametersRequest{}
+			return v.EncodingParameters.Deserialize(d)
+		case schemas.MediaStreamOutputConfigurationRequest_MediaStreamName:
+			v.MediaStreamName = new(string)
+			return d.ReadString(schemas.MediaStreamOutputConfigurationRequest_MediaStreamName, v.MediaStreamName)
+		}
+		return nil
+	})
+}
+
 // The media stream that is associated with the source, and the parameters for
 // that association.
 type MediaStreamSourceConfiguration struct {
@@ -2168,6 +7742,43 @@ type MediaStreamSourceConfiguration struct {
 	InputConfigurations []InputConfiguration
 
 	noSmithyDocumentSerde
+}
+
+func (v *MediaStreamSourceConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MediaStreamSourceConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MediaStreamSourceConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncodingName != "" {
+		s.WriteString(schemas.MediaStreamSourceConfiguration_EncodingName, string(v.EncodingName))
+	}
+	if v.InputConfigurations != nil {
+		serialize__listOfInputConfiguration(s, schemas.MediaStreamSourceConfiguration_InputConfigurations, v.InputConfigurations)
+	}
+	if v.MediaStreamName != nil {
+		s.WriteString(schemas.MediaStreamSourceConfiguration_MediaStreamName, *v.MediaStreamName)
+	}
+}
+func (v *MediaStreamSourceConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MediaStreamSourceConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MediaStreamSourceConfiguration_EncodingName:
+			var ev string
+			if err := d.ReadString(schemas.MediaStreamSourceConfiguration_EncodingName, &ev); err != nil {
+				return err
+			}
+			v.EncodingName = EncodingName(ev)
+			return nil
+		case schemas.MediaStreamSourceConfiguration_InputConfigurations:
+			return deserialize__listOfInputConfiguration(d, schemas.MediaStreamSourceConfiguration_InputConfigurations, &v.InputConfigurations)
+		case schemas.MediaStreamSourceConfiguration_MediaStreamName:
+			v.MediaStreamName = new(string)
+			return d.ReadString(schemas.MediaStreamSourceConfiguration_MediaStreamName, v.MediaStreamName)
+		}
+		return nil
+	})
 }
 
 // The media stream that you want to associate with the source, and the parameters
@@ -2193,6 +7804,43 @@ type MediaStreamSourceConfigurationRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MediaStreamSourceConfigurationRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MediaStreamSourceConfigurationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MediaStreamSourceConfigurationRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncodingName != "" {
+		s.WriteString(schemas.MediaStreamSourceConfigurationRequest_EncodingName, string(v.EncodingName))
+	}
+	if v.InputConfigurations != nil {
+		serialize__listOfInputConfigurationRequest(s, schemas.MediaStreamSourceConfigurationRequest_InputConfigurations, v.InputConfigurations)
+	}
+	if v.MediaStreamName != nil {
+		s.WriteString(schemas.MediaStreamSourceConfigurationRequest_MediaStreamName, *v.MediaStreamName)
+	}
+}
+func (v *MediaStreamSourceConfigurationRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MediaStreamSourceConfigurationRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MediaStreamSourceConfigurationRequest_EncodingName:
+			var ev string
+			if err := d.ReadString(schemas.MediaStreamSourceConfigurationRequest_EncodingName, &ev); err != nil {
+				return err
+			}
+			v.EncodingName = EncodingName(ev)
+			return nil
+		case schemas.MediaStreamSourceConfigurationRequest_InputConfigurations:
+			return deserialize__listOfInputConfigurationRequest(d, schemas.MediaStreamSourceConfigurationRequest_InputConfigurations, &v.InputConfigurations)
+		case schemas.MediaStreamSourceConfigurationRequest_MediaStreamName:
+			v.MediaStreamName = new(string)
+			return d.ReadString(schemas.MediaStreamSourceConfigurationRequest_MediaStreamName, v.MediaStreamName)
+		}
+		return nil
+	})
+}
+
 // Configuration settings for a merge router input that combines two input sources.
 type MergeRouterInputConfiguration struct {
 
@@ -2215,6 +7863,39 @@ type MergeRouterInputConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MergeRouterInputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MergeRouterInputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MergeRouterInputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MergeRecoveryWindowMilliseconds != nil {
+		s.WriteInt64(schemas.MergeRouterInputConfiguration_MergeRecoveryWindowMilliseconds, *v.MergeRecoveryWindowMilliseconds)
+	}
+	if v.NetworkInterfaceArn != nil {
+		s.WriteString(schemas.MergeRouterInputConfiguration_NetworkInterfaceArn, *v.NetworkInterfaceArn)
+	}
+	if v.ProtocolConfigurations != nil {
+		serializeMergeRouterInputProtocolConfigurationList(s, schemas.MergeRouterInputConfiguration_ProtocolConfigurations, v.ProtocolConfigurations)
+	}
+}
+func (v *MergeRouterInputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MergeRouterInputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MergeRouterInputConfiguration_MergeRecoveryWindowMilliseconds:
+			v.MergeRecoveryWindowMilliseconds = new(int64)
+			return d.ReadInt64(schemas.MergeRouterInputConfiguration_MergeRecoveryWindowMilliseconds, v.MergeRecoveryWindowMilliseconds)
+		case schemas.MergeRouterInputConfiguration_NetworkInterfaceArn:
+			v.NetworkInterfaceArn = new(string)
+			return d.ReadString(schemas.MergeRouterInputConfiguration_NetworkInterfaceArn, v.NetworkInterfaceArn)
+		case schemas.MergeRouterInputConfiguration_ProtocolConfigurations:
+			return deserializeMergeRouterInputProtocolConfigurationList(d, schemas.MergeRouterInputConfiguration_ProtocolConfigurations, &v.ProtocolConfigurations)
+		}
+		return nil
+	})
+}
+
 // Configuration details for an indexed stream in a merge router input setup.
 type MergeRouterInputIndexedStreamDetails struct {
 
@@ -2229,12 +7910,42 @@ type MergeRouterInputIndexedStreamDetails struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MergeRouterInputIndexedStreamDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MergeRouterInputIndexedStreamDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MergeRouterInputIndexedStreamDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SourceIndex != nil {
+		s.WriteInt32(schemas.MergeRouterInputIndexedStreamDetails_SourceIndex, *v.SourceIndex)
+	}
+	if v.SourceIpAddress != nil {
+		s.WriteString(schemas.MergeRouterInputIndexedStreamDetails_SourceIpAddress, *v.SourceIpAddress)
+	}
+}
+func (v *MergeRouterInputIndexedStreamDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MergeRouterInputIndexedStreamDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MergeRouterInputIndexedStreamDetails_SourceIndex:
+			v.SourceIndex = new(int32)
+			return d.ReadInt32(schemas.MergeRouterInputIndexedStreamDetails_SourceIndex, v.SourceIndex)
+		case schemas.MergeRouterInputIndexedStreamDetails_SourceIpAddress:
+			v.SourceIpAddress = new(string)
+			return d.ReadString(schemas.MergeRouterInputIndexedStreamDetails_SourceIpAddress, v.SourceIpAddress)
+		}
+		return nil
+	})
+}
+
 // Protocol configuration settings for merge router inputs.
 //
 // The following types satisfy this interface:
 //
 //	MergeRouterInputProtocolConfigurationMemberRist
 //	MergeRouterInputProtocolConfigurationMemberRtp
+//	MergeRouterInputProtocolConfigurationMemberSrtCaller
+//	MergeRouterInputProtocolConfigurationMemberSrtListener
 type MergeRouterInputProtocolConfiguration interface {
 	isMergeRouterInputProtocolConfiguration()
 }
@@ -2248,6 +7959,14 @@ type MergeRouterInputProtocolConfigurationMemberRist struct {
 }
 
 func (*MergeRouterInputProtocolConfigurationMemberRist) isMergeRouterInputProtocolConfiguration() {}
+func (v *MergeRouterInputProtocolConfigurationMemberRist) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MergeRouterInputProtocolConfiguration_Rist)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MergeRouterInputProtocolConfigurationMemberRist) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The configuration settings for a Router Input using the RTP (Real-Time
 // Transport Protocol) protocol, including the port and forward error correction
@@ -2259,6 +7978,54 @@ type MergeRouterInputProtocolConfigurationMemberRtp struct {
 }
 
 func (*MergeRouterInputProtocolConfigurationMemberRtp) isMergeRouterInputProtocolConfiguration() {}
+func (v *MergeRouterInputProtocolConfigurationMemberRtp) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MergeRouterInputProtocolConfiguration_Rtp)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MergeRouterInputProtocolConfigurationMemberRtp) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration settings for a router input using the SRT (Secure Reliable
+// Transport) protocol in caller mode, including the source address and port,
+// minimum latency, stream ID, and decryption key configuration.
+type MergeRouterInputProtocolConfigurationMemberSrtCaller struct {
+	Value SrtCallerRouterInputConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*MergeRouterInputProtocolConfigurationMemberSrtCaller) isMergeRouterInputProtocolConfiguration() {
+}
+func (v *MergeRouterInputProtocolConfigurationMemberSrtCaller) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MergeRouterInputProtocolConfiguration_SrtCaller)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MergeRouterInputProtocolConfigurationMemberSrtCaller) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration settings for a router input using the SRT (Secure Reliable
+// Transport) protocol in listener mode, including the port, minimum latency, and
+// decryption key configuration.
+type MergeRouterInputProtocolConfigurationMemberSrtListener struct {
+	Value SrtListenerRouterInputConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*MergeRouterInputProtocolConfigurationMemberSrtListener) isMergeRouterInputProtocolConfiguration() {
+}
+func (v *MergeRouterInputProtocolConfigurationMemberSrtListener) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MergeRouterInputProtocolConfiguration_SrtListener)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MergeRouterInputProtocolConfigurationMemberSrtListener) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Configuration details for a merge router input that combines two input sources.
 type MergeRouterInputStreamDetails struct {
@@ -2274,6 +8041,38 @@ type MergeRouterInputStreamDetails struct {
 	SourceIndexZeroStreamDetails *MergeRouterInputIndexedStreamDetails
 
 	noSmithyDocumentSerde
+}
+
+func (v *MergeRouterInputStreamDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MergeRouterInputStreamDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MergeRouterInputStreamDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SourceIndexOneStreamDetails != nil {
+		s.WriteStruct(schemas.MergeRouterInputStreamDetails_SourceIndexOneStreamDetails)
+		v.SourceIndexOneStreamDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourceIndexZeroStreamDetails != nil {
+		s.WriteStruct(schemas.MergeRouterInputStreamDetails_SourceIndexZeroStreamDetails)
+		v.SourceIndexZeroStreamDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *MergeRouterInputStreamDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MergeRouterInputStreamDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MergeRouterInputStreamDetails_SourceIndexOneStreamDetails:
+			v.SourceIndexOneStreamDetails = &MergeRouterInputIndexedStreamDetails{}
+			return v.SourceIndexOneStreamDetails.Deserialize(d)
+		case schemas.MergeRouterInputStreamDetails_SourceIndexZeroStreamDetails:
+			v.SourceIndexZeroStreamDetails = &MergeRouterInputIndexedStreamDetails{}
+			return v.SourceIndexZeroStreamDetails.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // The details of an error message.
@@ -2296,6 +8095,40 @@ type MessageDetail struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MessageDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MessageDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MessageDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != nil {
+		s.WriteString(schemas.MessageDetail_Code, *v.Code)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.MessageDetail_Message, *v.Message)
+	}
+	if v.ResourceName != nil {
+		s.WriteString(schemas.MessageDetail_ResourceName, *v.ResourceName)
+	}
+}
+func (v *MessageDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MessageDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MessageDetail_Code:
+			v.Code = new(string)
+			return d.ReadString(schemas.MessageDetail_Code, v.Code)
+		case schemas.MessageDetail_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.MessageDetail_Message, v.Message)
+		case schemas.MessageDetail_ResourceName:
+			v.ResourceName = new(string)
+			return d.ReadString(schemas.MessageDetail_ResourceName, v.ResourceName)
+		}
+		return nil
+	})
+}
+
 // Messages that provide the state of the flow.
 type Messages struct {
 
@@ -2305,6 +8138,27 @@ type Messages struct {
 	Errors []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Messages) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Messages)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Messages) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Errors != nil {
+		serialize__listOfString(s, schemas.Messages_Errors, v.Errors)
+	}
+}
+func (v *Messages) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Messages, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Messages_Errors:
+			return deserialize__listOfString(d, schemas.Messages_Errors, &v.Errors)
+		}
+		return nil
+	})
 }
 
 // The settings for source monitoring.
@@ -2325,6 +8179,52 @@ type MonitoringConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MonitoringConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MonitoringConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MonitoringConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AudioMonitoringSettings != nil {
+		serialize__listOfAudioMonitoringSetting(s, schemas.MonitoringConfig_AudioMonitoringSettings, v.AudioMonitoringSettings)
+	}
+	if v.ContentQualityAnalysisState != "" {
+		s.WriteString(schemas.MonitoringConfig_ContentQualityAnalysisState, string(v.ContentQualityAnalysisState))
+	}
+	if v.ThumbnailState != "" {
+		s.WriteString(schemas.MonitoringConfig_ThumbnailState, string(v.ThumbnailState))
+	}
+	if v.VideoMonitoringSettings != nil {
+		serialize__listOfVideoMonitoringSetting(s, schemas.MonitoringConfig_VideoMonitoringSettings, v.VideoMonitoringSettings)
+	}
+}
+func (v *MonitoringConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MonitoringConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MonitoringConfig_AudioMonitoringSettings:
+			return deserialize__listOfAudioMonitoringSetting(d, schemas.MonitoringConfig_AudioMonitoringSettings, &v.AudioMonitoringSettings)
+		case schemas.MonitoringConfig_ContentQualityAnalysisState:
+			var ev string
+			if err := d.ReadString(schemas.MonitoringConfig_ContentQualityAnalysisState, &ev); err != nil {
+				return err
+			}
+			v.ContentQualityAnalysisState = ContentQualityAnalysisState(ev)
+			return nil
+		case schemas.MonitoringConfig_ThumbnailState:
+			var ev string
+			if err := d.ReadString(schemas.MonitoringConfig_ThumbnailState, &ev); err != nil {
+				return err
+			}
+			v.ThumbnailState = ThumbnailState(ev)
+			return nil
+		case schemas.MonitoringConfig_VideoMonitoringSettings:
+			return deserialize__listOfVideoMonitoringSetting(d, schemas.MonitoringConfig_VideoMonitoringSettings, &v.VideoMonitoringSettings)
+		}
+		return nil
+	})
+}
+
 // The settings related to the multicast source.
 type MulticastSourceSettings struct {
 
@@ -2332,6 +8232,28 @@ type MulticastSourceSettings struct {
 	MulticastSourceIp *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *MulticastSourceSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MulticastSourceSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MulticastSourceSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MulticastSourceIp != nil {
+		s.WriteString(schemas.MulticastSourceSettings_MulticastSourceIp, *v.MulticastSourceIp)
+	}
+}
+func (v *MulticastSourceSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MulticastSourceSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MulticastSourceSettings_MulticastSourceIp:
+			v.MulticastSourceIp = new(string)
+			return d.ReadString(schemas.MulticastSourceSettings_MulticastSourceIp, v.MulticastSourceIp)
+		}
+		return nil
+	})
 }
 
 // Specifies the configuration settings for NDI sources and outputs.
@@ -2357,6 +8279,43 @@ type NdiConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *NdiConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NdiConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NdiConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MachineName != nil {
+		s.WriteString(schemas.NdiConfig_MachineName, *v.MachineName)
+	}
+	if v.NdiDiscoveryServers != nil {
+		serialize__listOfNdiDiscoveryServerConfig(s, schemas.NdiConfig_NdiDiscoveryServers, v.NdiDiscoveryServers)
+	}
+	if v.NdiState != "" {
+		s.WriteString(schemas.NdiConfig_NdiState, string(v.NdiState))
+	}
+}
+func (v *NdiConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NdiConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NdiConfig_MachineName:
+			v.MachineName = new(string)
+			return d.ReadString(schemas.NdiConfig_MachineName, v.MachineName)
+		case schemas.NdiConfig_NdiDiscoveryServers:
+			return deserialize__listOfNdiDiscoveryServerConfig(d, schemas.NdiConfig_NdiDiscoveryServers, &v.NdiDiscoveryServers)
+		case schemas.NdiConfig_NdiState:
+			var ev string
+			if err := d.ReadString(schemas.NdiConfig_NdiState, &ev); err != nil {
+				return err
+			}
+			v.NdiState = NdiState(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Specifies the configuration settings for individual NDI® discovery servers. A
 // maximum of 3 servers is allowed.
 type NdiDiscoveryServerConfig struct {
@@ -2379,6 +8338,40 @@ type NdiDiscoveryServerConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *NdiDiscoveryServerConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NdiDiscoveryServerConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NdiDiscoveryServerConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DiscoveryServerAddress != nil {
+		s.WriteString(schemas.NdiDiscoveryServerConfig_DiscoveryServerAddress, *v.DiscoveryServerAddress)
+	}
+	if v.DiscoveryServerPort != nil {
+		s.WriteInt32(schemas.NdiDiscoveryServerConfig_DiscoveryServerPort, *v.DiscoveryServerPort)
+	}
+	if v.VpcInterfaceAdapter != nil {
+		s.WriteString(schemas.NdiDiscoveryServerConfig_VpcInterfaceAdapter, *v.VpcInterfaceAdapter)
+	}
+}
+func (v *NdiDiscoveryServerConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NdiDiscoveryServerConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NdiDiscoveryServerConfig_DiscoveryServerAddress:
+			v.DiscoveryServerAddress = new(string)
+			return d.ReadString(schemas.NdiDiscoveryServerConfig_DiscoveryServerAddress, v.DiscoveryServerAddress)
+		case schemas.NdiDiscoveryServerConfig_DiscoveryServerPort:
+			v.DiscoveryServerPort = new(int32)
+			return d.ReadInt32(schemas.NdiDiscoveryServerConfig_DiscoveryServerPort, v.DiscoveryServerPort)
+		case schemas.NdiDiscoveryServerConfig_VpcInterfaceAdapter:
+			v.VpcInterfaceAdapter = new(string)
+			return d.ReadString(schemas.NdiDiscoveryServerConfig_VpcInterfaceAdapter, v.VpcInterfaceAdapter)
+		}
+		return nil
+	})
+}
+
 //	Metadata about the audio and video media that is part of the NDI® source
 //
 // content. This includes details about the individual media streams.
@@ -2392,6 +8385,27 @@ type NdiMediaInfo struct {
 	Streams []NdiMediaStreamInfo
 
 	noSmithyDocumentSerde
+}
+
+func (v *NdiMediaInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NdiMediaInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NdiMediaInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Streams != nil {
+		serialize__listOfNdiMediaStreamInfo(s, schemas.NdiMediaInfo_Streams, v.Streams)
+	}
+}
+func (v *NdiMediaInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NdiMediaInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NdiMediaInfo_Streams:
+			return deserialize__listOfNdiMediaStreamInfo(d, schemas.NdiMediaInfo_Streams, &v.Streams)
+		}
+		return nil
+	})
 }
 
 //	Detailed information about a single media stream that is part of an NDI®
@@ -2418,6 +8432,9 @@ type NdiMediaStreamInfo struct {
 	//  The number of audio channels in the stream. Used when the streamType is Audio .
 	Channels *int32
 
+	//  The color signaling of the video stream. Used when the streamType is Video .
+	Color *ColorInformation
+
 	//  The number of video frames displayed per second. Used when the streamType is
 	// Video .
 	FrameRate *string
@@ -2436,6 +8453,84 @@ type NdiMediaStreamInfo struct {
 	noSmithyDocumentSerde
 }
 
+func (v *NdiMediaStreamInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NdiMediaStreamInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NdiMediaStreamInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Channels != nil {
+		s.WriteInt32(schemas.NdiMediaStreamInfo_Channels, *v.Channels)
+	}
+	if v.Codec != nil {
+		s.WriteString(schemas.NdiMediaStreamInfo_Codec, *v.Codec)
+	}
+	if v.Color != nil {
+		s.WriteStruct(schemas.NdiMediaStreamInfo_Color)
+		v.Color.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FrameRate != nil {
+		s.WriteString(schemas.NdiMediaStreamInfo_FrameRate, *v.FrameRate)
+	}
+	if v.FrameResolution != nil {
+		s.WriteStruct(schemas.NdiMediaStreamInfo_FrameResolution)
+		v.FrameResolution.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SampleRate != nil {
+		s.WriteInt32(schemas.NdiMediaStreamInfo_SampleRate, *v.SampleRate)
+	}
+	if v.ScanMode != "" {
+		s.WriteString(schemas.NdiMediaStreamInfo_ScanMode, string(v.ScanMode))
+	}
+	if v.StreamId != nil {
+		s.WriteInt32(schemas.NdiMediaStreamInfo_StreamId, *v.StreamId)
+	}
+	if v.StreamType != nil {
+		s.WriteString(schemas.NdiMediaStreamInfo_StreamType, *v.StreamType)
+	}
+}
+func (v *NdiMediaStreamInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NdiMediaStreamInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NdiMediaStreamInfo_Channels:
+			v.Channels = new(int32)
+			return d.ReadInt32(schemas.NdiMediaStreamInfo_Channels, v.Channels)
+		case schemas.NdiMediaStreamInfo_Codec:
+			v.Codec = new(string)
+			return d.ReadString(schemas.NdiMediaStreamInfo_Codec, v.Codec)
+		case schemas.NdiMediaStreamInfo_Color:
+			v.Color = &ColorInformation{}
+			return v.Color.Deserialize(d)
+		case schemas.NdiMediaStreamInfo_FrameRate:
+			v.FrameRate = new(string)
+			return d.ReadString(schemas.NdiMediaStreamInfo_FrameRate, v.FrameRate)
+		case schemas.NdiMediaStreamInfo_FrameResolution:
+			v.FrameResolution = &FrameResolution{}
+			return v.FrameResolution.Deserialize(d)
+		case schemas.NdiMediaStreamInfo_SampleRate:
+			v.SampleRate = new(int32)
+			return d.ReadInt32(schemas.NdiMediaStreamInfo_SampleRate, v.SampleRate)
+		case schemas.NdiMediaStreamInfo_ScanMode:
+			var ev string
+			if err := d.ReadString(schemas.NdiMediaStreamInfo_ScanMode, &ev); err != nil {
+				return err
+			}
+			v.ScanMode = ScanMode(ev)
+			return nil
+		case schemas.NdiMediaStreamInfo_StreamId:
+			v.StreamId = new(int32)
+			return d.ReadInt32(schemas.NdiMediaStreamInfo_StreamId, v.StreamId)
+		case schemas.NdiMediaStreamInfo_StreamType:
+			v.StreamType = new(string)
+			return d.ReadString(schemas.NdiMediaStreamInfo_StreamType, v.StreamType)
+		}
+		return nil
+	})
+}
+
 // Information about a single NDI® sender, including its name.
 type NdiSourceInfo struct {
 
@@ -2445,6 +8540,28 @@ type NdiSourceInfo struct {
 	SourceName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *NdiSourceInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NdiSourceInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NdiSourceInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SourceName != nil {
+		s.WriteString(schemas.NdiSourceInfo_SourceName, *v.SourceName)
+	}
+}
+func (v *NdiSourceInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NdiSourceInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NdiSourceInfo_SourceName:
+			v.SourceName = new(string)
+			return d.ReadString(schemas.NdiSourceInfo_SourceName, v.SourceName)
+		}
+		return nil
+	})
 }
 
 //	Comprehensive information about the NDI® source that's associated with a flow.
@@ -2477,16 +8594,94 @@ type NdiSourceMetadataInfo struct {
 	noSmithyDocumentSerde
 }
 
+func (v *NdiSourceMetadataInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NdiSourceMetadataInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NdiSourceMetadataInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActiveSource != nil {
+		s.WriteStruct(schemas.NdiSourceMetadataInfo_ActiveSource)
+		v.ActiveSource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DiscoveredSources != nil {
+		serialize__listOfNdiSourceInfo(s, schemas.NdiSourceMetadataInfo_DiscoveredSources, v.DiscoveredSources)
+	}
+	if v.MediaInfo != nil {
+		s.WriteStruct(schemas.NdiSourceMetadataInfo_MediaInfo)
+		v.MediaInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Messages != nil {
+		serialize__listOfMessageDetail(s, schemas.NdiSourceMetadataInfo_Messages, v.Messages)
+	}
+}
+func (v *NdiSourceMetadataInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NdiSourceMetadataInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NdiSourceMetadataInfo_ActiveSource:
+			v.ActiveSource = &NdiSourceInfo{}
+			return v.ActiveSource.Deserialize(d)
+		case schemas.NdiSourceMetadataInfo_DiscoveredSources:
+			return deserialize__listOfNdiSourceInfo(d, schemas.NdiSourceMetadataInfo_DiscoveredSources, &v.DiscoveredSources)
+		case schemas.NdiSourceMetadataInfo_MediaInfo:
+			v.MediaInfo = &NdiMediaInfo{}
+			return v.MediaInfo.Deserialize(d)
+		case schemas.NdiSourceMetadataInfo_Messages:
+			return deserialize__listOfMessageDetail(d, schemas.NdiSourceMetadataInfo_Messages, &v.Messages)
+		}
+		return nil
+	})
+}
+
 //	The settings for the NDI® source. This includes the exact name of the upstream
 //
 // NDI sender that you want to connect to your source.
+//
+// When you update the NDI source, include only the members you want to change.
+// MediaConnect leaves the members that you don't specify unchanged.
 type NdiSourceSettings struct {
+
+	// The audio reference level of the NDI sender, in decibels relative to full scale
+	// (dBFS). Common values are -20 (NDI and SMPTE) and -18 (EBU). If you don't
+	// specify this field, MediaConnect uses -20 .
+	AudioReferenceLevel *int32
 
 	//  The exact name of an existing NDI sender that's registered with your discovery
 	// server. If included, the format of this name must be MACHINENAME (ProgramName) .
 	SourceName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *NdiSourceSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NdiSourceSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NdiSourceSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AudioReferenceLevel != nil {
+		s.WriteInt32(schemas.NdiSourceSettings_AudioReferenceLevel, *v.AudioReferenceLevel)
+	}
+	if v.SourceName != nil {
+		s.WriteString(schemas.NdiSourceSettings_SourceName, *v.SourceName)
+	}
+}
+func (v *NdiSourceSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NdiSourceSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NdiSourceSettings_AudioReferenceLevel:
+			v.AudioReferenceLevel = new(int32)
+			return d.ReadInt32(schemas.NdiSourceSettings_AudioReferenceLevel, v.AudioReferenceLevel)
+		case schemas.NdiSourceSettings_SourceName:
+			v.SourceName = new(string)
+			return d.ReadString(schemas.NdiSourceSettings_SourceName, v.SourceName)
+		}
+		return nil
+	})
 }
 
 //	A savings plan that reserves a certain amount of outbound bandwidth usage at a
@@ -2539,6 +8734,80 @@ type Offering struct {
 	ResourceSpecification *ResourceSpecification
 
 	noSmithyDocumentSerde
+}
+
+func (v *Offering) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Offering)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Offering) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CurrencyCode != nil {
+		s.WriteString(schemas.Offering_CurrencyCode, *v.CurrencyCode)
+	}
+	if v.Duration != nil {
+		s.WriteInt32(schemas.Offering_Duration, *v.Duration)
+	}
+	if v.DurationUnits != "" {
+		s.WriteString(schemas.Offering_DurationUnits, string(v.DurationUnits))
+	}
+	if v.OfferingArn != nil {
+		s.WriteString(schemas.Offering_OfferingArn, *v.OfferingArn)
+	}
+	if v.OfferingDescription != nil {
+		s.WriteString(schemas.Offering_OfferingDescription, *v.OfferingDescription)
+	}
+	if v.PricePerUnit != nil {
+		s.WriteString(schemas.Offering_PricePerUnit, *v.PricePerUnit)
+	}
+	if v.PriceUnits != "" {
+		s.WriteString(schemas.Offering_PriceUnits, string(v.PriceUnits))
+	}
+	if v.ResourceSpecification != nil {
+		s.WriteStruct(schemas.Offering_ResourceSpecification)
+		v.ResourceSpecification.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *Offering) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Offering, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Offering_CurrencyCode:
+			v.CurrencyCode = new(string)
+			return d.ReadString(schemas.Offering_CurrencyCode, v.CurrencyCode)
+		case schemas.Offering_Duration:
+			v.Duration = new(int32)
+			return d.ReadInt32(schemas.Offering_Duration, v.Duration)
+		case schemas.Offering_DurationUnits:
+			var ev string
+			if err := d.ReadString(schemas.Offering_DurationUnits, &ev); err != nil {
+				return err
+			}
+			v.DurationUnits = DurationUnits(ev)
+			return nil
+		case schemas.Offering_OfferingArn:
+			v.OfferingArn = new(string)
+			return d.ReadString(schemas.Offering_OfferingArn, v.OfferingArn)
+		case schemas.Offering_OfferingDescription:
+			v.OfferingDescription = new(string)
+			return d.ReadString(schemas.Offering_OfferingDescription, v.OfferingDescription)
+		case schemas.Offering_PricePerUnit:
+			v.PricePerUnit = new(string)
+			return d.ReadString(schemas.Offering_PricePerUnit, v.PricePerUnit)
+		case schemas.Offering_PriceUnits:
+			var ev string
+			if err := d.ReadString(schemas.Offering_PriceUnits, &ev); err != nil {
+				return err
+			}
+			v.PriceUnits = PriceUnits(ev)
+			return nil
+		case schemas.Offering_ResourceSpecification:
+			v.ResourceSpecification = &ResourceSpecification{}
+			return v.ResourceSpecification.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // The settings for an output.
@@ -2632,6 +8901,265 @@ type Output struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Output) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Output)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Output) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BridgeArn != nil {
+		s.WriteString(schemas.Output_BridgeArn, *v.BridgeArn)
+	}
+	if v.BridgePorts != nil {
+		serialize__listOfInteger(s, schemas.Output_BridgePorts, v.BridgePorts)
+	}
+	if v.ConnectedRouterInputArn != nil {
+		s.WriteString(schemas.Output_ConnectedRouterInputArn, *v.ConnectedRouterInputArn)
+	}
+	if v.DataTransferSubscriberFeePercent != nil {
+		s.WriteInt32(schemas.Output_DataTransferSubscriberFeePercent, *v.DataTransferSubscriberFeePercent)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.Output_Description, *v.Description)
+	}
+	if v.Destination != nil {
+		s.WriteString(schemas.Output_Destination, *v.Destination)
+	}
+	if v.Encryption != nil {
+		s.WriteStruct(schemas.Output_Encryption)
+		v.Encryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EntitlementArn != nil {
+		s.WriteString(schemas.Output_EntitlementArn, *v.EntitlementArn)
+	}
+	if v.ListenerAddress != nil {
+		s.WriteString(schemas.Output_ListenerAddress, *v.ListenerAddress)
+	}
+	if v.MediaLiveInputArn != nil {
+		s.WriteString(schemas.Output_MediaLiveInputArn, *v.MediaLiveInputArn)
+	}
+	if v.MediaStreamOutputConfigurations != nil {
+		serialize__listOfMediaStreamOutputConfiguration(s, schemas.Output_MediaStreamOutputConfigurations, v.MediaStreamOutputConfigurations)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.Output_Name, *v.Name)
+	}
+	if v.OutputArn != nil {
+		s.WriteString(schemas.Output_OutputArn, *v.OutputArn)
+	}
+	if v.OutputStatus != "" {
+		s.WriteString(schemas.Output_OutputStatus, string(v.OutputStatus))
+	}
+	if v.PeerIpAddress != nil {
+		s.WriteString(schemas.Output_PeerIpAddress, *v.PeerIpAddress)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.Output_Port, *v.Port)
+	}
+	if v.RouterIntegrationState != "" {
+		s.WriteString(schemas.Output_RouterIntegrationState, string(v.RouterIntegrationState))
+	}
+	if v.RouterIntegrationTransitEncryption != nil {
+		s.WriteStruct(schemas.Output_RouterIntegrationTransitEncryption)
+		v.RouterIntegrationTransitEncryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Transport != nil {
+		s.WriteStruct(schemas.Output_Transport)
+		v.Transport.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VpcInterfaceAttachment != nil {
+		s.WriteStruct(schemas.Output_VpcInterfaceAttachment)
+		v.VpcInterfaceAttachment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *Output) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Output, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Output_BridgeArn:
+			v.BridgeArn = new(string)
+			return d.ReadString(schemas.Output_BridgeArn, v.BridgeArn)
+		case schemas.Output_BridgePorts:
+			return deserialize__listOfInteger(d, schemas.Output_BridgePorts, &v.BridgePorts)
+		case schemas.Output_ConnectedRouterInputArn:
+			v.ConnectedRouterInputArn = new(string)
+			return d.ReadString(schemas.Output_ConnectedRouterInputArn, v.ConnectedRouterInputArn)
+		case schemas.Output_DataTransferSubscriberFeePercent:
+			v.DataTransferSubscriberFeePercent = new(int32)
+			return d.ReadInt32(schemas.Output_DataTransferSubscriberFeePercent, v.DataTransferSubscriberFeePercent)
+		case schemas.Output_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.Output_Description, v.Description)
+		case schemas.Output_Destination:
+			v.Destination = new(string)
+			return d.ReadString(schemas.Output_Destination, v.Destination)
+		case schemas.Output_Encryption:
+			v.Encryption = &Encryption{}
+			return v.Encryption.Deserialize(d)
+		case schemas.Output_EntitlementArn:
+			v.EntitlementArn = new(string)
+			return d.ReadString(schemas.Output_EntitlementArn, v.EntitlementArn)
+		case schemas.Output_ListenerAddress:
+			v.ListenerAddress = new(string)
+			return d.ReadString(schemas.Output_ListenerAddress, v.ListenerAddress)
+		case schemas.Output_MediaLiveInputArn:
+			v.MediaLiveInputArn = new(string)
+			return d.ReadString(schemas.Output_MediaLiveInputArn, v.MediaLiveInputArn)
+		case schemas.Output_MediaStreamOutputConfigurations:
+			return deserialize__listOfMediaStreamOutputConfiguration(d, schemas.Output_MediaStreamOutputConfigurations, &v.MediaStreamOutputConfigurations)
+		case schemas.Output_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Output_Name, v.Name)
+		case schemas.Output_OutputArn:
+			v.OutputArn = new(string)
+			return d.ReadString(schemas.Output_OutputArn, v.OutputArn)
+		case schemas.Output_OutputStatus:
+			var ev string
+			if err := d.ReadString(schemas.Output_OutputStatus, &ev); err != nil {
+				return err
+			}
+			v.OutputStatus = OutputStatus(ev)
+			return nil
+		case schemas.Output_PeerIpAddress:
+			v.PeerIpAddress = new(string)
+			return d.ReadString(schemas.Output_PeerIpAddress, v.PeerIpAddress)
+		case schemas.Output_Port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.Output_Port, v.Port)
+		case schemas.Output_RouterIntegrationState:
+			var ev string
+			if err := d.ReadString(schemas.Output_RouterIntegrationState, &ev); err != nil {
+				return err
+			}
+			v.RouterIntegrationState = State(ev)
+			return nil
+		case schemas.Output_RouterIntegrationTransitEncryption:
+			v.RouterIntegrationTransitEncryption = &FlowTransitEncryption{}
+			return v.RouterIntegrationTransitEncryption.Deserialize(d)
+		case schemas.Output_Transport:
+			v.Transport = &Transport{}
+			return v.Transport.Deserialize(d)
+		case schemas.Output_VpcInterfaceAttachment:
+			v.VpcInterfaceAttachment = &VpcInterfaceAttachment{}
+			return v.VpcInterfaceAttachment.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The cross-account sharing details for an endpoint that this account owns and
+// shares with other accounts.
+type OwnedResourceShareDetails struct {
+
+	// The sharing state of the endpoint. Valid values include the following:
+	//
+	//   - SHARED – The endpoint is shared with one or more accounts.
+	//
+	//   - UNSHARED – The endpoint is not shared with other accounts.
+	//
+	// This member is required.
+	ShareState ResourceShareState
+
+	noSmithyDocumentSerde
+}
+
+func (v *OwnedResourceShareDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OwnedResourceShareDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OwnedResourceShareDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ShareState != "" {
+		s.WriteString(schemas.OwnedResourceShareDetails_ShareState, string(v.ShareState))
+	}
+}
+func (v *OwnedResourceShareDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OwnedResourceShareDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OwnedResourceShareDetails_ShareState:
+			var ev string
+			if err := d.ReadString(schemas.OwnedResourceShareDetails_ShareState, &ev); err != nil {
+				return err
+			}
+			v.ShareState = ResourceShareState(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The configuration that passes through the value from the source. This type does
+// not require any additional settings.
+type Passthrough struct {
+	noSmithyDocumentSerde
+}
+
+func (v *Passthrough) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Passthrough)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Passthrough) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *Passthrough) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Passthrough, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// A rule that selects elementary streams and specifies the action to apply to
+// them.
+type PidMapRule struct {
+
+	// The action to apply to the elementary streams that match this rule.
+	//
+	// This member is required.
+	Action *string
+
+	// An expression that selects the elementary streams that this rule applies to.
+	//
+	// This member is required.
+	MatchExpression *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PidMapRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PidMapRule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PidMapRule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != nil {
+		s.WriteString(schemas.PidMapRule_Action, *v.Action)
+	}
+	if v.MatchExpression != nil {
+		s.WriteString(schemas.PidMapRule_MatchExpression, *v.MatchExpression)
+	}
+}
+func (v *PidMapRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PidMapRule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PidMapRule_Action:
+			v.Action = new(string)
+			return d.ReadString(schemas.PidMapRule_Action, v.Action)
+		case schemas.PidMapRule_MatchExpression:
+			v.MatchExpression = new(string)
+			return d.ReadString(schemas.PidMapRule_MatchExpression, v.MatchExpression)
+		}
+		return nil
+	})
+}
+
 // Configuration for preferred day and time maintenance settings.
 type PreferredDayTimeMaintenanceConfiguration struct {
 
@@ -2648,6 +9176,240 @@ type PreferredDayTimeMaintenanceConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PreferredDayTimeMaintenanceConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PreferredDayTimeMaintenanceConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PreferredDayTimeMaintenanceConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Day != "" {
+		s.WriteString(schemas.PreferredDayTimeMaintenanceConfiguration_Day, string(v.Day))
+	}
+	if v.Time != nil {
+		s.WriteString(schemas.PreferredDayTimeMaintenanceConfiguration_Time, *v.Time)
+	}
+}
+func (v *PreferredDayTimeMaintenanceConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PreferredDayTimeMaintenanceConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PreferredDayTimeMaintenanceConfiguration_Day:
+			var ev string
+			if err := d.ReadString(schemas.PreferredDayTimeMaintenanceConfiguration_Day, &ev); err != nil {
+				return err
+			}
+			v.Day = Day(ev)
+			return nil
+		case schemas.PreferredDayTimeMaintenanceConfiguration_Time:
+			v.Time = new(string)
+			return d.ReadString(schemas.PreferredDayTimeMaintenanceConfiguration_Time, v.Time)
+		}
+		return nil
+	})
+}
+
+// The configuration settings for the Program Clock Reference (PCR) Packet ID
+// (PID).
+//
+// The following types satisfy this interface:
+//
+//	ProgramClockReferencePidConfigurationMemberPassthrough
+//	ProgramClockReferencePidConfigurationMemberSet
+type ProgramClockReferencePidConfiguration interface {
+	isProgramClockReferencePidConfiguration()
+}
+
+// The PCR PID configuration that passes through the PCR PID from the source.
+type ProgramClockReferencePidConfigurationMemberPassthrough struct {
+	Value Passthrough
+
+	noSmithyDocumentSerde
+}
+
+func (*ProgramClockReferencePidConfigurationMemberPassthrough) isProgramClockReferencePidConfiguration() {
+}
+func (v *ProgramClockReferencePidConfigurationMemberPassthrough) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProgramClockReferencePidConfiguration_Passthrough)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ProgramClockReferencePidConfigurationMemberPassthrough) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The PCR PID to use for the router output. MediaConnect applies this value only
+// when the PCR is carried on its own PID. If the PCR is carried on an elementary
+// stream, this value has no effect. If you also set the PMT PID, the two values
+// must be different.
+type ProgramClockReferencePidConfigurationMemberSet struct {
+	Value int32
+
+	noSmithyDocumentSerde
+}
+
+func (*ProgramClockReferencePidConfigurationMemberSet) isProgramClockReferencePidConfiguration() {}
+func (v *ProgramClockReferencePidConfigurationMemberSet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteInt32(schemas.ProgramClockReferencePidConfiguration_Set, v.Value)
+}
+func (v *ProgramClockReferencePidConfigurationMemberSet) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadInt32(schemas.ProgramClockReferencePidConfiguration_Set, &v.Value)
+}
+
+// The configuration settings for the Program Map Table (PMT) Packet ID (PID).
+//
+// The following types satisfy this interface:
+//
+//	ProgramMapTablePidConfigurationMemberPassthrough
+//	ProgramMapTablePidConfigurationMemberSet
+type ProgramMapTablePidConfiguration interface {
+	isProgramMapTablePidConfiguration()
+}
+
+// The PMT PID configuration that passes through the PMT PID from the source.
+type ProgramMapTablePidConfigurationMemberPassthrough struct {
+	Value Passthrough
+
+	noSmithyDocumentSerde
+}
+
+func (*ProgramMapTablePidConfigurationMemberPassthrough) isProgramMapTablePidConfiguration() {}
+func (v *ProgramMapTablePidConfigurationMemberPassthrough) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProgramMapTablePidConfiguration_Passthrough)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ProgramMapTablePidConfigurationMemberPassthrough) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The PMT PID to use for the router output. If you also set the PCR PID, the two
+// values must be different.
+type ProgramMapTablePidConfigurationMemberSet struct {
+	Value int32
+
+	noSmithyDocumentSerde
+}
+
+func (*ProgramMapTablePidConfigurationMemberSet) isProgramMapTablePidConfiguration() {}
+func (v *ProgramMapTablePidConfigurationMemberSet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteInt32(schemas.ProgramMapTablePidConfiguration_Set, v.Value)
+}
+func (v *ProgramMapTablePidConfigurationMemberSet) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadInt32(schemas.ProgramMapTablePidConfiguration_Set, &v.Value)
+}
+
+// The configuration settings for the program number.
+//
+// The following types satisfy this interface:
+//
+//	ProgramNumberConfigurationMemberPassthrough
+//	ProgramNumberConfigurationMemberSet
+type ProgramNumberConfiguration interface {
+	isProgramNumberConfiguration()
+}
+
+// The program number configuration that passes through the program number from
+// the source.
+type ProgramNumberConfigurationMemberPassthrough struct {
+	Value Passthrough
+
+	noSmithyDocumentSerde
+}
+
+func (*ProgramNumberConfigurationMemberPassthrough) isProgramNumberConfiguration() {}
+func (v *ProgramNumberConfigurationMemberPassthrough) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProgramNumberConfiguration_Passthrough)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ProgramNumberConfigurationMemberPassthrough) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The program number to use for the router output.
+type ProgramNumberConfigurationMemberSet struct {
+	Value int32
+
+	noSmithyDocumentSerde
+}
+
+func (*ProgramNumberConfigurationMemberSet) isProgramNumberConfiguration() {}
+func (v *ProgramNumberConfigurationMemberSet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteInt32(schemas.ProgramNumberConfiguration_Set, v.Value)
+}
+func (v *ProgramNumberConfigurationMemberSet) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadInt32(schemas.ProgramNumberConfiguration_Set, &v.Value)
+}
+
+// The networking configuration for a publicly accessible destination endpoint,
+// including the CIDR blocks that are allowed to connect.
+type PublicDestinationEndpointNetworkingConfiguration struct {
+
+	// The rules that specify which CIDR blocks can connect to the destination
+	// endpoint. You can specify up to 10 rules.
+	//
+	// This member is required.
+	DestinationAllowRules []PublicDestinationEndpointNetworkingConfigurationAllowRule
+
+	noSmithyDocumentSerde
+}
+
+func (v *PublicDestinationEndpointNetworkingConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PublicDestinationEndpointNetworkingConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublicDestinationEndpointNetworkingConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationAllowRules != nil {
+		serializePublicDestinationEndpointNetworkingConfigurationAllowRuleList(s, schemas.PublicDestinationEndpointNetworkingConfiguration_DestinationAllowRules, v.DestinationAllowRules)
+	}
+}
+func (v *PublicDestinationEndpointNetworkingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PublicDestinationEndpointNetworkingConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PublicDestinationEndpointNetworkingConfiguration_DestinationAllowRules:
+			return deserializePublicDestinationEndpointNetworkingConfigurationAllowRuleList(d, schemas.PublicDestinationEndpointNetworkingConfiguration_DestinationAllowRules, &v.DestinationAllowRules)
+		}
+		return nil
+	})
+}
+
+// A rule that allows a specific CIDR block to connect to the public destination
+// endpoint.
+type PublicDestinationEndpointNetworkingConfigurationAllowRule struct {
+
+	// The CIDR block that is allowed to connect to the destination endpoint, in CIDR
+	// notation.
+	//
+	// This member is required.
+	Cidr *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PublicDestinationEndpointNetworkingConfigurationAllowRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PublicDestinationEndpointNetworkingConfigurationAllowRule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublicDestinationEndpointNetworkingConfigurationAllowRule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Cidr != nil {
+		s.WriteString(schemas.PublicDestinationEndpointNetworkingConfigurationAllowRule_Cidr, *v.Cidr)
+	}
+}
+func (v *PublicDestinationEndpointNetworkingConfigurationAllowRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PublicDestinationEndpointNetworkingConfigurationAllowRule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PublicDestinationEndpointNetworkingConfigurationAllowRule_Cidr:
+			v.Cidr = new(string)
+			return d.ReadString(schemas.PublicDestinationEndpointNetworkingConfigurationAllowRule_Cidr, v.Cidr)
+		}
+		return nil
+	})
+}
+
 // The configuration settings for a public router network interface, including the
 // list of allowed CIDR blocks.
 type PublicRouterNetworkInterfaceConfiguration struct {
@@ -2660,6 +9422,27 @@ type PublicRouterNetworkInterfaceConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PublicRouterNetworkInterfaceConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PublicRouterNetworkInterfaceConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublicRouterNetworkInterfaceConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllowRules != nil {
+		serializeNetworkInterfaceRuleList(s, schemas.PublicRouterNetworkInterfaceConfiguration_AllowRules, v.AllowRules)
+	}
+}
+func (v *PublicRouterNetworkInterfaceConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PublicRouterNetworkInterfaceConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PublicRouterNetworkInterfaceConfiguration_AllowRules:
+			return deserializeNetworkInterfaceRuleList(d, schemas.PublicRouterNetworkInterfaceConfiguration_AllowRules, &v.AllowRules)
+		}
+		return nil
+	})
+}
+
 // A rule that allows a specific CIDR block to access the public router network
 // interface.
 type PublicRouterNetworkInterfaceRule struct {
@@ -2670,6 +9453,120 @@ type PublicRouterNetworkInterfaceRule struct {
 	Cidr *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *PublicRouterNetworkInterfaceRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PublicRouterNetworkInterfaceRule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublicRouterNetworkInterfaceRule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Cidr != nil {
+		s.WriteString(schemas.PublicRouterNetworkInterfaceRule_Cidr, *v.Cidr)
+	}
+}
+func (v *PublicRouterNetworkInterfaceRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PublicRouterNetworkInterfaceRule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PublicRouterNetworkInterfaceRule_Cidr:
+			v.Cidr = new(string)
+			return d.ReadString(schemas.PublicRouterNetworkInterfaceRule_Cidr, v.Cidr)
+		}
+		return nil
+	})
+}
+
+// The networking configuration for a publicly accessible source endpoint,
+// including the CIDR blocks that are allowed to connect.
+type PublicSourceEndpointNetworkingConfiguration struct {
+
+	// The rules that specify which CIDR blocks can connect to the source endpoint.
+	// You can specify up to 10 rules.
+	//
+	// This member is required.
+	SourceAllowRules []PublicSourceEndpointNetworkingConfigurationAllowRule
+
+	noSmithyDocumentSerde
+}
+
+func (v *PublicSourceEndpointNetworkingConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PublicSourceEndpointNetworkingConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublicSourceEndpointNetworkingConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SourceAllowRules != nil {
+		serializePublicSourceEndpointNetworkingConfigurationAllowRuleList(s, schemas.PublicSourceEndpointNetworkingConfiguration_SourceAllowRules, v.SourceAllowRules)
+	}
+}
+func (v *PublicSourceEndpointNetworkingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PublicSourceEndpointNetworkingConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PublicSourceEndpointNetworkingConfiguration_SourceAllowRules:
+			return deserializePublicSourceEndpointNetworkingConfigurationAllowRuleList(d, schemas.PublicSourceEndpointNetworkingConfiguration_SourceAllowRules, &v.SourceAllowRules)
+		}
+		return nil
+	})
+}
+
+// A rule that allows a specific CIDR block to connect to the public source
+// endpoint.
+type PublicSourceEndpointNetworkingConfigurationAllowRule struct {
+
+	// The CIDR block that is allowed to connect to the source endpoint, in CIDR
+	// notation.
+	//
+	// This member is required.
+	Cidr *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PublicSourceEndpointNetworkingConfigurationAllowRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PublicSourceEndpointNetworkingConfigurationAllowRule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublicSourceEndpointNetworkingConfigurationAllowRule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Cidr != nil {
+		s.WriteString(schemas.PublicSourceEndpointNetworkingConfigurationAllowRule_Cidr, *v.Cidr)
+	}
+}
+func (v *PublicSourceEndpointNetworkingConfigurationAllowRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PublicSourceEndpointNetworkingConfigurationAllowRule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PublicSourceEndpointNetworkingConfigurationAllowRule_Cidr:
+			v.Cidr = new(string)
+			return d.ReadString(schemas.PublicSourceEndpointNetworkingConfigurationAllowRule_Cidr, v.Cidr)
+		}
+		return nil
+	})
+}
+
+// The TLS encryption configuration for destinations that present a certificate
+// from a publicly trusted certificate authority. This type does not require any
+// additional settings.
+type PublicTlsEncryptionConfiguration struct {
+	noSmithyDocumentSerde
+}
+
+func (v *PublicTlsEncryptionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PublicTlsEncryptionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublicTlsEncryptionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *PublicTlsEncryptionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PublicTlsEncryptionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
 }
 
 //	A pricing agreement for a discounted rate for a specific outbound bandwidth
@@ -2760,6 +9657,164 @@ type Reservation struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Reservation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Reservation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Reservation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CurrencyCode != nil {
+		s.WriteString(schemas.Reservation_CurrencyCode, *v.CurrencyCode)
+	}
+	if v.Duration != nil {
+		s.WriteInt32(schemas.Reservation_Duration, *v.Duration)
+	}
+	if v.DurationUnits != "" {
+		s.WriteString(schemas.Reservation_DurationUnits, string(v.DurationUnits))
+	}
+	if v.End != nil {
+		s.WriteString(schemas.Reservation_End, *v.End)
+	}
+	if v.OfferingArn != nil {
+		s.WriteString(schemas.Reservation_OfferingArn, *v.OfferingArn)
+	}
+	if v.OfferingDescription != nil {
+		s.WriteString(schemas.Reservation_OfferingDescription, *v.OfferingDescription)
+	}
+	if v.PricePerUnit != nil {
+		s.WriteString(schemas.Reservation_PricePerUnit, *v.PricePerUnit)
+	}
+	if v.PriceUnits != "" {
+		s.WriteString(schemas.Reservation_PriceUnits, string(v.PriceUnits))
+	}
+	if v.ReservationArn != nil {
+		s.WriteString(schemas.Reservation_ReservationArn, *v.ReservationArn)
+	}
+	if v.ReservationName != nil {
+		s.WriteString(schemas.Reservation_ReservationName, *v.ReservationName)
+	}
+	if v.ReservationState != "" {
+		s.WriteString(schemas.Reservation_ReservationState, string(v.ReservationState))
+	}
+	if v.ResourceSpecification != nil {
+		s.WriteStruct(schemas.Reservation_ResourceSpecification)
+		v.ResourceSpecification.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Start != nil {
+		s.WriteString(schemas.Reservation_Start, *v.Start)
+	}
+}
+func (v *Reservation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Reservation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Reservation_CurrencyCode:
+			v.CurrencyCode = new(string)
+			return d.ReadString(schemas.Reservation_CurrencyCode, v.CurrencyCode)
+		case schemas.Reservation_Duration:
+			v.Duration = new(int32)
+			return d.ReadInt32(schemas.Reservation_Duration, v.Duration)
+		case schemas.Reservation_DurationUnits:
+			var ev string
+			if err := d.ReadString(schemas.Reservation_DurationUnits, &ev); err != nil {
+				return err
+			}
+			v.DurationUnits = DurationUnits(ev)
+			return nil
+		case schemas.Reservation_End:
+			v.End = new(string)
+			return d.ReadString(schemas.Reservation_End, v.End)
+		case schemas.Reservation_OfferingArn:
+			v.OfferingArn = new(string)
+			return d.ReadString(schemas.Reservation_OfferingArn, v.OfferingArn)
+		case schemas.Reservation_OfferingDescription:
+			v.OfferingDescription = new(string)
+			return d.ReadString(schemas.Reservation_OfferingDescription, v.OfferingDescription)
+		case schemas.Reservation_PricePerUnit:
+			v.PricePerUnit = new(string)
+			return d.ReadString(schemas.Reservation_PricePerUnit, v.PricePerUnit)
+		case schemas.Reservation_PriceUnits:
+			var ev string
+			if err := d.ReadString(schemas.Reservation_PriceUnits, &ev); err != nil {
+				return err
+			}
+			v.PriceUnits = PriceUnits(ev)
+			return nil
+		case schemas.Reservation_ReservationArn:
+			v.ReservationArn = new(string)
+			return d.ReadString(schemas.Reservation_ReservationArn, v.ReservationArn)
+		case schemas.Reservation_ReservationName:
+			v.ReservationName = new(string)
+			return d.ReadString(schemas.Reservation_ReservationName, v.ReservationName)
+		case schemas.Reservation_ReservationState:
+			var ev string
+			if err := d.ReadString(schemas.Reservation_ReservationState, &ev); err != nil {
+				return err
+			}
+			v.ReservationState = ReservationState(ev)
+			return nil
+		case schemas.Reservation_ResourceSpecification:
+			v.ResourceSpecification = &ResourceSpecification{}
+			return v.ResourceSpecification.Deserialize(d)
+		case schemas.Reservation_Start:
+			v.Start = new(string)
+			return d.ReadString(schemas.Reservation_Start, v.Start)
+		}
+		return nil
+	})
+}
+
+// The cross-account sharing details for an endpoint. Endpoints are shared through
+// Resource Access Manager (RAM). This is a union type, so exactly one of its
+// members is set: owned when this account owns the endpoint and shares it with
+// other accounts, or consumed when this account consumes an endpoint that another
+// account shares. To change how an endpoint is shared, use RAM.
+//
+// The following types satisfy this interface:
+//
+//	ResourceShareDetailsMemberConsumed
+//	ResourceShareDetailsMemberOwned
+type ResourceShareDetails interface {
+	isResourceShareDetails()
+}
+
+// The sharing details for an endpoint that another account shares with this
+// account through RAM.
+type ResourceShareDetailsMemberConsumed struct {
+	Value ConsumedResourceShareDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*ResourceShareDetailsMemberConsumed) isResourceShareDetails() {}
+func (v *ResourceShareDetailsMemberConsumed) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceShareDetails_Consumed)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ResourceShareDetailsMemberConsumed) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The sharing details for an endpoint that this account owns and shares with
+// other accounts through RAM.
+type ResourceShareDetailsMemberOwned struct {
+	Value OwnedResourceShareDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*ResourceShareDetailsMemberOwned) isResourceShareDetails() {}
+func (v *ResourceShareDetailsMemberOwned) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceShareDetails_Owned)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ResourceShareDetailsMemberOwned) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // A definition of what is being billed for, including the type and amount.
 type ResourceSpecification struct {
 
@@ -2772,6 +9827,38 @@ type ResourceSpecification struct {
 	ReservedBitrate *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResourceSpecification) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceSpecification)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResourceSpecification) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReservedBitrate != nil {
+		s.WriteInt32(schemas.ResourceSpecification_ReservedBitrate, *v.ReservedBitrate)
+	}
+	if v.ResourceType != "" {
+		s.WriteString(schemas.ResourceSpecification_ResourceType, string(v.ResourceType))
+	}
+}
+func (v *ResourceSpecification) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResourceSpecification, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResourceSpecification_ReservedBitrate:
+			v.ReservedBitrate = new(int32)
+			return d.ReadInt32(schemas.ResourceSpecification_ReservedBitrate, v.ReservedBitrate)
+		case schemas.ResourceSpecification_ResourceType:
+			var ev string
+			if err := d.ReadString(schemas.ResourceSpecification_ResourceType, &ev); err != nil {
+				return err
+			}
+			v.ResourceType = ResourceType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // The configuration settings for a router input using the RIST (Reliable Internet
@@ -2790,6 +9877,34 @@ type RistRouterInputConfiguration struct {
 	RecoveryLatencyMilliseconds *int64
 
 	noSmithyDocumentSerde
+}
+
+func (v *RistRouterInputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RistRouterInputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RistRouterInputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Port != nil {
+		s.WriteInt32(schemas.RistRouterInputConfiguration_Port, *v.Port)
+	}
+	if v.RecoveryLatencyMilliseconds != nil {
+		s.WriteInt64(schemas.RistRouterInputConfiguration_RecoveryLatencyMilliseconds, *v.RecoveryLatencyMilliseconds)
+	}
+}
+func (v *RistRouterInputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RistRouterInputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RistRouterInputConfiguration_Port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.RistRouterInputConfiguration_Port, v.Port)
+		case schemas.RistRouterInputConfiguration_RecoveryLatencyMilliseconds:
+			v.RecoveryLatencyMilliseconds = new(int64)
+			return d.ReadInt64(schemas.RistRouterInputConfiguration_RecoveryLatencyMilliseconds, v.RecoveryLatencyMilliseconds)
+		}
+		return nil
+	})
 }
 
 // The configuration settings for a router output using the RIST (Reliable
@@ -2811,6 +9926,156 @@ type RistRouterOutputConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RistRouterOutputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RistRouterOutputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RistRouterOutputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationAddress != nil {
+		s.WriteString(schemas.RistRouterOutputConfiguration_DestinationAddress, *v.DestinationAddress)
+	}
+	if v.DestinationPort != nil {
+		s.WriteInt32(schemas.RistRouterOutputConfiguration_DestinationPort, *v.DestinationPort)
+	}
+}
+func (v *RistRouterOutputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RistRouterOutputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RistRouterOutputConfiguration_DestinationAddress:
+			v.DestinationAddress = new(string)
+			return d.ReadString(schemas.RistRouterOutputConfiguration_DestinationAddress, v.DestinationAddress)
+		case schemas.RistRouterOutputConfiguration_DestinationPort:
+			v.DestinationPort = new(int32)
+			return d.ReadInt32(schemas.RistRouterOutputConfiguration_DestinationPort, v.DestinationPort)
+		}
+		return nil
+	})
+}
+
+// The configuration settings for a destination endpoint that uses the RIST
+// protocol.
+type RistStandardDestinationEndpointConfiguration struct {
+
+	// The IP address on which the destination endpoint receives content.
+	//
+	// This member is required.
+	DestinationAddress *string
+
+	// The port on which the destination endpoint receives content. The valid range is
+	// 1024 to 65531.
+	//
+	// This member is required.
+	DestinationIngestPort *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *RistStandardDestinationEndpointConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RistStandardDestinationEndpointConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RistStandardDestinationEndpointConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationAddress != nil {
+		s.WriteString(schemas.RistStandardDestinationEndpointConfiguration_DestinationAddress, *v.DestinationAddress)
+	}
+	if v.DestinationIngestPort != nil {
+		s.WriteInt32(schemas.RistStandardDestinationEndpointConfiguration_DestinationIngestPort, *v.DestinationIngestPort)
+	}
+}
+func (v *RistStandardDestinationEndpointConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RistStandardDestinationEndpointConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RistStandardDestinationEndpointConfiguration_DestinationAddress:
+			v.DestinationAddress = new(string)
+			return d.ReadString(schemas.RistStandardDestinationEndpointConfiguration_DestinationAddress, v.DestinationAddress)
+		case schemas.RistStandardDestinationEndpointConfiguration_DestinationIngestPort:
+			v.DestinationIngestPort = new(int32)
+			return d.ReadInt32(schemas.RistStandardDestinationEndpointConfiguration_DestinationIngestPort, v.DestinationIngestPort)
+		}
+		return nil
+	})
+}
+
+// The configuration settings for a source endpoint that uses the RIST protocol.
+type RistStandardSourceEndpointConfiguration struct {
+
+	// The port on the destination that receives the content. The valid range is 3000
+	// to 30000.
+	//
+	// This member is required.
+	DestinationIngestPort *int32
+
+	// The amount of time, in milliseconds, that the source endpoint allows for
+	// recovering lost packets. The valid range is 10 to 10000.
+	//
+	// This member is required.
+	RecoveryLatencyMilliseconds *int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *RistStandardSourceEndpointConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RistStandardSourceEndpointConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RistStandardSourceEndpointConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationIngestPort != nil {
+		s.WriteInt32(schemas.RistStandardSourceEndpointConfiguration_DestinationIngestPort, *v.DestinationIngestPort)
+	}
+	if v.RecoveryLatencyMilliseconds != nil {
+		s.WriteInt64(schemas.RistStandardSourceEndpointConfiguration_RecoveryLatencyMilliseconds, *v.RecoveryLatencyMilliseconds)
+	}
+}
+func (v *RistStandardSourceEndpointConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RistStandardSourceEndpointConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RistStandardSourceEndpointConfiguration_DestinationIngestPort:
+			v.DestinationIngestPort = new(int32)
+			return d.ReadInt32(schemas.RistStandardSourceEndpointConfiguration_DestinationIngestPort, v.DestinationIngestPort)
+		case schemas.RistStandardSourceEndpointConfiguration_RecoveryLatencyMilliseconds:
+			v.RecoveryLatencyMilliseconds = new(int64)
+			return d.ReadInt64(schemas.RistStandardSourceEndpointConfiguration_RecoveryLatencyMilliseconds, v.RecoveryLatencyMilliseconds)
+		}
+		return nil
+	})
+}
+
+// The content quality analysis configuration for the router input.
+//
+// The content quality analysis feature only monitors the first video stream and
+// the first audio stream it encounters within the router input source.
+//
+// The following types satisfy this interface:
+//
+//	RouterContentQualityAnalysisConfigurationMemberContentLevel
+type RouterContentQualityAnalysisConfiguration interface {
+	isRouterContentQualityAnalysisConfiguration()
+}
+
+// The content quality analysis configuration.
+type RouterContentQualityAnalysisConfigurationMemberContentLevel struct {
+	Value ContentQualityAnalysisFeatureConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*RouterContentQualityAnalysisConfigurationMemberContentLevel) isRouterContentQualityAnalysisConfiguration() {
+}
+func (v *RouterContentQualityAnalysisConfigurationMemberContentLevel) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterContentQualityAnalysisConfiguration_ContentLevel)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterContentQualityAnalysisConfigurationMemberContentLevel) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // A router input in AWS Elemental MediaConnect. A router input is a source of
 // media content that can be routed to one or more router outputs.
 type RouterInput struct {
@@ -2829,6 +10094,16 @@ type RouterInput struct {
 	//
 	// This member is required.
 	Configuration RouterInputConfiguration
+
+	// The content quality analysis configuration for the router input.
+	//
+	// This member is required.
+	ContentQualityAnalysisConfiguration RouterContentQualityAnalysisConfiguration
+
+	// The type of content quality analysis applied to the router input.
+	//
+	// This member is required.
+	ContentQualityAnalysisType RouterContentQualityAnalysisType
 
 	// The timestamp when the router input was created.
 	//
@@ -2900,7 +10175,21 @@ type RouterInput struct {
 	// This member is required.
 	Tags map[string]string
 
-	// The tier level of the router input.
+	// The tier level for the router input. The tier sets the maximum bitrate, in
+	// Mbps, for the router input. Valid values include the following:
+	//
+	//   - INPUT_20 – 20 Mbps
+	//
+	//   - INPUT_50 – 50 Mbps
+	//
+	//   - INPUT_100 – 100 Mbps
+	//
+	//   - INPUT_250 – 250 Mbps
+	//
+	//   - INPUT_500 – 500 Mbps
+	//
+	// The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG
+	// XS) workflows.
 	//
 	// This member is required.
 	Tier RouterInputTier
@@ -2914,6 +10203,10 @@ type RouterInput struct {
 	//
 	// This member is required.
 	UpdatedAt *time.Time
+
+	// The Amazon Resource Names (ARNs) of one or more destination endpoints that are
+	// associated with this router input.
+	AssociatedDestinationEndpointArns []string
 
 	// The IP address of the router input.
 	IpAddress *string
@@ -2930,10 +10223,211 @@ type RouterInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RouterInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouterInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.RouterInput_Arn, *v.Arn)
+	}
+	if v.AssociatedDestinationEndpointArns != nil {
+		serializeDestinationEndpointArnList(s, schemas.RouterInput_AssociatedDestinationEndpointArns, v.AssociatedDestinationEndpointArns)
+	}
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.RouterInput_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.Configuration != nil {
+		serializeRouterInputConfiguration(s, schemas.RouterInput_Configuration, v.Configuration)
+	}
+	if v.ContentQualityAnalysisConfiguration != nil {
+		serializeRouterContentQualityAnalysisConfiguration(s, schemas.RouterInput_ContentQualityAnalysisConfiguration, v.ContentQualityAnalysisConfiguration)
+	}
+	if v.ContentQualityAnalysisType != "" {
+		s.WriteString(schemas.RouterInput_ContentQualityAnalysisType, string(v.ContentQualityAnalysisType))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.RouterInput_CreatedAt, *v.CreatedAt)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.RouterInput_Id, *v.Id)
+	}
+	if v.InputType != "" {
+		s.WriteString(schemas.RouterInput_InputType, string(v.InputType))
+	}
+	if v.IpAddress != nil {
+		s.WriteString(schemas.RouterInput_IpAddress, *v.IpAddress)
+	}
+	if v.MaintenanceConfiguration != nil {
+		serializeMaintenanceConfiguration(s, schemas.RouterInput_MaintenanceConfiguration, v.MaintenanceConfiguration)
+	}
+	if v.MaintenanceSchedule != nil {
+		serializeMaintenanceSchedule(s, schemas.RouterInput_MaintenanceSchedule, v.MaintenanceSchedule)
+	}
+	if v.MaintenanceScheduleType != "" {
+		s.WriteString(schemas.RouterInput_MaintenanceScheduleType, string(v.MaintenanceScheduleType))
+	}
+	if v.MaintenanceType != "" {
+		s.WriteString(schemas.RouterInput_MaintenanceType, string(v.MaintenanceType))
+	}
+	if v.MaximumBitrate != nil {
+		s.WriteInt64(schemas.RouterInput_MaximumBitrate, *v.MaximumBitrate)
+	}
+	if v.MaximumRoutedOutputs != nil {
+		s.WriteInt32(schemas.RouterInput_MaximumRoutedOutputs, *v.MaximumRoutedOutputs)
+	}
+	if v.Messages != nil {
+		serializeRouterInputMessages(s, schemas.RouterInput_Messages, v.Messages)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RouterInput_Name, *v.Name)
+	}
+	if v.RegionName != nil {
+		s.WriteString(schemas.RouterInput_RegionName, *v.RegionName)
+	}
+	if v.RoutedOutputs != nil {
+		s.WriteInt32(schemas.RouterInput_RoutedOutputs, *v.RoutedOutputs)
+	}
+	if v.RoutingScope != "" {
+		s.WriteString(schemas.RouterInput_RoutingScope, string(v.RoutingScope))
+	}
+	if v.State != "" {
+		s.WriteString(schemas.RouterInput_State, string(v.State))
+	}
+	if v.StreamDetails != nil {
+		serializeRouterInputStreamDetails(s, schemas.RouterInput_StreamDetails, v.StreamDetails)
+	}
+	if v.Tags != nil {
+		serialize__mapOfString(s, schemas.RouterInput_Tags, v.Tags)
+	}
+	if v.Tier != "" {
+		s.WriteString(schemas.RouterInput_Tier, string(v.Tier))
+	}
+	if v.TransitEncryption != nil {
+		s.WriteStruct(schemas.RouterInput_TransitEncryption)
+		v.TransitEncryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.RouterInput_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *RouterInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouterInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouterInput_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.RouterInput_Arn, v.Arn)
+		case schemas.RouterInput_AssociatedDestinationEndpointArns:
+			return deserializeDestinationEndpointArnList(d, schemas.RouterInput_AssociatedDestinationEndpointArns, &v.AssociatedDestinationEndpointArns)
+		case schemas.RouterInput_AvailabilityZone:
+			v.AvailabilityZone = new(string)
+			return d.ReadString(schemas.RouterInput_AvailabilityZone, v.AvailabilityZone)
+		case schemas.RouterInput_Configuration:
+			return deserializeRouterInputConfiguration(d, schemas.RouterInput_Configuration, &v.Configuration)
+		case schemas.RouterInput_ContentQualityAnalysisConfiguration:
+			return deserializeRouterContentQualityAnalysisConfiguration(d, schemas.RouterInput_ContentQualityAnalysisConfiguration, &v.ContentQualityAnalysisConfiguration)
+		case schemas.RouterInput_ContentQualityAnalysisType:
+			var ev string
+			if err := d.ReadString(schemas.RouterInput_ContentQualityAnalysisType, &ev); err != nil {
+				return err
+			}
+			v.ContentQualityAnalysisType = RouterContentQualityAnalysisType(ev)
+			return nil
+		case schemas.RouterInput_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.RouterInput_CreatedAt, v.CreatedAt)
+		case schemas.RouterInput_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.RouterInput_Id, v.Id)
+		case schemas.RouterInput_InputType:
+			var ev string
+			if err := d.ReadString(schemas.RouterInput_InputType, &ev); err != nil {
+				return err
+			}
+			v.InputType = RouterInputType(ev)
+			return nil
+		case schemas.RouterInput_IpAddress:
+			v.IpAddress = new(string)
+			return d.ReadString(schemas.RouterInput_IpAddress, v.IpAddress)
+		case schemas.RouterInput_MaintenanceConfiguration:
+			return deserializeMaintenanceConfiguration(d, schemas.RouterInput_MaintenanceConfiguration, &v.MaintenanceConfiguration)
+		case schemas.RouterInput_MaintenanceSchedule:
+			return deserializeMaintenanceSchedule(d, schemas.RouterInput_MaintenanceSchedule, &v.MaintenanceSchedule)
+		case schemas.RouterInput_MaintenanceScheduleType:
+			var ev string
+			if err := d.ReadString(schemas.RouterInput_MaintenanceScheduleType, &ev); err != nil {
+				return err
+			}
+			v.MaintenanceScheduleType = MaintenanceScheduleType(ev)
+			return nil
+		case schemas.RouterInput_MaintenanceType:
+			var ev string
+			if err := d.ReadString(schemas.RouterInput_MaintenanceType, &ev); err != nil {
+				return err
+			}
+			v.MaintenanceType = MaintenanceType(ev)
+			return nil
+		case schemas.RouterInput_MaximumBitrate:
+			v.MaximumBitrate = new(int64)
+			return d.ReadInt64(schemas.RouterInput_MaximumBitrate, v.MaximumBitrate)
+		case schemas.RouterInput_MaximumRoutedOutputs:
+			v.MaximumRoutedOutputs = new(int32)
+			return d.ReadInt32(schemas.RouterInput_MaximumRoutedOutputs, v.MaximumRoutedOutputs)
+		case schemas.RouterInput_Messages:
+			return deserializeRouterInputMessages(d, schemas.RouterInput_Messages, &v.Messages)
+		case schemas.RouterInput_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RouterInput_Name, v.Name)
+		case schemas.RouterInput_RegionName:
+			v.RegionName = new(string)
+			return d.ReadString(schemas.RouterInput_RegionName, v.RegionName)
+		case schemas.RouterInput_RoutedOutputs:
+			v.RoutedOutputs = new(int32)
+			return d.ReadInt32(schemas.RouterInput_RoutedOutputs, v.RoutedOutputs)
+		case schemas.RouterInput_RoutingScope:
+			var ev string
+			if err := d.ReadString(schemas.RouterInput_RoutingScope, &ev); err != nil {
+				return err
+			}
+			v.RoutingScope = RoutingScope(ev)
+			return nil
+		case schemas.RouterInput_State:
+			var ev string
+			if err := d.ReadString(schemas.RouterInput_State, &ev); err != nil {
+				return err
+			}
+			v.State = RouterInputState(ev)
+			return nil
+		case schemas.RouterInput_StreamDetails:
+			return deserializeRouterInputStreamDetails(d, schemas.RouterInput_StreamDetails, &v.StreamDetails)
+		case schemas.RouterInput_Tags:
+			return deserialize__mapOfString(d, schemas.RouterInput_Tags, &v.Tags)
+		case schemas.RouterInput_Tier:
+			var ev string
+			if err := d.ReadString(schemas.RouterInput_Tier, &ev); err != nil {
+				return err
+			}
+			v.Tier = RouterInputTier(ev)
+			return nil
+		case schemas.RouterInput_TransitEncryption:
+			v.TransitEncryption = &RouterInputTransitEncryption{}
+			return v.TransitEncryption.Deserialize(d)
+		case schemas.RouterInput_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.RouterInput_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // The configuration settings for a router input.
 //
 // The following types satisfy this interface:
 //
+//	RouterInputConfigurationMemberDestinationEndpoint
 //	RouterInputConfigurationMemberFailover
 //	RouterInputConfigurationMemberMediaConnectFlow
 //	RouterInputConfigurationMemberMediaLiveChannel
@@ -2941,6 +10435,24 @@ type RouterInput struct {
 //	RouterInputConfigurationMemberStandard
 type RouterInputConfiguration interface {
 	isRouterInputConfiguration()
+}
+
+// Configuration settings for a router input that is represented by a destination
+// endpoint.
+type RouterInputConfigurationMemberDestinationEndpoint struct {
+	Value DestinationEndpointRouterInputConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*RouterInputConfigurationMemberDestinationEndpoint) isRouterInputConfiguration() {}
+func (v *RouterInputConfigurationMemberDestinationEndpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputConfiguration_DestinationEndpoint)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputConfigurationMemberDestinationEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // Configuration settings for a failover router input that allows switching
@@ -2952,8 +10464,24 @@ type RouterInputConfigurationMemberFailover struct {
 }
 
 func (*RouterInputConfigurationMemberFailover) isRouterInputConfiguration() {}
+func (v *RouterInputConfigurationMemberFailover) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputConfiguration_Failover)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputConfigurationMemberFailover) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Configuration settings for connecting a router input to a flow output.
+//
+// To connect the router input to the flow output, provide both flowArn and
+// flowOutputArn . To disconnect it, call the update operation and omit both fields
+// while keeping this configuration object.
+//
+// You can't change sourceTransitDecryption while the router input is connected to
+// a flow output. To change it, first disconnect the router input, then update the
+// decryption.
 type RouterInputConfigurationMemberMediaConnectFlow struct {
 	Value MediaConnectFlowRouterInputConfiguration
 
@@ -2961,9 +10489,26 @@ type RouterInputConfigurationMemberMediaConnectFlow struct {
 }
 
 func (*RouterInputConfigurationMemberMediaConnectFlow) isRouterInputConfiguration() {}
+func (v *RouterInputConfigurationMemberMediaConnectFlow) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputConfiguration_MediaConnectFlow)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputConfigurationMemberMediaConnectFlow) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Configuration settings for connecting a router input to a MediaLive channel
 // output.
+//
+// To connect the router input to the MediaLive channel output, provide all three
+// of mediaLiveChannelArn , mediaLivePipelineId , and mediaLiveChannelOutputName .
+// To disconnect it, call the update operation and omit all three fields while
+// keeping this configuration object.
+//
+// You can't change sourceTransitDecryption while the router input is connected to
+// a MediaLive channel output. To change it, first disconnect the router input,
+// then update the decryption.
 type RouterInputConfigurationMemberMediaLiveChannel struct {
 	Value MediaLiveChannelRouterInputConfiguration
 
@@ -2971,6 +10516,14 @@ type RouterInputConfigurationMemberMediaLiveChannel struct {
 }
 
 func (*RouterInputConfigurationMemberMediaLiveChannel) isRouterInputConfiguration() {}
+func (v *RouterInputConfigurationMemberMediaLiveChannel) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputConfiguration_MediaLiveChannel)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputConfigurationMemberMediaLiveChannel) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Configuration settings for a merge router input that combines two input sources.
 type RouterInputConfigurationMemberMerge struct {
@@ -2980,6 +10533,14 @@ type RouterInputConfigurationMemberMerge struct {
 }
 
 func (*RouterInputConfigurationMemberMerge) isRouterInputConfiguration() {}
+func (v *RouterInputConfigurationMemberMerge) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputConfiguration_Merge)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputConfigurationMemberMerge) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The configuration settings for a standard router input, including the protocol,
 // protocol-specific configuration, network interface, and availability zone.
@@ -2990,6 +10551,178 @@ type RouterInputConfigurationMemberStandard struct {
 }
 
 func (*RouterInputConfigurationMemberStandard) isRouterInputConfiguration() {}
+func (v *RouterInputConfigurationMemberStandard) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputConfiguration_Standard)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputConfigurationMemberStandard) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The details of the router input that is associated with a destination endpoint.
+type RouterInputDestinationEndpointAssociatedResourceDetails struct {
+
+	// The maximum bitrate of the router input, in bits per second.
+	//
+	// This member is required.
+	MaximumBitrate *int64
+
+	// The status messages for the router input.
+	//
+	// This member is required.
+	Messages []RouterInputMessage
+
+	// The name of the router input.
+	//
+	// This member is required.
+	Name *string
+
+	// The state of the router input.
+	//
+	// This member is required.
+	State RouterInputState
+
+	noSmithyDocumentSerde
+}
+
+func (v *RouterInputDestinationEndpointAssociatedResourceDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputDestinationEndpointAssociatedResourceDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouterInputDestinationEndpointAssociatedResourceDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaximumBitrate != nil {
+		s.WriteInt64(schemas.RouterInputDestinationEndpointAssociatedResourceDetails_MaximumBitrate, *v.MaximumBitrate)
+	}
+	if v.Messages != nil {
+		serializeRouterInputMessages(s, schemas.RouterInputDestinationEndpointAssociatedResourceDetails_Messages, v.Messages)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RouterInputDestinationEndpointAssociatedResourceDetails_Name, *v.Name)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.RouterInputDestinationEndpointAssociatedResourceDetails_State, string(v.State))
+	}
+}
+func (v *RouterInputDestinationEndpointAssociatedResourceDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouterInputDestinationEndpointAssociatedResourceDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouterInputDestinationEndpointAssociatedResourceDetails_MaximumBitrate:
+			v.MaximumBitrate = new(int64)
+			return d.ReadInt64(schemas.RouterInputDestinationEndpointAssociatedResourceDetails_MaximumBitrate, v.MaximumBitrate)
+		case schemas.RouterInputDestinationEndpointAssociatedResourceDetails_Messages:
+			return deserializeRouterInputMessages(d, schemas.RouterInputDestinationEndpointAssociatedResourceDetails_Messages, &v.Messages)
+		case schemas.RouterInputDestinationEndpointAssociatedResourceDetails_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RouterInputDestinationEndpointAssociatedResourceDetails_Name, v.Name)
+		case schemas.RouterInputDestinationEndpointAssociatedResourceDetails_State:
+			var ev string
+			if err := d.ReadString(schemas.RouterInputDestinationEndpointAssociatedResourceDetails_State, &ev); err != nil {
+				return err
+			}
+			v.State = RouterInputState(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The configuration settings for a destination endpoint that represents a router
+// input.
+type RouterInputDestinationEndpointConfiguration struct {
+
+	// The Amazon Resource Name (ARN) of the router input that the destination
+	// endpoint represents.
+	//
+	// This member is required.
+	RouterInputArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RouterInputDestinationEndpointConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputDestinationEndpointConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouterInputDestinationEndpointConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RouterInputArn != nil {
+		s.WriteString(schemas.RouterInputDestinationEndpointConfiguration_RouterInputArn, *v.RouterInputArn)
+	}
+}
+func (v *RouterInputDestinationEndpointConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouterInputDestinationEndpointConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouterInputDestinationEndpointConfiguration_RouterInputArn:
+			v.RouterInputArn = new(string)
+			return d.ReadString(schemas.RouterInputDestinationEndpointConfiguration_RouterInputArn, v.RouterInputArn)
+		}
+		return nil
+	})
+}
+
+// The connection details for a destination endpoint that represents a router
+// input.
+type RouterInputDestinationEndpointConnectionDetails struct {
+
+	// The encryption settings for an endpoint connection. This is a union type, so
+	// exactly one of its members is set: secretsManager when you store the encryption
+	// key or passphrase in Secrets Manager, or automatic when you let MediaConnect
+	// determine the encryption key when the endpoint connects.
+	SourceEncryptionConfiguration EndpointEncryptionConfiguration
+
+	// The type of encryption that the source uses for the connection.
+	SourceEncryptionType EndpointEncryptionType
+
+	// The type of the connected source endpoint.
+	SourceEndpointType SourceEndpointType
+
+	noSmithyDocumentSerde
+}
+
+func (v *RouterInputDestinationEndpointConnectionDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputDestinationEndpointConnectionDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouterInputDestinationEndpointConnectionDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SourceEncryptionConfiguration != nil {
+		serializeEndpointEncryptionConfiguration(s, schemas.RouterInputDestinationEndpointConnectionDetails_SourceEncryptionConfiguration, v.SourceEncryptionConfiguration)
+	}
+	if v.SourceEncryptionType != "" {
+		s.WriteString(schemas.RouterInputDestinationEndpointConnectionDetails_SourceEncryptionType, string(v.SourceEncryptionType))
+	}
+	if v.SourceEndpointType != "" {
+		s.WriteString(schemas.RouterInputDestinationEndpointConnectionDetails_SourceEndpointType, string(v.SourceEndpointType))
+	}
+}
+func (v *RouterInputDestinationEndpointConnectionDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouterInputDestinationEndpointConnectionDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouterInputDestinationEndpointConnectionDetails_SourceEncryptionConfiguration:
+			return deserializeEndpointEncryptionConfiguration(d, schemas.RouterInputDestinationEndpointConnectionDetails_SourceEncryptionConfiguration, &v.SourceEncryptionConfiguration)
+		case schemas.RouterInputDestinationEndpointConnectionDetails_SourceEncryptionType:
+			var ev string
+			if err := d.ReadString(schemas.RouterInputDestinationEndpointConnectionDetails_SourceEncryptionType, &ev); err != nil {
+				return err
+			}
+			v.SourceEncryptionType = EndpointEncryptionType(ev)
+			return nil
+		case schemas.RouterInputDestinationEndpointConnectionDetails_SourceEndpointType:
+			var ev string
+			if err := d.ReadString(schemas.RouterInputDestinationEndpointConnectionDetails_SourceEndpointType, &ev); err != nil {
+				return err
+			}
+			v.SourceEndpointType = SourceEndpointType(ev)
+			return nil
+		}
+		return nil
+	})
+}
 
 // A filter that can be used to retrieve a list of router inputs.
 //
@@ -3012,6 +10745,12 @@ type RouterInputFilterMemberInputTypes struct {
 }
 
 func (*RouterInputFilterMemberInputTypes) isRouterInputFilter() {}
+func (v *RouterInputFilterMemberInputTypes) Serialize(s smithy.ShapeSerializer) {
+	serializeRouterInputTypeList(s, schemas.RouterInputFilter_InputTypes, v.Value)
+}
+func (v *RouterInputFilterMemberInputTypes) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeRouterInputTypeList(d, schemas.RouterInputFilter_InputTypes, &v.Value)
+}
 
 // The names of the router inputs to include in the filter.
 type RouterInputFilterMemberNameContains struct {
@@ -3021,6 +10760,12 @@ type RouterInputFilterMemberNameContains struct {
 }
 
 func (*RouterInputFilterMemberNameContains) isRouterInputFilter() {}
+func (v *RouterInputFilterMemberNameContains) Serialize(s smithy.ShapeSerializer) {
+	serializeStringList(s, schemas.RouterInputFilter_NameContains, v.Value)
+}
+func (v *RouterInputFilterMemberNameContains) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeStringList(d, schemas.RouterInputFilter_NameContains, &v.Value)
+}
 
 // The Amazon Resource Names (ARNs) of the network interfaces associated with the
 // router inputs to include in the filter.
@@ -3031,6 +10776,12 @@ type RouterInputFilterMemberNetworkInterfaceArns struct {
 }
 
 func (*RouterInputFilterMemberNetworkInterfaceArns) isRouterInputFilter() {}
+func (v *RouterInputFilterMemberNetworkInterfaceArns) Serialize(s smithy.ShapeSerializer) {
+	serializeRouterNetworkInterfaceArnList(s, schemas.RouterInputFilter_NetworkInterfaceArns, v.Value)
+}
+func (v *RouterInputFilterMemberNetworkInterfaceArns) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeRouterNetworkInterfaceArnList(d, schemas.RouterInputFilter_NetworkInterfaceArns, &v.Value)
+}
 
 // The AWS Regions of the router inputs to include in the filter.
 type RouterInputFilterMemberRegionNames struct {
@@ -3040,6 +10791,12 @@ type RouterInputFilterMemberRegionNames struct {
 }
 
 func (*RouterInputFilterMemberRegionNames) isRouterInputFilter() {}
+func (v *RouterInputFilterMemberRegionNames) Serialize(s smithy.ShapeSerializer) {
+	serializeStringList(s, schemas.RouterInputFilter_RegionNames, v.Value)
+}
+func (v *RouterInputFilterMemberRegionNames) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeStringList(d, schemas.RouterInputFilter_RegionNames, &v.Value)
+}
 
 // Filter criteria to list router inputs based on their routing scope (REGIONAL or
 // GLOBAL).
@@ -3050,6 +10807,12 @@ type RouterInputFilterMemberRoutingScopes struct {
 }
 
 func (*RouterInputFilterMemberRoutingScopes) isRouterInputFilter() {}
+func (v *RouterInputFilterMemberRoutingScopes) Serialize(s smithy.ShapeSerializer) {
+	serializeRoutingScopeList(s, schemas.RouterInputFilter_RoutingScopes, v.Value)
+}
+func (v *RouterInputFilterMemberRoutingScopes) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeRoutingScopeList(d, schemas.RouterInputFilter_RoutingScopes, &v.Value)
+}
 
 // A message associated with a router input, including a code and a message.
 type RouterInputMessage struct {
@@ -3067,14 +10830,62 @@ type RouterInputMessage struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RouterInputMessage) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouterInputMessage) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != nil {
+		s.WriteString(schemas.RouterInputMessage_Code, *v.Code)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.RouterInputMessage_Message, *v.Message)
+	}
+}
+func (v *RouterInputMessage) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouterInputMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouterInputMessage_Code:
+			v.Code = new(string)
+			return d.ReadString(schemas.RouterInputMessage_Code, v.Code)
+		case schemas.RouterInputMessage_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.RouterInputMessage_Message, v.Message)
+		}
+		return nil
+	})
+}
+
 // Metadata information associated with the router input, including stream details
 // and connection state.
 //
 // The following types satisfy this interface:
 //
+//	RouterInputMetadataMemberRtmpInfo
 //	RouterInputMetadataMemberTransportStreamMediaInfo
 type RouterInputMetadata interface {
 	isRouterInputMetadata()
+}
+
+// The RTMP (Real-Time Messaging Protocol) specific information about the router
+// input's source. This includes the application name, the stream name, and the
+// associated audio and video streams.
+type RouterInputMetadataMemberRtmpInfo struct {
+	Value RtmpSourceMetadataInfo
+
+	noSmithyDocumentSerde
+}
+
+func (*RouterInputMetadataMemberRtmpInfo) isRouterInputMetadata() {}
+func (v *RouterInputMetadataMemberRtmpInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputMetadata_RtmpInfo)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputMetadataMemberRtmpInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // The metadata of the transport stream in the current flow's source.
@@ -3085,12 +10896,21 @@ type RouterInputMetadataMemberTransportStreamMediaInfo struct {
 }
 
 func (*RouterInputMetadataMemberTransportStreamMediaInfo) isRouterInputMetadata() {}
+func (v *RouterInputMetadataMemberTransportStreamMediaInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputMetadata_TransportStreamMediaInfo)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputMetadataMemberTransportStreamMediaInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The protocol configuration settings for a router input.
 //
 // The following types satisfy this interface:
 //
 //	RouterInputProtocolConfigurationMemberRist
+//	RouterInputProtocolConfigurationMemberRtmpPush
 //	RouterInputProtocolConfigurationMemberRtp
 //	RouterInputProtocolConfigurationMemberSrtCaller
 //	RouterInputProtocolConfigurationMemberSrtListener
@@ -3107,6 +10927,31 @@ type RouterInputProtocolConfigurationMemberRist struct {
 }
 
 func (*RouterInputProtocolConfigurationMemberRist) isRouterInputProtocolConfiguration() {}
+func (v *RouterInputProtocolConfigurationMemberRist) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputProtocolConfiguration_Rist)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputProtocolConfigurationMemberRist) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration settings for a router input that uses the RTMP protocol.
+type RouterInputProtocolConfigurationMemberRtmpPush struct {
+	Value RtmpPushRouterInputConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*RouterInputProtocolConfigurationMemberRtmpPush) isRouterInputProtocolConfiguration() {}
+func (v *RouterInputProtocolConfigurationMemberRtmpPush) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputProtocolConfiguration_RtmpPush)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputProtocolConfigurationMemberRtmpPush) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The configuration settings for a Router Input using the RTP (Real-Time
 // Transport Protocol) protocol, including the port and forward error correction
@@ -3118,6 +10963,14 @@ type RouterInputProtocolConfigurationMemberRtp struct {
 }
 
 func (*RouterInputProtocolConfigurationMemberRtp) isRouterInputProtocolConfiguration() {}
+func (v *RouterInputProtocolConfigurationMemberRtp) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputProtocolConfiguration_Rtp)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputProtocolConfigurationMemberRtp) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The configuration settings for a router input using the SRT (Secure Reliable
 // Transport) protocol in caller mode, including the source address and port,
@@ -3129,6 +10982,14 @@ type RouterInputProtocolConfigurationMemberSrtCaller struct {
 }
 
 func (*RouterInputProtocolConfigurationMemberSrtCaller) isRouterInputProtocolConfiguration() {}
+func (v *RouterInputProtocolConfigurationMemberSrtCaller) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputProtocolConfiguration_SrtCaller)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputProtocolConfigurationMemberSrtCaller) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The configuration settings for a router input using the SRT (Secure Reliable
 // Transport) protocol in listener mode, including the port, minimum latency, and
@@ -3140,6 +11001,14 @@ type RouterInputProtocolConfigurationMemberSrtListener struct {
 }
 
 func (*RouterInputProtocolConfigurationMemberSrtListener) isRouterInputProtocolConfiguration() {}
+func (v *RouterInputProtocolConfigurationMemberSrtListener) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputProtocolConfiguration_SrtListener)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputProtocolConfigurationMemberSrtListener) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Detailed metadata information about a router input source.
 type RouterInputSourceMetadataDetails struct {
@@ -3160,10 +11029,43 @@ type RouterInputSourceMetadataDetails struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RouterInputSourceMetadataDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputSourceMetadataDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouterInputSourceMetadataDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RouterInputMetadata != nil {
+		serializeRouterInputMetadata(s, schemas.RouterInputSourceMetadataDetails_RouterInputMetadata, v.RouterInputMetadata)
+	}
+	if v.SourceMetadataMessages != nil {
+		serializeRouterInputMessages(s, schemas.RouterInputSourceMetadataDetails_SourceMetadataMessages, v.SourceMetadataMessages)
+	}
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.RouterInputSourceMetadataDetails_Timestamp, *v.Timestamp)
+	}
+}
+func (v *RouterInputSourceMetadataDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouterInputSourceMetadataDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouterInputSourceMetadataDetails_RouterInputMetadata:
+			return deserializeRouterInputMetadata(d, schemas.RouterInputSourceMetadataDetails_RouterInputMetadata, &v.RouterInputMetadata)
+		case schemas.RouterInputSourceMetadataDetails_SourceMetadataMessages:
+			return deserializeRouterInputMessages(d, schemas.RouterInputSourceMetadataDetails_SourceMetadataMessages, &v.SourceMetadataMessages)
+		case schemas.RouterInputSourceMetadataDetails_Timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.RouterInputSourceMetadataDetails_Timestamp, v.Timestamp)
+		}
+		return nil
+	})
+}
+
 // Configuration details for the router input stream.
 //
 // The following types satisfy this interface:
 //
+//	RouterInputStreamDetailsMemberDestinationEndpoint
 //	RouterInputStreamDetailsMemberFailover
 //	RouterInputStreamDetailsMemberMediaConnectFlow
 //	RouterInputStreamDetailsMemberMediaLiveChannel
@@ -3171,6 +11073,24 @@ type RouterInputSourceMetadataDetails struct {
 //	RouterInputStreamDetailsMemberStandard
 type RouterInputStreamDetails interface {
 	isRouterInputStreamDetails()
+}
+
+// Configuration details for a router input stream that is represented by a
+// destination endpoint.
+type RouterInputStreamDetailsMemberDestinationEndpoint struct {
+	Value DestinationEndpointRouterInputStreamDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*RouterInputStreamDetailsMemberDestinationEndpoint) isRouterInputStreamDetails() {}
+func (v *RouterInputStreamDetailsMemberDestinationEndpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputStreamDetails_DestinationEndpoint)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputStreamDetailsMemberDestinationEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // Configuration details for a failover router input that can automatically switch
@@ -3182,6 +11102,14 @@ type RouterInputStreamDetailsMemberFailover struct {
 }
 
 func (*RouterInputStreamDetailsMemberFailover) isRouterInputStreamDetails() {}
+func (v *RouterInputStreamDetailsMemberFailover) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputStreamDetails_Failover)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputStreamDetailsMemberFailover) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Configuration details for a MediaConnect flow when used as a router input
 // source.
@@ -3192,6 +11120,14 @@ type RouterInputStreamDetailsMemberMediaConnectFlow struct {
 }
 
 func (*RouterInputStreamDetailsMemberMediaConnectFlow) isRouterInputStreamDetails() {}
+func (v *RouterInputStreamDetailsMemberMediaConnectFlow) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputStreamDetails_MediaConnectFlow)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputStreamDetailsMemberMediaConnectFlow) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Configuration details for a MediaLive channel when used as a router input
 // source.
@@ -3202,6 +11138,14 @@ type RouterInputStreamDetailsMemberMediaLiveChannel struct {
 }
 
 func (*RouterInputStreamDetailsMemberMediaLiveChannel) isRouterInputStreamDetails() {}
+func (v *RouterInputStreamDetailsMemberMediaLiveChannel) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputStreamDetails_MediaLiveChannel)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputStreamDetailsMemberMediaLiveChannel) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Configuration details for a merge router input that combines two input sources.
 type RouterInputStreamDetailsMemberMerge struct {
@@ -3211,6 +11155,14 @@ type RouterInputStreamDetailsMemberMerge struct {
 }
 
 func (*RouterInputStreamDetailsMemberMerge) isRouterInputStreamDetails() {}
+func (v *RouterInputStreamDetailsMemberMerge) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputStreamDetails_Merge)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputStreamDetailsMemberMerge) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Configuration details for a standard router input stream type.
 type RouterInputStreamDetailsMemberStandard struct {
@@ -3220,6 +11172,14 @@ type RouterInputStreamDetailsMemberStandard struct {
 }
 
 func (*RouterInputStreamDetailsMemberStandard) isRouterInputStreamDetails() {}
+func (v *RouterInputStreamDetailsMemberStandard) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputStreamDetails_Standard)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputStreamDetailsMemberStandard) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The details of a thumbnail associated with a router input, including the
 // thumbnail messages, the thumbnail image, the timecode, and the timestamp.
@@ -3242,6 +11202,44 @@ type RouterInputThumbnailDetails struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RouterInputThumbnailDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputThumbnailDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouterInputThumbnailDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Thumbnail != nil {
+		s.WriteBlob(schemas.RouterInputThumbnailDetails_Thumbnail, v.Thumbnail)
+	}
+	if v.ThumbnailMessages != nil {
+		serializeRouterInputMessages(s, schemas.RouterInputThumbnailDetails_ThumbnailMessages, v.ThumbnailMessages)
+	}
+	if v.Timecode != nil {
+		s.WriteString(schemas.RouterInputThumbnailDetails_Timecode, *v.Timecode)
+	}
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.RouterInputThumbnailDetails_Timestamp, *v.Timestamp)
+	}
+}
+func (v *RouterInputThumbnailDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouterInputThumbnailDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouterInputThumbnailDetails_Thumbnail:
+			return d.ReadBlob(schemas.RouterInputThumbnailDetails_Thumbnail, &v.Thumbnail)
+		case schemas.RouterInputThumbnailDetails_ThumbnailMessages:
+			return deserializeRouterInputMessages(d, schemas.RouterInputThumbnailDetails_ThumbnailMessages, &v.ThumbnailMessages)
+		case schemas.RouterInputThumbnailDetails_Timecode:
+			v.Timecode = new(string)
+			return d.ReadString(schemas.RouterInputThumbnailDetails_Timecode, v.Timecode)
+		case schemas.RouterInputThumbnailDetails_Timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.RouterInputThumbnailDetails_Timestamp, v.Timestamp)
+		}
+		return nil
+	})
+}
+
 // The transit encryption settings for a router input.
 type RouterInputTransitEncryption struct {
 
@@ -3255,6 +11253,37 @@ type RouterInputTransitEncryption struct {
 	EncryptionKeyType RouterInputTransitEncryptionKeyType
 
 	noSmithyDocumentSerde
+}
+
+func (v *RouterInputTransitEncryption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputTransitEncryption)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouterInputTransitEncryption) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionKeyConfiguration != nil {
+		serializeRouterInputTransitEncryptionKeyConfiguration(s, schemas.RouterInputTransitEncryption_EncryptionKeyConfiguration, v.EncryptionKeyConfiguration)
+	}
+	if v.EncryptionKeyType != "" {
+		s.WriteString(schemas.RouterInputTransitEncryption_EncryptionKeyType, string(v.EncryptionKeyType))
+	}
+}
+func (v *RouterInputTransitEncryption) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouterInputTransitEncryption, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouterInputTransitEncryption_EncryptionKeyConfiguration:
+			return deserializeRouterInputTransitEncryptionKeyConfiguration(d, schemas.RouterInputTransitEncryption_EncryptionKeyConfiguration, &v.EncryptionKeyConfiguration)
+		case schemas.RouterInputTransitEncryption_EncryptionKeyType:
+			var ev string
+			if err := d.ReadString(schemas.RouterInputTransitEncryption_EncryptionKeyType, &ev); err != nil {
+				return err
+			}
+			v.EncryptionKeyType = RouterInputTransitEncryptionKeyType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Defines the configuration settings for transit encryption keys.
@@ -3277,6 +11306,14 @@ type RouterInputTransitEncryptionKeyConfigurationMemberAutomatic struct {
 
 func (*RouterInputTransitEncryptionKeyConfigurationMemberAutomatic) isRouterInputTransitEncryptionKeyConfiguration() {
 }
+func (v *RouterInputTransitEncryptionKeyConfigurationMemberAutomatic) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputTransitEncryptionKeyConfiguration_Automatic)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputTransitEncryptionKeyConfigurationMemberAutomatic) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The configuration settings for transit encryption using Secrets Manager,
 // including the secret ARN and role ARN.
@@ -3287,6 +11324,14 @@ type RouterInputTransitEncryptionKeyConfigurationMemberSecretsManager struct {
 }
 
 func (*RouterInputTransitEncryptionKeyConfigurationMemberSecretsManager) isRouterInputTransitEncryptionKeyConfiguration() {
+}
+func (v *RouterInputTransitEncryptionKeyConfigurationMemberSecretsManager) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterInputTransitEncryptionKeyConfiguration_SecretsManager)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterInputTransitEncryptionKeyConfigurationMemberSecretsManager) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // A router network interface in AWS Elemental MediaConnect. A router network
@@ -3358,6 +11403,100 @@ type RouterNetworkInterface struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RouterNetworkInterface) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterNetworkInterface)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouterNetworkInterface) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.RouterNetworkInterface_Arn, *v.Arn)
+	}
+	if v.AssociatedInputCount != nil {
+		s.WriteInt32(schemas.RouterNetworkInterface_AssociatedInputCount, *v.AssociatedInputCount)
+	}
+	if v.AssociatedOutputCount != nil {
+		s.WriteInt32(schemas.RouterNetworkInterface_AssociatedOutputCount, *v.AssociatedOutputCount)
+	}
+	if v.Configuration != nil {
+		serializeRouterNetworkInterfaceConfiguration(s, schemas.RouterNetworkInterface_Configuration, v.Configuration)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.RouterNetworkInterface_CreatedAt, *v.CreatedAt)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.RouterNetworkInterface_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RouterNetworkInterface_Name, *v.Name)
+	}
+	if v.NetworkInterfaceType != "" {
+		s.WriteString(schemas.RouterNetworkInterface_NetworkInterfaceType, string(v.NetworkInterfaceType))
+	}
+	if v.RegionName != nil {
+		s.WriteString(schemas.RouterNetworkInterface_RegionName, *v.RegionName)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.RouterNetworkInterface_State, string(v.State))
+	}
+	if v.Tags != nil {
+		serialize__mapOfString(s, schemas.RouterNetworkInterface_Tags, v.Tags)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.RouterNetworkInterface_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *RouterNetworkInterface) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouterNetworkInterface, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouterNetworkInterface_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.RouterNetworkInterface_Arn, v.Arn)
+		case schemas.RouterNetworkInterface_AssociatedInputCount:
+			v.AssociatedInputCount = new(int32)
+			return d.ReadInt32(schemas.RouterNetworkInterface_AssociatedInputCount, v.AssociatedInputCount)
+		case schemas.RouterNetworkInterface_AssociatedOutputCount:
+			v.AssociatedOutputCount = new(int32)
+			return d.ReadInt32(schemas.RouterNetworkInterface_AssociatedOutputCount, v.AssociatedOutputCount)
+		case schemas.RouterNetworkInterface_Configuration:
+			return deserializeRouterNetworkInterfaceConfiguration(d, schemas.RouterNetworkInterface_Configuration, &v.Configuration)
+		case schemas.RouterNetworkInterface_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.RouterNetworkInterface_CreatedAt, v.CreatedAt)
+		case schemas.RouterNetworkInterface_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.RouterNetworkInterface_Id, v.Id)
+		case schemas.RouterNetworkInterface_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RouterNetworkInterface_Name, v.Name)
+		case schemas.RouterNetworkInterface_NetworkInterfaceType:
+			var ev string
+			if err := d.ReadString(schemas.RouterNetworkInterface_NetworkInterfaceType, &ev); err != nil {
+				return err
+			}
+			v.NetworkInterfaceType = RouterNetworkInterfaceType(ev)
+			return nil
+		case schemas.RouterNetworkInterface_RegionName:
+			v.RegionName = new(string)
+			return d.ReadString(schemas.RouterNetworkInterface_RegionName, v.RegionName)
+		case schemas.RouterNetworkInterface_State:
+			var ev string
+			if err := d.ReadString(schemas.RouterNetworkInterface_State, &ev); err != nil {
+				return err
+			}
+			v.State = RouterNetworkInterfaceState(ev)
+			return nil
+		case schemas.RouterNetworkInterface_Tags:
+			return deserialize__mapOfString(d, schemas.RouterNetworkInterface_Tags, &v.Tags)
+		case schemas.RouterNetworkInterface_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.RouterNetworkInterface_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // The configuration settings for a router network interface.
 //
 // The following types satisfy this interface:
@@ -3377,6 +11516,14 @@ type RouterNetworkInterfaceConfigurationMemberPublic struct {
 }
 
 func (*RouterNetworkInterfaceConfigurationMemberPublic) isRouterNetworkInterfaceConfiguration() {}
+func (v *RouterNetworkInterfaceConfigurationMemberPublic) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterNetworkInterfaceConfiguration_Public)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterNetworkInterfaceConfigurationMemberPublic) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The configuration settings for a router network interface within a VPC,
 // including the security group IDs and subnet ID.
@@ -3387,6 +11534,14 @@ type RouterNetworkInterfaceConfigurationMemberVpc struct {
 }
 
 func (*RouterNetworkInterfaceConfigurationMemberVpc) isRouterNetworkInterfaceConfiguration() {}
+func (v *RouterNetworkInterfaceConfigurationMemberVpc) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterNetworkInterfaceConfiguration_Vpc)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterNetworkInterfaceConfigurationMemberVpc) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A filter that can be used to retrieve a list of router network interfaces.
 //
@@ -3407,6 +11562,12 @@ type RouterNetworkInterfaceFilterMemberNameContains struct {
 }
 
 func (*RouterNetworkInterfaceFilterMemberNameContains) isRouterNetworkInterfaceFilter() {}
+func (v *RouterNetworkInterfaceFilterMemberNameContains) Serialize(s smithy.ShapeSerializer) {
+	serializeStringList(s, schemas.RouterNetworkInterfaceFilter_NameContains, v.Value)
+}
+func (v *RouterNetworkInterfaceFilterMemberNameContains) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeStringList(d, schemas.RouterNetworkInterfaceFilter_NameContains, &v.Value)
+}
 
 // The types of router network interfaces to include in the filter.
 type RouterNetworkInterfaceFilterMemberNetworkInterfaceTypes struct {
@@ -3416,6 +11577,12 @@ type RouterNetworkInterfaceFilterMemberNetworkInterfaceTypes struct {
 }
 
 func (*RouterNetworkInterfaceFilterMemberNetworkInterfaceTypes) isRouterNetworkInterfaceFilter() {}
+func (v *RouterNetworkInterfaceFilterMemberNetworkInterfaceTypes) Serialize(s smithy.ShapeSerializer) {
+	serializeRouterNetworkInterfaceTypeList(s, schemas.RouterNetworkInterfaceFilter_NetworkInterfaceTypes, v.Value)
+}
+func (v *RouterNetworkInterfaceFilterMemberNetworkInterfaceTypes) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeRouterNetworkInterfaceTypeList(d, schemas.RouterNetworkInterfaceFilter_NetworkInterfaceTypes, &v.Value)
+}
 
 // The AWS Regions of the router network interfaces to include in the filter.
 type RouterNetworkInterfaceFilterMemberRegionNames struct {
@@ -3425,6 +11592,12 @@ type RouterNetworkInterfaceFilterMemberRegionNames struct {
 }
 
 func (*RouterNetworkInterfaceFilterMemberRegionNames) isRouterNetworkInterfaceFilter() {}
+func (v *RouterNetworkInterfaceFilterMemberRegionNames) Serialize(s smithy.ShapeSerializer) {
+	serializeStringList(s, schemas.RouterNetworkInterfaceFilter_RegionNames, v.Value)
+}
+func (v *RouterNetworkInterfaceFilterMemberRegionNames) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeStringList(d, schemas.RouterNetworkInterfaceFilter_RegionNames, &v.Value)
+}
 
 // A router output in AWS Elemental MediaConnect. A router output is a destination
 // for media content that can receive input from one or more router inputs.
@@ -3449,6 +11622,11 @@ type RouterOutput struct {
 	//
 	// This member is required.
 	CreatedAt *time.Time
+
+	// The fabric configuration settings for the router output.
+	//
+	// This member is required.
+	FabricConfiguration *FabricConfiguration
 
 	// The unique identifier of the router output.
 	//
@@ -3518,7 +11696,21 @@ type RouterOutput struct {
 	// This member is required.
 	Tags map[string]string
 
-	// The tier level of the router output.
+	// The tier level for the router output. The tier sets the maximum bitrate, in
+	// Mbps, for the router output. Valid values include the following:
+	//
+	//   - OUTPUT_20 – 20 Mbps
+	//
+	//   - OUTPUT_50 – 50 Mbps
+	//
+	//   - OUTPUT_100 – 100 Mbps
+	//
+	//   - OUTPUT_250 – 250 Mbps
+	//
+	//   - OUTPUT_500 – 500 Mbps
+	//
+	// The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG
+	// XS) workflows.
 	//
 	// This member is required.
 	Tier RouterOutputTier
@@ -3527,6 +11719,10 @@ type RouterOutput struct {
 	//
 	// This member is required.
 	UpdatedAt *time.Time
+
+	// The Amazon Resource Names (ARNs) of one or more source endpoints that are
+	// associated with this router output.
+	AssociatedSourceEndpointArns []string
 
 	// The IP address of the router output.
 	IpAddress *string
@@ -3537,10 +11733,210 @@ type RouterOutput struct {
 	// The type of maintenance schedule currently in effect for this router output.
 	MaintenanceScheduleType MaintenanceScheduleType
 
+	// The processor settings for the router output.
+	Processors *RouterOutputProcessors
+
 	// The Amazon Resource Name (ARN) of the router input associated with the output.
 	RoutedInputArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *RouterOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouterOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.RouterOutput_Arn, *v.Arn)
+	}
+	if v.AssociatedSourceEndpointArns != nil {
+		serializeSourceEndpointArnList(s, schemas.RouterOutput_AssociatedSourceEndpointArns, v.AssociatedSourceEndpointArns)
+	}
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.RouterOutput_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.Configuration != nil {
+		serializeRouterOutputConfiguration(s, schemas.RouterOutput_Configuration, v.Configuration)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.RouterOutput_CreatedAt, *v.CreatedAt)
+	}
+	if v.FabricConfiguration != nil {
+		s.WriteStruct(schemas.RouterOutput_FabricConfiguration)
+		v.FabricConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.RouterOutput_Id, *v.Id)
+	}
+	if v.IpAddress != nil {
+		s.WriteString(schemas.RouterOutput_IpAddress, *v.IpAddress)
+	}
+	if v.MaintenanceConfiguration != nil {
+		serializeMaintenanceConfiguration(s, schemas.RouterOutput_MaintenanceConfiguration, v.MaintenanceConfiguration)
+	}
+	if v.MaintenanceSchedule != nil {
+		serializeMaintenanceSchedule(s, schemas.RouterOutput_MaintenanceSchedule, v.MaintenanceSchedule)
+	}
+	if v.MaintenanceScheduleType != "" {
+		s.WriteString(schemas.RouterOutput_MaintenanceScheduleType, string(v.MaintenanceScheduleType))
+	}
+	if v.MaintenanceType != "" {
+		s.WriteString(schemas.RouterOutput_MaintenanceType, string(v.MaintenanceType))
+	}
+	if v.MaximumBitrate != nil {
+		s.WriteInt64(schemas.RouterOutput_MaximumBitrate, *v.MaximumBitrate)
+	}
+	if v.Messages != nil {
+		serializeRouterOutputMessages(s, schemas.RouterOutput_Messages, v.Messages)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RouterOutput_Name, *v.Name)
+	}
+	if v.OutputType != "" {
+		s.WriteString(schemas.RouterOutput_OutputType, string(v.OutputType))
+	}
+	if v.Processors != nil {
+		s.WriteStruct(schemas.RouterOutput_Processors)
+		v.Processors.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RegionName != nil {
+		s.WriteString(schemas.RouterOutput_RegionName, *v.RegionName)
+	}
+	if v.RoutedInputArn != nil {
+		s.WriteString(schemas.RouterOutput_RoutedInputArn, *v.RoutedInputArn)
+	}
+	if v.RoutedState != "" {
+		s.WriteString(schemas.RouterOutput_RoutedState, string(v.RoutedState))
+	}
+	if v.RoutingScope != "" {
+		s.WriteString(schemas.RouterOutput_RoutingScope, string(v.RoutingScope))
+	}
+	if v.State != "" {
+		s.WriteString(schemas.RouterOutput_State, string(v.State))
+	}
+	if v.StreamDetails != nil {
+		serializeRouterOutputStreamDetails(s, schemas.RouterOutput_StreamDetails, v.StreamDetails)
+	}
+	if v.Tags != nil {
+		serialize__mapOfString(s, schemas.RouterOutput_Tags, v.Tags)
+	}
+	if v.Tier != "" {
+		s.WriteString(schemas.RouterOutput_Tier, string(v.Tier))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.RouterOutput_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *RouterOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouterOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouterOutput_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.RouterOutput_Arn, v.Arn)
+		case schemas.RouterOutput_AssociatedSourceEndpointArns:
+			return deserializeSourceEndpointArnList(d, schemas.RouterOutput_AssociatedSourceEndpointArns, &v.AssociatedSourceEndpointArns)
+		case schemas.RouterOutput_AvailabilityZone:
+			v.AvailabilityZone = new(string)
+			return d.ReadString(schemas.RouterOutput_AvailabilityZone, v.AvailabilityZone)
+		case schemas.RouterOutput_Configuration:
+			return deserializeRouterOutputConfiguration(d, schemas.RouterOutput_Configuration, &v.Configuration)
+		case schemas.RouterOutput_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.RouterOutput_CreatedAt, v.CreatedAt)
+		case schemas.RouterOutput_FabricConfiguration:
+			v.FabricConfiguration = &FabricConfiguration{}
+			return v.FabricConfiguration.Deserialize(d)
+		case schemas.RouterOutput_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.RouterOutput_Id, v.Id)
+		case schemas.RouterOutput_IpAddress:
+			v.IpAddress = new(string)
+			return d.ReadString(schemas.RouterOutput_IpAddress, v.IpAddress)
+		case schemas.RouterOutput_MaintenanceConfiguration:
+			return deserializeMaintenanceConfiguration(d, schemas.RouterOutput_MaintenanceConfiguration, &v.MaintenanceConfiguration)
+		case schemas.RouterOutput_MaintenanceSchedule:
+			return deserializeMaintenanceSchedule(d, schemas.RouterOutput_MaintenanceSchedule, &v.MaintenanceSchedule)
+		case schemas.RouterOutput_MaintenanceScheduleType:
+			var ev string
+			if err := d.ReadString(schemas.RouterOutput_MaintenanceScheduleType, &ev); err != nil {
+				return err
+			}
+			v.MaintenanceScheduleType = MaintenanceScheduleType(ev)
+			return nil
+		case schemas.RouterOutput_MaintenanceType:
+			var ev string
+			if err := d.ReadString(schemas.RouterOutput_MaintenanceType, &ev); err != nil {
+				return err
+			}
+			v.MaintenanceType = MaintenanceType(ev)
+			return nil
+		case schemas.RouterOutput_MaximumBitrate:
+			v.MaximumBitrate = new(int64)
+			return d.ReadInt64(schemas.RouterOutput_MaximumBitrate, v.MaximumBitrate)
+		case schemas.RouterOutput_Messages:
+			return deserializeRouterOutputMessages(d, schemas.RouterOutput_Messages, &v.Messages)
+		case schemas.RouterOutput_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RouterOutput_Name, v.Name)
+		case schemas.RouterOutput_OutputType:
+			var ev string
+			if err := d.ReadString(schemas.RouterOutput_OutputType, &ev); err != nil {
+				return err
+			}
+			v.OutputType = RouterOutputType(ev)
+			return nil
+		case schemas.RouterOutput_Processors:
+			v.Processors = &RouterOutputProcessors{}
+			return v.Processors.Deserialize(d)
+		case schemas.RouterOutput_RegionName:
+			v.RegionName = new(string)
+			return d.ReadString(schemas.RouterOutput_RegionName, v.RegionName)
+		case schemas.RouterOutput_RoutedInputArn:
+			v.RoutedInputArn = new(string)
+			return d.ReadString(schemas.RouterOutput_RoutedInputArn, v.RoutedInputArn)
+		case schemas.RouterOutput_RoutedState:
+			var ev string
+			if err := d.ReadString(schemas.RouterOutput_RoutedState, &ev); err != nil {
+				return err
+			}
+			v.RoutedState = RouterOutputRoutedState(ev)
+			return nil
+		case schemas.RouterOutput_RoutingScope:
+			var ev string
+			if err := d.ReadString(schemas.RouterOutput_RoutingScope, &ev); err != nil {
+				return err
+			}
+			v.RoutingScope = RoutingScope(ev)
+			return nil
+		case schemas.RouterOutput_State:
+			var ev string
+			if err := d.ReadString(schemas.RouterOutput_State, &ev); err != nil {
+				return err
+			}
+			v.State = RouterOutputState(ev)
+			return nil
+		case schemas.RouterOutput_StreamDetails:
+			return deserializeRouterOutputStreamDetails(d, schemas.RouterOutput_StreamDetails, &v.StreamDetails)
+		case schemas.RouterOutput_Tags:
+			return deserialize__mapOfString(d, schemas.RouterOutput_Tags, &v.Tags)
+		case schemas.RouterOutput_Tier:
+			var ev string
+			if err := d.ReadString(schemas.RouterOutput_Tier, &ev); err != nil {
+				return err
+			}
+			v.Tier = RouterOutputTier(ev)
+			return nil
+		case schemas.RouterOutput_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.RouterOutput_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
 }
 
 // The configuration settings for a router output.
@@ -3549,6 +11945,7 @@ type RouterOutput struct {
 //
 //	RouterOutputConfigurationMemberMediaConnectFlow
 //	RouterOutputConfigurationMemberMediaLiveInput
+//	RouterOutputConfigurationMemberSourceEndpoint
 //	RouterOutputConfigurationMemberStandard
 type RouterOutputConfiguration interface {
 	isRouterOutputConfiguration()
@@ -3556,6 +11953,14 @@ type RouterOutputConfiguration interface {
 
 // Configuration settings for connecting a router output to a MediaConnect flow
 // source.
+//
+// To connect the router output to the flow source, provide both flowArn and
+// flowSourceArn . To disconnect it, call the update operation and omit both fields
+// while keeping this configuration object.
+//
+// You can't change destinationTransitEncryption while the router output is
+// connected to a flow source. To change it, first disconnect the router output,
+// then update the encryption.
 type RouterOutputConfigurationMemberMediaConnectFlow struct {
 	Value MediaConnectFlowRouterOutputConfiguration
 
@@ -3563,8 +11968,24 @@ type RouterOutputConfigurationMemberMediaConnectFlow struct {
 }
 
 func (*RouterOutputConfigurationMemberMediaConnectFlow) isRouterOutputConfiguration() {}
+func (v *RouterOutputConfigurationMemberMediaConnectFlow) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterOutputConfiguration_MediaConnectFlow)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterOutputConfigurationMemberMediaConnectFlow) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Configuration settings for connecting a router output to a MediaLive input.
+//
+// To connect the router output to the MediaLive input, provide both
+// mediaLiveInputArn and mediaLivePipelineId . To disconnect it, call the update
+// operation and omit both fields while keeping this configuration object.
+//
+// You can't change destinationTransitEncryption while the router output is
+// connected to a MediaLive input. To change it, first disconnect the router
+// output, then update the encryption.
 type RouterOutputConfigurationMemberMediaLiveInput struct {
 	Value MediaLiveInputRouterOutputConfiguration
 
@@ -3572,6 +11993,32 @@ type RouterOutputConfigurationMemberMediaLiveInput struct {
 }
 
 func (*RouterOutputConfigurationMemberMediaLiveInput) isRouterOutputConfiguration() {}
+func (v *RouterOutputConfigurationMemberMediaLiveInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterOutputConfiguration_MediaLiveInput)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterOutputConfigurationMemberMediaLiveInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Configuration settings for a router output that is represented by a source
+// endpoint.
+type RouterOutputConfigurationMemberSourceEndpoint struct {
+	Value SourceEndpointRouterOutputConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*RouterOutputConfigurationMemberSourceEndpoint) isRouterOutputConfiguration() {}
+func (v *RouterOutputConfigurationMemberSourceEndpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterOutputConfiguration_SourceEndpoint)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterOutputConfigurationMemberSourceEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The configuration settings for a standard router output, including the
 // protocol, protocol-specific configuration, network interface, and availability
@@ -3583,6 +12030,14 @@ type RouterOutputConfigurationMemberStandard struct {
 }
 
 func (*RouterOutputConfigurationMemberStandard) isRouterOutputConfiguration() {}
+func (v *RouterOutputConfigurationMemberStandard) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterOutputConfiguration_Standard)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterOutputConfigurationMemberStandard) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A filter that can be used to retrieve a list of router outputs.
 //
@@ -3606,6 +12061,12 @@ type RouterOutputFilterMemberNameContains struct {
 }
 
 func (*RouterOutputFilterMemberNameContains) isRouterOutputFilter() {}
+func (v *RouterOutputFilterMemberNameContains) Serialize(s smithy.ShapeSerializer) {
+	serializeStringList(s, schemas.RouterOutputFilter_NameContains, v.Value)
+}
+func (v *RouterOutputFilterMemberNameContains) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeStringList(d, schemas.RouterOutputFilter_NameContains, &v.Value)
+}
 
 // The Amazon Resource Names (ARNs) of the network interfaces associated with the
 // router outputs to include in the filter.
@@ -3616,6 +12077,12 @@ type RouterOutputFilterMemberNetworkInterfaceArns struct {
 }
 
 func (*RouterOutputFilterMemberNetworkInterfaceArns) isRouterOutputFilter() {}
+func (v *RouterOutputFilterMemberNetworkInterfaceArns) Serialize(s smithy.ShapeSerializer) {
+	serializeRouterNetworkInterfaceArnList(s, schemas.RouterOutputFilter_NetworkInterfaceArns, v.Value)
+}
+func (v *RouterOutputFilterMemberNetworkInterfaceArns) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeRouterNetworkInterfaceArnList(d, schemas.RouterOutputFilter_NetworkInterfaceArns, &v.Value)
+}
 
 // The types of router outputs to include in the filter.
 type RouterOutputFilterMemberOutputTypes struct {
@@ -3625,6 +12092,12 @@ type RouterOutputFilterMemberOutputTypes struct {
 }
 
 func (*RouterOutputFilterMemberOutputTypes) isRouterOutputFilter() {}
+func (v *RouterOutputFilterMemberOutputTypes) Serialize(s smithy.ShapeSerializer) {
+	serializeRouterOutputTypeList(s, schemas.RouterOutputFilter_OutputTypes, v.Value)
+}
+func (v *RouterOutputFilterMemberOutputTypes) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeRouterOutputTypeList(d, schemas.RouterOutputFilter_OutputTypes, &v.Value)
+}
 
 // The AWS Regions of the router outputs to include in the filter.
 type RouterOutputFilterMemberRegionNames struct {
@@ -3634,6 +12107,12 @@ type RouterOutputFilterMemberRegionNames struct {
 }
 
 func (*RouterOutputFilterMemberRegionNames) isRouterOutputFilter() {}
+func (v *RouterOutputFilterMemberRegionNames) Serialize(s smithy.ShapeSerializer) {
+	serializeStringList(s, schemas.RouterOutputFilter_RegionNames, v.Value)
+}
+func (v *RouterOutputFilterMemberRegionNames) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeStringList(d, schemas.RouterOutputFilter_RegionNames, &v.Value)
+}
 
 // The ARNs of the router inputs associated with the router outputs to include in
 // the filter.
@@ -3644,6 +12123,12 @@ type RouterOutputFilterMemberRoutedInputArns struct {
 }
 
 func (*RouterOutputFilterMemberRoutedInputArns) isRouterOutputFilter() {}
+func (v *RouterOutputFilterMemberRoutedInputArns) Serialize(s smithy.ShapeSerializer) {
+	serializeRouterInputArnList(s, schemas.RouterOutputFilter_RoutedInputArns, v.Value)
+}
+func (v *RouterOutputFilterMemberRoutedInputArns) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeRouterInputArnList(d, schemas.RouterOutputFilter_RoutedInputArns, &v.Value)
+}
 
 // Filter criteria to list router outputs based on their routing scope.
 type RouterOutputFilterMemberRoutingScopes struct {
@@ -3653,6 +12138,12 @@ type RouterOutputFilterMemberRoutingScopes struct {
 }
 
 func (*RouterOutputFilterMemberRoutingScopes) isRouterOutputFilter() {}
+func (v *RouterOutputFilterMemberRoutingScopes) Serialize(s smithy.ShapeSerializer) {
+	serializeRoutingScopeList(s, schemas.RouterOutputFilter_RoutingScopes, v.Value)
+}
+func (v *RouterOutputFilterMemberRoutingScopes) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeRoutingScopeList(d, schemas.RouterOutputFilter_RoutingScopes, &v.Value)
+}
 
 // A message associated with a router output.
 type RouterOutputMessage struct {
@@ -3670,11 +12161,74 @@ type RouterOutputMessage struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RouterOutputMessage) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterOutputMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouterOutputMessage) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != nil {
+		s.WriteString(schemas.RouterOutputMessage_Code, *v.Code)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.RouterOutputMessage_Message, *v.Message)
+	}
+}
+func (v *RouterOutputMessage) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouterOutputMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouterOutputMessage_Code:
+			v.Code = new(string)
+			return d.ReadString(schemas.RouterOutputMessage_Code, v.Code)
+		case schemas.RouterOutputMessage_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.RouterOutputMessage_Message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The processor settings for a router output.
+type RouterOutputProcessors struct {
+
+	// The configuration settings for remapping the identification numbers of
+	// elementary streams and program identifiers of a single-program transport stream.
+	SingleProgramTransportStreamPidMap *SingleProgramTransportStreamPidMapConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *RouterOutputProcessors) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterOutputProcessors)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouterOutputProcessors) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SingleProgramTransportStreamPidMap != nil {
+		s.WriteStruct(schemas.RouterOutputProcessors_SingleProgramTransportStreamPidMap)
+		v.SingleProgramTransportStreamPidMap.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RouterOutputProcessors) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouterOutputProcessors, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouterOutputProcessors_SingleProgramTransportStreamPidMap:
+			v.SingleProgramTransportStreamPidMap = &SingleProgramTransportStreamPidMapConfiguration{}
+			return v.SingleProgramTransportStreamPidMap.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // The protocol configuration settings for a router output.
 //
 // The following types satisfy this interface:
 //
 //	RouterOutputProtocolConfigurationMemberRist
+//	RouterOutputProtocolConfigurationMemberRtmpPush
 //	RouterOutputProtocolConfigurationMemberRtp
 //	RouterOutputProtocolConfigurationMemberSrtCaller
 //	RouterOutputProtocolConfigurationMemberSrtListener
@@ -3691,6 +12245,35 @@ type RouterOutputProtocolConfigurationMemberRist struct {
 }
 
 func (*RouterOutputProtocolConfigurationMemberRist) isRouterOutputProtocolConfiguration() {}
+func (v *RouterOutputProtocolConfigurationMemberRist) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterOutputProtocolConfiguration_Rist)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterOutputProtocolConfigurationMemberRist) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration settings for a router output that pushes a stream to a
+// destination using the RTMP (Real-Time Messaging Protocol) protocol, or RTMPS
+// (RTMP over TLS) when TLS encryption is specified. These settings include the
+// destination address and port, the application and stream names, and optional TLS
+// encryption configuration.
+type RouterOutputProtocolConfigurationMemberRtmpPush struct {
+	Value RtmpPushRouterOutputConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*RouterOutputProtocolConfigurationMemberRtmpPush) isRouterOutputProtocolConfiguration() {}
+func (v *RouterOutputProtocolConfigurationMemberRtmpPush) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterOutputProtocolConfiguration_RtmpPush)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterOutputProtocolConfigurationMemberRtmpPush) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The configuration settings for a router output using the RTP (Real-Time
 // Transport Protocol) protocol, including the destination address and port, and
@@ -3702,6 +12285,14 @@ type RouterOutputProtocolConfigurationMemberRtp struct {
 }
 
 func (*RouterOutputProtocolConfigurationMemberRtp) isRouterOutputProtocolConfiguration() {}
+func (v *RouterOutputProtocolConfigurationMemberRtp) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterOutputProtocolConfiguration_Rtp)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterOutputProtocolConfigurationMemberRtp) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The configuration settings for a router output using the SRT (Secure Reliable
 // Transport) protocol in caller mode, including the destination address and port,
@@ -3713,6 +12304,14 @@ type RouterOutputProtocolConfigurationMemberSrtCaller struct {
 }
 
 func (*RouterOutputProtocolConfigurationMemberSrtCaller) isRouterOutputProtocolConfiguration() {}
+func (v *RouterOutputProtocolConfigurationMemberSrtCaller) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterOutputProtocolConfiguration_SrtCaller)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterOutputProtocolConfigurationMemberSrtCaller) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The configuration settings for a router output using the SRT (Secure Reliable
 // Transport) protocol in listener mode, including the port, minimum latency, and
@@ -3724,6 +12323,177 @@ type RouterOutputProtocolConfigurationMemberSrtListener struct {
 }
 
 func (*RouterOutputProtocolConfigurationMemberSrtListener) isRouterOutputProtocolConfiguration() {}
+func (v *RouterOutputProtocolConfigurationMemberSrtListener) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterOutputProtocolConfiguration_SrtListener)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterOutputProtocolConfigurationMemberSrtListener) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The details of the router output that is associated with a source endpoint.
+type RouterOutputSourceEndpointAssociatedResourceDetails struct {
+
+	// The maximum bitrate of the router output, in bits per second.
+	//
+	// This member is required.
+	MaximumBitrate *int64
+
+	// The status messages for the router output.
+	//
+	// This member is required.
+	Messages []RouterOutputMessage
+
+	// The name of the router output.
+	//
+	// This member is required.
+	Name *string
+
+	// The state of the router output.
+	//
+	// This member is required.
+	State RouterOutputState
+
+	noSmithyDocumentSerde
+}
+
+func (v *RouterOutputSourceEndpointAssociatedResourceDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterOutputSourceEndpointAssociatedResourceDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouterOutputSourceEndpointAssociatedResourceDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaximumBitrate != nil {
+		s.WriteInt64(schemas.RouterOutputSourceEndpointAssociatedResourceDetails_MaximumBitrate, *v.MaximumBitrate)
+	}
+	if v.Messages != nil {
+		serializeRouterOutputMessages(s, schemas.RouterOutputSourceEndpointAssociatedResourceDetails_Messages, v.Messages)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RouterOutputSourceEndpointAssociatedResourceDetails_Name, *v.Name)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.RouterOutputSourceEndpointAssociatedResourceDetails_State, string(v.State))
+	}
+}
+func (v *RouterOutputSourceEndpointAssociatedResourceDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouterOutputSourceEndpointAssociatedResourceDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouterOutputSourceEndpointAssociatedResourceDetails_MaximumBitrate:
+			v.MaximumBitrate = new(int64)
+			return d.ReadInt64(schemas.RouterOutputSourceEndpointAssociatedResourceDetails_MaximumBitrate, v.MaximumBitrate)
+		case schemas.RouterOutputSourceEndpointAssociatedResourceDetails_Messages:
+			return deserializeRouterOutputMessages(d, schemas.RouterOutputSourceEndpointAssociatedResourceDetails_Messages, &v.Messages)
+		case schemas.RouterOutputSourceEndpointAssociatedResourceDetails_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RouterOutputSourceEndpointAssociatedResourceDetails_Name, v.Name)
+		case schemas.RouterOutputSourceEndpointAssociatedResourceDetails_State:
+			var ev string
+			if err := d.ReadString(schemas.RouterOutputSourceEndpointAssociatedResourceDetails_State, &ev); err != nil {
+				return err
+			}
+			v.State = RouterOutputState(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The configuration settings for a source endpoint that represents a router
+// output.
+type RouterOutputSourceEndpointConfiguration struct {
+
+	// The Amazon Resource Name (ARN) of the router output that the source endpoint
+	// represents.
+	//
+	// This member is required.
+	RouterOutputArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RouterOutputSourceEndpointConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterOutputSourceEndpointConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouterOutputSourceEndpointConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RouterOutputArn != nil {
+		s.WriteString(schemas.RouterOutputSourceEndpointConfiguration_RouterOutputArn, *v.RouterOutputArn)
+	}
+}
+func (v *RouterOutputSourceEndpointConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouterOutputSourceEndpointConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouterOutputSourceEndpointConfiguration_RouterOutputArn:
+			v.RouterOutputArn = new(string)
+			return d.ReadString(schemas.RouterOutputSourceEndpointConfiguration_RouterOutputArn, v.RouterOutputArn)
+		}
+		return nil
+	})
+}
+
+// The connection details for a source endpoint that represents a router output.
+type RouterOutputSourceEndpointConnectionDetails struct {
+
+	// The encryption settings for an endpoint connection. This is a union type, so
+	// exactly one of its members is set: secretsManager when you store the encryption
+	// key or passphrase in Secrets Manager, or automatic when you let MediaConnect
+	// determine the encryption key when the endpoint connects.
+	DestinationDecryptionConfiguration EndpointEncryptionConfiguration
+
+	// The type of decryption that the destination uses for the connection.
+	DestinationDecryptionType EndpointEncryptionType
+
+	// The type of the connected destination endpoint.
+	DestinationEndpointType DestinationEndpointType
+
+	noSmithyDocumentSerde
+}
+
+func (v *RouterOutputSourceEndpointConnectionDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterOutputSourceEndpointConnectionDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RouterOutputSourceEndpointConnectionDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationDecryptionConfiguration != nil {
+		serializeEndpointEncryptionConfiguration(s, schemas.RouterOutputSourceEndpointConnectionDetails_DestinationDecryptionConfiguration, v.DestinationDecryptionConfiguration)
+	}
+	if v.DestinationDecryptionType != "" {
+		s.WriteString(schemas.RouterOutputSourceEndpointConnectionDetails_DestinationDecryptionType, string(v.DestinationDecryptionType))
+	}
+	if v.DestinationEndpointType != "" {
+		s.WriteString(schemas.RouterOutputSourceEndpointConnectionDetails_DestinationEndpointType, string(v.DestinationEndpointType))
+	}
+}
+func (v *RouterOutputSourceEndpointConnectionDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RouterOutputSourceEndpointConnectionDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RouterOutputSourceEndpointConnectionDetails_DestinationDecryptionConfiguration:
+			return deserializeEndpointEncryptionConfiguration(d, schemas.RouterOutputSourceEndpointConnectionDetails_DestinationDecryptionConfiguration, &v.DestinationDecryptionConfiguration)
+		case schemas.RouterOutputSourceEndpointConnectionDetails_DestinationDecryptionType:
+			var ev string
+			if err := d.ReadString(schemas.RouterOutputSourceEndpointConnectionDetails_DestinationDecryptionType, &ev); err != nil {
+				return err
+			}
+			v.DestinationDecryptionType = EndpointEncryptionType(ev)
+			return nil
+		case schemas.RouterOutputSourceEndpointConnectionDetails_DestinationEndpointType:
+			var ev string
+			if err := d.ReadString(schemas.RouterOutputSourceEndpointConnectionDetails_DestinationEndpointType, &ev); err != nil {
+				return err
+			}
+			v.DestinationEndpointType = DestinationEndpointType(ev)
+			return nil
+		}
+		return nil
+	})
+}
 
 // Information about the router output's stream, including connection state and
 // destination details. The specific details provided vary based on the router
@@ -3733,6 +12503,7 @@ func (*RouterOutputProtocolConfigurationMemberSrtListener) isRouterOutputProtoco
 //
 //	RouterOutputStreamDetailsMemberMediaConnectFlow
 //	RouterOutputStreamDetailsMemberMediaLiveInput
+//	RouterOutputStreamDetailsMemberSourceEndpoint
 //	RouterOutputStreamDetailsMemberStandard
 type RouterOutputStreamDetails interface {
 	isRouterOutputStreamDetails()
@@ -3747,6 +12518,14 @@ type RouterOutputStreamDetailsMemberMediaConnectFlow struct {
 }
 
 func (*RouterOutputStreamDetailsMemberMediaConnectFlow) isRouterOutputStreamDetails() {}
+func (v *RouterOutputStreamDetailsMemberMediaConnectFlow) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterOutputStreamDetails_MediaConnectFlow)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterOutputStreamDetailsMemberMediaConnectFlow) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Configuration details for a MediaLive input when used as a router output
 // destination.
@@ -3757,6 +12536,32 @@ type RouterOutputStreamDetailsMemberMediaLiveInput struct {
 }
 
 func (*RouterOutputStreamDetailsMemberMediaLiveInput) isRouterOutputStreamDetails() {}
+func (v *RouterOutputStreamDetailsMemberMediaLiveInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterOutputStreamDetails_MediaLiveInput)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterOutputStreamDetailsMemberMediaLiveInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Configuration details for a router output stream that is represented by a
+// source endpoint.
+type RouterOutputStreamDetailsMemberSourceEndpoint struct {
+	Value SourceEndpointRouterOutputStreamDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*RouterOutputStreamDetailsMemberSourceEndpoint) isRouterOutputStreamDetails() {}
+func (v *RouterOutputStreamDetailsMemberSourceEndpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterOutputStreamDetails_SourceEndpoint)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterOutputStreamDetailsMemberSourceEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Configuration details for a standard router output stream type. Contains
 // information about the destination IP address and connection state for basic
@@ -3768,6 +12573,612 @@ type RouterOutputStreamDetailsMemberStandard struct {
 }
 
 func (*RouterOutputStreamDetailsMemberStandard) isRouterOutputStreamDetails() {}
+func (v *RouterOutputStreamDetailsMemberStandard) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RouterOutputStreamDetails_Standard)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RouterOutputStreamDetailsMemberStandard) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Metadata about the audio and video media that is part of the RTMP source
+// content. This includes details about the individual streams.
+type RtmpMediaInfo struct {
+
+	// A list of the individual audio and video streams that make up the RTMP source.
+	// This includes details about each stream's codec, resolution, frame rate, audio
+	// channels, and other parameters.
+	//
+	// This member is required.
+	Streams []RtmpMediaStreamInfo
+
+	noSmithyDocumentSerde
+}
+
+func (v *RtmpMediaInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RtmpMediaInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RtmpMediaInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Streams != nil {
+		serializeRtmpMediaStreamInfoList(s, schemas.RtmpMediaInfo_Streams, v.Streams)
+	}
+}
+func (v *RtmpMediaInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RtmpMediaInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RtmpMediaInfo_Streams:
+			return deserializeRtmpMediaStreamInfoList(d, schemas.RtmpMediaInfo_Streams, &v.Streams)
+		}
+		return nil
+	})
+}
+
+// Information about a single audio or video stream that is part of an RTMP
+// source. This includes details about the stream type, codec, resolution, frame
+// rate, audio channels, and sample rate.
+type RtmpMediaStreamInfo struct {
+
+	// The codec used for the stream.
+	//
+	// This member is required.
+	Codec *string
+
+	// A unique identifier for the stream.
+	//
+	// This member is required.
+	StreamId *int32
+
+	// The type of stream (for example, VIDEO or AUDIO ).
+	//
+	// This member is required.
+	StreamType SourceMediaStreamType
+
+	// The number of audio channels in the stream. Used when the streamType is AUDIO .
+	Channels *int32
+
+	// The color signaling of the video stream. Used when the streamType is VIDEO .
+	Color *ColorInformation
+
+	// The number of video frames displayed per second. Used when the streamType is
+	// VIDEO .
+	FrameRate *string
+
+	// The width and height dimensions of the video frame in pixels. Used when the
+	// streamType is VIDEO .
+	FrameResolution *FrameResolution
+
+	// The language of the audio stream. Used when the streamType is AUDIO .
+	Language *string
+
+	// The number of audio samples captured per second. Used when the streamType is
+	// AUDIO .
+	SampleRate *int32
+
+	// The sample bit size used by the audio stream. Used when the streamType is AUDIO .
+	SampleSize *int32
+
+	// The method used to display video frames. Used when the streamType is VIDEO .
+	ScanMode ScanMode
+
+	noSmithyDocumentSerde
+}
+
+func (v *RtmpMediaStreamInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RtmpMediaStreamInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RtmpMediaStreamInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Channels != nil {
+		s.WriteInt32(schemas.RtmpMediaStreamInfo_Channels, *v.Channels)
+	}
+	if v.Codec != nil {
+		s.WriteString(schemas.RtmpMediaStreamInfo_Codec, *v.Codec)
+	}
+	if v.Color != nil {
+		s.WriteStruct(schemas.RtmpMediaStreamInfo_Color)
+		v.Color.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FrameRate != nil {
+		s.WriteString(schemas.RtmpMediaStreamInfo_FrameRate, *v.FrameRate)
+	}
+	if v.FrameResolution != nil {
+		s.WriteStruct(schemas.RtmpMediaStreamInfo_FrameResolution)
+		v.FrameResolution.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Language != nil {
+		s.WriteString(schemas.RtmpMediaStreamInfo_Language, *v.Language)
+	}
+	if v.SampleRate != nil {
+		s.WriteInt32(schemas.RtmpMediaStreamInfo_SampleRate, *v.SampleRate)
+	}
+	if v.SampleSize != nil {
+		s.WriteInt32(schemas.RtmpMediaStreamInfo_SampleSize, *v.SampleSize)
+	}
+	if v.ScanMode != "" {
+		s.WriteString(schemas.RtmpMediaStreamInfo_ScanMode, string(v.ScanMode))
+	}
+	if v.StreamId != nil {
+		s.WriteInt32(schemas.RtmpMediaStreamInfo_StreamId, *v.StreamId)
+	}
+	if v.StreamType != "" {
+		s.WriteString(schemas.RtmpMediaStreamInfo_StreamType, string(v.StreamType))
+	}
+}
+func (v *RtmpMediaStreamInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RtmpMediaStreamInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RtmpMediaStreamInfo_Channels:
+			v.Channels = new(int32)
+			return d.ReadInt32(schemas.RtmpMediaStreamInfo_Channels, v.Channels)
+		case schemas.RtmpMediaStreamInfo_Codec:
+			v.Codec = new(string)
+			return d.ReadString(schemas.RtmpMediaStreamInfo_Codec, v.Codec)
+		case schemas.RtmpMediaStreamInfo_Color:
+			v.Color = &ColorInformation{}
+			return v.Color.Deserialize(d)
+		case schemas.RtmpMediaStreamInfo_FrameRate:
+			v.FrameRate = new(string)
+			return d.ReadString(schemas.RtmpMediaStreamInfo_FrameRate, v.FrameRate)
+		case schemas.RtmpMediaStreamInfo_FrameResolution:
+			v.FrameResolution = &FrameResolution{}
+			return v.FrameResolution.Deserialize(d)
+		case schemas.RtmpMediaStreamInfo_Language:
+			v.Language = new(string)
+			return d.ReadString(schemas.RtmpMediaStreamInfo_Language, v.Language)
+		case schemas.RtmpMediaStreamInfo_SampleRate:
+			v.SampleRate = new(int32)
+			return d.ReadInt32(schemas.RtmpMediaStreamInfo_SampleRate, v.SampleRate)
+		case schemas.RtmpMediaStreamInfo_SampleSize:
+			v.SampleSize = new(int32)
+			return d.ReadInt32(schemas.RtmpMediaStreamInfo_SampleSize, v.SampleSize)
+		case schemas.RtmpMediaStreamInfo_ScanMode:
+			var ev string
+			if err := d.ReadString(schemas.RtmpMediaStreamInfo_ScanMode, &ev); err != nil {
+				return err
+			}
+			v.ScanMode = ScanMode(ev)
+			return nil
+		case schemas.RtmpMediaStreamInfo_StreamId:
+			v.StreamId = new(int32)
+			return d.ReadInt32(schemas.RtmpMediaStreamInfo_StreamId, v.StreamId)
+		case schemas.RtmpMediaStreamInfo_StreamType:
+			var ev string
+			if err := d.ReadString(schemas.RtmpMediaStreamInfo_StreamType, &ev); err != nil {
+				return err
+			}
+			v.StreamType = SourceMediaStreamType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The configuration settings for the RTMP (Real-Time Messaging Protocol)
+// application and stream names.
+//
+// The following types satisfy this interface:
+//
+//	RtmpPushNamingConfigurationMemberAutomatic
+//	RtmpPushNamingConfigurationMemberManual
+type RtmpPushNamingConfiguration interface {
+	isRtmpPushNamingConfiguration()
+}
+
+// The naming configuration where MediaConnect generates the application and
+// stream names.
+type RtmpPushNamingConfigurationMemberAutomatic struct {
+	Value AutomaticRtmpPushNamingConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*RtmpPushNamingConfigurationMemberAutomatic) isRtmpPushNamingConfiguration() {}
+func (v *RtmpPushNamingConfigurationMemberAutomatic) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RtmpPushNamingConfiguration_Automatic)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RtmpPushNamingConfigurationMemberAutomatic) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The naming configuration where you specify the application and stream names.
+type RtmpPushNamingConfigurationMemberManual struct {
+	Value ManualRtmpPushNamingConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*RtmpPushNamingConfigurationMemberManual) isRtmpPushNamingConfiguration() {}
+func (v *RtmpPushNamingConfigurationMemberManual) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RtmpPushNamingConfiguration_Manual)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RtmpPushNamingConfigurationMemberManual) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The settings for an output that pushes a stream to a destination using the RTMP
+// (Real-Time Messaging Protocol) protocol, or RTMPS (RTMP over TLS) when TLS
+// encryption is specified. These settings include the application and stream
+// names, and optional TLS encryption configuration.
+type RtmpPushOutputSettings struct {
+
+	// The name of the RTMP application on the destination server. Together with the
+	// stream name, the application name forms the RTMP URL path, in the pattern
+	// rtmp://destinationAddress/applicationName/streamName .
+	//
+	// This member is required.
+	ApplicationName *string
+
+	// The name of the RTMP stream that the output publishes to the destination
+	// application. The stream name forms the final segment of the RTMP URL path.
+	//
+	// This member is required.
+	StreamName *string
+
+	// The TLS encryption settings for the output. When you specify these settings,
+	// the output uses RTMPS (RTMP over TLS) to establish a secure, encrypted
+	// connection to the destination server.
+	TlsEncryption *TlsEncryption
+
+	noSmithyDocumentSerde
+}
+
+func (v *RtmpPushOutputSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RtmpPushOutputSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RtmpPushOutputSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplicationName != nil {
+		s.WriteString(schemas.RtmpPushOutputSettings_ApplicationName, *v.ApplicationName)
+	}
+	if v.StreamName != nil {
+		s.WriteString(schemas.RtmpPushOutputSettings_StreamName, *v.StreamName)
+	}
+	if v.TlsEncryption != nil {
+		s.WriteStruct(schemas.RtmpPushOutputSettings_TlsEncryption)
+		v.TlsEncryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RtmpPushOutputSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RtmpPushOutputSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RtmpPushOutputSettings_ApplicationName:
+			v.ApplicationName = new(string)
+			return d.ReadString(schemas.RtmpPushOutputSettings_ApplicationName, v.ApplicationName)
+		case schemas.RtmpPushOutputSettings_StreamName:
+			v.StreamName = new(string)
+			return d.ReadString(schemas.RtmpPushOutputSettings_StreamName, v.StreamName)
+		case schemas.RtmpPushOutputSettings_TlsEncryption:
+			v.TlsEncryption = &TlsEncryption{}
+			return v.TlsEncryption.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The configuration settings for a router input using the RTMP (Real-Time
+// Messaging Protocol) protocol.
+type RtmpPushRouterInputConfiguration struct {
+
+	// The configuration settings for the application and stream names.
+	//
+	// This member is required.
+	NamingConfiguration RtmpPushNamingConfiguration
+
+	// The port number for the RTMP protocol. The only valid value is 1935 .
+	//
+	// This member is required.
+	Port *int32
+
+	// The naming type. If you specify it, it must match the naming configuration.
+	NamingType RtmpPushNamingType
+
+	noSmithyDocumentSerde
+}
+
+func (v *RtmpPushRouterInputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RtmpPushRouterInputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RtmpPushRouterInputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NamingConfiguration != nil {
+		serializeRtmpPushNamingConfiguration(s, schemas.RtmpPushRouterInputConfiguration_NamingConfiguration, v.NamingConfiguration)
+	}
+	if v.NamingType != "" {
+		s.WriteString(schemas.RtmpPushRouterInputConfiguration_NamingType, string(v.NamingType))
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.RtmpPushRouterInputConfiguration_Port, *v.Port)
+	}
+}
+func (v *RtmpPushRouterInputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RtmpPushRouterInputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RtmpPushRouterInputConfiguration_NamingConfiguration:
+			return deserializeRtmpPushNamingConfiguration(d, schemas.RtmpPushRouterInputConfiguration_NamingConfiguration, &v.NamingConfiguration)
+		case schemas.RtmpPushRouterInputConfiguration_NamingType:
+			var ev string
+			if err := d.ReadString(schemas.RtmpPushRouterInputConfiguration_NamingType, &ev); err != nil {
+				return err
+			}
+			v.NamingType = RtmpPushNamingType(ev)
+			return nil
+		case schemas.RtmpPushRouterInputConfiguration_Port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.RtmpPushRouterInputConfiguration_Port, v.Port)
+		}
+		return nil
+	})
+}
+
+// The configuration settings for a router output that pushes a stream to a
+// destination using the RTMP (Real-Time Messaging Protocol) protocol, or RTMPS
+// (RTMP over TLS) when TLS encryption is specified. These settings include the
+// destination address and port, the application and stream names, and optional TLS
+// encryption configuration.
+type RtmpPushRouterOutputConfiguration struct {
+
+	// The name of the RTMP application on the destination server. Together with the
+	// stream name, the application name forms the RTMP URL path, in the pattern
+	// rtmp://destinationAddress/applicationName/streamName .
+	//
+	// This member is required.
+	ApplicationName *string
+
+	// The IP address or hostname of the destination RTMP server that the router
+	// output pushes the stream to. Provide only the server address; specify the
+	// application and stream names separately.
+	//
+	// This member is required.
+	DestinationAddress *string
+
+	// The TCP port on the destination RTMP server. For RTMP, valid values range from
+	// 1024 to 65535 . For RTMPS (RTMP over TLS), valid values are 443 or 1024 to 65535
+	// . RTMP typically uses port 1935 , and RTMPS typically uses port 443 .
+	//
+	// This member is required.
+	DestinationPort *int32
+
+	// The name of the RTMP stream that the output publishes to the destination
+	// application. The stream name forms the final segment of the RTMP URL path.
+	//
+	// This member is required.
+	StreamName *string
+
+	// The TLS encryption settings for the output. When you specify these settings,
+	// the output uses RTMPS (RTMP over TLS) to establish a secure, encrypted
+	// connection to the destination server.
+	TlsEncryption *TlsEncryption
+
+	noSmithyDocumentSerde
+}
+
+func (v *RtmpPushRouterOutputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RtmpPushRouterOutputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RtmpPushRouterOutputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplicationName != nil {
+		s.WriteString(schemas.RtmpPushRouterOutputConfiguration_ApplicationName, *v.ApplicationName)
+	}
+	if v.DestinationAddress != nil {
+		s.WriteString(schemas.RtmpPushRouterOutputConfiguration_DestinationAddress, *v.DestinationAddress)
+	}
+	if v.DestinationPort != nil {
+		s.WriteInt32(schemas.RtmpPushRouterOutputConfiguration_DestinationPort, *v.DestinationPort)
+	}
+	if v.StreamName != nil {
+		s.WriteString(schemas.RtmpPushRouterOutputConfiguration_StreamName, *v.StreamName)
+	}
+	if v.TlsEncryption != nil {
+		s.WriteStruct(schemas.RtmpPushRouterOutputConfiguration_TlsEncryption)
+		v.TlsEncryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RtmpPushRouterOutputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RtmpPushRouterOutputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RtmpPushRouterOutputConfiguration_ApplicationName:
+			v.ApplicationName = new(string)
+			return d.ReadString(schemas.RtmpPushRouterOutputConfiguration_ApplicationName, v.ApplicationName)
+		case schemas.RtmpPushRouterOutputConfiguration_DestinationAddress:
+			v.DestinationAddress = new(string)
+			return d.ReadString(schemas.RtmpPushRouterOutputConfiguration_DestinationAddress, v.DestinationAddress)
+		case schemas.RtmpPushRouterOutputConfiguration_DestinationPort:
+			v.DestinationPort = new(int32)
+			return d.ReadInt32(schemas.RtmpPushRouterOutputConfiguration_DestinationPort, v.DestinationPort)
+		case schemas.RtmpPushRouterOutputConfiguration_StreamName:
+			v.StreamName = new(string)
+			return d.ReadString(schemas.RtmpPushRouterOutputConfiguration_StreamName, v.StreamName)
+		case schemas.RtmpPushRouterOutputConfiguration_TlsEncryption:
+			v.TlsEncryption = &TlsEncryption{}
+			return v.TlsEncryption.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The settings for the RTMP (Real-Time Messaging Protocol) source.
+type RtmpPushSourceSettings struct {
+
+	// The name of the RTMP application. Together with the stream name, the
+	// application name forms the RTMP URL path, in the pattern
+	// rtmp://ingestAddress/applicationName/streamName .
+	//
+	// This member is required.
+	ApplicationName *string
+
+	// The naming type that the source uses. With AUTOMATIC naming, MediaConnect
+	// generates the application and stream names.
+	//
+	// This member is required.
+	NamingType RtmpPushNamingType
+
+	// The name of the RTMP stream. The stream name forms the final segment of the
+	// RTMP URL path.
+	//
+	// This member is required.
+	StreamName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RtmpPushSourceSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RtmpPushSourceSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RtmpPushSourceSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplicationName != nil {
+		s.WriteString(schemas.RtmpPushSourceSettings_ApplicationName, *v.ApplicationName)
+	}
+	if v.NamingType != "" {
+		s.WriteString(schemas.RtmpPushSourceSettings_NamingType, string(v.NamingType))
+	}
+	if v.StreamName != nil {
+		s.WriteString(schemas.RtmpPushSourceSettings_StreamName, *v.StreamName)
+	}
+}
+func (v *RtmpPushSourceSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RtmpPushSourceSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RtmpPushSourceSettings_ApplicationName:
+			v.ApplicationName = new(string)
+			return d.ReadString(schemas.RtmpPushSourceSettings_ApplicationName, v.ApplicationName)
+		case schemas.RtmpPushSourceSettings_NamingType:
+			var ev string
+			if err := d.ReadString(schemas.RtmpPushSourceSettings_NamingType, &ev); err != nil {
+				return err
+			}
+			v.NamingType = RtmpPushNamingType(ev)
+			return nil
+		case schemas.RtmpPushSourceSettings_StreamName:
+			v.StreamName = new(string)
+			return d.ReadString(schemas.RtmpPushSourceSettings_StreamName, v.StreamName)
+		}
+		return nil
+	})
+}
+
+// Configuration details for an RTMP (Real-Time Messaging Protocol) router input
+// stream, including the application and stream names.
+type RtmpPushStreamDetails struct {
+
+	// The name of the RTMP application.
+	//
+	// This member is required.
+	ApplicationName *string
+
+	// The name of the RTMP stream.
+	//
+	// This member is required.
+	StreamName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RtmpPushStreamDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RtmpPushStreamDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RtmpPushStreamDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplicationName != nil {
+		s.WriteString(schemas.RtmpPushStreamDetails_ApplicationName, *v.ApplicationName)
+	}
+	if v.StreamName != nil {
+		s.WriteString(schemas.RtmpPushStreamDetails_StreamName, *v.StreamName)
+	}
+}
+func (v *RtmpPushStreamDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RtmpPushStreamDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RtmpPushStreamDetails_ApplicationName:
+			v.ApplicationName = new(string)
+			return d.ReadString(schemas.RtmpPushStreamDetails_ApplicationName, v.ApplicationName)
+		case schemas.RtmpPushStreamDetails_StreamName:
+			v.StreamName = new(string)
+			return d.ReadString(schemas.RtmpPushStreamDetails_StreamName, v.StreamName)
+		}
+		return nil
+	})
+}
+
+// Information about the RTMP (Real-Time Messaging Protocol) source. This includes
+// the application name, the stream name, and metadata about the audio and video
+// streams.
+type RtmpSourceMetadataInfo struct {
+
+	// Information about the audio and video streams that are part of the RTMP source.
+	//
+	// This member is required.
+	MediaInfo *RtmpMediaInfo
+
+	// The name of the RTMP application.
+	ApplicationName *string
+
+	// The name of the RTMP stream.
+	StreamName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RtmpSourceMetadataInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RtmpSourceMetadataInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RtmpSourceMetadataInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplicationName != nil {
+		s.WriteString(schemas.RtmpSourceMetadataInfo_ApplicationName, *v.ApplicationName)
+	}
+	if v.MediaInfo != nil {
+		s.WriteStruct(schemas.RtmpSourceMetadataInfo_MediaInfo)
+		v.MediaInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StreamName != nil {
+		s.WriteString(schemas.RtmpSourceMetadataInfo_StreamName, *v.StreamName)
+	}
+}
+func (v *RtmpSourceMetadataInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RtmpSourceMetadataInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RtmpSourceMetadataInfo_ApplicationName:
+			v.ApplicationName = new(string)
+			return d.ReadString(schemas.RtmpSourceMetadataInfo_ApplicationName, v.ApplicationName)
+		case schemas.RtmpSourceMetadataInfo_MediaInfo:
+			v.MediaInfo = &RtmpMediaInfo{}
+			return v.MediaInfo.Deserialize(d)
+		case schemas.RtmpSourceMetadataInfo_StreamName:
+			v.StreamName = new(string)
+			return d.ReadString(schemas.RtmpSourceMetadataInfo_StreamName, v.StreamName)
+		}
+		return nil
+	})
+}
 
 // The configuration settings for a Router Input using the RTP (Real-Time
 // Transport Protocol) protocol, including the port and forward error correction
@@ -3784,6 +13195,38 @@ type RtpRouterInputConfiguration struct {
 	ForwardErrorCorrection ForwardErrorCorrectionState
 
 	noSmithyDocumentSerde
+}
+
+func (v *RtpRouterInputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RtpRouterInputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RtpRouterInputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ForwardErrorCorrection != "" {
+		s.WriteString(schemas.RtpRouterInputConfiguration_ForwardErrorCorrection, string(v.ForwardErrorCorrection))
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.RtpRouterInputConfiguration_Port, *v.Port)
+	}
+}
+func (v *RtpRouterInputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RtpRouterInputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RtpRouterInputConfiguration_ForwardErrorCorrection:
+			var ev string
+			if err := d.ReadString(schemas.RtpRouterInputConfiguration_ForwardErrorCorrection, &ev); err != nil {
+				return err
+			}
+			v.ForwardErrorCorrection = ForwardErrorCorrectionState(ev)
+			return nil
+		case schemas.RtpRouterInputConfiguration_Port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.RtpRouterInputConfiguration_Port, v.Port)
+		}
+		return nil
+	})
 }
 
 // The configuration settings for a router output using the RTP (Real-Time
@@ -3810,6 +13253,156 @@ type RtpRouterOutputConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RtpRouterOutputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RtpRouterOutputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RtpRouterOutputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationAddress != nil {
+		s.WriteString(schemas.RtpRouterOutputConfiguration_DestinationAddress, *v.DestinationAddress)
+	}
+	if v.DestinationPort != nil {
+		s.WriteInt32(schemas.RtpRouterOutputConfiguration_DestinationPort, *v.DestinationPort)
+	}
+	if v.ForwardErrorCorrection != "" {
+		s.WriteString(schemas.RtpRouterOutputConfiguration_ForwardErrorCorrection, string(v.ForwardErrorCorrection))
+	}
+}
+func (v *RtpRouterOutputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RtpRouterOutputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RtpRouterOutputConfiguration_DestinationAddress:
+			v.DestinationAddress = new(string)
+			return d.ReadString(schemas.RtpRouterOutputConfiguration_DestinationAddress, v.DestinationAddress)
+		case schemas.RtpRouterOutputConfiguration_DestinationPort:
+			v.DestinationPort = new(int32)
+			return d.ReadInt32(schemas.RtpRouterOutputConfiguration_DestinationPort, v.DestinationPort)
+		case schemas.RtpRouterOutputConfiguration_ForwardErrorCorrection:
+			var ev string
+			if err := d.ReadString(schemas.RtpRouterOutputConfiguration_ForwardErrorCorrection, &ev); err != nil {
+				return err
+			}
+			v.ForwardErrorCorrection = ForwardErrorCorrectionState(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The configuration settings for a destination endpoint that uses the RTP
+// protocol.
+type RtpStandardDestinationEndpointConfiguration struct {
+
+	// The IP address on which the destination endpoint receives content.
+	//
+	// This member is required.
+	DestinationAddress *string
+
+	// The port on which the destination endpoint receives content. The valid range is
+	// 1024 to 65531.
+	//
+	// This member is required.
+	DestinationIngestPort *int32
+
+	// Indicates whether forward error correction (FEC) is enabled for the destination
+	// endpoint.
+	//
+	// This member is required.
+	ForwardErrorCorrectionState ForwardErrorCorrectionState
+
+	noSmithyDocumentSerde
+}
+
+func (v *RtpStandardDestinationEndpointConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RtpStandardDestinationEndpointConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RtpStandardDestinationEndpointConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationAddress != nil {
+		s.WriteString(schemas.RtpStandardDestinationEndpointConfiguration_DestinationAddress, *v.DestinationAddress)
+	}
+	if v.DestinationIngestPort != nil {
+		s.WriteInt32(schemas.RtpStandardDestinationEndpointConfiguration_DestinationIngestPort, *v.DestinationIngestPort)
+	}
+	if v.ForwardErrorCorrectionState != "" {
+		s.WriteString(schemas.RtpStandardDestinationEndpointConfiguration_ForwardErrorCorrectionState, string(v.ForwardErrorCorrectionState))
+	}
+}
+func (v *RtpStandardDestinationEndpointConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RtpStandardDestinationEndpointConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RtpStandardDestinationEndpointConfiguration_DestinationAddress:
+			v.DestinationAddress = new(string)
+			return d.ReadString(schemas.RtpStandardDestinationEndpointConfiguration_DestinationAddress, v.DestinationAddress)
+		case schemas.RtpStandardDestinationEndpointConfiguration_DestinationIngestPort:
+			v.DestinationIngestPort = new(int32)
+			return d.ReadInt32(schemas.RtpStandardDestinationEndpointConfiguration_DestinationIngestPort, v.DestinationIngestPort)
+		case schemas.RtpStandardDestinationEndpointConfiguration_ForwardErrorCorrectionState:
+			var ev string
+			if err := d.ReadString(schemas.RtpStandardDestinationEndpointConfiguration_ForwardErrorCorrectionState, &ev); err != nil {
+				return err
+			}
+			v.ForwardErrorCorrectionState = ForwardErrorCorrectionState(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The configuration settings for a source endpoint that uses the RTP protocol.
+type RtpStandardSourceEndpointConfiguration struct {
+
+	// The port on the destination that receives the content. The valid range is 3000
+	// to 30000.
+	//
+	// This member is required.
+	DestinationIngestPort *int32
+
+	// Indicates whether forward error correction (FEC) is enabled for the source
+	// endpoint.
+	//
+	// This member is required.
+	ForwardErrorCorrectionState ForwardErrorCorrectionState
+
+	noSmithyDocumentSerde
+}
+
+func (v *RtpStandardSourceEndpointConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RtpStandardSourceEndpointConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RtpStandardSourceEndpointConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationIngestPort != nil {
+		s.WriteInt32(schemas.RtpStandardSourceEndpointConfiguration_DestinationIngestPort, *v.DestinationIngestPort)
+	}
+	if v.ForwardErrorCorrectionState != "" {
+		s.WriteString(schemas.RtpStandardSourceEndpointConfiguration_ForwardErrorCorrectionState, string(v.ForwardErrorCorrectionState))
+	}
+}
+func (v *RtpStandardSourceEndpointConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RtpStandardSourceEndpointConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RtpStandardSourceEndpointConfiguration_DestinationIngestPort:
+			v.DestinationIngestPort = new(int32)
+			return d.ReadInt32(schemas.RtpStandardSourceEndpointConfiguration_DestinationIngestPort, v.DestinationIngestPort)
+		case schemas.RtpStandardSourceEndpointConfiguration_ForwardErrorCorrectionState:
+			var ev string
+			if err := d.ReadString(schemas.RtpStandardSourceEndpointConfiguration_ForwardErrorCorrectionState, &ev); err != nil {
+				return err
+			}
+			v.ForwardErrorCorrectionState = ForwardErrorCorrectionState(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The configuration settings for transit encryption using Secrets Manager,
 // including the secret ARN and role ARN.
 type SecretsManagerEncryptionKeyConfiguration struct {
@@ -3828,6 +13421,93 @@ type SecretsManagerEncryptionKeyConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SecretsManagerEncryptionKeyConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SecretsManagerEncryptionKeyConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SecretsManagerEncryptionKeyConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RoleArn != nil {
+		s.WriteString(schemas.SecretsManagerEncryptionKeyConfiguration_RoleArn, *v.RoleArn)
+	}
+	if v.SecretArn != nil {
+		s.WriteString(schemas.SecretsManagerEncryptionKeyConfiguration_SecretArn, *v.SecretArn)
+	}
+}
+func (v *SecretsManagerEncryptionKeyConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SecretsManagerEncryptionKeyConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SecretsManagerEncryptionKeyConfiguration_RoleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.SecretsManagerEncryptionKeyConfiguration_RoleArn, v.RoleArn)
+		case schemas.SecretsManagerEncryptionKeyConfiguration_SecretArn:
+			v.SecretArn = new(string)
+			return d.ReadString(schemas.SecretsManagerEncryptionKeyConfiguration_SecretArn, v.SecretArn)
+		}
+		return nil
+	})
+}
+
+// The endpoint encryption configuration for connections that use a key or
+// passphrase that you store in Secrets Manager.
+type SecretsManagerEndpointEncryptionConfiguration struct {
+
+	// The Secrets Manager secret that holds the key or passphrase used to encrypt the
+	// connection.
+	//
+	// This member is required.
+	EncryptionSecret *EndpointEncryptionSecretConfiguration
+
+	// The type of secret used to encrypt the connection. Valid values include the
+	// following:
+	//
+	//   - AES_128_KEY – A 128-bit AES encryption key.
+	//
+	//   - AES_192_KEY – A 192-bit AES encryption key.
+	//
+	//   - AES_256_KEY – A 256-bit AES encryption key.
+	//
+	//   - SRT_PASSPHRASE – An SRT passphrase.
+	EncryptionSecretType EndpointEncryptionSecretType
+
+	noSmithyDocumentSerde
+}
+
+func (v *SecretsManagerEndpointEncryptionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SecretsManagerEndpointEncryptionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SecretsManagerEndpointEncryptionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionSecret != nil {
+		s.WriteStruct(schemas.SecretsManagerEndpointEncryptionConfiguration_EncryptionSecret)
+		v.EncryptionSecret.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EncryptionSecretType != "" {
+		s.WriteString(schemas.SecretsManagerEndpointEncryptionConfiguration_EncryptionSecretType, string(v.EncryptionSecretType))
+	}
+}
+func (v *SecretsManagerEndpointEncryptionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SecretsManagerEndpointEncryptionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SecretsManagerEndpointEncryptionConfiguration_EncryptionSecret:
+			v.EncryptionSecret = &EndpointEncryptionSecretConfiguration{}
+			return v.EncryptionSecret.Deserialize(d)
+		case schemas.SecretsManagerEndpointEncryptionConfiguration_EncryptionSecretType:
+			var ev string
+			if err := d.ReadString(schemas.SecretsManagerEndpointEncryptionConfiguration_EncryptionSecretType, &ev); err != nil {
+				return err
+			}
+			v.EncryptionSecretType = EndpointEncryptionSecretType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The source configuration for cloud flows receiving a stream from a bridge.
 type SetGatewayBridgeSourceRequest struct {
 
@@ -3840,6 +13520,68 @@ type SetGatewayBridgeSourceRequest struct {
 	VpcInterfaceAttachment *VpcInterfaceAttachment
 
 	noSmithyDocumentSerde
+}
+
+func (v *SetGatewayBridgeSourceRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SetGatewayBridgeSourceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SetGatewayBridgeSourceRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BridgeArn != nil {
+		s.WriteString(schemas.SetGatewayBridgeSourceRequest_BridgeArn, *v.BridgeArn)
+	}
+	if v.VpcInterfaceAttachment != nil {
+		s.WriteStruct(schemas.SetGatewayBridgeSourceRequest_VpcInterfaceAttachment)
+		v.VpcInterfaceAttachment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SetGatewayBridgeSourceRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SetGatewayBridgeSourceRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SetGatewayBridgeSourceRequest_BridgeArn:
+			v.BridgeArn = new(string)
+			return d.ReadString(schemas.SetGatewayBridgeSourceRequest_BridgeArn, v.BridgeArn)
+		case schemas.SetGatewayBridgeSourceRequest_VpcInterfaceAttachment:
+			v.VpcInterfaceAttachment = &VpcInterfaceAttachment{}
+			return v.VpcInterfaceAttachment.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The settings for the RTMP (Real-Time Messaging Protocol) source.
+type SetRtmpPushSourceSettings struct {
+
+	// The configuration settings for the application and stream names.
+	//
+	// This member is required.
+	NamingConfiguration RtmpPushNamingConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *SetRtmpPushSourceSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SetRtmpPushSourceSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SetRtmpPushSourceSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NamingConfiguration != nil {
+		serializeRtmpPushNamingConfiguration(s, schemas.SetRtmpPushSourceSettings_NamingConfiguration, v.NamingConfiguration)
+	}
+}
+func (v *SetRtmpPushSourceSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SetRtmpPushSourceSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SetRtmpPushSourceSettings_NamingConfiguration:
+			return deserializeRtmpPushNamingConfiguration(d, schemas.SetRtmpPushSourceSettings_NamingConfiguration, &v.NamingConfiguration)
+		}
+		return nil
+	})
 }
 
 // The settings for the source of the flow.
@@ -3907,6 +13649,9 @@ type SetSourceRequest struct {
 	// integration is used.
 	RouterIntegrationTransitDecryption *FlowTransitEncryption
 
+	// The settings for the RTMP (Real-Time Messaging Protocol) source.
+	RtmpPushSettings *SetRtmpPushSourceSettings
+
 	//  The port that the flow uses to send outbound requests to initiate connection
 	// with the sender.
 	SenderControlPort *int32
@@ -3939,6 +13684,182 @@ type SetSourceRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SetSourceRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SetSourceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SetSourceRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Decryption != nil {
+		s.WriteStruct(schemas.SetSourceRequest_Decryption)
+		v.Decryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.SetSourceRequest_Description, *v.Description)
+	}
+	if v.EntitlementArn != nil {
+		s.WriteString(schemas.SetSourceRequest_EntitlementArn, *v.EntitlementArn)
+	}
+	if v.GatewayBridgeSource != nil {
+		s.WriteStruct(schemas.SetSourceRequest_GatewayBridgeSource)
+		v.GatewayBridgeSource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IngestPort != nil {
+		s.WriteInt32(schemas.SetSourceRequest_IngestPort, *v.IngestPort)
+	}
+	if v.MaxBitrate != nil {
+		s.WriteInt32(schemas.SetSourceRequest_MaxBitrate, *v.MaxBitrate)
+	}
+	if v.MaxLatency != nil {
+		s.WriteInt32(schemas.SetSourceRequest_MaxLatency, *v.MaxLatency)
+	}
+	if v.MaxSyncBuffer != nil {
+		s.WriteInt32(schemas.SetSourceRequest_MaxSyncBuffer, *v.MaxSyncBuffer)
+	}
+	if v.MediaStreamSourceConfigurations != nil {
+		serialize__listOfMediaStreamSourceConfigurationRequest(s, schemas.SetSourceRequest_MediaStreamSourceConfigurations, v.MediaStreamSourceConfigurations)
+	}
+	if v.MinLatency != nil {
+		s.WriteInt32(schemas.SetSourceRequest_MinLatency, *v.MinLatency)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.SetSourceRequest_Name, *v.Name)
+	}
+	if v.NdiSourceSettings != nil {
+		s.WriteStruct(schemas.SetSourceRequest_NdiSourceSettings)
+		v.NdiSourceSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.SetSourceRequest_Protocol, string(v.Protocol))
+	}
+	if v.RouterIntegrationState != "" {
+		s.WriteString(schemas.SetSourceRequest_RouterIntegrationState, string(v.RouterIntegrationState))
+	}
+	if v.RouterIntegrationTransitDecryption != nil {
+		s.WriteStruct(schemas.SetSourceRequest_RouterIntegrationTransitDecryption)
+		v.RouterIntegrationTransitDecryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RtmpPushSettings != nil {
+		s.WriteStruct(schemas.SetSourceRequest_RtmpPushSettings)
+		v.RtmpPushSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SenderControlPort != nil {
+		s.WriteInt32(schemas.SetSourceRequest_SenderControlPort, *v.SenderControlPort)
+	}
+	if v.SenderIpAddress != nil {
+		s.WriteString(schemas.SetSourceRequest_SenderIpAddress, *v.SenderIpAddress)
+	}
+	if v.SourceListenerAddress != nil {
+		s.WriteString(schemas.SetSourceRequest_SourceListenerAddress, *v.SourceListenerAddress)
+	}
+	if v.SourceListenerPort != nil {
+		s.WriteInt32(schemas.SetSourceRequest_SourceListenerPort, *v.SourceListenerPort)
+	}
+	if v.SourceTags != nil {
+		serialize__mapOfString(s, schemas.SetSourceRequest_SourceTags, v.SourceTags)
+	}
+	if v.StreamId != nil {
+		s.WriteString(schemas.SetSourceRequest_StreamId, *v.StreamId)
+	}
+	if v.VpcInterfaceName != nil {
+		s.WriteString(schemas.SetSourceRequest_VpcInterfaceName, *v.VpcInterfaceName)
+	}
+	if v.WhitelistCidr != nil {
+		s.WriteString(schemas.SetSourceRequest_WhitelistCidr, *v.WhitelistCidr)
+	}
+}
+func (v *SetSourceRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SetSourceRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SetSourceRequest_Decryption:
+			v.Decryption = &Encryption{}
+			return v.Decryption.Deserialize(d)
+		case schemas.SetSourceRequest_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.SetSourceRequest_Description, v.Description)
+		case schemas.SetSourceRequest_EntitlementArn:
+			v.EntitlementArn = new(string)
+			return d.ReadString(schemas.SetSourceRequest_EntitlementArn, v.EntitlementArn)
+		case schemas.SetSourceRequest_GatewayBridgeSource:
+			v.GatewayBridgeSource = &SetGatewayBridgeSourceRequest{}
+			return v.GatewayBridgeSource.Deserialize(d)
+		case schemas.SetSourceRequest_IngestPort:
+			v.IngestPort = new(int32)
+			return d.ReadInt32(schemas.SetSourceRequest_IngestPort, v.IngestPort)
+		case schemas.SetSourceRequest_MaxBitrate:
+			v.MaxBitrate = new(int32)
+			return d.ReadInt32(schemas.SetSourceRequest_MaxBitrate, v.MaxBitrate)
+		case schemas.SetSourceRequest_MaxLatency:
+			v.MaxLatency = new(int32)
+			return d.ReadInt32(schemas.SetSourceRequest_MaxLatency, v.MaxLatency)
+		case schemas.SetSourceRequest_MaxSyncBuffer:
+			v.MaxSyncBuffer = new(int32)
+			return d.ReadInt32(schemas.SetSourceRequest_MaxSyncBuffer, v.MaxSyncBuffer)
+		case schemas.SetSourceRequest_MediaStreamSourceConfigurations:
+			return deserialize__listOfMediaStreamSourceConfigurationRequest(d, schemas.SetSourceRequest_MediaStreamSourceConfigurations, &v.MediaStreamSourceConfigurations)
+		case schemas.SetSourceRequest_MinLatency:
+			v.MinLatency = new(int32)
+			return d.ReadInt32(schemas.SetSourceRequest_MinLatency, v.MinLatency)
+		case schemas.SetSourceRequest_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.SetSourceRequest_Name, v.Name)
+		case schemas.SetSourceRequest_NdiSourceSettings:
+			v.NdiSourceSettings = &NdiSourceSettings{}
+			return v.NdiSourceSettings.Deserialize(d)
+		case schemas.SetSourceRequest_Protocol:
+			var ev string
+			if err := d.ReadString(schemas.SetSourceRequest_Protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = Protocol(ev)
+			return nil
+		case schemas.SetSourceRequest_RouterIntegrationState:
+			var ev string
+			if err := d.ReadString(schemas.SetSourceRequest_RouterIntegrationState, &ev); err != nil {
+				return err
+			}
+			v.RouterIntegrationState = State(ev)
+			return nil
+		case schemas.SetSourceRequest_RouterIntegrationTransitDecryption:
+			v.RouterIntegrationTransitDecryption = &FlowTransitEncryption{}
+			return v.RouterIntegrationTransitDecryption.Deserialize(d)
+		case schemas.SetSourceRequest_RtmpPushSettings:
+			v.RtmpPushSettings = &SetRtmpPushSourceSettings{}
+			return v.RtmpPushSettings.Deserialize(d)
+		case schemas.SetSourceRequest_SenderControlPort:
+			v.SenderControlPort = new(int32)
+			return d.ReadInt32(schemas.SetSourceRequest_SenderControlPort, v.SenderControlPort)
+		case schemas.SetSourceRequest_SenderIpAddress:
+			v.SenderIpAddress = new(string)
+			return d.ReadString(schemas.SetSourceRequest_SenderIpAddress, v.SenderIpAddress)
+		case schemas.SetSourceRequest_SourceListenerAddress:
+			v.SourceListenerAddress = new(string)
+			return d.ReadString(schemas.SetSourceRequest_SourceListenerAddress, v.SourceListenerAddress)
+		case schemas.SetSourceRequest_SourceListenerPort:
+			v.SourceListenerPort = new(int32)
+			return d.ReadInt32(schemas.SetSourceRequest_SourceListenerPort, v.SourceListenerPort)
+		case schemas.SetSourceRequest_SourceTags:
+			return deserialize__mapOfString(d, schemas.SetSourceRequest_SourceTags, &v.SourceTags)
+		case schemas.SetSourceRequest_StreamId:
+			v.StreamId = new(string)
+			return d.ReadString(schemas.SetSourceRequest_StreamId, v.StreamId)
+		case schemas.SetSourceRequest_VpcInterfaceName:
+			v.VpcInterfaceName = new(string)
+			return d.ReadString(schemas.SetSourceRequest_VpcInterfaceName, v.VpcInterfaceName)
+		case schemas.SetSourceRequest_WhitelistCidr:
+			v.WhitelistCidr = new(string)
+			return d.ReadString(schemas.SetSourceRequest_WhitelistCidr, v.WhitelistCidr)
+		}
+		return nil
+	})
+}
+
 // Configures settings for the SilentAudio metric.
 type SilentAudio struct {
 
@@ -3950,6 +13871,181 @@ type SilentAudio struct {
 	ThresholdSeconds *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *SilentAudio) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SilentAudio)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SilentAudio) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.State != "" {
+		s.WriteString(schemas.SilentAudio_State, string(v.State))
+	}
+	if v.ThresholdSeconds != nil {
+		s.WriteInt32(schemas.SilentAudio_ThresholdSeconds, *v.ThresholdSeconds)
+	}
+}
+func (v *SilentAudio) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SilentAudio, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SilentAudio_State:
+			var ev string
+			if err := d.ReadString(schemas.SilentAudio_State, &ev); err != nil {
+				return err
+			}
+			v.State = State(ev)
+			return nil
+		case schemas.SilentAudio_ThresholdSeconds:
+			v.ThresholdSeconds = new(int32)
+			return d.ReadInt32(schemas.SilentAudio_ThresholdSeconds, v.ThresholdSeconds)
+		}
+		return nil
+	})
+}
+
+// Detects silent audio in the router input's source content and reports it
+// through a CloudWatch metric, an EventBridge event, and a router input message.
+type SilentAudioConfiguration struct {
+
+	// Indicates whether silent audio detection is enabled or disabled.
+	//
+	// This member is required.
+	State ContentQualityAnalysisState
+
+	// The number of consecutive seconds of silence that MediaConnect must detect
+	// before it reports an issue.
+	//
+	// This member is required.
+	ThresholdSeconds *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *SilentAudioConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SilentAudioConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SilentAudioConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.State != "" {
+		s.WriteString(schemas.SilentAudioConfiguration_State, string(v.State))
+	}
+	if v.ThresholdSeconds != nil {
+		s.WriteInt32(schemas.SilentAudioConfiguration_ThresholdSeconds, *v.ThresholdSeconds)
+	}
+}
+func (v *SilentAudioConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SilentAudioConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SilentAudioConfiguration_State:
+			var ev string
+			if err := d.ReadString(schemas.SilentAudioConfiguration_State, &ev); err != nil {
+				return err
+			}
+			v.State = ContentQualityAnalysisState(ev)
+			return nil
+		case schemas.SilentAudioConfiguration_ThresholdSeconds:
+			v.ThresholdSeconds = new(int32)
+			return d.ReadInt32(schemas.SilentAudioConfiguration_ThresholdSeconds, v.ThresholdSeconds)
+		}
+		return nil
+	})
+}
+
+// The configuration settings for remapping the identification numbers of
+// elementary streams and program identifiers of a single-program transport stream.
+type SingleProgramTransportStreamPidMapConfiguration struct {
+
+	// The action to apply to an elementary stream that doesn't match any rule.
+	//
+	// This member is required.
+	DefaultAction *string
+
+	// The ordered list of up to 32 rules that determine the action for each
+	// elementary stream. MediaConnect applies the first rule that matches.
+	//
+	// This member is required.
+	Rules []PidMapRule
+
+	// The settings for automatic Packet ID (PID) assignment. The default start PID is
+	// 512, with 32 PIDs per program.
+	Auto *AutoPidMapConfiguration
+
+	// The Program Clock Reference (PCR) PID settings for the router output. By
+	// default, the router output passes through the PCR PID from the source.
+	ProgramClockReferencePid ProgramClockReferencePidConfiguration
+
+	// The Program Map Table (PMT) PID settings for the router output. By default, the
+	// router output passes through the PMT PID from the source.
+	ProgramMapTablePid ProgramMapTablePidConfiguration
+
+	// The program number settings for the router output. By default, the router
+	// output passes through the program number from the source.
+	ProgramNumber ProgramNumberConfiguration
+
+	// The transport stream ID (TSID) settings for the router output. By default, the
+	// router output passes through the TSID from the source.
+	TransportStreamId TransportStreamIdConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *SingleProgramTransportStreamPidMapConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SingleProgramTransportStreamPidMapConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SingleProgramTransportStreamPidMapConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Auto != nil {
+		s.WriteStruct(schemas.SingleProgramTransportStreamPidMapConfiguration_Auto)
+		v.Auto.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DefaultAction != nil {
+		s.WriteString(schemas.SingleProgramTransportStreamPidMapConfiguration_DefaultAction, *v.DefaultAction)
+	}
+	if v.ProgramClockReferencePid != nil {
+		serializeProgramClockReferencePidConfiguration(s, schemas.SingleProgramTransportStreamPidMapConfiguration_ProgramClockReferencePid, v.ProgramClockReferencePid)
+	}
+	if v.ProgramMapTablePid != nil {
+		serializeProgramMapTablePidConfiguration(s, schemas.SingleProgramTransportStreamPidMapConfiguration_ProgramMapTablePid, v.ProgramMapTablePid)
+	}
+	if v.ProgramNumber != nil {
+		serializeProgramNumberConfiguration(s, schemas.SingleProgramTransportStreamPidMapConfiguration_ProgramNumber, v.ProgramNumber)
+	}
+	if v.Rules != nil {
+		serializePidMapRules(s, schemas.SingleProgramTransportStreamPidMapConfiguration_Rules, v.Rules)
+	}
+	if v.TransportStreamId != nil {
+		serializeTransportStreamIdConfiguration(s, schemas.SingleProgramTransportStreamPidMapConfiguration_TransportStreamId, v.TransportStreamId)
+	}
+}
+func (v *SingleProgramTransportStreamPidMapConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SingleProgramTransportStreamPidMapConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SingleProgramTransportStreamPidMapConfiguration_Auto:
+			v.Auto = &AutoPidMapConfiguration{}
+			return v.Auto.Deserialize(d)
+		case schemas.SingleProgramTransportStreamPidMapConfiguration_DefaultAction:
+			v.DefaultAction = new(string)
+			return d.ReadString(schemas.SingleProgramTransportStreamPidMapConfiguration_DefaultAction, v.DefaultAction)
+		case schemas.SingleProgramTransportStreamPidMapConfiguration_ProgramClockReferencePid:
+			return deserializeProgramClockReferencePidConfiguration(d, schemas.SingleProgramTransportStreamPidMapConfiguration_ProgramClockReferencePid, &v.ProgramClockReferencePid)
+		case schemas.SingleProgramTransportStreamPidMapConfiguration_ProgramMapTablePid:
+			return deserializeProgramMapTablePidConfiguration(d, schemas.SingleProgramTransportStreamPidMapConfiguration_ProgramMapTablePid, &v.ProgramMapTablePid)
+		case schemas.SingleProgramTransportStreamPidMapConfiguration_ProgramNumber:
+			return deserializeProgramNumberConfiguration(d, schemas.SingleProgramTransportStreamPidMapConfiguration_ProgramNumber, &v.ProgramNumber)
+		case schemas.SingleProgramTransportStreamPidMapConfiguration_Rules:
+			return deserializePidMapRules(d, schemas.SingleProgramTransportStreamPidMapConfiguration_Rules, &v.Rules)
+		case schemas.SingleProgramTransportStreamPidMapConfiguration_TransportStreamId:
+			return deserializeTransportStreamIdConfiguration(d, schemas.SingleProgramTransportStreamPidMapConfiguration_TransportStreamId, &v.TransportStreamId)
+		}
+		return nil
+	})
 }
 
 // The settings for the source of the flow.
@@ -4018,12 +14114,12 @@ type Source struct {
 	// enabled.
 	RouterIntegrationTransitDecryption *FlowTransitEncryption
 
-	//  The IP address that the flow communicates with to initiate connection with the
-	// sender.
-	SenderControlPort *int32
-
 	//  The port that the flow uses to send outbound requests to initiate connection
 	// with the sender.
+	SenderControlPort *int32
+
+	//  The IP address that the flow communicates with to initiate connection with the
+	// sender.
 	SenderIpAddress *string
 
 	//  Attributes related to the transport stream that are used in the source.
@@ -4040,6 +14136,808 @@ type Source struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Source) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Source)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Source) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectedRouterOutputArn != nil {
+		s.WriteString(schemas.Source_ConnectedRouterOutputArn, *v.ConnectedRouterOutputArn)
+	}
+	if v.DataTransferSubscriberFeePercent != nil {
+		s.WriteInt32(schemas.Source_DataTransferSubscriberFeePercent, *v.DataTransferSubscriberFeePercent)
+	}
+	if v.Decryption != nil {
+		s.WriteStruct(schemas.Source_Decryption)
+		v.Decryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.Source_Description, *v.Description)
+	}
+	if v.EntitlementArn != nil {
+		s.WriteString(schemas.Source_EntitlementArn, *v.EntitlementArn)
+	}
+	if v.GatewayBridgeSource != nil {
+		s.WriteStruct(schemas.Source_GatewayBridgeSource)
+		v.GatewayBridgeSource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IngestIp != nil {
+		s.WriteString(schemas.Source_IngestIp, *v.IngestIp)
+	}
+	if v.IngestPort != nil {
+		s.WriteInt32(schemas.Source_IngestPort, *v.IngestPort)
+	}
+	if v.MediaStreamSourceConfigurations != nil {
+		serialize__listOfMediaStreamSourceConfiguration(s, schemas.Source_MediaStreamSourceConfigurations, v.MediaStreamSourceConfigurations)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.Source_Name, *v.Name)
+	}
+	if v.PeerIpAddress != nil {
+		s.WriteString(schemas.Source_PeerIpAddress, *v.PeerIpAddress)
+	}
+	if v.RouterIntegrationState != "" {
+		s.WriteString(schemas.Source_RouterIntegrationState, string(v.RouterIntegrationState))
+	}
+	if v.RouterIntegrationTransitDecryption != nil {
+		s.WriteStruct(schemas.Source_RouterIntegrationTransitDecryption)
+		v.RouterIntegrationTransitDecryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SenderControlPort != nil {
+		s.WriteInt32(schemas.Source_SenderControlPort, *v.SenderControlPort)
+	}
+	if v.SenderIpAddress != nil {
+		s.WriteString(schemas.Source_SenderIpAddress, *v.SenderIpAddress)
+	}
+	if v.SourceArn != nil {
+		s.WriteString(schemas.Source_SourceArn, *v.SourceArn)
+	}
+	if v.Transport != nil {
+		s.WriteStruct(schemas.Source_Transport)
+		v.Transport.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VpcInterfaceName != nil {
+		s.WriteString(schemas.Source_VpcInterfaceName, *v.VpcInterfaceName)
+	}
+	if v.WhitelistCidr != nil {
+		s.WriteString(schemas.Source_WhitelistCidr, *v.WhitelistCidr)
+	}
+}
+func (v *Source) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Source, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Source_ConnectedRouterOutputArn:
+			v.ConnectedRouterOutputArn = new(string)
+			return d.ReadString(schemas.Source_ConnectedRouterOutputArn, v.ConnectedRouterOutputArn)
+		case schemas.Source_DataTransferSubscriberFeePercent:
+			v.DataTransferSubscriberFeePercent = new(int32)
+			return d.ReadInt32(schemas.Source_DataTransferSubscriberFeePercent, v.DataTransferSubscriberFeePercent)
+		case schemas.Source_Decryption:
+			v.Decryption = &Encryption{}
+			return v.Decryption.Deserialize(d)
+		case schemas.Source_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.Source_Description, v.Description)
+		case schemas.Source_EntitlementArn:
+			v.EntitlementArn = new(string)
+			return d.ReadString(schemas.Source_EntitlementArn, v.EntitlementArn)
+		case schemas.Source_GatewayBridgeSource:
+			v.GatewayBridgeSource = &GatewayBridgeSource{}
+			return v.GatewayBridgeSource.Deserialize(d)
+		case schemas.Source_IngestIp:
+			v.IngestIp = new(string)
+			return d.ReadString(schemas.Source_IngestIp, v.IngestIp)
+		case schemas.Source_IngestPort:
+			v.IngestPort = new(int32)
+			return d.ReadInt32(schemas.Source_IngestPort, v.IngestPort)
+		case schemas.Source_MediaStreamSourceConfigurations:
+			return deserialize__listOfMediaStreamSourceConfiguration(d, schemas.Source_MediaStreamSourceConfigurations, &v.MediaStreamSourceConfigurations)
+		case schemas.Source_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Source_Name, v.Name)
+		case schemas.Source_PeerIpAddress:
+			v.PeerIpAddress = new(string)
+			return d.ReadString(schemas.Source_PeerIpAddress, v.PeerIpAddress)
+		case schemas.Source_RouterIntegrationState:
+			var ev string
+			if err := d.ReadString(schemas.Source_RouterIntegrationState, &ev); err != nil {
+				return err
+			}
+			v.RouterIntegrationState = State(ev)
+			return nil
+		case schemas.Source_RouterIntegrationTransitDecryption:
+			v.RouterIntegrationTransitDecryption = &FlowTransitEncryption{}
+			return v.RouterIntegrationTransitDecryption.Deserialize(d)
+		case schemas.Source_SenderControlPort:
+			v.SenderControlPort = new(int32)
+			return d.ReadInt32(schemas.Source_SenderControlPort, v.SenderControlPort)
+		case schemas.Source_SenderIpAddress:
+			v.SenderIpAddress = new(string)
+			return d.ReadString(schemas.Source_SenderIpAddress, v.SenderIpAddress)
+		case schemas.Source_SourceArn:
+			v.SourceArn = new(string)
+			return d.ReadString(schemas.Source_SourceArn, v.SourceArn)
+		case schemas.Source_Transport:
+			v.Transport = &Transport{}
+			return v.Transport.Deserialize(d)
+		case schemas.Source_VpcInterfaceName:
+			v.VpcInterfaceName = new(string)
+			return d.ReadString(schemas.Source_VpcInterfaceName, v.VpcInterfaceName)
+		case schemas.Source_WhitelistCidr:
+			v.WhitelistCidr = new(string)
+			return d.ReadString(schemas.Source_WhitelistCidr, v.WhitelistCidr)
+		}
+		return nil
+	})
+}
+
+// The details of a source endpoint in MediaConnect, including its configuration,
+// state, and connection details.
+type SourceEndpoint struct {
+
+	// The Amazon Resource Name (ARN) of the source endpoint.
+	//
+	// This member is required.
+	Arn *string
+
+	// The details of the resource that is associated with the source endpoint.
+	//
+	// This member is required.
+	AssociatedResourceDetails SourceEndpointAssociatedResourceDetails
+
+	// The configuration settings for the source endpoint.
+	//
+	// This member is required.
+	Configuration SourceEndpointConfiguration
+
+	// The Amazon Resource Names (ARNs) of the destination endpoints that are
+	// connected to the source endpoint.
+	//
+	// This member is required.
+	ConnectedDestinations []string
+
+	// The connection state of the source endpoint. Valid values include the following:
+	//
+	//   - CONNECTED – The source endpoint is connected to a destination endpoint.
+	//
+	//   - DISCONNECTED – The source endpoint isn't connected to a destination endpoint.
+	//
+	//   - CONNECTING – The source endpoint is connecting to a destination endpoint.
+	//
+	//   - DISCONNECTING – The source endpoint is disconnecting from a destination
+	//   endpoint.
+	//
+	// This member is required.
+	ConnectionState SourceEndpointConnectionState
+
+	// The date and time when the source endpoint was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The description of the source endpoint.
+	//
+	// This member is required.
+	Description *string
+
+	// The unique identifier of the source endpoint.
+	//
+	// This member is required.
+	Id *string
+
+	// The entity that manages the lifecycle of the source endpoint.
+	//
+	// This member is required.
+	LifecycleManagement EndpointLifecycle
+
+	// The status messages for the source endpoint.
+	//
+	// This member is required.
+	Messages []SourceEndpointMessage
+
+	// The name of the source endpoint.
+	//
+	// This member is required.
+	Name *string
+
+	// The name of the Amazon Web Services Region in which the source endpoint is
+	// located.
+	//
+	// This member is required.
+	RegionName *string
+
+	// The registration state of the source endpoint. Valid values include the
+	// following:
+	//
+	//   - REGISTERED – The source endpoint is registered and ready to use.
+	//
+	//   - REGISTERING – MediaConnect is registering the source endpoint.
+	//
+	//   - DEREGISTERING – MediaConnect is deregistering the source endpoint.
+	//
+	//   - REGISTRATION_FAILED – MediaConnect couldn't register the source endpoint.
+	//
+	// This member is required.
+	RegistrationState SourceEndpointRegistrationState
+
+	// The cross-account sharing details for an endpoint. Endpoints are shared through
+	// Resource Access Manager (RAM). This is a union type, so exactly one of its
+	// members is set: owned when this account owns the endpoint and shares it with
+	// other accounts, or consumed when this account consumes an endpoint that another
+	// account shares. To change how an endpoint is shared, use RAM.
+	//
+	// This member is required.
+	ResourceShareDetails ResourceShareDetails
+
+	// Indicates whether this account owns the source endpoint or consumes it from
+	// another account through RAM.
+	//
+	// This member is required.
+	ResourceShareOwnership ResourceShareOwnership
+
+	// The type of the source endpoint. Valid values include the following:
+	//
+	//   - STANDARD – A source endpoint that represents an external source over a
+	//   standard protocol, such as RTP, RIST, or SRT.
+	//
+	//   - ROUTER_OUTPUT – A source endpoint that represents a router output.
+	//
+	// This member is required.
+	SourceType SourceEndpointType
+
+	// The tags associated with the source endpoint. Each tag is a key-value pair.
+	//
+	// This member is required.
+	Tags map[string]string
+
+	// The date and time when the source endpoint was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The Availability Zone in which the source endpoint is located.
+	AvailabilityZone *string
+
+	// The ID of the Availability Zone in which the source endpoint is located.
+	AvailabilityZoneId *string
+
+	// The connection details for the source endpoint.
+	ConnectionDetails SourceEndpointConnectionDetails
+
+	// The encryption settings for an endpoint connection. This is a union type, so
+	// exactly one of its members is set: secretsManager when you store the encryption
+	// key or passphrase in Secrets Manager, or automatic when you let MediaConnect
+	// determine the encryption key when the endpoint connects.
+	EncryptionConfiguration EndpointEncryptionConfiguration
+
+	// The type of encryption used for the source endpoint connection.
+	EncryptionType EndpointEncryptionType
+
+	noSmithyDocumentSerde
+}
+
+func (v *SourceEndpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceEndpoint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SourceEndpoint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.SourceEndpoint_Arn, *v.Arn)
+	}
+	if v.AssociatedResourceDetails != nil {
+		serializeSourceEndpointAssociatedResourceDetails(s, schemas.SourceEndpoint_AssociatedResourceDetails, v.AssociatedResourceDetails)
+	}
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.SourceEndpoint_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.SourceEndpoint_AvailabilityZoneId, *v.AvailabilityZoneId)
+	}
+	if v.Configuration != nil {
+		serializeSourceEndpointConfiguration(s, schemas.SourceEndpoint_Configuration, v.Configuration)
+	}
+	if v.ConnectedDestinations != nil {
+		serializeDestinationEndpointArnList(s, schemas.SourceEndpoint_ConnectedDestinations, v.ConnectedDestinations)
+	}
+	if v.ConnectionDetails != nil {
+		serializeSourceEndpointConnectionDetails(s, schemas.SourceEndpoint_ConnectionDetails, v.ConnectionDetails)
+	}
+	if v.ConnectionState != "" {
+		s.WriteString(schemas.SourceEndpoint_ConnectionState, string(v.ConnectionState))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.SourceEndpoint_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.SourceEndpoint_Description, *v.Description)
+	}
+	if v.EncryptionConfiguration != nil {
+		serializeEndpointEncryptionConfiguration(s, schemas.SourceEndpoint_EncryptionConfiguration, v.EncryptionConfiguration)
+	}
+	if v.EncryptionType != "" {
+		s.WriteString(schemas.SourceEndpoint_EncryptionType, string(v.EncryptionType))
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.SourceEndpoint_Id, *v.Id)
+	}
+	if v.LifecycleManagement != "" {
+		s.WriteString(schemas.SourceEndpoint_LifecycleManagement, string(v.LifecycleManagement))
+	}
+	if v.Messages != nil {
+		serializeSourceEndpointMessageList(s, schemas.SourceEndpoint_Messages, v.Messages)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.SourceEndpoint_Name, *v.Name)
+	}
+	if v.RegionName != nil {
+		s.WriteString(schemas.SourceEndpoint_RegionName, *v.RegionName)
+	}
+	if v.RegistrationState != "" {
+		s.WriteString(schemas.SourceEndpoint_RegistrationState, string(v.RegistrationState))
+	}
+	if v.ResourceShareDetails != nil {
+		serializeResourceShareDetails(s, schemas.SourceEndpoint_ResourceShareDetails, v.ResourceShareDetails)
+	}
+	if v.ResourceShareOwnership != "" {
+		s.WriteString(schemas.SourceEndpoint_ResourceShareOwnership, string(v.ResourceShareOwnership))
+	}
+	if v.SourceType != "" {
+		s.WriteString(schemas.SourceEndpoint_SourceType, string(v.SourceType))
+	}
+	if v.Tags != nil {
+		serialize__mapOfString(s, schemas.SourceEndpoint_Tags, v.Tags)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.SourceEndpoint_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *SourceEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SourceEndpoint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SourceEndpoint_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.SourceEndpoint_Arn, v.Arn)
+		case schemas.SourceEndpoint_AssociatedResourceDetails:
+			return deserializeSourceEndpointAssociatedResourceDetails(d, schemas.SourceEndpoint_AssociatedResourceDetails, &v.AssociatedResourceDetails)
+		case schemas.SourceEndpoint_AvailabilityZone:
+			v.AvailabilityZone = new(string)
+			return d.ReadString(schemas.SourceEndpoint_AvailabilityZone, v.AvailabilityZone)
+		case schemas.SourceEndpoint_AvailabilityZoneId:
+			v.AvailabilityZoneId = new(string)
+			return d.ReadString(schemas.SourceEndpoint_AvailabilityZoneId, v.AvailabilityZoneId)
+		case schemas.SourceEndpoint_Configuration:
+			return deserializeSourceEndpointConfiguration(d, schemas.SourceEndpoint_Configuration, &v.Configuration)
+		case schemas.SourceEndpoint_ConnectedDestinations:
+			return deserializeDestinationEndpointArnList(d, schemas.SourceEndpoint_ConnectedDestinations, &v.ConnectedDestinations)
+		case schemas.SourceEndpoint_ConnectionDetails:
+			return deserializeSourceEndpointConnectionDetails(d, schemas.SourceEndpoint_ConnectionDetails, &v.ConnectionDetails)
+		case schemas.SourceEndpoint_ConnectionState:
+			var ev string
+			if err := d.ReadString(schemas.SourceEndpoint_ConnectionState, &ev); err != nil {
+				return err
+			}
+			v.ConnectionState = SourceEndpointConnectionState(ev)
+			return nil
+		case schemas.SourceEndpoint_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.SourceEndpoint_CreatedAt, v.CreatedAt)
+		case schemas.SourceEndpoint_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.SourceEndpoint_Description, v.Description)
+		case schemas.SourceEndpoint_EncryptionConfiguration:
+			return deserializeEndpointEncryptionConfiguration(d, schemas.SourceEndpoint_EncryptionConfiguration, &v.EncryptionConfiguration)
+		case schemas.SourceEndpoint_EncryptionType:
+			var ev string
+			if err := d.ReadString(schemas.SourceEndpoint_EncryptionType, &ev); err != nil {
+				return err
+			}
+			v.EncryptionType = EndpointEncryptionType(ev)
+			return nil
+		case schemas.SourceEndpoint_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.SourceEndpoint_Id, v.Id)
+		case schemas.SourceEndpoint_LifecycleManagement:
+			var ev string
+			if err := d.ReadString(schemas.SourceEndpoint_LifecycleManagement, &ev); err != nil {
+				return err
+			}
+			v.LifecycleManagement = EndpointLifecycle(ev)
+			return nil
+		case schemas.SourceEndpoint_Messages:
+			return deserializeSourceEndpointMessageList(d, schemas.SourceEndpoint_Messages, &v.Messages)
+		case schemas.SourceEndpoint_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.SourceEndpoint_Name, v.Name)
+		case schemas.SourceEndpoint_RegionName:
+			v.RegionName = new(string)
+			return d.ReadString(schemas.SourceEndpoint_RegionName, v.RegionName)
+		case schemas.SourceEndpoint_RegistrationState:
+			var ev string
+			if err := d.ReadString(schemas.SourceEndpoint_RegistrationState, &ev); err != nil {
+				return err
+			}
+			v.RegistrationState = SourceEndpointRegistrationState(ev)
+			return nil
+		case schemas.SourceEndpoint_ResourceShareDetails:
+			return deserializeResourceShareDetails(d, schemas.SourceEndpoint_ResourceShareDetails, &v.ResourceShareDetails)
+		case schemas.SourceEndpoint_ResourceShareOwnership:
+			var ev string
+			if err := d.ReadString(schemas.SourceEndpoint_ResourceShareOwnership, &ev); err != nil {
+				return err
+			}
+			v.ResourceShareOwnership = ResourceShareOwnership(ev)
+			return nil
+		case schemas.SourceEndpoint_SourceType:
+			var ev string
+			if err := d.ReadString(schemas.SourceEndpoint_SourceType, &ev); err != nil {
+				return err
+			}
+			v.SourceType = SourceEndpointType(ev)
+			return nil
+		case schemas.SourceEndpoint_Tags:
+			return deserialize__mapOfString(d, schemas.SourceEndpoint_Tags, &v.Tags)
+		case schemas.SourceEndpoint_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.SourceEndpoint_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// The details of the resource that is associated with a source endpoint. This is
+// a union type, so exactly one of its members is set, depending on the type of the
+// source endpoint.
+//
+// The following types satisfy this interface:
+//
+//	SourceEndpointAssociatedResourceDetailsMemberRouterOutput
+//	SourceEndpointAssociatedResourceDetailsMemberStandard
+type SourceEndpointAssociatedResourceDetails interface {
+	isSourceEndpointAssociatedResourceDetails()
+}
+
+// The associated resource details for a source endpoint that represents a router
+// output.
+type SourceEndpointAssociatedResourceDetailsMemberRouterOutput struct {
+	Value RouterOutputSourceEndpointAssociatedResourceDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*SourceEndpointAssociatedResourceDetailsMemberRouterOutput) isSourceEndpointAssociatedResourceDetails() {
+}
+func (v *SourceEndpointAssociatedResourceDetailsMemberRouterOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceEndpointAssociatedResourceDetails_RouterOutput)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *SourceEndpointAssociatedResourceDetailsMemberRouterOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The associated resource details for a standard source endpoint.
+type SourceEndpointAssociatedResourceDetailsMemberStandard struct {
+	Value StandardSourceEndpointAssociatedResourceDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*SourceEndpointAssociatedResourceDetailsMemberStandard) isSourceEndpointAssociatedResourceDetails() {
+}
+func (v *SourceEndpointAssociatedResourceDetailsMemberStandard) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceEndpointAssociatedResourceDetails_Standard)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *SourceEndpointAssociatedResourceDetailsMemberStandard) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration settings for a source endpoint. This is a union type, so
+// exactly one of its members is set, depending on the type of the source endpoint.
+//
+// The following types satisfy this interface:
+//
+//	SourceEndpointConfigurationMemberRouterOutput
+//	SourceEndpointConfigurationMemberStandard
+type SourceEndpointConfiguration interface {
+	isSourceEndpointConfiguration()
+}
+
+// The configuration settings for a source endpoint that represents a router
+// output.
+type SourceEndpointConfigurationMemberRouterOutput struct {
+	Value RouterOutputSourceEndpointConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*SourceEndpointConfigurationMemberRouterOutput) isSourceEndpointConfiguration() {}
+func (v *SourceEndpointConfigurationMemberRouterOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceEndpointConfiguration_RouterOutput)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *SourceEndpointConfigurationMemberRouterOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration settings for a standard source endpoint, which represents an
+// external source.
+type SourceEndpointConfigurationMemberStandard struct {
+	Value StandardSourceEndpointConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*SourceEndpointConfigurationMemberStandard) isSourceEndpointConfiguration() {}
+func (v *SourceEndpointConfigurationMemberStandard) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceEndpointConfiguration_Standard)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *SourceEndpointConfigurationMemberStandard) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The connection details for a source endpoint. After the source endpoint
+// connects to a destination endpoint, MediaConnect populates these details to
+// describe the connected destination and how the source delivers content to it.
+// This is a union type, so exactly one of its members is set, depending on the
+// source endpoint type.
+//
+// The following types satisfy this interface:
+//
+//	SourceEndpointConnectionDetailsMemberRouterOutput
+//	SourceEndpointConnectionDetailsMemberStandard
+type SourceEndpointConnectionDetails interface {
+	isSourceEndpointConnectionDetails()
+}
+
+// The connection details for a source endpoint that represents a router output.
+type SourceEndpointConnectionDetailsMemberRouterOutput struct {
+	Value RouterOutputSourceEndpointConnectionDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*SourceEndpointConnectionDetailsMemberRouterOutput) isSourceEndpointConnectionDetails() {}
+func (v *SourceEndpointConnectionDetailsMemberRouterOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceEndpointConnectionDetails_RouterOutput)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *SourceEndpointConnectionDetailsMemberRouterOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The connection details for a standard source endpoint.
+type SourceEndpointConnectionDetailsMemberStandard struct {
+	Value StandardSourceEndpointConnectionDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*SourceEndpointConnectionDetailsMemberStandard) isSourceEndpointConnectionDetails() {}
+func (v *SourceEndpointConnectionDetailsMemberStandard) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceEndpointConnectionDetails_Standard)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *SourceEndpointConnectionDetailsMemberStandard) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A filter to apply when listing source endpoints. This is a union type, so
+// exactly one of its members is set.
+//
+// The following types satisfy this interface:
+//
+//	SourceEndpointFilterMemberNameContains
+//	SourceEndpointFilterMemberRegionNames
+//	SourceEndpointFilterMemberSourceTypes
+type SourceEndpointFilter interface {
+	isSourceEndpointFilter()
+}
+
+// Filters the results to source endpoints whose names contain the specified
+// strings.
+type SourceEndpointFilterMemberNameContains struct {
+	Value []string
+
+	noSmithyDocumentSerde
+}
+
+func (*SourceEndpointFilterMemberNameContains) isSourceEndpointFilter() {}
+func (v *SourceEndpointFilterMemberNameContains) Serialize(s smithy.ShapeSerializer) {
+	serializeStringList(s, schemas.SourceEndpointFilter_NameContains, v.Value)
+}
+func (v *SourceEndpointFilterMemberNameContains) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeStringList(d, schemas.SourceEndpointFilter_NameContains, &v.Value)
+}
+
+// Filters the results to source endpoints in the specified Amazon Web Services
+// Regions.
+type SourceEndpointFilterMemberRegionNames struct {
+	Value []string
+
+	noSmithyDocumentSerde
+}
+
+func (*SourceEndpointFilterMemberRegionNames) isSourceEndpointFilter() {}
+func (v *SourceEndpointFilterMemberRegionNames) Serialize(s smithy.ShapeSerializer) {
+	serializeStringList(s, schemas.SourceEndpointFilter_RegionNames, v.Value)
+}
+func (v *SourceEndpointFilterMemberRegionNames) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeStringList(d, schemas.SourceEndpointFilter_RegionNames, &v.Value)
+}
+
+// Filters the results to source endpoints of the specified types.
+type SourceEndpointFilterMemberSourceTypes struct {
+	Value []SourceEndpointType
+
+	noSmithyDocumentSerde
+}
+
+func (*SourceEndpointFilterMemberSourceTypes) isSourceEndpointFilter() {}
+func (v *SourceEndpointFilterMemberSourceTypes) Serialize(s smithy.ShapeSerializer) {
+	serializeSourceEndpointTypeList(s, schemas.SourceEndpointFilter_SourceTypes, v.Value)
+}
+func (v *SourceEndpointFilterMemberSourceTypes) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeSourceEndpointTypeList(d, schemas.SourceEndpointFilter_SourceTypes, &v.Value)
+}
+
+// A status message for a source endpoint.
+type SourceEndpointMessage struct {
+
+	// The message code.
+	//
+	// This member is required.
+	Code *string
+
+	// The message text.
+	//
+	// This member is required.
+	Message *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SourceEndpointMessage) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceEndpointMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SourceEndpointMessage) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != nil {
+		s.WriteString(schemas.SourceEndpointMessage_Code, *v.Code)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.SourceEndpointMessage_Message, *v.Message)
+	}
+}
+func (v *SourceEndpointMessage) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SourceEndpointMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SourceEndpointMessage_Code:
+			v.Code = new(string)
+			return d.ReadString(schemas.SourceEndpointMessage_Code, v.Code)
+		case schemas.SourceEndpointMessage_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.SourceEndpointMessage_Message, v.Message)
+		}
+		return nil
+	})
+}
+
+// Configuration settings for a router output that is represented by a source
+// endpoint.
+type SourceEndpointRouterOutputConfiguration struct {
+
+	// The encryption settings for an endpoint connection. This is a union type, so
+	// exactly one of its members is set: secretsManager when you store the encryption
+	// key or passphrase in Secrets Manager, or automatic when you let MediaConnect
+	// determine the encryption key when the endpoint connects.
+	//
+	// This member is required.
+	DestinationTransitEncryption EndpointEncryptionConfiguration
+
+	// The entity that manages the lifecycle of the associated source endpoint. Valid
+	// values include the following:
+	//
+	//   - MANAGED – MediaConnect manages the lifecycle of the associated source
+	//   endpoint.
+	//
+	//   - UNMANAGED – You manage the lifecycle of the associated source endpoint.
+	//
+	// This member is required.
+	EndpointLifecycleManagement EndpointLifecycle
+
+	// The type of transit encryption applied to the destination content that this
+	// router output sends. Valid values include the following:
+	//
+	//   - SECRETS_MANAGER – The encryption key or passphrase is stored in Secrets
+	//   Manager.
+	//
+	//   - AUTOMATIC – MediaConnect determines the encryption key when the endpoint
+	//   connects.
+	DestinationTransitEncryptionType EndpointEncryptionType
+
+	noSmithyDocumentSerde
+}
+
+func (v *SourceEndpointRouterOutputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceEndpointRouterOutputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SourceEndpointRouterOutputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationTransitEncryption != nil {
+		serializeEndpointEncryptionConfiguration(s, schemas.SourceEndpointRouterOutputConfiguration_DestinationTransitEncryption, v.DestinationTransitEncryption)
+	}
+	if v.DestinationTransitEncryptionType != "" {
+		s.WriteString(schemas.SourceEndpointRouterOutputConfiguration_DestinationTransitEncryptionType, string(v.DestinationTransitEncryptionType))
+	}
+	if v.EndpointLifecycleManagement != "" {
+		s.WriteString(schemas.SourceEndpointRouterOutputConfiguration_EndpointLifecycleManagement, string(v.EndpointLifecycleManagement))
+	}
+}
+func (v *SourceEndpointRouterOutputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SourceEndpointRouterOutputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SourceEndpointRouterOutputConfiguration_DestinationTransitEncryption:
+			return deserializeEndpointEncryptionConfiguration(d, schemas.SourceEndpointRouterOutputConfiguration_DestinationTransitEncryption, &v.DestinationTransitEncryption)
+		case schemas.SourceEndpointRouterOutputConfiguration_DestinationTransitEncryptionType:
+			var ev string
+			if err := d.ReadString(schemas.SourceEndpointRouterOutputConfiguration_DestinationTransitEncryptionType, &ev); err != nil {
+				return err
+			}
+			v.DestinationTransitEncryptionType = EndpointEncryptionType(ev)
+			return nil
+		case schemas.SourceEndpointRouterOutputConfiguration_EndpointLifecycleManagement:
+			var ev string
+			if err := d.ReadString(schemas.SourceEndpointRouterOutputConfiguration_EndpointLifecycleManagement, &ev); err != nil {
+				return err
+			}
+			v.EndpointLifecycleManagement = EndpointLifecycle(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Configuration details for a router output stream that is represented by a
+// source endpoint.
+type SourceEndpointRouterOutputStreamDetails struct {
+	noSmithyDocumentSerde
+}
+
+func (v *SourceEndpointRouterOutputStreamDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceEndpointRouterOutputStreamDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SourceEndpointRouterOutputStreamDetails) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *SourceEndpointRouterOutputStreamDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SourceEndpointRouterOutputStreamDetails, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
 //	The priority you want to assign to a source. You can have a primary stream and
 //
 // a backup stream or two equally prioritized streams.
@@ -4049,6 +14947,28 @@ type SourcePriority struct {
 	PrimarySource *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *SourcePriority) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourcePriority)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SourcePriority) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PrimarySource != nil {
+		s.WriteString(schemas.SourcePriority_PrimarySource, *v.PrimarySource)
+	}
+}
+func (v *SourcePriority) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SourcePriority, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SourcePriority_PrimarySource:
+			v.PrimarySource = new(string)
+			return d.ReadString(schemas.SourcePriority_PrimarySource, v.PrimarySource)
+		}
+		return nil
+	})
 }
 
 // The configuration settings for a router input using the SRT (Secure Reliable
@@ -4081,6 +15001,54 @@ type SrtCallerRouterInputConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SrtCallerRouterInputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SrtCallerRouterInputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SrtCallerRouterInputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DecryptionConfiguration != nil {
+		s.WriteStruct(schemas.SrtCallerRouterInputConfiguration_DecryptionConfiguration)
+		v.DecryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MinimumLatencyMilliseconds != nil {
+		s.WriteInt64(schemas.SrtCallerRouterInputConfiguration_MinimumLatencyMilliseconds, *v.MinimumLatencyMilliseconds)
+	}
+	if v.SourceAddress != nil {
+		s.WriteString(schemas.SrtCallerRouterInputConfiguration_SourceAddress, *v.SourceAddress)
+	}
+	if v.SourcePort != nil {
+		s.WriteInt32(schemas.SrtCallerRouterInputConfiguration_SourcePort, *v.SourcePort)
+	}
+	if v.StreamId != nil {
+		s.WriteString(schemas.SrtCallerRouterInputConfiguration_StreamId, *v.StreamId)
+	}
+}
+func (v *SrtCallerRouterInputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SrtCallerRouterInputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SrtCallerRouterInputConfiguration_DecryptionConfiguration:
+			v.DecryptionConfiguration = &SrtDecryptionConfiguration{}
+			return v.DecryptionConfiguration.Deserialize(d)
+		case schemas.SrtCallerRouterInputConfiguration_MinimumLatencyMilliseconds:
+			v.MinimumLatencyMilliseconds = new(int64)
+			return d.ReadInt64(schemas.SrtCallerRouterInputConfiguration_MinimumLatencyMilliseconds, v.MinimumLatencyMilliseconds)
+		case schemas.SrtCallerRouterInputConfiguration_SourceAddress:
+			v.SourceAddress = new(string)
+			return d.ReadString(schemas.SrtCallerRouterInputConfiguration_SourceAddress, v.SourceAddress)
+		case schemas.SrtCallerRouterInputConfiguration_SourcePort:
+			v.SourcePort = new(int32)
+			return d.ReadInt32(schemas.SrtCallerRouterInputConfiguration_SourcePort, v.SourcePort)
+		case schemas.SrtCallerRouterInputConfiguration_StreamId:
+			v.StreamId = new(string)
+			return d.ReadString(schemas.SrtCallerRouterInputConfiguration_StreamId, v.StreamId)
+		}
+		return nil
+	})
+}
+
 // The configuration settings for a router output using the SRT (Secure Reliable
 // Transport) protocol in caller mode, including the destination address and port,
 // minimum latency, stream ID, and encryption key configuration.
@@ -4111,6 +15079,171 @@ type SrtCallerRouterOutputConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SrtCallerRouterOutputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SrtCallerRouterOutputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SrtCallerRouterOutputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationAddress != nil {
+		s.WriteString(schemas.SrtCallerRouterOutputConfiguration_DestinationAddress, *v.DestinationAddress)
+	}
+	if v.DestinationPort != nil {
+		s.WriteInt32(schemas.SrtCallerRouterOutputConfiguration_DestinationPort, *v.DestinationPort)
+	}
+	if v.EncryptionConfiguration != nil {
+		s.WriteStruct(schemas.SrtCallerRouterOutputConfiguration_EncryptionConfiguration)
+		v.EncryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MinimumLatencyMilliseconds != nil {
+		s.WriteInt64(schemas.SrtCallerRouterOutputConfiguration_MinimumLatencyMilliseconds, *v.MinimumLatencyMilliseconds)
+	}
+	if v.StreamId != nil {
+		s.WriteString(schemas.SrtCallerRouterOutputConfiguration_StreamId, *v.StreamId)
+	}
+}
+func (v *SrtCallerRouterOutputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SrtCallerRouterOutputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SrtCallerRouterOutputConfiguration_DestinationAddress:
+			v.DestinationAddress = new(string)
+			return d.ReadString(schemas.SrtCallerRouterOutputConfiguration_DestinationAddress, v.DestinationAddress)
+		case schemas.SrtCallerRouterOutputConfiguration_DestinationPort:
+			v.DestinationPort = new(int32)
+			return d.ReadInt32(schemas.SrtCallerRouterOutputConfiguration_DestinationPort, v.DestinationPort)
+		case schemas.SrtCallerRouterOutputConfiguration_EncryptionConfiguration:
+			v.EncryptionConfiguration = &SrtEncryptionConfiguration{}
+			return v.EncryptionConfiguration.Deserialize(d)
+		case schemas.SrtCallerRouterOutputConfiguration_MinimumLatencyMilliseconds:
+			v.MinimumLatencyMilliseconds = new(int64)
+			return d.ReadInt64(schemas.SrtCallerRouterOutputConfiguration_MinimumLatencyMilliseconds, v.MinimumLatencyMilliseconds)
+		case schemas.SrtCallerRouterOutputConfiguration_StreamId:
+			v.StreamId = new(string)
+			return d.ReadString(schemas.SrtCallerRouterOutputConfiguration_StreamId, v.StreamId)
+		}
+		return nil
+	})
+}
+
+// The configuration settings for a destination endpoint that uses SRT in caller
+// mode.
+type SrtCallerStandardDestinationEndpointConfiguration struct {
+
+	// The minimum latency, in milliseconds, for the SRT connection. The valid range
+	// is 10 to 10000.
+	//
+	// This member is required.
+	MinimumLatencyMilliseconds *int64
+
+	// The port on which the source listens for the connection. The valid range is
+	// 3000 to 30000.
+	//
+	// This member is required.
+	SourceListenerPort *int32
+
+	// The configuration for the Secrets Manager secret that holds the key or
+	// passphrase used to encrypt an endpoint connection.
+	EncryptionPassphrase *EndpointEncryptionSecretConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *SrtCallerStandardDestinationEndpointConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SrtCallerStandardDestinationEndpointConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SrtCallerStandardDestinationEndpointConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionPassphrase != nil {
+		s.WriteStruct(schemas.SrtCallerStandardDestinationEndpointConfiguration_EncryptionPassphrase)
+		v.EncryptionPassphrase.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MinimumLatencyMilliseconds != nil {
+		s.WriteInt64(schemas.SrtCallerStandardDestinationEndpointConfiguration_MinimumLatencyMilliseconds, *v.MinimumLatencyMilliseconds)
+	}
+	if v.SourceListenerPort != nil {
+		s.WriteInt32(schemas.SrtCallerStandardDestinationEndpointConfiguration_SourceListenerPort, *v.SourceListenerPort)
+	}
+}
+func (v *SrtCallerStandardDestinationEndpointConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SrtCallerStandardDestinationEndpointConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SrtCallerStandardDestinationEndpointConfiguration_EncryptionPassphrase:
+			v.EncryptionPassphrase = &EndpointEncryptionSecretConfiguration{}
+			return v.EncryptionPassphrase.Deserialize(d)
+		case schemas.SrtCallerStandardDestinationEndpointConfiguration_MinimumLatencyMilliseconds:
+			v.MinimumLatencyMilliseconds = new(int64)
+			return d.ReadInt64(schemas.SrtCallerStandardDestinationEndpointConfiguration_MinimumLatencyMilliseconds, v.MinimumLatencyMilliseconds)
+		case schemas.SrtCallerStandardDestinationEndpointConfiguration_SourceListenerPort:
+			v.SourceListenerPort = new(int32)
+			return d.ReadInt32(schemas.SrtCallerStandardDestinationEndpointConfiguration_SourceListenerPort, v.SourceListenerPort)
+		}
+		return nil
+	})
+}
+
+// The configuration settings for a source endpoint that uses SRT in caller mode.
+type SrtCallerStandardSourceEndpointConfiguration struct {
+
+	// The port on which the destination listens for the connection. The valid range
+	// is 3000 to 30000.
+	//
+	// This member is required.
+	DestinationIngestPort *int32
+
+	// The minimum latency, in milliseconds, for the SRT connection. The valid range
+	// is 10 to 10000.
+	//
+	// This member is required.
+	MinimumLatencyMilliseconds *int64
+
+	// The configuration for the Secrets Manager secret that holds the key or
+	// passphrase used to encrypt an endpoint connection.
+	EncryptionPassphrase *EndpointEncryptionSecretConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *SrtCallerStandardSourceEndpointConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SrtCallerStandardSourceEndpointConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SrtCallerStandardSourceEndpointConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationIngestPort != nil {
+		s.WriteInt32(schemas.SrtCallerStandardSourceEndpointConfiguration_DestinationIngestPort, *v.DestinationIngestPort)
+	}
+	if v.EncryptionPassphrase != nil {
+		s.WriteStruct(schemas.SrtCallerStandardSourceEndpointConfiguration_EncryptionPassphrase)
+		v.EncryptionPassphrase.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MinimumLatencyMilliseconds != nil {
+		s.WriteInt64(schemas.SrtCallerStandardSourceEndpointConfiguration_MinimumLatencyMilliseconds, *v.MinimumLatencyMilliseconds)
+	}
+}
+func (v *SrtCallerStandardSourceEndpointConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SrtCallerStandardSourceEndpointConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SrtCallerStandardSourceEndpointConfiguration_DestinationIngestPort:
+			v.DestinationIngestPort = new(int32)
+			return d.ReadInt32(schemas.SrtCallerStandardSourceEndpointConfiguration_DestinationIngestPort, v.DestinationIngestPort)
+		case schemas.SrtCallerStandardSourceEndpointConfiguration_EncryptionPassphrase:
+			v.EncryptionPassphrase = &EndpointEncryptionSecretConfiguration{}
+			return v.EncryptionPassphrase.Deserialize(d)
+		case schemas.SrtCallerStandardSourceEndpointConfiguration_MinimumLatencyMilliseconds:
+			v.MinimumLatencyMilliseconds = new(int64)
+			return d.ReadInt64(schemas.SrtCallerStandardSourceEndpointConfiguration_MinimumLatencyMilliseconds, v.MinimumLatencyMilliseconds)
+		}
+		return nil
+	})
+}
+
 // Contains the configuration settings for decrypting SRT streams, including the
 // encryption key details and decryption parameters.
 type SrtDecryptionConfiguration struct {
@@ -4124,6 +15257,30 @@ type SrtDecryptionConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SrtDecryptionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SrtDecryptionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SrtDecryptionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionKey != nil {
+		s.WriteStruct(schemas.SrtDecryptionConfiguration_EncryptionKey)
+		v.EncryptionKey.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SrtDecryptionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SrtDecryptionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SrtDecryptionConfiguration_EncryptionKey:
+			v.EncryptionKey = &SecretsManagerEncryptionKeyConfiguration{}
+			return v.EncryptionKey.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Contains the configuration settings for encrypting SRT streams, including the
 // encryption key details and encryption parameters.
 type SrtEncryptionConfiguration struct {
@@ -4135,6 +15292,30 @@ type SrtEncryptionConfiguration struct {
 	EncryptionKey *SecretsManagerEncryptionKeyConfiguration
 
 	noSmithyDocumentSerde
+}
+
+func (v *SrtEncryptionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SrtEncryptionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SrtEncryptionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionKey != nil {
+		s.WriteStruct(schemas.SrtEncryptionConfiguration_EncryptionKey)
+		v.EncryptionKey.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SrtEncryptionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SrtEncryptionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SrtEncryptionConfiguration_EncryptionKey:
+			v.EncryptionKey = &SecretsManagerEncryptionKeyConfiguration{}
+			return v.EncryptionKey.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // The configuration settings for a router input using the SRT (Secure Reliable
@@ -4159,6 +15340,42 @@ type SrtListenerRouterInputConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SrtListenerRouterInputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SrtListenerRouterInputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SrtListenerRouterInputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DecryptionConfiguration != nil {
+		s.WriteStruct(schemas.SrtListenerRouterInputConfiguration_DecryptionConfiguration)
+		v.DecryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MinimumLatencyMilliseconds != nil {
+		s.WriteInt64(schemas.SrtListenerRouterInputConfiguration_MinimumLatencyMilliseconds, *v.MinimumLatencyMilliseconds)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.SrtListenerRouterInputConfiguration_Port, *v.Port)
+	}
+}
+func (v *SrtListenerRouterInputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SrtListenerRouterInputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SrtListenerRouterInputConfiguration_DecryptionConfiguration:
+			v.DecryptionConfiguration = &SrtDecryptionConfiguration{}
+			return v.DecryptionConfiguration.Deserialize(d)
+		case schemas.SrtListenerRouterInputConfiguration_MinimumLatencyMilliseconds:
+			v.MinimumLatencyMilliseconds = new(int64)
+			return d.ReadInt64(schemas.SrtListenerRouterInputConfiguration_MinimumLatencyMilliseconds, v.MinimumLatencyMilliseconds)
+		case schemas.SrtListenerRouterInputConfiguration_Port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.SrtListenerRouterInputConfiguration_Port, v.Port)
+		}
+		return nil
+	})
+}
+
 // The configuration settings for a router output using the SRT (Secure Reliable
 // Transport) protocol in listener mode, including the port, minimum latency, and
 // encryption key configuration.
@@ -4179,6 +15396,531 @@ type SrtListenerRouterOutputConfiguration struct {
 	EncryptionConfiguration *SrtEncryptionConfiguration
 
 	noSmithyDocumentSerde
+}
+
+func (v *SrtListenerRouterOutputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SrtListenerRouterOutputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SrtListenerRouterOutputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionConfiguration != nil {
+		s.WriteStruct(schemas.SrtListenerRouterOutputConfiguration_EncryptionConfiguration)
+		v.EncryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MinimumLatencyMilliseconds != nil {
+		s.WriteInt64(schemas.SrtListenerRouterOutputConfiguration_MinimumLatencyMilliseconds, *v.MinimumLatencyMilliseconds)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.SrtListenerRouterOutputConfiguration_Port, *v.Port)
+	}
+}
+func (v *SrtListenerRouterOutputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SrtListenerRouterOutputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SrtListenerRouterOutputConfiguration_EncryptionConfiguration:
+			v.EncryptionConfiguration = &SrtEncryptionConfiguration{}
+			return v.EncryptionConfiguration.Deserialize(d)
+		case schemas.SrtListenerRouterOutputConfiguration_MinimumLatencyMilliseconds:
+			v.MinimumLatencyMilliseconds = new(int64)
+			return d.ReadInt64(schemas.SrtListenerRouterOutputConfiguration_MinimumLatencyMilliseconds, v.MinimumLatencyMilliseconds)
+		case schemas.SrtListenerRouterOutputConfiguration_Port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.SrtListenerRouterOutputConfiguration_Port, v.Port)
+		}
+		return nil
+	})
+}
+
+// The configuration settings for a destination endpoint that uses SRT in listener
+// mode.
+type SrtListenerStandardDestinationEndpointConfiguration struct {
+
+	// The IP address on which the destination endpoint listens for incoming
+	// connections.
+	//
+	// This member is required.
+	DestinationAddress *string
+
+	// The port on which the destination endpoint listens for incoming connections.
+	// The valid range is 0 to 65531.
+	//
+	// This member is required.
+	DestinationIngestPort *int32
+
+	// The minimum latency, in milliseconds, for the SRT connection. The valid range
+	// is 10 to 10000.
+	//
+	// This member is required.
+	MinimumLatencyMilliseconds *int64
+
+	// The configuration for the Secrets Manager secret that holds the key or
+	// passphrase used to encrypt an endpoint connection.
+	EncryptionPassphrase *EndpointEncryptionSecretConfiguration
+
+	// The stream ID that identifies the content for the SRT connection.
+	StreamId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SrtListenerStandardDestinationEndpointConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SrtListenerStandardDestinationEndpointConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SrtListenerStandardDestinationEndpointConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationAddress != nil {
+		s.WriteString(schemas.SrtListenerStandardDestinationEndpointConfiguration_DestinationAddress, *v.DestinationAddress)
+	}
+	if v.DestinationIngestPort != nil {
+		s.WriteInt32(schemas.SrtListenerStandardDestinationEndpointConfiguration_DestinationIngestPort, *v.DestinationIngestPort)
+	}
+	if v.EncryptionPassphrase != nil {
+		s.WriteStruct(schemas.SrtListenerStandardDestinationEndpointConfiguration_EncryptionPassphrase)
+		v.EncryptionPassphrase.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MinimumLatencyMilliseconds != nil {
+		s.WriteInt64(schemas.SrtListenerStandardDestinationEndpointConfiguration_MinimumLatencyMilliseconds, *v.MinimumLatencyMilliseconds)
+	}
+	if v.StreamId != nil {
+		s.WriteString(schemas.SrtListenerStandardDestinationEndpointConfiguration_StreamId, *v.StreamId)
+	}
+}
+func (v *SrtListenerStandardDestinationEndpointConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SrtListenerStandardDestinationEndpointConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SrtListenerStandardDestinationEndpointConfiguration_DestinationAddress:
+			v.DestinationAddress = new(string)
+			return d.ReadString(schemas.SrtListenerStandardDestinationEndpointConfiguration_DestinationAddress, v.DestinationAddress)
+		case schemas.SrtListenerStandardDestinationEndpointConfiguration_DestinationIngestPort:
+			v.DestinationIngestPort = new(int32)
+			return d.ReadInt32(schemas.SrtListenerStandardDestinationEndpointConfiguration_DestinationIngestPort, v.DestinationIngestPort)
+		case schemas.SrtListenerStandardDestinationEndpointConfiguration_EncryptionPassphrase:
+			v.EncryptionPassphrase = &EndpointEncryptionSecretConfiguration{}
+			return v.EncryptionPassphrase.Deserialize(d)
+		case schemas.SrtListenerStandardDestinationEndpointConfiguration_MinimumLatencyMilliseconds:
+			v.MinimumLatencyMilliseconds = new(int64)
+			return d.ReadInt64(schemas.SrtListenerStandardDestinationEndpointConfiguration_MinimumLatencyMilliseconds, v.MinimumLatencyMilliseconds)
+		case schemas.SrtListenerStandardDestinationEndpointConfiguration_StreamId:
+			v.StreamId = new(string)
+			return d.ReadString(schemas.SrtListenerStandardDestinationEndpointConfiguration_StreamId, v.StreamId)
+		}
+		return nil
+	})
+}
+
+// The configuration settings for a source endpoint that uses SRT in listener mode.
+type SrtListenerStandardSourceEndpointConfiguration struct {
+
+	// The minimum latency, in milliseconds, for the SRT connection. The valid range
+	// is 10 to 10000.
+	//
+	// This member is required.
+	MinimumLatencyMilliseconds *int64
+
+	// The IP address that the source endpoint listens on for incoming connections.
+	//
+	// This member is required.
+	SourceAddress *string
+
+	// The port that the source endpoint listens on for incoming connections. The
+	// valid range is 1024 to 65535.
+	//
+	// This member is required.
+	SourceListenerPort *int32
+
+	// The configuration for the Secrets Manager secret that holds the key or
+	// passphrase used to encrypt an endpoint connection.
+	EncryptionPassphrase *EndpointEncryptionSecretConfiguration
+
+	// The stream ID that identifies the content for the SRT connection.
+	StreamId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SrtListenerStandardSourceEndpointConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SrtListenerStandardSourceEndpointConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SrtListenerStandardSourceEndpointConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionPassphrase != nil {
+		s.WriteStruct(schemas.SrtListenerStandardSourceEndpointConfiguration_EncryptionPassphrase)
+		v.EncryptionPassphrase.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MinimumLatencyMilliseconds != nil {
+		s.WriteInt64(schemas.SrtListenerStandardSourceEndpointConfiguration_MinimumLatencyMilliseconds, *v.MinimumLatencyMilliseconds)
+	}
+	if v.SourceAddress != nil {
+		s.WriteString(schemas.SrtListenerStandardSourceEndpointConfiguration_SourceAddress, *v.SourceAddress)
+	}
+	if v.SourceListenerPort != nil {
+		s.WriteInt32(schemas.SrtListenerStandardSourceEndpointConfiguration_SourceListenerPort, *v.SourceListenerPort)
+	}
+	if v.StreamId != nil {
+		s.WriteString(schemas.SrtListenerStandardSourceEndpointConfiguration_StreamId, *v.StreamId)
+	}
+}
+func (v *SrtListenerStandardSourceEndpointConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SrtListenerStandardSourceEndpointConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SrtListenerStandardSourceEndpointConfiguration_EncryptionPassphrase:
+			v.EncryptionPassphrase = &EndpointEncryptionSecretConfiguration{}
+			return v.EncryptionPassphrase.Deserialize(d)
+		case schemas.SrtListenerStandardSourceEndpointConfiguration_MinimumLatencyMilliseconds:
+			v.MinimumLatencyMilliseconds = new(int64)
+			return d.ReadInt64(schemas.SrtListenerStandardSourceEndpointConfiguration_MinimumLatencyMilliseconds, v.MinimumLatencyMilliseconds)
+		case schemas.SrtListenerStandardSourceEndpointConfiguration_SourceAddress:
+			v.SourceAddress = new(string)
+			return d.ReadString(schemas.SrtListenerStandardSourceEndpointConfiguration_SourceAddress, v.SourceAddress)
+		case schemas.SrtListenerStandardSourceEndpointConfiguration_SourceListenerPort:
+			v.SourceListenerPort = new(int32)
+			return d.ReadInt32(schemas.SrtListenerStandardSourceEndpointConfiguration_SourceListenerPort, v.SourceListenerPort)
+		case schemas.SrtListenerStandardSourceEndpointConfiguration_StreamId:
+			v.StreamId = new(string)
+			return d.ReadString(schemas.SrtListenerStandardSourceEndpointConfiguration_StreamId, v.StreamId)
+		}
+		return nil
+	})
+}
+
+// The associated resource details for a standard destination endpoint. This type
+// does not require any additional settings.
+type StandardDestinationEndpointAssociatedResourceDetails struct {
+	noSmithyDocumentSerde
+}
+
+func (v *StandardDestinationEndpointAssociatedResourceDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardDestinationEndpointAssociatedResourceDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StandardDestinationEndpointAssociatedResourceDetails) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *StandardDestinationEndpointAssociatedResourceDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StandardDestinationEndpointAssociatedResourceDetails, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// The configuration settings for a standard destination endpoint.
+type StandardDestinationEndpointConfiguration struct {
+
+	// The networking configuration for the destination endpoint, which determines
+	// whether it is publicly accessible or in a virtual private cloud (VPC).
+	//
+	// This member is required.
+	DestinationNetworkingConfiguration StandardDestinationEndpointNetworkingConfiguration
+
+	// The name of the destination endpoint.
+	//
+	// This member is required.
+	Name *string
+
+	// The protocol configuration for the destination endpoint.
+	//
+	// This member is required.
+	ProtocolConfiguration StandardDestinationEndpointProtocolConfiguration
+
+	// The networking type of the destination endpoint. Valid values include the
+	// following:
+	//
+	//   - PUBLIC – The destination endpoint is publicly accessible.
+	//
+	//   - VPC – The destination endpoint is in a virtual private cloud (VPC).
+	DestinationNetworkingType DestinationEndpointNetworkingType
+
+	// The protocol used by the destination endpoint. Valid values include the
+	// following:
+	//
+	//   - RTP – Real-time Transport Protocol.
+	//
+	//   - RIST – Reliable Internet Stream Transport.
+	//
+	//   - SRT_CALLER – Secure Reliable Transport (SRT) in caller mode.
+	//
+	//   - SRT_LISTENER – Secure Reliable Transport (SRT) in listener mode.
+	Protocol DestinationEndpointProtocol
+
+	noSmithyDocumentSerde
+}
+
+func (v *StandardDestinationEndpointConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardDestinationEndpointConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StandardDestinationEndpointConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationNetworkingConfiguration != nil {
+		serializeStandardDestinationEndpointNetworkingConfiguration(s, schemas.StandardDestinationEndpointConfiguration_DestinationNetworkingConfiguration, v.DestinationNetworkingConfiguration)
+	}
+	if v.DestinationNetworkingType != "" {
+		s.WriteString(schemas.StandardDestinationEndpointConfiguration_DestinationNetworkingType, string(v.DestinationNetworkingType))
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.StandardDestinationEndpointConfiguration_Name, *v.Name)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.StandardDestinationEndpointConfiguration_Protocol, string(v.Protocol))
+	}
+	if v.ProtocolConfiguration != nil {
+		serializeStandardDestinationEndpointProtocolConfiguration(s, schemas.StandardDestinationEndpointConfiguration_ProtocolConfiguration, v.ProtocolConfiguration)
+	}
+}
+func (v *StandardDestinationEndpointConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StandardDestinationEndpointConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StandardDestinationEndpointConfiguration_DestinationNetworkingConfiguration:
+			return deserializeStandardDestinationEndpointNetworkingConfiguration(d, schemas.StandardDestinationEndpointConfiguration_DestinationNetworkingConfiguration, &v.DestinationNetworkingConfiguration)
+		case schemas.StandardDestinationEndpointConfiguration_DestinationNetworkingType:
+			var ev string
+			if err := d.ReadString(schemas.StandardDestinationEndpointConfiguration_DestinationNetworkingType, &ev); err != nil {
+				return err
+			}
+			v.DestinationNetworkingType = DestinationEndpointNetworkingType(ev)
+			return nil
+		case schemas.StandardDestinationEndpointConfiguration_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.StandardDestinationEndpointConfiguration_Name, v.Name)
+		case schemas.StandardDestinationEndpointConfiguration_Protocol:
+			var ev string
+			if err := d.ReadString(schemas.StandardDestinationEndpointConfiguration_Protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = DestinationEndpointProtocol(ev)
+			return nil
+		case schemas.StandardDestinationEndpointConfiguration_ProtocolConfiguration:
+			return deserializeStandardDestinationEndpointProtocolConfiguration(d, schemas.StandardDestinationEndpointConfiguration_ProtocolConfiguration, &v.ProtocolConfiguration)
+		}
+		return nil
+	})
+}
+
+// The connection details for a standard destination endpoint.
+type StandardDestinationEndpointConnectionDetails struct {
+
+	// The encryption settings for an endpoint connection. This is a union type, so
+	// exactly one of its members is set: secretsManager when you store the encryption
+	// key or passphrase in Secrets Manager, or automatic when you let MediaConnect
+	// determine the encryption key when the endpoint connects.
+	SourceEncryptionConfiguration EndpointEncryptionConfiguration
+
+	// The type of encryption that the source uses for the connection.
+	SourceEncryptionType EndpointEncryptionType
+
+	// The type of the connected source endpoint.
+	SourceEndpointType SourceEndpointType
+
+	// The IP address of the source that is connected to the destination endpoint.
+	SourceIpAddress *string
+
+	// The port on which the source listens for the connection.
+	SourceListenerPort *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *StandardDestinationEndpointConnectionDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardDestinationEndpointConnectionDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StandardDestinationEndpointConnectionDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SourceEncryptionConfiguration != nil {
+		serializeEndpointEncryptionConfiguration(s, schemas.StandardDestinationEndpointConnectionDetails_SourceEncryptionConfiguration, v.SourceEncryptionConfiguration)
+	}
+	if v.SourceEncryptionType != "" {
+		s.WriteString(schemas.StandardDestinationEndpointConnectionDetails_SourceEncryptionType, string(v.SourceEncryptionType))
+	}
+	if v.SourceEndpointType != "" {
+		s.WriteString(schemas.StandardDestinationEndpointConnectionDetails_SourceEndpointType, string(v.SourceEndpointType))
+	}
+	if v.SourceIpAddress != nil {
+		s.WriteString(schemas.StandardDestinationEndpointConnectionDetails_SourceIpAddress, *v.SourceIpAddress)
+	}
+	if v.SourceListenerPort != nil {
+		s.WriteInt32(schemas.StandardDestinationEndpointConnectionDetails_SourceListenerPort, *v.SourceListenerPort)
+	}
+}
+func (v *StandardDestinationEndpointConnectionDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StandardDestinationEndpointConnectionDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StandardDestinationEndpointConnectionDetails_SourceEncryptionConfiguration:
+			return deserializeEndpointEncryptionConfiguration(d, schemas.StandardDestinationEndpointConnectionDetails_SourceEncryptionConfiguration, &v.SourceEncryptionConfiguration)
+		case schemas.StandardDestinationEndpointConnectionDetails_SourceEncryptionType:
+			var ev string
+			if err := d.ReadString(schemas.StandardDestinationEndpointConnectionDetails_SourceEncryptionType, &ev); err != nil {
+				return err
+			}
+			v.SourceEncryptionType = EndpointEncryptionType(ev)
+			return nil
+		case schemas.StandardDestinationEndpointConnectionDetails_SourceEndpointType:
+			var ev string
+			if err := d.ReadString(schemas.StandardDestinationEndpointConnectionDetails_SourceEndpointType, &ev); err != nil {
+				return err
+			}
+			v.SourceEndpointType = SourceEndpointType(ev)
+			return nil
+		case schemas.StandardDestinationEndpointConnectionDetails_SourceIpAddress:
+			v.SourceIpAddress = new(string)
+			return d.ReadString(schemas.StandardDestinationEndpointConnectionDetails_SourceIpAddress, v.SourceIpAddress)
+		case schemas.StandardDestinationEndpointConnectionDetails_SourceListenerPort:
+			v.SourceListenerPort = new(int32)
+			return d.ReadInt32(schemas.StandardDestinationEndpointConnectionDetails_SourceListenerPort, v.SourceListenerPort)
+		}
+		return nil
+	})
+}
+
+// The networking configuration for a standard destination endpoint. This is a
+// union type, so exactly one of its members is set: public for a publicly
+// accessible endpoint, or vpc for an endpoint in a virtual private cloud (VPC).
+//
+// The following types satisfy this interface:
+//
+//	StandardDestinationEndpointNetworkingConfigurationMemberPublic
+//	StandardDestinationEndpointNetworkingConfigurationMemberVpc
+type StandardDestinationEndpointNetworkingConfiguration interface {
+	isStandardDestinationEndpointNetworkingConfiguration()
+}
+
+// The configuration for a publicly accessible destination endpoint.
+type StandardDestinationEndpointNetworkingConfigurationMemberPublic struct {
+	Value PublicDestinationEndpointNetworkingConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*StandardDestinationEndpointNetworkingConfigurationMemberPublic) isStandardDestinationEndpointNetworkingConfiguration() {
+}
+func (v *StandardDestinationEndpointNetworkingConfigurationMemberPublic) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardDestinationEndpointNetworkingConfiguration_Public)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *StandardDestinationEndpointNetworkingConfigurationMemberPublic) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration for a destination endpoint in a virtual private cloud (VPC).
+type StandardDestinationEndpointNetworkingConfigurationMemberVpc struct {
+	Value VpcDestinationEndpointNetworkingConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*StandardDestinationEndpointNetworkingConfigurationMemberVpc) isStandardDestinationEndpointNetworkingConfiguration() {
+}
+func (v *StandardDestinationEndpointNetworkingConfigurationMemberVpc) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardDestinationEndpointNetworkingConfiguration_Vpc)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *StandardDestinationEndpointNetworkingConfigurationMemberVpc) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The protocol configuration for a standard destination endpoint. This is a union
+// type, so exactly one of its members is set, depending on the protocol that the
+// destination endpoint uses.
+//
+// The following types satisfy this interface:
+//
+//	StandardDestinationEndpointProtocolConfigurationMemberRist
+//	StandardDestinationEndpointProtocolConfigurationMemberRtp
+//	StandardDestinationEndpointProtocolConfigurationMemberSrtCaller
+//	StandardDestinationEndpointProtocolConfigurationMemberSrtListener
+type StandardDestinationEndpointProtocolConfiguration interface {
+	isStandardDestinationEndpointProtocolConfiguration()
+}
+
+// The configuration settings for a destination endpoint that uses the RIST
+// protocol.
+type StandardDestinationEndpointProtocolConfigurationMemberRist struct {
+	Value RistStandardDestinationEndpointConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*StandardDestinationEndpointProtocolConfigurationMemberRist) isStandardDestinationEndpointProtocolConfiguration() {
+}
+func (v *StandardDestinationEndpointProtocolConfigurationMemberRist) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardDestinationEndpointProtocolConfiguration_Rist)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *StandardDestinationEndpointProtocolConfigurationMemberRist) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration settings for a destination endpoint that uses the RTP
+// protocol.
+type StandardDestinationEndpointProtocolConfigurationMemberRtp struct {
+	Value RtpStandardDestinationEndpointConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*StandardDestinationEndpointProtocolConfigurationMemberRtp) isStandardDestinationEndpointProtocolConfiguration() {
+}
+func (v *StandardDestinationEndpointProtocolConfigurationMemberRtp) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardDestinationEndpointProtocolConfiguration_Rtp)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *StandardDestinationEndpointProtocolConfigurationMemberRtp) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration settings for a destination endpoint that uses SRT in caller
+// mode.
+type StandardDestinationEndpointProtocolConfigurationMemberSrtCaller struct {
+	Value SrtCallerStandardDestinationEndpointConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*StandardDestinationEndpointProtocolConfigurationMemberSrtCaller) isStandardDestinationEndpointProtocolConfiguration() {
+}
+func (v *StandardDestinationEndpointProtocolConfigurationMemberSrtCaller) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardDestinationEndpointProtocolConfiguration_SrtCaller)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *StandardDestinationEndpointProtocolConfigurationMemberSrtCaller) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration settings for a destination endpoint that uses SRT in listener
+// mode.
+type StandardDestinationEndpointProtocolConfigurationMemberSrtListener struct {
+	Value SrtListenerStandardDestinationEndpointConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*StandardDestinationEndpointProtocolConfigurationMemberSrtListener) isStandardDestinationEndpointProtocolConfiguration() {
+}
+func (v *StandardDestinationEndpointProtocolConfigurationMemberSrtListener) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardDestinationEndpointProtocolConfiguration_SrtListener)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *StandardDestinationEndpointProtocolConfigurationMemberSrtListener) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // The configuration settings for a standard router input, including the protocol,
@@ -4202,13 +15944,84 @@ type StandardRouterInputConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StandardRouterInputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardRouterInputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StandardRouterInputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NetworkInterfaceArn != nil {
+		s.WriteString(schemas.StandardRouterInputConfiguration_NetworkInterfaceArn, *v.NetworkInterfaceArn)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.StandardRouterInputConfiguration_Protocol, string(v.Protocol))
+	}
+	if v.ProtocolConfiguration != nil {
+		serializeRouterInputProtocolConfiguration(s, schemas.StandardRouterInputConfiguration_ProtocolConfiguration, v.ProtocolConfiguration)
+	}
+}
+func (v *StandardRouterInputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StandardRouterInputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StandardRouterInputConfiguration_NetworkInterfaceArn:
+			v.NetworkInterfaceArn = new(string)
+			return d.ReadString(schemas.StandardRouterInputConfiguration_NetworkInterfaceArn, v.NetworkInterfaceArn)
+		case schemas.StandardRouterInputConfiguration_Protocol:
+			var ev string
+			if err := d.ReadString(schemas.StandardRouterInputConfiguration_Protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = RouterInputProtocol(ev)
+			return nil
+		case schemas.StandardRouterInputConfiguration_ProtocolConfiguration:
+			return deserializeRouterInputProtocolConfiguration(d, schemas.StandardRouterInputConfiguration_ProtocolConfiguration, &v.ProtocolConfiguration)
+		}
+		return nil
+	})
+}
+
 // Configuration details for a standard router input stream type.
 type StandardRouterInputStreamDetails struct {
+
+	// The RTMP stream details for the standard router input stream, including the
+	// application and stream names.
+	RtmpPush *RtmpPushStreamDetails
 
 	// The source IP address for the standard router input stream.
 	SourceIpAddress *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *StandardRouterInputStreamDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardRouterInputStreamDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StandardRouterInputStreamDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RtmpPush != nil {
+		s.WriteStruct(schemas.StandardRouterInputStreamDetails_RtmpPush)
+		v.RtmpPush.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourceIpAddress != nil {
+		s.WriteString(schemas.StandardRouterInputStreamDetails_SourceIpAddress, *v.SourceIpAddress)
+	}
+}
+func (v *StandardRouterInputStreamDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StandardRouterInputStreamDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StandardRouterInputStreamDetails_RtmpPush:
+			v.RtmpPush = &RtmpPushStreamDetails{}
+			return v.RtmpPush.Deserialize(d)
+		case schemas.StandardRouterInputStreamDetails_SourceIpAddress:
+			v.SourceIpAddress = new(string)
+			return d.ReadString(schemas.StandardRouterInputStreamDetails_SourceIpAddress, v.SourceIpAddress)
+		}
+		return nil
+	})
 }
 
 // The configuration settings for a standard router output, including the
@@ -4233,6 +16046,43 @@ type StandardRouterOutputConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StandardRouterOutputConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardRouterOutputConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StandardRouterOutputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NetworkInterfaceArn != nil {
+		s.WriteString(schemas.StandardRouterOutputConfiguration_NetworkInterfaceArn, *v.NetworkInterfaceArn)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.StandardRouterOutputConfiguration_Protocol, string(v.Protocol))
+	}
+	if v.ProtocolConfiguration != nil {
+		serializeRouterOutputProtocolConfiguration(s, schemas.StandardRouterOutputConfiguration_ProtocolConfiguration, v.ProtocolConfiguration)
+	}
+}
+func (v *StandardRouterOutputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StandardRouterOutputConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StandardRouterOutputConfiguration_NetworkInterfaceArn:
+			v.NetworkInterfaceArn = new(string)
+			return d.ReadString(schemas.StandardRouterOutputConfiguration_NetworkInterfaceArn, v.NetworkInterfaceArn)
+		case schemas.StandardRouterOutputConfiguration_Protocol:
+			var ev string
+			if err := d.ReadString(schemas.StandardRouterOutputConfiguration_Protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = RouterOutputProtocol(ev)
+			return nil
+		case schemas.StandardRouterOutputConfiguration_ProtocolConfiguration:
+			return deserializeRouterOutputProtocolConfiguration(d, schemas.StandardRouterOutputConfiguration_ProtocolConfiguration, &v.ProtocolConfiguration)
+		}
+		return nil
+	})
+}
+
 // Configuration details for a standard router output stream type. Contains
 // information about the destination IP address and connection state for basic
 // output routing.
@@ -4243,6 +16093,353 @@ type StandardRouterOutputStreamDetails struct {
 	DestinationIpAddress *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *StandardRouterOutputStreamDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardRouterOutputStreamDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StandardRouterOutputStreamDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationIpAddress != nil {
+		s.WriteString(schemas.StandardRouterOutputStreamDetails_DestinationIpAddress, *v.DestinationIpAddress)
+	}
+}
+func (v *StandardRouterOutputStreamDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StandardRouterOutputStreamDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StandardRouterOutputStreamDetails_DestinationIpAddress:
+			v.DestinationIpAddress = new(string)
+			return d.ReadString(schemas.StandardRouterOutputStreamDetails_DestinationIpAddress, v.DestinationIpAddress)
+		}
+		return nil
+	})
+}
+
+// The associated resource details for a standard source endpoint. This type does
+// not require any additional settings.
+type StandardSourceEndpointAssociatedResourceDetails struct {
+	noSmithyDocumentSerde
+}
+
+func (v *StandardSourceEndpointAssociatedResourceDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardSourceEndpointAssociatedResourceDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StandardSourceEndpointAssociatedResourceDetails) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *StandardSourceEndpointAssociatedResourceDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StandardSourceEndpointAssociatedResourceDetails, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// The configuration settings for a standard source endpoint.
+type StandardSourceEndpointConfiguration struct {
+
+	// The name of the source endpoint.
+	//
+	// This member is required.
+	Name *string
+
+	// The protocol configuration for the source endpoint.
+	//
+	// This member is required.
+	ProtocolConfiguration StandardSourceEndpointProtocolConfiguration
+
+	// The networking configuration for the source endpoint, which determines whether
+	// it is publicly accessible or in a virtual private cloud (VPC).
+	//
+	// This member is required.
+	SourceNetworkingConfiguration StandardSourceEndpointNetworkingConfiguration
+
+	// The protocol used by the source endpoint. Valid values include the following:
+	//
+	//   - RTP – Real-time Transport Protocol.
+	//
+	//   - RIST – Reliable Internet Stream Transport.
+	//
+	//   - SRT_CALLER – Secure Reliable Transport (SRT) in caller mode.
+	//
+	//   - SRT_LISTENER – Secure Reliable Transport (SRT) in listener mode.
+	Protocol SourceEndpointProtocol
+
+	// The networking type of the source endpoint. Valid values include the following:
+	//
+	//   - PUBLIC – The source endpoint is publicly accessible.
+	//
+	//   - VPC – The source endpoint is in a virtual private cloud (VPC).
+	SourceNetworkingType SourceEndpointNetworkingType
+
+	noSmithyDocumentSerde
+}
+
+func (v *StandardSourceEndpointConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardSourceEndpointConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StandardSourceEndpointConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.StandardSourceEndpointConfiguration_Name, *v.Name)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.StandardSourceEndpointConfiguration_Protocol, string(v.Protocol))
+	}
+	if v.ProtocolConfiguration != nil {
+		serializeStandardSourceEndpointProtocolConfiguration(s, schemas.StandardSourceEndpointConfiguration_ProtocolConfiguration, v.ProtocolConfiguration)
+	}
+	if v.SourceNetworkingConfiguration != nil {
+		serializeStandardSourceEndpointNetworkingConfiguration(s, schemas.StandardSourceEndpointConfiguration_SourceNetworkingConfiguration, v.SourceNetworkingConfiguration)
+	}
+	if v.SourceNetworkingType != "" {
+		s.WriteString(schemas.StandardSourceEndpointConfiguration_SourceNetworkingType, string(v.SourceNetworkingType))
+	}
+}
+func (v *StandardSourceEndpointConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StandardSourceEndpointConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StandardSourceEndpointConfiguration_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.StandardSourceEndpointConfiguration_Name, v.Name)
+		case schemas.StandardSourceEndpointConfiguration_Protocol:
+			var ev string
+			if err := d.ReadString(schemas.StandardSourceEndpointConfiguration_Protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = SourceEndpointProtocol(ev)
+			return nil
+		case schemas.StandardSourceEndpointConfiguration_ProtocolConfiguration:
+			return deserializeStandardSourceEndpointProtocolConfiguration(d, schemas.StandardSourceEndpointConfiguration_ProtocolConfiguration, &v.ProtocolConfiguration)
+		case schemas.StandardSourceEndpointConfiguration_SourceNetworkingConfiguration:
+			return deserializeStandardSourceEndpointNetworkingConfiguration(d, schemas.StandardSourceEndpointConfiguration_SourceNetworkingConfiguration, &v.SourceNetworkingConfiguration)
+		case schemas.StandardSourceEndpointConfiguration_SourceNetworkingType:
+			var ev string
+			if err := d.ReadString(schemas.StandardSourceEndpointConfiguration_SourceNetworkingType, &ev); err != nil {
+				return err
+			}
+			v.SourceNetworkingType = SourceEndpointNetworkingType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The connection details for a standard source endpoint.
+type StandardSourceEndpointConnectionDetails struct {
+
+	// The encryption settings for an endpoint connection. This is a union type, so
+	// exactly one of its members is set: secretsManager when you store the encryption
+	// key or passphrase in Secrets Manager, or automatic when you let MediaConnect
+	// determine the encryption key when the endpoint connects.
+	DestinationDecryptionConfiguration EndpointEncryptionConfiguration
+
+	// The type of decryption that the destination uses for the connection.
+	DestinationDecryptionType EndpointEncryptionType
+
+	// The type of the connected destination endpoint.
+	DestinationEndpointType DestinationEndpointType
+
+	// The port on the destination that receives the content.
+	DestinationIngestPort *int32
+
+	// The IP address of the destination that receives the content.
+	DestinationIpAddress *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *StandardSourceEndpointConnectionDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardSourceEndpointConnectionDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StandardSourceEndpointConnectionDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationDecryptionConfiguration != nil {
+		serializeEndpointEncryptionConfiguration(s, schemas.StandardSourceEndpointConnectionDetails_DestinationDecryptionConfiguration, v.DestinationDecryptionConfiguration)
+	}
+	if v.DestinationDecryptionType != "" {
+		s.WriteString(schemas.StandardSourceEndpointConnectionDetails_DestinationDecryptionType, string(v.DestinationDecryptionType))
+	}
+	if v.DestinationEndpointType != "" {
+		s.WriteString(schemas.StandardSourceEndpointConnectionDetails_DestinationEndpointType, string(v.DestinationEndpointType))
+	}
+	if v.DestinationIngestPort != nil {
+		s.WriteInt32(schemas.StandardSourceEndpointConnectionDetails_DestinationIngestPort, *v.DestinationIngestPort)
+	}
+	if v.DestinationIpAddress != nil {
+		s.WriteString(schemas.StandardSourceEndpointConnectionDetails_DestinationIpAddress, *v.DestinationIpAddress)
+	}
+}
+func (v *StandardSourceEndpointConnectionDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StandardSourceEndpointConnectionDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StandardSourceEndpointConnectionDetails_DestinationDecryptionConfiguration:
+			return deserializeEndpointEncryptionConfiguration(d, schemas.StandardSourceEndpointConnectionDetails_DestinationDecryptionConfiguration, &v.DestinationDecryptionConfiguration)
+		case schemas.StandardSourceEndpointConnectionDetails_DestinationDecryptionType:
+			var ev string
+			if err := d.ReadString(schemas.StandardSourceEndpointConnectionDetails_DestinationDecryptionType, &ev); err != nil {
+				return err
+			}
+			v.DestinationDecryptionType = EndpointEncryptionType(ev)
+			return nil
+		case schemas.StandardSourceEndpointConnectionDetails_DestinationEndpointType:
+			var ev string
+			if err := d.ReadString(schemas.StandardSourceEndpointConnectionDetails_DestinationEndpointType, &ev); err != nil {
+				return err
+			}
+			v.DestinationEndpointType = DestinationEndpointType(ev)
+			return nil
+		case schemas.StandardSourceEndpointConnectionDetails_DestinationIngestPort:
+			v.DestinationIngestPort = new(int32)
+			return d.ReadInt32(schemas.StandardSourceEndpointConnectionDetails_DestinationIngestPort, v.DestinationIngestPort)
+		case schemas.StandardSourceEndpointConnectionDetails_DestinationIpAddress:
+			v.DestinationIpAddress = new(string)
+			return d.ReadString(schemas.StandardSourceEndpointConnectionDetails_DestinationIpAddress, v.DestinationIpAddress)
+		}
+		return nil
+	})
+}
+
+// The networking configuration for a standard source endpoint. This is a union
+// type, so exactly one of its members is set: public for a publicly accessible
+// endpoint, or vpc for an endpoint in a virtual private cloud (VPC).
+//
+// The following types satisfy this interface:
+//
+//	StandardSourceEndpointNetworkingConfigurationMemberPublic
+//	StandardSourceEndpointNetworkingConfigurationMemberVpc
+type StandardSourceEndpointNetworkingConfiguration interface {
+	isStandardSourceEndpointNetworkingConfiguration()
+}
+
+// The configuration for a publicly accessible source endpoint.
+type StandardSourceEndpointNetworkingConfigurationMemberPublic struct {
+	Value PublicSourceEndpointNetworkingConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*StandardSourceEndpointNetworkingConfigurationMemberPublic) isStandardSourceEndpointNetworkingConfiguration() {
+}
+func (v *StandardSourceEndpointNetworkingConfigurationMemberPublic) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardSourceEndpointNetworkingConfiguration_Public)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *StandardSourceEndpointNetworkingConfigurationMemberPublic) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration for a source endpoint in a virtual private cloud (VPC).
+type StandardSourceEndpointNetworkingConfigurationMemberVpc struct {
+	Value VpcSourceEndpointNetworkingConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*StandardSourceEndpointNetworkingConfigurationMemberVpc) isStandardSourceEndpointNetworkingConfiguration() {
+}
+func (v *StandardSourceEndpointNetworkingConfigurationMemberVpc) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardSourceEndpointNetworkingConfiguration_Vpc)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *StandardSourceEndpointNetworkingConfigurationMemberVpc) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The protocol configuration for a standard source endpoint. This is a union
+// type, so exactly one of its members is set, depending on the protocol that the
+// source endpoint uses.
+//
+// The following types satisfy this interface:
+//
+//	StandardSourceEndpointProtocolConfigurationMemberRist
+//	StandardSourceEndpointProtocolConfigurationMemberRtp
+//	StandardSourceEndpointProtocolConfigurationMemberSrtCaller
+//	StandardSourceEndpointProtocolConfigurationMemberSrtListener
+type StandardSourceEndpointProtocolConfiguration interface {
+	isStandardSourceEndpointProtocolConfiguration()
+}
+
+// The configuration settings for a source endpoint that uses the RIST protocol.
+type StandardSourceEndpointProtocolConfigurationMemberRist struct {
+	Value RistStandardSourceEndpointConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*StandardSourceEndpointProtocolConfigurationMemberRist) isStandardSourceEndpointProtocolConfiguration() {
+}
+func (v *StandardSourceEndpointProtocolConfigurationMemberRist) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardSourceEndpointProtocolConfiguration_Rist)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *StandardSourceEndpointProtocolConfigurationMemberRist) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration settings for a source endpoint that uses the RTP protocol.
+type StandardSourceEndpointProtocolConfigurationMemberRtp struct {
+	Value RtpStandardSourceEndpointConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*StandardSourceEndpointProtocolConfigurationMemberRtp) isStandardSourceEndpointProtocolConfiguration() {
+}
+func (v *StandardSourceEndpointProtocolConfigurationMemberRtp) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardSourceEndpointProtocolConfiguration_Rtp)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *StandardSourceEndpointProtocolConfigurationMemberRtp) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration settings for a source endpoint that uses SRT in caller mode.
+type StandardSourceEndpointProtocolConfigurationMemberSrtCaller struct {
+	Value SrtCallerStandardSourceEndpointConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*StandardSourceEndpointProtocolConfigurationMemberSrtCaller) isStandardSourceEndpointProtocolConfiguration() {
+}
+func (v *StandardSourceEndpointProtocolConfigurationMemberSrtCaller) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardSourceEndpointProtocolConfiguration_SrtCaller)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *StandardSourceEndpointProtocolConfigurationMemberSrtCaller) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration settings for a source endpoint that uses SRT in listener mode.
+type StandardSourceEndpointProtocolConfigurationMemberSrtListener struct {
+	Value SrtListenerStandardSourceEndpointConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*StandardSourceEndpointProtocolConfigurationMemberSrtListener) isStandardSourceEndpointProtocolConfiguration() {
+}
+func (v *StandardSourceEndpointProtocolConfigurationMemberSrtListener) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StandardSourceEndpointProtocolConfiguration_SrtListener)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *StandardSourceEndpointProtocolConfigurationMemberSrtListener) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 //	The details of the thumbnail, including thumbnail base64 string, timecode and
@@ -4270,6 +16467,124 @@ type ThumbnailDetails struct {
 	Timestamp *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *ThumbnailDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ThumbnailDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ThumbnailDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FlowArn != nil {
+		s.WriteString(schemas.ThumbnailDetails_FlowArn, *v.FlowArn)
+	}
+	if v.Thumbnail != nil {
+		s.WriteString(schemas.ThumbnailDetails_Thumbnail, *v.Thumbnail)
+	}
+	if v.ThumbnailMessages != nil {
+		serialize__listOfMessageDetail(s, schemas.ThumbnailDetails_ThumbnailMessages, v.ThumbnailMessages)
+	}
+	if v.Timecode != nil {
+		s.WriteString(schemas.ThumbnailDetails_Timecode, *v.Timecode)
+	}
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.ThumbnailDetails_Timestamp, *v.Timestamp)
+	}
+}
+func (v *ThumbnailDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ThumbnailDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ThumbnailDetails_FlowArn:
+			v.FlowArn = new(string)
+			return d.ReadString(schemas.ThumbnailDetails_FlowArn, v.FlowArn)
+		case schemas.ThumbnailDetails_Thumbnail:
+			v.Thumbnail = new(string)
+			return d.ReadString(schemas.ThumbnailDetails_Thumbnail, v.Thumbnail)
+		case schemas.ThumbnailDetails_ThumbnailMessages:
+			return deserialize__listOfMessageDetail(d, schemas.ThumbnailDetails_ThumbnailMessages, &v.ThumbnailMessages)
+		case schemas.ThumbnailDetails_Timecode:
+			v.Timecode = new(string)
+			return d.ReadString(schemas.ThumbnailDetails_Timecode, v.Timecode)
+		case schemas.ThumbnailDetails_Timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.ThumbnailDetails_Timestamp, v.Timestamp)
+		}
+		return nil
+	})
+}
+
+// The Transport Layer Security (TLS) encryption settings used to establish a
+// secure connection to a destination.
+type TlsEncryption struct {
+
+	// The configuration settings for the specified TLS encryption type.
+	//
+	// This member is required.
+	EncryptionConfiguration TlsEncryptionConfiguration
+
+	// The type of TLS encryption to use for the connection.
+	EncryptionType TlsEncryptionType
+
+	noSmithyDocumentSerde
+}
+
+func (v *TlsEncryption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TlsEncryption)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TlsEncryption) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionConfiguration != nil {
+		serializeTlsEncryptionConfiguration(s, schemas.TlsEncryption_EncryptionConfiguration, v.EncryptionConfiguration)
+	}
+	if v.EncryptionType != "" {
+		s.WriteString(schemas.TlsEncryption_EncryptionType, string(v.EncryptionType))
+	}
+}
+func (v *TlsEncryption) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TlsEncryption, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TlsEncryption_EncryptionConfiguration:
+			return deserializeTlsEncryptionConfiguration(d, schemas.TlsEncryption_EncryptionConfiguration, &v.EncryptionConfiguration)
+		case schemas.TlsEncryption_EncryptionType:
+			var ev string
+			if err := d.ReadString(schemas.TlsEncryption_EncryptionType, &ev); err != nil {
+				return err
+			}
+			v.EncryptionType = TlsEncryptionType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The configuration settings for TLS encryption.
+//
+// The following types satisfy this interface:
+//
+//	TlsEncryptionConfigurationMemberPublic
+type TlsEncryptionConfiguration interface {
+	isTlsEncryptionConfiguration()
+}
+
+// The TLS encryption configuration that validates the destination by using a
+// publicly trusted certificate authority.
+type TlsEncryptionConfigurationMemberPublic struct {
+	Value PublicTlsEncryptionConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*TlsEncryptionConfigurationMemberPublic) isTlsEncryptionConfiguration() {}
+func (v *TlsEncryptionConfigurationMemberPublic) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TlsEncryptionConfiguration_Public)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TlsEncryptionConfigurationMemberPublic) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // Attributes related to the transport stream that are used in a source or output.
@@ -4305,6 +16620,22 @@ type Transport struct {
 	// receiver’s minimum latency.
 	MinLatency *int32
 
+	// The audio reference level of the NDI receiver, in decibels relative to full
+	// scale (dBFS). Common values are -20 (NDI and SMPTE) and -18 (EBU). For NDI
+	// outputs, this field is always present and defaults to -20 .
+	NdiAudioReferenceLevel *int32
+
+	// The timecode source for NDI output frames. For NDI outputs, this field is
+	// always present and defaults to EMBEDDED_TIMECODE .
+	//
+	//   - EMBEDDED_TIMECODE - Preserves timecodes from the input transport stream. The
+	//   timecodes must be embedded in the video stream as SEI timing messages. If no
+	//   embedded timecode is detected, MediaConnect uses the UTC system time instead.
+	//
+	//   - UTC_SYSTEM_TIME - Generates timecodes based on the system clock time when
+	//   each frame is sent.
+	NdiOutputTimecodeSource NdiOutputTimecodeSource
+
 	// A suffix for the name of the NDI® sender that the flow creates. If a custom
 	// name isn't specified, MediaConnect uses the output name.
 	NdiProgramName *string
@@ -4318,6 +16649,14 @@ type Transport struct {
 
 	//  The remote ID for the Zixi-pull stream.
 	RemoteId *string
+
+	// The settings for an output that pushes a stream to a destination using the RTMP
+	// (Real-Time Messaging Protocol) protocol, or RTMPS (RTMP over TLS) when TLS
+	// encryption is specified.
+	RtmpPushOutputSettings *RtmpPushOutputSettings
+
+	// The settings for the RTMP (Real-Time Messaging Protocol) source.
+	RtmpPushSourceSettings *RtmpPushSourceSettings
 
 	//  The port that the flow uses to send outbound requests to initiate connection
 	// with the sender.
@@ -4343,6 +16682,155 @@ type Transport struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Transport) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Transport)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Transport) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CidrAllowList != nil {
+		serialize__listOfString(s, schemas.Transport_CidrAllowList, v.CidrAllowList)
+	}
+	if v.MaxBitrate != nil {
+		s.WriteInt32(schemas.Transport_MaxBitrate, *v.MaxBitrate)
+	}
+	if v.MaxLatency != nil {
+		s.WriteInt32(schemas.Transport_MaxLatency, *v.MaxLatency)
+	}
+	if v.MaxSyncBuffer != nil {
+		s.WriteInt32(schemas.Transport_MaxSyncBuffer, *v.MaxSyncBuffer)
+	}
+	if v.MinLatency != nil {
+		s.WriteInt32(schemas.Transport_MinLatency, *v.MinLatency)
+	}
+	if v.NdiAudioReferenceLevel != nil {
+		s.WriteInt32(schemas.Transport_NdiAudioReferenceLevel, *v.NdiAudioReferenceLevel)
+	}
+	if v.NdiOutputTimecodeSource != "" {
+		s.WriteString(schemas.Transport_NdiOutputTimecodeSource, string(v.NdiOutputTimecodeSource))
+	}
+	if v.NdiProgramName != nil {
+		s.WriteString(schemas.Transport_NdiProgramName, *v.NdiProgramName)
+	}
+	if v.NdiSourceSettings != nil {
+		s.WriteStruct(schemas.Transport_NdiSourceSettings)
+		v.NdiSourceSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NdiSpeedHqQuality != nil {
+		s.WriteInt32(schemas.Transport_NdiSpeedHqQuality, *v.NdiSpeedHqQuality)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.Transport_Protocol, string(v.Protocol))
+	}
+	if v.RemoteId != nil {
+		s.WriteString(schemas.Transport_RemoteId, *v.RemoteId)
+	}
+	if v.RtmpPushOutputSettings != nil {
+		s.WriteStruct(schemas.Transport_RtmpPushOutputSettings)
+		v.RtmpPushOutputSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RtmpPushSourceSettings != nil {
+		s.WriteStruct(schemas.Transport_RtmpPushSourceSettings)
+		v.RtmpPushSourceSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SenderControlPort != nil {
+		s.WriteInt32(schemas.Transport_SenderControlPort, *v.SenderControlPort)
+	}
+	if v.SenderIpAddress != nil {
+		s.WriteString(schemas.Transport_SenderIpAddress, *v.SenderIpAddress)
+	}
+	if v.SmoothingLatency != nil {
+		s.WriteInt32(schemas.Transport_SmoothingLatency, *v.SmoothingLatency)
+	}
+	if v.SourceListenerAddress != nil {
+		s.WriteString(schemas.Transport_SourceListenerAddress, *v.SourceListenerAddress)
+	}
+	if v.SourceListenerPort != nil {
+		s.WriteInt32(schemas.Transport_SourceListenerPort, *v.SourceListenerPort)
+	}
+	if v.StreamId != nil {
+		s.WriteString(schemas.Transport_StreamId, *v.StreamId)
+	}
+}
+func (v *Transport) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Transport, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Transport_CidrAllowList:
+			return deserialize__listOfString(d, schemas.Transport_CidrAllowList, &v.CidrAllowList)
+		case schemas.Transport_MaxBitrate:
+			v.MaxBitrate = new(int32)
+			return d.ReadInt32(schemas.Transport_MaxBitrate, v.MaxBitrate)
+		case schemas.Transport_MaxLatency:
+			v.MaxLatency = new(int32)
+			return d.ReadInt32(schemas.Transport_MaxLatency, v.MaxLatency)
+		case schemas.Transport_MaxSyncBuffer:
+			v.MaxSyncBuffer = new(int32)
+			return d.ReadInt32(schemas.Transport_MaxSyncBuffer, v.MaxSyncBuffer)
+		case schemas.Transport_MinLatency:
+			v.MinLatency = new(int32)
+			return d.ReadInt32(schemas.Transport_MinLatency, v.MinLatency)
+		case schemas.Transport_NdiAudioReferenceLevel:
+			v.NdiAudioReferenceLevel = new(int32)
+			return d.ReadInt32(schemas.Transport_NdiAudioReferenceLevel, v.NdiAudioReferenceLevel)
+		case schemas.Transport_NdiOutputTimecodeSource:
+			var ev string
+			if err := d.ReadString(schemas.Transport_NdiOutputTimecodeSource, &ev); err != nil {
+				return err
+			}
+			v.NdiOutputTimecodeSource = NdiOutputTimecodeSource(ev)
+			return nil
+		case schemas.Transport_NdiProgramName:
+			v.NdiProgramName = new(string)
+			return d.ReadString(schemas.Transport_NdiProgramName, v.NdiProgramName)
+		case schemas.Transport_NdiSourceSettings:
+			v.NdiSourceSettings = &NdiSourceSettings{}
+			return v.NdiSourceSettings.Deserialize(d)
+		case schemas.Transport_NdiSpeedHqQuality:
+			v.NdiSpeedHqQuality = new(int32)
+			return d.ReadInt32(schemas.Transport_NdiSpeedHqQuality, v.NdiSpeedHqQuality)
+		case schemas.Transport_Protocol:
+			var ev string
+			if err := d.ReadString(schemas.Transport_Protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = Protocol(ev)
+			return nil
+		case schemas.Transport_RemoteId:
+			v.RemoteId = new(string)
+			return d.ReadString(schemas.Transport_RemoteId, v.RemoteId)
+		case schemas.Transport_RtmpPushOutputSettings:
+			v.RtmpPushOutputSettings = &RtmpPushOutputSettings{}
+			return v.RtmpPushOutputSettings.Deserialize(d)
+		case schemas.Transport_RtmpPushSourceSettings:
+			v.RtmpPushSourceSettings = &RtmpPushSourceSettings{}
+			return v.RtmpPushSourceSettings.Deserialize(d)
+		case schemas.Transport_SenderControlPort:
+			v.SenderControlPort = new(int32)
+			return d.ReadInt32(schemas.Transport_SenderControlPort, v.SenderControlPort)
+		case schemas.Transport_SenderIpAddress:
+			v.SenderIpAddress = new(string)
+			return d.ReadString(schemas.Transport_SenderIpAddress, v.SenderIpAddress)
+		case schemas.Transport_SmoothingLatency:
+			v.SmoothingLatency = new(int32)
+			return d.ReadInt32(schemas.Transport_SmoothingLatency, v.SmoothingLatency)
+		case schemas.Transport_SourceListenerAddress:
+			v.SourceListenerAddress = new(string)
+			return d.ReadString(schemas.Transport_SourceListenerAddress, v.SourceListenerAddress)
+		case schemas.Transport_SourceListenerPort:
+			v.SourceListenerPort = new(int32)
+			return d.ReadInt32(schemas.Transport_SourceListenerPort, v.SourceListenerPort)
+		case schemas.Transport_StreamId:
+			v.StreamId = new(string)
+			return d.ReadString(schemas.Transport_StreamId, v.StreamId)
+		}
+		return nil
+	})
+}
+
 // The metadata of the transport stream in the current flow's source.
 type TransportMediaInfo struct {
 
@@ -4351,7 +16839,38 @@ type TransportMediaInfo struct {
 	// This member is required.
 	Programs []TransportStreamProgram
 
+	// The transport stream ID (TSID) of the source, from the Program Association
+	// Table (PAT).
+	TsId *int32
+
 	noSmithyDocumentSerde
+}
+
+func (v *TransportMediaInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TransportMediaInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TransportMediaInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Programs != nil {
+		serialize__listOfTransportStreamProgram(s, schemas.TransportMediaInfo_Programs, v.Programs)
+	}
+	if v.TsId != nil {
+		s.WriteInt32(schemas.TransportMediaInfo_TsId, *v.TsId)
+	}
+}
+func (v *TransportMediaInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TransportMediaInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TransportMediaInfo_Programs:
+			return deserialize__listOfTransportStreamProgram(d, schemas.TransportMediaInfo_Programs, &v.Programs)
+		case schemas.TransportMediaInfo_TsId:
+			v.TsId = new(int32)
+			return d.ReadInt32(schemas.TransportMediaInfo_TsId, v.TsId)
+		}
+		return nil
+	})
 }
 
 // The metadata of an elementary transport stream.
@@ -4373,11 +16892,17 @@ type TransportStream struct {
 	//  The codec used by the stream.
 	Codec *string
 
+	// The color signaling of the video stream.
+	Color *ColorInformation
+
 	//  The frame rate used by the video stream.
 	FrameRate *string
 
 	// The frame resolution used by the video stream.
 	FrameResolution *FrameResolution
+
+	// The language of the elementary stream.
+	Language *string
 
 	//  The sample rate used by the audio stream.
 	SampleRate *int32
@@ -4385,7 +16910,142 @@ type TransportStream struct {
 	//  The sample bit size used by the audio stream.
 	SampleSize *int32
 
+	// The scan mode used by the video stream.
+	ScanMode ScanMode
+
 	noSmithyDocumentSerde
+}
+
+func (v *TransportStream) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TransportStream)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TransportStream) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Channels != nil {
+		s.WriteInt32(schemas.TransportStream_Channels, *v.Channels)
+	}
+	if v.Codec != nil {
+		s.WriteString(schemas.TransportStream_Codec, *v.Codec)
+	}
+	if v.Color != nil {
+		s.WriteStruct(schemas.TransportStream_Color)
+		v.Color.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FrameRate != nil {
+		s.WriteString(schemas.TransportStream_FrameRate, *v.FrameRate)
+	}
+	if v.FrameResolution != nil {
+		s.WriteStruct(schemas.TransportStream_FrameResolution)
+		v.FrameResolution.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Language != nil {
+		s.WriteString(schemas.TransportStream_Language, *v.Language)
+	}
+	if v.Pid != nil {
+		s.WriteInt32(schemas.TransportStream_Pid, *v.Pid)
+	}
+	if v.SampleRate != nil {
+		s.WriteInt32(schemas.TransportStream_SampleRate, *v.SampleRate)
+	}
+	if v.SampleSize != nil {
+		s.WriteInt32(schemas.TransportStream_SampleSize, *v.SampleSize)
+	}
+	if v.ScanMode != "" {
+		s.WriteString(schemas.TransportStream_ScanMode, string(v.ScanMode))
+	}
+	if v.StreamType != nil {
+		s.WriteString(schemas.TransportStream_StreamType, *v.StreamType)
+	}
+}
+func (v *TransportStream) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TransportStream, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TransportStream_Channels:
+			v.Channels = new(int32)
+			return d.ReadInt32(schemas.TransportStream_Channels, v.Channels)
+		case schemas.TransportStream_Codec:
+			v.Codec = new(string)
+			return d.ReadString(schemas.TransportStream_Codec, v.Codec)
+		case schemas.TransportStream_Color:
+			v.Color = &ColorInformation{}
+			return v.Color.Deserialize(d)
+		case schemas.TransportStream_FrameRate:
+			v.FrameRate = new(string)
+			return d.ReadString(schemas.TransportStream_FrameRate, v.FrameRate)
+		case schemas.TransportStream_FrameResolution:
+			v.FrameResolution = &FrameResolution{}
+			return v.FrameResolution.Deserialize(d)
+		case schemas.TransportStream_Language:
+			v.Language = new(string)
+			return d.ReadString(schemas.TransportStream_Language, v.Language)
+		case schemas.TransportStream_Pid:
+			v.Pid = new(int32)
+			return d.ReadInt32(schemas.TransportStream_Pid, v.Pid)
+		case schemas.TransportStream_SampleRate:
+			v.SampleRate = new(int32)
+			return d.ReadInt32(schemas.TransportStream_SampleRate, v.SampleRate)
+		case schemas.TransportStream_SampleSize:
+			v.SampleSize = new(int32)
+			return d.ReadInt32(schemas.TransportStream_SampleSize, v.SampleSize)
+		case schemas.TransportStream_ScanMode:
+			var ev string
+			if err := d.ReadString(schemas.TransportStream_ScanMode, &ev); err != nil {
+				return err
+			}
+			v.ScanMode = ScanMode(ev)
+			return nil
+		case schemas.TransportStream_StreamType:
+			v.StreamType = new(string)
+			return d.ReadString(schemas.TransportStream_StreamType, v.StreamType)
+		}
+		return nil
+	})
+}
+
+// The configuration settings for the transport stream ID (TSID).
+//
+// The following types satisfy this interface:
+//
+//	TransportStreamIdConfigurationMemberPassthrough
+//	TransportStreamIdConfigurationMemberSet
+type TransportStreamIdConfiguration interface {
+	isTransportStreamIdConfiguration()
+}
+
+// The TSID configuration that passes through the TSID from the source.
+type TransportStreamIdConfigurationMemberPassthrough struct {
+	Value Passthrough
+
+	noSmithyDocumentSerde
+}
+
+func (*TransportStreamIdConfigurationMemberPassthrough) isTransportStreamIdConfiguration() {}
+func (v *TransportStreamIdConfigurationMemberPassthrough) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TransportStreamIdConfiguration_Passthrough)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TransportStreamIdConfigurationMemberPassthrough) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The TSID to use for the router output.
+type TransportStreamIdConfigurationMemberSet struct {
+	Value int32
+
+	noSmithyDocumentSerde
+}
+
+func (*TransportStreamIdConfigurationMemberSet) isTransportStreamIdConfiguration() {}
+func (v *TransportStreamIdConfigurationMemberSet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteInt32(schemas.TransportStreamIdConfiguration_Set, v.Value)
+}
+func (v *TransportStreamIdConfigurationMemberSet) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadInt32(schemas.TransportStreamIdConfiguration_Set, &v.Value)
 }
 
 // The metadata of a single transport stream program.
@@ -4419,6 +17079,51 @@ type TransportStreamProgram struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TransportStreamProgram) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TransportStreamProgram)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TransportStreamProgram) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PcrPid != nil {
+		s.WriteInt32(schemas.TransportStreamProgram_PcrPid, *v.PcrPid)
+	}
+	if v.ProgramName != nil {
+		s.WriteString(schemas.TransportStreamProgram_ProgramName, *v.ProgramName)
+	}
+	if v.ProgramNumber != nil {
+		s.WriteInt32(schemas.TransportStreamProgram_ProgramNumber, *v.ProgramNumber)
+	}
+	if v.ProgramPid != nil {
+		s.WriteInt32(schemas.TransportStreamProgram_ProgramPid, *v.ProgramPid)
+	}
+	if v.Streams != nil {
+		serialize__listOfTransportStream(s, schemas.TransportStreamProgram_Streams, v.Streams)
+	}
+}
+func (v *TransportStreamProgram) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TransportStreamProgram, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TransportStreamProgram_PcrPid:
+			v.PcrPid = new(int32)
+			return d.ReadInt32(schemas.TransportStreamProgram_PcrPid, v.PcrPid)
+		case schemas.TransportStreamProgram_ProgramName:
+			v.ProgramName = new(string)
+			return d.ReadString(schemas.TransportStreamProgram_ProgramName, v.ProgramName)
+		case schemas.TransportStreamProgram_ProgramNumber:
+			v.ProgramNumber = new(int32)
+			return d.ReadInt32(schemas.TransportStreamProgram_ProgramNumber, v.ProgramNumber)
+		case schemas.TransportStreamProgram_ProgramPid:
+			v.ProgramPid = new(int32)
+			return d.ReadInt32(schemas.TransportStreamProgram_ProgramPid, v.ProgramPid)
+		case schemas.TransportStreamProgram_Streams:
+			return deserialize__listOfTransportStream(d, schemas.TransportStreamProgram_Streams, &v.Streams)
+		}
+		return nil
+	})
+}
+
 // Update the flow source of the bridge.
 type UpdateBridgeFlowSourceRequest struct {
 
@@ -4430,6 +17135,36 @@ type UpdateBridgeFlowSourceRequest struct {
 	FlowVpcInterfaceAttachment *VpcInterfaceAttachment
 
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateBridgeFlowSourceRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateBridgeFlowSourceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateBridgeFlowSourceRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FlowArn != nil {
+		s.WriteString(schemas.UpdateBridgeFlowSourceRequest_FlowArn, *v.FlowArn)
+	}
+	if v.FlowVpcInterfaceAttachment != nil {
+		s.WriteStruct(schemas.UpdateBridgeFlowSourceRequest_FlowVpcInterfaceAttachment)
+		v.FlowVpcInterfaceAttachment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateBridgeFlowSourceRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateBridgeFlowSourceRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateBridgeFlowSourceRequest_FlowArn:
+			v.FlowArn = new(string)
+			return d.ReadString(schemas.UpdateBridgeFlowSourceRequest_FlowArn, v.FlowArn)
+		case schemas.UpdateBridgeFlowSourceRequest_FlowVpcInterfaceAttachment:
+			v.FlowVpcInterfaceAttachment = &VpcInterfaceAttachment{}
+			return v.FlowVpcInterfaceAttachment.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Update an existing network output.
@@ -4456,6 +17191,56 @@ type UpdateBridgeNetworkOutputRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateBridgeNetworkOutputRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateBridgeNetworkOutputRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateBridgeNetworkOutputRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IpAddress != nil {
+		s.WriteString(schemas.UpdateBridgeNetworkOutputRequest_IpAddress, *v.IpAddress)
+	}
+	if v.NetworkName != nil {
+		s.WriteString(schemas.UpdateBridgeNetworkOutputRequest_NetworkName, *v.NetworkName)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.UpdateBridgeNetworkOutputRequest_Port, *v.Port)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.UpdateBridgeNetworkOutputRequest_Protocol, string(v.Protocol))
+	}
+	if v.Ttl != nil {
+		s.WriteInt32(schemas.UpdateBridgeNetworkOutputRequest_Ttl, *v.Ttl)
+	}
+}
+func (v *UpdateBridgeNetworkOutputRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateBridgeNetworkOutputRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateBridgeNetworkOutputRequest_IpAddress:
+			v.IpAddress = new(string)
+			return d.ReadString(schemas.UpdateBridgeNetworkOutputRequest_IpAddress, v.IpAddress)
+		case schemas.UpdateBridgeNetworkOutputRequest_NetworkName:
+			v.NetworkName = new(string)
+			return d.ReadString(schemas.UpdateBridgeNetworkOutputRequest_NetworkName, v.NetworkName)
+		case schemas.UpdateBridgeNetworkOutputRequest_Port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.UpdateBridgeNetworkOutputRequest_Port, v.Port)
+		case schemas.UpdateBridgeNetworkOutputRequest_Protocol:
+			var ev string
+			if err := d.ReadString(schemas.UpdateBridgeNetworkOutputRequest_Protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = Protocol(ev)
+			return nil
+		case schemas.UpdateBridgeNetworkOutputRequest_Ttl:
+			v.Ttl = new(int32)
+			return d.ReadInt32(schemas.UpdateBridgeNetworkOutputRequest_Ttl, v.Ttl)
+		}
+		return nil
+	})
+}
+
 // Update the network source of the bridge.
 type UpdateBridgeNetworkSourceRequest struct {
 
@@ -4480,6 +17265,58 @@ type UpdateBridgeNetworkSourceRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateBridgeNetworkSourceRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateBridgeNetworkSourceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateBridgeNetworkSourceRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MulticastIp != nil {
+		s.WriteString(schemas.UpdateBridgeNetworkSourceRequest_MulticastIp, *v.MulticastIp)
+	}
+	if v.MulticastSourceSettings != nil {
+		s.WriteStruct(schemas.UpdateBridgeNetworkSourceRequest_MulticastSourceSettings)
+		v.MulticastSourceSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NetworkName != nil {
+		s.WriteString(schemas.UpdateBridgeNetworkSourceRequest_NetworkName, *v.NetworkName)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.UpdateBridgeNetworkSourceRequest_Port, *v.Port)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.UpdateBridgeNetworkSourceRequest_Protocol, string(v.Protocol))
+	}
+}
+func (v *UpdateBridgeNetworkSourceRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateBridgeNetworkSourceRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateBridgeNetworkSourceRequest_MulticastIp:
+			v.MulticastIp = new(string)
+			return d.ReadString(schemas.UpdateBridgeNetworkSourceRequest_MulticastIp, v.MulticastIp)
+		case schemas.UpdateBridgeNetworkSourceRequest_MulticastSourceSettings:
+			v.MulticastSourceSettings = &MulticastSourceSettings{}
+			return v.MulticastSourceSettings.Deserialize(d)
+		case schemas.UpdateBridgeNetworkSourceRequest_NetworkName:
+			v.NetworkName = new(string)
+			return d.ReadString(schemas.UpdateBridgeNetworkSourceRequest_NetworkName, v.NetworkName)
+		case schemas.UpdateBridgeNetworkSourceRequest_Port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.UpdateBridgeNetworkSourceRequest_Port, v.Port)
+		case schemas.UpdateBridgeNetworkSourceRequest_Protocol:
+			var ev string
+			if err := d.ReadString(schemas.UpdateBridgeNetworkSourceRequest_Protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = Protocol(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Update an existing egress-type bridge.
 type UpdateEgressGatewayBridgeRequest struct {
 
@@ -4487,6 +17324,28 @@ type UpdateEgressGatewayBridgeRequest struct {
 	MaxBitrate *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateEgressGatewayBridgeRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateEgressGatewayBridgeRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateEgressGatewayBridgeRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxBitrate != nil {
+		s.WriteInt32(schemas.UpdateEgressGatewayBridgeRequest_MaxBitrate, *v.MaxBitrate)
+	}
+}
+func (v *UpdateEgressGatewayBridgeRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateEgressGatewayBridgeRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateEgressGatewayBridgeRequest_MaxBitrate:
+			v.MaxBitrate = new(int32)
+			return d.ReadInt32(schemas.UpdateEgressGatewayBridgeRequest_MaxBitrate, v.MaxBitrate)
+		}
+		return nil
+	})
 }
 
 // Information about the encryption of the flow.
@@ -4538,6 +17397,84 @@ type UpdateEncryption struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateEncryption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateEncryption)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateEncryption) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Algorithm != "" {
+		s.WriteString(schemas.UpdateEncryption_Algorithm, string(v.Algorithm))
+	}
+	if v.ConstantInitializationVector != nil {
+		s.WriteString(schemas.UpdateEncryption_ConstantInitializationVector, *v.ConstantInitializationVector)
+	}
+	if v.DeviceId != nil {
+		s.WriteString(schemas.UpdateEncryption_DeviceId, *v.DeviceId)
+	}
+	if v.KeyType != "" {
+		s.WriteString(schemas.UpdateEncryption_KeyType, string(v.KeyType))
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.UpdateEncryption_Region, *v.Region)
+	}
+	if v.ResourceId != nil {
+		s.WriteString(schemas.UpdateEncryption_ResourceId, *v.ResourceId)
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.UpdateEncryption_RoleArn, *v.RoleArn)
+	}
+	if v.SecretArn != nil {
+		s.WriteString(schemas.UpdateEncryption_SecretArn, *v.SecretArn)
+	}
+	if v.Url != nil {
+		s.WriteString(schemas.UpdateEncryption_Url, *v.Url)
+	}
+}
+func (v *UpdateEncryption) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateEncryption, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateEncryption_Algorithm:
+			var ev string
+			if err := d.ReadString(schemas.UpdateEncryption_Algorithm, &ev); err != nil {
+				return err
+			}
+			v.Algorithm = Algorithm(ev)
+			return nil
+		case schemas.UpdateEncryption_ConstantInitializationVector:
+			v.ConstantInitializationVector = new(string)
+			return d.ReadString(schemas.UpdateEncryption_ConstantInitializationVector, v.ConstantInitializationVector)
+		case schemas.UpdateEncryption_DeviceId:
+			v.DeviceId = new(string)
+			return d.ReadString(schemas.UpdateEncryption_DeviceId, v.DeviceId)
+		case schemas.UpdateEncryption_KeyType:
+			var ev string
+			if err := d.ReadString(schemas.UpdateEncryption_KeyType, &ev); err != nil {
+				return err
+			}
+			v.KeyType = KeyType(ev)
+			return nil
+		case schemas.UpdateEncryption_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.UpdateEncryption_Region, v.Region)
+		case schemas.UpdateEncryption_ResourceId:
+			v.ResourceId = new(string)
+			return d.ReadString(schemas.UpdateEncryption_ResourceId, v.ResourceId)
+		case schemas.UpdateEncryption_RoleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.UpdateEncryption_RoleArn, v.RoleArn)
+		case schemas.UpdateEncryption_SecretArn:
+			v.SecretArn = new(string)
+			return d.ReadString(schemas.UpdateEncryption_SecretArn, v.SecretArn)
+		case schemas.UpdateEncryption_Url:
+			v.Url = new(string)
+			return d.ReadString(schemas.UpdateEncryption_Url, v.Url)
+		}
+		return nil
+	})
+}
+
 // The settings for source failover.
 type UpdateFailoverConfig struct {
 
@@ -4561,6 +17498,56 @@ type UpdateFailoverConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateFailoverConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateFailoverConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateFailoverConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FailoverMode != "" {
+		s.WriteString(schemas.UpdateFailoverConfig_FailoverMode, string(v.FailoverMode))
+	}
+	if v.RecoveryWindow != nil {
+		s.WriteInt32(schemas.UpdateFailoverConfig_RecoveryWindow, *v.RecoveryWindow)
+	}
+	if v.SourcePriority != nil {
+		s.WriteStruct(schemas.UpdateFailoverConfig_SourcePriority)
+		v.SourcePriority.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.State != "" {
+		s.WriteString(schemas.UpdateFailoverConfig_State, string(v.State))
+	}
+}
+func (v *UpdateFailoverConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateFailoverConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateFailoverConfig_FailoverMode:
+			var ev string
+			if err := d.ReadString(schemas.UpdateFailoverConfig_FailoverMode, &ev); err != nil {
+				return err
+			}
+			v.FailoverMode = FailoverMode(ev)
+			return nil
+		case schemas.UpdateFailoverConfig_RecoveryWindow:
+			v.RecoveryWindow = new(int32)
+			return d.ReadInt32(schemas.UpdateFailoverConfig_RecoveryWindow, v.RecoveryWindow)
+		case schemas.UpdateFailoverConfig_SourcePriority:
+			v.SourcePriority = &SourcePriority{}
+			return v.SourcePriority.Deserialize(d)
+		case schemas.UpdateFailoverConfig_State:
+			var ev string
+			if err := d.ReadString(schemas.UpdateFailoverConfig_State, &ev); err != nil {
+				return err
+			}
+			v.State = State(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The source configuration for cloud flows receiving a stream from a bridge.
 type UpdateGatewayBridgeSourceRequest struct {
 
@@ -4573,6 +17560,36 @@ type UpdateGatewayBridgeSourceRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateGatewayBridgeSourceRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateGatewayBridgeSourceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateGatewayBridgeSourceRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BridgeArn != nil {
+		s.WriteString(schemas.UpdateGatewayBridgeSourceRequest_BridgeArn, *v.BridgeArn)
+	}
+	if v.VpcInterfaceAttachment != nil {
+		s.WriteStruct(schemas.UpdateGatewayBridgeSourceRequest_VpcInterfaceAttachment)
+		v.VpcInterfaceAttachment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateGatewayBridgeSourceRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateGatewayBridgeSourceRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateGatewayBridgeSourceRequest_BridgeArn:
+			v.BridgeArn = new(string)
+			return d.ReadString(schemas.UpdateGatewayBridgeSourceRequest_BridgeArn, v.BridgeArn)
+		case schemas.UpdateGatewayBridgeSourceRequest_VpcInterfaceAttachment:
+			v.VpcInterfaceAttachment = &VpcInterfaceAttachment{}
+			return v.VpcInterfaceAttachment.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Update an existing ingress-type bridge.
 type UpdateIngressGatewayBridgeRequest struct {
 
@@ -4583,6 +17600,34 @@ type UpdateIngressGatewayBridgeRequest struct {
 	MaxOutputs *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateIngressGatewayBridgeRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateIngressGatewayBridgeRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateIngressGatewayBridgeRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxBitrate != nil {
+		s.WriteInt32(schemas.UpdateIngressGatewayBridgeRequest_MaxBitrate, *v.MaxBitrate)
+	}
+	if v.MaxOutputs != nil {
+		s.WriteInt32(schemas.UpdateIngressGatewayBridgeRequest_MaxOutputs, *v.MaxOutputs)
+	}
+}
+func (v *UpdateIngressGatewayBridgeRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateIngressGatewayBridgeRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateIngressGatewayBridgeRequest_MaxBitrate:
+			v.MaxBitrate = new(int32)
+			return d.ReadInt32(schemas.UpdateIngressGatewayBridgeRequest_MaxBitrate, v.MaxBitrate)
+		case schemas.UpdateIngressGatewayBridgeRequest_MaxOutputs:
+			v.MaxOutputs = new(int32)
+			return d.ReadInt32(schemas.UpdateIngressGatewayBridgeRequest_MaxOutputs, v.MaxOutputs)
+		}
+		return nil
+	})
 }
 
 // Update maintenance setting for a flow.
@@ -4602,6 +17647,44 @@ type UpdateMaintenance struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateMaintenance) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateMaintenance)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateMaintenance) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaintenanceDay != "" {
+		s.WriteString(schemas.UpdateMaintenance_MaintenanceDay, string(v.MaintenanceDay))
+	}
+	if v.MaintenanceScheduledDate != nil {
+		s.WriteString(schemas.UpdateMaintenance_MaintenanceScheduledDate, *v.MaintenanceScheduledDate)
+	}
+	if v.MaintenanceStartHour != nil {
+		s.WriteString(schemas.UpdateMaintenance_MaintenanceStartHour, *v.MaintenanceStartHour)
+	}
+}
+func (v *UpdateMaintenance) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateMaintenance, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateMaintenance_MaintenanceDay:
+			var ev string
+			if err := d.ReadString(schemas.UpdateMaintenance_MaintenanceDay, &ev); err != nil {
+				return err
+			}
+			v.MaintenanceDay = MaintenanceDay(ev)
+			return nil
+		case schemas.UpdateMaintenance_MaintenanceScheduledDate:
+			v.MaintenanceScheduledDate = new(string)
+			return d.ReadString(schemas.UpdateMaintenance_MaintenanceScheduledDate, v.MaintenanceScheduledDate)
+		case schemas.UpdateMaintenance_MaintenanceStartHour:
+			v.MaintenanceStartHour = new(string)
+			return d.ReadString(schemas.UpdateMaintenance_MaintenanceStartHour, v.MaintenanceStartHour)
+		}
+		return nil
+	})
+}
+
 // Specifies the configuration for video stream metrics monitoring.
 type VideoMonitoringSetting struct {
 
@@ -4612,6 +17695,83 @@ type VideoMonitoringSetting struct {
 	FrozenFrames *FrozenFrames
 
 	noSmithyDocumentSerde
+}
+
+func (v *VideoMonitoringSetting) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VideoMonitoringSetting)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VideoMonitoringSetting) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BlackFrames != nil {
+		s.WriteStruct(schemas.VideoMonitoringSetting_BlackFrames)
+		v.BlackFrames.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FrozenFrames != nil {
+		s.WriteStruct(schemas.VideoMonitoringSetting_FrozenFrames)
+		v.FrozenFrames.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *VideoMonitoringSetting) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VideoMonitoringSetting, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VideoMonitoringSetting_BlackFrames:
+			v.BlackFrames = &BlackFrames{}
+			return v.BlackFrames.Deserialize(d)
+		case schemas.VideoMonitoringSetting_FrozenFrames:
+			v.FrozenFrames = &FrozenFrames{}
+			return v.FrozenFrames.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The networking configuration for a destination endpoint in a virtual private
+// cloud (VPC).
+type VpcDestinationEndpointNetworkingConfiguration struct {
+
+	// The IDs of the security groups to associate with the destination endpoint. You
+	// can specify from 1 to 5 security groups.
+	//
+	// This member is required.
+	SecurityGroupIds []string
+
+	// The ID of the subnet to use for the destination endpoint.
+	//
+	// This member is required.
+	SubnetId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *VpcDestinationEndpointNetworkingConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcDestinationEndpointNetworkingConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcDestinationEndpointNetworkingConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIdList(s, schemas.VpcDestinationEndpointNetworkingConfiguration_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetId != nil {
+		s.WriteString(schemas.VpcDestinationEndpointNetworkingConfiguration_SubnetId, *v.SubnetId)
+	}
+}
+func (v *VpcDestinationEndpointNetworkingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcDestinationEndpointNetworkingConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcDestinationEndpointNetworkingConfiguration_SecurityGroupIds:
+			return deserializeSecurityGroupIdList(d, schemas.VpcDestinationEndpointNetworkingConfiguration_SecurityGroupIds, &v.SecurityGroupIds)
+		case schemas.VpcDestinationEndpointNetworkingConfiguration_SubnetId:
+			v.SubnetId = new(string)
+			return d.ReadString(schemas.VpcDestinationEndpointNetworkingConfiguration_SubnetId, v.SubnetId)
+		}
+		return nil
+	})
 }
 
 // The settings for a VPC source.
@@ -4650,6 +17810,60 @@ type VpcInterface struct {
 	noSmithyDocumentSerde
 }
 
+func (v *VpcInterface) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcInterface)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcInterface) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.VpcInterface_Name, *v.Name)
+	}
+	if v.NetworkInterfaceIds != nil {
+		serialize__listOfString(s, schemas.VpcInterface_NetworkInterfaceIds, v.NetworkInterfaceIds)
+	}
+	if v.NetworkInterfaceType != "" {
+		s.WriteString(schemas.VpcInterface_NetworkInterfaceType, string(v.NetworkInterfaceType))
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.VpcInterface_RoleArn, *v.RoleArn)
+	}
+	if v.SecurityGroupIds != nil {
+		serialize__listOfString(s, schemas.VpcInterface_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetId != nil {
+		s.WriteString(schemas.VpcInterface_SubnetId, *v.SubnetId)
+	}
+}
+func (v *VpcInterface) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcInterface, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcInterface_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.VpcInterface_Name, v.Name)
+		case schemas.VpcInterface_NetworkInterfaceIds:
+			return deserialize__listOfString(d, schemas.VpcInterface_NetworkInterfaceIds, &v.NetworkInterfaceIds)
+		case schemas.VpcInterface_NetworkInterfaceType:
+			var ev string
+			if err := d.ReadString(schemas.VpcInterface_NetworkInterfaceType, &ev); err != nil {
+				return err
+			}
+			v.NetworkInterfaceType = NetworkInterfaceType(ev)
+			return nil
+		case schemas.VpcInterface_RoleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.VpcInterface_RoleArn, v.RoleArn)
+		case schemas.VpcInterface_SecurityGroupIds:
+			return deserialize__listOfString(d, schemas.VpcInterface_SecurityGroupIds, &v.SecurityGroupIds)
+		case schemas.VpcInterface_SubnetId:
+			v.SubnetId = new(string)
+			return d.ReadString(schemas.VpcInterface_SubnetId, v.SubnetId)
+		}
+		return nil
+	})
+}
+
 // The settings for attaching a VPC interface to an resource.
 type VpcInterfaceAttachment struct {
 
@@ -4657,6 +17871,28 @@ type VpcInterfaceAttachment struct {
 	VpcInterfaceName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *VpcInterfaceAttachment) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcInterfaceAttachment)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcInterfaceAttachment) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.VpcInterfaceName != nil {
+		s.WriteString(schemas.VpcInterfaceAttachment_VpcInterfaceName, *v.VpcInterfaceName)
+	}
+}
+func (v *VpcInterfaceAttachment) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcInterfaceAttachment, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcInterfaceAttachment_VpcInterfaceName:
+			v.VpcInterfaceName = new(string)
+			return d.ReadString(schemas.VpcInterfaceAttachment_VpcInterfaceName, v.VpcInterfaceName)
+		}
+		return nil
+	})
 }
 
 // The details of the VPC interfaces that you want to add to the flow.
@@ -4700,6 +17936,60 @@ type VpcInterfaceRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *VpcInterfaceRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcInterfaceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcInterfaceRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.VpcInterfaceRequest_Name, *v.Name)
+	}
+	if v.NetworkInterfaceType != "" {
+		s.WriteString(schemas.VpcInterfaceRequest_NetworkInterfaceType, string(v.NetworkInterfaceType))
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.VpcInterfaceRequest_RoleArn, *v.RoleArn)
+	}
+	if v.SecurityGroupIds != nil {
+		serialize__listOfString(s, schemas.VpcInterfaceRequest_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetId != nil {
+		s.WriteString(schemas.VpcInterfaceRequest_SubnetId, *v.SubnetId)
+	}
+	if v.VpcInterfaceTags != nil {
+		serialize__mapOfString(s, schemas.VpcInterfaceRequest_VpcInterfaceTags, v.VpcInterfaceTags)
+	}
+}
+func (v *VpcInterfaceRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcInterfaceRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcInterfaceRequest_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.VpcInterfaceRequest_Name, v.Name)
+		case schemas.VpcInterfaceRequest_NetworkInterfaceType:
+			var ev string
+			if err := d.ReadString(schemas.VpcInterfaceRequest_NetworkInterfaceType, &ev); err != nil {
+				return err
+			}
+			v.NetworkInterfaceType = NetworkInterfaceType(ev)
+			return nil
+		case schemas.VpcInterfaceRequest_RoleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.VpcInterfaceRequest_RoleArn, v.RoleArn)
+		case schemas.VpcInterfaceRequest_SecurityGroupIds:
+			return deserialize__listOfString(d, schemas.VpcInterfaceRequest_SecurityGroupIds, &v.SecurityGroupIds)
+		case schemas.VpcInterfaceRequest_SubnetId:
+			v.SubnetId = new(string)
+			return d.ReadString(schemas.VpcInterfaceRequest_SubnetId, v.SubnetId)
+		case schemas.VpcInterfaceRequest_VpcInterfaceTags:
+			return deserialize__mapOfString(d, schemas.VpcInterfaceRequest_VpcInterfaceTags, &v.VpcInterfaceTags)
+		}
+		return nil
+	})
+}
+
 // The configuration settings for a router network interface within a VPC,
 // including the security group IDs and subnet ID.
 type VpcRouterNetworkInterfaceConfiguration struct {
@@ -4717,6 +18007,78 @@ type VpcRouterNetworkInterfaceConfiguration struct {
 	SubnetId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *VpcRouterNetworkInterfaceConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcRouterNetworkInterfaceConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcRouterNetworkInterfaceConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIdList(s, schemas.VpcRouterNetworkInterfaceConfiguration_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetId != nil {
+		s.WriteString(schemas.VpcRouterNetworkInterfaceConfiguration_SubnetId, *v.SubnetId)
+	}
+}
+func (v *VpcRouterNetworkInterfaceConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcRouterNetworkInterfaceConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcRouterNetworkInterfaceConfiguration_SecurityGroupIds:
+			return deserializeSecurityGroupIdList(d, schemas.VpcRouterNetworkInterfaceConfiguration_SecurityGroupIds, &v.SecurityGroupIds)
+		case schemas.VpcRouterNetworkInterfaceConfiguration_SubnetId:
+			v.SubnetId = new(string)
+			return d.ReadString(schemas.VpcRouterNetworkInterfaceConfiguration_SubnetId, v.SubnetId)
+		}
+		return nil
+	})
+}
+
+// The networking configuration for a source endpoint in a virtual private cloud
+// (VPC).
+type VpcSourceEndpointNetworkingConfiguration struct {
+
+	// The IDs of the security groups to associate with the source endpoint. You can
+	// specify from 1 to 5 security groups.
+	//
+	// This member is required.
+	SecurityGroupIds []string
+
+	// The ID of the subnet to use for the source endpoint.
+	//
+	// This member is required.
+	SubnetId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *VpcSourceEndpointNetworkingConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcSourceEndpointNetworkingConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcSourceEndpointNetworkingConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIdList(s, schemas.VpcSourceEndpointNetworkingConfiguration_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetId != nil {
+		s.WriteString(schemas.VpcSourceEndpointNetworkingConfiguration_SubnetId, *v.SubnetId)
+	}
+}
+func (v *VpcSourceEndpointNetworkingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcSourceEndpointNetworkingConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcSourceEndpointNetworkingConfiguration_SecurityGroupIds:
+			return deserializeSecurityGroupIdList(d, schemas.VpcSourceEndpointNetworkingConfiguration_SecurityGroupIds, &v.SecurityGroupIds)
+		case schemas.VpcSourceEndpointNetworkingConfiguration_SubnetId:
+			v.SubnetId = new(string)
+			return d.ReadString(schemas.VpcSourceEndpointNetworkingConfiguration_SubnetId, v.SubnetId)
+		}
+		return nil
+	})
 }
 
 // Defines a specific time window for maintenance operations.
@@ -4740,6 +18102,40 @@ type WindowMaintenanceSchedule struct {
 	noSmithyDocumentSerde
 }
 
+func (v *WindowMaintenanceSchedule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WindowMaintenanceSchedule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WindowMaintenanceSchedule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.End != nil {
+		s.WriteTime(schemas.WindowMaintenanceSchedule_End, *v.End)
+	}
+	if v.ScheduledTime != nil {
+		s.WriteTime(schemas.WindowMaintenanceSchedule_ScheduledTime, *v.ScheduledTime)
+	}
+	if v.Start != nil {
+		s.WriteTime(schemas.WindowMaintenanceSchedule_Start, *v.Start)
+	}
+}
+func (v *WindowMaintenanceSchedule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WindowMaintenanceSchedule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WindowMaintenanceSchedule_End:
+			v.End = new(time.Time)
+			return d.ReadTime(schemas.WindowMaintenanceSchedule_End, v.End)
+		case schemas.WindowMaintenanceSchedule_ScheduledTime:
+			v.ScheduledTime = new(time.Time)
+			return d.ReadTime(schemas.WindowMaintenanceSchedule_ScheduledTime, v.ScheduledTime)
+		case schemas.WindowMaintenanceSchedule_Start:
+			v.Start = new(time.Time)
+			return d.ReadTime(schemas.WindowMaintenanceSchedule_Start, v.Start)
+		}
+		return nil
+	})
+}
+
 type noSmithyDocumentSerde = smithydocument.NoSerde
 
 // UnknownUnionMember is returned when a union member is returned over the wire,
@@ -4751,21 +18147,43 @@ type UnknownUnionMember struct {
 	noSmithyDocumentSerde
 }
 
-func (*UnknownUnionMember) isFailoverRouterInputProtocolConfiguration()     {}
-func (*UnknownUnionMember) isFlowTransitEncryptionKeyConfiguration()        {}
-func (*UnknownUnionMember) isMaintenanceConfiguration()                     {}
-func (*UnknownUnionMember) isMaintenanceSchedule()                          {}
-func (*UnknownUnionMember) isMediaLiveTransitEncryptionKeyConfiguration()   {}
-func (*UnknownUnionMember) isMergeRouterInputProtocolConfiguration()        {}
-func (*UnknownUnionMember) isRouterInputConfiguration()                     {}
-func (*UnknownUnionMember) isRouterInputFilter()                            {}
-func (*UnknownUnionMember) isRouterInputMetadata()                          {}
-func (*UnknownUnionMember) isRouterInputProtocolConfiguration()             {}
-func (*UnknownUnionMember) isRouterInputStreamDetails()                     {}
-func (*UnknownUnionMember) isRouterInputTransitEncryptionKeyConfiguration() {}
-func (*UnknownUnionMember) isRouterNetworkInterfaceConfiguration()          {}
-func (*UnknownUnionMember) isRouterNetworkInterfaceFilter()                 {}
-func (*UnknownUnionMember) isRouterOutputConfiguration()                    {}
-func (*UnknownUnionMember) isRouterOutputFilter()                           {}
-func (*UnknownUnionMember) isRouterOutputProtocolConfiguration()            {}
-func (*UnknownUnionMember) isRouterOutputStreamDetails()                    {}
+func (*UnknownUnionMember) isDestinationEndpointAssociatedResourceDetails()       {}
+func (*UnknownUnionMember) isDestinationEndpointConfiguration()                   {}
+func (*UnknownUnionMember) isDestinationEndpointConnectionDetails()               {}
+func (*UnknownUnionMember) isDestinationEndpointFilter()                          {}
+func (*UnknownUnionMember) isEndpointEncryptionConfiguration()                    {}
+func (*UnknownUnionMember) isFabricSwitchingConfiguration()                       {}
+func (*UnknownUnionMember) isFailoverRouterInputProtocolConfiguration()           {}
+func (*UnknownUnionMember) isFlowTransitEncryptionKeyConfiguration()              {}
+func (*UnknownUnionMember) isMaintenanceConfiguration()                           {}
+func (*UnknownUnionMember) isMaintenanceSchedule()                                {}
+func (*UnknownUnionMember) isMediaLiveTransitEncryptionKeyConfiguration()         {}
+func (*UnknownUnionMember) isMergeRouterInputProtocolConfiguration()              {}
+func (*UnknownUnionMember) isProgramClockReferencePidConfiguration()              {}
+func (*UnknownUnionMember) isProgramMapTablePidConfiguration()                    {}
+func (*UnknownUnionMember) isProgramNumberConfiguration()                         {}
+func (*UnknownUnionMember) isResourceShareDetails()                               {}
+func (*UnknownUnionMember) isRouterContentQualityAnalysisConfiguration()          {}
+func (*UnknownUnionMember) isRouterInputConfiguration()                           {}
+func (*UnknownUnionMember) isRouterInputFilter()                                  {}
+func (*UnknownUnionMember) isRouterInputMetadata()                                {}
+func (*UnknownUnionMember) isRouterInputProtocolConfiguration()                   {}
+func (*UnknownUnionMember) isRouterInputStreamDetails()                           {}
+func (*UnknownUnionMember) isRouterInputTransitEncryptionKeyConfiguration()       {}
+func (*UnknownUnionMember) isRouterNetworkInterfaceConfiguration()                {}
+func (*UnknownUnionMember) isRouterNetworkInterfaceFilter()                       {}
+func (*UnknownUnionMember) isRouterOutputConfiguration()                          {}
+func (*UnknownUnionMember) isRouterOutputFilter()                                 {}
+func (*UnknownUnionMember) isRouterOutputProtocolConfiguration()                  {}
+func (*UnknownUnionMember) isRouterOutputStreamDetails()                          {}
+func (*UnknownUnionMember) isRtmpPushNamingConfiguration()                        {}
+func (*UnknownUnionMember) isSourceEndpointAssociatedResourceDetails()            {}
+func (*UnknownUnionMember) isSourceEndpointConfiguration()                        {}
+func (*UnknownUnionMember) isSourceEndpointConnectionDetails()                    {}
+func (*UnknownUnionMember) isSourceEndpointFilter()                               {}
+func (*UnknownUnionMember) isStandardDestinationEndpointNetworkingConfiguration() {}
+func (*UnknownUnionMember) isStandardDestinationEndpointProtocolConfiguration()   {}
+func (*UnknownUnionMember) isStandardSourceEndpointNetworkingConfiguration()      {}
+func (*UnknownUnionMember) isStandardSourceEndpointProtocolConfiguration()        {}
+func (*UnknownUnionMember) isTlsEncryptionConfiguration()                         {}
+func (*UnknownUnionMember) isTransportStreamIdConfiguration()                     {}

@@ -1,0 +1,7 @@
+POST /service/AmazonMemoryDB/operation/DeleteSnapshot
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿lSnapshotNamep__SnapshotName__ÿ

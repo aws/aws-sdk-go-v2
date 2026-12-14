@@ -4,11 +4,10 @@ package dlm
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/dlm/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/dlm/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates an Amazon Data Lifecycle Manager lifecycle policy. Amazon Data
@@ -24,10 +23,15 @@ import (
 //
 //   - Default policy for EBS-backed AMIs
 //
+//   - MultiAvailabilityZone policy for EBS snapshots
+//
 // For more information, see [Default policies vs custom policies].
 //
 // If you create a default policy, you can specify the request parameters either
 // in the request body, or in the PolicyDetails request structure, but not both.
+//
+// If you create a MultiAvailabilityZone policy, specify the request parameters in
+// the request body. You can't use the PolicyDetails request structure.
 //
 // [Default policies vs custom policies]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/policy-differences.html
 func (c *Client) CreateLifecyclePolicy(ctx context.Context, params *CreateLifecyclePolicyInput, optFns ...func(*Options)) (*CreateLifecyclePolicyOutput, error) {
@@ -64,9 +68,9 @@ type CreateLifecyclePolicyInput struct {
 	// This member is required.
 	State types.SettablePolicyStateValues
 
-	//  [Default policies only] Indicates whether the policy should copy tags from the
-	// source resource to the snapshot or AMI. If you do not specify a value, the
-	// default is false .
+	//  [Default and MultiAvailabilityZone policies only] Indicates whether the policy
+	// should copy tags from the source resource to the snapshot or AMI. If you do not
+	// specify a value, the default is false .
 	//
 	// Default: false
 	CopyTags *bool
@@ -78,9 +82,17 @@ type CreateLifecyclePolicyInput struct {
 	// Default: 1
 	CreateInterval *int32
 
+	//  [MultiAvailabilityZone policies only] Specifies cross-Region copy settings for
+	// the policy. You can copy each snapshot to up to 3 destination Regions, at a
+	// minimum copy interval of 1 hour. If you do not want to create cross-Region
+	// copies, omit this parameter.
+	CrossRegionCopyConfiguration *types.CrossRegionCopyConfiguration
+
 	//  [Default policies only] Specifies destination Regions for snapshot or AMI
 	// copies. You can specify up to 3 destination Regions. If you do not want to
 	// create cross-Region copies, omit this parameter.
+	//
+	// [MultiAvailabilityZone policies only] Use CrossRegionCopyConfiguration instead.
 	CrossRegionCopyTargets []types.CrossRegionCopyTarget
 
 	//  [Default policies only] Specify the type of default policy to create.
@@ -93,10 +105,10 @@ type CreateLifecyclePolicyInput struct {
 	//   INSTANCE .
 	DefaultPolicy types.DefaultPolicyTypeValues
 
-	//  [Default policies only] Specifies exclusion parameters for volumes or
-	// instances for which you do not want to create snapshots or AMIs. The policy will
-	// not create snapshots or AMIs for target resources that match any of the
-	// specified exclusion parameters.
+	//  [Default and MultiAvailabilityZone policies only] Specifies exclusion
+	// parameters for volumes or instances for which you do not want to create
+	// snapshots or AMIs. The policy will not create snapshots or AMIs for target
+	// resources that match any of the specified exclusion parameters.
 	Exclusions *types.Exclusions
 
 	//  [Default policies only] Defines the snapshot or AMI retention behavior for the
@@ -124,10 +136,25 @@ type CreateLifecyclePolicyInput struct {
 	// Default: false
 	ExtendDeletion *bool
 
+	// Specifies the class of the lifecycle policy. A policy's class defines its
+	// overall behavior, including target selection, cadence, and retention. Currently,
+	// the only supported class is:
+	//
+	//   - MULTI_AVAILABILITY_ZONE_POLICY - Creates a MultiAvailabilityZone policy that
+	//   takes a snapshot of each Multi-AZ volume every 15 minutes and retains only the
+	//   most recent completed snapshot. If a snapshot takes longer than 15 minutes, the
+	//   policy creates the next snapshot as soon as the previous one completes.
+	//   MultiAvailabilityZone policies create EBS snapshots only. They do not create
+	//   EBS-backed AMIs. You can create one MultiAvailabilityZone policy per Region.
+	PolicyClass types.PolicyClassValues
+
 	// The configuration details of the lifecycle policy.
 	//
 	// If you create a default policy, you can specify the request parameters either
 	// in the request body, or in the PolicyDetails request structure, but not both.
+	//
+	// If you create a MultiAvailabilityZone policy, specify the request parameters in
+	// the request body. You can't use the PolicyDetails request structure.
 	PolicyDetails *types.PolicyDetails
 
 	//  [Default policies only] Specifies how long the policy should retain snapshots
@@ -145,6 +172,63 @@ type CreateLifecyclePolicyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateLifecyclePolicyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateLifecyclePolicyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateLifecyclePolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CopyTags != nil {
+		s.WriteBool(schemas.CreateLifecyclePolicyRequest_CopyTags, *v.CopyTags)
+	}
+	if v.CreateInterval != nil {
+		s.WriteInt32(schemas.CreateLifecyclePolicyRequest_CreateInterval, *v.CreateInterval)
+	}
+	if v.CrossRegionCopyConfiguration != nil {
+		s.WriteStruct(schemas.CreateLifecyclePolicyRequest_CrossRegionCopyConfiguration)
+		v.CrossRegionCopyConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CrossRegionCopyTargets != nil {
+		serializeCrossRegionCopyTargetList(s, schemas.CreateLifecyclePolicyRequest_CrossRegionCopyTargets, v.CrossRegionCopyTargets)
+	}
+	if v.DefaultPolicy != "" {
+		s.WriteString(schemas.CreateLifecyclePolicyRequest_DefaultPolicy, string(v.DefaultPolicy))
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateLifecyclePolicyRequest_Description, *v.Description)
+	}
+	if v.Exclusions != nil {
+		s.WriteStruct(schemas.CreateLifecyclePolicyRequest_Exclusions)
+		v.Exclusions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ExecutionRoleArn != nil {
+		s.WriteString(schemas.CreateLifecyclePolicyRequest_ExecutionRoleArn, *v.ExecutionRoleArn)
+	}
+	if v.ExtendDeletion != nil {
+		s.WriteBool(schemas.CreateLifecyclePolicyRequest_ExtendDeletion, *v.ExtendDeletion)
+	}
+	if v.PolicyClass != "" {
+		s.WriteString(schemas.CreateLifecyclePolicyRequest_PolicyClass, string(v.PolicyClass))
+	}
+	if v.PolicyDetails != nil {
+		s.WriteStruct(schemas.CreateLifecyclePolicyRequest_PolicyDetails)
+		v.PolicyDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RetainInterval != nil {
+		s.WriteInt32(schemas.CreateLifecyclePolicyRequest_RetainInterval, *v.RetainInterval)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.CreateLifecyclePolicyRequest_State, string(v.State))
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateLifecyclePolicyRequest_Tags, v.Tags)
+	}
+}
+
 type CreateLifecyclePolicyOutput struct {
 
 	// The identifier of the lifecycle policy.
@@ -156,77 +240,48 @@ type CreateLifecyclePolicyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateLifecyclePolicyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateLifecyclePolicyResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateLifecyclePolicyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PolicyId != nil {
+		s.WriteString(schemas.CreateLifecyclePolicyResponse_PolicyId, *v.PolicyId)
+	}
+}
+func (v *CreateLifecyclePolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateLifecyclePolicyResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateLifecyclePolicyResponse_PolicyId:
+			v.PolicyId = new(string)
+			return d.ReadString(schemas.CreateLifecyclePolicyResponse_PolicyId, v.PolicyId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateLifecyclePolicyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateLifecyclePolicy, schemas.CreateLifecyclePolicyRequest, schemas.CreateLifecyclePolicyResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateLifecyclePolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateLifecyclePolicy, schemas.CreateLifecyclePolicyRequest, schemas.CreateLifecyclePolicyResponse), output: &CreateLifecyclePolicyOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateLifecyclePolicy{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateLifecyclePolicy"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateLifecyclePolicyValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateLifecyclePolicy(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -241,22 +296,8 @@ func (c *Client) addOperationCreateLifecyclePolicyMiddlewares(stack *middleware.
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateLifecyclePolicy(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateLifecyclePolicy",
-	}
 }

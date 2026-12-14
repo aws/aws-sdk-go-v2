@@ -4,14 +4,13 @@ package cloudfrontkeyvaluestore
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfrontkeyvaluestore/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfrontkeyvaluestore/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
-// Puts or Deletes multiple key value pairs in a single, all-or-nothing operation.
+// Puts or deletes multiple key-value pairs in a single, all-or-nothing operation.
 func (c *Client) UpdateKeys(ctx context.Context, params *UpdateKeysInput, optFns ...func(*Options)) (*UpdateKeysOutput, error) {
 	if params == nil {
 		params = &UpdateKeysInput{}
@@ -29,13 +28,13 @@ func (c *Client) UpdateKeys(ctx context.Context, params *UpdateKeysInput, optFns
 
 type UpdateKeysInput struct {
 
-	// The current version (ETag) of the Key Value Store that you are updating keys
-	// of, which you can get using DescribeKeyValueStore.
+	// The current version ( ETag ) of the key value store that you are updating keys
+	// of, which you can get by using the DescribeKeyValueStore API operation.
 	//
 	// This member is required.
 	IfMatch *string
 
-	// The Amazon Resource Name (ARN) of the Key Value Store.
+	// The Amazon Resource Name (ARN) of the key value store.
 	//
 	// This member is required.
 	KvsARN *string
@@ -43,33 +42,53 @@ type UpdateKeysInput struct {
 	// List of keys to delete.
 	Deletes []types.DeleteKeyRequestListItem
 
-	// List of key value pairs to put.
+	// List of key-value pairs to put.
 	Puts []types.PutKeyRequestListItem
 
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateKeysInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateKeysRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateKeysInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Deletes != nil {
+		serializeDeleteKeyRequestsList(s, schemas.UpdateKeysRequest_Deletes, v.Deletes)
+	}
+	if v.IfMatch != nil {
+		s.WriteString(schemas.UpdateKeysRequest_IfMatch, *v.IfMatch)
+	}
+	if v.KvsARN != nil {
+		s.WriteString(schemas.UpdateKeysRequest_KvsARN, *v.KvsARN)
+	}
+	if v.Puts != nil {
+		serializePutKeyRequestsList(s, schemas.UpdateKeysRequest_Puts, v.Puts)
+	}
+}
 func (in *UpdateKeysInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.KvsARN = in.KvsARN
 
 }
 
-// Metadata information about a Key Value Store.
+// Metadata information about a key value store.
 type UpdateKeysOutput struct {
 
-	// The current version identifier of the Key Value Store after the successful
+	// The current version identifier of the key value store after the successful
 	// update.
 	//
 	// This member is required.
 	ETag *string
 
-	// Number of key value pairs in the Key Value Store after the successful update.
+	// Number of key-value pairs in the key value store after the successful update.
 	//
 	// This member is required.
 	ItemCount *int32
 
-	// Total size of the Key Value Store after the successful update, in bytes.
+	// Total size of the key value store after the successful update, in bytes.
 	//
 	// This member is required.
 	TotalSizeInBytes *int64
@@ -80,77 +99,60 @@ type UpdateKeysOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateKeysOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateKeysResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateKeysOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.UpdateKeysResponse_ETag, *v.ETag)
+	}
+	if v.ItemCount != nil {
+		s.WriteInt32(schemas.UpdateKeysResponse_ItemCount, *v.ItemCount)
+	}
+	if v.TotalSizeInBytes != nil {
+		s.WriteInt64(schemas.UpdateKeysResponse_TotalSizeInBytes, *v.TotalSizeInBytes)
+	}
+}
+func (v *UpdateKeysOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateKeysResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateKeysResponse_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.UpdateKeysResponse_ETag, v.ETag)
+		case schemas.UpdateKeysResponse_ItemCount:
+			v.ItemCount = new(int32)
+			return d.ReadInt32(schemas.UpdateKeysResponse_ItemCount, v.ItemCount)
+		case schemas.UpdateKeysResponse_TotalSizeInBytes:
+			v.TotalSizeInBytes = new(int64)
+			return d.ReadInt64(schemas.UpdateKeysResponse_TotalSizeInBytes, v.TotalSizeInBytes)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateKeysMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateKeys, schemas.UpdateKeysRequest, schemas.UpdateKeysResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpUpdateKeys{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateKeys, schemas.UpdateKeysRequest, schemas.UpdateKeysResponse), output: &UpdateKeysOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpUpdateKeys{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateKeys"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateKeysValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateKeys(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -165,22 +167,8 @@ func (c *Client) addOperationUpdateKeysMiddlewares(stack *middleware.Stack, opti
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateKeys(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateKeys",
-	}
 }

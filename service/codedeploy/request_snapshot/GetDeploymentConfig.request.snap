@@ -1,0 +1,7 @@
+POST /service/CodeDeploy_20141006/operation/GetDeploymentConfig
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿tdeploymentConfigNamex__DeploymentConfigName__ÿ

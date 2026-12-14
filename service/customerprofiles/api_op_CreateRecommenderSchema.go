@@ -4,11 +4,10 @@ package customerprofiles
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -37,7 +36,7 @@ type CreateRecommenderSchemaInput struct {
 	DomainName *string
 
 	// A map of dataset type to column definitions that specifies which data columns
-	// to include in the schema. Currently only the _webAnalytics key is supported.
+	// to include in the schema. The _webAnalytics and _catalogItem keys are supported.
 	//
 	// This member is required.
 	Fields map[string][]types.RecommenderSchemaField
@@ -51,6 +50,27 @@ type CreateRecommenderSchemaInput struct {
 	Tags map[string]string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateRecommenderSchemaInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateRecommenderSchemaRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateRecommenderSchemaInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainName != nil {
+		s.WriteString(schemas.CreateRecommenderSchemaRequest_DomainName, *v.DomainName)
+	}
+	if v.Fields != nil {
+		serializeRecommenderSchemaFields(s, schemas.CreateRecommenderSchemaRequest_Fields, v.Fields)
+	}
+	if v.RecommenderSchemaName != nil {
+		s.WriteString(schemas.CreateRecommenderSchemaRequest_RecommenderSchemaName, *v.RecommenderSchemaName)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateRecommenderSchemaRequest_Tags, v.Tags)
+	}
 }
 
 type CreateRecommenderSchemaOutput struct {
@@ -89,77 +109,80 @@ type CreateRecommenderSchemaOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateRecommenderSchemaOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateRecommenderSchemaResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateRecommenderSchemaOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.CreateRecommenderSchemaResponse_CreatedAt, *v.CreatedAt)
+	}
+	if v.Fields != nil {
+		serializeRecommenderSchemaFields(s, schemas.CreateRecommenderSchemaResponse_Fields, v.Fields)
+	}
+	if v.RecommenderSchemaArn != nil {
+		s.WriteString(schemas.CreateRecommenderSchemaResponse_RecommenderSchemaArn, *v.RecommenderSchemaArn)
+	}
+	if v.RecommenderSchemaName != nil {
+		s.WriteString(schemas.CreateRecommenderSchemaResponse_RecommenderSchemaName, *v.RecommenderSchemaName)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CreateRecommenderSchemaResponse_Status, string(v.Status))
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateRecommenderSchemaResponse_Tags, v.Tags)
+	}
+}
+func (v *CreateRecommenderSchemaOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateRecommenderSchemaResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateRecommenderSchemaResponse_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateRecommenderSchemaResponse_CreatedAt, v.CreatedAt)
+		case schemas.CreateRecommenderSchemaResponse_Fields:
+			return deserializeRecommenderSchemaFields(d, schemas.CreateRecommenderSchemaResponse_Fields, &v.Fields)
+		case schemas.CreateRecommenderSchemaResponse_RecommenderSchemaArn:
+			v.RecommenderSchemaArn = new(string)
+			return d.ReadString(schemas.CreateRecommenderSchemaResponse_RecommenderSchemaArn, v.RecommenderSchemaArn)
+		case schemas.CreateRecommenderSchemaResponse_RecommenderSchemaName:
+			v.RecommenderSchemaName = new(string)
+			return d.ReadString(schemas.CreateRecommenderSchemaResponse_RecommenderSchemaName, v.RecommenderSchemaName)
+		case schemas.CreateRecommenderSchemaResponse_Status:
+			var ev string
+			if err := d.ReadString(schemas.CreateRecommenderSchemaResponse_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.RecommenderSchemaStatus(ev)
+			return nil
+		case schemas.CreateRecommenderSchemaResponse_Tags:
+			return deserializeTagMap(d, schemas.CreateRecommenderSchemaResponse_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateRecommenderSchemaMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateRecommenderSchema, schemas.CreateRecommenderSchemaRequest, schemas.CreateRecommenderSchemaResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateRecommenderSchema{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateRecommenderSchema, schemas.CreateRecommenderSchemaRequest, schemas.CreateRecommenderSchemaResponse), output: &CreateRecommenderSchemaOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateRecommenderSchema{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateRecommenderSchema"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateRecommenderSchemaValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateRecommenderSchema(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -174,22 +197,8 @@ func (c *Client) addOperationCreateRecommenderSchemaMiddlewares(stack *middlewar
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateRecommenderSchema(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateRecommenderSchema",
-	}
 }

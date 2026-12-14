@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Obtain a list of customer gateway devices for which sample configuration files
@@ -59,6 +59,24 @@ type GetVpnConnectionDeviceTypesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetVpnConnectionDeviceTypesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetVpnConnectionDeviceTypesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetVpnConnectionDeviceTypesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.GetVpnConnectionDeviceTypesRequest_DryRun, *v.DryRun)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.GetVpnConnectionDeviceTypesRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetVpnConnectionDeviceTypesRequest_NextToken, *v.NextToken)
+	}
+}
+
 type GetVpnConnectionDeviceTypesOutput struct {
 
 	// The NextToken value to include in a future GetVpnConnectionDeviceTypes request.
@@ -77,74 +95,50 @@ type GetVpnConnectionDeviceTypesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetVpnConnectionDeviceTypesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetVpnConnectionDeviceTypesResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetVpnConnectionDeviceTypesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetVpnConnectionDeviceTypesResult_NextToken, *v.NextToken)
+	}
+	if v.VpnConnectionDeviceTypes != nil {
+		serializeVpnConnectionDeviceTypeList(s, schemas.GetVpnConnectionDeviceTypesResult_VpnConnectionDeviceTypes, v.VpnConnectionDeviceTypes)
+	}
+}
+func (v *GetVpnConnectionDeviceTypesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetVpnConnectionDeviceTypesResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetVpnConnectionDeviceTypesResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.GetVpnConnectionDeviceTypesResult_NextToken, v.NextToken)
+		case schemas.GetVpnConnectionDeviceTypesResult_VpnConnectionDeviceTypes:
+			return deserializeVpnConnectionDeviceTypeList(d, schemas.GetVpnConnectionDeviceTypesResult_VpnConnectionDeviceTypes, &v.VpnConnectionDeviceTypes)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetVpnConnectionDeviceTypesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetVpnConnectionDeviceTypes, schemas.GetVpnConnectionDeviceTypesRequest, schemas.GetVpnConnectionDeviceTypesResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpGetVpnConnectionDeviceTypes{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetVpnConnectionDeviceTypes, schemas.GetVpnConnectionDeviceTypesRequest, schemas.GetVpnConnectionDeviceTypesResult), output: &GetVpnConnectionDeviceTypesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpGetVpnConnectionDeviceTypes{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetVpnConnectionDeviceTypes"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetVpnConnectionDeviceTypes(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -157,12 +151,6 @@ func (c *Client) addOperationGetVpnConnectionDeviceTypesMiddlewares(stack *middl
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -272,11 +260,3 @@ type GetVpnConnectionDeviceTypesAPIClient interface {
 }
 
 var _ GetVpnConnectionDeviceTypesAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opGetVpnConnectionDeviceTypes(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetVpnConnectionDeviceTypes",
-	}
-}

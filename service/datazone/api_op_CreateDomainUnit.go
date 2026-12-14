@@ -5,10 +5,10 @@ package datazone
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/datazone/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/datazone/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -53,6 +53,30 @@ type CreateDomainUnitInput struct {
 	Description *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateDomainUnitInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateDomainUnitInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateDomainUnitInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateDomainUnitInput_clientToken, *v.ClientToken)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateDomainUnitInput_description, *v.Description)
+	}
+	if v.DomainIdentifier != nil {
+		s.WriteString(schemas.CreateDomainUnitInput_domainIdentifier, *v.DomainIdentifier)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateDomainUnitInput_name, *v.Name)
+	}
+	if v.ParentDomainUnitIdentifier != nil {
+		s.WriteString(schemas.CreateDomainUnitInput_parentDomainUnitIdentifier, *v.ParentDomainUnitIdentifier)
+	}
 }
 
 type CreateDomainUnitOutput struct {
@@ -100,65 +124,88 @@ type CreateDomainUnitOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateDomainUnitOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateDomainUnitOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateDomainUnitOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AncestorDomainUnitIds != nil {
+		serializeDomainUnitIds(s, schemas.CreateDomainUnitOutput_ancestorDomainUnitIds, v.AncestorDomainUnitIds)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.CreateDomainUnitOutput_createdAt, *v.CreatedAt)
+	}
+	if v.CreatedBy != nil {
+		s.WriteString(schemas.CreateDomainUnitOutput_createdBy, *v.CreatedBy)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateDomainUnitOutput_description, *v.Description)
+	}
+	if v.DomainId != nil {
+		s.WriteString(schemas.CreateDomainUnitOutput_domainId, *v.DomainId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.CreateDomainUnitOutput_id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateDomainUnitOutput_name, *v.Name)
+	}
+	if v.Owners != nil {
+		serializeDomainUnitOwners(s, schemas.CreateDomainUnitOutput_owners, v.Owners)
+	}
+	if v.ParentDomainUnitId != nil {
+		s.WriteString(schemas.CreateDomainUnitOutput_parentDomainUnitId, *v.ParentDomainUnitId)
+	}
+}
+func (v *CreateDomainUnitOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateDomainUnitOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateDomainUnitOutput_ancestorDomainUnitIds:
+			return deserializeDomainUnitIds(d, schemas.CreateDomainUnitOutput_ancestorDomainUnitIds, &v.AncestorDomainUnitIds)
+		case schemas.CreateDomainUnitOutput_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateDomainUnitOutput_createdAt, v.CreatedAt)
+		case schemas.CreateDomainUnitOutput_createdBy:
+			v.CreatedBy = new(string)
+			return d.ReadString(schemas.CreateDomainUnitOutput_createdBy, v.CreatedBy)
+		case schemas.CreateDomainUnitOutput_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.CreateDomainUnitOutput_description, v.Description)
+		case schemas.CreateDomainUnitOutput_domainId:
+			v.DomainId = new(string)
+			return d.ReadString(schemas.CreateDomainUnitOutput_domainId, v.DomainId)
+		case schemas.CreateDomainUnitOutput_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CreateDomainUnitOutput_id, v.Id)
+		case schemas.CreateDomainUnitOutput_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CreateDomainUnitOutput_name, v.Name)
+		case schemas.CreateDomainUnitOutput_owners:
+			return deserializeDomainUnitOwners(d, schemas.CreateDomainUnitOutput_owners, &v.Owners)
+		case schemas.CreateDomainUnitOutput_parentDomainUnitId:
+			v.ParentDomainUnitId = new(string)
+			return d.ReadString(schemas.CreateDomainUnitOutput_parentDomainUnitId, v.ParentDomainUnitId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateDomainUnitMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateDomainUnit, schemas.CreateDomainUnitInput, schemas.CreateDomainUnitOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateDomainUnit{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateDomainUnit, schemas.CreateDomainUnitInput, schemas.CreateDomainUnitOutput), output: &CreateDomainUnitOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateDomainUnit{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateDomainUnit"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -168,12 +215,6 @@ func (c *Client) addOperationCreateDomainUnitMiddlewares(stack *middleware.Stack
 		return err
 	}
 	if err = addOpCreateDomainUnitValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateDomainUnit(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -186,12 +227,6 @@ func (c *Client) addOperationCreateDomainUnitMiddlewares(stack *middleware.Stack
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -231,12 +266,4 @@ func (m *idempotencyToken_initializeOpCreateDomainUnit) HandleInitialize(ctx con
 }
 func addIdempotencyToken_opCreateDomainUnitMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateDomainUnit{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateDomainUnit(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateDomainUnit",
-	}
 }

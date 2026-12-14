@@ -4,11 +4,10 @@ package ram
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ram/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ram/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Updates all resource shares that use a managed permission to a different
@@ -81,7 +80,37 @@ type ReplacePermissionAssociationsInput struct {
 	// shares that use the specified version of the managed permission.
 	FromPermissionVersion *int32
 
+	// Specifies the template parameter values to apply when replacing the permission.
+	// You must provide values for all parameters declared in the target permission
+	// template. This parameter is required only if the target permission (
+	// toPermissionArn ) has template parameters.
+	PermissionTemplateParameters []types.PermissionTemplateParameterInput
+
 	noSmithyDocumentSerde
+}
+
+func (v *ReplacePermissionAssociationsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ReplacePermissionAssociationsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ReplacePermissionAssociationsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.ReplacePermissionAssociationsRequest_clientToken, *v.ClientToken)
+	}
+	if v.FromPermissionArn != nil {
+		s.WriteString(schemas.ReplacePermissionAssociationsRequest_fromPermissionArn, *v.FromPermissionArn)
+	}
+	if v.FromPermissionVersion != nil {
+		s.WriteInt32(schemas.ReplacePermissionAssociationsRequest_fromPermissionVersion, *v.FromPermissionVersion)
+	}
+	if v.PermissionTemplateParameters != nil {
+		serializePermissionTemplateParameterInputList(s, schemas.ReplacePermissionAssociationsRequest_permissionTemplateParameters, v.PermissionTemplateParameters)
+	}
+	if v.ToPermissionArn != nil {
+		s.WriteString(schemas.ReplacePermissionAssociationsRequest_toPermissionArn, *v.ToPermissionArn)
+	}
 }
 
 type ReplacePermissionAssociationsOutput struct {
@@ -103,77 +132,56 @@ type ReplacePermissionAssociationsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ReplacePermissionAssociationsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ReplacePermissionAssociationsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ReplacePermissionAssociationsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.ReplacePermissionAssociationsResponse_clientToken, *v.ClientToken)
+	}
+	if v.ReplacePermissionAssociationsWork != nil {
+		s.WriteStruct(schemas.ReplacePermissionAssociationsResponse_replacePermissionAssociationsWork)
+		v.ReplacePermissionAssociationsWork.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ReplacePermissionAssociationsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ReplacePermissionAssociationsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ReplacePermissionAssociationsResponse_clientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.ReplacePermissionAssociationsResponse_clientToken, v.ClientToken)
+		case schemas.ReplacePermissionAssociationsResponse_replacePermissionAssociationsWork:
+			v.ReplacePermissionAssociationsWork = &types.ReplacePermissionAssociationsWork{}
+			return v.ReplacePermissionAssociationsWork.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationReplacePermissionAssociationsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ReplacePermissionAssociations, schemas.ReplacePermissionAssociationsRequest, schemas.ReplacePermissionAssociationsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpReplacePermissionAssociations{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ReplacePermissionAssociations, schemas.ReplacePermissionAssociationsRequest, schemas.ReplacePermissionAssociationsResponse), output: &ReplacePermissionAssociationsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpReplacePermissionAssociations{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ReplacePermissionAssociations"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpReplacePermissionAssociationsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opReplacePermissionAssociations(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -188,22 +196,8 @@ func (c *Client) addOperationReplacePermissionAssociationsMiddlewares(stack *mid
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opReplacePermissionAssociations(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ReplacePermissionAssociations",
-	}
 }

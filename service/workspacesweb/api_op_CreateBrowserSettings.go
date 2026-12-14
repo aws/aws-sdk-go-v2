@@ -5,10 +5,10 @@ package workspacesweb
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/workspacesweb/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/workspacesweb/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a browser settings resource that can be associated with a web portal.
@@ -62,6 +62,35 @@ type CreateBrowserSettingsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateBrowserSettingsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateBrowserSettingsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateBrowserSettingsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdditionalEncryptionContext != nil {
+		serializeEncryptionContextMap(s, schemas.CreateBrowserSettingsRequest_additionalEncryptionContext, v.AdditionalEncryptionContext)
+	}
+	if v.BrowserPolicy != nil {
+		s.WriteString(schemas.CreateBrowserSettingsRequest_browserPolicy, *v.BrowserPolicy)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateBrowserSettingsRequest_clientToken, *v.ClientToken)
+	}
+	if v.CustomerManagedKey != nil {
+		s.WriteString(schemas.CreateBrowserSettingsRequest_customerManagedKey, *v.CustomerManagedKey)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateBrowserSettingsRequest_tags, v.Tags)
+	}
+	if v.WebContentFilteringPolicy != nil {
+		s.WriteStruct(schemas.CreateBrowserSettingsRequest_webContentFilteringPolicy)
+		v.WebContentFilteringPolicy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type CreateBrowserSettingsOutput struct {
 
 	// The ARN of the browser settings.
@@ -75,65 +104,42 @@ type CreateBrowserSettingsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateBrowserSettingsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateBrowserSettingsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateBrowserSettingsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BrowserSettingsArn != nil {
+		s.WriteString(schemas.CreateBrowserSettingsResponse_browserSettingsArn, *v.BrowserSettingsArn)
+	}
+}
+func (v *CreateBrowserSettingsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateBrowserSettingsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateBrowserSettingsResponse_browserSettingsArn:
+			v.BrowserSettingsArn = new(string)
+			return d.ReadString(schemas.CreateBrowserSettingsResponse_browserSettingsArn, v.BrowserSettingsArn)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateBrowserSettingsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateBrowserSettings, schemas.CreateBrowserSettingsRequest, schemas.CreateBrowserSettingsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateBrowserSettings{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateBrowserSettings, schemas.CreateBrowserSettingsRequest, schemas.CreateBrowserSettingsResponse), output: &CreateBrowserSettingsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateBrowserSettings{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateBrowserSettings"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -143,12 +149,6 @@ func (c *Client) addOperationCreateBrowserSettingsMiddlewares(stack *middleware.
 		return err
 	}
 	if err = addOpCreateBrowserSettingsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateBrowserSettings(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -161,12 +161,6 @@ func (c *Client) addOperationCreateBrowserSettingsMiddlewares(stack *middleware.
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -206,12 +200,4 @@ func (m *idempotencyToken_initializeOpCreateBrowserSettings) HandleInitialize(ct
 }
 func addIdempotencyToken_opCreateBrowserSettingsMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateBrowserSettings{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateBrowserSettings(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateBrowserSettings",
-	}
 }

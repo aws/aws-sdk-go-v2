@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/DisassociateWorkspaceApplication
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿mApplicationIdq__ApplicationId__kWorkspaceIdo__WorkspaceId__ÿ

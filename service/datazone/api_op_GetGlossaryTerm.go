@@ -4,11 +4,10 @@ package datazone
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/datazone/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/datazone/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -50,6 +49,21 @@ type GetGlossaryTermInput struct {
 	Identifier *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetGlossaryTermInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetGlossaryTermInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetGlossaryTermInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainIdentifier != nil {
+		s.WriteString(schemas.GetGlossaryTermInput_domainIdentifier, *v.DomainIdentifier)
+	}
+	if v.Identifier != nil {
+		s.WriteString(schemas.GetGlossaryTermInput_identifier, *v.Identifier)
+	}
 }
 
 type GetGlossaryTermOutput struct {
@@ -110,77 +124,125 @@ type GetGlossaryTermOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetGlossaryTermOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetGlossaryTermOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetGlossaryTermOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GetGlossaryTermOutput_createdAt, *v.CreatedAt)
+	}
+	if v.CreatedBy != nil {
+		s.WriteString(schemas.GetGlossaryTermOutput_createdBy, *v.CreatedBy)
+	}
+	if v.DomainId != nil {
+		s.WriteString(schemas.GetGlossaryTermOutput_domainId, *v.DomainId)
+	}
+	if v.GlossaryId != nil {
+		s.WriteString(schemas.GetGlossaryTermOutput_glossaryId, *v.GlossaryId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.GetGlossaryTermOutput_id, *v.Id)
+	}
+	if v.LongDescription != nil {
+		s.WriteString(schemas.GetGlossaryTermOutput_longDescription, *v.LongDescription)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GetGlossaryTermOutput_name, *v.Name)
+	}
+	if v.ShortDescription != nil {
+		s.WriteString(schemas.GetGlossaryTermOutput_shortDescription, *v.ShortDescription)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GetGlossaryTermOutput_status, string(v.Status))
+	}
+	if v.TermRelations != nil {
+		s.WriteStruct(schemas.GetGlossaryTermOutput_termRelations)
+		v.TermRelations.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.GetGlossaryTermOutput_updatedAt, *v.UpdatedAt)
+	}
+	if v.UpdatedBy != nil {
+		s.WriteString(schemas.GetGlossaryTermOutput_updatedBy, *v.UpdatedBy)
+	}
+	if v.UsageRestrictions != nil {
+		serializeGlossaryUsageRestrictions(s, schemas.GetGlossaryTermOutput_usageRestrictions, v.UsageRestrictions)
+	}
+}
+func (v *GetGlossaryTermOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetGlossaryTermOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetGlossaryTermOutput_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetGlossaryTermOutput_createdAt, v.CreatedAt)
+		case schemas.GetGlossaryTermOutput_createdBy:
+			v.CreatedBy = new(string)
+			return d.ReadString(schemas.GetGlossaryTermOutput_createdBy, v.CreatedBy)
+		case schemas.GetGlossaryTermOutput_domainId:
+			v.DomainId = new(string)
+			return d.ReadString(schemas.GetGlossaryTermOutput_domainId, v.DomainId)
+		case schemas.GetGlossaryTermOutput_glossaryId:
+			v.GlossaryId = new(string)
+			return d.ReadString(schemas.GetGlossaryTermOutput_glossaryId, v.GlossaryId)
+		case schemas.GetGlossaryTermOutput_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.GetGlossaryTermOutput_id, v.Id)
+		case schemas.GetGlossaryTermOutput_longDescription:
+			v.LongDescription = new(string)
+			return d.ReadString(schemas.GetGlossaryTermOutput_longDescription, v.LongDescription)
+		case schemas.GetGlossaryTermOutput_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GetGlossaryTermOutput_name, v.Name)
+		case schemas.GetGlossaryTermOutput_shortDescription:
+			v.ShortDescription = new(string)
+			return d.ReadString(schemas.GetGlossaryTermOutput_shortDescription, v.ShortDescription)
+		case schemas.GetGlossaryTermOutput_status:
+			var ev string
+			if err := d.ReadString(schemas.GetGlossaryTermOutput_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.GlossaryTermStatus(ev)
+			return nil
+		case schemas.GetGlossaryTermOutput_termRelations:
+			v.TermRelations = &types.TermRelations{}
+			return v.TermRelations.Deserialize(d)
+		case schemas.GetGlossaryTermOutput_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetGlossaryTermOutput_updatedAt, v.UpdatedAt)
+		case schemas.GetGlossaryTermOutput_updatedBy:
+			v.UpdatedBy = new(string)
+			return d.ReadString(schemas.GetGlossaryTermOutput_updatedBy, v.UpdatedBy)
+		case schemas.GetGlossaryTermOutput_usageRestrictions:
+			return deserializeGlossaryUsageRestrictions(d, schemas.GetGlossaryTermOutput_usageRestrictions, &v.UsageRestrictions)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetGlossaryTermMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetGlossaryTerm, schemas.GetGlossaryTermInput, schemas.GetGlossaryTermOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetGlossaryTerm{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetGlossaryTerm, schemas.GetGlossaryTermInput, schemas.GetGlossaryTermOutput), output: &GetGlossaryTermOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetGlossaryTerm{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetGlossaryTerm"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetGlossaryTermValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetGlossaryTerm(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -195,22 +257,8 @@ func (c *Client) addOperationGetGlossaryTermMiddlewares(stack *middleware.Stack,
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetGlossaryTerm(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetGlossaryTerm",
-	}
 }

@@ -4,11 +4,10 @@ package customerprofiles
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Get granular list of steps in workflow.
@@ -49,6 +48,27 @@ type GetWorkflowStepsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetWorkflowStepsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetWorkflowStepsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetWorkflowStepsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainName != nil {
+		s.WriteString(schemas.GetWorkflowStepsRequest_DomainName, *v.DomainName)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.GetWorkflowStepsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetWorkflowStepsRequest_NextToken, *v.NextToken)
+	}
+	if v.WorkflowId != nil {
+		s.WriteString(schemas.GetWorkflowStepsRequest_WorkflowId, *v.WorkflowId)
+	}
+}
+
 type GetWorkflowStepsOutput struct {
 
 	// List containing workflow step details.
@@ -69,77 +89,69 @@ type GetWorkflowStepsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetWorkflowStepsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetWorkflowStepsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetWorkflowStepsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeWorkflowStepsList(s, schemas.GetWorkflowStepsResponse_Items, v.Items)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetWorkflowStepsResponse_NextToken, *v.NextToken)
+	}
+	if v.WorkflowId != nil {
+		s.WriteString(schemas.GetWorkflowStepsResponse_WorkflowId, *v.WorkflowId)
+	}
+	if v.WorkflowType != "" {
+		s.WriteString(schemas.GetWorkflowStepsResponse_WorkflowType, string(v.WorkflowType))
+	}
+}
+func (v *GetWorkflowStepsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetWorkflowStepsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetWorkflowStepsResponse_Items:
+			return deserializeWorkflowStepsList(d, schemas.GetWorkflowStepsResponse_Items, &v.Items)
+		case schemas.GetWorkflowStepsResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.GetWorkflowStepsResponse_NextToken, v.NextToken)
+		case schemas.GetWorkflowStepsResponse_WorkflowId:
+			v.WorkflowId = new(string)
+			return d.ReadString(schemas.GetWorkflowStepsResponse_WorkflowId, v.WorkflowId)
+		case schemas.GetWorkflowStepsResponse_WorkflowType:
+			var ev string
+			if err := d.ReadString(schemas.GetWorkflowStepsResponse_WorkflowType, &ev); err != nil {
+				return err
+			}
+			v.WorkflowType = types.WorkflowType(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetWorkflowStepsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetWorkflowSteps, schemas.GetWorkflowStepsRequest, schemas.GetWorkflowStepsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetWorkflowSteps{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetWorkflowSteps, schemas.GetWorkflowStepsRequest, schemas.GetWorkflowStepsResponse), output: &GetWorkflowStepsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetWorkflowSteps{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetWorkflowSteps"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetWorkflowStepsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetWorkflowSteps(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -154,22 +166,8 @@ func (c *Client) addOperationGetWorkflowStepsMiddlewares(stack *middleware.Stack
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetWorkflowSteps(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetWorkflowSteps",
-	}
 }

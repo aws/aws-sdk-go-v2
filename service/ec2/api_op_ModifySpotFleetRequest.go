@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies the specified Spot Fleet request.
@@ -88,6 +87,33 @@ type ModifySpotFleetRequestInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifySpotFleetRequestInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifySpotFleetRequestRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifySpotFleetRequestInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Context != nil {
+		s.WriteString(schemas.ModifySpotFleetRequestRequest_Context, *v.Context)
+	}
+	if v.ExcessCapacityTerminationPolicy != "" {
+		s.WriteString(schemas.ModifySpotFleetRequestRequest_ExcessCapacityTerminationPolicy, string(v.ExcessCapacityTerminationPolicy))
+	}
+	if v.LaunchTemplateConfigs != nil {
+		serializeLaunchTemplateConfigList(s, schemas.ModifySpotFleetRequestRequest_LaunchTemplateConfigs, v.LaunchTemplateConfigs)
+	}
+	if v.OnDemandTargetCapacity != nil {
+		s.WriteInt32(schemas.ModifySpotFleetRequestRequest_OnDemandTargetCapacity, *v.OnDemandTargetCapacity)
+	}
+	if v.SpotFleetRequestId != nil {
+		s.WriteString(schemas.ModifySpotFleetRequestRequest_SpotFleetRequestId, *v.SpotFleetRequestId)
+	}
+	if v.TargetCapacity != nil {
+		s.WriteInt32(schemas.ModifySpotFleetRequestRequest_TargetCapacity, *v.TargetCapacity)
+	}
+}
+
 // Contains the output of ModifySpotFleetRequest.
 type ModifySpotFleetRequestOutput struct {
 
@@ -101,77 +127,48 @@ type ModifySpotFleetRequestOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifySpotFleetRequestOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifySpotFleetRequestResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifySpotFleetRequestOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Return != nil {
+		s.WriteBool(schemas.ModifySpotFleetRequestResponse_Return, *v.Return)
+	}
+}
+func (v *ModifySpotFleetRequestOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifySpotFleetRequestResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifySpotFleetRequestResponse_Return:
+			v.Return = new(bool)
+			return d.ReadBool(schemas.ModifySpotFleetRequestResponse_Return, v.Return)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifySpotFleetRequestMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifySpotFleetRequest, schemas.ModifySpotFleetRequestRequest, schemas.ModifySpotFleetRequestResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifySpotFleetRequest{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifySpotFleetRequest, schemas.ModifySpotFleetRequestRequest, schemas.ModifySpotFleetRequestResponse), output: &ModifySpotFleetRequestOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifySpotFleetRequest{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifySpotFleetRequest"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifySpotFleetRequestValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifySpotFleetRequest(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -186,22 +183,8 @@ func (c *Client) addOperationModifySpotFleetRequestMiddlewares(stack *middleware
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifySpotFleetRequest(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifySpotFleetRequest",
-	}
 }

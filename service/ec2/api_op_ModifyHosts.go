@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modify the auto-placement setting of a Dedicated Host. When auto-placement is
@@ -79,6 +78,33 @@ type ModifyHostsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyHostsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyHostsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyHostsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoPlacement != "" {
+		s.WriteString(schemas.ModifyHostsRequest_AutoPlacement, string(v.AutoPlacement))
+	}
+	if v.HostIds != nil {
+		serializeRequestHostIdList(s, schemas.ModifyHostsRequest_HostIds, v.HostIds)
+	}
+	if v.HostMaintenance != "" {
+		s.WriteString(schemas.ModifyHostsRequest_HostMaintenance, string(v.HostMaintenance))
+	}
+	if v.HostRecovery != "" {
+		s.WriteString(schemas.ModifyHostsRequest_HostRecovery, string(v.HostRecovery))
+	}
+	if v.InstanceFamily != nil {
+		s.WriteString(schemas.ModifyHostsRequest_InstanceFamily, *v.InstanceFamily)
+	}
+	if v.InstanceType != nil {
+		s.WriteString(schemas.ModifyHostsRequest_InstanceType, *v.InstanceType)
+	}
+}
+
 type ModifyHostsOutput struct {
 
 	// The IDs of the Dedicated Hosts that were successfully modified.
@@ -94,77 +120,52 @@ type ModifyHostsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyHostsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyHostsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyHostsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Successful != nil {
+		serializeResponseHostIdList(s, schemas.ModifyHostsResult_Successful, v.Successful)
+	}
+	if v.Unsuccessful != nil {
+		serializeUnsuccessfulItemList(s, schemas.ModifyHostsResult_Unsuccessful, v.Unsuccessful)
+	}
+}
+func (v *ModifyHostsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyHostsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyHostsResult_Successful:
+			return deserializeResponseHostIdList(d, schemas.ModifyHostsResult_Successful, &v.Successful)
+		case schemas.ModifyHostsResult_Unsuccessful:
+			return deserializeUnsuccessfulItemList(d, schemas.ModifyHostsResult_Unsuccessful, &v.Unsuccessful)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyHostsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyHosts, schemas.ModifyHostsRequest, schemas.ModifyHostsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyHosts{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyHosts, schemas.ModifyHostsRequest, schemas.ModifyHostsResult), output: &ModifyHostsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyHosts{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyHosts"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyHostsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyHosts(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -179,22 +180,8 @@ func (c *Client) addOperationModifyHostsMiddlewares(stack *middleware.Stack, opt
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyHosts(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyHosts",
-	}
 }

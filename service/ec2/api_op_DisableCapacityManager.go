@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 //	Disables EC2 Capacity Manager for your account. This stops data ingestion and
@@ -45,6 +45,21 @@ type DisableCapacityManagerInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisableCapacityManagerInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisableCapacityManagerRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisableCapacityManagerInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.DisableCapacityManagerRequest_ClientToken, *v.ClientToken)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DisableCapacityManagerRequest_DryRun, *v.DryRun)
+	}
+}
+
 type DisableCapacityManagerOutput struct {
 
 	//  The current status of Capacity Manager after the disable operation.
@@ -60,77 +75,58 @@ type DisableCapacityManagerOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisableCapacityManagerOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisableCapacityManagerResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisableCapacityManagerOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CapacityManagerStatus != "" {
+		s.WriteString(schemas.DisableCapacityManagerResult_CapacityManagerStatus, string(v.CapacityManagerStatus))
+	}
+	if v.OrganizationsAccess != nil {
+		s.WriteBool(schemas.DisableCapacityManagerResult_OrganizationsAccess, *v.OrganizationsAccess)
+	}
+}
+func (v *DisableCapacityManagerOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DisableCapacityManagerResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DisableCapacityManagerResult_CapacityManagerStatus:
+			var ev string
+			if err := d.ReadString(schemas.DisableCapacityManagerResult_CapacityManagerStatus, &ev); err != nil {
+				return err
+			}
+			v.CapacityManagerStatus = types.CapacityManagerStatus(ev)
+			return nil
+		case schemas.DisableCapacityManagerResult_OrganizationsAccess:
+			v.OrganizationsAccess = new(bool)
+			return d.ReadBool(schemas.DisableCapacityManagerResult_OrganizationsAccess, v.OrganizationsAccess)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDisableCapacityManagerMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisableCapacityManager, schemas.DisableCapacityManagerRequest, schemas.DisableCapacityManagerResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDisableCapacityManager{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisableCapacityManager, schemas.DisableCapacityManagerRequest, schemas.DisableCapacityManagerResult), output: &DisableCapacityManagerOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDisableCapacityManager{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DisableCapacityManager"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addIdempotencyToken_opDisableCapacityManagerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDisableCapacityManager(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -143,12 +139,6 @@ func (c *Client) addOperationDisableCapacityManagerMiddlewares(stack *middleware
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -188,12 +178,4 @@ func (m *idempotencyToken_initializeOpDisableCapacityManager) HandleInitialize(c
 }
 func addIdempotencyToken_opDisableCapacityManagerMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpDisableCapacityManager{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opDisableCapacityManager(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DisableCapacityManager",
-	}
 }

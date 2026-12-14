@@ -4,11 +4,10 @@ package customerprofiles
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns a list of history records for a specific profile, for a specific domain.
@@ -62,6 +61,36 @@ type ListProfileHistoryRecordsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListProfileHistoryRecordsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListProfileHistoryRecordsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListProfileHistoryRecordsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActionType != "" {
+		s.WriteString(schemas.ListProfileHistoryRecordsRequest_ActionType, string(v.ActionType))
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.ListProfileHistoryRecordsRequest_DomainName, *v.DomainName)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListProfileHistoryRecordsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListProfileHistoryRecordsRequest_NextToken, *v.NextToken)
+	}
+	if v.ObjectTypeName != nil {
+		s.WriteString(schemas.ListProfileHistoryRecordsRequest_ObjectTypeName, *v.ObjectTypeName)
+	}
+	if v.PerformedBy != nil {
+		s.WriteString(schemas.ListProfileHistoryRecordsRequest_PerformedBy, *v.PerformedBy)
+	}
+	if v.ProfileId != nil {
+		s.WriteString(schemas.ListProfileHistoryRecordsRequest_ProfileId, *v.ProfileId)
+	}
+}
+
 type ListProfileHistoryRecordsOutput struct {
 
 	// If there are additional results, this is the token for the next set of results.
@@ -76,77 +105,53 @@ type ListProfileHistoryRecordsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListProfileHistoryRecordsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListProfileHistoryRecordsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListProfileHistoryRecordsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListProfileHistoryRecordsResponse_NextToken, *v.NextToken)
+	}
+	if v.ProfileHistoryRecords != nil {
+		serializeProfileHistoryRecords(s, schemas.ListProfileHistoryRecordsResponse_ProfileHistoryRecords, v.ProfileHistoryRecords)
+	}
+}
+func (v *ListProfileHistoryRecordsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListProfileHistoryRecordsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListProfileHistoryRecordsResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListProfileHistoryRecordsResponse_NextToken, v.NextToken)
+		case schemas.ListProfileHistoryRecordsResponse_ProfileHistoryRecords:
+			return deserializeProfileHistoryRecords(d, schemas.ListProfileHistoryRecordsResponse_ProfileHistoryRecords, &v.ProfileHistoryRecords)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListProfileHistoryRecordsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListProfileHistoryRecords, schemas.ListProfileHistoryRecordsRequest, schemas.ListProfileHistoryRecordsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpListProfileHistoryRecords{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListProfileHistoryRecords, schemas.ListProfileHistoryRecordsRequest, schemas.ListProfileHistoryRecordsResponse), output: &ListProfileHistoryRecordsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpListProfileHistoryRecords{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListProfileHistoryRecords"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpListProfileHistoryRecordsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListProfileHistoryRecords(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -161,22 +166,8 @@ func (c *Client) addOperationListProfileHistoryRecordsMiddlewares(stack *middlew
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opListProfileHistoryRecords(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListProfileHistoryRecords",
-	}
 }

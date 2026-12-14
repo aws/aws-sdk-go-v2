@@ -1,0 +1,7 @@
+POST /service/Assurance/operation/CreateControlGroup
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿icontrolIdm__ControlId__kdescriptiono__Description__ldisplayOrdernenvironmentArnr__EnvironmentArn__iframeworkm__Framework__pframeworkVersiont__FrameworkVersion__etitlei__Title__ÿ

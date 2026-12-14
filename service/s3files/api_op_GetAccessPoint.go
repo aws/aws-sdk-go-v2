@@ -4,11 +4,10 @@ package s3files
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/s3files/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3files/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns resource information for an S3 File System Access Point.
@@ -36,6 +35,18 @@ type GetAccessPointInput struct {
 	AccessPointId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetAccessPointInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetAccessPointRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetAccessPointInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessPointId != nil {
+		s.WriteString(schemas.GetAccessPointRequest_accessPointId, *v.AccessPointId)
+	}
 }
 
 type GetAccessPointOutput struct {
@@ -88,77 +99,109 @@ type GetAccessPointOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetAccessPointOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetAccessPointResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetAccessPointOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessPointArn != nil {
+		s.WriteString(schemas.GetAccessPointResponse_accessPointArn, *v.AccessPointArn)
+	}
+	if v.AccessPointId != nil {
+		s.WriteString(schemas.GetAccessPointResponse_accessPointId, *v.AccessPointId)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.GetAccessPointResponse_clientToken, *v.ClientToken)
+	}
+	if v.FileSystemId != nil {
+		s.WriteString(schemas.GetAccessPointResponse_fileSystemId, *v.FileSystemId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GetAccessPointResponse_name, *v.Name)
+	}
+	if v.OwnerId != nil {
+		s.WriteString(schemas.GetAccessPointResponse_ownerId, *v.OwnerId)
+	}
+	if v.PosixUser != nil {
+		s.WriteStruct(schemas.GetAccessPointResponse_posixUser)
+		v.PosixUser.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RootDirectory != nil {
+		s.WriteStruct(schemas.GetAccessPointResponse_rootDirectory)
+		v.RootDirectory.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GetAccessPointResponse_status, string(v.Status))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.GetAccessPointResponse_tags, v.Tags)
+	}
+}
+func (v *GetAccessPointOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetAccessPointResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetAccessPointResponse_accessPointArn:
+			v.AccessPointArn = new(string)
+			return d.ReadString(schemas.GetAccessPointResponse_accessPointArn, v.AccessPointArn)
+		case schemas.GetAccessPointResponse_accessPointId:
+			v.AccessPointId = new(string)
+			return d.ReadString(schemas.GetAccessPointResponse_accessPointId, v.AccessPointId)
+		case schemas.GetAccessPointResponse_clientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.GetAccessPointResponse_clientToken, v.ClientToken)
+		case schemas.GetAccessPointResponse_fileSystemId:
+			v.FileSystemId = new(string)
+			return d.ReadString(schemas.GetAccessPointResponse_fileSystemId, v.FileSystemId)
+		case schemas.GetAccessPointResponse_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GetAccessPointResponse_name, v.Name)
+		case schemas.GetAccessPointResponse_ownerId:
+			v.OwnerId = new(string)
+			return d.ReadString(schemas.GetAccessPointResponse_ownerId, v.OwnerId)
+		case schemas.GetAccessPointResponse_posixUser:
+			v.PosixUser = &types.PosixUser{}
+			return v.PosixUser.Deserialize(d)
+		case schemas.GetAccessPointResponse_rootDirectory:
+			v.RootDirectory = &types.RootDirectory{}
+			return v.RootDirectory.Deserialize(d)
+		case schemas.GetAccessPointResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.GetAccessPointResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.LifeCycleState(ev)
+			return nil
+		case schemas.GetAccessPointResponse_tags:
+			return deserializeTagList(d, schemas.GetAccessPointResponse_tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetAccessPointMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetAccessPoint, schemas.GetAccessPointRequest, schemas.GetAccessPointResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetAccessPoint{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetAccessPoint, schemas.GetAccessPointRequest, schemas.GetAccessPointResponse), output: &GetAccessPointOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetAccessPoint{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetAccessPoint"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetAccessPointValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetAccessPoint(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -173,22 +216,8 @@ func (c *Client) addOperationGetAccessPointMiddlewares(stack *middleware.Stack, 
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetAccessPoint(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetAccessPoint",
-	}
 }

@@ -1,0 +1,5 @@
+POST /core-networks/__CoreNetworkId__/core-network-dry-run-routes?maxResults=1&nextToken=__NextToken__
+
+Content-Type: application/json
+
+{"DestinationFilters":{"key0":["__Member__","__Member__"]},"DryRunChangeStates":["ADDED","ADDED"],"EdgeLocation":"__EdgeLocation__","ExactCidrMatches":["__Member__","__Member__"],"IsOverlappingRoute":true,"LongestPrefixMatches":["__Member__","__Member__"],"NetworkFunctionGroupName":"__NetworkFunctionGroupName__","PolicyVersionId":1,"PrefixListIds":["__Member__","__Member__"],"SegmentName":"__SegmentName__","States":["ACTIVE","ACTIVE"],"SubnetOfMatches":["__Member__","__Member__"],"SupernetOfMatches":["__Member__","__Member__"],"Types":["PROPAGATED","PROPAGATED"]}

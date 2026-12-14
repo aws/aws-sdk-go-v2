@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Generates an account status report. The report is generated asynchronously, and
@@ -103,6 +102,30 @@ type StartDeclarativePoliciesReportInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartDeclarativePoliciesReportInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartDeclarativePoliciesReportRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartDeclarativePoliciesReportInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.StartDeclarativePoliciesReportRequest_DryRun, *v.DryRun)
+	}
+	if v.S3Bucket != nil {
+		s.WriteString(schemas.StartDeclarativePoliciesReportRequest_S3Bucket, *v.S3Bucket)
+	}
+	if v.S3Prefix != nil {
+		s.WriteString(schemas.StartDeclarativePoliciesReportRequest_S3Prefix, *v.S3Prefix)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.StartDeclarativePoliciesReportRequest_TagSpecifications, v.TagSpecifications)
+	}
+	if v.TargetId != nil {
+		s.WriteString(schemas.StartDeclarativePoliciesReportRequest_TargetId, *v.TargetId)
+	}
+}
+
 type StartDeclarativePoliciesReportOutput struct {
 
 	// The ID of the report.
@@ -114,77 +137,48 @@ type StartDeclarativePoliciesReportOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartDeclarativePoliciesReportOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartDeclarativePoliciesReportResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartDeclarativePoliciesReportOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReportId != nil {
+		s.WriteString(schemas.StartDeclarativePoliciesReportResult_ReportId, *v.ReportId)
+	}
+}
+func (v *StartDeclarativePoliciesReportOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StartDeclarativePoliciesReportResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StartDeclarativePoliciesReportResult_ReportId:
+			v.ReportId = new(string)
+			return d.ReadString(schemas.StartDeclarativePoliciesReportResult_ReportId, v.ReportId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationStartDeclarativePoliciesReportMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartDeclarativePoliciesReport, schemas.StartDeclarativePoliciesReportRequest, schemas.StartDeclarativePoliciesReportResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpStartDeclarativePoliciesReport{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartDeclarativePoliciesReport, schemas.StartDeclarativePoliciesReportRequest, schemas.StartDeclarativePoliciesReportResult), output: &StartDeclarativePoliciesReportOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpStartDeclarativePoliciesReport{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "StartDeclarativePoliciesReport"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpStartDeclarativePoliciesReportValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opStartDeclarativePoliciesReport(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -199,22 +193,8 @@ func (c *Client) addOperationStartDeclarativePoliciesReportMiddlewares(stack *mi
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opStartDeclarativePoliciesReport(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "StartDeclarativePoliciesReport",
-	}
 }

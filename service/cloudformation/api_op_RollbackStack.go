@@ -4,10 +4,10 @@ package cloudformation
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation/schemas"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // When specifying RollbackStack , you preserve the state of previously provisioned
@@ -55,6 +55,10 @@ type RollbackStackInput struct {
 	// A unique identifier for this RollbackStack request.
 	ClientRequestToken *string
 
+	// The deployment configuration for this stack operation, including the deployment
+	// mode.
+	DeploymentConfig *types.DeploymentConfig
+
 	// When set to true , newly created resources are deleted when the operation rolls
 	// back. This includes newly created resources marked with a deletion policy of
 	// Retain .
@@ -67,6 +71,32 @@ type RollbackStackInput struct {
 	RoleARN *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *RollbackStackInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RollbackStackInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RollbackStackInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientRequestToken != nil {
+		s.WriteString(schemas.RollbackStackInput_ClientRequestToken, *v.ClientRequestToken)
+	}
+	if v.DeploymentConfig != nil {
+		s.WriteStruct(schemas.RollbackStackInput_DeploymentConfig)
+		v.DeploymentConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RetainExceptOnCreate != nil {
+		s.WriteBool(schemas.RollbackStackInput_RetainExceptOnCreate, *v.RetainExceptOnCreate)
+	}
+	if v.RoleARN != nil {
+		s.WriteString(schemas.RollbackStackInput_RoleARN, *v.RoleARN)
+	}
+	if v.StackName != nil {
+		s.WriteString(schemas.RollbackStackInput_StackName, *v.StackName)
+	}
 }
 
 type RollbackStackOutput struct {
@@ -84,77 +114,54 @@ type RollbackStackOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RollbackStackOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RollbackStackOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RollbackStackOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OperationId != nil {
+		s.WriteString(schemas.RollbackStackOutput_OperationId, *v.OperationId)
+	}
+	if v.StackId != nil {
+		s.WriteString(schemas.RollbackStackOutput_StackId, *v.StackId)
+	}
+}
+func (v *RollbackStackOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RollbackStackOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RollbackStackOutput_OperationId:
+			v.OperationId = new(string)
+			return d.ReadString(schemas.RollbackStackOutput_OperationId, v.OperationId)
+		case schemas.RollbackStackOutput_StackId:
+			v.StackId = new(string)
+			return d.ReadString(schemas.RollbackStackOutput_StackId, v.StackId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationRollbackStackMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RollbackStack, schemas.RollbackStackInput, schemas.RollbackStackOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpRollbackStack{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RollbackStack, schemas.RollbackStackInput, schemas.RollbackStackOutput), output: &RollbackStackOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpRollbackStack{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "RollbackStack"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpRollbackStackValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opRollbackStack(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -169,22 +176,8 @@ func (c *Client) addOperationRollbackStackMiddlewares(stack *middleware.Stack, o
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opRollbackStack(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "RollbackStack",
-	}
 }

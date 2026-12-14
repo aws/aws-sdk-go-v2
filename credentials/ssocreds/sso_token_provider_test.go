@@ -167,7 +167,7 @@ func TestSSOTokenProvider(t *testing.T) {
 			client: &mockCreateTokenAPIClient{
 				err: fmt.Errorf("sky is falling"),
 			},
-			expectErr: "unable to refresh SSO token, sky is falling",
+			expectErr: "cached SSO token is expired, or not present, and cannot be refreshed: sky is falling",
 		},
 	}
 

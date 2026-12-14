@@ -4,10 +4,9 @@ package autoscaling
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/autoscaling/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Cancels an instance refresh or rollback that is in progress. If an instance
@@ -55,6 +54,34 @@ type CancelInstanceRefreshInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CancelInstanceRefreshInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CancelInstanceRefreshType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CancelInstanceRefreshInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoScalingGroupName != nil {
+		s.WriteString(schemas.CancelInstanceRefreshType_AutoScalingGroupName, *v.AutoScalingGroupName)
+	}
+	if v.WaitForTransitioningInstances != nil {
+		s.WriteBool(schemas.CancelInstanceRefreshType_WaitForTransitioningInstances, *v.WaitForTransitioningInstances)
+	}
+}
+func (v *CancelInstanceRefreshInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CancelInstanceRefreshType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CancelInstanceRefreshType_AutoScalingGroupName:
+			v.AutoScalingGroupName = new(string)
+			return d.ReadString(schemas.CancelInstanceRefreshType_AutoScalingGroupName, v.AutoScalingGroupName)
+		case schemas.CancelInstanceRefreshType_WaitForTransitioningInstances:
+			v.WaitForTransitioningInstances = new(bool)
+			return d.ReadBool(schemas.CancelInstanceRefreshType_WaitForTransitioningInstances, v.WaitForTransitioningInstances)
+		}
+		return nil
+	})
+}
+
 type CancelInstanceRefreshOutput struct {
 
 	// The instance refresh ID associated with the request. This is the unique ID
@@ -67,77 +94,48 @@ type CancelInstanceRefreshOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CancelInstanceRefreshOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CancelInstanceRefreshAnswer)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CancelInstanceRefreshOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InstanceRefreshId != nil {
+		s.WriteString(schemas.CancelInstanceRefreshAnswer_InstanceRefreshId, *v.InstanceRefreshId)
+	}
+}
+func (v *CancelInstanceRefreshOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CancelInstanceRefreshAnswer, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CancelInstanceRefreshAnswer_InstanceRefreshId:
+			v.InstanceRefreshId = new(string)
+			return d.ReadString(schemas.CancelInstanceRefreshAnswer_InstanceRefreshId, v.InstanceRefreshId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCancelInstanceRefreshMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CancelInstanceRefresh, schemas.CancelInstanceRefreshType, schemas.CancelInstanceRefreshAnswer)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpCancelInstanceRefresh{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CancelInstanceRefresh, schemas.CancelInstanceRefreshType, schemas.CancelInstanceRefreshAnswer), output: &CancelInstanceRefreshOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpCancelInstanceRefresh{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CancelInstanceRefresh"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCancelInstanceRefreshValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCancelInstanceRefresh(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -152,22 +150,8 @@ func (c *Client) addOperationCancelInstanceRefreshMiddlewares(stack *middleware.
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCancelInstanceRefresh(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CancelInstanceRefresh",
-	}
 }

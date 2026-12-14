@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/ModifySamlProperties
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿rPropertiesToDeleteŸxSAML_PROPERTIES_USER_ACCESS_URLxSAML_PROPERTIES_USER_ACCESS_URLÿjResourceIdn__ResourceId__nSamlProperties¿wRelayStateParameterNamex__RelayStateParameterName__fStatushDISABLEDmUserAccessUrlq__UserAccessUrl__ÿÿ

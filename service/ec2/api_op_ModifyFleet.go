@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies the specified EC2 Fleet.
@@ -87,6 +86,35 @@ type ModifyFleetInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyFleetInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyFleetRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyFleetInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Context != nil {
+		s.WriteString(schemas.ModifyFleetRequest_Context, *v.Context)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyFleetRequest_DryRun, *v.DryRun)
+	}
+	if v.ExcessCapacityTerminationPolicy != "" {
+		s.WriteString(schemas.ModifyFleetRequest_ExcessCapacityTerminationPolicy, string(v.ExcessCapacityTerminationPolicy))
+	}
+	if v.FleetId != nil {
+		s.WriteString(schemas.ModifyFleetRequest_FleetId, *v.FleetId)
+	}
+	if v.LaunchTemplateConfigs != nil {
+		serializeFleetLaunchTemplateConfigListRequest(s, schemas.ModifyFleetRequest_LaunchTemplateConfigs, v.LaunchTemplateConfigs)
+	}
+	if v.TargetCapacitySpecification != nil {
+		s.WriteStruct(schemas.ModifyFleetRequest_TargetCapacitySpecification)
+		v.TargetCapacitySpecification.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type ModifyFleetOutput struct {
 
 	// If the request succeeds, the response returns true . If the request fails, no
@@ -99,77 +127,48 @@ type ModifyFleetOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyFleetOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyFleetResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyFleetOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Return != nil {
+		s.WriteBool(schemas.ModifyFleetResult_Return, *v.Return)
+	}
+}
+func (v *ModifyFleetOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyFleetResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyFleetResult_Return:
+			v.Return = new(bool)
+			return d.ReadBool(schemas.ModifyFleetResult_Return, v.Return)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyFleetMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyFleet, schemas.ModifyFleetRequest, schemas.ModifyFleetResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyFleet{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyFleet, schemas.ModifyFleetRequest, schemas.ModifyFleetResult), output: &ModifyFleetOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyFleet{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyFleet"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyFleetValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyFleet(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -184,22 +183,8 @@ func (c *Client) addOperationModifyFleetMiddlewares(stack *middleware.Stack, opt
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyFleet(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyFleet",
-	}
 }

@@ -4,9 +4,56 @@ package types
 
 import (
 	"github.com/aws/aws-sdk-go-v2/service/s3vectors/document"
+	internaldocument "github.com/aws/aws-sdk-go-v2/service/s3vectors/internal/document"
+	"github.com/aws/aws-sdk-go-v2/service/s3vectors/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
 	"time"
 )
+
+// The raw BM25 relevance score for a single searchable metadata key.
+type Bm25Score struct {
+
+	// The searchable metadata key that the score applies to.
+	//
+	// This member is required.
+	MetadataKey *string
+
+	// The BM25 relevance score.
+	//
+	// This member is required.
+	Score *float32
+
+	noSmithyDocumentSerde
+}
+
+func (v *Bm25Score) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Bm25Score)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Bm25Score) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MetadataKey != nil {
+		s.WriteString(schemas.Bm25Score_metadataKey, *v.MetadataKey)
+	}
+	if v.Score != nil {
+		s.WriteFloat32(schemas.Bm25Score_score, *v.Score)
+	}
+}
+func (v *Bm25Score) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Bm25Score, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Bm25Score_metadataKey:
+			v.MetadataKey = new(string)
+			return d.ReadString(schemas.Bm25Score_metadataKey, v.MetadataKey)
+		case schemas.Bm25Score_score:
+			v.Score = new(float32)
+			return d.ReadFloat32(schemas.Bm25Score_score, v.Score)
+		}
+		return nil
+	})
+}
 
 // The encryption configuration for a vector bucket or index. By default, if you
 // don't specify, all new vectors in Amazon S3 vector buckets use server-side
@@ -35,6 +82,38 @@ type EncryptionConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EncryptionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EncryptionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EncryptionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.EncryptionConfiguration_kmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.SseType != "" {
+		s.WriteString(schemas.EncryptionConfiguration_sseType, string(v.SseType))
+	}
+}
+func (v *EncryptionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EncryptionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EncryptionConfiguration_kmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.EncryptionConfiguration_kmsKeyArn, v.KmsKeyArn)
+		case schemas.EncryptionConfiguration_sseType:
+			var ev string
+			if err := d.ReadString(schemas.EncryptionConfiguration_sseType, &ev); err != nil {
+				return err
+			}
+			v.SseType = SseType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The attributes of a vector returned by the GetVectors operation.
 type GetOutputVector struct {
 
@@ -50,6 +129,45 @@ type GetOutputVector struct {
 	Metadata document.Interface
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetOutputVector) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetOutputVector)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetOutputVector) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Data != nil {
+		serializeVectorData(s, schemas.GetOutputVector_data, v.Data)
+	}
+	if v.Key != nil {
+		s.WriteString(schemas.GetOutputVector_key, *v.Key)
+	}
+	if v.Metadata != nil {
+		s.WriteDocument(schemas.GetOutputVector_metadata, &smithydocument.Opaque{Value: v.Metadata})
+	}
+}
+func (v *GetOutputVector) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetOutputVector, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetOutputVector_data:
+			return deserializeVectorData(d, schemas.GetOutputVector_data, &v.Data)
+		case schemas.GetOutputVector_key:
+			v.Key = new(string)
+			return d.ReadString(schemas.GetOutputVector_key, v.Key)
+		case schemas.GetOutputVector_metadata:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.GetOutputVector_metadata, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.Metadata = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		}
+		return nil
+	})
 }
 
 // The attributes of a vector index.
@@ -95,10 +213,111 @@ type Index struct {
 	// configuration of the vector bucket.
 	EncryptionConfiguration *EncryptionConfiguration
 
+	// The mode that determines how the vector index processes queries.
+	//
+	// Valid values:
+	//
+	//   - CLASSIC - Applies metadata filters during the vector search.
+	//
+	//   - ENHANCED - Applies metadata filters before the vector search.
+	IndexMode IndexMode
+
 	// The metadata configuration for the vector index.
 	MetadataConfiguration *MetadataConfiguration
 
 	noSmithyDocumentSerde
+}
+
+func (v *Index) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Index)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Index) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.Index_creationTime, *v.CreationTime)
+	}
+	if v.DataType != "" {
+		s.WriteString(schemas.Index_dataType, string(v.DataType))
+	}
+	if v.Dimension != nil {
+		s.WriteInt32(schemas.Index_dimension, *v.Dimension)
+	}
+	if v.DistanceMetric != "" {
+		s.WriteString(schemas.Index_distanceMetric, string(v.DistanceMetric))
+	}
+	if v.EncryptionConfiguration != nil {
+		s.WriteStruct(schemas.Index_encryptionConfiguration)
+		v.EncryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IndexArn != nil {
+		s.WriteString(schemas.Index_indexArn, *v.IndexArn)
+	}
+	if v.IndexMode != "" {
+		s.WriteString(schemas.Index_indexMode, string(v.IndexMode))
+	}
+	if v.IndexName != nil {
+		s.WriteString(schemas.Index_indexName, *v.IndexName)
+	}
+	if v.MetadataConfiguration != nil {
+		s.WriteStruct(schemas.Index_metadataConfiguration)
+		v.MetadataConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VectorBucketName != nil {
+		s.WriteString(schemas.Index_vectorBucketName, *v.VectorBucketName)
+	}
+}
+func (v *Index) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Index, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Index_creationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.Index_creationTime, v.CreationTime)
+		case schemas.Index_dataType:
+			var ev string
+			if err := d.ReadString(schemas.Index_dataType, &ev); err != nil {
+				return err
+			}
+			v.DataType = DataType(ev)
+			return nil
+		case schemas.Index_dimension:
+			v.Dimension = new(int32)
+			return d.ReadInt32(schemas.Index_dimension, v.Dimension)
+		case schemas.Index_distanceMetric:
+			var ev string
+			if err := d.ReadString(schemas.Index_distanceMetric, &ev); err != nil {
+				return err
+			}
+			v.DistanceMetric = DistanceMetric(ev)
+			return nil
+		case schemas.Index_encryptionConfiguration:
+			v.EncryptionConfiguration = &EncryptionConfiguration{}
+			return v.EncryptionConfiguration.Deserialize(d)
+		case schemas.Index_indexArn:
+			v.IndexArn = new(string)
+			return d.ReadString(schemas.Index_indexArn, v.IndexArn)
+		case schemas.Index_indexMode:
+			var ev string
+			if err := d.ReadString(schemas.Index_indexMode, &ev); err != nil {
+				return err
+			}
+			v.IndexMode = IndexMode(ev)
+			return nil
+		case schemas.Index_indexName:
+			v.IndexName = new(string)
+			return d.ReadString(schemas.Index_indexName, v.IndexName)
+		case schemas.Index_metadataConfiguration:
+			v.MetadataConfiguration = &MetadataConfiguration{}
+			return v.MetadataConfiguration.Deserialize(d)
+		case schemas.Index_vectorBucketName:
+			v.VectorBucketName = new(string)
+			return d.ReadString(schemas.Index_vectorBucketName, v.VectorBucketName)
+		}
+		return nil
+	})
 }
 
 // Summary information about a vector index.
@@ -127,6 +346,46 @@ type IndexSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *IndexSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IndexSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IndexSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.IndexSummary_creationTime, *v.CreationTime)
+	}
+	if v.IndexArn != nil {
+		s.WriteString(schemas.IndexSummary_indexArn, *v.IndexArn)
+	}
+	if v.IndexName != nil {
+		s.WriteString(schemas.IndexSummary_indexName, *v.IndexName)
+	}
+	if v.VectorBucketName != nil {
+		s.WriteString(schemas.IndexSummary_vectorBucketName, *v.VectorBucketName)
+	}
+}
+func (v *IndexSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IndexSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IndexSummary_creationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.IndexSummary_creationTime, v.CreationTime)
+		case schemas.IndexSummary_indexArn:
+			v.IndexArn = new(string)
+			return d.ReadString(schemas.IndexSummary_indexArn, v.IndexArn)
+		case schemas.IndexSummary_indexName:
+			v.IndexName = new(string)
+			return d.ReadString(schemas.IndexSummary_indexName, v.IndexName)
+		case schemas.IndexSummary_vectorBucketName:
+			v.VectorBucketName = new(string)
+			return d.ReadString(schemas.IndexSummary_vectorBucketName, v.VectorBucketName)
+		}
+		return nil
+	})
+}
+
 // The attributes of a vector returned by the ListVectors operation.
 type ListOutputVector struct {
 
@@ -144,23 +403,265 @@ type ListOutputVector struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListOutputVector) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListOutputVector)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListOutputVector) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Data != nil {
+		serializeVectorData(s, schemas.ListOutputVector_data, v.Data)
+	}
+	if v.Key != nil {
+		s.WriteString(schemas.ListOutputVector_key, *v.Key)
+	}
+	if v.Metadata != nil {
+		s.WriteDocument(schemas.ListOutputVector_metadata, &smithydocument.Opaque{Value: v.Metadata})
+	}
+}
+func (v *ListOutputVector) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListOutputVector, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListOutputVector_data:
+			return deserializeVectorData(d, schemas.ListOutputVector_data, &v.Data)
+		case schemas.ListOutputVector_key:
+			v.Key = new(string)
+			return d.ReadString(schemas.ListOutputVector_key, v.Key)
+		case schemas.ListOutputVector_metadata:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.ListOutputVector_metadata, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.Metadata = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		}
+		return nil
+	})
+}
+
+// Describes where logs are stored and the prefix that Amazon S3 assigns to all
+// log object keys for a vector bucket.
+type LoggingEnabled struct {
+
+	// The name of the general purpose bucket that logs are delivered to. The bucket
+	// must be in the same Amazon Web Services Region and owned by the same Amazon Web
+	// Services account as the vector bucket. The bucket can't use SSE-KMS or DSSE-KMS
+	// default encryption and can't have S3 Object Lock enabled.
+	//
+	// The bucket also can't have Requester Pays enabled. S3 Vectors doesn't check for
+	// Requester Pays when you enable or update logging. If the target bucket has
+	// Requester Pays enabled, log records can't be delivered and are lost.
+	//
+	// You can deliver logs from multiple vector buckets to the same target bucket. In
+	// this case, choose a different targetPrefix for each vector bucket so that you
+	// can tell their log objects apart.
+	//
+	// This member is required.
+	TargetBucket *string
+
+	// The key format of the log objects. Log object keys are always partitioned by
+	// date.
+	//
+	// This member is required.
+	TargetObjectKeyFormat *TargetObjectKeyFormat
+
+	// The prefix for the keys of the log objects that are delivered to the target
+	// bucket. Specify an empty string if you don't want to add a prefix. The prefix
+	// can be up to 800 bytes in UTF-8 encoding.
+	//
+	// This member is required.
+	TargetPrefix *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LoggingEnabled) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LoggingEnabled)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LoggingEnabled) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TargetBucket != nil {
+		s.WriteString(schemas.LoggingEnabled_targetBucket, *v.TargetBucket)
+	}
+	if v.TargetObjectKeyFormat != nil {
+		s.WriteStruct(schemas.LoggingEnabled_targetObjectKeyFormat)
+		v.TargetObjectKeyFormat.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TargetPrefix != nil {
+		s.WriteString(schemas.LoggingEnabled_targetPrefix, *v.TargetPrefix)
+	}
+}
+func (v *LoggingEnabled) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LoggingEnabled, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LoggingEnabled_targetBucket:
+			v.TargetBucket = new(string)
+			return d.ReadString(schemas.LoggingEnabled_targetBucket, v.TargetBucket)
+		case schemas.LoggingEnabled_targetObjectKeyFormat:
+			v.TargetObjectKeyFormat = &TargetObjectKeyFormat{}
+			return v.TargetObjectKeyFormat.Deserialize(d)
+		case schemas.LoggingEnabled_targetPrefix:
+			v.TargetPrefix = new(string)
+			return d.ReadString(schemas.LoggingEnabled_targetPrefix, v.TargetPrefix)
+		}
+		return nil
+	})
+}
+
 // The metadata configuration for a vector index.
 type MetadataConfiguration struct {
 
 	// Non-filterable metadata keys allow you to enrich vectors with additional
-	// context during storage and retrieval. Unlike default metadata keys, these keys
-	// can’t be used as query filters. Non-filterable metadata keys can be retrieved
-	// but can’t be searched, queried, or filtered. You can access non-filterable
-	// metadata keys of your vectors after finding the vectors. For more information
+	// context during storage and retrieval. You can't use these keys in metadata
+	// filters. You can still make a non-filterable key full-text searchable by
+	// configuring it separately in textSearchConfigurations . You can retrieve
+	// non-filterable metadata keys after finding the vectors. For more information
 	// about non-filterable metadata keys, see [Vectors]and [Limitations and restrictions] in the Amazon S3 User Guide.
 	//
 	// [Limitations and restrictions]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-limitations.html
 	// [Vectors]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-vectors.html
-	//
-	// This member is required.
 	NonFilterableMetadataKeys []string
 
+	// Full-text search configurations for searchable metadata keys.
+	TextSearchConfigurations []TextSearchConfiguration
+
 	noSmithyDocumentSerde
+}
+
+func (v *MetadataConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MetadataConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MetadataConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NonFilterableMetadataKeys != nil {
+		serializeNonFilterableMetadataKeys(s, schemas.MetadataConfiguration_nonFilterableMetadataKeys, v.NonFilterableMetadataKeys)
+	}
+	if v.TextSearchConfigurations != nil {
+		serializeTextSearchConfigurations(s, schemas.MetadataConfiguration_textSearchConfigurations, v.TextSearchConfigurations)
+	}
+}
+func (v *MetadataConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MetadataConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MetadataConfiguration_nonFilterableMetadataKeys:
+			return deserializeNonFilterableMetadataKeys(d, schemas.MetadataConfiguration_nonFilterableMetadataKeys, &v.NonFilterableMetadataKeys)
+		case schemas.MetadataConfiguration_textSearchConfigurations:
+			return deserializeTextSearchConfigurations(d, schemas.MetadataConfiguration_textSearchConfigurations, &v.TextSearchConfigurations)
+		}
+		return nil
+	})
+}
+
+// Text search configurations to add to a vector index.
+type MetadataConfigurationAdd struct {
+
+	// Text search configurations to add. Amazon S3 Vectors begins building the
+	// corresponding full-text indexes after the update is accepted.
+	TextSearchConfigurations []TextSearchConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *MetadataConfigurationAdd) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MetadataConfigurationAdd)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MetadataConfigurationAdd) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TextSearchConfigurations != nil {
+		serializeTextSearchConfigurations(s, schemas.MetadataConfigurationAdd_textSearchConfigurations, v.TextSearchConfigurations)
+	}
+}
+func (v *MetadataConfigurationAdd) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MetadataConfigurationAdd, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MetadataConfigurationAdd_textSearchConfigurations:
+			return deserializeTextSearchConfigurations(d, schemas.MetadataConfigurationAdd_textSearchConfigurations, &v.TextSearchConfigurations)
+		}
+		return nil
+	})
+}
+
+// Text search configurations to delete from a vector index.
+type MetadataConfigurationDelete struct {
+
+	// Searchable metadata keys whose text search configurations to delete.
+	TextSearchConfigurations []TextSearchConfigurationKey
+
+	noSmithyDocumentSerde
+}
+
+func (v *MetadataConfigurationDelete) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MetadataConfigurationDelete)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MetadataConfigurationDelete) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TextSearchConfigurations != nil {
+		serializeTextSearchConfigurationKeys(s, schemas.MetadataConfigurationDelete_textSearchConfigurations, v.TextSearchConfigurations)
+	}
+}
+func (v *MetadataConfigurationDelete) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MetadataConfigurationDelete, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MetadataConfigurationDelete_textSearchConfigurations:
+			return deserializeTextSearchConfigurationKeys(d, schemas.MetadataConfigurationDelete_textSearchConfigurations, &v.TextSearchConfigurations)
+		}
+		return nil
+	})
+}
+
+// Amazon S3 keys for log objects are partitioned in the following format:
+// [DestinationPrefix][SourceAccountId]/[SourceRegion]/[SourceBucket]/[YYYY]/[MM]/[DD]/[YYYY]-[MM]-[DD]-[hh]-[mm]-[ss]-[UniqueString]
+//
+// DestinationPrefix is the value of targetPrefix , and SourceBucket is the name
+// of the source vector bucket.
+type PartitionedPrefix struct {
+
+	// The date to use for the log object key partitions. Valid values are EventTime ,
+	// the time that the requests in the log were made, and DeliveryTime , the time
+	// that the log was delivered.
+	//
+	// This member is required.
+	PartitionDateSource PartitionDateSource
+
+	noSmithyDocumentSerde
+}
+
+func (v *PartitionedPrefix) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PartitionedPrefix)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PartitionedPrefix) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PartitionDateSource != "" {
+		s.WriteString(schemas.PartitionedPrefix_partitionDateSource, string(v.PartitionDateSource))
+	}
+}
+func (v *PartitionedPrefix) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PartitionedPrefix, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PartitionedPrefix_partitionDateSource:
+			var ev string
+			if err := d.ReadString(schemas.PartitionedPrefix_partitionDateSource, &ev); err != nil {
+				return err
+			}
+			v.PartitionDateSource = PartitionDateSource(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // The attributes of a vector to add to a vector index.
@@ -194,10 +695,50 @@ type PutInputVector struct {
 	noSmithyDocumentSerde
 }
 
-// The attributes of a vector in the approximate nearest neighbor search.
+func (v *PutInputVector) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PutInputVector)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutInputVector) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Data != nil {
+		serializeVectorData(s, schemas.PutInputVector_data, v.Data)
+	}
+	if v.Key != nil {
+		s.WriteString(schemas.PutInputVector_key, *v.Key)
+	}
+	if v.Metadata != nil {
+		s.WriteDocument(schemas.PutInputVector_metadata, &smithydocument.Opaque{Value: v.Metadata})
+	}
+}
+func (v *PutInputVector) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PutInputVector, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PutInputVector_data:
+			return deserializeVectorData(d, schemas.PutInputVector_data, &v.Data)
+		case schemas.PutInputVector_key:
+			v.Key = new(string)
+			return d.ReadString(schemas.PutInputVector_key, v.Key)
+		case schemas.PutInputVector_metadata:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.PutInputVector_metadata, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.Metadata = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		}
+		return nil
+	})
+}
+
+// Contains the key and optional distance, relevance scores, and metadata for a
+// vector returned by the QueryVectors operation.
 type QueryOutputVector struct {
 
-	// The key of the vector in the approximate nearest neighbor search.
+	// The key of the matching vector.
 	//
 	// This member is required.
 	Key *string
@@ -209,7 +750,286 @@ type QueryOutputVector struct {
 	// The metadata associated with the vector, if requested.
 	Metadata document.Interface
 
+	// The relevance scores for a full-text-only or hybrid result, when requested
+	// through returnScores .
+	Scores *QueryScores
+
 	noSmithyDocumentSerde
+}
+
+func (v *QueryOutputVector) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueryOutputVector)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueryOutputVector) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Distance != nil {
+		s.WriteFloat32(schemas.QueryOutputVector_distance, *v.Distance)
+	}
+	if v.Key != nil {
+		s.WriteString(schemas.QueryOutputVector_key, *v.Key)
+	}
+	if v.Metadata != nil {
+		s.WriteDocument(schemas.QueryOutputVector_metadata, &smithydocument.Opaque{Value: v.Metadata})
+	}
+	if v.Scores != nil {
+		s.WriteStruct(schemas.QueryOutputVector_scores)
+		v.Scores.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *QueryOutputVector) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueryOutputVector, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueryOutputVector_distance:
+			v.Distance = new(float32)
+			return d.ReadFloat32(schemas.QueryOutputVector_distance, v.Distance)
+		case schemas.QueryOutputVector_key:
+			v.Key = new(string)
+			return d.ReadString(schemas.QueryOutputVector_key, v.Key)
+		case schemas.QueryOutputVector_metadata:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.QueryOutputVector_metadata, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.Metadata = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		case schemas.QueryOutputVector_scores:
+			v.Scores = &QueryScores{}
+			return v.Scores.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Relevance scores for a full-text-only or hybrid search result.
+type QueryScores struct {
+
+	// The BM25 scores for the searchable metadata keys that the result matched.
+	Bm25Scores []Bm25Score
+
+	// The Reciprocal Rank Fusion (RRF) score that combines the vector and full-text
+	// rankings. This field is returned only for hybrid requests.
+	Fused *float32
+
+	// The distance from the query vector. This field is returned when a hybrid result
+	// matches the vector search.
+	VectorDistance *float32
+
+	noSmithyDocumentSerde
+}
+
+func (v *QueryScores) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueryScores)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueryScores) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bm25Scores != nil {
+		serializeBm25ScoreList(s, schemas.QueryScores_bm25Scores, v.Bm25Scores)
+	}
+	if v.Fused != nil {
+		s.WriteFloat32(schemas.QueryScores_fused, *v.Fused)
+	}
+	if v.VectorDistance != nil {
+		s.WriteFloat32(schemas.QueryScores_vectorDistance, *v.VectorDistance)
+	}
+}
+func (v *QueryScores) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueryScores, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueryScores_bm25Scores:
+			return deserializeBm25ScoreList(d, schemas.QueryScores_bm25Scores, &v.Bm25Scores)
+		case schemas.QueryScores_fused:
+			v.Fused = new(float32)
+			return d.ReadFloat32(schemas.QueryScores_fused, v.Fused)
+		case schemas.QueryScores_vectorDistance:
+			v.VectorDistance = new(float32)
+			return d.ReadFloat32(schemas.QueryScores_vectorDistance, v.VectorDistance)
+		}
+		return nil
+	})
+}
+
+// A full-text search query for a single metadata key.
+type QueryText struct {
+
+	// The searchable metadata key to query.
+	//
+	// This member is required.
+	MetadataKey *string
+
+	// The full-text query string.
+	//
+	// This member is required.
+	Text *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *QueryText) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueryText)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueryText) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MetadataKey != nil {
+		s.WriteString(schemas.QueryText_metadataKey, *v.MetadataKey)
+	}
+	if v.Text != nil {
+		s.WriteString(schemas.QueryText_text, *v.Text)
+	}
+}
+func (v *QueryText) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueryText, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueryText_metadataKey:
+			v.MetadataKey = new(string)
+			return d.ReadString(schemas.QueryText_metadataKey, v.MetadataKey)
+		case schemas.QueryText_text:
+			v.Text = new(string)
+			return d.ReadString(schemas.QueryText_text, v.Text)
+		}
+		return nil
+	})
+}
+
+// The key format of the log objects. Only partitionedPrefix is supported.
+type TargetObjectKeyFormat struct {
+
+	// Partitions log object keys by date.
+	//
+	// This member is required.
+	PartitionedPrefix *PartitionedPrefix
+
+	noSmithyDocumentSerde
+}
+
+func (v *TargetObjectKeyFormat) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TargetObjectKeyFormat)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TargetObjectKeyFormat) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PartitionedPrefix != nil {
+		s.WriteStruct(schemas.TargetObjectKeyFormat_partitionedPrefix)
+		v.PartitionedPrefix.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *TargetObjectKeyFormat) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TargetObjectKeyFormat, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TargetObjectKeyFormat_partitionedPrefix:
+			v.PartitionedPrefix = &PartitionedPrefix{}
+			return v.PartitionedPrefix.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A full-text search configuration for a single metadata key.
+type TextSearchConfiguration struct {
+
+	// The metadata key to make full-text searchable.
+	//
+	// This member is required.
+	MetadataKey *string
+
+	// The language that the text search analyzer uses. Valid values are en (English),
+	// fr (French), es (Spanish), pt (Portuguese), it (Italian), de (German), nl
+	// (Dutch), zh (Chinese), ja (Japanese), and ko (Korean). If you don't specify a
+	// language, Amazon S3 Vectors uses the default standard analyzer.
+	Language LanguageCode
+
+	// The backfill status of the text search configuration. Valid values are ACTIVE ,
+	// which indicates that the analyzer is built and serving queries, and BUILDING ,
+	// which indicates that the analyzer is being backfilled and isn't yet serving
+	// queries. This field is returned by GetIndex .
+	Status AnalyzerStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *TextSearchConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TextSearchConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TextSearchConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Language != "" {
+		s.WriteString(schemas.TextSearchConfiguration_language, string(v.Language))
+	}
+	if v.MetadataKey != nil {
+		s.WriteString(schemas.TextSearchConfiguration_metadataKey, *v.MetadataKey)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.TextSearchConfiguration_status, string(v.Status))
+	}
+}
+func (v *TextSearchConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TextSearchConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TextSearchConfiguration_language:
+			var ev string
+			if err := d.ReadString(schemas.TextSearchConfiguration_language, &ev); err != nil {
+				return err
+			}
+			v.Language = LanguageCode(ev)
+			return nil
+		case schemas.TextSearchConfiguration_metadataKey:
+			v.MetadataKey = new(string)
+			return d.ReadString(schemas.TextSearchConfiguration_metadataKey, v.MetadataKey)
+		case schemas.TextSearchConfiguration_status:
+			var ev string
+			if err := d.ReadString(schemas.TextSearchConfiguration_status, &ev); err != nil {
+				return err
+			}
+			v.Status = AnalyzerStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A searchable metadata key that identifies a text search configuration.
+type TextSearchConfigurationKey struct {
+
+	// The searchable metadata key whose text search configuration to delete.
+	//
+	// This member is required.
+	MetadataKey *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TextSearchConfigurationKey) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TextSearchConfigurationKey)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TextSearchConfigurationKey) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MetadataKey != nil {
+		s.WriteString(schemas.TextSearchConfigurationKey_metadataKey, *v.MetadataKey)
+	}
+}
+func (v *TextSearchConfigurationKey) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TextSearchConfigurationKey, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TextSearchConfigurationKey_metadataKey:
+			v.MetadataKey = new(string)
+			return d.ReadString(schemas.TextSearchConfigurationKey_metadataKey, v.MetadataKey)
+		}
+		return nil
+	})
 }
 
 // Contains information about a validation exception.
@@ -226,6 +1046,34 @@ type ValidationExceptionField struct {
 	Path *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ValidationExceptionField) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ValidationExceptionField)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ValidationExceptionField) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.ValidationExceptionField_message, *v.Message)
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.ValidationExceptionField_path, *v.Path)
+	}
+}
+func (v *ValidationExceptionField) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ValidationExceptionField, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ValidationExceptionField_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_message, v.Message)
+		case schemas.ValidationExceptionField_path:
+			v.Path = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_path, v.Path)
+		}
+		return nil
+	})
 }
 
 // The attributes of a vector bucket.
@@ -246,10 +1094,101 @@ type VectorBucket struct {
 	// This member is required.
 	VectorBucketName *string
 
+	// The mode that is automatically assigned to new vector indexes in the vector
+	// bucket. Changing the default index mode doesn't affect existing vector indexes.
+	DefaultIndexMode IndexMode
+
 	// The encryption configuration for the vector bucket.
 	EncryptionConfiguration *EncryptionConfiguration
 
 	noSmithyDocumentSerde
+}
+
+func (v *VectorBucket) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VectorBucket)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VectorBucket) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.VectorBucket_creationTime, *v.CreationTime)
+	}
+	if v.DefaultIndexMode != "" {
+		s.WriteString(schemas.VectorBucket_defaultIndexMode, string(v.DefaultIndexMode))
+	}
+	if v.EncryptionConfiguration != nil {
+		s.WriteStruct(schemas.VectorBucket_encryptionConfiguration)
+		v.EncryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VectorBucketArn != nil {
+		s.WriteString(schemas.VectorBucket_vectorBucketArn, *v.VectorBucketArn)
+	}
+	if v.VectorBucketName != nil {
+		s.WriteString(schemas.VectorBucket_vectorBucketName, *v.VectorBucketName)
+	}
+}
+func (v *VectorBucket) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VectorBucket, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VectorBucket_creationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.VectorBucket_creationTime, v.CreationTime)
+		case schemas.VectorBucket_defaultIndexMode:
+			var ev string
+			if err := d.ReadString(schemas.VectorBucket_defaultIndexMode, &ev); err != nil {
+				return err
+			}
+			v.DefaultIndexMode = IndexMode(ev)
+			return nil
+		case schemas.VectorBucket_encryptionConfiguration:
+			v.EncryptionConfiguration = &EncryptionConfiguration{}
+			return v.EncryptionConfiguration.Deserialize(d)
+		case schemas.VectorBucket_vectorBucketArn:
+			v.VectorBucketArn = new(string)
+			return d.ReadString(schemas.VectorBucket_vectorBucketArn, v.VectorBucketArn)
+		case schemas.VectorBucket_vectorBucketName:
+			v.VectorBucketName = new(string)
+			return d.ReadString(schemas.VectorBucket_vectorBucketName, v.VectorBucketName)
+		}
+		return nil
+	})
+}
+
+// The server access logging status of a vector bucket. To enable logging, specify
+// loggingEnabled . To disable logging, specify an empty vectorBucketLoggingStatus .
+type VectorBucketLoggingStatus struct {
+
+	// Where logs for the vector bucket are delivered and how the log objects are
+	// named. Must be populated to enable logging.
+	LoggingEnabled *LoggingEnabled
+
+	noSmithyDocumentSerde
+}
+
+func (v *VectorBucketLoggingStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VectorBucketLoggingStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VectorBucketLoggingStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LoggingEnabled != nil {
+		s.WriteStruct(schemas.VectorBucketLoggingStatus_loggingEnabled)
+		v.LoggingEnabled.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *VectorBucketLoggingStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VectorBucketLoggingStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VectorBucketLoggingStatus_loggingEnabled:
+			v.LoggingEnabled = &LoggingEnabled{}
+			return v.LoggingEnabled.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Summary information about a vector bucket.
@@ -273,6 +1212,40 @@ type VectorBucketSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *VectorBucketSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VectorBucketSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VectorBucketSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.VectorBucketSummary_creationTime, *v.CreationTime)
+	}
+	if v.VectorBucketArn != nil {
+		s.WriteString(schemas.VectorBucketSummary_vectorBucketArn, *v.VectorBucketArn)
+	}
+	if v.VectorBucketName != nil {
+		s.WriteString(schemas.VectorBucketSummary_vectorBucketName, *v.VectorBucketName)
+	}
+}
+func (v *VectorBucketSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VectorBucketSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VectorBucketSummary_creationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.VectorBucketSummary_creationTime, v.CreationTime)
+		case schemas.VectorBucketSummary_vectorBucketArn:
+			v.VectorBucketArn = new(string)
+			return d.ReadString(schemas.VectorBucketSummary_vectorBucketArn, v.VectorBucketArn)
+		case schemas.VectorBucketSummary_vectorBucketName:
+			v.VectorBucketName = new(string)
+			return d.ReadString(schemas.VectorBucketSummary_vectorBucketName, v.VectorBucketName)
+		}
+		return nil
+	})
+}
+
 // The vector data in different formats.
 //
 // The following types satisfy this interface:
@@ -292,6 +1265,12 @@ type VectorDataMemberFloat32 struct {
 }
 
 func (*VectorDataMemberFloat32) isVectorData() {}
+func (v *VectorDataMemberFloat32) Serialize(s smithy.ShapeSerializer) {
+	serializeFloat32VectorData(s, schemas.VectorData_float32, v.Value)
+}
+func (v *VectorDataMemberFloat32) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeFloat32VectorData(d, schemas.VectorData_float32, &v.Value)
+}
 
 type noSmithyDocumentSerde = smithydocument.NoSerde
 

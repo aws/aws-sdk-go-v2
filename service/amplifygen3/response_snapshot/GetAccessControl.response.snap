@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"AppName":"__AppName__","EnabledAt":946684800,"EnvironmentName":"__EnvironmentName__","ProviderType":"OIDC","Rule":{"AnyAuthenticatedUser":{}},"Scope":"ALL_DEPLOYMENTS","Status":"ENABLING","StatusReason":"__StatusReason__","UpdatedAt":946684800}

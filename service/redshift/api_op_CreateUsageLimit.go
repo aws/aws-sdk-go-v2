@@ -4,11 +4,10 @@ package redshift
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/redshift/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/redshift/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a usage limit for a specified Amazon Redshift feature on a cluster. The
@@ -70,6 +69,36 @@ type CreateUsageLimitInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateUsageLimitInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateUsageLimitMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateUsageLimitInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Amount != nil {
+		s.WriteInt64(schemas.CreateUsageLimitMessage_Amount, *v.Amount)
+	}
+	if v.BreachAction != "" {
+		s.WriteString(schemas.CreateUsageLimitMessage_BreachAction, string(v.BreachAction))
+	}
+	if v.ClusterIdentifier != nil {
+		s.WriteString(schemas.CreateUsageLimitMessage_ClusterIdentifier, *v.ClusterIdentifier)
+	}
+	if v.FeatureType != "" {
+		s.WriteString(schemas.CreateUsageLimitMessage_FeatureType, string(v.FeatureType))
+	}
+	if v.LimitType != "" {
+		s.WriteString(schemas.CreateUsageLimitMessage_LimitType, string(v.LimitType))
+	}
+	if v.Period != "" {
+		s.WriteString(schemas.CreateUsageLimitMessage_Period, string(v.Period))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateUsageLimitMessage_Tags, v.Tags)
+	}
+}
+
 // Describes a usage limit object for a cluster.
 type CreateUsageLimitOutput struct {
 
@@ -113,77 +142,105 @@ type CreateUsageLimitOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateUsageLimitOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UsageLimit)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateUsageLimitOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Amount != nil {
+		s.WriteInt64(schemas.UsageLimit_Amount, *v.Amount)
+	}
+	if v.BreachAction != "" {
+		s.WriteString(schemas.UsageLimit_BreachAction, string(v.BreachAction))
+	}
+	if v.ClusterIdentifier != nil {
+		s.WriteString(schemas.UsageLimit_ClusterIdentifier, *v.ClusterIdentifier)
+	}
+	if v.FeatureType != "" {
+		s.WriteString(schemas.UsageLimit_FeatureType, string(v.FeatureType))
+	}
+	if v.LimitType != "" {
+		s.WriteString(schemas.UsageLimit_LimitType, string(v.LimitType))
+	}
+	if v.Period != "" {
+		s.WriteString(schemas.UsageLimit_Period, string(v.Period))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.UsageLimit_Tags, v.Tags)
+	}
+	if v.UsageLimitId != nil {
+		s.WriteString(schemas.UsageLimit_UsageLimitId, *v.UsageLimitId)
+	}
+}
+func (v *CreateUsageLimitOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UsageLimit, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UsageLimit_Amount:
+			v.Amount = new(int64)
+			return d.ReadInt64(schemas.UsageLimit_Amount, v.Amount)
+		case schemas.UsageLimit_BreachAction:
+			var ev string
+			if err := d.ReadString(schemas.UsageLimit_BreachAction, &ev); err != nil {
+				return err
+			}
+			v.BreachAction = types.UsageLimitBreachAction(ev)
+			return nil
+		case schemas.UsageLimit_ClusterIdentifier:
+			v.ClusterIdentifier = new(string)
+			return d.ReadString(schemas.UsageLimit_ClusterIdentifier, v.ClusterIdentifier)
+		case schemas.UsageLimit_FeatureType:
+			var ev string
+			if err := d.ReadString(schemas.UsageLimit_FeatureType, &ev); err != nil {
+				return err
+			}
+			v.FeatureType = types.UsageLimitFeatureType(ev)
+			return nil
+		case schemas.UsageLimit_LimitType:
+			var ev string
+			if err := d.ReadString(schemas.UsageLimit_LimitType, &ev); err != nil {
+				return err
+			}
+			v.LimitType = types.UsageLimitLimitType(ev)
+			return nil
+		case schemas.UsageLimit_Period:
+			var ev string
+			if err := d.ReadString(schemas.UsageLimit_Period, &ev); err != nil {
+				return err
+			}
+			v.Period = types.UsageLimitPeriod(ev)
+			return nil
+		case schemas.UsageLimit_Tags:
+			return deserializeTagList(d, schemas.UsageLimit_Tags, &v.Tags)
+		case schemas.UsageLimit_UsageLimitId:
+			v.UsageLimitId = new(string)
+			return d.ReadString(schemas.UsageLimit_UsageLimitId, v.UsageLimitId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateUsageLimitMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateUsageLimit, schemas.CreateUsageLimitMessage, schemas.UsageLimit)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpCreateUsageLimit{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateUsageLimit, schemas.CreateUsageLimitMessage, schemas.UsageLimit), output: &CreateUsageLimitOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpCreateUsageLimit{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateUsageLimit"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateUsageLimitValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateUsageLimit(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -198,22 +255,8 @@ func (c *Client) addOperationCreateUsageLimitMiddlewares(stack *middleware.Stack
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateUsageLimit(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateUsageLimit",
-	}
 }

@@ -4,11 +4,10 @@ package redshift
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/redshift/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/redshift/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -40,6 +39,21 @@ type ModifyEndpointAccessInput struct {
 	VpcSecurityGroupIds []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ModifyEndpointAccessInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyEndpointAccessMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyEndpointAccessInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndpointName != nil {
+		s.WriteString(schemas.ModifyEndpointAccessMessage_EndpointName, *v.EndpointName)
+	}
+	if v.VpcSecurityGroupIds != nil {
+		serializeVpcSecurityGroupIdList(s, schemas.ModifyEndpointAccessMessage_VpcSecurityGroupIds, v.VpcSecurityGroupIds)
+	}
 }
 
 // Describes a Redshift-managed VPC endpoint.
@@ -82,77 +96,103 @@ type ModifyEndpointAccessOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyEndpointAccessOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EndpointAccess)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyEndpointAccessOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Address != nil {
+		s.WriteString(schemas.EndpointAccess_Address, *v.Address)
+	}
+	if v.ClusterIdentifier != nil {
+		s.WriteString(schemas.EndpointAccess_ClusterIdentifier, *v.ClusterIdentifier)
+	}
+	if v.EndpointCreateTime != nil {
+		s.WriteTime(schemas.EndpointAccess_EndpointCreateTime, *v.EndpointCreateTime)
+	}
+	if v.EndpointName != nil {
+		s.WriteString(schemas.EndpointAccess_EndpointName, *v.EndpointName)
+	}
+	if v.EndpointStatus != nil {
+		s.WriteString(schemas.EndpointAccess_EndpointStatus, *v.EndpointStatus)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.EndpointAccess_Port, *v.Port)
+	}
+	if v.ResourceOwner != nil {
+		s.WriteString(schemas.EndpointAccess_ResourceOwner, *v.ResourceOwner)
+	}
+	if v.SubnetGroupName != nil {
+		s.WriteString(schemas.EndpointAccess_SubnetGroupName, *v.SubnetGroupName)
+	}
+	if v.VpcEndpoint != nil {
+		s.WriteStruct(schemas.EndpointAccess_VpcEndpoint)
+		v.VpcEndpoint.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VpcSecurityGroups != nil {
+		serializeVpcSecurityGroupMembershipList(s, schemas.EndpointAccess_VpcSecurityGroups, v.VpcSecurityGroups)
+	}
+}
+func (v *ModifyEndpointAccessOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EndpointAccess, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EndpointAccess_Address:
+			v.Address = new(string)
+			return d.ReadString(schemas.EndpointAccess_Address, v.Address)
+		case schemas.EndpointAccess_ClusterIdentifier:
+			v.ClusterIdentifier = new(string)
+			return d.ReadString(schemas.EndpointAccess_ClusterIdentifier, v.ClusterIdentifier)
+		case schemas.EndpointAccess_EndpointCreateTime:
+			v.EndpointCreateTime = new(time.Time)
+			return d.ReadTime(schemas.EndpointAccess_EndpointCreateTime, v.EndpointCreateTime)
+		case schemas.EndpointAccess_EndpointName:
+			v.EndpointName = new(string)
+			return d.ReadString(schemas.EndpointAccess_EndpointName, v.EndpointName)
+		case schemas.EndpointAccess_EndpointStatus:
+			v.EndpointStatus = new(string)
+			return d.ReadString(schemas.EndpointAccess_EndpointStatus, v.EndpointStatus)
+		case schemas.EndpointAccess_Port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.EndpointAccess_Port, v.Port)
+		case schemas.EndpointAccess_ResourceOwner:
+			v.ResourceOwner = new(string)
+			return d.ReadString(schemas.EndpointAccess_ResourceOwner, v.ResourceOwner)
+		case schemas.EndpointAccess_SubnetGroupName:
+			v.SubnetGroupName = new(string)
+			return d.ReadString(schemas.EndpointAccess_SubnetGroupName, v.SubnetGroupName)
+		case schemas.EndpointAccess_VpcEndpoint:
+			v.VpcEndpoint = &types.VpcEndpoint{}
+			return v.VpcEndpoint.Deserialize(d)
+		case schemas.EndpointAccess_VpcSecurityGroups:
+			return deserializeVpcSecurityGroupMembershipList(d, schemas.EndpointAccess_VpcSecurityGroups, &v.VpcSecurityGroups)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyEndpointAccessMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyEndpointAccess, schemas.ModifyEndpointAccessMessage, schemas.EndpointAccess)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpModifyEndpointAccess{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyEndpointAccess, schemas.ModifyEndpointAccessMessage, schemas.EndpointAccess), output: &ModifyEndpointAccessOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpModifyEndpointAccess{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyEndpointAccess"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyEndpointAccessValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyEndpointAccess(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -167,22 +207,8 @@ func (c *Client) addOperationModifyEndpointAccessMiddlewares(stack *middleware.S
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyEndpointAccess(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyEndpointAccess",
-	}
 }

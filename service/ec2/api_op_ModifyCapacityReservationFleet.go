@@ -4,10 +4,9 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -77,6 +76,30 @@ type ModifyCapacityReservationFleetInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyCapacityReservationFleetInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyCapacityReservationFleetRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyCapacityReservationFleetInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CapacityReservationFleetId != nil {
+		s.WriteString(schemas.ModifyCapacityReservationFleetRequest_CapacityReservationFleetId, *v.CapacityReservationFleetId)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyCapacityReservationFleetRequest_DryRun, *v.DryRun)
+	}
+	if v.EndDate != nil {
+		s.WriteTime(schemas.ModifyCapacityReservationFleetRequest_EndDate, *v.EndDate)
+	}
+	if v.RemoveEndDate != nil {
+		s.WriteBool(schemas.ModifyCapacityReservationFleetRequest_RemoveEndDate, *v.RemoveEndDate)
+	}
+	if v.TotalTargetCapacity != nil {
+		s.WriteInt32(schemas.ModifyCapacityReservationFleetRequest_TotalTargetCapacity, *v.TotalTargetCapacity)
+	}
+}
+
 type ModifyCapacityReservationFleetOutput struct {
 
 	// Returns true if the request succeeds; otherwise, it returns an error.
@@ -88,77 +111,48 @@ type ModifyCapacityReservationFleetOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyCapacityReservationFleetOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyCapacityReservationFleetResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyCapacityReservationFleetOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Return != nil {
+		s.WriteBool(schemas.ModifyCapacityReservationFleetResult_Return, *v.Return)
+	}
+}
+func (v *ModifyCapacityReservationFleetOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyCapacityReservationFleetResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyCapacityReservationFleetResult_Return:
+			v.Return = new(bool)
+			return d.ReadBool(schemas.ModifyCapacityReservationFleetResult_Return, v.Return)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyCapacityReservationFleetMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyCapacityReservationFleet, schemas.ModifyCapacityReservationFleetRequest, schemas.ModifyCapacityReservationFleetResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyCapacityReservationFleet{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyCapacityReservationFleet, schemas.ModifyCapacityReservationFleetRequest, schemas.ModifyCapacityReservationFleetResult), output: &ModifyCapacityReservationFleetOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyCapacityReservationFleet{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyCapacityReservationFleet"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyCapacityReservationFleetValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyCapacityReservationFleet(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -173,22 +167,8 @@ func (c *Client) addOperationModifyCapacityReservationFleetMiddlewares(stack *mi
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyCapacityReservationFleet(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyCapacityReservationFleet",
-	}
 }

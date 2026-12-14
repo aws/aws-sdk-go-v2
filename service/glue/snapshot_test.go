@@ -62,6 +62,18 @@ func testSnapshot(stack *middleware.Stack, operation string) error {
 	}
 	return snapshotOK{}
 }
+func TestCheckSnapshot_AssociateGlossaryTerms(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateGlossaryTerms(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AssociateGlossaryTerms")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_BatchCreatePartition(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.BatchCreatePartition(context.Background(), nil, func(o *Options) {
@@ -170,11 +182,47 @@ func TestCheckSnapshot_BatchGetDataQualityResult(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_BatchGetDataQualityResultV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetDataQualityResultV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetDataQualityResultV2")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_BatchGetDataQualityRulesetEvaluationRun(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetDataQualityRulesetEvaluationRun(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetDataQualityRulesetEvaluationRun")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_BatchGetDevEndpoints(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.BatchGetDevEndpoints(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "BatchGetDevEndpoints")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_BatchGetIterableForms(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetIterableForms(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetIterableForms")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -434,6 +482,18 @@ func TestCheckSnapshot_CreateDatabase(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateDataQualityEvaluationConfig(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateDataQualityEvaluationConfig(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateDataQualityEvaluationConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateDataQualityRuleset(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateDataQualityRuleset(context.Background(), nil, func(o *Options) {
@@ -451,6 +511,30 @@ func TestCheckSnapshot_CreateDevEndpoint(t *testing.T) {
 	_, err := svc.CreateDevEndpoint(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "CreateDevEndpoint")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateGlossary(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateGlossary(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateGlossary")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateGlossaryTerm(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateGlossaryTerm(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateGlossaryTerm")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -686,6 +770,30 @@ func TestCheckSnapshot_CreateWorkflow(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteAsset(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteAsset(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteAsset")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteBlueprint(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteBlueprint(context.Background(), nil, func(o *Options) {
@@ -818,6 +926,18 @@ func TestCheckSnapshot_DeleteDatabase(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteDataQualityEvaluationConfig(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteDataQualityEvaluationConfig(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteDataQualityEvaluationConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteDataQualityRuleset(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteDataQualityRuleset(context.Background(), nil, func(o *Options) {
@@ -835,6 +955,42 @@ func TestCheckSnapshot_DeleteDevEndpoint(t *testing.T) {
 	_, err := svc.DeleteDevEndpoint(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteDevEndpoint")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteFormType(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteFormType(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteFormType")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteGlossary(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteGlossary(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteGlossary")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteGlossaryTerm(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteGlossaryTerm(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteGlossaryTerm")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1142,6 +1298,42 @@ func TestCheckSnapshot_DescribeIntegrations(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DisassociateGlossaryTerms(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateGlossaryTerms(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DisassociateGlossaryTerms")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetAsset(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetAsset(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetAsset")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetAssetType(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetAssetType(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetAssetType")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetBlueprint(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetBlueprint(context.Background(), nil, func(o *Options) {
@@ -1183,6 +1375,18 @@ func TestCheckSnapshot_GetCatalog(t *testing.T) {
 	_, err := svc.GetCatalog(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetCatalog")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetCatalogDiscovery(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetCatalogDiscovery(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetCatalogDiscovery")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1370,6 +1574,18 @@ func TestCheckSnapshot_GetCustomEntityType(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetDashboardUrl(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDashboardUrl(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetDashboardUrl")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetDatabase(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetDatabase(context.Background(), nil, func(o *Options) {
@@ -1406,11 +1622,35 @@ func TestCheckSnapshot_GetDataCatalogEncryptionSettings(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetDataCatalogExportConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDataCatalogExportConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetDataCatalogExportConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetDataflowGraph(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetDataflowGraph(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetDataflowGraph")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetDataQualityEvaluationConfig(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDataQualityEvaluationConfig(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetDataQualityEvaluationConfig")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1447,6 +1687,18 @@ func TestCheckSnapshot_GetDataQualityResult(t *testing.T) {
 	_, err := svc.GetDataQualityResult(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetDataQualityResult")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetDataQualityResultV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDataQualityResultV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetDataQualityResultV2")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1519,6 +1771,42 @@ func TestCheckSnapshot_GetEntityRecords(t *testing.T) {
 	_, err := svc.GetEntityRecords(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetEntityRecords")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetFormType(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetFormType(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetFormType")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetGlossary(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetGlossary(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetGlossary")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetGlossaryTerm(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetGlossaryTerm(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetGlossaryTerm")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1615,6 +1903,30 @@ func TestCheckSnapshot_GetJobs(t *testing.T) {
 	_, err := svc.GetJobs(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetJobs")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetJobUpgradeAnalysis(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetJobUpgradeAnalysis(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetJobUpgradeAnalysis")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetLineageNode(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetLineageNode(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetLineageNode")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1862,11 +2174,59 @@ func TestCheckSnapshot_GetSession(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetSessionEndpoint(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSessionEndpoint(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetSessionEndpoint")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetStatement(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetStatement(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetStatement")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetSystemLogsForJobRun(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSystemLogsForJobRun(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetSystemLogsForJobRun")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetSystemLogsForSession(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSystemLogsForSession(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetSystemLogsForSession")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetSystemTable(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSystemTable(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetSystemTable")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2102,6 +2462,18 @@ func TestCheckSnapshot_ImportCatalogToGlue(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListAssetTypes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAssetTypes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListAssetTypes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListBlueprints(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListBlueprints(context.Background(), nil, func(o *Options) {
@@ -2174,11 +2546,35 @@ func TestCheckSnapshot_ListCustomEntityTypes(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListDataQualityEvaluationConfigs(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListDataQualityEvaluationConfigs(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListDataQualityEvaluationConfigs")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListDataQualityResults(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListDataQualityResults(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListDataQualityResults")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListDataQualityResultsV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListDataQualityResultsV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListDataQualityResultsV2")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2270,11 +2666,71 @@ func TestCheckSnapshot_ListEntities(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListFormTypes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListFormTypes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListFormTypes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListGlossaries(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListGlossaries(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListGlossaries")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListGlossaryTerms(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListGlossaryTerms(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListGlossaryTerms")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListIntegrationResourceProperties(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListIntegrationResourceProperties(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListIntegrationResourceProperties")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListIntegrationTableProperties(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListIntegrationTableProperties(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListIntegrationTableProperties")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListIterableForms(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListIterableForms(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListIterableForms")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2438,6 +2894,66 @@ func TestCheckSnapshot_ModifyIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_PostLineageEvent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PostLineageEvent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PostLineageEvent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PublishDataQualityResultV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PublishDataQualityResultV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PublishDataQualityResultV2")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutAsset(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutAsset(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutAsset")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutCatalogDiscovery(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutCatalogDiscovery(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutCatalogDiscovery")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_PutDataCatalogEncryptionSettings(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutDataCatalogEncryptionSettings(context.Background(), nil, func(o *Options) {
@@ -2450,11 +2966,35 @@ func TestCheckSnapshot_PutDataCatalogEncryptionSettings(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_PutDataCatalogExportConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutDataCatalogExportConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutDataCatalogExportConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_PutDataQualityProfileAnnotation(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutDataQualityProfileAnnotation(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "PutDataQualityProfileAnnotation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutFormType(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutFormType(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutFormType")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2575,6 +3115,18 @@ func TestCheckSnapshot_RunStatement(t *testing.T) {
 	_, err := svc.RunStatement(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "RunStatement")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_SearchAssets(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SearchAssets(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "SearchAssets")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2714,6 +3266,18 @@ func TestCheckSnapshot_StartJobRun(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_StartJobUpgradeAnalysis(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartJobUpgradeAnalysis(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StartJobUpgradeAnalysis")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_StartMaterializedViewRefreshTaskRun(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StartMaterializedViewRefreshTaskRun(context.Background(), nil, func(o *Options) {
@@ -2822,6 +3386,18 @@ func TestCheckSnapshot_StopCrawlerSchedule(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_StopJobUpgradeAnalysis(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StopJobUpgradeAnalysis(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StopJobUpgradeAnalysis")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_StopMaterializedViewRefreshTaskRun(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StopMaterializedViewRefreshTaskRun(context.Background(), nil, func(o *Options) {
@@ -2899,6 +3475,18 @@ func TestCheckSnapshot_UntagResource(t *testing.T) {
 	_, err := svc.UntagResource(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "UntagResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateAsset(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateAsset(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateAsset")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -3026,6 +3614,18 @@ func TestCheckSnapshot_UpdateDatabase(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateDataQualityEvaluationConfig(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateDataQualityEvaluationConfig(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateDataQualityEvaluationConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateDataQualityRuleset(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateDataQualityRuleset(context.Background(), nil, func(o *Options) {
@@ -3043,6 +3643,30 @@ func TestCheckSnapshot_UpdateDevEndpoint(t *testing.T) {
 	_, err := svc.UpdateDevEndpoint(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "UpdateDevEndpoint")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateGlossary(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateGlossary(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateGlossary")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateGlossaryTerm(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateGlossaryTerm(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateGlossaryTerm")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -3170,6 +3794,18 @@ func TestCheckSnapshot_UpdateSourceControlFromJob(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateSystemTable(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateSystemTable(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateSystemTable")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateTable(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateTable(context.Background(), nil, func(o *Options) {
@@ -3241,6 +3877,18 @@ func TestCheckSnapshot_UpdateWorkflow(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+func TestUpdateSnapshot_AssociateGlossaryTerms(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateGlossaryTerms(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AssociateGlossaryTerms")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_BatchCreatePartition(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.BatchCreatePartition(context.Background(), nil, func(o *Options) {
@@ -3349,11 +3997,47 @@ func TestUpdateSnapshot_BatchGetDataQualityResult(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_BatchGetDataQualityResultV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetDataQualityResultV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetDataQualityResultV2")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_BatchGetDataQualityRulesetEvaluationRun(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetDataQualityRulesetEvaluationRun(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetDataQualityRulesetEvaluationRun")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_BatchGetDevEndpoints(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.BatchGetDevEndpoints(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "BatchGetDevEndpoints")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_BatchGetIterableForms(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetIterableForms(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetIterableForms")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -3613,6 +4297,18 @@ func TestUpdateSnapshot_CreateDatabase(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreateDataQualityEvaluationConfig(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateDataQualityEvaluationConfig(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateDataQualityEvaluationConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateDataQualityRuleset(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateDataQualityRuleset(context.Background(), nil, func(o *Options) {
@@ -3630,6 +4326,30 @@ func TestUpdateSnapshot_CreateDevEndpoint(t *testing.T) {
 	_, err := svc.CreateDevEndpoint(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreateDevEndpoint")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateGlossary(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateGlossary(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateGlossary")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateGlossaryTerm(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateGlossaryTerm(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateGlossaryTerm")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -3865,6 +4585,30 @@ func TestUpdateSnapshot_CreateWorkflow(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteAsset(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteAsset(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteAsset")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteBlueprint(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteBlueprint(context.Background(), nil, func(o *Options) {
@@ -3997,6 +4741,18 @@ func TestUpdateSnapshot_DeleteDatabase(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteDataQualityEvaluationConfig(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteDataQualityEvaluationConfig(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteDataQualityEvaluationConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteDataQualityRuleset(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteDataQualityRuleset(context.Background(), nil, func(o *Options) {
@@ -4014,6 +4770,42 @@ func TestUpdateSnapshot_DeleteDevEndpoint(t *testing.T) {
 	_, err := svc.DeleteDevEndpoint(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteDevEndpoint")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteFormType(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteFormType(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteFormType")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteGlossary(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteGlossary(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteGlossary")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteGlossaryTerm(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteGlossaryTerm(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteGlossaryTerm")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -4321,6 +5113,42 @@ func TestUpdateSnapshot_DescribeIntegrations(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DisassociateGlossaryTerms(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateGlossaryTerms(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DisassociateGlossaryTerms")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetAsset(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetAsset(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetAsset")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetAssetType(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetAssetType(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetAssetType")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetBlueprint(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetBlueprint(context.Background(), nil, func(o *Options) {
@@ -4362,6 +5190,18 @@ func TestUpdateSnapshot_GetCatalog(t *testing.T) {
 	_, err := svc.GetCatalog(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetCatalog")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetCatalogDiscovery(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetCatalogDiscovery(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetCatalogDiscovery")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -4549,6 +5389,18 @@ func TestUpdateSnapshot_GetCustomEntityType(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetDashboardUrl(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDashboardUrl(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetDashboardUrl")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetDatabase(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetDatabase(context.Background(), nil, func(o *Options) {
@@ -4585,11 +5437,35 @@ func TestUpdateSnapshot_GetDataCatalogEncryptionSettings(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetDataCatalogExportConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDataCatalogExportConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetDataCatalogExportConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetDataflowGraph(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetDataflowGraph(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetDataflowGraph")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetDataQualityEvaluationConfig(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDataQualityEvaluationConfig(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetDataQualityEvaluationConfig")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -4626,6 +5502,18 @@ func TestUpdateSnapshot_GetDataQualityResult(t *testing.T) {
 	_, err := svc.GetDataQualityResult(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetDataQualityResult")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetDataQualityResultV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDataQualityResultV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetDataQualityResultV2")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -4698,6 +5586,42 @@ func TestUpdateSnapshot_GetEntityRecords(t *testing.T) {
 	_, err := svc.GetEntityRecords(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetEntityRecords")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetFormType(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetFormType(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetFormType")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetGlossary(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetGlossary(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetGlossary")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetGlossaryTerm(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetGlossaryTerm(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetGlossaryTerm")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -4794,6 +5718,30 @@ func TestUpdateSnapshot_GetJobs(t *testing.T) {
 	_, err := svc.GetJobs(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetJobs")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetJobUpgradeAnalysis(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetJobUpgradeAnalysis(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetJobUpgradeAnalysis")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetLineageNode(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetLineageNode(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetLineageNode")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -5041,11 +5989,59 @@ func TestUpdateSnapshot_GetSession(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetSessionEndpoint(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSessionEndpoint(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetSessionEndpoint")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetStatement(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetStatement(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetStatement")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetSystemLogsForJobRun(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSystemLogsForJobRun(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetSystemLogsForJobRun")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetSystemLogsForSession(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSystemLogsForSession(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetSystemLogsForSession")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetSystemTable(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSystemTable(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetSystemTable")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -5281,6 +6277,18 @@ func TestUpdateSnapshot_ImportCatalogToGlue(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListAssetTypes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAssetTypes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListAssetTypes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListBlueprints(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListBlueprints(context.Background(), nil, func(o *Options) {
@@ -5353,11 +6361,35 @@ func TestUpdateSnapshot_ListCustomEntityTypes(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListDataQualityEvaluationConfigs(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListDataQualityEvaluationConfigs(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListDataQualityEvaluationConfigs")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListDataQualityResults(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListDataQualityResults(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListDataQualityResults")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListDataQualityResultsV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListDataQualityResultsV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListDataQualityResultsV2")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -5449,11 +6481,71 @@ func TestUpdateSnapshot_ListEntities(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListFormTypes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListFormTypes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListFormTypes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListGlossaries(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListGlossaries(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListGlossaries")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListGlossaryTerms(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListGlossaryTerms(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListGlossaryTerms")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListIntegrationResourceProperties(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListIntegrationResourceProperties(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListIntegrationResourceProperties")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListIntegrationTableProperties(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListIntegrationTableProperties(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListIntegrationTableProperties")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListIterableForms(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListIterableForms(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListIterableForms")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -5617,6 +6709,66 @@ func TestUpdateSnapshot_ModifyIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_PostLineageEvent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PostLineageEvent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PostLineageEvent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PublishDataQualityResultV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PublishDataQualityResultV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PublishDataQualityResultV2")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutAsset(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutAsset(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutAsset")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutCatalogDiscovery(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutCatalogDiscovery(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutCatalogDiscovery")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_PutDataCatalogEncryptionSettings(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutDataCatalogEncryptionSettings(context.Background(), nil, func(o *Options) {
@@ -5629,11 +6781,35 @@ func TestUpdateSnapshot_PutDataCatalogEncryptionSettings(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_PutDataCatalogExportConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutDataCatalogExportConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutDataCatalogExportConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_PutDataQualityProfileAnnotation(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutDataQualityProfileAnnotation(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "PutDataQualityProfileAnnotation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutFormType(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutFormType(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutFormType")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -5754,6 +6930,18 @@ func TestUpdateSnapshot_RunStatement(t *testing.T) {
 	_, err := svc.RunStatement(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "RunStatement")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_SearchAssets(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SearchAssets(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "SearchAssets")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -5893,6 +7081,18 @@ func TestUpdateSnapshot_StartJobRun(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_StartJobUpgradeAnalysis(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartJobUpgradeAnalysis(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StartJobUpgradeAnalysis")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_StartMaterializedViewRefreshTaskRun(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StartMaterializedViewRefreshTaskRun(context.Background(), nil, func(o *Options) {
@@ -6001,6 +7201,18 @@ func TestUpdateSnapshot_StopCrawlerSchedule(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_StopJobUpgradeAnalysis(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StopJobUpgradeAnalysis(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StopJobUpgradeAnalysis")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_StopMaterializedViewRefreshTaskRun(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StopMaterializedViewRefreshTaskRun(context.Background(), nil, func(o *Options) {
@@ -6078,6 +7290,18 @@ func TestUpdateSnapshot_UntagResource(t *testing.T) {
 	_, err := svc.UntagResource(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UntagResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateAsset(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateAsset(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateAsset")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -6205,6 +7429,18 @@ func TestUpdateSnapshot_UpdateDatabase(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_UpdateDataQualityEvaluationConfig(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateDataQualityEvaluationConfig(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateDataQualityEvaluationConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_UpdateDataQualityRuleset(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateDataQualityRuleset(context.Background(), nil, func(o *Options) {
@@ -6222,6 +7458,30 @@ func TestUpdateSnapshot_UpdateDevEndpoint(t *testing.T) {
 	_, err := svc.UpdateDevEndpoint(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateDevEndpoint")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateGlossary(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateGlossary(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateGlossary")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateGlossaryTerm(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateGlossaryTerm(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateGlossaryTerm")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -6342,6 +7602,18 @@ func TestUpdateSnapshot_UpdateSourceControlFromJob(t *testing.T) {
 	_, err := svc.UpdateSourceControlFromJob(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateSourceControlFromJob")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateSystemTable(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateSystemTable(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateSystemTable")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

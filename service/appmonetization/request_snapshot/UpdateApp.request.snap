@@ -1,0 +1,6 @@
+PUT /apps/__AppId__?scope=sandbox
+
+Content-Type: application/json
+X-Amz-Monetization-Resource-Arn: __Identifier__
+
+{"costTracking":{"roleArn":"__RoleArn__"},"description":"__Description__","name":"__Name__"}

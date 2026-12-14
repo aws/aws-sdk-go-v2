@@ -4,11 +4,10 @@ package iotwireless
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/iotwireless/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/iotwireless/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Gets information about a wireless device.
@@ -40,6 +39,21 @@ type GetWirelessDeviceInput struct {
 	IdentifierType types.WirelessDeviceIdType
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetWirelessDeviceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetWirelessDeviceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetWirelessDeviceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Identifier != nil {
+		s.WriteString(schemas.GetWirelessDeviceRequest_Identifier, *v.Identifier)
+	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.GetWirelessDeviceRequest_IdentifierType, string(v.IdentifierType))
+	}
 }
 
 type GetWirelessDeviceOutput struct {
@@ -85,77 +99,120 @@ type GetWirelessDeviceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetWirelessDeviceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetWirelessDeviceResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetWirelessDeviceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.GetWirelessDeviceResponse_Arn, *v.Arn)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.GetWirelessDeviceResponse_Description, *v.Description)
+	}
+	if v.DestinationName != nil {
+		s.WriteString(schemas.GetWirelessDeviceResponse_DestinationName, *v.DestinationName)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.GetWirelessDeviceResponse_Id, *v.Id)
+	}
+	if v.LoRaWAN != nil {
+		s.WriteStruct(schemas.GetWirelessDeviceResponse_LoRaWAN)
+		v.LoRaWAN.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GetWirelessDeviceResponse_Name, *v.Name)
+	}
+	if v.Positioning != "" {
+		s.WriteString(schemas.GetWirelessDeviceResponse_Positioning, string(v.Positioning))
+	}
+	if v.Sidewalk != nil {
+		s.WriteStruct(schemas.GetWirelessDeviceResponse_Sidewalk)
+		v.Sidewalk.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ThingArn != nil {
+		s.WriteString(schemas.GetWirelessDeviceResponse_ThingArn, *v.ThingArn)
+	}
+	if v.ThingName != nil {
+		s.WriteString(schemas.GetWirelessDeviceResponse_ThingName, *v.ThingName)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.GetWirelessDeviceResponse_Type, string(v.Type))
+	}
+}
+func (v *GetWirelessDeviceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetWirelessDeviceResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetWirelessDeviceResponse_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.GetWirelessDeviceResponse_Arn, v.Arn)
+		case schemas.GetWirelessDeviceResponse_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.GetWirelessDeviceResponse_Description, v.Description)
+		case schemas.GetWirelessDeviceResponse_DestinationName:
+			v.DestinationName = new(string)
+			return d.ReadString(schemas.GetWirelessDeviceResponse_DestinationName, v.DestinationName)
+		case schemas.GetWirelessDeviceResponse_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.GetWirelessDeviceResponse_Id, v.Id)
+		case schemas.GetWirelessDeviceResponse_LoRaWAN:
+			v.LoRaWAN = &types.LoRaWANDevice{}
+			return v.LoRaWAN.Deserialize(d)
+		case schemas.GetWirelessDeviceResponse_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GetWirelessDeviceResponse_Name, v.Name)
+		case schemas.GetWirelessDeviceResponse_Positioning:
+			var ev string
+			if err := d.ReadString(schemas.GetWirelessDeviceResponse_Positioning, &ev); err != nil {
+				return err
+			}
+			v.Positioning = types.PositioningConfigStatus(ev)
+			return nil
+		case schemas.GetWirelessDeviceResponse_Sidewalk:
+			v.Sidewalk = &types.SidewalkDevice{}
+			return v.Sidewalk.Deserialize(d)
+		case schemas.GetWirelessDeviceResponse_ThingArn:
+			v.ThingArn = new(string)
+			return d.ReadString(schemas.GetWirelessDeviceResponse_ThingArn, v.ThingArn)
+		case schemas.GetWirelessDeviceResponse_ThingName:
+			v.ThingName = new(string)
+			return d.ReadString(schemas.GetWirelessDeviceResponse_ThingName, v.ThingName)
+		case schemas.GetWirelessDeviceResponse_Type:
+			var ev string
+			if err := d.ReadString(schemas.GetWirelessDeviceResponse_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = types.WirelessDeviceType(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetWirelessDeviceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetWirelessDevice, schemas.GetWirelessDeviceRequest, schemas.GetWirelessDeviceResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetWirelessDevice{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetWirelessDevice, schemas.GetWirelessDeviceRequest, schemas.GetWirelessDeviceResponse), output: &GetWirelessDeviceOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetWirelessDevice{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetWirelessDevice"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetWirelessDeviceValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetWirelessDevice(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -170,22 +227,8 @@ func (c *Client) addOperationGetWirelessDeviceMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetWirelessDevice(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetWirelessDevice",
-	}
 }

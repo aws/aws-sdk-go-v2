@@ -4,11 +4,10 @@ package networkfirewall
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/networkfirewall/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/networkfirewall/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns the data objects for the specified rule group.
@@ -45,14 +44,57 @@ type DescribeRuleGroupInput struct {
 	// You must specify the ARN or the name, and you can specify both.
 	RuleGroupName *string
 
-	// Indicates whether the rule group is stateless or stateful. If the rule group is
-	// stateless, it contains stateless rules. If it is stateful, it contains stateful
-	// rules.
+	// For a firewall engine rule group, the format in which to return the rules.
+	// Specify one of the following values:
+	//
+	//   - FIREWALL_RULES - Returns the rules as structured FirewallRule objects.
+	//
+	//   - RULES_STRING - Returns the rules as a Suricata-compatible firewall-mode rule
+	//   string.
+	//
+	// If you don't specify a format, Network Firewall returns the rules in the format
+	// you provided them in. This setting applies only to FIREWALL and IPS rule
+	// groups; IPS engine rule groups support only RULES_STRING .
+	RuleOutputFormat types.RuleOutputFormat
+
+	// Indicates the type of the rule group. Valid values are:
+	//
+	//   - STATELESS - Stateless rules, for use in a Classic Network Firewall policy.
+	//
+	//   - STATEFUL - Stateful rules, for use in a Classic Network Firewall policy.
+	//
+	//   - FIREWALL - Firewall engine rules, for use in a Next Generation policy.
+	//
+	//   - IPS - IPS engine rules, for use in a Next Generation policy.
 	//
 	// This setting is required for requests that do not include the RuleGroupARN .
 	Type types.RuleGroupType
 
 	noSmithyDocumentSerde
+}
+
+func (v *DescribeRuleGroupInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeRuleGroupRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeRuleGroupInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnalyzeRuleGroup != false {
+		s.WriteBool(schemas.DescribeRuleGroupRequest_AnalyzeRuleGroup, v.AnalyzeRuleGroup)
+	}
+	if v.RuleGroupArn != nil {
+		s.WriteString(schemas.DescribeRuleGroupRequest_RuleGroupArn, *v.RuleGroupArn)
+	}
+	if v.RuleGroupName != nil {
+		s.WriteString(schemas.DescribeRuleGroupRequest_RuleGroupName, *v.RuleGroupName)
+	}
+	if v.RuleOutputFormat != "" {
+		s.WriteString(schemas.DescribeRuleGroupRequest_RuleOutputFormat, string(v.RuleOutputFormat))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.DescribeRuleGroupRequest_Type, string(v.Type))
+	}
 }
 
 type DescribeRuleGroupOutput struct {
@@ -77,6 +119,14 @@ type DescribeRuleGroupOutput struct {
 	// This member is required.
 	UpdateToken *string
 
+	// The object that defines the rules in a firewall engine rule group, for use in a
+	// Next Generation policy.
+	FirewallRuleGroup *types.FirewallRuleGroup
+
+	// The object that defines the rules in an IPS engine rule group, for use in a
+	// Next Generation policy.
+	IpsRuleGroup *types.IpsRuleGroup
+
 	// The object that defines the rules in a rule group. This, along with RuleGroupResponse, define
 	// the rule group. You can retrieve all objects for a rule group by calling DescribeRuleGroup.
 	//
@@ -96,74 +146,80 @@ type DescribeRuleGroupOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeRuleGroupOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeRuleGroupResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeRuleGroupOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FirewallRuleGroup != nil {
+		s.WriteStruct(schemas.DescribeRuleGroupResponse_FirewallRuleGroup)
+		v.FirewallRuleGroup.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IpsRuleGroup != nil {
+		s.WriteStruct(schemas.DescribeRuleGroupResponse_IpsRuleGroup)
+		v.IpsRuleGroup.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RuleGroup != nil {
+		s.WriteStruct(schemas.DescribeRuleGroupResponse_RuleGroup)
+		v.RuleGroup.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RuleGroupResponse != nil {
+		s.WriteStruct(schemas.DescribeRuleGroupResponse_RuleGroupResponse)
+		v.RuleGroupResponse.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UpdateToken != nil {
+		s.WriteString(schemas.DescribeRuleGroupResponse_UpdateToken, *v.UpdateToken)
+	}
+}
+func (v *DescribeRuleGroupOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeRuleGroupResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeRuleGroupResponse_FirewallRuleGroup:
+			v.FirewallRuleGroup = &types.FirewallRuleGroup{}
+			return v.FirewallRuleGroup.Deserialize(d)
+		case schemas.DescribeRuleGroupResponse_IpsRuleGroup:
+			v.IpsRuleGroup = &types.IpsRuleGroup{}
+			return v.IpsRuleGroup.Deserialize(d)
+		case schemas.DescribeRuleGroupResponse_RuleGroup:
+			v.RuleGroup = &types.RuleGroup{}
+			return v.RuleGroup.Deserialize(d)
+		case schemas.DescribeRuleGroupResponse_RuleGroupResponse:
+			v.RuleGroupResponse = &types.RuleGroupResponse{}
+			return v.RuleGroupResponse.Deserialize(d)
+		case schemas.DescribeRuleGroupResponse_UpdateToken:
+			v.UpdateToken = new(string)
+			return d.ReadString(schemas.DescribeRuleGroupResponse_UpdateToken, v.UpdateToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeRuleGroupMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeRuleGroup, schemas.DescribeRuleGroupRequest, schemas.DescribeRuleGroupResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson10_serializeOpDescribeRuleGroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeRuleGroup, schemas.DescribeRuleGroupRequest, schemas.DescribeRuleGroupResponse), output: &DescribeRuleGroupOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson10_deserializeOpDescribeRuleGroup{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeRuleGroup"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeRuleGroup(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -178,22 +234,8 @@ func (c *Client) addOperationDescribeRuleGroupMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDescribeRuleGroup(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeRuleGroup",
-	}
 }

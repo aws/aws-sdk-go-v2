@@ -1,0 +1,7 @@
+POST /service/Route53Domains_v20140515/operation/UpdateTagsForDomain
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿jDomainNamen__DomainName__lTagsToUpdateŸ¿cKeyg__Key__eValuei__Value__ÿ¿cKeyg__Key__eValuei__Value__ÿÿÿ

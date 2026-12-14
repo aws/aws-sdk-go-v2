@@ -4,11 +4,10 @@ package redshift
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/redshift/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/redshift/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -54,6 +53,33 @@ type CreateSnapshotScheduleInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateSnapshotScheduleInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateSnapshotScheduleMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateSnapshotScheduleInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateSnapshotScheduleMessage_DryRun, *v.DryRun)
+	}
+	if v.NextInvocations != nil {
+		s.WriteInt32(schemas.CreateSnapshotScheduleMessage_NextInvocations, *v.NextInvocations)
+	}
+	if v.ScheduleDefinitions != nil {
+		serializeScheduleDefinitionList(s, schemas.CreateSnapshotScheduleMessage_ScheduleDefinitions, v.ScheduleDefinitions)
+	}
+	if v.ScheduleDescription != nil {
+		s.WriteString(schemas.CreateSnapshotScheduleMessage_ScheduleDescription, *v.ScheduleDescription)
+	}
+	if v.ScheduleIdentifier != nil {
+		s.WriteString(schemas.CreateSnapshotScheduleMessage_ScheduleIdentifier, *v.ScheduleIdentifier)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateSnapshotScheduleMessage_Tags, v.Tags)
+	}
+}
+
 // Describes a snapshot schedule. You can set a regular interval for creating
 // snapshots of a cluster. You can also schedule snapshots for specific dates.
 type CreateSnapshotScheduleOutput struct {
@@ -86,74 +112,77 @@ type CreateSnapshotScheduleOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateSnapshotScheduleOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SnapshotSchedule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateSnapshotScheduleOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociatedClusterCount != nil {
+		s.WriteInt32(schemas.SnapshotSchedule_AssociatedClusterCount, *v.AssociatedClusterCount)
+	}
+	if v.AssociatedClusters != nil {
+		serializeAssociatedClusterList(s, schemas.SnapshotSchedule_AssociatedClusters, v.AssociatedClusters)
+	}
+	if v.NextInvocations != nil {
+		serializeScheduledSnapshotTimeList(s, schemas.SnapshotSchedule_NextInvocations, v.NextInvocations)
+	}
+	if v.ScheduleDefinitions != nil {
+		serializeScheduleDefinitionList(s, schemas.SnapshotSchedule_ScheduleDefinitions, v.ScheduleDefinitions)
+	}
+	if v.ScheduleDescription != nil {
+		s.WriteString(schemas.SnapshotSchedule_ScheduleDescription, *v.ScheduleDescription)
+	}
+	if v.ScheduleIdentifier != nil {
+		s.WriteString(schemas.SnapshotSchedule_ScheduleIdentifier, *v.ScheduleIdentifier)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.SnapshotSchedule_Tags, v.Tags)
+	}
+}
+func (v *CreateSnapshotScheduleOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SnapshotSchedule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SnapshotSchedule_AssociatedClusterCount:
+			v.AssociatedClusterCount = new(int32)
+			return d.ReadInt32(schemas.SnapshotSchedule_AssociatedClusterCount, v.AssociatedClusterCount)
+		case schemas.SnapshotSchedule_AssociatedClusters:
+			return deserializeAssociatedClusterList(d, schemas.SnapshotSchedule_AssociatedClusters, &v.AssociatedClusters)
+		case schemas.SnapshotSchedule_NextInvocations:
+			return deserializeScheduledSnapshotTimeList(d, schemas.SnapshotSchedule_NextInvocations, &v.NextInvocations)
+		case schemas.SnapshotSchedule_ScheduleDefinitions:
+			return deserializeScheduleDefinitionList(d, schemas.SnapshotSchedule_ScheduleDefinitions, &v.ScheduleDefinitions)
+		case schemas.SnapshotSchedule_ScheduleDescription:
+			v.ScheduleDescription = new(string)
+			return d.ReadString(schemas.SnapshotSchedule_ScheduleDescription, v.ScheduleDescription)
+		case schemas.SnapshotSchedule_ScheduleIdentifier:
+			v.ScheduleIdentifier = new(string)
+			return d.ReadString(schemas.SnapshotSchedule_ScheduleIdentifier, v.ScheduleIdentifier)
+		case schemas.SnapshotSchedule_Tags:
+			return deserializeTagList(d, schemas.SnapshotSchedule_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateSnapshotScheduleMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateSnapshotSchedule, schemas.CreateSnapshotScheduleMessage, schemas.SnapshotSchedule)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpCreateSnapshotSchedule{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateSnapshotSchedule, schemas.CreateSnapshotScheduleMessage, schemas.SnapshotSchedule), output: &CreateSnapshotScheduleOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpCreateSnapshotSchedule{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateSnapshotSchedule"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateSnapshotSchedule(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -168,22 +197,8 @@ func (c *Client) addOperationCreateSnapshotScheduleMiddlewares(stack *middleware
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateSnapshotSchedule(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateSnapshotSchedule",
-	}
 }

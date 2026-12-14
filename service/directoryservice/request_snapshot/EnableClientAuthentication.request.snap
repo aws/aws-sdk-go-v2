@@ -1,0 +1,7 @@
+POST /service/DirectoryService_20150416/operation/EnableClientAuthentication
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kDirectoryIdo__DirectoryId__dTypeiSmartCardÿ

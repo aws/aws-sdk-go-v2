@@ -110,6 +110,46 @@ func (m *validateOpListTagsForResource) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpPutVectorBucketDefaultIndexMode struct {
+}
+
+func (*validateOpPutVectorBucketDefaultIndexMode) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutVectorBucketDefaultIndexMode) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutVectorBucketDefaultIndexModeInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutVectorBucketDefaultIndexModeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpPutVectorBucketLogging struct {
+}
+
+func (*validateOpPutVectorBucketLogging) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutVectorBucketLogging) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutVectorBucketLoggingInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutVectorBucketLoggingInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpPutVectorBucketPolicy struct {
 }
 
@@ -210,6 +250,46 @@ func (m *validateOpUntagResource) HandleInitialize(ctx context.Context, in middl
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateIndexMode struct {
+}
+
+func (*validateOpUpdateIndexMode) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateIndexMode) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateIndexModeInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateIndexModeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateMetadataConfiguration struct {
+}
+
+func (*validateOpUpdateMetadataConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateMetadataConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateMetadataConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateMetadataConfigurationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 func addOpCreateIndexValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateIndex{}, middleware.After)
 }
@@ -228,6 +308,14 @@ func addOpGetVectorsValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpListTagsForResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListTagsForResource{}, middleware.After)
+}
+
+func addOpPutVectorBucketDefaultIndexModeValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutVectorBucketDefaultIndexMode{}, middleware.After)
+}
+
+func addOpPutVectorBucketLoggingValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutVectorBucketLogging{}, middleware.After)
 }
 
 func addOpPutVectorBucketPolicyValidationMiddleware(stack *middleware.Stack) error {
@@ -250,13 +338,97 @@ func addOpUntagResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUntagResource{}, middleware.After)
 }
 
+func addOpUpdateIndexModeValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateIndexMode{}, middleware.After)
+}
+
+func addOpUpdateMetadataConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateMetadataConfiguration{}, middleware.After)
+}
+
+func validateLoggingEnabled(v *types.LoggingEnabled) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LoggingEnabled"}
+	if v.TargetBucket == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetBucket"))
+	}
+	if v.TargetPrefix == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetPrefix"))
+	}
+	if v.TargetObjectKeyFormat == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetObjectKeyFormat"))
+	} else if v.TargetObjectKeyFormat != nil {
+		if err := validateTargetObjectKeyFormat(v.TargetObjectKeyFormat); err != nil {
+			invalidParams.AddNested("TargetObjectKeyFormat", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateMetadataConfiguration(v *types.MetadataConfiguration) error {
 	if v == nil {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "MetadataConfiguration"}
-	if v.NonFilterableMetadataKeys == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("NonFilterableMetadataKeys"))
+	if v.TextSearchConfigurations != nil {
+		if err := validateTextSearchConfigurations(v.TextSearchConfigurations); err != nil {
+			invalidParams.AddNested("TextSearchConfigurations", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMetadataConfigurationAdd(v *types.MetadataConfigurationAdd) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MetadataConfigurationAdd"}
+	if v.TextSearchConfigurations != nil {
+		if err := validateTextSearchConfigurations(v.TextSearchConfigurations); err != nil {
+			invalidParams.AddNested("TextSearchConfigurations", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMetadataConfigurationDelete(v *types.MetadataConfigurationDelete) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MetadataConfigurationDelete"}
+	if v.TextSearchConfigurations != nil {
+		if err := validateTextSearchConfigurationKeys(v.TextSearchConfigurations); err != nil {
+			invalidParams.AddNested("TextSearchConfigurations", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePartitionedPrefix(v *types.PartitionedPrefix) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PartitionedPrefix"}
+	if len(v.PartitionDateSource) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("PartitionDateSource"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -291,6 +463,141 @@ func validatePutVectorsInputList(v []types.PutInputVector) error {
 	for i := range v {
 		if err := validatePutInputVector(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateQueryText(v *types.QueryText) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "QueryText"}
+	if v.Text == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Text"))
+	}
+	if v.MetadataKey == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MetadataKey"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateQueryTextList(v []types.QueryText) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "QueryTextList"}
+	for i := range v {
+		if err := validateQueryText(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTargetObjectKeyFormat(v *types.TargetObjectKeyFormat) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TargetObjectKeyFormat"}
+	if v.PartitionedPrefix == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PartitionedPrefix"))
+	} else if v.PartitionedPrefix != nil {
+		if err := validatePartitionedPrefix(v.PartitionedPrefix); err != nil {
+			invalidParams.AddNested("PartitionedPrefix", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTextSearchConfiguration(v *types.TextSearchConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TextSearchConfiguration"}
+	if v.MetadataKey == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MetadataKey"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTextSearchConfigurationKey(v *types.TextSearchConfigurationKey) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TextSearchConfigurationKey"}
+	if v.MetadataKey == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MetadataKey"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTextSearchConfigurationKeys(v []types.TextSearchConfigurationKey) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TextSearchConfigurationKeys"}
+	for i := range v {
+		if err := validateTextSearchConfigurationKey(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTextSearchConfigurations(v []types.TextSearchConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TextSearchConfigurations"}
+	for i := range v {
+		if err := validateTextSearchConfiguration(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateVectorBucketLoggingStatus(v *types.VectorBucketLoggingStatus) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VectorBucketLoggingStatus"}
+	if v.LoggingEnabled != nil {
+		if err := validateLoggingEnabled(v.LoggingEnabled); err != nil {
+			invalidParams.AddNested("LoggingEnabled", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -389,6 +696,40 @@ func validateOpListTagsForResourceInput(v *ListTagsForResourceInput) error {
 	}
 }
 
+func validateOpPutVectorBucketDefaultIndexModeInput(v *PutVectorBucketDefaultIndexModeInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutVectorBucketDefaultIndexModeInput"}
+	if len(v.DefaultIndexMode) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("DefaultIndexMode"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpPutVectorBucketLoggingInput(v *PutVectorBucketLoggingInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutVectorBucketLoggingInput"}
+	if v.VectorBucketLoggingStatus == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VectorBucketLoggingStatus"))
+	} else if v.VectorBucketLoggingStatus != nil {
+		if err := validateVectorBucketLoggingStatus(v.VectorBucketLoggingStatus); err != nil {
+			invalidParams.AddNested("VectorBucketLoggingStatus", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpPutVectorBucketPolicyInput(v *PutVectorBucketPolicyInput) error {
 	if v == nil {
 		return nil
@@ -431,8 +772,10 @@ func validateOpQueryVectorsInput(v *QueryVectorsInput) error {
 	if v.TopK == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TopK"))
 	}
-	if v.QueryVector == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("QueryVector"))
+	if v.QueryTexts != nil {
+		if err := validateQueryTextList(v.QueryTexts); err != nil {
+			invalidParams.AddNested("QueryTexts", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -469,6 +812,43 @@ func validateOpUntagResourceInput(v *UntagResourceInput) error {
 	}
 	if v.TagKeys == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TagKeys"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateIndexModeInput(v *UpdateIndexModeInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateIndexModeInput"}
+	if len(v.IndexMode) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("IndexMode"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateMetadataConfigurationInput(v *UpdateMetadataConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateMetadataConfigurationInput"}
+	if v.Add != nil {
+		if err := validateMetadataConfigurationAdd(v.Add); err != nil {
+			invalidParams.AddNested("Add", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Delete != nil {
+		if err := validateMetadataConfigurationDelete(v.Delete); err != nil {
+			invalidParams.AddNested("Delete", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

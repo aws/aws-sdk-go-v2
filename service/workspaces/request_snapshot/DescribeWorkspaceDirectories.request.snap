@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/DescribeWorkspaceDirectories
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿lDirectoryIdsŸj__Member__j__Member__ÿgFiltersŸ¿dNamerUSER_IDENTITY_TYPEfValuesŸj__Member__j__Member__ÿÿ¿dNamerUSER_IDENTITY_TYPEfValuesŸj__Member__j__Member__ÿÿÿeLimitiNextTokenm__NextToken__wWorkspaceDirectoryNamesŸj__Member__j__Member__ÿÿ

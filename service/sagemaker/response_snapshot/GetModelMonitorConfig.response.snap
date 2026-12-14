@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: SageMaker.GetModelMonitorConfig
+
+{"CreatedAt":946684800,"EvaluationConfig":{"EvalCriteria":{"EvalCriteriaArn":"__EvalCriteriaArn__","EvalCriteriaVersion":"__EvalCriteriaVersion__","Sampling":{"MaxRecords":1,"SamplingPercentage":1}}},"ModelMonitorConfigArn":"__ModelMonitorConfigArn__","ModelMonitorConfigName":"__ModelMonitorConfigName__","MonitoringSource":{"SageMakerEndpoint":{"EndpointName":"__EndpointName__","VariantName":"__VariantName__"}},"RoleArn":"__RoleArn__","ScheduleConfig":{"ScheduleExpression":"__ScheduleExpression__"},"Status":"Creating","StatusReason":"__StatusReason__","UpdatedAt":946684800,"Version":1}

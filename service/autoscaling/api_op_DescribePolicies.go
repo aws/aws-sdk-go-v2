@@ -5,10 +5,10 @@ package autoscaling
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/autoscaling/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/autoscaling/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Gets information about the scaling policies in the account and Region.
@@ -32,8 +32,18 @@ type DescribePoliciesInput struct {
 	// The name of the Auto Scaling group.
 	AutoScalingGroupName *string
 
+	//  Specifies whether to include scaling policies for managed Auto Scaling groups
+	// in the response. When set to true (default), the response includes scaling
+	// policies for managed Auto Scaling groups.
+	IncludeManagedResources *bool
+
 	// The maximum number of items to be returned with each call. The default value is
 	// 50 and the maximum value is 100 .
+	//
+	// A response can contain fewer items than the value specified by MaxRecords , even
+	// when more items are available. To retrieve the additional items, use the
+	// NextToken value in a subsequent call rather than relying on the number of items
+	// in the response.
 	MaxRecords *int32
 
 	// The token for the next set of items to return. (You received this token from a
@@ -54,6 +64,56 @@ type DescribePoliciesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribePoliciesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribePoliciesType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribePoliciesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoScalingGroupName != nil {
+		s.WriteString(schemas.DescribePoliciesType_AutoScalingGroupName, *v.AutoScalingGroupName)
+	}
+	if v.IncludeManagedResources != nil {
+		s.WriteBool(schemas.DescribePoliciesType_IncludeManagedResources, *v.IncludeManagedResources)
+	}
+	if v.MaxRecords != nil {
+		s.WriteInt32(schemas.DescribePoliciesType_MaxRecords, *v.MaxRecords)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribePoliciesType_NextToken, *v.NextToken)
+	}
+	if v.PolicyNames != nil {
+		serializePolicyNames(s, schemas.DescribePoliciesType_PolicyNames, v.PolicyNames)
+	}
+	if v.PolicyTypes != nil {
+		serializePolicyTypes(s, schemas.DescribePoliciesType_PolicyTypes, v.PolicyTypes)
+	}
+}
+func (v *DescribePoliciesInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribePoliciesType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribePoliciesType_AutoScalingGroupName:
+			v.AutoScalingGroupName = new(string)
+			return d.ReadString(schemas.DescribePoliciesType_AutoScalingGroupName, v.AutoScalingGroupName)
+		case schemas.DescribePoliciesType_IncludeManagedResources:
+			v.IncludeManagedResources = new(bool)
+			return d.ReadBool(schemas.DescribePoliciesType_IncludeManagedResources, v.IncludeManagedResources)
+		case schemas.DescribePoliciesType_MaxRecords:
+			v.MaxRecords = new(int32)
+			return d.ReadInt32(schemas.DescribePoliciesType_MaxRecords, v.MaxRecords)
+		case schemas.DescribePoliciesType_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribePoliciesType_NextToken, v.NextToken)
+		case schemas.DescribePoliciesType_PolicyNames:
+			return deserializePolicyNames(d, schemas.DescribePoliciesType_PolicyNames, &v.PolicyNames)
+		case schemas.DescribePoliciesType_PolicyTypes:
+			return deserializePolicyTypes(d, schemas.DescribePoliciesType_PolicyTypes, &v.PolicyTypes)
+		}
+		return nil
+	})
+}
+
 type DescribePoliciesOutput struct {
 
 	// A string that indicates that the response contains more items than can be
@@ -71,74 +131,50 @@ type DescribePoliciesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribePoliciesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PoliciesType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribePoliciesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.PoliciesType_NextToken, *v.NextToken)
+	}
+	if v.ScalingPolicies != nil {
+		serializeScalingPolicies(s, schemas.PoliciesType_ScalingPolicies, v.ScalingPolicies)
+	}
+}
+func (v *DescribePoliciesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PoliciesType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PoliciesType_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.PoliciesType_NextToken, v.NextToken)
+		case schemas.PoliciesType_ScalingPolicies:
+			return deserializeScalingPolicies(d, schemas.PoliciesType_ScalingPolicies, &v.ScalingPolicies)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribePoliciesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribePolicies, schemas.DescribePoliciesType, schemas.PoliciesType)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribePolicies{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribePolicies, schemas.DescribePoliciesType, schemas.PoliciesType), output: &DescribePoliciesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribePolicies{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribePolicies"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribePolicies(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -153,12 +189,6 @@ func (c *Client) addOperationDescribePoliciesMiddlewares(stack *middleware.Stack
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
@@ -169,6 +199,11 @@ func (c *Client) addOperationDescribePoliciesMiddlewares(stack *middleware.Stack
 type DescribePoliciesPaginatorOptions struct {
 	// The maximum number of items to be returned with each call. The default value is
 	// 50 and the maximum value is 100 .
+	//
+	// A response can contain fewer items than the value specified by MaxRecords , even
+	// when more items are available. To retrieve the additional items, use the
+	// NextToken value in a subsequent call rather than relying on the number of items
+	// in the response.
 	Limit int32
 
 	// Set to true if pagination should stop if the service returns a pagination token
@@ -258,11 +293,3 @@ type DescribePoliciesAPIClient interface {
 }
 
 var _ DescribePoliciesAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribePolicies(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribePolicies",
-	}
-}

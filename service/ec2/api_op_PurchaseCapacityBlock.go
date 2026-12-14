@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Purchase the Capacity Block for use with your account. With Capacity Blocks you
@@ -53,6 +52,27 @@ type PurchaseCapacityBlockInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PurchaseCapacityBlockInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PurchaseCapacityBlockRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PurchaseCapacityBlockInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CapacityBlockOfferingId != nil {
+		s.WriteString(schemas.PurchaseCapacityBlockRequest_CapacityBlockOfferingId, *v.CapacityBlockOfferingId)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.PurchaseCapacityBlockRequest_DryRun, *v.DryRun)
+	}
+	if v.InstancePlatform != "" {
+		s.WriteString(schemas.PurchaseCapacityBlockRequest_InstancePlatform, string(v.InstancePlatform))
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.PurchaseCapacityBlockRequest_TagSpecifications, v.TagSpecifications)
+	}
+}
+
 type PurchaseCapacityBlockOutput struct {
 
 	// The Capacity Block.
@@ -61,83 +81,71 @@ type PurchaseCapacityBlockOutput struct {
 	// The Capacity Reservation.
 	CapacityReservation *types.CapacityReservation
 
+	// The Capacity Reservations created as a result of the Capacity Block purchase.
+	// When a Capacity Block offering contains multiple segments, a separate Capacity
+	// Reservation is created for each segment.
+	CapacityReservations []types.CapacityReservation
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
 	noSmithyDocumentSerde
 }
 
+func (v *PurchaseCapacityBlockOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PurchaseCapacityBlockResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PurchaseCapacityBlockOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CapacityBlocks != nil {
+		serializeCapacityBlockSet(s, schemas.PurchaseCapacityBlockResult_CapacityBlocks, v.CapacityBlocks)
+	}
+	if v.CapacityReservation != nil {
+		s.WriteStruct(schemas.PurchaseCapacityBlockResult_CapacityReservation)
+		v.CapacityReservation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CapacityReservations != nil {
+		serializeCapacityReservationSet(s, schemas.PurchaseCapacityBlockResult_CapacityReservations, v.CapacityReservations)
+	}
+}
+func (v *PurchaseCapacityBlockOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PurchaseCapacityBlockResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PurchaseCapacityBlockResult_CapacityBlocks:
+			return deserializeCapacityBlockSet(d, schemas.PurchaseCapacityBlockResult_CapacityBlocks, &v.CapacityBlocks)
+		case schemas.PurchaseCapacityBlockResult_CapacityReservation:
+			v.CapacityReservation = &types.CapacityReservation{}
+			return v.CapacityReservation.Deserialize(d)
+		case schemas.PurchaseCapacityBlockResult_CapacityReservations:
+			return deserializeCapacityReservationSet(d, schemas.PurchaseCapacityBlockResult_CapacityReservations, &v.CapacityReservations)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationPurchaseCapacityBlockMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PurchaseCapacityBlock, schemas.PurchaseCapacityBlockRequest, schemas.PurchaseCapacityBlockResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpPurchaseCapacityBlock{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PurchaseCapacityBlock, schemas.PurchaseCapacityBlockRequest, schemas.PurchaseCapacityBlockResult), output: &PurchaseCapacityBlockOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpPurchaseCapacityBlock{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "PurchaseCapacityBlock"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpPurchaseCapacityBlockValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opPurchaseCapacityBlock(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -152,22 +160,8 @@ func (c *Client) addOperationPurchaseCapacityBlockMiddlewares(stack *middleware.
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opPurchaseCapacityBlock(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "PurchaseCapacityBlock",
-	}
 }

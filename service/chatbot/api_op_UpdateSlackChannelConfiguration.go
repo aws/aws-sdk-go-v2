@@ -4,11 +4,10 @@ package chatbot
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/chatbot/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/chatbot/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Updates a Slack channel configuration.
@@ -71,6 +70,39 @@ type UpdateSlackChannelConfigurationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateSlackChannelConfigurationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateSlackChannelConfigurationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateSlackChannelConfigurationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChatConfigurationArn != nil {
+		s.WriteString(schemas.UpdateSlackChannelConfigurationRequest_ChatConfigurationArn, *v.ChatConfigurationArn)
+	}
+	if v.GuardrailPolicyArns != nil {
+		serializeGuardrailPolicyArnList(s, schemas.UpdateSlackChannelConfigurationRequest_GuardrailPolicyArns, v.GuardrailPolicyArns)
+	}
+	if v.IamRoleArn != nil {
+		s.WriteString(schemas.UpdateSlackChannelConfigurationRequest_IamRoleArn, *v.IamRoleArn)
+	}
+	if v.LoggingLevel != nil {
+		s.WriteString(schemas.UpdateSlackChannelConfigurationRequest_LoggingLevel, *v.LoggingLevel)
+	}
+	if v.SlackChannelId != nil {
+		s.WriteString(schemas.UpdateSlackChannelConfigurationRequest_SlackChannelId, *v.SlackChannelId)
+	}
+	if v.SlackChannelName != nil {
+		s.WriteString(schemas.UpdateSlackChannelConfigurationRequest_SlackChannelName, *v.SlackChannelName)
+	}
+	if v.SnsTopicArns != nil {
+		serializeSnsTopicArnList(s, schemas.UpdateSlackChannelConfigurationRequest_SnsTopicArns, v.SnsTopicArns)
+	}
+	if v.UserAuthorizationRequired != nil {
+		s.WriteBool(schemas.UpdateSlackChannelConfigurationRequest_UserAuthorizationRequired, *v.UserAuthorizationRequired)
+	}
+}
+
 type UpdateSlackChannelConfigurationOutput struct {
 
 	// The configuration for a Slack channel configured with AWS Chatbot.
@@ -82,77 +114,50 @@ type UpdateSlackChannelConfigurationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateSlackChannelConfigurationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateSlackChannelConfigurationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateSlackChannelConfigurationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChannelConfiguration != nil {
+		s.WriteStruct(schemas.UpdateSlackChannelConfigurationResult_ChannelConfiguration)
+		v.ChannelConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateSlackChannelConfigurationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateSlackChannelConfigurationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateSlackChannelConfigurationResult_ChannelConfiguration:
+			v.ChannelConfiguration = &types.SlackChannelConfiguration{}
+			return v.ChannelConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateSlackChannelConfigurationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateSlackChannelConfiguration, schemas.UpdateSlackChannelConfigurationRequest, schemas.UpdateSlackChannelConfigurationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpUpdateSlackChannelConfiguration{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateSlackChannelConfiguration, schemas.UpdateSlackChannelConfigurationRequest, schemas.UpdateSlackChannelConfigurationResult), output: &UpdateSlackChannelConfigurationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpUpdateSlackChannelConfiguration{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateSlackChannelConfiguration"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateSlackChannelConfigurationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateSlackChannelConfiguration(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -167,22 +172,8 @@ func (c *Client) addOperationUpdateSlackChannelConfigurationMiddlewares(stack *m
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateSlackChannelConfiguration(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateSlackChannelConfiguration",
-	}
 }

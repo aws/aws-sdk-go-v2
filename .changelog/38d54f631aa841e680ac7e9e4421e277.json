@@ -1,0 +1,8 @@
+{
+    "id": "38d54f63-1aa8-41e6-80ac-7e9e4421e277",
+    "type": "bugfix",
+    "description": "Use the request ID from an XML error response body, when the response has no request ID header, for services using schema serde with the restXml, awsQuery or ec2Query protocols.",
+    "modules": [
+        "."
+    ]
+}

@@ -5,10 +5,10 @@ package cloudformation
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudformation/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns summary information about all extensions, including your private
@@ -103,6 +103,38 @@ type ListTypesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListTypesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListTypesInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListTypesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeprecatedStatus != "" {
+		s.WriteString(schemas.ListTypesInput_DeprecatedStatus, string(v.DeprecatedStatus))
+	}
+	if v.Filters != nil {
+		s.WriteStruct(schemas.ListTypesInput_Filters)
+		v.Filters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListTypesInput_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListTypesInput_NextToken, *v.NextToken)
+	}
+	if v.ProvisioningType != "" {
+		s.WriteString(schemas.ListTypesInput_ProvisioningType, string(v.ProvisioningType))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.ListTypesInput_Type, string(v.Type))
+	}
+	if v.Visibility != "" {
+		s.WriteString(schemas.ListTypesInput_Visibility, string(v.Visibility))
+	}
+}
+
 type ListTypesOutput struct {
 
 	// If the request doesn't return all the remaining results, NextToken is set to a
@@ -121,74 +153,50 @@ type ListTypesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListTypesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListTypesOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListTypesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListTypesOutput_NextToken, *v.NextToken)
+	}
+	if v.TypeSummaries != nil {
+		serializeTypeSummaries(s, schemas.ListTypesOutput_TypeSummaries, v.TypeSummaries)
+	}
+}
+func (v *ListTypesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListTypesOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListTypesOutput_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListTypesOutput_NextToken, v.NextToken)
+		case schemas.ListTypesOutput_TypeSummaries:
+			return deserializeTypeSummaries(d, schemas.ListTypesOutput_TypeSummaries, &v.TypeSummaries)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListTypesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListTypes, schemas.ListTypesInput, schemas.ListTypesOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpListTypes{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListTypes, schemas.ListTypesInput, schemas.ListTypesOutput), output: &ListTypesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpListTypes{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListTypes"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListTypes(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -201,12 +209,6 @@ func (c *Client) addOperationListTypesMiddlewares(stack *middleware.Stack, optio
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -309,11 +311,3 @@ type ListTypesAPIClient interface {
 }
 
 var _ ListTypesAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListTypes(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListTypes",
-	}
-}

@@ -1,0 +1,7 @@
+POST /service/Route53Domains_v20140515/operation/PushDomain
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿jDomainNamen__DomainName__fTargetj__Target__ÿ

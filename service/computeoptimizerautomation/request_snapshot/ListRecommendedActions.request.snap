@@ -1,0 +1,7 @@
+POST /service/ComputeOptimizerAutomationService/operation/ListRecommendedActions
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿gfiltersŸ¿dnamelResourceTypefvaluesŸj__Member__j__Member__ÿÿ¿dnamelResourceTypefvaluesŸj__Member__j__Member__ÿÿÿjmaxResultsinextTokenm__NextToken__uorganizationalUnitIdsŸj__Member__j__Member__ÿÿ

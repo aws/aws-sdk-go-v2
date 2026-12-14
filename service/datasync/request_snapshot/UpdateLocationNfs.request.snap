@@ -1,0 +1,7 @@
+POST /service/FmrsService/operation/UpdateLocationNfs
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kLocationArno__LocationArn__lMountOptions¿gVersioniAUTOMATICÿlOnPremConfig¿iAgentArnsŸj__Member__j__Member__ÿÿnServerHostnamer__ServerHostname__lSubdirectoryp__Subdirectory__ÿ

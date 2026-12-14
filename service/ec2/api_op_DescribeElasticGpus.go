@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Amazon Elastic Graphics reached end of life on January 8, 2024.
@@ -69,6 +68,30 @@ type DescribeElasticGpusInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeElasticGpusInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeElasticGpusRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeElasticGpusInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeElasticGpusRequest_DryRun, *v.DryRun)
+	}
+	if v.ElasticGpuIds != nil {
+		serializeElasticGpuIdSet(s, schemas.DescribeElasticGpusRequest_ElasticGpuIds, v.ElasticGpuIds)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeElasticGpusRequest_Filters, v.Filters)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeElasticGpusRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeElasticGpusRequest_NextToken, *v.NextToken)
+	}
+}
+
 type DescribeElasticGpusOutput struct {
 
 	// Information about the Elastic Graphics accelerators.
@@ -89,74 +112,56 @@ type DescribeElasticGpusOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeElasticGpusOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeElasticGpusResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeElasticGpusOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ElasticGpuSet != nil {
+		serializeElasticGpuSet(s, schemas.DescribeElasticGpusResult_ElasticGpuSet, v.ElasticGpuSet)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeElasticGpusResult_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeElasticGpusResult_NextToken, *v.NextToken)
+	}
+}
+func (v *DescribeElasticGpusOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeElasticGpusResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeElasticGpusResult_ElasticGpuSet:
+			return deserializeElasticGpuSet(d, schemas.DescribeElasticGpusResult_ElasticGpuSet, &v.ElasticGpuSet)
+		case schemas.DescribeElasticGpusResult_MaxResults:
+			v.MaxResults = new(int32)
+			return d.ReadInt32(schemas.DescribeElasticGpusResult_MaxResults, v.MaxResults)
+		case schemas.DescribeElasticGpusResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeElasticGpusResult_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeElasticGpusMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeElasticGpus, schemas.DescribeElasticGpusRequest, schemas.DescribeElasticGpusResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeElasticGpus{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeElasticGpus, schemas.DescribeElasticGpusRequest, schemas.DescribeElasticGpusResult), output: &DescribeElasticGpusOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeElasticGpus{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeElasticGpus"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeElasticGpus(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -171,22 +176,8 @@ func (c *Client) addOperationDescribeElasticGpusMiddlewares(stack *middleware.St
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDescribeElasticGpus(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeElasticGpus",
-	}
 }

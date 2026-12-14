@@ -1,0 +1,7 @@
+POST /service/Comprehend_20171127/operation/UpdateEndpoint
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿xDesiredDataAccessRoleArnx__DesiredDataAccessRoleArn__uDesiredInferenceUnitsoDesiredModelArns__DesiredModelArn__kEndpointArno__EndpointArn__kFlywheelArno__FlywheelArn__ÿ

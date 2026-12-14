@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetVpcResourcesBlockingEncryptionEnforcementResponse><nextToken>__NextToken__</nextToken><nonCompliantResourceSet><item><description>__Description__</description><id>__Id__</id><isExcludable>true</isExcludable><type>__Type__</type></item><item><description>__Description__</description><id>__Id__</id><isExcludable>true</isExcludable><type>__Type__</type></item></nonCompliantResourceSet></GetVpcResourcesBlockingEncryptionEnforcementResponse>

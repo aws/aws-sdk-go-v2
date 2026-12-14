@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates an EC2 Instance Connect Endpoint.
@@ -89,6 +89,36 @@ type CreateInstanceConnectEndpointInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateInstanceConnectEndpointInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateInstanceConnectEndpointRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateInstanceConnectEndpointInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateInstanceConnectEndpointRequest_ClientToken, *v.ClientToken)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateInstanceConnectEndpointRequest_DryRun, *v.DryRun)
+	}
+	if v.IpAddressType != "" {
+		s.WriteString(schemas.CreateInstanceConnectEndpointRequest_IpAddressType, string(v.IpAddressType))
+	}
+	if v.PreserveClientIp != nil {
+		s.WriteBool(schemas.CreateInstanceConnectEndpointRequest_PreserveClientIp, *v.PreserveClientIp)
+	}
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIdStringListRequest(s, schemas.CreateInstanceConnectEndpointRequest_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetId != nil {
+		s.WriteString(schemas.CreateInstanceConnectEndpointRequest_SubnetId, *v.SubnetId)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateInstanceConnectEndpointRequest_TagSpecifications, v.TagSpecifications)
+	}
+}
+
 type CreateInstanceConnectEndpointOutput struct {
 
 	// Unique, case-sensitive idempotency token provided by the client in the the
@@ -104,65 +134,50 @@ type CreateInstanceConnectEndpointOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateInstanceConnectEndpointOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateInstanceConnectEndpointResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateInstanceConnectEndpointOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateInstanceConnectEndpointResult_ClientToken, *v.ClientToken)
+	}
+	if v.InstanceConnectEndpoint != nil {
+		s.WriteStruct(schemas.CreateInstanceConnectEndpointResult_InstanceConnectEndpoint)
+		v.InstanceConnectEndpoint.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateInstanceConnectEndpointOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateInstanceConnectEndpointResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateInstanceConnectEndpointResult_ClientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.CreateInstanceConnectEndpointResult_ClientToken, v.ClientToken)
+		case schemas.CreateInstanceConnectEndpointResult_InstanceConnectEndpoint:
+			v.InstanceConnectEndpoint = &types.Ec2InstanceConnectEndpoint{}
+			return v.InstanceConnectEndpoint.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateInstanceConnectEndpointMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateInstanceConnectEndpoint, schemas.CreateInstanceConnectEndpointRequest, schemas.CreateInstanceConnectEndpointResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateInstanceConnectEndpoint{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateInstanceConnectEndpoint, schemas.CreateInstanceConnectEndpointRequest, schemas.CreateInstanceConnectEndpointResult), output: &CreateInstanceConnectEndpointOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateInstanceConnectEndpoint{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateInstanceConnectEndpoint"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -172,12 +187,6 @@ func (c *Client) addOperationCreateInstanceConnectEndpointMiddlewares(stack *mid
 		return err
 	}
 	if err = addOpCreateInstanceConnectEndpointValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateInstanceConnectEndpoint(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -190,12 +199,6 @@ func (c *Client) addOperationCreateInstanceConnectEndpointMiddlewares(stack *mid
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -235,12 +238,4 @@ func (m *idempotencyToken_initializeOpCreateInstanceConnectEndpoint) HandleIniti
 }
 func addIdempotencyToken_opCreateInstanceConnectEndpointMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateInstanceConnectEndpoint{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateInstanceConnectEndpoint(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateInstanceConnectEndpoint",
-	}
 }

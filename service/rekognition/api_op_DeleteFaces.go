@@ -4,11 +4,10 @@ package rekognition
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rekognition/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rekognition/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Deletes faces from a collection. You specify a collection ID and an array of
@@ -46,6 +45,21 @@ type DeleteFacesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteFacesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteFacesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteFacesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CollectionId != nil {
+		s.WriteString(schemas.DeleteFacesRequest_CollectionId, *v.CollectionId)
+	}
+	if v.FaceIds != nil {
+		serializeFaceIdList(s, schemas.DeleteFacesRequest_FaceIds, v.FaceIds)
+	}
+}
+
 type DeleteFacesOutput struct {
 
 	// An array of strings (face IDs) of the faces that were deleted.
@@ -60,77 +74,52 @@ type DeleteFacesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteFacesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteFacesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteFacesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeletedFaces != nil {
+		serializeFaceIdList(s, schemas.DeleteFacesResponse_DeletedFaces, v.DeletedFaces)
+	}
+	if v.UnsuccessfulFaceDeletions != nil {
+		serializeUnsuccessfulFaceDeletionsList(s, schemas.DeleteFacesResponse_UnsuccessfulFaceDeletions, v.UnsuccessfulFaceDeletions)
+	}
+}
+func (v *DeleteFacesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeleteFacesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeleteFacesResponse_DeletedFaces:
+			return deserializeFaceIdList(d, schemas.DeleteFacesResponse_DeletedFaces, &v.DeletedFaces)
+		case schemas.DeleteFacesResponse_UnsuccessfulFaceDeletions:
+			return deserializeUnsuccessfulFaceDeletionsList(d, schemas.DeleteFacesResponse_UnsuccessfulFaceDeletions, &v.UnsuccessfulFaceDeletions)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteFacesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteFaces, schemas.DeleteFacesRequest, schemas.DeleteFacesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpDeleteFaces{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteFaces, schemas.DeleteFacesRequest, schemas.DeleteFacesResponse), output: &DeleteFacesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpDeleteFaces{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DeleteFaces"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDeleteFacesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDeleteFaces(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -145,22 +134,8 @@ func (c *Client) addOperationDeleteFacesMiddlewares(stack *middleware.Stack, opt
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDeleteFaces(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DeleteFaces",
-	}
 }

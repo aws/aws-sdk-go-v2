@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetImageBlockPublicAccessStateResponse><imageBlockPublicAccessState>__ImageBlockPublicAccessState__</imageBlockPublicAccessState><managedBy>account</managedBy></GetImageBlockPublicAccessStateResponse>

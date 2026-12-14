@@ -1,0 +1,5 @@
+POST /named-queries
+
+Content-Type: application/json
+
+{"ClientRequestToken":"__ClientRequestToken__","Database":"__Database__","Description":"__Description__","Name":"__Name__","QueryString":"__QueryString__","WorkGroup":"__WorkGroup__"}

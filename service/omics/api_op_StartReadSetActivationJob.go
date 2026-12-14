@@ -5,16 +5,17 @@ package omics
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/omics/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/omics/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
 // Activates an archived read set and returns its metadata in a JSON formatted
-// output. AWS HealthOmics automatically archives unused read sets after 30 days.
-// To monitor the status of your read set activation job, use the
+// output. Amazon Web Services HealthOmics automatically archives unused read sets
+// after 30 days. To monitor the status of your read set activation job, use the
 // GetReadSetActivationJob operation.
 //
 // To learn more, see [Activating read sets] in the Amazon Web Services HealthOmics User Guide.
@@ -54,6 +55,24 @@ type StartReadSetActivationJobInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartReadSetActivationJobInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartReadSetActivationJobRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartReadSetActivationJobInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.StartReadSetActivationJobRequest_clientToken, *v.ClientToken)
+	}
+	if v.SequenceStoreId != nil {
+		s.WriteString(schemas.StartReadSetActivationJobRequest_sequenceStoreId, *v.SequenceStoreId)
+	}
+	if v.Sources != nil {
+		serializeStartReadSetActivationJobSourceList(s, schemas.StartReadSetActivationJobRequest_sources, v.Sources)
+	}
+}
+
 type StartReadSetActivationJobOutput struct {
 
 	// When the job was created.
@@ -82,65 +101,64 @@ type StartReadSetActivationJobOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartReadSetActivationJobOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartReadSetActivationJobResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartReadSetActivationJobOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.StartReadSetActivationJobResponse_creationTime, *v.CreationTime)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.StartReadSetActivationJobResponse_id, *v.Id)
+	}
+	if v.SequenceStoreId != nil {
+		s.WriteString(schemas.StartReadSetActivationJobResponse_sequenceStoreId, *v.SequenceStoreId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.StartReadSetActivationJobResponse_status, string(v.Status))
+	}
+}
+func (v *StartReadSetActivationJobOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StartReadSetActivationJobResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StartReadSetActivationJobResponse_creationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.StartReadSetActivationJobResponse_creationTime, v.CreationTime)
+		case schemas.StartReadSetActivationJobResponse_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.StartReadSetActivationJobResponse_id, v.Id)
+		case schemas.StartReadSetActivationJobResponse_sequenceStoreId:
+			v.SequenceStoreId = new(string)
+			return d.ReadString(schemas.StartReadSetActivationJobResponse_sequenceStoreId, v.SequenceStoreId)
+		case schemas.StartReadSetActivationJobResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.StartReadSetActivationJobResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.ReadSetActivationJobStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationStartReadSetActivationJobMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartReadSetActivationJob, schemas.StartReadSetActivationJobRequest, schemas.StartReadSetActivationJobResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpStartReadSetActivationJob{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartReadSetActivationJob, schemas.StartReadSetActivationJobRequest, schemas.StartReadSetActivationJobResponse), output: &StartReadSetActivationJobOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpStartReadSetActivationJob{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "StartReadSetActivationJob"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -150,12 +168,6 @@ func (c *Client) addOperationStartReadSetActivationJobMiddlewares(stack *middlew
 		return err
 	}
 	if err = addOpStartReadSetActivationJobValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opStartReadSetActivationJob(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -168,12 +180,6 @@ func (c *Client) addOperationStartReadSetActivationJobMiddlewares(stack *middlew
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -207,12 +213,4 @@ func (m *endpointPrefix_opStartReadSetActivationJobMiddleware) HandleFinalize(ct
 }
 func addEndpointPrefix_opStartReadSetActivationJobMiddleware(stack *middleware.Stack) error {
 	return stack.Finalize.Insert(&endpointPrefix_opStartReadSetActivationJobMiddleware{}, "ResolveEndpointV2", middleware.After)
-}
-
-func newServiceMetadataMiddleware_opStartReadSetActivationJob(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "StartReadSetActivationJob",
-	}
 }

@@ -1,0 +1,5 @@
+POST /listpermissions
+
+Content-Type: application/json
+
+{"maxResults":1,"nextToken":"__NextToken__","permissionStatus":"ATTACHABLE","permissionType":"ALL","resourceOwner":"SELF","resourceType":"__ResourceType__"}

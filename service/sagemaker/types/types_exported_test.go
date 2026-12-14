@@ -7,6 +7,28 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/sagemaker/types"
 )
 
+func ExampleAIAdapterSource_outputUsage() {
+	var union types.AIAdapterSource
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.AIAdapterSourceMemberModelPackageArns:
+		_ = v.Value // Value is []types.AIAdapterModelPackageEntry
+
+	case *types.AIAdapterSourceMemberS3Uris:
+		_ = v.Value // Value is []types.AIAdapterS3Entry
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ []types.AIAdapterModelPackageEntry
+var _ []types.AIAdapterS3Entry
+
 func ExampleAIBenchmarkTarget_outputUsage() {
 	var union types.AIBenchmarkTarget
 	// type switches can be used to check the union value
@@ -117,6 +139,28 @@ func ExampleAutoMLProblemTypeResolvedAttributes_outputUsage() {
 var _ *types.TextGenerationResolvedAttributes
 var _ *types.TabularResolvedAttributes
 
+func ExampleCapacityReservationResourceAssociation_outputUsage() {
+	var union types.CapacityReservationResourceAssociation
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.CapacityReservationResourceAssociationMemberEndpoints:
+		_ = v.Value // Value is types.CapacityReservationEndpointsAssociation
+
+	case *types.CapacityReservationResourceAssociationMemberHyperPodClusters:
+		_ = v.Value // Value is types.CapacityReservationHyperPodClustersAssociation
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.CapacityReservationHyperPodClustersAssociation
+var _ *types.CapacityReservationEndpointsAssociation
+
 func ExampleClusterInstanceStorageConfig_outputUsage() {
 	var union types.ClusterInstanceStorageConfig
 	// type switches can be used to check the union value
@@ -213,21 +257,15 @@ var _ *types.FSxLustreFileSystemConfig
 var _ *types.S3FileSystemConfig
 var _ *types.EFSFileSystemConfig
 
-func ExampleEventMetadata_outputUsage() {
-	var union types.EventMetadata
+func ExampleEvaluationConfig_outputUsage() {
+	var union types.EvaluationConfig
 	// type switches can be used to check the union value
 	switch v := union.(type) {
-	case *types.EventMetadataMemberCluster:
-		_ = v.Value // Value is types.ClusterMetadata
+	case *types.EvaluationConfigMemberEvalCriteria:
+		_ = v.Value // Value is types.EvalCriteriaConfig
 
-	case *types.EventMetadataMemberInstance:
-		_ = v.Value // Value is types.InstanceMetadata
-
-	case *types.EventMetadataMemberInstanceGroup:
-		_ = v.Value // Value is types.InstanceGroupMetadata
-
-	case *types.EventMetadataMemberInstanceGroupScaling:
-		_ = v.Value // Value is types.InstanceGroupScalingMetadata
+	case *types.EvaluationConfigMemberEvalCriteriaList:
+		_ = v.Value // Value is []types.EvalCriteriaConfig
 
 	case *types.UnknownUnionMember:
 		fmt.Println("unknown tag:", v.Tag)
@@ -238,6 +276,42 @@ func ExampleEventMetadata_outputUsage() {
 	}
 }
 
+var _ *types.EvalCriteriaConfig
+var _ []types.EvalCriteriaConfig
+
+func ExampleEventMetadata_outputUsage() {
+	var union types.EventMetadata
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.EventMetadataMemberCluster:
+		_ = v.Value // Value is types.ClusterMetadata
+
+	case *types.EventMetadataMemberDatabaseConfiguration:
+		_ = v.Value // Value is types.DatabaseConfigurationMetadata
+
+	case *types.EventMetadataMemberInstance:
+		_ = v.Value // Value is types.InstanceMetadata
+
+	case *types.EventMetadataMemberInstanceGroup:
+		_ = v.Value // Value is types.InstanceGroupMetadata
+
+	case *types.EventMetadataMemberInstanceGroupScaling:
+		_ = v.Value // Value is types.InstanceGroupScalingMetadata
+
+	case *types.EventMetadataMemberSlurmHealth:
+		_ = v.Value // Value is types.SlurmHealthMetadata
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.SlurmHealthMetadata
+var _ *types.DatabaseConfigurationMetadata
 var _ *types.ClusterMetadata
 var _ *types.InstanceGroupMetadata
 var _ *types.InstanceMetadata
@@ -264,6 +338,28 @@ func ExampleMetricSpecification_outputUsage() {
 
 var _ *types.PredefinedMetricSpecification
 var _ *types.CustomizedMetricSpecification
+
+func ExampleMonitoringSource_outputUsage() {
+	var union types.MonitoringSource
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.MonitoringSourceMemberBedrockModel:
+		_ = v.Value // Value is types.BedrockModelSource
+
+	case *types.MonitoringSourceMemberSageMakerEndpoint:
+		_ = v.Value // Value is types.SageMakerEndpointSource
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.BedrockModelSource
+var _ *types.SageMakerEndpointSource
 
 func ExampleOptimizationConfig_outputUsage() {
 	var union types.OptimizationConfig

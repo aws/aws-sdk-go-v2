@@ -1,0 +1,5 @@
+POST /
+
+Content-Type: application/x-www-form-urlencoded
+
+Action=DeleteDBClusterGroup&DBClusterGroupIdentifier=__DBClusterGroupIdentifier__&DeleteAutomatedBackups=true&Version=2014-10-31

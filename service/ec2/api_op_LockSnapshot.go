@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -120,6 +119,33 @@ type LockSnapshotInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *LockSnapshotInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LockSnapshotRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LockSnapshotInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CoolOffPeriod != nil {
+		s.WriteInt32(schemas.LockSnapshotRequest_CoolOffPeriod, *v.CoolOffPeriod)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.LockSnapshotRequest_DryRun, *v.DryRun)
+	}
+	if v.ExpirationDate != nil {
+		s.WriteTime(schemas.LockSnapshotRequest_ExpirationDate, *v.ExpirationDate)
+	}
+	if v.LockDuration != nil {
+		s.WriteInt32(schemas.LockSnapshotRequest_LockDuration, *v.LockDuration)
+	}
+	if v.LockMode != "" {
+		s.WriteString(schemas.LockSnapshotRequest_LockMode, string(v.LockMode))
+	}
+	if v.SnapshotId != nil {
+		s.WriteString(schemas.LockSnapshotRequest_SnapshotId, *v.SnapshotId)
+	}
+}
+
 type LockSnapshotOutput struct {
 
 	// The compliance mode cooling-off period, in hours.
@@ -172,77 +198,94 @@ type LockSnapshotOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *LockSnapshotOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LockSnapshotResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LockSnapshotOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CoolOffPeriod != nil {
+		s.WriteInt32(schemas.LockSnapshotResult_CoolOffPeriod, *v.CoolOffPeriod)
+	}
+	if v.CoolOffPeriodExpiresOn != nil {
+		s.WriteTime(schemas.LockSnapshotResult_CoolOffPeriodExpiresOn, *v.CoolOffPeriodExpiresOn)
+	}
+	if v.LockCreatedOn != nil {
+		s.WriteTime(schemas.LockSnapshotResult_LockCreatedOn, *v.LockCreatedOn)
+	}
+	if v.LockDuration != nil {
+		s.WriteInt32(schemas.LockSnapshotResult_LockDuration, *v.LockDuration)
+	}
+	if v.LockDurationStartTime != nil {
+		s.WriteTime(schemas.LockSnapshotResult_LockDurationStartTime, *v.LockDurationStartTime)
+	}
+	if v.LockExpiresOn != nil {
+		s.WriteTime(schemas.LockSnapshotResult_LockExpiresOn, *v.LockExpiresOn)
+	}
+	if v.LockState != "" {
+		s.WriteString(schemas.LockSnapshotResult_LockState, string(v.LockState))
+	}
+	if v.SnapshotId != nil {
+		s.WriteString(schemas.LockSnapshotResult_SnapshotId, *v.SnapshotId)
+	}
+}
+func (v *LockSnapshotOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LockSnapshotResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LockSnapshotResult_CoolOffPeriod:
+			v.CoolOffPeriod = new(int32)
+			return d.ReadInt32(schemas.LockSnapshotResult_CoolOffPeriod, v.CoolOffPeriod)
+		case schemas.LockSnapshotResult_CoolOffPeriodExpiresOn:
+			v.CoolOffPeriodExpiresOn = new(time.Time)
+			return d.ReadTime(schemas.LockSnapshotResult_CoolOffPeriodExpiresOn, v.CoolOffPeriodExpiresOn)
+		case schemas.LockSnapshotResult_LockCreatedOn:
+			v.LockCreatedOn = new(time.Time)
+			return d.ReadTime(schemas.LockSnapshotResult_LockCreatedOn, v.LockCreatedOn)
+		case schemas.LockSnapshotResult_LockDuration:
+			v.LockDuration = new(int32)
+			return d.ReadInt32(schemas.LockSnapshotResult_LockDuration, v.LockDuration)
+		case schemas.LockSnapshotResult_LockDurationStartTime:
+			v.LockDurationStartTime = new(time.Time)
+			return d.ReadTime(schemas.LockSnapshotResult_LockDurationStartTime, v.LockDurationStartTime)
+		case schemas.LockSnapshotResult_LockExpiresOn:
+			v.LockExpiresOn = new(time.Time)
+			return d.ReadTime(schemas.LockSnapshotResult_LockExpiresOn, v.LockExpiresOn)
+		case schemas.LockSnapshotResult_LockState:
+			var ev string
+			if err := d.ReadString(schemas.LockSnapshotResult_LockState, &ev); err != nil {
+				return err
+			}
+			v.LockState = types.LockState(ev)
+			return nil
+		case schemas.LockSnapshotResult_SnapshotId:
+			v.SnapshotId = new(string)
+			return d.ReadString(schemas.LockSnapshotResult_SnapshotId, v.SnapshotId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationLockSnapshotMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.LockSnapshot, schemas.LockSnapshotRequest, schemas.LockSnapshotResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpLockSnapshot{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.LockSnapshot, schemas.LockSnapshotRequest, schemas.LockSnapshotResult), output: &LockSnapshotOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpLockSnapshot{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "LockSnapshot"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpLockSnapshotValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opLockSnapshot(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -257,22 +300,8 @@ func (c *Client) addOperationLockSnapshotMiddlewares(stack *middleware.Stack, op
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opLockSnapshot(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "LockSnapshot",
-	}
 }

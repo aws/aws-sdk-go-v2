@@ -5,8 +5,9 @@ package iotsitewise
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/iotsitewise/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/iotsitewise/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
@@ -36,6 +37,18 @@ type DescribeExecutionInput struct {
 	ExecutionId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DescribeExecutionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeExecutionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeExecutionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExecutionId != nil {
+		s.WriteString(schemas.DescribeExecutionRequest_executionId, *v.ExecutionId)
+	}
 }
 
 type DescribeExecutionOutput struct {
@@ -102,65 +115,106 @@ type DescribeExecutionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeExecutionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeExecutionResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeExecutionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActionType != nil {
+		s.WriteString(schemas.DescribeExecutionResponse_actionType, *v.ActionType)
+	}
+	if v.ExecutionDetails != nil {
+		serializeExecutionDetails(s, schemas.DescribeExecutionResponse_executionDetails, v.ExecutionDetails)
+	}
+	if v.ExecutionEndTime != nil {
+		s.WriteTime(schemas.DescribeExecutionResponse_executionEndTime, *v.ExecutionEndTime)
+	}
+	if v.ExecutionEntityVersion != nil {
+		s.WriteString(schemas.DescribeExecutionResponse_executionEntityVersion, *v.ExecutionEntityVersion)
+	}
+	if v.ExecutionId != nil {
+		s.WriteString(schemas.DescribeExecutionResponse_executionId, *v.ExecutionId)
+	}
+	if v.ExecutionResult != nil {
+		serializeExecutionResult(s, schemas.DescribeExecutionResponse_executionResult, v.ExecutionResult)
+	}
+	if v.ExecutionStartTime != nil {
+		s.WriteTime(schemas.DescribeExecutionResponse_executionStartTime, *v.ExecutionStartTime)
+	}
+	if v.ExecutionStatus != nil {
+		s.WriteStruct(schemas.DescribeExecutionResponse_executionStatus)
+		v.ExecutionStatus.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ResolveTo != nil {
+		s.WriteStruct(schemas.DescribeExecutionResponse_resolveTo)
+		v.ResolveTo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TargetResource != nil {
+		s.WriteStruct(schemas.DescribeExecutionResponse_targetResource)
+		v.TargetResource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TargetResourceVersion != nil {
+		s.WriteString(schemas.DescribeExecutionResponse_targetResourceVersion, *v.TargetResourceVersion)
+	}
+}
+func (v *DescribeExecutionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeExecutionResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeExecutionResponse_actionType:
+			v.ActionType = new(string)
+			return d.ReadString(schemas.DescribeExecutionResponse_actionType, v.ActionType)
+		case schemas.DescribeExecutionResponse_executionDetails:
+			return deserializeExecutionDetails(d, schemas.DescribeExecutionResponse_executionDetails, &v.ExecutionDetails)
+		case schemas.DescribeExecutionResponse_executionEndTime:
+			v.ExecutionEndTime = new(time.Time)
+			return d.ReadTime(schemas.DescribeExecutionResponse_executionEndTime, v.ExecutionEndTime)
+		case schemas.DescribeExecutionResponse_executionEntityVersion:
+			v.ExecutionEntityVersion = new(string)
+			return d.ReadString(schemas.DescribeExecutionResponse_executionEntityVersion, v.ExecutionEntityVersion)
+		case schemas.DescribeExecutionResponse_executionId:
+			v.ExecutionId = new(string)
+			return d.ReadString(schemas.DescribeExecutionResponse_executionId, v.ExecutionId)
+		case schemas.DescribeExecutionResponse_executionResult:
+			return deserializeExecutionResult(d, schemas.DescribeExecutionResponse_executionResult, &v.ExecutionResult)
+		case schemas.DescribeExecutionResponse_executionStartTime:
+			v.ExecutionStartTime = new(time.Time)
+			return d.ReadTime(schemas.DescribeExecutionResponse_executionStartTime, v.ExecutionStartTime)
+		case schemas.DescribeExecutionResponse_executionStatus:
+			v.ExecutionStatus = &types.ExecutionStatus{}
+			return v.ExecutionStatus.Deserialize(d)
+		case schemas.DescribeExecutionResponse_resolveTo:
+			v.ResolveTo = &types.ResolveTo{}
+			return v.ResolveTo.Deserialize(d)
+		case schemas.DescribeExecutionResponse_targetResource:
+			v.TargetResource = &types.TargetResource{}
+			return v.TargetResource.Deserialize(d)
+		case schemas.DescribeExecutionResponse_targetResourceVersion:
+			v.TargetResourceVersion = new(string)
+			return d.ReadString(schemas.DescribeExecutionResponse_targetResourceVersion, v.TargetResourceVersion)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeExecutionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeExecution, schemas.DescribeExecutionRequest, schemas.DescribeExecutionResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpDescribeExecution{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeExecution, schemas.DescribeExecutionRequest, schemas.DescribeExecutionResponse), output: &DescribeExecutionOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpDescribeExecution{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeExecution"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -170,12 +224,6 @@ func (c *Client) addOperationDescribeExecutionMiddlewares(stack *middleware.Stac
 		return err
 	}
 	if err = addOpDescribeExecutionValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeExecution(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -188,12 +236,6 @@ func (c *Client) addOperationDescribeExecutionMiddlewares(stack *middleware.Stac
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -227,12 +269,4 @@ func (m *endpointPrefix_opDescribeExecutionMiddleware) HandleFinalize(ctx contex
 }
 func addEndpointPrefix_opDescribeExecutionMiddleware(stack *middleware.Stack) error {
 	return stack.Finalize.Insert(&endpointPrefix_opDescribeExecutionMiddleware{}, "ResolveEndpointV2", middleware.After)
-}
-
-func newServiceMetadataMiddleware_opDescribeExecution(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeExecution",
-	}
 }

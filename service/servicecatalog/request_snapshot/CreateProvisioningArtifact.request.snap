@@ -1,0 +1,7 @@
+POST /service/AWS242ServiceCatalogService/operation/CreateProvisioningArtifact
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nAcceptLanguager__AcceptLanguage__pIdempotencyTokent__IdempotencyToken__jParameters¿kDescriptiono__Description__xDisableTemplateValidationõdInfo¿dkey0i__Value__ÿdNameh__Name__dTypexCLOUD_FORMATION_TEMPLATEÿiProductIdm__ProductId__ÿ

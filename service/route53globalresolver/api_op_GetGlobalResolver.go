@@ -4,11 +4,10 @@ package route53globalresolver
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/route53globalresolver/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53globalresolver/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -42,6 +41,18 @@ type GetGlobalResolverInput struct {
 	GlobalResolverId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetGlobalResolverInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetGlobalResolverInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetGlobalResolverInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GlobalResolverId != nil {
+		s.WriteString(schemas.GetGlobalResolverInput_globalResolverId, *v.GlobalResolverId)
+	}
 }
 
 type GetGlobalResolverOutput struct {
@@ -112,83 +123,161 @@ type GetGlobalResolverOutput struct {
 	// resolution logs will be propagated.
 	ObservabilityRegion *string
 
+	// The public IP connectivity configured for the Route 53 Global Resolver. Public
+	// IP addresses let DNS clients send queries to the resolver over the internet.
+	// Valid values are the following:
+	//
+	//   - ENABLED_RESERVED - Public IP connectivity is enabled, and the global anycast
+	//   public IP addresses are reserved for the Route 53 Global Resolver.
+	//
+	//   - DISABLED_RESERVED - Public IP connectivity is disabled, and the global
+	//   anycast public IP addresses remain reserved for the Route 53 Global Resolver.
+	//
+	//   - DISABLED_RELEASED - Public IP connectivity is disabled, and the global
+	//   anycast public IP addresses are released.
+	PublicIpStatus types.PublicIpStatus
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
 	noSmithyDocumentSerde
 }
 
+func (v *GetGlobalResolverOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetGlobalResolverOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetGlobalResolverOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.GetGlobalResolverOutput_arn, *v.Arn)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.GetGlobalResolverOutput_clientToken, *v.ClientToken)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GetGlobalResolverOutput_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.GetGlobalResolverOutput_description, *v.Description)
+	}
+	if v.DnsName != nil {
+		s.WriteString(schemas.GetGlobalResolverOutput_dnsName, *v.DnsName)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.GetGlobalResolverOutput_id, *v.Id)
+	}
+	if v.IpAddressType != "" {
+		s.WriteString(schemas.GetGlobalResolverOutput_ipAddressType, string(v.IpAddressType))
+	}
+	if v.Ipv4Addresses != nil {
+		serializeIPv4Addresses(s, schemas.GetGlobalResolverOutput_ipv4Addresses, v.Ipv4Addresses)
+	}
+	if v.Ipv6Addresses != nil {
+		serializeIPv6Addresses(s, schemas.GetGlobalResolverOutput_ipv6Addresses, v.Ipv6Addresses)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GetGlobalResolverOutput_name, *v.Name)
+	}
+	if v.ObservabilityRegion != nil {
+		s.WriteString(schemas.GetGlobalResolverOutput_observabilityRegion, *v.ObservabilityRegion)
+	}
+	if v.PublicIpStatus != "" {
+		s.WriteString(schemas.GetGlobalResolverOutput_publicIpStatus, string(v.PublicIpStatus))
+	}
+	if v.Regions != nil {
+		serializeRegions(s, schemas.GetGlobalResolverOutput_regions, v.Regions)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GetGlobalResolverOutput_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.GetGlobalResolverOutput_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *GetGlobalResolverOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetGlobalResolverOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetGlobalResolverOutput_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.GetGlobalResolverOutput_arn, v.Arn)
+		case schemas.GetGlobalResolverOutput_clientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.GetGlobalResolverOutput_clientToken, v.ClientToken)
+		case schemas.GetGlobalResolverOutput_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetGlobalResolverOutput_createdAt, v.CreatedAt)
+		case schemas.GetGlobalResolverOutput_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.GetGlobalResolverOutput_description, v.Description)
+		case schemas.GetGlobalResolverOutput_dnsName:
+			v.DnsName = new(string)
+			return d.ReadString(schemas.GetGlobalResolverOutput_dnsName, v.DnsName)
+		case schemas.GetGlobalResolverOutput_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.GetGlobalResolverOutput_id, v.Id)
+		case schemas.GetGlobalResolverOutput_ipAddressType:
+			var ev string
+			if err := d.ReadString(schemas.GetGlobalResolverOutput_ipAddressType, &ev); err != nil {
+				return err
+			}
+			v.IpAddressType = types.GlobalResolverIpAddressType(ev)
+			return nil
+		case schemas.GetGlobalResolverOutput_ipv4Addresses:
+			return deserializeIPv4Addresses(d, schemas.GetGlobalResolverOutput_ipv4Addresses, &v.Ipv4Addresses)
+		case schemas.GetGlobalResolverOutput_ipv6Addresses:
+			return deserializeIPv6Addresses(d, schemas.GetGlobalResolverOutput_ipv6Addresses, &v.Ipv6Addresses)
+		case schemas.GetGlobalResolverOutput_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GetGlobalResolverOutput_name, v.Name)
+		case schemas.GetGlobalResolverOutput_observabilityRegion:
+			v.ObservabilityRegion = new(string)
+			return d.ReadString(schemas.GetGlobalResolverOutput_observabilityRegion, v.ObservabilityRegion)
+		case schemas.GetGlobalResolverOutput_publicIpStatus:
+			var ev string
+			if err := d.ReadString(schemas.GetGlobalResolverOutput_publicIpStatus, &ev); err != nil {
+				return err
+			}
+			v.PublicIpStatus = types.PublicIpStatus(ev)
+			return nil
+		case schemas.GetGlobalResolverOutput_regions:
+			return deserializeRegions(d, schemas.GetGlobalResolverOutput_regions, &v.Regions)
+		case schemas.GetGlobalResolverOutput_status:
+			var ev string
+			if err := d.ReadString(schemas.GetGlobalResolverOutput_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.CRResourceStatus(ev)
+			return nil
+		case schemas.GetGlobalResolverOutput_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetGlobalResolverOutput_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetGlobalResolverMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetGlobalResolver, schemas.GetGlobalResolverInput, schemas.GetGlobalResolverOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetGlobalResolver{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetGlobalResolver, schemas.GetGlobalResolverInput, schemas.GetGlobalResolverOutput), output: &GetGlobalResolverOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetGlobalResolver{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetGlobalResolver"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetGlobalResolverValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetGlobalResolver(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -203,22 +292,8 @@ func (c *Client) addOperationGetGlobalResolverMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetGlobalResolver(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetGlobalResolver",
-	}
 }

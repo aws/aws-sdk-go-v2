@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<LockSnapshotResponse><coolOffPeriod>1</coolOffPeriod><coolOffPeriodExpiresOn>2000-01-01T00:00:00Z</coolOffPeriodExpiresOn><lockCreatedOn>2000-01-01T00:00:00Z</lockCreatedOn><lockDuration>1</lockDuration><lockDurationStartTime>2000-01-01T00:00:00Z</lockDurationStartTime><lockExpiresOn>2000-01-01T00:00:00Z</lockExpiresOn><lockState>compliance</lockState><snapshotId>__SnapshotId__</snapshotId></LockSnapshotResponse>

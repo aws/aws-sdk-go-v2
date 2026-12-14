@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies the managed resource visibility configuration for the account. Use
@@ -47,6 +46,21 @@ type ModifyManagedResourceVisibilityInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyManagedResourceVisibilityInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyManagedResourceVisibilityRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyManagedResourceVisibilityInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DefaultVisibility != "" {
+		s.WriteString(schemas.ModifyManagedResourceVisibilityRequest_DefaultVisibility, string(v.DefaultVisibility))
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyManagedResourceVisibilityRequest_DryRun, *v.DryRun)
+	}
+}
+
 type ModifyManagedResourceVisibilityOutput struct {
 
 	// The updated managed resource visibility settings for the account.
@@ -58,77 +72,50 @@ type ModifyManagedResourceVisibilityOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyManagedResourceVisibilityOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyManagedResourceVisibilityResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyManagedResourceVisibilityOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Visibility != nil {
+		s.WriteStruct(schemas.ModifyManagedResourceVisibilityResult_Visibility)
+		v.Visibility.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ModifyManagedResourceVisibilityOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyManagedResourceVisibilityResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyManagedResourceVisibilityResult_Visibility:
+			v.Visibility = &types.ManagedResourceVisibilitySettings{}
+			return v.Visibility.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyManagedResourceVisibilityMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyManagedResourceVisibility, schemas.ModifyManagedResourceVisibilityRequest, schemas.ModifyManagedResourceVisibilityResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyManagedResourceVisibility{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyManagedResourceVisibility, schemas.ModifyManagedResourceVisibilityRequest, schemas.ModifyManagedResourceVisibilityResult), output: &ModifyManagedResourceVisibilityOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyManagedResourceVisibility{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyManagedResourceVisibility"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyManagedResourceVisibilityValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyManagedResourceVisibility(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -143,22 +130,8 @@ func (c *Client) addOperationModifyManagedResourceVisibilityMiddlewares(stack *m
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyManagedResourceVisibility(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyManagedResourceVisibility",
-	}
 }

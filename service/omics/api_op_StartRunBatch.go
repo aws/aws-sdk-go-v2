@@ -5,8 +5,9 @@ package omics
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/omics/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/omics/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
@@ -57,11 +58,38 @@ type StartRunBatchInput struct {
 	// An optional user-friendly name for the run batch.
 	BatchName *string
 
-	// AWS tags to associate with the batch resource. These tags are not inherited by
-	// individual runs. To tag individual runs, use defaultRunSetting.runTags .
+	// Amazon Web Services tags to associate with the batch resource. These tags are
+	// not inherited by individual runs. To tag individual runs, use
+	// defaultRunSetting.runTags .
 	Tags map[string]string
 
 	noSmithyDocumentSerde
+}
+
+func (v *StartRunBatchInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartRunBatchRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartRunBatchInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BatchName != nil {
+		s.WriteString(schemas.StartRunBatchRequest_batchName, *v.BatchName)
+	}
+	if v.BatchRunSettings != nil {
+		serializeBatchRunSettings(s, schemas.StartRunBatchRequest_batchRunSettings, v.BatchRunSettings)
+	}
+	if v.DefaultRunSetting != nil {
+		s.WriteStruct(schemas.StartRunBatchRequest_defaultRunSetting)
+		v.DefaultRunSetting.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RequestId != nil {
+		s.WriteString(schemas.StartRunBatchRequest_requestId, *v.RequestId)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.StartRunBatchRequest_tags, v.Tags)
+	}
 }
 
 type StartRunBatchOutput struct {
@@ -76,7 +104,7 @@ type StartRunBatchOutput struct {
 	// initialized.
 	Status types.BatchStatus
 
-	// AWS tags associated with the run batch.
+	// Amazon Web Services tags associated with the run batch.
 	Tags map[string]string
 
 	// The universally unique identifier (UUID) for the run batch.
@@ -88,65 +116,69 @@ type StartRunBatchOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartRunBatchOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartRunBatchResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartRunBatchOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.StartRunBatchResponse_arn, *v.Arn)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.StartRunBatchResponse_id, *v.Id)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.StartRunBatchResponse_status, string(v.Status))
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.StartRunBatchResponse_tags, v.Tags)
+	}
+	if v.Uuid != nil {
+		s.WriteString(schemas.StartRunBatchResponse_uuid, *v.Uuid)
+	}
+}
+func (v *StartRunBatchOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StartRunBatchResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StartRunBatchResponse_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.StartRunBatchResponse_arn, v.Arn)
+		case schemas.StartRunBatchResponse_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.StartRunBatchResponse_id, v.Id)
+		case schemas.StartRunBatchResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.StartRunBatchResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.BatchStatus(ev)
+			return nil
+		case schemas.StartRunBatchResponse_tags:
+			return deserializeTagMap(d, schemas.StartRunBatchResponse_tags, &v.Tags)
+		case schemas.StartRunBatchResponse_uuid:
+			v.Uuid = new(string)
+			return d.ReadString(schemas.StartRunBatchResponse_uuid, v.Uuid)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationStartRunBatchMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartRunBatch, schemas.StartRunBatchRequest, schemas.StartRunBatchResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpStartRunBatch{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartRunBatch, schemas.StartRunBatchRequest, schemas.StartRunBatchResponse), output: &StartRunBatchOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpStartRunBatch{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "StartRunBatch"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -161,12 +193,6 @@ func (c *Client) addOperationStartRunBatchMiddlewares(stack *middleware.Stack, o
 	if err = addOpStartRunBatchValidationMiddleware(stack); err != nil {
 		return err
 	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opStartRunBatch(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
-		return err
-	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
 		return err
 	}
@@ -177,12 +203,6 @@ func (c *Client) addOperationStartRunBatchMiddlewares(stack *middleware.Stack, o
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -249,12 +269,4 @@ func (m *idempotencyToken_initializeOpStartRunBatch) HandleInitialize(ctx contex
 }
 func addIdempotencyToken_opStartRunBatchMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpStartRunBatch{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opStartRunBatch(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "StartRunBatch",
-	}
 }

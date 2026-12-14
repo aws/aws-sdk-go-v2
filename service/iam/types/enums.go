@@ -62,6 +62,27 @@ func (AssignmentStatusType) Values() []AssignmentStatusType {
 	}
 }
 
+type AttachmentType string
+
+// Enum values for AttachmentType
+const (
+	AttachmentTypeUser  AttachmentType = "user"
+	AttachmentTypeGroup AttachmentType = "group"
+	AttachmentTypeRole  AttachmentType = "role"
+)
+
+// Values returns all known values for AttachmentType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AttachmentType) Values() []AttachmentType {
+	return []AttachmentType{
+		"user",
+		"group",
+		"role",
+	}
+}
+
 type ContextKeyTypeEnum string
 
 // Enum values for ContextKeyTypeEnum
@@ -174,6 +195,7 @@ type FeatureType string
 const (
 	FeatureTypeRootCredentialsManagement FeatureType = "RootCredentialsManagement"
 	FeatureTypeRootSessions              FeatureType = "RootSessions"
+	FeatureTypeOrganizationIamResources  FeatureType = "OrganizationIamResources"
 )
 
 // Values returns all known values for FeatureType. Note that this can be expanded
@@ -184,6 +206,7 @@ func (FeatureType) Values() []FeatureType {
 	return []FeatureType{
 		"RootCredentialsManagement",
 		"RootSessions",
+		"OrganizationIamResources",
 	}
 }
 
@@ -224,6 +247,50 @@ func (JobStatusType) Values() []JobStatusType {
 		"IN_PROGRESS",
 		"COMPLETED",
 		"FAILED",
+	}
+}
+
+type ManagedByTypeType string
+
+// Enum values for ManagedByTypeType
+const (
+	ManagedByTypeTypeService ManagedByTypeType = "Service"
+)
+
+// Values returns all known values for ManagedByTypeType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ManagedByTypeType) Values() []ManagedByTypeType {
+	return []ManagedByTypeType{
+		"Service",
+	}
+}
+
+type ParameterTypeType string
+
+// Enum values for ParameterTypeType
+const (
+	ParameterTypeTypeString     ParameterTypeType = "String"
+	ParameterTypeTypeStringList ParameterTypeType = "StringList"
+	ParameterTypeTypeNumber     ParameterTypeType = "Number"
+	ParameterTypeTypeNumberList ParameterTypeType = "NumberList"
+	ParameterTypeTypeArn        ParameterTypeType = "Arn"
+	ParameterTypeTypeArnList    ParameterTypeType = "ArnList"
+)
+
+// Values returns all known values for ParameterTypeType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ParameterTypeType) Values() []ParameterTypeType {
+	return []ParameterTypeType{
+		"String",
+		"StringList",
+		"Number",
+		"NumberList",
+		"Arn",
+		"ArnList",
 	}
 }
 
@@ -306,6 +373,33 @@ func (PolicyEvaluationDecisionType) Values() []PolicyEvaluationDecisionType {
 		"allowed",
 		"explicitDeny",
 		"implicitDeny",
+	}
+}
+
+type PolicyIdentifierPolicyType string
+
+// Enum values for PolicyIdentifierPolicyType
+const (
+	PolicyIdentifierPolicyTypeInline             PolicyIdentifierPolicyType = "inline"
+	PolicyIdentifierPolicyTypeAwsManaged         PolicyIdentifierPolicyType = "aws-managed"
+	PolicyIdentifierPolicyTypeUserManaged        PolicyIdentifierPolicyType = "user-managed"
+	PolicyIdentifierPolicyTypePermissionBoundary PolicyIdentifierPolicyType = "permission-boundary"
+	PolicyIdentifierPolicyTypeScp                PolicyIdentifierPolicyType = "scp"
+	PolicyIdentifierPolicyTypeRcp                PolicyIdentifierPolicyType = "rcp"
+)
+
+// Values returns all known values for PolicyIdentifierPolicyType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PolicyIdentifierPolicyType) Values() []PolicyIdentifierPolicyType {
+	return []PolicyIdentifierPolicyType{
+		"inline",
+		"aws-managed",
+		"user-managed",
+		"permission-boundary",
+		"scp",
+		"rcp",
 	}
 }
 
@@ -651,5 +745,145 @@ func (SummaryStateType) Values() []SummaryStateType {
 		"NOT_AVAILABLE",
 		"NOT_SUPPORTED",
 		"FAILED",
+	}
+}
+
+type WorkloadIdentityOutboundSignerDeletionStatusType string
+
+// Enum values for WorkloadIdentityOutboundSignerDeletionStatusType
+const (
+	WorkloadIdentityOutboundSignerDeletionStatusTypeSucceeded WorkloadIdentityOutboundSignerDeletionStatusType = "SUCCEEDED"
+)
+
+// Values returns all known values for
+// WorkloadIdentityOutboundSignerDeletionStatusType. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (WorkloadIdentityOutboundSignerDeletionStatusType) Values() []WorkloadIdentityOutboundSignerDeletionStatusType {
+	return []WorkloadIdentityOutboundSignerDeletionStatusType{
+		"SUCCEEDED",
+	}
+}
+
+type WorkloadIdentityOutboundSignerStatusType string
+
+// Enum values for WorkloadIdentityOutboundSignerStatusType
+const (
+	WorkloadIdentityOutboundSignerStatusTypeInTransition WorkloadIdentityOutboundSignerStatusType = "IN_TRANSITION"
+	WorkloadIdentityOutboundSignerStatusTypeActive       WorkloadIdentityOutboundSignerStatusType = "ACTIVE"
+	WorkloadIdentityOutboundSignerStatusTypeValidating   WorkloadIdentityOutboundSignerStatusType = "VALIDATING"
+	WorkloadIdentityOutboundSignerStatusTypeInactive     WorkloadIdentityOutboundSignerStatusType = "INACTIVE"
+)
+
+// Values returns all known values for WorkloadIdentityOutboundSignerStatusType.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (WorkloadIdentityOutboundSignerStatusType) Values() []WorkloadIdentityOutboundSignerStatusType {
+	return []WorkloadIdentityOutboundSignerStatusType{
+		"IN_TRANSITION",
+		"ACTIVE",
+		"VALIDATING",
+		"INACTIVE",
+	}
+}
+
+type WorkloadIdentityOutboundSignerTypeType string
+
+// Enum values for WorkloadIdentityOutboundSignerTypeType
+const (
+	WorkloadIdentityOutboundSignerTypeTypeX509 WorkloadIdentityOutboundSignerTypeType = "X509"
+	WorkloadIdentityOutboundSignerTypeTypeJwt  WorkloadIdentityOutboundSignerTypeType = "JWT"
+)
+
+// Values returns all known values for WorkloadIdentityOutboundSignerTypeType.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (WorkloadIdentityOutboundSignerTypeType) Values() []WorkloadIdentityOutboundSignerTypeType {
+	return []WorkloadIdentityOutboundSignerTypeType{
+		"X509",
+		"JWT",
+	}
+}
+
+type WorkloadIdentityProviderSchemeType string
+
+// Enum values for WorkloadIdentityProviderSchemeType
+const (
+	WorkloadIdentityProviderSchemeTypeNone   WorkloadIdentityProviderSchemeType = "NONE"
+	WorkloadIdentityProviderSchemeTypeSpiffe WorkloadIdentityProviderSchemeType = "SPIFFE"
+)
+
+// Values returns all known values for WorkloadIdentityProviderSchemeType. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (WorkloadIdentityProviderSchemeType) Values() []WorkloadIdentityProviderSchemeType {
+	return []WorkloadIdentityProviderSchemeType{
+		"NONE",
+		"SPIFFE",
+	}
+}
+
+type WorkloadIdentityProviderScopeType string
+
+// Enum values for WorkloadIdentityProviderScopeType
+const (
+	WorkloadIdentityProviderScopeTypeAccount      WorkloadIdentityProviderScopeType = "ACCOUNT"
+	WorkloadIdentityProviderScopeTypeOrganization WorkloadIdentityProviderScopeType = "ORGANIZATION"
+)
+
+// Values returns all known values for WorkloadIdentityProviderScopeType. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (WorkloadIdentityProviderScopeType) Values() []WorkloadIdentityProviderScopeType {
+	return []WorkloadIdentityProviderScopeType{
+		"ACCOUNT",
+		"ORGANIZATION",
+	}
+}
+
+type WorkloadIdentityResourceScopeType string
+
+// Enum values for WorkloadIdentityResourceScopeType
+const (
+	WorkloadIdentityResourceScopeTypeAccount      WorkloadIdentityResourceScopeType = "ACCOUNT"
+	WorkloadIdentityResourceScopeTypeOrganization WorkloadIdentityResourceScopeType = "ORGANIZATION"
+)
+
+// Values returns all known values for WorkloadIdentityResourceScopeType. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (WorkloadIdentityResourceScopeType) Values() []WorkloadIdentityResourceScopeType {
+	return []WorkloadIdentityResourceScopeType{
+		"ACCOUNT",
+		"ORGANIZATION",
+	}
+}
+
+type WorkloadIdentityTemplateDeletionStatusType string
+
+// Enum values for WorkloadIdentityTemplateDeletionStatusType
+const (
+	WorkloadIdentityTemplateDeletionStatusTypeSucceeded WorkloadIdentityTemplateDeletionStatusType = "SUCCEEDED"
+)
+
+// Values returns all known values for WorkloadIdentityTemplateDeletionStatusType.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (WorkloadIdentityTemplateDeletionStatusType) Values() []WorkloadIdentityTemplateDeletionStatusType {
+	return []WorkloadIdentityTemplateDeletionStatusType{
+		"SUCCEEDED",
 	}
 }

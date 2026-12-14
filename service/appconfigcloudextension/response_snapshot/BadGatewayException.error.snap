@@ -1,0 +1,5 @@
+502
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: AppConfig.GetConfiguration
+
+{"__type":"BadGatewayException","extension":"__Extension__","message":"__Message__","reason":"PROFILE_NOT_FOUND","version":"__Version__"}

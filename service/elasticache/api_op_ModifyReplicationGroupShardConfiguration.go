@@ -4,11 +4,10 @@ package elasticache
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elasticache/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elasticache/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies a replication group's shards (node groups) by allowing you to add
@@ -80,6 +79,33 @@ type ModifyReplicationGroupShardConfigurationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyReplicationGroupShardConfigurationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyReplicationGroupShardConfigurationMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyReplicationGroupShardConfigurationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplyImmediately != nil {
+		s.WriteBool(schemas.ModifyReplicationGroupShardConfigurationMessage_ApplyImmediately, *v.ApplyImmediately)
+	}
+	if v.NodeGroupCount != nil {
+		s.WriteInt32(schemas.ModifyReplicationGroupShardConfigurationMessage_NodeGroupCount, *v.NodeGroupCount)
+	}
+	if v.NodeGroupsToRemove != nil {
+		serializeNodeGroupsToRemoveList(s, schemas.ModifyReplicationGroupShardConfigurationMessage_NodeGroupsToRemove, v.NodeGroupsToRemove)
+	}
+	if v.NodeGroupsToRetain != nil {
+		serializeNodeGroupsToRetainList(s, schemas.ModifyReplicationGroupShardConfigurationMessage_NodeGroupsToRetain, v.NodeGroupsToRetain)
+	}
+	if v.ReplicationGroupId != nil {
+		s.WriteString(schemas.ModifyReplicationGroupShardConfigurationMessage_ReplicationGroupId, *v.ReplicationGroupId)
+	}
+	if v.ReshardingConfiguration != nil {
+		serializeReshardingConfigurationList(s, schemas.ModifyReplicationGroupShardConfigurationMessage_ReshardingConfiguration, v.ReshardingConfiguration)
+	}
+}
+
 type ModifyReplicationGroupShardConfigurationOutput struct {
 
 	// Contains all of the attributes of a specific Valkey or Redis OSS replication
@@ -92,77 +118,50 @@ type ModifyReplicationGroupShardConfigurationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyReplicationGroupShardConfigurationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyReplicationGroupShardConfigurationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyReplicationGroupShardConfigurationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReplicationGroup != nil {
+		s.WriteStruct(schemas.ModifyReplicationGroupShardConfigurationResult_ReplicationGroup)
+		v.ReplicationGroup.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ModifyReplicationGroupShardConfigurationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyReplicationGroupShardConfigurationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyReplicationGroupShardConfigurationResult_ReplicationGroup:
+			v.ReplicationGroup = &types.ReplicationGroup{}
+			return v.ReplicationGroup.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyReplicationGroupShardConfigurationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyReplicationGroupShardConfiguration, schemas.ModifyReplicationGroupShardConfigurationMessage, schemas.ModifyReplicationGroupShardConfigurationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpModifyReplicationGroupShardConfiguration{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyReplicationGroupShardConfiguration, schemas.ModifyReplicationGroupShardConfigurationMessage, schemas.ModifyReplicationGroupShardConfigurationResult), output: &ModifyReplicationGroupShardConfigurationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpModifyReplicationGroupShardConfiguration{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyReplicationGroupShardConfiguration"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyReplicationGroupShardConfigurationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyReplicationGroupShardConfiguration(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -177,22 +176,8 @@ func (c *Client) addOperationModifyReplicationGroupShardConfigurationMiddlewares
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyReplicationGroupShardConfiguration(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyReplicationGroupShardConfiguration",
-	}
 }

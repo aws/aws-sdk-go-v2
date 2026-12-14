@@ -5,10 +5,10 @@ package elasticache
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elasticache/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elasticache/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns information about serverless cache snapshots. By default, this API
@@ -62,6 +62,30 @@ type DescribeServerlessCacheSnapshotsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeServerlessCacheSnapshotsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeServerlessCacheSnapshotsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeServerlessCacheSnapshotsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeServerlessCacheSnapshotsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeServerlessCacheSnapshotsRequest_NextToken, *v.NextToken)
+	}
+	if v.ServerlessCacheName != nil {
+		s.WriteString(schemas.DescribeServerlessCacheSnapshotsRequest_ServerlessCacheName, *v.ServerlessCacheName)
+	}
+	if v.ServerlessCacheSnapshotName != nil {
+		s.WriteString(schemas.DescribeServerlessCacheSnapshotsRequest_ServerlessCacheSnapshotName, *v.ServerlessCacheSnapshotName)
+	}
+	if v.SnapshotType != nil {
+		s.WriteString(schemas.DescribeServerlessCacheSnapshotsRequest_SnapshotType, *v.SnapshotType)
+	}
+}
+
 type DescribeServerlessCacheSnapshotsOutput struct {
 
 	// An optional marker returned from a prior request to support pagination of
@@ -80,74 +104,50 @@ type DescribeServerlessCacheSnapshotsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeServerlessCacheSnapshotsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeServerlessCacheSnapshotsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeServerlessCacheSnapshotsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeServerlessCacheSnapshotsResponse_NextToken, *v.NextToken)
+	}
+	if v.ServerlessCacheSnapshots != nil {
+		serializeServerlessCacheSnapshotList(s, schemas.DescribeServerlessCacheSnapshotsResponse_ServerlessCacheSnapshots, v.ServerlessCacheSnapshots)
+	}
+}
+func (v *DescribeServerlessCacheSnapshotsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeServerlessCacheSnapshotsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeServerlessCacheSnapshotsResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeServerlessCacheSnapshotsResponse_NextToken, v.NextToken)
+		case schemas.DescribeServerlessCacheSnapshotsResponse_ServerlessCacheSnapshots:
+			return deserializeServerlessCacheSnapshotList(d, schemas.DescribeServerlessCacheSnapshotsResponse_ServerlessCacheSnapshots, &v.ServerlessCacheSnapshots)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeServerlessCacheSnapshotsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeServerlessCacheSnapshots, schemas.DescribeServerlessCacheSnapshotsRequest, schemas.DescribeServerlessCacheSnapshotsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeServerlessCacheSnapshots{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeServerlessCacheSnapshots, schemas.DescribeServerlessCacheSnapshotsRequest, schemas.DescribeServerlessCacheSnapshotsResponse), output: &DescribeServerlessCacheSnapshotsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeServerlessCacheSnapshots{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeServerlessCacheSnapshots"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeServerlessCacheSnapshots(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -160,12 +160,6 @@ func (c *Client) addOperationDescribeServerlessCacheSnapshotsMiddlewares(stack *
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -273,11 +267,3 @@ type DescribeServerlessCacheSnapshotsAPIClient interface {
 }
 
 var _ DescribeServerlessCacheSnapshotsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeServerlessCacheSnapshots(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeServerlessCacheSnapshots",
-	}
-}

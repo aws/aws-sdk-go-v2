@@ -4,10 +4,9 @@ package databrew
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/databrew/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -35,6 +34,18 @@ type DescribeScheduleInput struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DescribeScheduleInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeScheduleRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeScheduleInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.DescribeScheduleRequest_Name, *v.Name)
+	}
 }
 
 type DescribeScheduleOutput struct {
@@ -77,77 +88,94 @@ type DescribeScheduleOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeScheduleOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeScheduleResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeScheduleOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.DescribeScheduleResponse_CreateDate, *v.CreateDate)
+	}
+	if v.CreatedBy != nil {
+		s.WriteString(schemas.DescribeScheduleResponse_CreatedBy, *v.CreatedBy)
+	}
+	if v.CronExpression != nil {
+		s.WriteString(schemas.DescribeScheduleResponse_CronExpression, *v.CronExpression)
+	}
+	if v.JobNames != nil {
+		serializeJobNameList(s, schemas.DescribeScheduleResponse_JobNames, v.JobNames)
+	}
+	if v.LastModifiedBy != nil {
+		s.WriteString(schemas.DescribeScheduleResponse_LastModifiedBy, *v.LastModifiedBy)
+	}
+	if v.LastModifiedDate != nil {
+		s.WriteTime(schemas.DescribeScheduleResponse_LastModifiedDate, *v.LastModifiedDate)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.DescribeScheduleResponse_Name, *v.Name)
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.DescribeScheduleResponse_ResourceArn, *v.ResourceArn)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.DescribeScheduleResponse_Tags, v.Tags)
+	}
+}
+func (v *DescribeScheduleOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeScheduleResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeScheduleResponse_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.DescribeScheduleResponse_CreateDate, v.CreateDate)
+		case schemas.DescribeScheduleResponse_CreatedBy:
+			v.CreatedBy = new(string)
+			return d.ReadString(schemas.DescribeScheduleResponse_CreatedBy, v.CreatedBy)
+		case schemas.DescribeScheduleResponse_CronExpression:
+			v.CronExpression = new(string)
+			return d.ReadString(schemas.DescribeScheduleResponse_CronExpression, v.CronExpression)
+		case schemas.DescribeScheduleResponse_JobNames:
+			return deserializeJobNameList(d, schemas.DescribeScheduleResponse_JobNames, &v.JobNames)
+		case schemas.DescribeScheduleResponse_LastModifiedBy:
+			v.LastModifiedBy = new(string)
+			return d.ReadString(schemas.DescribeScheduleResponse_LastModifiedBy, v.LastModifiedBy)
+		case schemas.DescribeScheduleResponse_LastModifiedDate:
+			v.LastModifiedDate = new(time.Time)
+			return d.ReadTime(schemas.DescribeScheduleResponse_LastModifiedDate, v.LastModifiedDate)
+		case schemas.DescribeScheduleResponse_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.DescribeScheduleResponse_Name, v.Name)
+		case schemas.DescribeScheduleResponse_ResourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.DescribeScheduleResponse_ResourceArn, v.ResourceArn)
+		case schemas.DescribeScheduleResponse_Tags:
+			return deserializeTagMap(d, schemas.DescribeScheduleResponse_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeScheduleMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeSchedule, schemas.DescribeScheduleRequest, schemas.DescribeScheduleResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpDescribeSchedule{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeSchedule, schemas.DescribeScheduleRequest, schemas.DescribeScheduleResponse), output: &DescribeScheduleOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpDescribeSchedule{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeSchedule"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeScheduleValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeSchedule(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -162,22 +190,8 @@ func (c *Client) addOperationDescribeScheduleMiddlewares(stack *middleware.Stack
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDescribeSchedule(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeSchedule",
-	}
 }

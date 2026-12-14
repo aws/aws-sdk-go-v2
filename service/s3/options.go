@@ -8,6 +8,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/aws"
 	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
 	internalauthsmithy "github.com/aws/aws-sdk-go-v2/internal/auth/smithy"
+	internalcreds "github.com/aws/aws-sdk-go-v2/internal/credentials"
 	"github.com/aws/aws-sdk-go-v2/internal/v4a"
 	s3cust "github.com/aws/aws-sdk-go-v2/service/s3/internal/customizations"
 	smithyauth "github.com/aws/smithy-go/auth"
@@ -51,6 +52,11 @@ type Options struct {
 	// The configuration DefaultsMode that the SDK should use when constructing the
 	// clients initial default settings.
 	DefaultsMode aws.DefaultsMode
+
+	// Disables SDK clock skew correction. When set, the SDK will not adjust request
+	// signing timestamps to compensate for clock drift between the client and the
+	// service.
+	DisableClockSkewCorrection bool
 
 	// Disables logging when the client skips output checksum validation due to lack
 	// of algorithm support.
@@ -339,6 +345,10 @@ func ignoreAnonymousAuth(options *Options) {
 	if aws.IsCredentialsProvider(options.Credentials, (*aws.AnonymousCredentials)(nil)) {
 		options.Credentials = nil
 	}
+}
+
+func wrapCredentialsCache(options *Options) {
+	options.Credentials = internalcreds.Wrap(options.Credentials)
 }
 
 func getExpressIdentityResolver(o Options) smithyauth.IdentityResolver {

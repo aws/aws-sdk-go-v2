@@ -4,11 +4,10 @@ package sagemaker
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/sagemaker/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/sagemaker/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -70,19 +69,24 @@ type SearchTrainingPlanOfferingsInput struct {
 	// The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod,
 	// SageMaker Endpoints, Studio apps) to search for in the offerings.
 	//
-	// Training plans are specific to their target resource.
+	// You buy a training plan for one target resource. After you buy it, you can
+	// associate the plan with other target resources by using [UpdateTrainingPlan].
 	//
-	//   - A training plan designed for SageMaker training jobs can only be used to
-	//   schedule and run training jobs.
+	//   - SageMaker training jobs use the capacity to schedule and run training jobs.
 	//
-	//   - A training plan for HyperPod clusters can be used exclusively to provide
-	//   compute resources to a cluster's instance group.
+	//   - HyperPod clusters use the capacity to provide compute resources to a
+	//   cluster's instance group.
 	//
-	//   - A training plan for SageMaker endpoints can be used exclusively to provide
-	//   compute resources to SageMaker endpoints for model deployment.
+	//   - SageMaker endpoints use the capacity to provide compute resources for model
+	//   deployment.
 	//
-	//   - A training plan for Studio apps can be used to launch JupyterLab and Code
-	//   Editor apps on reserved training plan capacity.
+	//   - Studio apps use the capacity to launch JupyterLab and Code Editor apps.
+	//
+	// SageMaker searches for offerings for the first target resource in the list.
+	// Each offering's EligibleResources lists the target resources that you can
+	// associate with a plan bought from that offering.
+	//
+	// [UpdateTrainingPlan]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
 	TargetResources []types.SageMakerResourceName
 
 	// The Amazon Resource Name (ARN); of an existing training plan to search for
@@ -97,6 +101,42 @@ type SearchTrainingPlanOfferingsInput struct {
 	UltraServerType *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *SearchTrainingPlanOfferingsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SearchTrainingPlanOfferingsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SearchTrainingPlanOfferingsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DurationHours != nil {
+		s.WriteInt64(schemas.SearchTrainingPlanOfferingsRequest_DurationHours, *v.DurationHours)
+	}
+	if v.EndTimeBefore != nil {
+		s.WriteTime(schemas.SearchTrainingPlanOfferingsRequest_EndTimeBefore, *v.EndTimeBefore)
+	}
+	if v.InstanceCount != nil {
+		s.WriteInt32(schemas.SearchTrainingPlanOfferingsRequest_InstanceCount, *v.InstanceCount)
+	}
+	if v.InstanceType != "" {
+		s.WriteString(schemas.SearchTrainingPlanOfferingsRequest_InstanceType, string(v.InstanceType))
+	}
+	if v.StartTimeAfter != nil {
+		s.WriteTime(schemas.SearchTrainingPlanOfferingsRequest_StartTimeAfter, *v.StartTimeAfter)
+	}
+	if v.TargetResources != nil {
+		serializeSageMakerResourceNames(s, schemas.SearchTrainingPlanOfferingsRequest_TargetResources, v.TargetResources)
+	}
+	if v.TrainingPlanArn != nil {
+		s.WriteString(schemas.SearchTrainingPlanOfferingsRequest_TrainingPlanArn, *v.TrainingPlanArn)
+	}
+	if v.UltraServerCount != nil {
+		s.WriteInt32(schemas.SearchTrainingPlanOfferingsRequest_UltraServerCount, *v.UltraServerCount)
+	}
+	if v.UltraServerType != nil {
+		s.WriteString(schemas.SearchTrainingPlanOfferingsRequest_UltraServerType, *v.UltraServerType)
+	}
 }
 
 type SearchTrainingPlanOfferingsOutput struct {
@@ -118,74 +158,49 @@ type SearchTrainingPlanOfferingsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SearchTrainingPlanOfferingsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SearchTrainingPlanOfferingsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SearchTrainingPlanOfferingsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TrainingPlanExtensionOfferings != nil {
+		serializeTrainingPlanExtensionOfferings(s, schemas.SearchTrainingPlanOfferingsResponse_TrainingPlanExtensionOfferings, v.TrainingPlanExtensionOfferings)
+	}
+	if v.TrainingPlanOfferings != nil {
+		serializeTrainingPlanOfferings(s, schemas.SearchTrainingPlanOfferingsResponse_TrainingPlanOfferings, v.TrainingPlanOfferings)
+	}
+}
+func (v *SearchTrainingPlanOfferingsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SearchTrainingPlanOfferingsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SearchTrainingPlanOfferingsResponse_TrainingPlanExtensionOfferings:
+			return deserializeTrainingPlanExtensionOfferings(d, schemas.SearchTrainingPlanOfferingsResponse_TrainingPlanExtensionOfferings, &v.TrainingPlanExtensionOfferings)
+		case schemas.SearchTrainingPlanOfferingsResponse_TrainingPlanOfferings:
+			return deserializeTrainingPlanOfferings(d, schemas.SearchTrainingPlanOfferingsResponse_TrainingPlanOfferings, &v.TrainingPlanOfferings)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationSearchTrainingPlanOfferingsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SearchTrainingPlanOfferings, schemas.SearchTrainingPlanOfferingsRequest, schemas.SearchTrainingPlanOfferingsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpSearchTrainingPlanOfferings{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SearchTrainingPlanOfferings, schemas.SearchTrainingPlanOfferingsRequest, schemas.SearchTrainingPlanOfferingsResponse), output: &SearchTrainingPlanOfferingsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpSearchTrainingPlanOfferings{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "SearchTrainingPlanOfferings"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opSearchTrainingPlanOfferings(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -200,22 +215,8 @@ func (c *Client) addOperationSearchTrainingPlanOfferingsMiddlewares(stack *middl
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opSearchTrainingPlanOfferings(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "SearchTrainingPlanOfferings",
-	}
 }

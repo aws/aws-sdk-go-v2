@@ -4,11 +4,10 @@ package controlcatalog
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/controlcatalog/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/controlcatalog/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -58,6 +57,18 @@ type GetControlInput struct {
 	ControlArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetControlInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetControlRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetControlInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ControlArn != nil {
+		s.WriteString(schemas.GetControlRequest_ControlArn, *v.ControlArn)
+	}
 }
 
 type GetControlOutput struct {
@@ -110,17 +121,27 @@ type GetControlOutput struct {
 	// life) as a governance capability in Amazon Web Services.
 	CreateTime *time.Time
 
-	// A list of Amazon Web Services resource types that are governed by this control.
-	// This information helps you understand which controls can govern certain types of
-	// resources, and conversely, which resources are affected when the control is
-	// implemented. The resources are represented as Amazon Web Services CloudFormation
-	// resource types. If GovernedResources cannot be represented by available
-	// CloudFormation resource types, it’s returned as an empty list.
+	// A list of providers whose resources are governed by this control. For example,
+	// a value of AWS indicates that the control governs Amazon Web Services resources.
+	GovernedProviders []string
+
+	// A list of resource types that are governed by this control. This information
+	// helps you understand which controls can govern certain types of resources, and
+	// conversely, which resources are affected when the control is implemented. For
+	// Amazon Web Services controls, the resources are represented as CloudFormation
+	// resource types. For non-Amazon Web Services controls, the resources are
+	// represented in a provider-specific format. If GovernedResources cannot be
+	// represented by available resource types, it’s returned as an empty list.
 	GovernedResources []string
 
 	// Returns information about the control, as an ImplementationDetails object that
 	// shows the underlying implementation type for a control.
 	Implementation *types.ImplementationDetails
+
+	// A summary that indicates whether the control requires parameters, accepts
+	// optional parameters, or does not support parameters. Use this field to determine
+	// whether you need to supply parameter values when you enable the control.
+	ParameterRequirementSummary types.ParameterRequirementSummary
 
 	// Returns an array of ControlParameter objects that specify the parameters a
 	// control supports. An empty list is returned for controls that don’t support
@@ -136,77 +157,132 @@ type GetControlOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetControlOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetControlResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetControlOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Aliases != nil {
+		serializeControlAliases(s, schemas.GetControlResponse_Aliases, v.Aliases)
+	}
+	if v.Arn != nil {
+		s.WriteString(schemas.GetControlResponse_Arn, *v.Arn)
+	}
+	if v.Behavior != "" {
+		s.WriteString(schemas.GetControlResponse_Behavior, string(v.Behavior))
+	}
+	if v.CreateTime != nil {
+		s.WriteTime(schemas.GetControlResponse_CreateTime, *v.CreateTime)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.GetControlResponse_Description, *v.Description)
+	}
+	if v.GovernedProviders != nil {
+		serializeGovernedProviders(s, schemas.GetControlResponse_GovernedProviders, v.GovernedProviders)
+	}
+	if v.GovernedResources != nil {
+		serializeGovernedResources(s, schemas.GetControlResponse_GovernedResources, v.GovernedResources)
+	}
+	if v.Implementation != nil {
+		s.WriteStruct(schemas.GetControlResponse_Implementation)
+		v.Implementation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GetControlResponse_Name, *v.Name)
+	}
+	if v.ParameterRequirementSummary != "" {
+		s.WriteString(schemas.GetControlResponse_ParameterRequirementSummary, string(v.ParameterRequirementSummary))
+	}
+	if v.Parameters != nil {
+		serializeControlParameters(s, schemas.GetControlResponse_Parameters, v.Parameters)
+	}
+	if v.RegionConfiguration != nil {
+		s.WriteStruct(schemas.GetControlResponse_RegionConfiguration)
+		v.RegionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Severity != "" {
+		s.WriteString(schemas.GetControlResponse_Severity, string(v.Severity))
+	}
+}
+func (v *GetControlOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetControlResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetControlResponse_Aliases:
+			return deserializeControlAliases(d, schemas.GetControlResponse_Aliases, &v.Aliases)
+		case schemas.GetControlResponse_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.GetControlResponse_Arn, v.Arn)
+		case schemas.GetControlResponse_Behavior:
+			var ev string
+			if err := d.ReadString(schemas.GetControlResponse_Behavior, &ev); err != nil {
+				return err
+			}
+			v.Behavior = types.ControlBehavior(ev)
+			return nil
+		case schemas.GetControlResponse_CreateTime:
+			v.CreateTime = new(time.Time)
+			return d.ReadTime(schemas.GetControlResponse_CreateTime, v.CreateTime)
+		case schemas.GetControlResponse_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.GetControlResponse_Description, v.Description)
+		case schemas.GetControlResponse_GovernedProviders:
+			return deserializeGovernedProviders(d, schemas.GetControlResponse_GovernedProviders, &v.GovernedProviders)
+		case schemas.GetControlResponse_GovernedResources:
+			return deserializeGovernedResources(d, schemas.GetControlResponse_GovernedResources, &v.GovernedResources)
+		case schemas.GetControlResponse_Implementation:
+			v.Implementation = &types.ImplementationDetails{}
+			return v.Implementation.Deserialize(d)
+		case schemas.GetControlResponse_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GetControlResponse_Name, v.Name)
+		case schemas.GetControlResponse_ParameterRequirementSummary:
+			var ev string
+			if err := d.ReadString(schemas.GetControlResponse_ParameterRequirementSummary, &ev); err != nil {
+				return err
+			}
+			v.ParameterRequirementSummary = types.ParameterRequirementSummary(ev)
+			return nil
+		case schemas.GetControlResponse_Parameters:
+			return deserializeControlParameters(d, schemas.GetControlResponse_Parameters, &v.Parameters)
+		case schemas.GetControlResponse_RegionConfiguration:
+			v.RegionConfiguration = &types.RegionConfiguration{}
+			return v.RegionConfiguration.Deserialize(d)
+		case schemas.GetControlResponse_Severity:
+			var ev string
+			if err := d.ReadString(schemas.GetControlResponse_Severity, &ev); err != nil {
+				return err
+			}
+			v.Severity = types.ControlSeverity(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetControlMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetControl, schemas.GetControlRequest, schemas.GetControlResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetControl{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetControl, schemas.GetControlRequest, schemas.GetControlResponse), output: &GetControlOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetControl{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetControl"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetControlValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetControl(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -221,22 +297,8 @@ func (c *Client) addOperationGetControlMiddlewares(stack *middleware.Stack, opti
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetControl(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetControl",
-	}
 }

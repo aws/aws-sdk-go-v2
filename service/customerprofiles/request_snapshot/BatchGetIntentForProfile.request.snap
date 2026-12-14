@@ -1,0 +1,5 @@
+POST /domains/__DomainName__/intents/DEFAULT/batch-get-for-profile
+
+Content-Type: application/json
+
+{"Intents":["PRICE_SENSITIVITY","PRICE_SENSITIVITY"],"KeyName":"__KeyName__","KeyValues":["__Member__","__Member__"]}

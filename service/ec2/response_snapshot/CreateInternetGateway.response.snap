@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateInternetGatewayResponse><internetGateway><attachmentSet><item><state>attaching</state><vpcId>__VpcId__</vpcId></item><item><state>attaching</state><vpcId>__VpcId__</vpcId></item></attachmentSet><internetGatewayId>__InternetGatewayId__</internetGatewayId><ownerId>__OwnerId__</ownerId><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></internetGateway></CreateInternetGatewayResponse>

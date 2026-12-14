@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"nextToken":"__NextToken__","storageLensConfigurations":[{"homeRegion":"__HomeRegion__","id":"__Id__","isEnabled":true,"storageLensArn":"__StorageLensArn__"},{"homeRegion":"__HomeRegion__","id":"__Id__","isEnabled":true,"storageLensArn":"__StorageLensArn__"}]}

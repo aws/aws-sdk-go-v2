@@ -5,14 +5,15 @@ package imagebuilder
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/imagebuilder/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/imagebuilder/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
-// Returns the list of component build versions for the specified component
-// version Amazon Resource Name (ARN).
+// Returns a list of component build versions for the specified component version
+// ARN. You can only list build versions for components that your account owns.
+// Deprecated build versions aren't included in the results.
 func (c *Client) ListComponentBuildVersions(ctx context.Context, params *ListComponentBuildVersionsInput, optFns ...func(*Options)) (*ListComponentBuildVersionsOutput, error) {
 	if params == nil {
 		params = &ListComponentBuildVersionsInput{}
@@ -30,23 +31,51 @@ func (c *Client) ListComponentBuildVersions(ctx context.Context, params *ListCom
 
 type ListComponentBuildVersionsInput struct {
 
-	// The component version Amazon Resource Name (ARN) whose versions you want to
-	// list.
+	// The component version ARN whose build versions you want to list. The ARN must
+	// specify an exact version, without a build number suffix. If you don't specify an
+	// ARN, Image Builder returns build versions for the components that your account
+	// owns.
+	//
+	// If the ARN that you specify doesn't exist, Image Builder returns an empty list
+	// rather than a ResourceNotFoundException error.
 	ComponentVersionArn *string
 
-	// Specify the maximum number of items to return in a request.
+	// The maximum number of items to return in a single request. If you don't specify
+	// a value, Image Builder returns up to 25 items. The largest page size that you
+	// can request is 100 items. A page can contain fewer items than the maximum, with
+	// a nextToken to continue paging.
 	MaxResults *int32
 
-	// A token to specify where to start paginating. This is the nextToken from a
+	// A token to specify where to start paginating. Use the nextToken value from a
 	// previously truncated response.
 	NextToken *string
 
 	noSmithyDocumentSerde
 }
 
+func (v *ListComponentBuildVersionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListComponentBuildVersionsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListComponentBuildVersionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ComponentVersionArn != nil {
+		s.WriteString(schemas.ListComponentBuildVersionsRequest_componentVersionArn, *v.ComponentVersionArn)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListComponentBuildVersionsRequest_maxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListComponentBuildVersionsRequest_nextToken, *v.NextToken)
+	}
+}
+
 type ListComponentBuildVersionsOutput struct {
 
-	// The list of component summaries for the specified semantic version.
+	// The list of component summaries. Each summary represents one build version of
+	// the specified component version, or of the components that your account owns if
+	// you didn't specify an ARN. Deprecated build versions aren't included.
 	ComponentSummaryList []types.ComponentSummary
 
 	// The next token used for paginated responses. When this field isn't empty, there
@@ -63,74 +92,56 @@ type ListComponentBuildVersionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListComponentBuildVersionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListComponentBuildVersionsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListComponentBuildVersionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ComponentSummaryList != nil {
+		serializeComponentSummaryList(s, schemas.ListComponentBuildVersionsResponse_componentSummaryList, v.ComponentSummaryList)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListComponentBuildVersionsResponse_nextToken, *v.NextToken)
+	}
+	if v.RequestId != nil {
+		s.WriteString(schemas.ListComponentBuildVersionsResponse_requestId, *v.RequestId)
+	}
+}
+func (v *ListComponentBuildVersionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListComponentBuildVersionsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListComponentBuildVersionsResponse_componentSummaryList:
+			return deserializeComponentSummaryList(d, schemas.ListComponentBuildVersionsResponse_componentSummaryList, &v.ComponentSummaryList)
+		case schemas.ListComponentBuildVersionsResponse_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListComponentBuildVersionsResponse_nextToken, v.NextToken)
+		case schemas.ListComponentBuildVersionsResponse_requestId:
+			v.RequestId = new(string)
+			return d.ReadString(schemas.ListComponentBuildVersionsResponse_requestId, v.RequestId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListComponentBuildVersionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListComponentBuildVersions, schemas.ListComponentBuildVersionsRequest, schemas.ListComponentBuildVersionsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpListComponentBuildVersions{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListComponentBuildVersions, schemas.ListComponentBuildVersionsRequest, schemas.ListComponentBuildVersionsResponse), output: &ListComponentBuildVersionsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpListComponentBuildVersions{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListComponentBuildVersions"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListComponentBuildVersions(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -145,12 +156,6 @@ func (c *Client) addOperationListComponentBuildVersionsMiddlewares(stack *middle
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
@@ -160,7 +165,10 @@ func (c *Client) addOperationListComponentBuildVersionsMiddlewares(stack *middle
 // ListComponentBuildVersionsPaginatorOptions is the paginator options for
 // ListComponentBuildVersions
 type ListComponentBuildVersionsPaginatorOptions struct {
-	// Specify the maximum number of items to return in a request.
+	// The maximum number of items to return in a single request. If you don't specify
+	// a value, Image Builder returns up to 25 items. The largest page size that you
+	// can request is 100 items. A page can contain fewer items than the maximum, with
+	// a nextToken to continue paging.
 	Limit int32
 
 	// Set to true if pagination should stop if the service returns a pagination token
@@ -252,11 +260,3 @@ type ListComponentBuildVersionsAPIClient interface {
 }
 
 var _ ListComponentBuildVersionsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListComponentBuildVersions(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListComponentBuildVersions",
-	}
-}

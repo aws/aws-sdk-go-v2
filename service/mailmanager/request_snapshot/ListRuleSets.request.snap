@@ -1,0 +1,7 @@
+POST /service/MailManagerSvc/operation/ListRuleSets
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿fFilter¿dkey0i__Value__ÿiNextTokenm__NextToken__hPageSizeÿ

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"items":[{"arn":"__Arn__","createdAt":"2000-01-01T00:00:00Z","extensionDisplayName":"__ExtensionDisplayName__","extensionId":"__ExtensionId__","id":"__Id__","latestVersion":"__LatestVersion__","name":"__Name__","profileId":"__ProfileId__","profileName":"__ProfileName__","resolvedVersion":"__ResolvedVersion__","updatedAt":"2000-01-01T00:00:00Z","versionPolicy":{"updateStrategy":"AUTOMATIC","versionSelector":"__VersionSelector__"}},{"arn":"__Arn__","createdAt":"2000-01-01T00:00:00Z","extensionDisplayName":"__ExtensionDisplayName__","extensionId":"__ExtensionId__","id":"__Id__","latestVersion":"__LatestVersion__","name":"__Name__","profileId":"__ProfileId__","profileName":"__ProfileName__","resolvedVersion":"__ResolvedVersion__","updatedAt":"2000-01-01T00:00:00Z","versionPolicy":{"updateStrategy":"AUTOMATIC","versionSelector":"__VersionSelector__"}}],"nextToken":"__NextToken__"}

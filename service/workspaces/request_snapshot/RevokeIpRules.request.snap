@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/RevokeIpRules
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿gGroupIdk__GroupId__iUserRulesŸj__Member__j__Member__ÿÿ

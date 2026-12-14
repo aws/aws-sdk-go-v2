@@ -4,10 +4,9 @@ package redshift
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/redshift/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Contains information for changing a custom domain association.
@@ -47,6 +46,24 @@ type ModifyCustomDomainAssociationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyCustomDomainAssociationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyCustomDomainAssociationMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyCustomDomainAssociationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClusterIdentifier != nil {
+		s.WriteString(schemas.ModifyCustomDomainAssociationMessage_ClusterIdentifier, *v.ClusterIdentifier)
+	}
+	if v.CustomDomainCertificateArn != nil {
+		s.WriteString(schemas.ModifyCustomDomainAssociationMessage_CustomDomainCertificateArn, *v.CustomDomainCertificateArn)
+	}
+	if v.CustomDomainName != nil {
+		s.WriteString(schemas.ModifyCustomDomainAssociationMessage_CustomDomainName, *v.CustomDomainName)
+	}
+}
+
 type ModifyCustomDomainAssociationOutput struct {
 
 	// The identifier of the cluster associated with the result for the changed custom
@@ -71,77 +88,66 @@ type ModifyCustomDomainAssociationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyCustomDomainAssociationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyCustomDomainAssociationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyCustomDomainAssociationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClusterIdentifier != nil {
+		s.WriteString(schemas.ModifyCustomDomainAssociationResult_ClusterIdentifier, *v.ClusterIdentifier)
+	}
+	if v.CustomDomainCertExpiryTime != nil {
+		s.WriteString(schemas.ModifyCustomDomainAssociationResult_CustomDomainCertExpiryTime, *v.CustomDomainCertExpiryTime)
+	}
+	if v.CustomDomainCertificateArn != nil {
+		s.WriteString(schemas.ModifyCustomDomainAssociationResult_CustomDomainCertificateArn, *v.CustomDomainCertificateArn)
+	}
+	if v.CustomDomainName != nil {
+		s.WriteString(schemas.ModifyCustomDomainAssociationResult_CustomDomainName, *v.CustomDomainName)
+	}
+}
+func (v *ModifyCustomDomainAssociationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyCustomDomainAssociationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyCustomDomainAssociationResult_ClusterIdentifier:
+			v.ClusterIdentifier = new(string)
+			return d.ReadString(schemas.ModifyCustomDomainAssociationResult_ClusterIdentifier, v.ClusterIdentifier)
+		case schemas.ModifyCustomDomainAssociationResult_CustomDomainCertExpiryTime:
+			v.CustomDomainCertExpiryTime = new(string)
+			return d.ReadString(schemas.ModifyCustomDomainAssociationResult_CustomDomainCertExpiryTime, v.CustomDomainCertExpiryTime)
+		case schemas.ModifyCustomDomainAssociationResult_CustomDomainCertificateArn:
+			v.CustomDomainCertificateArn = new(string)
+			return d.ReadString(schemas.ModifyCustomDomainAssociationResult_CustomDomainCertificateArn, v.CustomDomainCertificateArn)
+		case schemas.ModifyCustomDomainAssociationResult_CustomDomainName:
+			v.CustomDomainName = new(string)
+			return d.ReadString(schemas.ModifyCustomDomainAssociationResult_CustomDomainName, v.CustomDomainName)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyCustomDomainAssociationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyCustomDomainAssociation, schemas.ModifyCustomDomainAssociationMessage, schemas.ModifyCustomDomainAssociationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpModifyCustomDomainAssociation{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyCustomDomainAssociation, schemas.ModifyCustomDomainAssociationMessage, schemas.ModifyCustomDomainAssociationResult), output: &ModifyCustomDomainAssociationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpModifyCustomDomainAssociation{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyCustomDomainAssociation"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyCustomDomainAssociationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyCustomDomainAssociation(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -156,22 +162,8 @@ func (c *Client) addOperationModifyCustomDomainAssociationMiddlewares(stack *mid
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyCustomDomainAssociation(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyCustomDomainAssociation",
-	}
 }

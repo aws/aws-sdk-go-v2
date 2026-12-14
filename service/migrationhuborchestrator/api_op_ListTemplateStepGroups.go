@@ -5,10 +5,10 @@ package migrationhuborchestrator
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/migrationhuborchestrator/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/migrationhuborchestrator/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // List the step groups in a template.
@@ -43,6 +43,39 @@ type ListTemplateStepGroupsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListTemplateStepGroupsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListTemplateStepGroupsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListTemplateStepGroupsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxResults != 0 {
+		s.WriteInt32(schemas.ListTemplateStepGroupsRequest_maxResults, v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListTemplateStepGroupsRequest_nextToken, *v.NextToken)
+	}
+	if v.TemplateId != nil {
+		s.WriteString(schemas.ListTemplateStepGroupsRequest_templateId, *v.TemplateId)
+	}
+}
+func (v *ListTemplateStepGroupsInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListTemplateStepGroupsRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListTemplateStepGroupsRequest_maxResults:
+			return d.ReadInt32(schemas.ListTemplateStepGroupsRequest_maxResults, &v.MaxResults)
+		case schemas.ListTemplateStepGroupsRequest_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListTemplateStepGroupsRequest_nextToken, v.NextToken)
+		case schemas.ListTemplateStepGroupsRequest_templateId:
+			v.TemplateId = new(string)
+			return d.ReadString(schemas.ListTemplateStepGroupsRequest_templateId, v.TemplateId)
+		}
+		return nil
+	})
+}
+
 type ListTemplateStepGroupsOutput struct {
 
 	// The summary of the step group in the template.
@@ -59,77 +92,53 @@ type ListTemplateStepGroupsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListTemplateStepGroupsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListTemplateStepGroupsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListTemplateStepGroupsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListTemplateStepGroupsResponse_nextToken, *v.NextToken)
+	}
+	if v.TemplateStepGroupSummary != nil {
+		serializeTemplateStepGroupSummaryList(s, schemas.ListTemplateStepGroupsResponse_templateStepGroupSummary, v.TemplateStepGroupSummary)
+	}
+}
+func (v *ListTemplateStepGroupsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListTemplateStepGroupsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListTemplateStepGroupsResponse_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListTemplateStepGroupsResponse_nextToken, v.NextToken)
+		case schemas.ListTemplateStepGroupsResponse_templateStepGroupSummary:
+			return deserializeTemplateStepGroupSummaryList(d, schemas.ListTemplateStepGroupsResponse_templateStepGroupSummary, &v.TemplateStepGroupSummary)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListTemplateStepGroupsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListTemplateStepGroups, schemas.ListTemplateStepGroupsRequest, schemas.ListTemplateStepGroupsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpListTemplateStepGroups{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListTemplateStepGroups, schemas.ListTemplateStepGroupsRequest, schemas.ListTemplateStepGroupsResponse), output: &ListTemplateStepGroupsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpListTemplateStepGroups{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListTemplateStepGroups"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpListTemplateStepGroupsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListTemplateStepGroups(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -142,12 +151,6 @@ func (c *Client) addOperationListTemplateStepGroupsMiddlewares(stack *middleware
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -245,11 +248,3 @@ type ListTemplateStepGroupsAPIClient interface {
 }
 
 var _ ListTemplateStepGroupsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListTemplateStepGroups(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListTemplateStepGroups",
-	}
-}

@@ -5,10 +5,10 @@ package bedrockagentcorecontrol
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -57,6 +57,33 @@ type CreateAgentRuntimeEndpointInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateAgentRuntimeEndpointInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateAgentRuntimeEndpointRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateAgentRuntimeEndpointInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentRuntimeId != nil {
+		s.WriteString(schemas.CreateAgentRuntimeEndpointRequest_agentRuntimeId, *v.AgentRuntimeId)
+	}
+	if v.AgentRuntimeVersion != nil {
+		s.WriteString(schemas.CreateAgentRuntimeEndpointRequest_agentRuntimeVersion, *v.AgentRuntimeVersion)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateAgentRuntimeEndpointRequest_clientToken, *v.ClientToken)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateAgentRuntimeEndpointRequest_description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateAgentRuntimeEndpointRequest_name, *v.Name)
+	}
+	if v.Tags != nil {
+		serializeTagsMap(s, schemas.CreateAgentRuntimeEndpointRequest_tags, v.Tags)
+	}
+}
+
 type CreateAgentRuntimeEndpointOutput struct {
 
 	// The Amazon Resource Name (ARN) of the AgentCore Runtime.
@@ -96,65 +123,82 @@ type CreateAgentRuntimeEndpointOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateAgentRuntimeEndpointOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateAgentRuntimeEndpointResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateAgentRuntimeEndpointOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentRuntimeArn != nil {
+		s.WriteString(schemas.CreateAgentRuntimeEndpointResponse_agentRuntimeArn, *v.AgentRuntimeArn)
+	}
+	if v.AgentRuntimeEndpointArn != nil {
+		s.WriteString(schemas.CreateAgentRuntimeEndpointResponse_agentRuntimeEndpointArn, *v.AgentRuntimeEndpointArn)
+	}
+	if v.AgentRuntimeId != nil {
+		s.WriteString(schemas.CreateAgentRuntimeEndpointResponse_agentRuntimeId, *v.AgentRuntimeId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.CreateAgentRuntimeEndpointResponse_createdAt, *v.CreatedAt)
+	}
+	if v.EndpointName != nil {
+		s.WriteString(schemas.CreateAgentRuntimeEndpointResponse_endpointName, *v.EndpointName)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CreateAgentRuntimeEndpointResponse_status, string(v.Status))
+	}
+	if v.TargetVersion != nil {
+		s.WriteString(schemas.CreateAgentRuntimeEndpointResponse_targetVersion, *v.TargetVersion)
+	}
+}
+func (v *CreateAgentRuntimeEndpointOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateAgentRuntimeEndpointResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateAgentRuntimeEndpointResponse_agentRuntimeArn:
+			v.AgentRuntimeArn = new(string)
+			return d.ReadString(schemas.CreateAgentRuntimeEndpointResponse_agentRuntimeArn, v.AgentRuntimeArn)
+		case schemas.CreateAgentRuntimeEndpointResponse_agentRuntimeEndpointArn:
+			v.AgentRuntimeEndpointArn = new(string)
+			return d.ReadString(schemas.CreateAgentRuntimeEndpointResponse_agentRuntimeEndpointArn, v.AgentRuntimeEndpointArn)
+		case schemas.CreateAgentRuntimeEndpointResponse_agentRuntimeId:
+			v.AgentRuntimeId = new(string)
+			return d.ReadString(schemas.CreateAgentRuntimeEndpointResponse_agentRuntimeId, v.AgentRuntimeId)
+		case schemas.CreateAgentRuntimeEndpointResponse_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateAgentRuntimeEndpointResponse_createdAt, v.CreatedAt)
+		case schemas.CreateAgentRuntimeEndpointResponse_endpointName:
+			v.EndpointName = new(string)
+			return d.ReadString(schemas.CreateAgentRuntimeEndpointResponse_endpointName, v.EndpointName)
+		case schemas.CreateAgentRuntimeEndpointResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.CreateAgentRuntimeEndpointResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.AgentRuntimeEndpointStatus(ev)
+			return nil
+		case schemas.CreateAgentRuntimeEndpointResponse_targetVersion:
+			v.TargetVersion = new(string)
+			return d.ReadString(schemas.CreateAgentRuntimeEndpointResponse_targetVersion, v.TargetVersion)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateAgentRuntimeEndpointMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateAgentRuntimeEndpoint, schemas.CreateAgentRuntimeEndpointRequest, schemas.CreateAgentRuntimeEndpointResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateAgentRuntimeEndpoint{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateAgentRuntimeEndpoint, schemas.CreateAgentRuntimeEndpointRequest, schemas.CreateAgentRuntimeEndpointResponse), output: &CreateAgentRuntimeEndpointOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateAgentRuntimeEndpoint{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateAgentRuntimeEndpoint"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -164,12 +208,6 @@ func (c *Client) addOperationCreateAgentRuntimeEndpointMiddlewares(stack *middle
 		return err
 	}
 	if err = addOpCreateAgentRuntimeEndpointValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateAgentRuntimeEndpoint(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -182,12 +220,6 @@ func (c *Client) addOperationCreateAgentRuntimeEndpointMiddlewares(stack *middle
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -227,12 +259,4 @@ func (m *idempotencyToken_initializeOpCreateAgentRuntimeEndpoint) HandleInitiali
 }
 func addIdempotencyToken_opCreateAgentRuntimeEndpointMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateAgentRuntimeEndpoint{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateAgentRuntimeEndpoint(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateAgentRuntimeEndpoint",
-	}
 }

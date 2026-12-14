@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeIpamByoasnResponse><byoasnSet><item><asn>__Asn__</asn><ipamId>__IpamId__</ipamId><state>deprovisioned</state><statusMessage>__StatusMessage__</statusMessage></item><item><asn>__Asn__</asn><ipamId>__IpamId__</ipamId><state>deprovisioned</state><statusMessage>__StatusMessage__</statusMessage></item></byoasnSet><nextToken>__NextToken__</nextToken></DescribeIpamByoasnResponse>

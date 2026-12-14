@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"EnableAutoUpgrade":true,"EndHourUtc":1,"StartHourUtc":1}

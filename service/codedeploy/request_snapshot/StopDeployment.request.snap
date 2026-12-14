@@ -1,0 +1,7 @@
+POST /service/CodeDeploy_20141006/operation/StopDeployment
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿sautoRollbackEnabledõldeploymentIdp__DeploymentId__ÿ

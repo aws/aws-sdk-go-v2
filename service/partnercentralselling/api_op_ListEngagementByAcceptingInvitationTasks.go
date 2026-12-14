@@ -5,14 +5,13 @@ package partnercentralselling
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/partnercentralselling/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/partnercentralselling/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
-//	Lists all in-progress, completed, or failed
-//
+// Lists all in-progress, completed, or failed
 // StartEngagementByAcceptingInvitationTask tasks that were initiated by the
 // caller's account.
 func (c *Client) ListEngagementByAcceptingInvitationTasks(ctx context.Context, params *ListEngagementByAcceptingInvitationTasksInput, optFns ...func(*Options)) (*ListEngagementByAcceptingInvitationTasksOutput, error) {
@@ -30,9 +29,11 @@ func (c *Client) ListEngagementByAcceptingInvitationTasks(ctx context.Context, p
 	return out, nil
 }
 
+// Contains the request parameters for the ListEngagementByAcceptingInvitationTasks
+// operation.
 type ListEngagementByAcceptingInvitationTasksInput struct {
 
-	//  Specifies the catalog related to the request. Valid values are:
+	// Specifies the catalog related to the request. Valid values are:
 	//
 	//   - AWS: Retrieves the request from the production AWS environment.
 	//
@@ -42,20 +43,20 @@ type ListEngagementByAcceptingInvitationTasksInput struct {
 	// This member is required.
 	Catalog *string
 
-	//  Filters tasks by the identifiers of the engagement invitations they are
+	// Filters tasks by the identifiers of the engagement invitations they are
 	// processing.
 	EngagementInvitationIdentifier []string
 
-	//  Use this parameter to control the number of items returned in each request,
+	// Use this parameter to control the number of items returned in each request,
 	// which can be useful for performance tuning and managing large result sets.
 	MaxResults *int32
 
-	//  Use this parameter for pagination when the result set spans multiple pages.
+	// Use this parameter for pagination when the result set spans multiple pages.
 	// This value is obtained from the NextToken field in the response of a previous
 	// call to this API.
 	NextToken *string
 
-	//  Filters tasks by the identifiers of the opportunities they created or are
+	// Filters tasks by the identifiers of the opportunities they created or are
 	// associated with.
 	OpportunityIdentifier []string
 
@@ -63,7 +64,7 @@ type ListEngagementByAcceptingInvitationTasksInput struct {
 	// order the tasks based on specific attributes.
 	Sort *types.ListTasksSortBase
 
-	//  Filters tasks by their unique identifiers. Use this when you want to retrieve
+	// Filters tasks by their unique identifiers. Use this when you want to retrieve
 	// information about specific tasks.
 	TaskIdentifier []string
 
@@ -74,9 +75,46 @@ type ListEngagementByAcceptingInvitationTasksInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListEngagementByAcceptingInvitationTasksInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListEngagementByAcceptingInvitationTasksRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListEngagementByAcceptingInvitationTasksInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Catalog != nil {
+		s.WriteString(schemas.ListEngagementByAcceptingInvitationTasksRequest_Catalog, *v.Catalog)
+	}
+	if v.EngagementInvitationIdentifier != nil {
+		serializeEngagementInvitationIdentifiers(s, schemas.ListEngagementByAcceptingInvitationTasksRequest_EngagementInvitationIdentifier, v.EngagementInvitationIdentifier)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListEngagementByAcceptingInvitationTasksRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListEngagementByAcceptingInvitationTasksRequest_NextToken, *v.NextToken)
+	}
+	if v.OpportunityIdentifier != nil {
+		serializeOpportunityIdentifiers(s, schemas.ListEngagementByAcceptingInvitationTasksRequest_OpportunityIdentifier, v.OpportunityIdentifier)
+	}
+	if v.Sort != nil {
+		s.WriteStruct(schemas.ListEngagementByAcceptingInvitationTasksRequest_Sort)
+		v.Sort.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TaskIdentifier != nil {
+		serializeTaskIdentifiers(s, schemas.ListEngagementByAcceptingInvitationTasksRequest_TaskIdentifier, v.TaskIdentifier)
+	}
+	if v.TaskStatus != nil {
+		serializeTaskStatuses(s, schemas.ListEngagementByAcceptingInvitationTasksRequest_TaskStatus, v.TaskStatus)
+	}
+}
+
+// Contains the response that the ListEngagementByAcceptingInvitationTasks action
+// returns.
 type ListEngagementByAcceptingInvitationTasksOutput struct {
 
-	//  A token used for pagination to retrieve the next page of results.If there are
+	// A token used for pagination to retrieve the next page of results.If there are
 	// more results available, this field will contain a token that can be used in a
 	// subsequent API call to retrieve the next page. If there are no more results,
 	// this field will be null or an empty string.
@@ -93,77 +131,53 @@ type ListEngagementByAcceptingInvitationTasksOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListEngagementByAcceptingInvitationTasksOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListEngagementByAcceptingInvitationTasksResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListEngagementByAcceptingInvitationTasksOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListEngagementByAcceptingInvitationTasksResponse_NextToken, *v.NextToken)
+	}
+	if v.TaskSummaries != nil {
+		serializeListEngagementByAcceptingInvitationTaskSummaries(s, schemas.ListEngagementByAcceptingInvitationTasksResponse_TaskSummaries, v.TaskSummaries)
+	}
+}
+func (v *ListEngagementByAcceptingInvitationTasksOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListEngagementByAcceptingInvitationTasksResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListEngagementByAcceptingInvitationTasksResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListEngagementByAcceptingInvitationTasksResponse_NextToken, v.NextToken)
+		case schemas.ListEngagementByAcceptingInvitationTasksResponse_TaskSummaries:
+			return deserializeListEngagementByAcceptingInvitationTaskSummaries(d, schemas.ListEngagementByAcceptingInvitationTasksResponse_TaskSummaries, &v.TaskSummaries)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListEngagementByAcceptingInvitationTasksMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListEngagementByAcceptingInvitationTasks, schemas.ListEngagementByAcceptingInvitationTasksRequest, schemas.ListEngagementByAcceptingInvitationTasksResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson10_serializeOpListEngagementByAcceptingInvitationTasks{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListEngagementByAcceptingInvitationTasks, schemas.ListEngagementByAcceptingInvitationTasksRequest, schemas.ListEngagementByAcceptingInvitationTasksResponse), output: &ListEngagementByAcceptingInvitationTasksOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson10_deserializeOpListEngagementByAcceptingInvitationTasks{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListEngagementByAcceptingInvitationTasks"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpListEngagementByAcceptingInvitationTasksValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListEngagementByAcceptingInvitationTasks(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -178,12 +192,6 @@ func (c *Client) addOperationListEngagementByAcceptingInvitationTasksMiddlewares
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
@@ -193,7 +201,7 @@ func (c *Client) addOperationListEngagementByAcceptingInvitationTasksMiddlewares
 // ListEngagementByAcceptingInvitationTasksPaginatorOptions is the paginator
 // options for ListEngagementByAcceptingInvitationTasks
 type ListEngagementByAcceptingInvitationTasksPaginatorOptions struct {
-	//  Use this parameter to control the number of items returned in each request,
+	// Use this parameter to control the number of items returned in each request,
 	// which can be useful for performance tuning and managing large result sets.
 	Limit int32
 
@@ -286,11 +294,3 @@ type ListEngagementByAcceptingInvitationTasksAPIClient interface {
 }
 
 var _ ListEngagementByAcceptingInvitationTasksAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListEngagementByAcceptingInvitationTasks(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListEngagementByAcceptingInvitationTasks",
-	}
-}

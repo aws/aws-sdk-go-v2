@@ -4,10 +4,9 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Shows the contents of the Verified Access policy associated with the group.
@@ -42,6 +41,21 @@ type GetVerifiedAccessGroupPolicyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetVerifiedAccessGroupPolicyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetVerifiedAccessGroupPolicyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetVerifiedAccessGroupPolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.GetVerifiedAccessGroupPolicyRequest_DryRun, *v.DryRun)
+	}
+	if v.VerifiedAccessGroupId != nil {
+		s.WriteString(schemas.GetVerifiedAccessGroupPolicyRequest_VerifiedAccessGroupId, *v.VerifiedAccessGroupId)
+	}
+}
+
 type GetVerifiedAccessGroupPolicyOutput struct {
 
 	// The Verified Access policy document.
@@ -56,77 +70,54 @@ type GetVerifiedAccessGroupPolicyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetVerifiedAccessGroupPolicyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetVerifiedAccessGroupPolicyResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetVerifiedAccessGroupPolicyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PolicyDocument != nil {
+		s.WriteString(schemas.GetVerifiedAccessGroupPolicyResult_PolicyDocument, *v.PolicyDocument)
+	}
+	if v.PolicyEnabled != nil {
+		s.WriteBool(schemas.GetVerifiedAccessGroupPolicyResult_PolicyEnabled, *v.PolicyEnabled)
+	}
+}
+func (v *GetVerifiedAccessGroupPolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetVerifiedAccessGroupPolicyResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetVerifiedAccessGroupPolicyResult_PolicyDocument:
+			v.PolicyDocument = new(string)
+			return d.ReadString(schemas.GetVerifiedAccessGroupPolicyResult_PolicyDocument, v.PolicyDocument)
+		case schemas.GetVerifiedAccessGroupPolicyResult_PolicyEnabled:
+			v.PolicyEnabled = new(bool)
+			return d.ReadBool(schemas.GetVerifiedAccessGroupPolicyResult_PolicyEnabled, v.PolicyEnabled)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetVerifiedAccessGroupPolicyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetVerifiedAccessGroupPolicy, schemas.GetVerifiedAccessGroupPolicyRequest, schemas.GetVerifiedAccessGroupPolicyResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpGetVerifiedAccessGroupPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetVerifiedAccessGroupPolicy, schemas.GetVerifiedAccessGroupPolicyRequest, schemas.GetVerifiedAccessGroupPolicyResult), output: &GetVerifiedAccessGroupPolicyOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpGetVerifiedAccessGroupPolicy{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetVerifiedAccessGroupPolicy"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetVerifiedAccessGroupPolicyValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetVerifiedAccessGroupPolicy(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -141,22 +132,8 @@ func (c *Client) addOperationGetVerifiedAccessGroupPolicyMiddlewares(stack *midd
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetVerifiedAccessGroupPolicy(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetVerifiedAccessGroupPolicy",
-	}
 }

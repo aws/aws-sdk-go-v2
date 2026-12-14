@@ -4,11 +4,10 @@ package iotdataplane
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/iotdataplane/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/iotdataplane/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Publishes an MQTT message.
@@ -105,6 +104,45 @@ type PublishInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PublishInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PublishRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublishInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContentType != nil {
+		s.WriteString(schemas.PublishRequest_contentType, *v.ContentType)
+	}
+	if v.CorrelationData != nil {
+		s.WriteString(schemas.PublishRequest_correlationData, *v.CorrelationData)
+	}
+	if v.MessageExpiry != 0 {
+		s.WriteInt64(schemas.PublishRequest_messageExpiry, v.MessageExpiry)
+	}
+	if v.Payload != nil {
+		s.WriteBlob(schemas.PublishRequest_payload, v.Payload)
+	}
+	if v.PayloadFormatIndicator != "" {
+		s.WriteString(schemas.PublishRequest_payloadFormatIndicator, string(v.PayloadFormatIndicator))
+	}
+	if v.Qos != 0 {
+		s.WriteInt32(schemas.PublishRequest_qos, v.Qos)
+	}
+	if v.ResponseTopic != nil {
+		s.WriteString(schemas.PublishRequest_responseTopic, *v.ResponseTopic)
+	}
+	if v.Retain != false {
+		s.WriteBool(schemas.PublishRequest_retain, v.Retain)
+	}
+	if v.Topic != nil {
+		s.WriteString(schemas.PublishRequest_topic, *v.Topic)
+	}
+	if v.UserProperties != nil {
+		s.WriteString(schemas.PublishRequest_userProperties, *v.UserProperties)
+	}
+}
+
 type PublishOutput struct {
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -112,77 +150,42 @@ type PublishOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PublishOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublishOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *PublishOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationPublishMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.Publish, schemas.PublishRequest, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpPublish{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.Publish, schemas.PublishRequest, nil), output: &PublishOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpPublish{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "Publish"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpPublishValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opPublish(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -197,22 +200,8 @@ func (c *Client) addOperationPublishMiddlewares(stack *middleware.Stack, options
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opPublish(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "Publish",
-	}
 }

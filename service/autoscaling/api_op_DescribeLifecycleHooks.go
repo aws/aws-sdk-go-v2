@@ -4,11 +4,10 @@ package autoscaling
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/autoscaling/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/autoscaling/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Gets information about the lifecycle hooks for the specified Auto Scaling group.
@@ -41,6 +40,33 @@ type DescribeLifecycleHooksInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeLifecycleHooksInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeLifecycleHooksType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeLifecycleHooksInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoScalingGroupName != nil {
+		s.WriteString(schemas.DescribeLifecycleHooksType_AutoScalingGroupName, *v.AutoScalingGroupName)
+	}
+	if v.LifecycleHookNames != nil {
+		serializeLifecycleHookNames(s, schemas.DescribeLifecycleHooksType_LifecycleHookNames, v.LifecycleHookNames)
+	}
+}
+func (v *DescribeLifecycleHooksInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeLifecycleHooksType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeLifecycleHooksType_AutoScalingGroupName:
+			v.AutoScalingGroupName = new(string)
+			return d.ReadString(schemas.DescribeLifecycleHooksType_AutoScalingGroupName, v.AutoScalingGroupName)
+		case schemas.DescribeLifecycleHooksType_LifecycleHookNames:
+			return deserializeLifecycleHookNames(d, schemas.DescribeLifecycleHooksType_LifecycleHookNames, &v.LifecycleHookNames)
+		}
+		return nil
+	})
+}
+
 type DescribeLifecycleHooksOutput struct {
 
 	// The lifecycle hooks for the specified group.
@@ -52,77 +78,47 @@ type DescribeLifecycleHooksOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeLifecycleHooksOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeLifecycleHooksAnswer)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeLifecycleHooksOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LifecycleHooks != nil {
+		serializeLifecycleHooks(s, schemas.DescribeLifecycleHooksAnswer_LifecycleHooks, v.LifecycleHooks)
+	}
+}
+func (v *DescribeLifecycleHooksOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeLifecycleHooksAnswer, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeLifecycleHooksAnswer_LifecycleHooks:
+			return deserializeLifecycleHooks(d, schemas.DescribeLifecycleHooksAnswer_LifecycleHooks, &v.LifecycleHooks)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeLifecycleHooksMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeLifecycleHooks, schemas.DescribeLifecycleHooksType, schemas.DescribeLifecycleHooksAnswer)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeLifecycleHooks{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeLifecycleHooks, schemas.DescribeLifecycleHooksType, schemas.DescribeLifecycleHooksAnswer), output: &DescribeLifecycleHooksOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeLifecycleHooks{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeLifecycleHooks"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeLifecycleHooksValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeLifecycleHooks(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -137,22 +133,8 @@ func (c *Client) addOperationDescribeLifecycleHooksMiddlewares(stack *middleware
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDescribeLifecycleHooks(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeLifecycleHooks",
-	}
 }

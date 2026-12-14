@@ -1,0 +1,7 @@
+POST /service/NetworkFirewall_20201112/operation/DisassociateSubnets
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kFirewallArno__FirewallArn__lFirewallNamep__FirewallName__iSubnetIdsŸj__Member__j__Member__ÿkUpdateTokeno__UpdateToken__ÿ

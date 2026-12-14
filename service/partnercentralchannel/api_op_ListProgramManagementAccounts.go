@@ -5,10 +5,10 @@ package partnercentralchannel
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/partnercentralchannel/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/partnercentralchannel/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Lists program management accounts based on specified criteria.
@@ -55,7 +55,48 @@ type ListProgramManagementAccountsInput struct {
 	// Filter by program management account statuses.
 	Statuses []types.ProgramManagementAccountStatus
 
+	// Filter by program management account type.
+	Type types.ProgramManagementAccountType
+
 	noSmithyDocumentSerde
+}
+
+func (v *ListProgramManagementAccountsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListProgramManagementAccountsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListProgramManagementAccountsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountIds != nil {
+		serializeAccountIdList(s, schemas.ListProgramManagementAccountsRequest_accountIds, v.AccountIds)
+	}
+	if v.Catalog != nil {
+		s.WriteString(schemas.ListProgramManagementAccountsRequest_catalog, *v.Catalog)
+	}
+	if v.DisplayNames != nil {
+		serializeProgramManagementAccountDisplayNameList(s, schemas.ListProgramManagementAccountsRequest_displayNames, v.DisplayNames)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListProgramManagementAccountsRequest_maxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListProgramManagementAccountsRequest_nextToken, *v.NextToken)
+	}
+	if v.Programs != nil {
+		serializeProgramList(s, schemas.ListProgramManagementAccountsRequest_programs, v.Programs)
+	}
+	if v.Sort != nil {
+		s.WriteStruct(schemas.ListProgramManagementAccountsRequest_sort)
+		v.Sort.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Statuses != nil {
+		serializeProgramManagementAccountStatusList(s, schemas.ListProgramManagementAccountsRequest_statuses, v.Statuses)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.ListProgramManagementAccountsRequest_type, string(v.Type))
+	}
 }
 
 type ListProgramManagementAccountsOutput struct {
@@ -72,77 +113,53 @@ type ListProgramManagementAccountsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListProgramManagementAccountsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListProgramManagementAccountsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListProgramManagementAccountsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeProgramManagementAccountSummaries(s, schemas.ListProgramManagementAccountsResponse_items, v.Items)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListProgramManagementAccountsResponse_nextToken, *v.NextToken)
+	}
+}
+func (v *ListProgramManagementAccountsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListProgramManagementAccountsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListProgramManagementAccountsResponse_items:
+			return deserializeProgramManagementAccountSummaries(d, schemas.ListProgramManagementAccountsResponse_items, &v.Items)
+		case schemas.ListProgramManagementAccountsResponse_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListProgramManagementAccountsResponse_nextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListProgramManagementAccountsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListProgramManagementAccounts, schemas.ListProgramManagementAccountsRequest, schemas.ListProgramManagementAccountsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson10_serializeOpListProgramManagementAccounts{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListProgramManagementAccounts, schemas.ListProgramManagementAccountsRequest, schemas.ListProgramManagementAccountsResponse), output: &ListProgramManagementAccountsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson10_deserializeOpListProgramManagementAccounts{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListProgramManagementAccounts"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpListProgramManagementAccountsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListProgramManagementAccounts(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -155,12 +172,6 @@ func (c *Client) addOperationListProgramManagementAccountsMiddlewares(stack *mid
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -264,11 +275,3 @@ type ListProgramManagementAccountsAPIClient interface {
 }
 
 var _ ListProgramManagementAccountsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListProgramManagementAccounts(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListProgramManagementAccounts",
-	}
-}

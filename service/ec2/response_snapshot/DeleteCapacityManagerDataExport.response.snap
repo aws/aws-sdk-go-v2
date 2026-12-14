@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteCapacityManagerDataExportResponse><capacityManagerDataExportId>__CapacityManagerDataExportId__</capacityManagerDataExportId></DeleteCapacityManagerDataExportResponse>

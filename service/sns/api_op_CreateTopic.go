@@ -4,11 +4,10 @@ package sns
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/sns/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/sns/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a topic to which notifications can be published. Users can create at
@@ -55,7 +54,19 @@ type CreateTopicInput struct {
 	//   - DeliveryPolicy – The policy that defines how Amazon SNS retries failed
 	//   deliveries to HTTP/S endpoints.
 	//
-	//   - DisplayName – The display name to use for a topic with SMS subscriptions.
+	//   - DisplayName – The display name to use for a topic with SMS, email , and
+	//   email-json subscriptions. For email and email-json subscriptions, the display
+	//   name is used as the sender name for regular notification messages. Subscription
+	//   confirmation and unsubscribe confirmation emails always use "Amazon Web Services
+	//   Notifications" as the sender name.
+	//
+	//   - MaximumMessageSize – The maximum size, in bytes, of a message that can be
+	//   published to the topic. Valid values are 1024 to 1048576 (1 MiB). The default
+	//   is 262144 (256 KiB).
+	//
+	// A topic with a MaximumMessageSize above 256 KiB must have 100 or fewer
+	//   subscriptions, and each subscription must be an Amazon SQS, Amazon Data
+	//   Firehose, or Lambda subscription.
 	//
 	//   - Policy – The policy that defines who can access your topic. By default, only
 	//   the topic owner can publish or subscribe to the topic.
@@ -187,6 +198,9 @@ type CreateTopicInput struct {
 	// [FIFO topics]: https://docs.aws.amazon.com/sns/latest/dg/sns-fifo-topics.html
 	Attributes map[string]string
 
+	// Amazon SNS message data protection is no longer available to new customers. For
+	// more information and guidance on alternatives, see [Amazon SNS message data protection availability change].
+	//
 	// The body of the policy document you want to use for this topic.
 	//
 	// You can only add one policy per topic.
@@ -194,6 +208,8 @@ type CreateTopicInput struct {
 	// The policy must be in JSON string format.
 	//
 	// Length Constraints: Maximum length of 30,720.
+	//
+	// [Amazon SNS message data protection availability change]: https://docs.aws.amazon.com/sns/latest/dg/sns-message-data-protection-availability-change.html
 	DataProtectionPolicy *string
 
 	// The list of tags to add to a new topic.
@@ -203,6 +219,27 @@ type CreateTopicInput struct {
 	Tags []types.Tag
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateTopicInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTopicInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTopicInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attributes != nil {
+		serializeTopicAttributesMap(s, schemas.CreateTopicInput_Attributes, v.Attributes)
+	}
+	if v.DataProtectionPolicy != nil {
+		s.WriteString(schemas.CreateTopicInput_DataProtectionPolicy, *v.DataProtectionPolicy)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateTopicInput_Name, *v.Name)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateTopicInput_Tags, v.Tags)
+	}
 }
 
 // Response from CreateTopic action.
@@ -217,77 +254,48 @@ type CreateTopicOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateTopicOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTopicResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTopicOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TopicArn != nil {
+		s.WriteString(schemas.CreateTopicResponse_TopicArn, *v.TopicArn)
+	}
+}
+func (v *CreateTopicOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateTopicResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateTopicResponse_TopicArn:
+			v.TopicArn = new(string)
+			return d.ReadString(schemas.CreateTopicResponse_TopicArn, v.TopicArn)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateTopicMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTopic, schemas.CreateTopicInput, schemas.CreateTopicResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpCreateTopic{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTopic, schemas.CreateTopicInput, schemas.CreateTopicResponse), output: &CreateTopicOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpCreateTopic{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateTopic"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateTopicValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateTopic(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -302,22 +310,8 @@ func (c *Client) addOperationCreateTopicMiddlewares(stack *middleware.Stack, opt
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateTopic(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateTopic",
-	}
 }

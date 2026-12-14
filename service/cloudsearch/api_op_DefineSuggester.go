@@ -4,11 +4,10 @@ package cloudsearch
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cloudsearch/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudsearch/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Configures a suggester for a domain. A suggester enables you to display
@@ -55,6 +54,23 @@ type DefineSuggesterInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DefineSuggesterInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DefineSuggesterRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DefineSuggesterInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainName != nil {
+		s.WriteString(schemas.DefineSuggesterRequest_DomainName, *v.DomainName)
+	}
+	if v.Suggester != nil {
+		s.WriteStruct(schemas.DefineSuggesterRequest_Suggester)
+		v.Suggester.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 // The result of a DefineSuggester request. Contains the status of the
 // newly-configured suggester.
 type DefineSuggesterOutput struct {
@@ -70,77 +86,50 @@ type DefineSuggesterOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DefineSuggesterOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DefineSuggesterResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DefineSuggesterOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Suggester != nil {
+		s.WriteStruct(schemas.DefineSuggesterResponse_Suggester)
+		v.Suggester.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DefineSuggesterOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DefineSuggesterResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DefineSuggesterResponse_Suggester:
+			v.Suggester = &types.SuggesterStatus{}
+			return v.Suggester.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDefineSuggesterMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DefineSuggester, schemas.DefineSuggesterRequest, schemas.DefineSuggesterResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDefineSuggester{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DefineSuggester, schemas.DefineSuggesterRequest, schemas.DefineSuggesterResponse), output: &DefineSuggesterOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDefineSuggester{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DefineSuggester"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDefineSuggesterValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDefineSuggester(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -155,22 +144,8 @@ func (c *Client) addOperationDefineSuggesterMiddlewares(stack *middleware.Stack,
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDefineSuggester(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DefineSuggester",
-	}
 }

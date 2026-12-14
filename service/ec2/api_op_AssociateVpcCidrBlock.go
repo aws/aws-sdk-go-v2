@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Associates a CIDR block with your VPC. You can associate a secondary IPv4 CIDR
@@ -101,6 +100,45 @@ type AssociateVpcCidrBlockInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateVpcCidrBlockInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociateVpcCidrBlockRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateVpcCidrBlockInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AmazonProvidedIpv6CidrBlock != nil {
+		s.WriteBool(schemas.AssociateVpcCidrBlockRequest_AmazonProvidedIpv6CidrBlock, *v.AmazonProvidedIpv6CidrBlock)
+	}
+	if v.CidrBlock != nil {
+		s.WriteString(schemas.AssociateVpcCidrBlockRequest_CidrBlock, *v.CidrBlock)
+	}
+	if v.Ipv4IpamPoolId != nil {
+		s.WriteString(schemas.AssociateVpcCidrBlockRequest_Ipv4IpamPoolId, *v.Ipv4IpamPoolId)
+	}
+	if v.Ipv4NetmaskLength != nil {
+		s.WriteInt32(schemas.AssociateVpcCidrBlockRequest_Ipv4NetmaskLength, *v.Ipv4NetmaskLength)
+	}
+	if v.Ipv6CidrBlock != nil {
+		s.WriteString(schemas.AssociateVpcCidrBlockRequest_Ipv6CidrBlock, *v.Ipv6CidrBlock)
+	}
+	if v.Ipv6CidrBlockNetworkBorderGroup != nil {
+		s.WriteString(schemas.AssociateVpcCidrBlockRequest_Ipv6CidrBlockNetworkBorderGroup, *v.Ipv6CidrBlockNetworkBorderGroup)
+	}
+	if v.Ipv6IpamPoolId != nil {
+		s.WriteString(schemas.AssociateVpcCidrBlockRequest_Ipv6IpamPoolId, *v.Ipv6IpamPoolId)
+	}
+	if v.Ipv6NetmaskLength != nil {
+		s.WriteInt32(schemas.AssociateVpcCidrBlockRequest_Ipv6NetmaskLength, *v.Ipv6NetmaskLength)
+	}
+	if v.Ipv6Pool != nil {
+		s.WriteString(schemas.AssociateVpcCidrBlockRequest_Ipv6Pool, *v.Ipv6Pool)
+	}
+	if v.VpcId != nil {
+		s.WriteString(schemas.AssociateVpcCidrBlockRequest_VpcId, *v.VpcId)
+	}
+}
+
 type AssociateVpcCidrBlockOutput struct {
 
 	// Information about the IPv4 CIDR block association.
@@ -118,77 +156,64 @@ type AssociateVpcCidrBlockOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateVpcCidrBlockOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociateVpcCidrBlockResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateVpcCidrBlockOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CidrBlockAssociation != nil {
+		s.WriteStruct(schemas.AssociateVpcCidrBlockResult_CidrBlockAssociation)
+		v.CidrBlockAssociation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Ipv6CidrBlockAssociation != nil {
+		s.WriteStruct(schemas.AssociateVpcCidrBlockResult_Ipv6CidrBlockAssociation)
+		v.Ipv6CidrBlockAssociation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VpcId != nil {
+		s.WriteString(schemas.AssociateVpcCidrBlockResult_VpcId, *v.VpcId)
+	}
+}
+func (v *AssociateVpcCidrBlockOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AssociateVpcCidrBlockResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AssociateVpcCidrBlockResult_CidrBlockAssociation:
+			v.CidrBlockAssociation = &types.VpcCidrBlockAssociation{}
+			return v.CidrBlockAssociation.Deserialize(d)
+		case schemas.AssociateVpcCidrBlockResult_Ipv6CidrBlockAssociation:
+			v.Ipv6CidrBlockAssociation = &types.VpcIpv6CidrBlockAssociation{}
+			return v.Ipv6CidrBlockAssociation.Deserialize(d)
+		case schemas.AssociateVpcCidrBlockResult_VpcId:
+			v.VpcId = new(string)
+			return d.ReadString(schemas.AssociateVpcCidrBlockResult_VpcId, v.VpcId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationAssociateVpcCidrBlockMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateVpcCidrBlock, schemas.AssociateVpcCidrBlockRequest, schemas.AssociateVpcCidrBlockResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpAssociateVpcCidrBlock{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateVpcCidrBlock, schemas.AssociateVpcCidrBlockRequest, schemas.AssociateVpcCidrBlockResult), output: &AssociateVpcCidrBlockOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpAssociateVpcCidrBlock{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "AssociateVpcCidrBlock"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpAssociateVpcCidrBlockValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opAssociateVpcCidrBlock(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -203,22 +228,8 @@ func (c *Client) addOperationAssociateVpcCidrBlockMiddlewares(stack *middleware.
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opAssociateVpcCidrBlock(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "AssociateVpcCidrBlock",
-	}
 }

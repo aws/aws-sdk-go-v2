@@ -4,11 +4,10 @@ package s3tables
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/s3tables/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3tables/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -42,6 +41,18 @@ type GetTableBucketInput struct {
 	TableBucketARN *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetTableBucketInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetTableBucketRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetTableBucketInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TableBucketARN != nil {
+		s.WriteString(schemas.GetTableBucketRequest_tableBucketARN, *v.TableBucketARN)
+	}
 }
 
 type GetTableBucketOutput struct {
@@ -78,77 +89,82 @@ type GetTableBucketOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetTableBucketOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetTableBucketResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetTableBucketOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.GetTableBucketResponse_arn, *v.Arn)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GetTableBucketResponse_createdAt, *v.CreatedAt)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GetTableBucketResponse_name, *v.Name)
+	}
+	if v.OwnerAccountId != nil {
+		s.WriteString(schemas.GetTableBucketResponse_ownerAccountId, *v.OwnerAccountId)
+	}
+	if v.TableBucketId != nil {
+		s.WriteString(schemas.GetTableBucketResponse_tableBucketId, *v.TableBucketId)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.GetTableBucketResponse_type, string(v.Type))
+	}
+}
+func (v *GetTableBucketOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetTableBucketResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetTableBucketResponse_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.GetTableBucketResponse_arn, v.Arn)
+		case schemas.GetTableBucketResponse_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetTableBucketResponse_createdAt, v.CreatedAt)
+		case schemas.GetTableBucketResponse_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GetTableBucketResponse_name, v.Name)
+		case schemas.GetTableBucketResponse_ownerAccountId:
+			v.OwnerAccountId = new(string)
+			return d.ReadString(schemas.GetTableBucketResponse_ownerAccountId, v.OwnerAccountId)
+		case schemas.GetTableBucketResponse_tableBucketId:
+			v.TableBucketId = new(string)
+			return d.ReadString(schemas.GetTableBucketResponse_tableBucketId, v.TableBucketId)
+		case schemas.GetTableBucketResponse_type:
+			var ev string
+			if err := d.ReadString(schemas.GetTableBucketResponse_type, &ev); err != nil {
+				return err
+			}
+			v.Type = types.TableBucketType(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetTableBucketMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetTableBucket, schemas.GetTableBucketRequest, schemas.GetTableBucketResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetTableBucket{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetTableBucket, schemas.GetTableBucketRequest, schemas.GetTableBucketResponse), output: &GetTableBucketOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetTableBucket{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetTableBucket"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetTableBucketValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetTableBucket(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -163,22 +179,8 @@ func (c *Client) addOperationGetTableBucketMiddlewares(stack *middleware.Stack, 
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetTableBucket(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetTableBucket",
-	}
 }

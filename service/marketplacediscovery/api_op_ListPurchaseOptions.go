@@ -5,15 +5,16 @@ package marketplacediscovery
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/marketplacediscovery/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/marketplacediscovery/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
-// Returns the purchase options (offers and offer sets) available to the buyer.
-// You can filter results by product, seller, purchase option type, visibility
-// scope, and availability status.
+// Retrieves the purchase options (offers and offer sets) available to you. You
+// can filter results by product, seller, purchase option type, visibility scope,
+// and availability status. The operation returns results in pages. Use nextToken
+// to retrieve the next page.
 //
 // You must include at least one of the following filters in the request: a
 // PRODUCT_ID filter to specify the product for which to retrieve purchase options,
@@ -35,29 +36,62 @@ func (c *Client) ListPurchaseOptions(ctx context.Context, params *ListPurchaseOp
 
 type ListPurchaseOptionsInput struct {
 
-	// Filters to narrow the results. Multiple filters are combined with AND logic.
-	// Multiple values within the same filter are combined with OR logic.
+	// Filters to narrow the results. A result must match every filter. Within one
+	// filter, a result matches if it has any of the values.
 	Filters []types.PurchaseOptionFilter
 
-	// The maximum number of results that are returned per call. You can use nextToken
-	// to get more results.
+	// The preferred locale for response content, as a Best Current Practice 47 (BCP
+	// 47) language tag or a comma-separated priority list of language tags. See Locale
+	// for supported values, constraints, fallback behavior, and the default locale. If
+	// you omit this field, the service returns content in the default locale.
+	Locale *string
+
+	// The maximum number of purchase options to return in each call. If you omit this
+	// field, the default is 25. Use nextToken to retrieve the next page.
 	MaxResults *int32
 
-	// If nextToken is returned, there are more results available. Make the call again
-	// using the returned token to retrieve the next page.
+	// If the service returns nextToken , more results are available. The value of
+	// nextToken is a unique pagination token for each page. Make the call again with
+	// the returned token to retrieve the next page. Keep all other arguments
+	// unchanged. Each pagination token expires after 24 hours. An expired pagination
+	// token returns a ValidationException .
 	NextToken *string
 
 	noSmithyDocumentSerde
 }
 
+func (v *ListPurchaseOptionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListPurchaseOptionsInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListPurchaseOptionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filters != nil {
+		serializePurchaseOptionFilterList(s, schemas.ListPurchaseOptionsInput_filters, v.Filters)
+	}
+	if v.Locale != nil {
+		s.WriteString(schemas.ListPurchaseOptionsInput_locale, *v.Locale)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListPurchaseOptionsInput_maxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListPurchaseOptionsInput_nextToken, *v.NextToken)
+	}
+}
+
 type ListPurchaseOptionsOutput struct {
 
-	// If nextToken is returned, there are more results available. Make the call again
-	// using the returned token to retrieve the next page.
+	// If the service returns nextToken , more results are available. The value of
+	// nextToken is a unique pagination token for each page. Make the call again with
+	// the returned token to retrieve the next page. Keep all other arguments
+	// unchanged. Each pagination token expires after 24 hours. An expired pagination
+	// token returns a ValidationException .
 	NextToken *string
 
-	// The purchase options available to the buyer. Each option is either an offer for
-	// a single product or an offer set spanning multiple products.
+	// The purchase options available to you. Each option is either an offer for a
+	// single product or an offer set spanning multiple products.
 	PurchaseOptions []types.PurchaseOptionSummary
 
 	// Metadata pertaining to the operation's result.
@@ -66,77 +100,53 @@ type ListPurchaseOptionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListPurchaseOptionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListPurchaseOptionsOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListPurchaseOptionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListPurchaseOptionsOutput_nextToken, *v.NextToken)
+	}
+	if v.PurchaseOptions != nil {
+		serializePurchaseOptionSummaryList(s, schemas.ListPurchaseOptionsOutput_purchaseOptions, v.PurchaseOptions)
+	}
+}
+func (v *ListPurchaseOptionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListPurchaseOptionsOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListPurchaseOptionsOutput_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListPurchaseOptionsOutput_nextToken, v.NextToken)
+		case schemas.ListPurchaseOptionsOutput_purchaseOptions:
+			return deserializePurchaseOptionSummaryList(d, schemas.ListPurchaseOptionsOutput_purchaseOptions, &v.PurchaseOptions)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListPurchaseOptionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListPurchaseOptions, schemas.ListPurchaseOptionsInput, schemas.ListPurchaseOptionsOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpListPurchaseOptions{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListPurchaseOptions, schemas.ListPurchaseOptionsInput, schemas.ListPurchaseOptionsOutput), output: &ListPurchaseOptionsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpListPurchaseOptions{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListPurchaseOptions"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpListPurchaseOptionsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListPurchaseOptions(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -149,12 +159,6 @@ func (c *Client) addOperationListPurchaseOptionsMiddlewares(stack *middleware.St
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -244,11 +248,3 @@ type ListPurchaseOptionsAPIClient interface {
 }
 
 var _ ListPurchaseOptionsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListPurchaseOptions(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListPurchaseOptions",
-	}
-}

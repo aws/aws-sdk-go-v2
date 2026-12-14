@@ -1,0 +1,6 @@
+200
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿dUser¿hACLNamesŸj__Member__j__Member__ÿcARNg__ARN__lAccessStringp__AccessString__nAuthentication¿mPasswordCountdTypehpasswordÿtMinimumEngineVersionx__MinimumEngineVersion__dNameh__Name__fStatusj__Status__ÿÿ

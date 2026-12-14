@@ -1,0 +1,7 @@
+POST /service/OvertureService/operation/UpdateDirectConnectGatewayAssociation
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿x(addAllowedPrefixesToDirectConnectGatewayŸ¿dcidrh__Cidr__ÿ¿dcidrh__Cidr__ÿÿmassociationIdq__AssociationId__x+removeAllowedPrefixesToDirectConnectGatewayŸ¿dcidrh__Cidr__ÿ¿dcidrh__Cidr__ÿÿÿ

@@ -4,18 +4,19 @@ package connectcases
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/connectcases/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/connectcases/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a related item (comments, tasks, and contacts) and associates it with a
 // case.
 //
 // There's a quota for the number of fields allowed in a Custom type related item.
-// See [Amazon Connect Cases quotas].
+// See [Connect Customer Cases quotas].
+//
+// There's a quota for the number of SLAs that can be attached to a case. See [Connect Customer Cases quotas].
 //
 // # Use cases
 //
@@ -28,7 +29,7 @@ import (
 //
 //   - SLAs, to capture target resolution goals
 //
-//   - Cases, to capture related Amazon Connect Cases
+//   - Cases, to capture related Connect Customer Cases
 //
 //   - Files, such as policy documentation or customer-provided attachments
 //
@@ -46,17 +47,19 @@ import (
 //     a contactArn ). All Related Items have their own internal identifier, the
 //     relatedItemArn . Examples of related items include comments and contacts .
 //
-//   - If you provide a value for performedBy.userArn you must also have [DescribeUser]
+//   - If you provide a value for performedBy.userArn , you must also have [DescribeUser]
 //     permission on the ARN of the user that you provide.
 //
-//   - The type field is reserved for internal use only.
+//   - If the case is the secondary case of a merge that is running, the request
+//     fails with a ConflictException . For more information, see [StartMergeCases].
 //
-// Endpoints: See [Amazon Connect endpoints and quotas].
+// Endpoints: See [Connect Customer endpoints and quotas].
 //
 // [DescribeUser]: https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html
-// [Amazon Connect Cases quotas]: https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas
 // [DescribeContact]: https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeContact.html
-// [Amazon Connect endpoints and quotas]: https://docs.aws.amazon.com/general/latest/gr/connect_region.html
+// [Connect Customer Cases quotas]: https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas
+// [StartMergeCases]: https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html
+// [Connect Customer endpoints and quotas]: https://docs.aws.amazon.com/general/latest/gr/connect_region.html
 func (c *Client) CreateRelatedItem(ctx context.Context, params *CreateRelatedItemInput, optFns ...func(*Options)) (*CreateRelatedItemOutput, error) {
 	if params == nil {
 		params = &CreateRelatedItemInput{}
@@ -100,6 +103,54 @@ type CreateRelatedItemInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateRelatedItemInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateRelatedItemRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateRelatedItemInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CaseId != nil {
+		s.WriteString(schemas.CreateRelatedItemRequest_caseId, *v.CaseId)
+	}
+	if v.Content != nil {
+		serializeRelatedItemInputContent(s, schemas.CreateRelatedItemRequest_content, v.Content)
+	}
+	if v.DomainId != nil {
+		s.WriteString(schemas.CreateRelatedItemRequest_domainId, *v.DomainId)
+	}
+	if v.PerformedBy != nil {
+		serializeUserUnion(s, schemas.CreateRelatedItemRequest_performedBy, v.PerformedBy)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.CreateRelatedItemRequest_type, string(v.Type))
+	}
+}
+func (v *CreateRelatedItemInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateRelatedItemRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateRelatedItemRequest_caseId:
+			v.CaseId = new(string)
+			return d.ReadString(schemas.CreateRelatedItemRequest_caseId, v.CaseId)
+		case schemas.CreateRelatedItemRequest_content:
+			return deserializeRelatedItemInputContent(d, schemas.CreateRelatedItemRequest_content, &v.Content)
+		case schemas.CreateRelatedItemRequest_domainId:
+			v.DomainId = new(string)
+			return d.ReadString(schemas.CreateRelatedItemRequest_domainId, v.DomainId)
+		case schemas.CreateRelatedItemRequest_performedBy:
+			return deserializeUserUnion(d, schemas.CreateRelatedItemRequest_performedBy, &v.PerformedBy)
+		case schemas.CreateRelatedItemRequest_type:
+			var ev string
+			if err := d.ReadString(schemas.CreateRelatedItemRequest_type, &ev); err != nil {
+				return err
+			}
+			v.Type = types.RelatedItemType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 type CreateRelatedItemOutput struct {
 
 	// The Amazon Resource Name (ARN) of the related item.
@@ -118,77 +169,54 @@ type CreateRelatedItemOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateRelatedItemOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateRelatedItemResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateRelatedItemOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RelatedItemArn != nil {
+		s.WriteString(schemas.CreateRelatedItemResponse_relatedItemArn, *v.RelatedItemArn)
+	}
+	if v.RelatedItemId != nil {
+		s.WriteString(schemas.CreateRelatedItemResponse_relatedItemId, *v.RelatedItemId)
+	}
+}
+func (v *CreateRelatedItemOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateRelatedItemResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateRelatedItemResponse_relatedItemArn:
+			v.RelatedItemArn = new(string)
+			return d.ReadString(schemas.CreateRelatedItemResponse_relatedItemArn, v.RelatedItemArn)
+		case schemas.CreateRelatedItemResponse_relatedItemId:
+			v.RelatedItemId = new(string)
+			return d.ReadString(schemas.CreateRelatedItemResponse_relatedItemId, v.RelatedItemId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateRelatedItemMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateRelatedItem, schemas.CreateRelatedItemRequest, schemas.CreateRelatedItemResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateRelatedItem{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateRelatedItem, schemas.CreateRelatedItemRequest, schemas.CreateRelatedItemResponse), output: &CreateRelatedItemOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateRelatedItem{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateRelatedItem"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateRelatedItemValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateRelatedItem(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -203,22 +231,8 @@ func (c *Client) addOperationCreateRelatedItemMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateRelatedItem(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateRelatedItem",
-	}
 }

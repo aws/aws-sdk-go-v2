@@ -50,6 +50,26 @@ func (m *validateOpCancelLegalHold) HandleInitialize(ctx context.Context, in mid
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateBackupAccessPoint struct {
+}
+
+func (*validateOpCreateBackupAccessPoint) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateBackupAccessPoint) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateBackupAccessPointInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateBackupAccessPointInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateBackupPlan struct {
 }
 
@@ -145,6 +165,26 @@ func (m *validateOpCreateLegalHold) HandleInitialize(ctx context.Context, in mid
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpCreateLegalHoldInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateLocalBackupVault struct {
+}
+
+func (*validateOpCreateLocalBackupVault) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateLocalBackupVault) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateLocalBackupVaultInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateLocalBackupVaultInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -265,6 +305,26 @@ func (m *validateOpCreateTieringConfiguration) HandleInitialize(ctx context.Cont
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpCreateTieringConfigurationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteBackupAccessPoint struct {
+}
+
+func (*validateOpDeleteBackupAccessPoint) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteBackupAccessPoint) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteBackupAccessPointInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteBackupAccessPointInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -505,6 +565,26 @@ func (m *validateOpDeleteTieringConfiguration) HandleInitialize(ctx context.Cont
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteTieringConfigurationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDescribeBackupAccessPoint struct {
+}
+
+func (*validateOpDescribeBackupAccessPoint) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeBackupAccessPoint) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeBackupAccessPointInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeBackupAccessPointInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -930,6 +1010,26 @@ func (m *validateOpGetLegalHold) HandleInitialize(ctx context.Context, in middle
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetPITRMalwareScanResults struct {
+}
+
+func (*validateOpGetPITRMalwareScanResults) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetPITRMalwareScanResults) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetPITRMalwareScanResultsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetPITRMalwareScanResultsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetRecoveryPointIndexDetails struct {
 }
 
@@ -1065,6 +1165,46 @@ func (m *validateOpGetTieringConfiguration) HandleInitialize(ctx context.Context
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetTieringConfigurationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListBackupAccessPointsByRecoveryPoint struct {
+}
+
+func (*validateOpListBackupAccessPointsByRecoveryPoint) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListBackupAccessPointsByRecoveryPoint) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListBackupAccessPointsByRecoveryPointInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListBackupAccessPointsByRecoveryPointInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListBackupAccessPointsByResource struct {
+}
+
+func (*validateOpListBackupAccessPointsByResource) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListBackupAccessPointsByResource) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListBackupAccessPointsByResourceInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListBackupAccessPointsByResourceInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1698,6 +1838,10 @@ func addOpCancelLegalHoldValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCancelLegalHold{}, middleware.After)
 }
 
+func addOpCreateBackupAccessPointValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateBackupAccessPoint{}, middleware.After)
+}
+
 func addOpCreateBackupPlanValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateBackupPlan{}, middleware.After)
 }
@@ -1716,6 +1860,10 @@ func addOpCreateFrameworkValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpCreateLegalHoldValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateLegalHold{}, middleware.After)
+}
+
+func addOpCreateLocalBackupVaultValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateLocalBackupVault{}, middleware.After)
 }
 
 func addOpCreateLogicallyAirGappedBackupVaultValidationMiddleware(stack *middleware.Stack) error {
@@ -1740,6 +1888,10 @@ func addOpCreateRestoreTestingSelectionValidationMiddleware(stack *middleware.St
 
 func addOpCreateTieringConfigurationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateTieringConfiguration{}, middleware.After)
+}
+
+func addOpDeleteBackupAccessPointValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteBackupAccessPoint{}, middleware.After)
 }
 
 func addOpDeleteBackupPlanValidationMiddleware(stack *middleware.Stack) error {
@@ -1788,6 +1940,10 @@ func addOpDeleteRestoreTestingSelectionValidationMiddleware(stack *middleware.St
 
 func addOpDeleteTieringConfigurationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteTieringConfiguration{}, middleware.After)
+}
+
+func addOpDescribeBackupAccessPointValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeBackupAccessPoint{}, middleware.After)
 }
 
 func addOpDescribeBackupJobValidationMiddleware(stack *middleware.Stack) error {
@@ -1874,6 +2030,10 @@ func addOpGetLegalHoldValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetLegalHold{}, middleware.After)
 }
 
+func addOpGetPITRMalwareScanResultsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetPITRMalwareScanResults{}, middleware.After)
+}
+
 func addOpGetRecoveryPointIndexDetailsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetRecoveryPointIndexDetails{}, middleware.After)
 }
@@ -1900,6 +2060,14 @@ func addOpGetRestoreTestingSelectionValidationMiddleware(stack *middleware.Stack
 
 func addOpGetTieringConfigurationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetTieringConfiguration{}, middleware.After)
+}
+
+func addOpListBackupAccessPointsByRecoveryPointValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListBackupAccessPointsByRecoveryPoint{}, middleware.After)
+}
+
+func addOpListBackupAccessPointsByResourceValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListBackupAccessPointsByResource{}, middleware.After)
 }
 
 func addOpListBackupPlanVersionsValidationMiddleware(stack *middleware.Stack) error {
@@ -2062,6 +2230,11 @@ func validateBackupRuleInput(v *types.BackupRuleInput) error {
 	if v.CopyActions != nil {
 		if err := validateCopyActions(v.CopyActions); err != nil {
 			invalidParams.AddNested("CopyActions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.LocalBackupConfiguration != nil {
+		if err := validateLocalBackupConfiguration(v.LocalBackupConfiguration); err != nil {
+			invalidParams.AddNested("LocalBackupConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -2266,6 +2439,21 @@ func validateListOfTags(v []types.Condition) error {
 	}
 }
 
+func validateLocalBackupConfiguration(v *types.LocalBackupConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LocalBackupConfiguration"}
+	if v.DeleteAfterDays == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DeleteAfterDays"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateProtectedResourceConditions(v *types.ProtectedResourceConditions) error {
 	if v == nil {
 		return nil
@@ -2327,6 +2515,27 @@ func validateReportSetting(v *types.ReportSetting) error {
 	invalidParams := smithy.InvalidParamsError{Context: "ReportSetting"}
 	if v.ReportTemplate == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ReportTemplate"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateReportsInS3Configuration(v *types.ReportsInS3Configuration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ReportsInS3Configuration"}
+	if v.BucketName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("BucketName"))
+	}
+	if v.ExpectedBucketOwner == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExpectedBucketOwner"))
+	}
+	if v.ResourceTypes == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceTypes"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2520,6 +2729,24 @@ func validateOpCancelLegalHoldInput(v *CancelLegalHoldInput) error {
 	}
 }
 
+func validateOpCreateBackupAccessPointInput(v *CreateBackupAccessPointInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateBackupAccessPointInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.RecoveryPointArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RecoveryPointArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateBackupPlanInput(v *CreateBackupPlanInput) error {
 	if v == nil {
 		return nil
@@ -2613,6 +2840,27 @@ func validateOpCreateLegalHoldInput(v *CreateLegalHoldInput) error {
 		if err := validateRecoveryPointSelection(v.RecoveryPointSelection); err != nil {
 			invalidParams.AddNested("RecoveryPointSelection", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateLocalBackupVaultInput(v *CreateLocalBackupVaultInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateLocalBackupVaultInput"}
+	if v.ApplianceArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ApplianceArn"))
+	}
+	if v.BackupVaultName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("BackupVaultName"))
+	}
+	if v.EncryptionKeyArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EncryptionKeyArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2738,6 +2986,21 @@ func validateOpCreateTieringConfigurationInput(v *CreateTieringConfigurationInpu
 		if err := validateTieringConfigurationInputForCreate(v.TieringConfiguration); err != nil {
 			invalidParams.AddNested("TieringConfiguration", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteBackupAccessPointInput(v *DeleteBackupAccessPointInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteBackupAccessPointInput"}
+	if v.AccessPointArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AccessPointArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2927,6 +3190,21 @@ func validateOpDeleteTieringConfigurationInput(v *DeleteTieringConfigurationInpu
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteTieringConfigurationInput"}
 	if v.TieringConfigurationName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TieringConfigurationName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDescribeBackupAccessPointInput(v *DescribeBackupAccessPointInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeBackupAccessPointInput"}
+	if v.AccessPointArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AccessPointArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3262,6 +3540,30 @@ func validateOpGetLegalHoldInput(v *GetLegalHoldInput) error {
 	}
 }
 
+func validateOpGetPITRMalwareScanResultsInput(v *GetPITRMalwareScanResultsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetPITRMalwareScanResultsInput"}
+	if v.RecoveryPointArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RecoveryPointArn"))
+	}
+	if v.BackupVaultName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("BackupVaultName"))
+	}
+	if v.ScanEndTime == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ScanEndTime"))
+	}
+	if len(v.MalwareScanner) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("MalwareScanner"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetRecoveryPointIndexDetailsInput(v *GetRecoveryPointIndexDetailsInput) error {
 	if v == nil {
 		return nil
@@ -3371,6 +3673,36 @@ func validateOpGetTieringConfigurationInput(v *GetTieringConfigurationInput) err
 	invalidParams := smithy.InvalidParamsError{Context: "GetTieringConfigurationInput"}
 	if v.TieringConfigurationName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TieringConfigurationName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListBackupAccessPointsByRecoveryPointInput(v *ListBackupAccessPointsByRecoveryPointInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListBackupAccessPointsByRecoveryPointInput"}
+	if v.RecoveryPointArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RecoveryPointArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListBackupAccessPointsByResourceInput(v *ListBackupAccessPointsByResourceInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListBackupAccessPointsByResourceInput"}
+	if v.ResourceArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3572,6 +3904,11 @@ func validateOpPutBackupVaultNotificationsInput(v *PutBackupVaultNotificationsIn
 	}
 	if v.BackupVaultEvents == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("BackupVaultEvents"))
+	}
+	if v.ReportsInS3 != nil {
+		if err := validateReportsInS3Configuration(v.ReportsInS3); err != nil {
+			invalidParams.AddNested("ReportsInS3", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

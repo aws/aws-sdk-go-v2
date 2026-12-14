@@ -4,18 +4,16 @@ package rdsdata
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rdsdata/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rdsdata/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Runs one or more SQL statements.
 //
-// This operation isn't supported for Aurora Serverless v2 and provisioned DB
-// clusters. For Aurora Serverless v1 DB clusters, the operation is deprecated. Use
-// the BatchExecuteStatement or ExecuteStatement operation.
+// This operation is deprecated. Please use the BatchExecuteStatement or
+// ExecuteStatement operation.
 //
 // Deprecated: The ExecuteSql API is deprecated, please use the ExecuteStatement
 // API.
@@ -72,6 +70,52 @@ type ExecuteSqlInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ExecuteSqlInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExecuteSqlRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExecuteSqlInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AwsSecretStoreArn != nil {
+		s.WriteString(schemas.ExecuteSqlRequest_awsSecretStoreArn, *v.AwsSecretStoreArn)
+	}
+	if v.Database != nil {
+		s.WriteString(schemas.ExecuteSqlRequest_database, *v.Database)
+	}
+	if v.DbClusterOrInstanceArn != nil {
+		s.WriteString(schemas.ExecuteSqlRequest_dbClusterOrInstanceArn, *v.DbClusterOrInstanceArn)
+	}
+	if v.Schema != nil {
+		s.WriteString(schemas.ExecuteSqlRequest_schema, *v.Schema)
+	}
+	if v.SqlStatements != nil {
+		s.WriteString(schemas.ExecuteSqlRequest_sqlStatements, *v.SqlStatements)
+	}
+}
+func (v *ExecuteSqlInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExecuteSqlRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExecuteSqlRequest_awsSecretStoreArn:
+			v.AwsSecretStoreArn = new(string)
+			return d.ReadString(schemas.ExecuteSqlRequest_awsSecretStoreArn, v.AwsSecretStoreArn)
+		case schemas.ExecuteSqlRequest_database:
+			v.Database = new(string)
+			return d.ReadString(schemas.ExecuteSqlRequest_database, v.Database)
+		case schemas.ExecuteSqlRequest_dbClusterOrInstanceArn:
+			v.DbClusterOrInstanceArn = new(string)
+			return d.ReadString(schemas.ExecuteSqlRequest_dbClusterOrInstanceArn, v.DbClusterOrInstanceArn)
+		case schemas.ExecuteSqlRequest_schema:
+			v.Schema = new(string)
+			return d.ReadString(schemas.ExecuteSqlRequest_schema, v.Schema)
+		case schemas.ExecuteSqlRequest_sqlStatements:
+			v.SqlStatements = new(string)
+			return d.ReadString(schemas.ExecuteSqlRequest_sqlStatements, v.SqlStatements)
+		}
+		return nil
+	})
+}
+
 // The response elements represent the output of a request to run one or more SQL
 // statements.
 type ExecuteSqlOutput struct {
@@ -85,77 +129,47 @@ type ExecuteSqlOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ExecuteSqlOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExecuteSqlResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExecuteSqlOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SqlStatementResults != nil {
+		serializeSqlStatementResults(s, schemas.ExecuteSqlResponse_sqlStatementResults, v.SqlStatementResults)
+	}
+}
+func (v *ExecuteSqlOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExecuteSqlResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExecuteSqlResponse_sqlStatementResults:
+			return deserializeSqlStatementResults(d, schemas.ExecuteSqlResponse_sqlStatementResults, &v.SqlStatementResults)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationExecuteSqlMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ExecuteSql, schemas.ExecuteSqlRequest, schemas.ExecuteSqlResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpExecuteSql{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ExecuteSql, schemas.ExecuteSqlRequest, schemas.ExecuteSqlResponse), output: &ExecuteSqlOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpExecuteSql{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ExecuteSql"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpExecuteSqlValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opExecuteSql(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -170,22 +184,8 @@ func (c *Client) addOperationExecuteSqlMiddlewares(stack *middleware.Stack, opti
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opExecuteSql(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ExecuteSql",
-	}
 }

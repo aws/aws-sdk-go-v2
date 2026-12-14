@@ -5,10 +5,10 @@ package rekognition
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rekognition/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rekognition/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Gets the label detection results of a Amazon Rekognition Video analysis started
@@ -129,6 +129,30 @@ type GetLabelDetectionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetLabelDetectionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetLabelDetectionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetLabelDetectionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AggregateBy != "" {
+		s.WriteString(schemas.GetLabelDetectionRequest_AggregateBy, string(v.AggregateBy))
+	}
+	if v.JobId != nil {
+		s.WriteString(schemas.GetLabelDetectionRequest_JobId, *v.JobId)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.GetLabelDetectionRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetLabelDetectionRequest_NextToken, *v.NextToken)
+	}
+	if v.SortBy != "" {
+		s.WriteString(schemas.GetLabelDetectionRequest_SortBy, string(v.SortBy))
+	}
+}
+
 type GetLabelDetectionOutput struct {
 
 	// Information about the paramters used when getting a response. Includes
@@ -179,77 +203,111 @@ type GetLabelDetectionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetLabelDetectionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetLabelDetectionResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetLabelDetectionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GetRequestMetadata != nil {
+		s.WriteStruct(schemas.GetLabelDetectionResponse_GetRequestMetadata)
+		v.GetRequestMetadata.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.JobId != nil {
+		s.WriteString(schemas.GetLabelDetectionResponse_JobId, *v.JobId)
+	}
+	if v.JobStatus != "" {
+		s.WriteString(schemas.GetLabelDetectionResponse_JobStatus, string(v.JobStatus))
+	}
+	if v.JobTag != nil {
+		s.WriteString(schemas.GetLabelDetectionResponse_JobTag, *v.JobTag)
+	}
+	if v.LabelModelVersion != nil {
+		s.WriteString(schemas.GetLabelDetectionResponse_LabelModelVersion, *v.LabelModelVersion)
+	}
+	if v.Labels != nil {
+		serializeLabelDetections(s, schemas.GetLabelDetectionResponse_Labels, v.Labels)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetLabelDetectionResponse_NextToken, *v.NextToken)
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.GetLabelDetectionResponse_StatusMessage, *v.StatusMessage)
+	}
+	if v.Video != nil {
+		s.WriteStruct(schemas.GetLabelDetectionResponse_Video)
+		v.Video.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VideoMetadata != nil {
+		s.WriteStruct(schemas.GetLabelDetectionResponse_VideoMetadata)
+		v.VideoMetadata.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetLabelDetectionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetLabelDetectionResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetLabelDetectionResponse_GetRequestMetadata:
+			v.GetRequestMetadata = &types.GetLabelDetectionRequestMetadata{}
+			return v.GetRequestMetadata.Deserialize(d)
+		case schemas.GetLabelDetectionResponse_JobId:
+			v.JobId = new(string)
+			return d.ReadString(schemas.GetLabelDetectionResponse_JobId, v.JobId)
+		case schemas.GetLabelDetectionResponse_JobStatus:
+			var ev string
+			if err := d.ReadString(schemas.GetLabelDetectionResponse_JobStatus, &ev); err != nil {
+				return err
+			}
+			v.JobStatus = types.VideoJobStatus(ev)
+			return nil
+		case schemas.GetLabelDetectionResponse_JobTag:
+			v.JobTag = new(string)
+			return d.ReadString(schemas.GetLabelDetectionResponse_JobTag, v.JobTag)
+		case schemas.GetLabelDetectionResponse_LabelModelVersion:
+			v.LabelModelVersion = new(string)
+			return d.ReadString(schemas.GetLabelDetectionResponse_LabelModelVersion, v.LabelModelVersion)
+		case schemas.GetLabelDetectionResponse_Labels:
+			return deserializeLabelDetections(d, schemas.GetLabelDetectionResponse_Labels, &v.Labels)
+		case schemas.GetLabelDetectionResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.GetLabelDetectionResponse_NextToken, v.NextToken)
+		case schemas.GetLabelDetectionResponse_StatusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.GetLabelDetectionResponse_StatusMessage, v.StatusMessage)
+		case schemas.GetLabelDetectionResponse_Video:
+			v.Video = &types.Video{}
+			return v.Video.Deserialize(d)
+		case schemas.GetLabelDetectionResponse_VideoMetadata:
+			v.VideoMetadata = &types.VideoMetadata{}
+			return v.VideoMetadata.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetLabelDetectionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetLabelDetection, schemas.GetLabelDetectionRequest, schemas.GetLabelDetectionResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpGetLabelDetection{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetLabelDetection, schemas.GetLabelDetectionRequest, schemas.GetLabelDetectionResponse), output: &GetLabelDetectionOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpGetLabelDetection{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetLabelDetection"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetLabelDetectionValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetLabelDetection(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -262,12 +320,6 @@ func (c *Client) addOperationGetLabelDetectionMiddlewares(stack *middleware.Stac
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -370,11 +422,3 @@ type GetLabelDetectionAPIClient interface {
 }
 
 var _ GetLabelDetectionAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opGetLabelDetection(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetLabelDetection",
-	}
-}

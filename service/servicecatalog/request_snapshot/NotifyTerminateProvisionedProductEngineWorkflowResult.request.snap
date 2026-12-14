@@ -1,0 +1,7 @@
+POST /service/AWS242ServiceCatalogService/operation/NotifyTerminateProvisionedProductEngineWorkflowResult
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿mFailureReasonq__FailureReason__pIdempotencyTokent__IdempotencyToken__hRecordIdl__RecordId__fStatusiSUCCEEDEDmWorkflowTokenq__WorkflowToken__ÿ

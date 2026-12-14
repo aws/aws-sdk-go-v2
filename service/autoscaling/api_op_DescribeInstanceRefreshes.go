@@ -5,10 +5,10 @@ package autoscaling
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/autoscaling/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/autoscaling/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Gets information about the instance refreshes for the specified Auto Scaling
@@ -63,6 +63,45 @@ type DescribeInstanceRefreshesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeInstanceRefreshesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeInstanceRefreshesType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeInstanceRefreshesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoScalingGroupName != nil {
+		s.WriteString(schemas.DescribeInstanceRefreshesType_AutoScalingGroupName, *v.AutoScalingGroupName)
+	}
+	if v.InstanceRefreshIds != nil {
+		serializeInstanceRefreshIds(s, schemas.DescribeInstanceRefreshesType_InstanceRefreshIds, v.InstanceRefreshIds)
+	}
+	if v.MaxRecords != nil {
+		s.WriteInt32(schemas.DescribeInstanceRefreshesType_MaxRecords, *v.MaxRecords)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeInstanceRefreshesType_NextToken, *v.NextToken)
+	}
+}
+func (v *DescribeInstanceRefreshesInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeInstanceRefreshesType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeInstanceRefreshesType_AutoScalingGroupName:
+			v.AutoScalingGroupName = new(string)
+			return d.ReadString(schemas.DescribeInstanceRefreshesType_AutoScalingGroupName, v.AutoScalingGroupName)
+		case schemas.DescribeInstanceRefreshesType_InstanceRefreshIds:
+			return deserializeInstanceRefreshIds(d, schemas.DescribeInstanceRefreshesType_InstanceRefreshIds, &v.InstanceRefreshIds)
+		case schemas.DescribeInstanceRefreshesType_MaxRecords:
+			v.MaxRecords = new(int32)
+			return d.ReadInt32(schemas.DescribeInstanceRefreshesType_MaxRecords, v.MaxRecords)
+		case schemas.DescribeInstanceRefreshesType_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeInstanceRefreshesType_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
+
 type DescribeInstanceRefreshesOutput struct {
 
 	// The instance refreshes for the specified group, sorted by creation timestamp in
@@ -81,77 +120,53 @@ type DescribeInstanceRefreshesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeInstanceRefreshesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeInstanceRefreshesAnswer)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeInstanceRefreshesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InstanceRefreshes != nil {
+		serializeInstanceRefreshes(s, schemas.DescribeInstanceRefreshesAnswer_InstanceRefreshes, v.InstanceRefreshes)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeInstanceRefreshesAnswer_NextToken, *v.NextToken)
+	}
+}
+func (v *DescribeInstanceRefreshesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeInstanceRefreshesAnswer, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeInstanceRefreshesAnswer_InstanceRefreshes:
+			return deserializeInstanceRefreshes(d, schemas.DescribeInstanceRefreshesAnswer_InstanceRefreshes, &v.InstanceRefreshes)
+		case schemas.DescribeInstanceRefreshesAnswer_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeInstanceRefreshesAnswer_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeInstanceRefreshesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeInstanceRefreshes, schemas.DescribeInstanceRefreshesType, schemas.DescribeInstanceRefreshesAnswer)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeInstanceRefreshes{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeInstanceRefreshes, schemas.DescribeInstanceRefreshesType, schemas.DescribeInstanceRefreshesAnswer), output: &DescribeInstanceRefreshesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeInstanceRefreshes{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeInstanceRefreshes"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeInstanceRefreshesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeInstanceRefreshes(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -164,12 +179,6 @@ func (c *Client) addOperationDescribeInstanceRefreshesMiddlewares(stack *middlew
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -273,11 +282,3 @@ type DescribeInstanceRefreshesAPIClient interface {
 }
 
 var _ DescribeInstanceRefreshesAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeInstanceRefreshes(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeInstanceRefreshes",
-	}
-}

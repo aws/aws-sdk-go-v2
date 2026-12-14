@@ -4,11 +4,10 @@ package bedrockagent
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/bedrockagent/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/bedrockagent/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Updates the configuration of a knowledge base with the fields that you specify.
@@ -71,11 +70,74 @@ type UpdateKnowledgeBaseInput struct {
 	// Specifies a new description for the knowledge base.
 	Description *string
 
+	// Specifies up to 30 custom metadata field configurations for a managed knowledge
+	// base.
+	//
+	// The list that you specify replaces the existing configurations. The update
+	// removes any configuration that you leave out, and its field is no longer
+	// searchable. An empty list removes all configurations. If you don't specify a
+	// list, the existing configurations don't change.
+	MetadataConfigurations []types.MetadataConfiguration
+
 	// Specifies the configuration for the vector store used for the knowledge base.
 	// You must use the same configuration as when the knowledge base was created.
 	StorageConfiguration *types.StorageConfiguration
 
+	// Specifies up to 5 identity sources that you want the knowledge base to trust
+	// for identity-enhanced sessions. An identity source is an AWS IAM Identity Center
+	// identity store or an AWS Identity and Access Management (IAM) identity provider.
+	//
+	// The list that you specify replaces the existing list. To remove all identity
+	// sources, specify an empty list. If you don't specify a list, the knowledge base
+	// keeps its current identity sources.
+	TrustedIdentitySources []types.TrustedIdentitySource
+
+	// Specifies the end-user identity that you want the knowledge base to use to
+	// filter retrieval results by document access controls. If you don't specify a
+	// value, the knowledge base keeps its current value.
+	UserContextModeForRetrieval types.UserContextModeForRetrieval
+
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateKnowledgeBaseInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateKnowledgeBaseRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateKnowledgeBaseInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.UpdateKnowledgeBaseRequest_description, *v.Description)
+	}
+	if v.KnowledgeBaseConfiguration != nil {
+		s.WriteStruct(schemas.UpdateKnowledgeBaseRequest_knowledgeBaseConfiguration)
+		v.KnowledgeBaseConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.KnowledgeBaseId != nil {
+		s.WriteString(schemas.UpdateKnowledgeBaseRequest_knowledgeBaseId, *v.KnowledgeBaseId)
+	}
+	if v.MetadataConfigurations != nil {
+		serializeMetadataConfigurations(s, schemas.UpdateKnowledgeBaseRequest_metadataConfigurations, v.MetadataConfigurations)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.UpdateKnowledgeBaseRequest_name, *v.Name)
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.UpdateKnowledgeBaseRequest_roleArn, *v.RoleArn)
+	}
+	if v.StorageConfiguration != nil {
+		s.WriteStruct(schemas.UpdateKnowledgeBaseRequest_storageConfiguration)
+		v.StorageConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TrustedIdentitySources != nil {
+		serializeTrustedIdentitySources(s, schemas.UpdateKnowledgeBaseRequest_trustedIdentitySources, v.TrustedIdentitySources)
+	}
+	if v.UserContextModeForRetrieval != "" {
+		s.WriteString(schemas.UpdateKnowledgeBaseRequest_userContextModeForRetrieval, string(v.UserContextModeForRetrieval))
+	}
 }
 
 type UpdateKnowledgeBaseOutput struct {
@@ -91,77 +153,50 @@ type UpdateKnowledgeBaseOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateKnowledgeBaseOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateKnowledgeBaseResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateKnowledgeBaseOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KnowledgeBase != nil {
+		s.WriteStruct(schemas.UpdateKnowledgeBaseResponse_knowledgeBase)
+		v.KnowledgeBase.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateKnowledgeBaseOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateKnowledgeBaseResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateKnowledgeBaseResponse_knowledgeBase:
+			v.KnowledgeBase = &types.KnowledgeBase{}
+			return v.KnowledgeBase.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateKnowledgeBaseMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateKnowledgeBase, schemas.UpdateKnowledgeBaseRequest, schemas.UpdateKnowledgeBaseResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpUpdateKnowledgeBase{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateKnowledgeBase, schemas.UpdateKnowledgeBaseRequest, schemas.UpdateKnowledgeBaseResponse), output: &UpdateKnowledgeBaseOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpUpdateKnowledgeBase{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateKnowledgeBase"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateKnowledgeBaseValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateKnowledgeBase(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -176,22 +211,8 @@ func (c *Client) addOperationUpdateKnowledgeBaseMiddlewares(stack *middleware.St
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateKnowledgeBase(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateKnowledgeBase",
-	}
 }

@@ -638,12 +638,14 @@ type DistributionMetricName string
 
 // Enum values for DistributionMetricName
 const (
-	DistributionMetricNameRequests         DistributionMetricName = "Requests"
-	DistributionMetricNameBytesDownloaded  DistributionMetricName = "BytesDownloaded"
-	DistributionMetricNameBytesUploaded    DistributionMetricName = "BytesUploaded"
-	DistributionMetricNameTotalErrorRate   DistributionMetricName = "TotalErrorRate"
-	DistributionMetricNameHttp4xxErrorRate DistributionMetricName = "Http4xxErrorRate"
-	DistributionMetricNameHttp5xxErrorRate DistributionMetricName = "Http5xxErrorRate"
+	DistributionMetricNameRequests           DistributionMetricName = "Requests"
+	DistributionMetricNameBytesDownloaded    DistributionMetricName = "BytesDownloaded"
+	DistributionMetricNameBytesUploaded      DistributionMetricName = "BytesUploaded"
+	DistributionMetricNameTotalErrorRate     DistributionMetricName = "TotalErrorRate"
+	DistributionMetricNameHttp4xxErrorRate   DistributionMetricName = "Http4xxErrorRate"
+	DistributionMetricNameHttp5xxErrorRate   DistributionMetricName = "Http5xxErrorRate"
+	DistributionMetricNameWafAllowedRequests DistributionMetricName = "WafAllowedRequests"
+	DistributionMetricNameWafBlockedRequests DistributionMetricName = "WafBlockedRequests"
 )
 
 // Values returns all known values for DistributionMetricName. Note that this can
@@ -658,6 +660,8 @@ func (DistributionMetricName) Values() []DistributionMetricName {
 		"TotalErrorRate",
 		"Http4xxErrorRate",
 		"Http5xxErrorRate",
+		"WafAllowedRequests",
+		"WafBlockedRequests",
 	}
 }
 
@@ -908,6 +912,73 @@ func (InstanceHealthState) Values() []InstanceHealthState {
 	}
 }
 
+type InstanceHealthStatusDetailName string
+
+// Enum values for InstanceHealthStatusDetailName
+const (
+	InstanceHealthStatusDetailNameReachability InstanceHealthStatusDetailName = "reachability"
+)
+
+// Values returns all known values for InstanceHealthStatusDetailName. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InstanceHealthStatusDetailName) Values() []InstanceHealthStatusDetailName {
+	return []InstanceHealthStatusDetailName{
+		"reachability",
+	}
+}
+
+type InstanceHealthStatusDetailValue string
+
+// Enum values for InstanceHealthStatusDetailValue
+const (
+	InstanceHealthStatusDetailValuePassed           InstanceHealthStatusDetailValue = "passed"
+	InstanceHealthStatusDetailValueFailed           InstanceHealthStatusDetailValue = "failed"
+	InstanceHealthStatusDetailValueInsufficientData InstanceHealthStatusDetailValue = "insufficient-data"
+	InstanceHealthStatusDetailValueInitializing     InstanceHealthStatusDetailValue = "initializing"
+)
+
+// Values returns all known values for InstanceHealthStatusDetailValue. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InstanceHealthStatusDetailValue) Values() []InstanceHealthStatusDetailValue {
+	return []InstanceHealthStatusDetailValue{
+		"passed",
+		"failed",
+		"insufficient-data",
+		"initializing",
+	}
+}
+
+type InstanceHealthStatusValue string
+
+// Enum values for InstanceHealthStatusValue
+const (
+	InstanceHealthStatusValueOk               InstanceHealthStatusValue = "ok"
+	InstanceHealthStatusValueImpaired         InstanceHealthStatusValue = "impaired"
+	InstanceHealthStatusValueInitializing     InstanceHealthStatusValue = "initializing"
+	InstanceHealthStatusValueInsufficientData InstanceHealthStatusValue = "insufficient-data"
+	InstanceHealthStatusValueNotApplicable    InstanceHealthStatusValue = "not-applicable"
+)
+
+// Values returns all known values for InstanceHealthStatusValue. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InstanceHealthStatusValue) Values() []InstanceHealthStatusValue {
+	return []InstanceHealthStatusValue{
+		"ok",
+		"impaired",
+		"initializing",
+		"insufficient-data",
+		"not-applicable",
+	}
+}
+
 type InstanceMetadataState string
 
 // Enum values for InstanceMetadataState
@@ -940,6 +1011,13 @@ const (
 	InstanceMetricNameBurstCapacityTime         InstanceMetricName = "BurstCapacityTime"
 	InstanceMetricNameBurstCapacityPercentage   InstanceMetricName = "BurstCapacityPercentage"
 	InstanceMetricNameMetadataNoToken           InstanceMetricName = "MetadataNoToken"
+	InstanceMetricNameDiskReadOps               InstanceMetricName = "DiskReadOps"
+	InstanceMetricNameDiskWriteOps              InstanceMetricName = "DiskWriteOps"
+	InstanceMetricNameDiskReadBytes             InstanceMetricName = "DiskReadBytes"
+	InstanceMetricNameDiskWriteBytes            InstanceMetricName = "DiskWriteBytes"
+	InstanceMetricNameDiskTotalReadTime         InstanceMetricName = "DiskTotalReadTime"
+	InstanceMetricNameDiskTotalWriteTime        InstanceMetricName = "DiskTotalWriteTime"
+	InstanceMetricNameDiskQueueLength           InstanceMetricName = "DiskQueueLength"
 )
 
 // Values returns all known values for InstanceMetricName. Note that this can be
@@ -957,6 +1035,13 @@ func (InstanceMetricName) Values() []InstanceMetricName {
 		"BurstCapacityTime",
 		"BurstCapacityPercentage",
 		"MetadataNoToken",
+		"DiskReadOps",
+		"DiskWriteOps",
+		"DiskReadBytes",
+		"DiskWriteBytes",
+		"DiskTotalReadTime",
+		"DiskTotalWriteTime",
+		"DiskQueueLength",
 	}
 }
 
@@ -1018,6 +1103,30 @@ func (IpAddressType) Values() []IpAddressType {
 		"dualstack",
 		"ipv4",
 		"ipv6",
+	}
+}
+
+type LightsailDistributionSubdomainStateEnum string
+
+// Enum values for LightsailDistributionSubdomainStateEnum
+const (
+	LightsailDistributionSubdomainStateEnumCreating  LightsailDistributionSubdomainStateEnum = "Creating"
+	LightsailDistributionSubdomainStateEnumAttaching LightsailDistributionSubdomainStateEnum = "Attaching"
+	LightsailDistributionSubdomainStateEnumAttached  LightsailDistributionSubdomainStateEnum = "Attached"
+	LightsailDistributionSubdomainStateEnumError     LightsailDistributionSubdomainStateEnum = "Error"
+)
+
+// Values returns all known values for LightsailDistributionSubdomainStateEnum.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LightsailDistributionSubdomainStateEnum) Values() []LightsailDistributionSubdomainStateEnum {
+	return []LightsailDistributionSubdomainStateEnum{
+		"Creating",
+		"Attaching",
+		"Attached",
+		"Error",
 	}
 }
 
@@ -1318,8 +1427,17 @@ const (
 	MetricNameFreeStorageSpace               MetricName = "FreeStorageSpace"
 	MetricNameNetworkReceiveThroughput       MetricName = "NetworkReceiveThroughput"
 	MetricNameNetworkTransmitThroughput      MetricName = "NetworkTransmitThroughput"
+	MetricNameFreeableMemory                 MetricName = "FreeableMemory"
+	MetricNameSwapUsage                      MetricName = "SwapUsage"
 	MetricNameBurstCapacityTime              MetricName = "BurstCapacityTime"
 	MetricNameBurstCapacityPercentage        MetricName = "BurstCapacityPercentage"
+	MetricNameDiskReadOps                    MetricName = "DiskReadOps"
+	MetricNameDiskWriteOps                   MetricName = "DiskWriteOps"
+	MetricNameDiskReadBytes                  MetricName = "DiskReadBytes"
+	MetricNameDiskWriteBytes                 MetricName = "DiskWriteBytes"
+	MetricNameDiskTotalReadTime              MetricName = "DiskTotalReadTime"
+	MetricNameDiskTotalWriteTime             MetricName = "DiskTotalWriteTime"
+	MetricNameDiskQueueLength                MetricName = "DiskQueueLength"
 )
 
 // Values returns all known values for MetricName. Note that this can be expanded
@@ -1351,8 +1469,17 @@ func (MetricName) Values() []MetricName {
 		"FreeStorageSpace",
 		"NetworkReceiveThroughput",
 		"NetworkTransmitThroughput",
+		"FreeableMemory",
+		"SwapUsage",
 		"BurstCapacityTime",
 		"BurstCapacityPercentage",
+		"DiskReadOps",
+		"DiskWriteOps",
+		"DiskReadBytes",
+		"DiskWriteBytes",
+		"DiskTotalReadTime",
+		"DiskTotalWriteTime",
+		"DiskQueueLength",
 	}
 }
 
@@ -1610,6 +1737,10 @@ const (
 	OperationTypeStartGUISession                      OperationType = "StartGUISession"
 	OperationTypeStopGUISession                       OperationType = "StopGUISession"
 	OperationTypeSetupInstanceHttps                   OperationType = "SetupInstanceHttps"
+	OperationTypeGetProfile                           OperationType = "GetProfile"
+	OperationTypeCreateSubdomain                      OperationType = "CreateSubdomain"
+	OperationTypeUpdateSubdomainAssociation           OperationType = "UpdateSubdomainAssociation"
+	OperationTypeDeleteSubdomain                      OperationType = "DeleteSubdomain"
 )
 
 // Values returns all known values for OperationType. Note that this can be
@@ -1701,6 +1832,10 @@ func (OperationType) Values() []OperationType {
 		"StartGUISession",
 		"StopGUISession",
 		"SetupInstanceHttps",
+		"GetProfile",
+		"CreateSubdomain",
+		"UpdateSubdomainAssociation",
+		"DeleteSubdomain",
 	}
 }
 
@@ -1741,6 +1876,25 @@ func (OriginProtocolPolicyEnum) Values() []OriginProtocolPolicyEnum {
 	return []OriginProtocolPolicyEnum{
 		"http-only",
 		"https-only",
+	}
+}
+
+type PartnerStatus string
+
+// Enum values for PartnerStatus
+const (
+	PartnerStatusActive    PartnerStatus = "Active"
+	PartnerStatusSuspended PartnerStatus = "Suspended"
+)
+
+// Values returns all known values for PartnerStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PartnerStatus) Values() []PartnerStatus {
+	return []PartnerStatus{
+		"Active",
+		"Suspended",
 	}
 }
 
@@ -1830,6 +1984,25 @@ func (PricingUnit) Values() []PricingUnit {
 	}
 }
 
+type ProfileType string
+
+// Enum values for ProfileType
+const (
+	ProfileTypeLightsailor      ProfileType = "Lightsailor"
+	ProfileTypeLightsailPartner ProfileType = "LightsailPartner"
+)
+
+// Values returns all known values for ProfileType. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ProfileType) Values() []ProfileType {
+	return []ProfileType{
+		"Lightsailor",
+		"LightsailPartner",
+	}
+}
+
 type R53HostedZoneDeletionStateCode string
 
 // Enum values for R53HostedZoneDeletionStateCode
@@ -1888,7 +2061,9 @@ const (
 	RegionNameEuWest3      RegionName = "eu-west-3"
 	RegionNameEuCentral1   RegionName = "eu-central-1"
 	RegionNameEuNorth1     RegionName = "eu-north-1"
+	RegionNameEuSouth2     RegionName = "eu-south-2"
 	RegionNameCaCentral1   RegionName = "ca-central-1"
+	RegionNameApEast1      RegionName = "ap-east-1"
 	RegionNameApSouth1     RegionName = "ap-south-1"
 	RegionNameApSoutheast1 RegionName = "ap-southeast-1"
 	RegionNameApSoutheast2 RegionName = "ap-southeast-2"
@@ -1896,6 +2071,7 @@ const (
 	RegionNameApNortheast2 RegionName = "ap-northeast-2"
 	RegionNameApSoutheast3 RegionName = "ap-southeast-3"
 	RegionNameApSoutheast5 RegionName = "ap-southeast-5"
+	RegionNameSaEast1      RegionName = "sa-east-1"
 )
 
 // Values returns all known values for RegionName. Note that this can be expanded
@@ -1913,7 +2089,9 @@ func (RegionName) Values() []RegionName {
 		"eu-west-3",
 		"eu-central-1",
 		"eu-north-1",
+		"eu-south-2",
 		"ca-central-1",
+		"ap-east-1",
 		"ap-south-1",
 		"ap-southeast-1",
 		"ap-southeast-2",
@@ -1921,6 +2099,7 @@ func (RegionName) Values() []RegionName {
 		"ap-northeast-2",
 		"ap-southeast-3",
 		"ap-southeast-5",
+		"sa-east-1",
 	}
 }
 
@@ -1951,6 +2130,8 @@ const (
 	RelationalDatabaseMetricNameFreeStorageSpace          RelationalDatabaseMetricName = "FreeStorageSpace"
 	RelationalDatabaseMetricNameNetworkReceiveThroughput  RelationalDatabaseMetricName = "NetworkReceiveThroughput"
 	RelationalDatabaseMetricNameNetworkTransmitThroughput RelationalDatabaseMetricName = "NetworkTransmitThroughput"
+	RelationalDatabaseMetricNameFreeableMemory            RelationalDatabaseMetricName = "FreeableMemory"
+	RelationalDatabaseMetricNameSwapUsage                 RelationalDatabaseMetricName = "SwapUsage"
 )
 
 // Values returns all known values for RelationalDatabaseMetricName. Note that
@@ -1966,6 +2147,8 @@ func (RelationalDatabaseMetricName) Values() []RelationalDatabaseMetricName {
 		"FreeStorageSpace",
 		"NetworkReceiveThroughput",
 		"NetworkTransmitThroughput",
+		"FreeableMemory",
+		"SwapUsage",
 	}
 }
 
@@ -2057,6 +2240,7 @@ const (
 	ResourceTypeDistribution               ResourceType = "Distribution"
 	ResourceTypeCertificate                ResourceType = "Certificate"
 	ResourceTypeBucket                     ResourceType = "Bucket"
+	ResourceTypeSubdomain                  ResourceType = "Subdomain"
 )
 
 // Values returns all known values for ResourceType. Note that this can be
@@ -2085,6 +2269,7 @@ func (ResourceType) Values() []ResourceType {
 		"Distribution",
 		"Certificate",
 		"Bucket",
+		"Subdomain",
 	}
 }
 
@@ -2163,6 +2348,81 @@ func (StatusType) Values() []StatusType {
 	}
 }
 
+type SubdomainAssociationAction string
+
+// Enum values for SubdomainAssociationAction
+const (
+	SubdomainAssociationActionAssociate    SubdomainAssociationAction = "ASSOCIATE"
+	SubdomainAssociationActionDisassociate SubdomainAssociationAction = "DISASSOCIATE"
+	SubdomainAssociationActionTransfer     SubdomainAssociationAction = "TRANSFER"
+)
+
+// Values returns all known values for SubdomainAssociationAction. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SubdomainAssociationAction) Values() []SubdomainAssociationAction {
+	return []SubdomainAssociationAction{
+		"ASSOCIATE",
+		"DISASSOCIATE",
+		"TRANSFER",
+	}
+}
+
+type SubdomainState string
+
+// Enum values for SubdomainState
+const (
+	SubdomainStateCreating     SubdomainState = "CREATING"
+	SubdomainStateCreateFailed SubdomainState = "CREATE_FAILED"
+	SubdomainStateUnattached   SubdomainState = "UNATTACHED"
+	SubdomainStateAttaching    SubdomainState = "ATTACHING"
+	SubdomainStateAttached     SubdomainState = "ATTACHED"
+	SubdomainStateDetaching    SubdomainState = "DETACHING"
+	SubdomainStateTransferring SubdomainState = "TRANSFERRING"
+	SubdomainStateImplicit     SubdomainState = "IMPLICIT"
+)
+
+// Values returns all known values for SubdomainState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SubdomainState) Values() []SubdomainState {
+	return []SubdomainState{
+		"CREATING",
+		"CREATE_FAILED",
+		"UNATTACHED",
+		"ATTACHING",
+		"ATTACHED",
+		"DETACHING",
+		"TRANSFERRING",
+		"IMPLICIT",
+	}
+}
+
+type TierName string
+
+// Enum values for TierName
+const (
+	TierNameEssential  TierName = "Essential"
+	TierNameGrowth     TierName = "Growth"
+	TierNameAccelerate TierName = "Accelerate"
+	TierNamePremier    TierName = "Premier"
+)
+
+// Values returns all known values for TierName. Note that this can be expanded in
+// the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TierName) Values() []TierName {
+	return []TierName{
+		"Essential",
+		"Growth",
+		"Accelerate",
+		"Premier",
+	}
+}
+
 type TreatMissingData string
 
 // Enum values for TreatMissingData
@@ -2207,5 +2467,43 @@ func (ViewerMinimumTlsProtocolVersionEnum) Values() []ViewerMinimumTlsProtocolVe
 		"TLSv1.2_2018",
 		"TLSv1.2_2019",
 		"TLSv1.2_2021",
+	}
+}
+
+type WafInspectionLevelEnum string
+
+// Enum values for WafInspectionLevelEnum
+const (
+	WafInspectionLevelEnumCommon   WafInspectionLevelEnum = "COMMON"
+	WafInspectionLevelEnumTargeted WafInspectionLevelEnum = "TARGETED"
+)
+
+// Values returns all known values for WafInspectionLevelEnum. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (WafInspectionLevelEnum) Values() []WafInspectionLevelEnum {
+	return []WafInspectionLevelEnum{
+		"COMMON",
+		"TARGETED",
+	}
+}
+
+type WafPayloadTypeEnum string
+
+// Enum values for WafPayloadTypeEnum
+const (
+	WafPayloadTypeEnumJson        WafPayloadTypeEnum = "JSON"
+	WafPayloadTypeEnumFormEncoded WafPayloadTypeEnum = "FORM_ENCODED"
+)
+
+// Values returns all known values for WafPayloadTypeEnum. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (WafPayloadTypeEnum) Values() []WafPayloadTypeEnum {
+	return []WafPayloadTypeEnum{
+		"JSON",
+		"FORM_ENCODED",
 	}
 }

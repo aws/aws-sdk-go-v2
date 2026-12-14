@@ -1,0 +1,5 @@
+POST /service/OvertureService/operation/DescribeVirtualGateways
+
+Accept: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+

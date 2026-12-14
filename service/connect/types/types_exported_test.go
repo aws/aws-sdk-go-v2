@@ -199,6 +199,9 @@ func ExampleEvaluationFormSingleSelectQuestionAutomationOption_outputUsage() {
 	var union types.EvaluationFormSingleSelectQuestionAutomationOption
 	// type switches can be used to check the union value
 	switch v := union.(type) {
+	case *types.EvaluationFormSingleSelectQuestionAutomationOptionMemberAutomationRule:
+		_ = v.Value // Value is types.SingleSelectQuestionAutomationRule
+
 	case *types.EvaluationFormSingleSelectQuestionAutomationOptionMemberRuleCategory:
 		_ = v.Value // Value is types.SingleSelectQuestionRuleCategoryAutomation
 
@@ -212,6 +215,7 @@ func ExampleEvaluationFormSingleSelectQuestionAutomationOption_outputUsage() {
 }
 
 var _ *types.SingleSelectQuestionRuleCategoryAutomation
+var _ *types.SingleSelectQuestionAutomationRule
 
 func ExampleEvaluationQuestionAnswerAnalysisDetails_outputUsage() {
 	var union types.EvaluationQuestionAnswerAnalysisDetails
@@ -342,6 +346,9 @@ func ExampleRealtimeContactAnalysisSegment_outputUsage() {
 	case *types.RealtimeContactAnalysisSegmentMemberEvent:
 		_ = v.Value // Value is types.RealTimeContactAnalysisSegmentEvent
 
+	case *types.RealtimeContactAnalysisSegmentMemberExtractedInformation:
+		_ = v.Value // Value is types.RealTimeContactAnalysisSegmentExtractedInformation
+
 	case *types.RealtimeContactAnalysisSegmentMemberIssues:
 		_ = v.Value // Value is types.RealTimeContactAnalysisSegmentIssues
 
@@ -363,6 +370,7 @@ func ExampleRealtimeContactAnalysisSegment_outputUsage() {
 var _ *types.RealTimeContactAnalysisSegmentEvent
 var _ *types.RealTimeContactAnalysisSegmentIssues
 var _ *types.RealTimeContactAnalysisSegmentCategories
+var _ *types.RealTimeContactAnalysisSegmentExtractedInformation
 var _ *types.RealTimeContactAnalysisSegmentPostContactSummary
 var _ *types.RealTimeContactAnalysisSegmentAttachments
 var _ *types.RealTimeContactAnalysisSegmentTranscript
@@ -392,6 +400,9 @@ func ExampleReferenceSummary_outputUsage() {
 	case *types.ReferenceSummaryMemberAttachment:
 		_ = v.Value // Value is types.AttachmentReference
 
+	case *types.ReferenceSummaryMemberContactAnalysis:
+		_ = v.Value // Value is types.ContactAnalysisReference
+
 	case *types.ReferenceSummaryMemberDate:
 		_ = v.Value // Value is types.DateReference
 
@@ -419,6 +430,18 @@ func ExampleReferenceSummary_outputUsage() {
 	case *types.ReferenceSummaryMemberUrl:
 		_ = v.Value // Value is types.UrlReference
 
+	case *types.ReferenceSummaryMemberVoicemailAnalysis:
+		_ = v.Value // Value is types.VoicemailAnalysisReference
+
+	case *types.ReferenceSummaryMemberVoicemailAnalysisRedacted:
+		_ = v.Value // Value is types.VoicemailAnalysisReference
+
+	case *types.ReferenceSummaryMemberVoicemailRecording:
+		_ = v.Value // Value is types.VoicemailRecordingReference
+
+	case *types.ReferenceSummaryMemberVoicemailRecordingRedacted:
+		_ = v.Value // Value is types.VoicemailRecordingReference
+
 	case *types.UnknownUnionMember:
 		fmt.Println("unknown tag:", v.Tag)
 
@@ -433,8 +456,11 @@ var _ *types.UrlReference
 var _ *types.EmailMessageReference
 var _ *types.NumberReference
 var _ *types.StringReference
+var _ *types.ContactAnalysisReference
+var _ *types.VoicemailRecordingReference
 var _ *types.DateReference
 var _ *types.EmailReference
+var _ *types.VoicemailAnalysisReference
 
 func ExampleServiceQuotaExceededExceptionReason_outputUsage() {
 	var union types.ServiceQuotaExceededExceptionReason

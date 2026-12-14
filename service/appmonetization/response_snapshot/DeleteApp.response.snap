@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"appId":"__AppId__","arn":"__Arn__","status":"ACTIVE"}

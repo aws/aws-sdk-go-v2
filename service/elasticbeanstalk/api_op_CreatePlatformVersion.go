@@ -4,11 +4,10 @@ package elasticbeanstalk
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elasticbeanstalk/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elasticbeanstalk/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Create a new version of your custom platform.
@@ -60,6 +59,35 @@ type CreatePlatformVersionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreatePlatformVersionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreatePlatformVersionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreatePlatformVersionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EnvironmentName != nil {
+		s.WriteString(schemas.CreatePlatformVersionRequest_EnvironmentName, *v.EnvironmentName)
+	}
+	if v.OptionSettings != nil {
+		serializeConfigurationOptionSettingsList(s, schemas.CreatePlatformVersionRequest_OptionSettings, v.OptionSettings)
+	}
+	if v.PlatformDefinitionBundle != nil {
+		s.WriteStruct(schemas.CreatePlatformVersionRequest_PlatformDefinitionBundle)
+		v.PlatformDefinitionBundle.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PlatformName != nil {
+		s.WriteString(schemas.CreatePlatformVersionRequest_PlatformName, *v.PlatformName)
+	}
+	if v.PlatformVersion != nil {
+		s.WriteString(schemas.CreatePlatformVersionRequest_PlatformVersion, *v.PlatformVersion)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreatePlatformVersionRequest_Tags, v.Tags)
+	}
+}
+
 type CreatePlatformVersionOutput struct {
 
 	// The builder used to create the custom platform.
@@ -74,77 +102,58 @@ type CreatePlatformVersionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreatePlatformVersionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreatePlatformVersionResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreatePlatformVersionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Builder != nil {
+		s.WriteStruct(schemas.CreatePlatformVersionResult_Builder)
+		v.Builder.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PlatformSummary != nil {
+		s.WriteStruct(schemas.CreatePlatformVersionResult_PlatformSummary)
+		v.PlatformSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreatePlatformVersionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreatePlatformVersionResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreatePlatformVersionResult_Builder:
+			v.Builder = &types.Builder{}
+			return v.Builder.Deserialize(d)
+		case schemas.CreatePlatformVersionResult_PlatformSummary:
+			v.PlatformSummary = &types.PlatformSummary{}
+			return v.PlatformSummary.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreatePlatformVersionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreatePlatformVersion, schemas.CreatePlatformVersionRequest, schemas.CreatePlatformVersionResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpCreatePlatformVersion{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreatePlatformVersion, schemas.CreatePlatformVersionRequest, schemas.CreatePlatformVersionResult), output: &CreatePlatformVersionOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpCreatePlatformVersion{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreatePlatformVersion"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreatePlatformVersionValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreatePlatformVersion(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -159,22 +168,8 @@ func (c *Client) addOperationCreatePlatformVersionMiddlewares(stack *middleware.
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreatePlatformVersion(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreatePlatformVersion",
-	}
 }

@@ -4,11 +4,10 @@ package costexplorer
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/costexplorer/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/costexplorer/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Retrieves the Savings Plans utilization for your account across date ranges
@@ -56,17 +55,39 @@ type GetSavingsPlansUtilizationInput struct {
 	//
 	//   - INSTANCE_TYPE_FAMILY
 	//
-	// GetSavingsPlansUtilization uses the same [Expression] object as the other operations, but
-	// only AND is supported among each dimension.
+	// GetSavingsPlansUtilization uses the same [Expression] object as the other operations. The
+	// filter must have one of the following shapes:
+	//
+	//   - A Dimensions expression.
+	//
+	//   - A Not expression that contains one Dimensions expression.
+	//
+	//   - An And expression with two or more operands, where each operand has one of
+	//   the two shapes above.
+	//
+	// Or , Tags , and CostCategories expressions aren't supported. An And expression
+	// can't contain another And , and a Not expression can't contain an And or
+	// another Not .
+	//
+	// Each dimension can appear only once in the filter, including inside Not . To
+	// filter on several values of a dimension, put all of the values in one
+	// expression. Cost Explorer combines the values in one expression with OR.
 	//
 	// [Expression]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html
 	Filter *types.Expression
 
-	// The granularity of the Amazon Web Services utillization data for your Savings
+	// The granularity of the Amazon Web Services utilization data for your Savings
 	// Plans.
 	//
 	// The GetSavingsPlansUtilization operation supports only DAILY and MONTHLY
 	// granularities.
+	//
+	// With MONTHLY , each result's TimePeriod shows a full calendar month, but its
+	// amounts include only the days inside the requested TimePeriod . If TimePeriod
+	// doesn't start on the first day of a month, the first result covers only part of
+	// that month. The same applies to the last result if TimePeriod doesn't end on
+	// the first day of a month. For the current month, the result's End is the first
+	// day without complete data.
 	Granularity types.Granularity
 
 	// The value that you want to sort the data by.
@@ -89,6 +110,33 @@ type GetSavingsPlansUtilizationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetSavingsPlansUtilizationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetSavingsPlansUtilizationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetSavingsPlansUtilizationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filter != nil {
+		s.WriteStruct(schemas.GetSavingsPlansUtilizationRequest_Filter)
+		v.Filter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Granularity != "" {
+		s.WriteString(schemas.GetSavingsPlansUtilizationRequest_Granularity, string(v.Granularity))
+	}
+	if v.SortBy != nil {
+		s.WriteStruct(schemas.GetSavingsPlansUtilizationRequest_SortBy)
+		v.SortBy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TimePeriod != nil {
+		s.WriteStruct(schemas.GetSavingsPlansUtilizationRequest_TimePeriod)
+		v.TimePeriod.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type GetSavingsPlansUtilizationOutput struct {
 
 	// The total amount of cost/commitment that you used your Savings Plans,
@@ -107,77 +155,55 @@ type GetSavingsPlansUtilizationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetSavingsPlansUtilizationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetSavingsPlansUtilizationResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetSavingsPlansUtilizationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SavingsPlansUtilizationsByTime != nil {
+		serializeSavingsPlansUtilizationsByTime(s, schemas.GetSavingsPlansUtilizationResponse_SavingsPlansUtilizationsByTime, v.SavingsPlansUtilizationsByTime)
+	}
+	if v.Total != nil {
+		s.WriteStruct(schemas.GetSavingsPlansUtilizationResponse_Total)
+		v.Total.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetSavingsPlansUtilizationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetSavingsPlansUtilizationResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetSavingsPlansUtilizationResponse_SavingsPlansUtilizationsByTime:
+			return deserializeSavingsPlansUtilizationsByTime(d, schemas.GetSavingsPlansUtilizationResponse_SavingsPlansUtilizationsByTime, &v.SavingsPlansUtilizationsByTime)
+		case schemas.GetSavingsPlansUtilizationResponse_Total:
+			v.Total = &types.SavingsPlansUtilizationAggregates{}
+			return v.Total.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetSavingsPlansUtilizationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetSavingsPlansUtilization, schemas.GetSavingsPlansUtilizationRequest, schemas.GetSavingsPlansUtilizationResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpGetSavingsPlansUtilization{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetSavingsPlansUtilization, schemas.GetSavingsPlansUtilizationRequest, schemas.GetSavingsPlansUtilizationResponse), output: &GetSavingsPlansUtilizationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpGetSavingsPlansUtilization{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetSavingsPlansUtilization"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetSavingsPlansUtilizationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetSavingsPlansUtilization(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -192,22 +218,8 @@ func (c *Client) addOperationGetSavingsPlansUtilizationMiddlewares(stack *middle
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetSavingsPlansUtilization(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetSavingsPlansUtilization",
-	}
 }

@@ -5,15 +5,16 @@ package marketplacediscovery
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/marketplacediscovery/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/marketplacediscovery/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
-// Returns the fulfillment options available for a product, including deployment
+// Retrieves the fulfillment options available for a product, including deployment
 // details such as version information, operating systems, usage instructions, and
-// release notes.
+// release notes. The operation returns results in pages. Use nextToken to
+// retrieve the next page.
 func (c *Client) ListFulfillmentOptions(ctx context.Context, params *ListFulfillmentOptionsInput, optFns ...func(*Options)) (*ListFulfillmentOptionsOutput, error) {
 	if params == nil {
 		params = &ListFulfillmentOptionsInput{}
@@ -36,27 +37,113 @@ type ListFulfillmentOptionsInput struct {
 	// This member is required.
 	ProductId *string
 
-	// The maximum number of results that are returned per call. You can use nextToken
-	// to get more results.
+	// The preferred locale for response content, as a Best Current Practice 47 (BCP
+	// 47) language tag or a comma-separated priority list of language tags. See Locale
+	// for supported values, constraints, fallback behavior, and the default locale. If
+	// you omit this field, the service returns content in the default locale.
+	Locale *string
+
+	// The maximum number of fulfillment options to return in each call. If you omit
+	// this field, the default is 25. Use nextToken to retrieve the next page.
 	MaxResults *int32
 
-	// If nextToken is returned, there are more results available. Make the call again
-	// using the returned token to retrieve the next page.
+	// If the service returns nextToken , more results are available. The value of
+	// nextToken is a unique pagination token for each page. Make the call again with
+	// the returned token to retrieve the next page. Keep all other arguments
+	// unchanged. Each pagination token expires after 24 hours. An expired pagination
+	// token returns a ValidationException .
 	NextToken *string
 
 	noSmithyDocumentSerde
 }
 
+func (v *ListFulfillmentOptionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListFulfillmentOptionsInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListFulfillmentOptionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Locale != nil {
+		s.WriteString(schemas.ListFulfillmentOptionsInput_locale, *v.Locale)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListFulfillmentOptionsInput_maxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListFulfillmentOptionsInput_nextToken, *v.NextToken)
+	}
+	if v.ProductId != nil {
+		s.WriteString(schemas.ListFulfillmentOptionsInput_productId, *v.ProductId)
+	}
+}
+
 type ListFulfillmentOptionsOutput struct {
 
 	// The fulfillment options available for the product. Each option describes how
-	// the buyer can deploy or access the product.
+	// you can deploy or access the product.
 	//
 	// This member is required.
 	FulfillmentOptions []types.FulfillmentOption
 
-	// If nextToken is returned, there are more results available. Make the call again
-	// using the returned token to retrieve the next page.
+	// A Best Current Practice 47 (BCP 47) language tag or comma-separated priority
+	// list of language tags that specifies the preferred locale for response content.
+	// The field accepts a maximum of two language tags.
+	//
+	// The service resolves a locale string to the nearest supported locale. A locale
+	// string can contain the following tags:
+	//
+	//   - Preferred locale (first tag) – The locale you want the service to return
+	//   content in.
+	//
+	//   - Fallback locale (optional, second tag) – The service default locale ( en-US
+	//   or en ). The service returns content in this locale when translated content
+	//   for the preferred locale is unavailable.
+	//
+	// The field is optional. If you omit this field or set it to null, the service
+	// returns content in the default locale ( en-US ).
+	//
+	// The service supports the following locales:
+	//
+	// en-US English (service default, also resolves from en )
+	//
+	// fr French
+	//
+	// es Spanish
+	//
+	// ko Korean
+	//
+	// ja Japanese
+	//
+	// The fallback behavior is as follows:
+	//
+	//   - If translated content for the preferred locale is unavailable, the service
+	//   returns content in the default locale.
+	//
+	//   - If the preferred locale is not supported and you provide no fallback, the
+	//   service returns a ValidationException .
+	//
+	//   - If you provide an unsupported locale with the default locale as fallback
+	//   (for example, xx, en-US ), the service returns content in the default locale.
+	//
+	// The locale field in Get API responses indicates the locale of the returned
+	// content. You can use this field to determine whether the response contains
+	// content in the requested locale or the default locale.
+	//
+	// The following examples show how the field works:
+	//
+	// fr Request French content. If unavailable, falls back to en-US .
+	//
+	// fr, en-US Request French content with explicit fallback to English.
+	//
+	// en-US Request content in the default locale.
+	Locale *string
+
+	// If the service returns nextToken , more results are available. The value of
+	// nextToken is a unique pagination token for each page. Make the call again with
+	// the returned token to retrieve the next page. Keep all other arguments
+	// unchanged. Each pagination token expires after 24 hours. An expired pagination
+	// token returns a ValidationException .
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.
@@ -65,77 +152,59 @@ type ListFulfillmentOptionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListFulfillmentOptionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListFulfillmentOptionsOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListFulfillmentOptionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FulfillmentOptions != nil {
+		serializeFulfillmentOptionsList(s, schemas.ListFulfillmentOptionsOutput_fulfillmentOptions, v.FulfillmentOptions)
+	}
+	if v.Locale != nil {
+		s.WriteString(schemas.ListFulfillmentOptionsOutput_locale, *v.Locale)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListFulfillmentOptionsOutput_nextToken, *v.NextToken)
+	}
+}
+func (v *ListFulfillmentOptionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListFulfillmentOptionsOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListFulfillmentOptionsOutput_fulfillmentOptions:
+			return deserializeFulfillmentOptionsList(d, schemas.ListFulfillmentOptionsOutput_fulfillmentOptions, &v.FulfillmentOptions)
+		case schemas.ListFulfillmentOptionsOutput_locale:
+			v.Locale = new(string)
+			return d.ReadString(schemas.ListFulfillmentOptionsOutput_locale, v.Locale)
+		case schemas.ListFulfillmentOptionsOutput_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListFulfillmentOptionsOutput_nextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListFulfillmentOptionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListFulfillmentOptions, schemas.ListFulfillmentOptionsInput, schemas.ListFulfillmentOptionsOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpListFulfillmentOptions{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListFulfillmentOptions, schemas.ListFulfillmentOptionsInput, schemas.ListFulfillmentOptionsOutput), output: &ListFulfillmentOptionsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpListFulfillmentOptions{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListFulfillmentOptions"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpListFulfillmentOptionsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListFulfillmentOptions(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -150,12 +219,6 @@ func (c *Client) addOperationListFulfillmentOptionsMiddlewares(stack *middleware
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
@@ -165,8 +228,8 @@ func (c *Client) addOperationListFulfillmentOptionsMiddlewares(stack *middleware
 // ListFulfillmentOptionsPaginatorOptions is the paginator options for
 // ListFulfillmentOptions
 type ListFulfillmentOptionsPaginatorOptions struct {
-	// The maximum number of results that are returned per call. You can use nextToken
-	// to get more results.
+	// The maximum number of fulfillment options to return in each call. If you omit
+	// this field, the default is 25. Use nextToken to retrieve the next page.
 	Limit int32
 
 	// Set to true if pagination should stop if the service returns a pagination token
@@ -256,11 +319,3 @@ type ListFulfillmentOptionsAPIClient interface {
 }
 
 var _ ListFulfillmentOptionsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListFulfillmentOptions(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListFulfillmentOptions",
-	}
-}

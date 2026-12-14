@@ -4,11 +4,10 @@ package repostspace
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/repostspace/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/repostspace/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Remove a role from multiple users or groups in a private re:Post channel.
@@ -52,6 +51,27 @@ type BatchRemoveChannelRoleFromAccessorsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchRemoveChannelRoleFromAccessorsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchRemoveChannelRoleFromAccessorsInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchRemoveChannelRoleFromAccessorsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessorIds != nil {
+		serializeAccessorIdList(s, schemas.BatchRemoveChannelRoleFromAccessorsInput_accessorIds, v.AccessorIds)
+	}
+	if v.ChannelId != nil {
+		s.WriteString(schemas.BatchRemoveChannelRoleFromAccessorsInput_channelId, *v.ChannelId)
+	}
+	if v.ChannelRole != "" {
+		s.WriteString(schemas.BatchRemoveChannelRoleFromAccessorsInput_channelRole, string(v.ChannelRole))
+	}
+	if v.SpaceId != nil {
+		s.WriteString(schemas.BatchRemoveChannelRoleFromAccessorsInput_spaceId, *v.SpaceId)
+	}
+}
+
 type BatchRemoveChannelRoleFromAccessorsOutput struct {
 
 	// An array of errors that occurred when roles were removed.
@@ -70,77 +90,52 @@ type BatchRemoveChannelRoleFromAccessorsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchRemoveChannelRoleFromAccessorsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchRemoveChannelRoleFromAccessorsOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchRemoveChannelRoleFromAccessorsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Errors != nil {
+		serializeBatchErrorList(s, schemas.BatchRemoveChannelRoleFromAccessorsOutput_errors, v.Errors)
+	}
+	if v.RemovedAccessorIds != nil {
+		serializeAccessorIdList(s, schemas.BatchRemoveChannelRoleFromAccessorsOutput_removedAccessorIds, v.RemovedAccessorIds)
+	}
+}
+func (v *BatchRemoveChannelRoleFromAccessorsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchRemoveChannelRoleFromAccessorsOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchRemoveChannelRoleFromAccessorsOutput_errors:
+			return deserializeBatchErrorList(d, schemas.BatchRemoveChannelRoleFromAccessorsOutput_errors, &v.Errors)
+		case schemas.BatchRemoveChannelRoleFromAccessorsOutput_removedAccessorIds:
+			return deserializeAccessorIdList(d, schemas.BatchRemoveChannelRoleFromAccessorsOutput_removedAccessorIds, &v.RemovedAccessorIds)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationBatchRemoveChannelRoleFromAccessorsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.BatchRemoveChannelRoleFromAccessors, schemas.BatchRemoveChannelRoleFromAccessorsInput, schemas.BatchRemoveChannelRoleFromAccessorsOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpBatchRemoveChannelRoleFromAccessors{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.BatchRemoveChannelRoleFromAccessors, schemas.BatchRemoveChannelRoleFromAccessorsInput, schemas.BatchRemoveChannelRoleFromAccessorsOutput), output: &BatchRemoveChannelRoleFromAccessorsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpBatchRemoveChannelRoleFromAccessors{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "BatchRemoveChannelRoleFromAccessors"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpBatchRemoveChannelRoleFromAccessorsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opBatchRemoveChannelRoleFromAccessors(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -155,22 +150,8 @@ func (c *Client) addOperationBatchRemoveChannelRoleFromAccessorsMiddlewares(stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opBatchRemoveChannelRoleFromAccessors(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "BatchRemoveChannelRoleFromAccessors",
-	}
 }

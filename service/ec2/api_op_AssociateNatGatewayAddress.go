@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Associates Elastic IP addresses (EIPs) and private IPv4 addresses with a public
@@ -89,6 +88,33 @@ type AssociateNatGatewayAddressInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateNatGatewayAddressInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociateNatGatewayAddressRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateNatGatewayAddressInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllocationIds != nil {
+		serializeAllocationIdList(s, schemas.AssociateNatGatewayAddressRequest_AllocationIds, v.AllocationIds)
+	}
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.AssociateNatGatewayAddressRequest_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.AssociateNatGatewayAddressRequest_AvailabilityZoneId, *v.AvailabilityZoneId)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.AssociateNatGatewayAddressRequest_DryRun, *v.DryRun)
+	}
+	if v.NatGatewayId != nil {
+		s.WriteString(schemas.AssociateNatGatewayAddressRequest_NatGatewayId, *v.NatGatewayId)
+	}
+	if v.PrivateIpAddresses != nil {
+		serializeIpList(s, schemas.AssociateNatGatewayAddressRequest_PrivateIpAddresses, v.PrivateIpAddresses)
+	}
+}
+
 type AssociateNatGatewayAddressOutput struct {
 
 	// The IP addresses.
@@ -103,77 +129,53 @@ type AssociateNatGatewayAddressOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateNatGatewayAddressOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociateNatGatewayAddressResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateNatGatewayAddressOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NatGatewayAddresses != nil {
+		serializeNatGatewayAddressList(s, schemas.AssociateNatGatewayAddressResult_NatGatewayAddresses, v.NatGatewayAddresses)
+	}
+	if v.NatGatewayId != nil {
+		s.WriteString(schemas.AssociateNatGatewayAddressResult_NatGatewayId, *v.NatGatewayId)
+	}
+}
+func (v *AssociateNatGatewayAddressOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AssociateNatGatewayAddressResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AssociateNatGatewayAddressResult_NatGatewayAddresses:
+			return deserializeNatGatewayAddressList(d, schemas.AssociateNatGatewayAddressResult_NatGatewayAddresses, &v.NatGatewayAddresses)
+		case schemas.AssociateNatGatewayAddressResult_NatGatewayId:
+			v.NatGatewayId = new(string)
+			return d.ReadString(schemas.AssociateNatGatewayAddressResult_NatGatewayId, v.NatGatewayId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationAssociateNatGatewayAddressMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateNatGatewayAddress, schemas.AssociateNatGatewayAddressRequest, schemas.AssociateNatGatewayAddressResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpAssociateNatGatewayAddress{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateNatGatewayAddress, schemas.AssociateNatGatewayAddressRequest, schemas.AssociateNatGatewayAddressResult), output: &AssociateNatGatewayAddressOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpAssociateNatGatewayAddress{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "AssociateNatGatewayAddress"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpAssociateNatGatewayAddressValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opAssociateNatGatewayAddress(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -188,22 +190,8 @@ func (c *Client) addOperationAssociateNatGatewayAddressMiddlewares(stack *middle
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opAssociateNatGatewayAddress(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "AssociateNatGatewayAddress",
-	}
 }

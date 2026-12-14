@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DisableTransitGatewayRouteTablePropagationResponse><propagation><resourceId>__ResourceId__</resourceId><resourceType>vpc</resourceType><state>enabling</state><transitGatewayAttachmentId>__TransitGatewayAttachmentId__</transitGatewayAttachmentId><transitGatewayRouteTableAnnouncementId>__TransitGatewayRouteTableAnnouncementId__</transitGatewayRouteTableAnnouncementId><transitGatewayRouteTableId>__TransitGatewayRouteTableId__</transitGatewayRouteTableId></propagation></DisableTransitGatewayRouteTablePropagationResponse>

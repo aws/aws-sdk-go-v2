@@ -4,11 +4,10 @@ package networkfirewall
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/networkfirewall/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/networkfirewall/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Begins capturing the flows in a firewall, according to the filters you define.
@@ -51,12 +50,19 @@ type StartFlowCaptureInput struct {
 	// This member is required.
 	FlowFilters []types.FlowFilter
 
-	// The ID of the Availability Zone where the firewall is located. For example,
+	// The name of the Availability Zone where the firewall is located. For example,
 	// us-east-2a .
 	//
 	// Defines the scope a flow operation. You can use up to 20 filters to configure a
 	// single flow operation.
 	AvailabilityZone *string
+
+	// The ID of the Availability Zone where the firewall is located. For example,
+	// use2-az1 . Availability Zone IDs are the same in every Amazon Web Services
+	// account, so use this parameter when you coordinate resources across accounts.
+	// Specify either AvailabilityZone or AvailabilityZoneId , not both. If you specify
+	// both, the request fails.
+	AvailabilityZoneId *string
 
 	// The reqested FlowOperation ignores flows with an age (in seconds) lower than
 	// MinimumFlowAgeInSeconds . You provide this for start commands.
@@ -72,6 +78,36 @@ type StartFlowCaptureInput struct {
 	VpcEndpointId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *StartFlowCaptureInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartFlowCaptureRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartFlowCaptureInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.StartFlowCaptureRequest_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.StartFlowCaptureRequest_AvailabilityZoneId, *v.AvailabilityZoneId)
+	}
+	if v.FirewallArn != nil {
+		s.WriteString(schemas.StartFlowCaptureRequest_FirewallArn, *v.FirewallArn)
+	}
+	if v.FlowFilters != nil {
+		serializeFlowFilters(s, schemas.StartFlowCaptureRequest_FlowFilters, v.FlowFilters)
+	}
+	if v.MinimumFlowAgeInSeconds != nil {
+		s.WriteInt32(schemas.StartFlowCaptureRequest_MinimumFlowAgeInSeconds, *v.MinimumFlowAgeInSeconds)
+	}
+	if v.VpcEndpointAssociationArn != nil {
+		s.WriteString(schemas.StartFlowCaptureRequest_VpcEndpointAssociationArn, *v.VpcEndpointAssociationArn)
+	}
+	if v.VpcEndpointId != nil {
+		s.WriteString(schemas.StartFlowCaptureRequest_VpcEndpointId, *v.VpcEndpointId)
+	}
 }
 
 type StartFlowCaptureOutput struct {
@@ -97,77 +133,67 @@ type StartFlowCaptureOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartFlowCaptureOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartFlowCaptureResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartFlowCaptureOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FirewallArn != nil {
+		s.WriteString(schemas.StartFlowCaptureResponse_FirewallArn, *v.FirewallArn)
+	}
+	if v.FlowOperationId != nil {
+		s.WriteString(schemas.StartFlowCaptureResponse_FlowOperationId, *v.FlowOperationId)
+	}
+	if v.FlowOperationStatus != "" {
+		s.WriteString(schemas.StartFlowCaptureResponse_FlowOperationStatus, string(v.FlowOperationStatus))
+	}
+}
+func (v *StartFlowCaptureOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StartFlowCaptureResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StartFlowCaptureResponse_FirewallArn:
+			v.FirewallArn = new(string)
+			return d.ReadString(schemas.StartFlowCaptureResponse_FirewallArn, v.FirewallArn)
+		case schemas.StartFlowCaptureResponse_FlowOperationId:
+			v.FlowOperationId = new(string)
+			return d.ReadString(schemas.StartFlowCaptureResponse_FlowOperationId, v.FlowOperationId)
+		case schemas.StartFlowCaptureResponse_FlowOperationStatus:
+			var ev string
+			if err := d.ReadString(schemas.StartFlowCaptureResponse_FlowOperationStatus, &ev); err != nil {
+				return err
+			}
+			v.FlowOperationStatus = types.FlowOperationStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationStartFlowCaptureMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartFlowCapture, schemas.StartFlowCaptureRequest, schemas.StartFlowCaptureResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson10_serializeOpStartFlowCapture{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartFlowCapture, schemas.StartFlowCaptureRequest, schemas.StartFlowCaptureResponse), output: &StartFlowCaptureOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson10_deserializeOpStartFlowCapture{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "StartFlowCapture"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpStartFlowCaptureValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opStartFlowCapture(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -182,22 +208,8 @@ func (c *Client) addOperationStartFlowCaptureMiddlewares(stack *middleware.Stack
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opStartFlowCapture(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "StartFlowCapture",
-	}
 }

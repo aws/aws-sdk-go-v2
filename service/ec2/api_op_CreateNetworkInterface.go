@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a network interface in the specified subnet.
@@ -167,6 +167,76 @@ type CreateNetworkInterfaceInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateNetworkInterfaceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateNetworkInterfaceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateNetworkInterfaceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateNetworkInterfaceRequest_ClientToken, *v.ClientToken)
+	}
+	if v.ConnectionTrackingSpecification != nil {
+		s.WriteStruct(schemas.CreateNetworkInterfaceRequest_ConnectionTrackingSpecification)
+		v.ConnectionTrackingSpecification.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateNetworkInterfaceRequest_Description, *v.Description)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateNetworkInterfaceRequest_DryRun, *v.DryRun)
+	}
+	if v.EnablePrimaryIpv6 != nil {
+		s.WriteBool(schemas.CreateNetworkInterfaceRequest_EnablePrimaryIpv6, *v.EnablePrimaryIpv6)
+	}
+	if v.Groups != nil {
+		serializeSecurityGroupIdStringList(s, schemas.CreateNetworkInterfaceRequest_Groups, v.Groups)
+	}
+	if v.InterfaceType != "" {
+		s.WriteString(schemas.CreateNetworkInterfaceRequest_InterfaceType, string(v.InterfaceType))
+	}
+	if v.Ipv4PrefixCount != nil {
+		s.WriteInt32(schemas.CreateNetworkInterfaceRequest_Ipv4PrefixCount, *v.Ipv4PrefixCount)
+	}
+	if v.Ipv4Prefixes != nil {
+		serializeIpv4PrefixList(s, schemas.CreateNetworkInterfaceRequest_Ipv4Prefixes, v.Ipv4Prefixes)
+	}
+	if v.Ipv6AddressCount != nil {
+		s.WriteInt32(schemas.CreateNetworkInterfaceRequest_Ipv6AddressCount, *v.Ipv6AddressCount)
+	}
+	if v.Ipv6Addresses != nil {
+		serializeInstanceIpv6AddressList(s, schemas.CreateNetworkInterfaceRequest_Ipv6Addresses, v.Ipv6Addresses)
+	}
+	if v.Ipv6PrefixCount != nil {
+		s.WriteInt32(schemas.CreateNetworkInterfaceRequest_Ipv6PrefixCount, *v.Ipv6PrefixCount)
+	}
+	if v.Ipv6Prefixes != nil {
+		serializeIpv6PrefixList(s, schemas.CreateNetworkInterfaceRequest_Ipv6Prefixes, v.Ipv6Prefixes)
+	}
+	if v.Operator != nil {
+		s.WriteStruct(schemas.CreateNetworkInterfaceRequest_Operator)
+		v.Operator.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PrivateIpAddress != nil {
+		s.WriteString(schemas.CreateNetworkInterfaceRequest_PrivateIpAddress, *v.PrivateIpAddress)
+	}
+	if v.PrivateIpAddresses != nil {
+		serializePrivateIpAddressSpecificationList(s, schemas.CreateNetworkInterfaceRequest_PrivateIpAddresses, v.PrivateIpAddresses)
+	}
+	if v.SecondaryPrivateIpAddressCount != nil {
+		s.WriteInt32(schemas.CreateNetworkInterfaceRequest_SecondaryPrivateIpAddressCount, *v.SecondaryPrivateIpAddressCount)
+	}
+	if v.SubnetId != nil {
+		s.WriteString(schemas.CreateNetworkInterfaceRequest_SubnetId, *v.SubnetId)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateNetworkInterfaceRequest_TagSpecifications, v.TagSpecifications)
+	}
+}
+
 type CreateNetworkInterfaceOutput struct {
 
 	// The token to use to retrieve the next page of results. This value is null when
@@ -182,65 +252,50 @@ type CreateNetworkInterfaceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateNetworkInterfaceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateNetworkInterfaceResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateNetworkInterfaceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateNetworkInterfaceResult_ClientToken, *v.ClientToken)
+	}
+	if v.NetworkInterface != nil {
+		s.WriteStruct(schemas.CreateNetworkInterfaceResult_NetworkInterface)
+		v.NetworkInterface.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateNetworkInterfaceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateNetworkInterfaceResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateNetworkInterfaceResult_ClientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.CreateNetworkInterfaceResult_ClientToken, v.ClientToken)
+		case schemas.CreateNetworkInterfaceResult_NetworkInterface:
+			v.NetworkInterface = &types.NetworkInterface{}
+			return v.NetworkInterface.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateNetworkInterfaceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateNetworkInterface, schemas.CreateNetworkInterfaceRequest, schemas.CreateNetworkInterfaceResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateNetworkInterface{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateNetworkInterface, schemas.CreateNetworkInterfaceRequest, schemas.CreateNetworkInterfaceResult), output: &CreateNetworkInterfaceOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateNetworkInterface{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateNetworkInterface"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -250,12 +305,6 @@ func (c *Client) addOperationCreateNetworkInterfaceMiddlewares(stack *middleware
 		return err
 	}
 	if err = addOpCreateNetworkInterfaceValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateNetworkInterface(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -268,12 +317,6 @@ func (c *Client) addOperationCreateNetworkInterfaceMiddlewares(stack *middleware
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -313,12 +356,4 @@ func (m *idempotencyToken_initializeOpCreateNetworkInterface) HandleInitialize(c
 }
 func addIdempotencyToken_opCreateNetworkInterfaceMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateNetworkInterface{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateNetworkInterface(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateNetworkInterface",
-	}
 }

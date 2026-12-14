@@ -4,11 +4,10 @@ package elasticloadbalancingv2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a listener for the specified Application Load Balancer, Network Load
@@ -79,7 +78,7 @@ type CreateListenerInput struct {
 	// do not set IsDefault .
 	Certificates []types.Certificate
 
-	// [HTTPS listeners] The mutual authentication configuration information.
+	// [HTTPS and TLS listeners] The mutual authentication configuration information.
 	MutualAuthentication *types.MutualAuthenticationAttributes
 
 	// The port on which the load balancer is listening. You can't specify a port for
@@ -97,9 +96,20 @@ type CreateListenerInput struct {
 	// [HTTPS and TLS listeners] The security policy that defines which protocols and
 	// ciphers are supported.
 	//
+	// We recommend ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09 , which supports TLS 1.3
+	// and TLS 1.2 and offers hybrid post-quantum key exchange. For more information
+	// about post-quantum cryptography, see [Migrating to quantum-resistant cryptography]on the Amazon Web Services website.
+	//
+	//   - If you need a FIPS security policy, we recommend
+	//   ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09 .
+	//
+	//   - [Application Load Balancers] If you need a CNSA 2.0 security policy, we
+	//   recommend ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07 .
+	//
 	// For more information, see [Security policies] in the Application Load Balancers Guide and [Security policies] in the
 	// Network Load Balancers Guide.
 	//
+	// [Migrating to quantum-resistant cryptography]: http://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/
 	// [Security policies]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html
 	SslPolicy *string
 
@@ -107,6 +117,44 @@ type CreateListenerInput struct {
 	Tags []types.Tag
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateListenerInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateListenerInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateListenerInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AlpnPolicy != nil {
+		serializeAlpnPolicyName(s, schemas.CreateListenerInput_AlpnPolicy, v.AlpnPolicy)
+	}
+	if v.Certificates != nil {
+		serializeCertificateList(s, schemas.CreateListenerInput_Certificates, v.Certificates)
+	}
+	if v.DefaultActions != nil {
+		serializeActions(s, schemas.CreateListenerInput_DefaultActions, v.DefaultActions)
+	}
+	if v.LoadBalancerArn != nil {
+		s.WriteString(schemas.CreateListenerInput_LoadBalancerArn, *v.LoadBalancerArn)
+	}
+	if v.MutualAuthentication != nil {
+		s.WriteStruct(schemas.CreateListenerInput_MutualAuthentication)
+		v.MutualAuthentication.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.CreateListenerInput_Port, *v.Port)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.CreateListenerInput_Protocol, string(v.Protocol))
+	}
+	if v.SslPolicy != nil {
+		s.WriteString(schemas.CreateListenerInput_SslPolicy, *v.SslPolicy)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateListenerInput_Tags, v.Tags)
+	}
 }
 
 type CreateListenerOutput struct {
@@ -120,77 +168,47 @@ type CreateListenerOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateListenerOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateListenerOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateListenerOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Listeners != nil {
+		serializeListeners(s, schemas.CreateListenerOutput_Listeners, v.Listeners)
+	}
+}
+func (v *CreateListenerOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateListenerOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateListenerOutput_Listeners:
+			return deserializeListeners(d, schemas.CreateListenerOutput_Listeners, &v.Listeners)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateListenerMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateListener, schemas.CreateListenerInput, schemas.CreateListenerOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpCreateListener{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateListener, schemas.CreateListenerInput, schemas.CreateListenerOutput), output: &CreateListenerOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpCreateListener{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateListener"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateListenerValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateListener(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -205,22 +223,8 @@ func (c *Client) addOperationCreateListenerMiddlewares(stack *middleware.Stack, 
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateListener(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateListener",
-	}
 }

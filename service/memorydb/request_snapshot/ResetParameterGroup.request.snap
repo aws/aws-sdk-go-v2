@@ -1,0 +1,7 @@
+POST /service/AmazonMemoryDB/operation/ResetParameterGroup
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿mAllParametersõrParameterGroupNamev__ParameterGroupName__nParameterNamesŸj__Member__j__Member__ÿÿ

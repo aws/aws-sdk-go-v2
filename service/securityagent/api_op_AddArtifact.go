@@ -4,11 +4,10 @@ package securityagent
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/securityagent/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/securityagent/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Uploads an artifact to an agent space. Artifacts provide additional context for
@@ -55,6 +54,27 @@ type AddArtifactInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AddArtifactInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AddArtifactInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AddArtifactInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentSpaceId != nil {
+		s.WriteString(schemas.AddArtifactInput_agentSpaceId, *v.AgentSpaceId)
+	}
+	if v.ArtifactContent != nil {
+		s.WriteBlob(schemas.AddArtifactInput_artifactContent, v.ArtifactContent)
+	}
+	if v.ArtifactType != "" {
+		s.WriteString(schemas.AddArtifactInput_artifactType, string(v.ArtifactType))
+	}
+	if v.FileName != nil {
+		s.WriteString(schemas.AddArtifactInput_fileName, *v.FileName)
+	}
+}
+
 type AddArtifactOutput struct {
 
 	// The unique identifier assigned to the uploaded artifact.
@@ -68,77 +88,48 @@ type AddArtifactOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AddArtifactOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AddArtifactOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AddArtifactOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ArtifactId != nil {
+		s.WriteString(schemas.AddArtifactOutput_artifactId, *v.ArtifactId)
+	}
+}
+func (v *AddArtifactOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AddArtifactOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AddArtifactOutput_artifactId:
+			v.ArtifactId = new(string)
+			return d.ReadString(schemas.AddArtifactOutput_artifactId, v.ArtifactId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationAddArtifactMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AddArtifact, schemas.AddArtifactInput, schemas.AddArtifactOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpAddArtifact{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AddArtifact, schemas.AddArtifactInput, schemas.AddArtifactOutput), output: &AddArtifactOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpAddArtifact{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "AddArtifact"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpAddArtifactValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opAddArtifact(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -153,22 +144,8 @@ func (c *Client) addOperationAddArtifactMiddlewares(stack *middleware.Stack, opt
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opAddArtifact(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "AddArtifact",
-	}
 }

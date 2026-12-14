@@ -1,0 +1,7 @@
+POST /service/OvertureService/operation/AssociateVirtualInterface
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿lconnectionIdp__ConnectionId__rvirtualInterfaceIdv__VirtualInterfaceId__ÿ

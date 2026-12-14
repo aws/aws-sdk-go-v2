@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies the VPC peering connection options on one side of a VPC peering
@@ -25,6 +24,16 @@ import (
 // options and the Region for the accepter VPC to modify the accepter VPC peering
 // options. To verify which VPCs are the accepter and the requester for a VPC
 // peering connection, use the DescribeVpcPeeringConnectionscommand.
+//
+// Multipath resilience replicates the traffic of an inter-Region VPC peering
+// connection across multiple network paths. You can allow multipath resilience for
+// your side of the connection if both of its Regions are supported. It takes
+// effect only when both the requester and the accepter allow it. Additional
+// charges apply when multipath resilience is in effect. For more information, see [Amazon VPC pricing]
+// . To check whether multipath resilience is in effect, use DescribeVpcPeeringConnectionsand check
+// multipathResilienceStatus .
+//
+// [Amazon VPC pricing]: http://aws.amazon.com/vpc/pricing/
 func (c *Client) ModifyVpcPeeringConnectionOptions(ctx context.Context, params *ModifyVpcPeeringConnectionOptionsInput, optFns ...func(*Options)) (*ModifyVpcPeeringConnectionOptionsOutput, error) {
 	if params == nil {
 		params = &ModifyVpcPeeringConnectionOptionsInput{}
@@ -62,6 +71,31 @@ type ModifyVpcPeeringConnectionOptionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyVpcPeeringConnectionOptionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyVpcPeeringConnectionOptionsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyVpcPeeringConnectionOptionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccepterPeeringConnectionOptions != nil {
+		s.WriteStruct(schemas.ModifyVpcPeeringConnectionOptionsRequest_AccepterPeeringConnectionOptions)
+		v.AccepterPeeringConnectionOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyVpcPeeringConnectionOptionsRequest_DryRun, *v.DryRun)
+	}
+	if v.RequesterPeeringConnectionOptions != nil {
+		s.WriteStruct(schemas.ModifyVpcPeeringConnectionOptionsRequest_RequesterPeeringConnectionOptions)
+		v.RequesterPeeringConnectionOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VpcPeeringConnectionId != nil {
+		s.WriteString(schemas.ModifyVpcPeeringConnectionOptionsRequest_VpcPeeringConnectionId, *v.VpcPeeringConnectionId)
+	}
+}
+
 type ModifyVpcPeeringConnectionOptionsOutput struct {
 
 	// Information about the VPC peering connection options for the accepter VPC.
@@ -76,77 +110,58 @@ type ModifyVpcPeeringConnectionOptionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyVpcPeeringConnectionOptionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyVpcPeeringConnectionOptionsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyVpcPeeringConnectionOptionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccepterPeeringConnectionOptions != nil {
+		s.WriteStruct(schemas.ModifyVpcPeeringConnectionOptionsResult_AccepterPeeringConnectionOptions)
+		v.AccepterPeeringConnectionOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RequesterPeeringConnectionOptions != nil {
+		s.WriteStruct(schemas.ModifyVpcPeeringConnectionOptionsResult_RequesterPeeringConnectionOptions)
+		v.RequesterPeeringConnectionOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ModifyVpcPeeringConnectionOptionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyVpcPeeringConnectionOptionsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyVpcPeeringConnectionOptionsResult_AccepterPeeringConnectionOptions:
+			v.AccepterPeeringConnectionOptions = &types.PeeringConnectionOptions{}
+			return v.AccepterPeeringConnectionOptions.Deserialize(d)
+		case schemas.ModifyVpcPeeringConnectionOptionsResult_RequesterPeeringConnectionOptions:
+			v.RequesterPeeringConnectionOptions = &types.PeeringConnectionOptions{}
+			return v.RequesterPeeringConnectionOptions.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyVpcPeeringConnectionOptionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyVpcPeeringConnectionOptions, schemas.ModifyVpcPeeringConnectionOptionsRequest, schemas.ModifyVpcPeeringConnectionOptionsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyVpcPeeringConnectionOptions{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyVpcPeeringConnectionOptions, schemas.ModifyVpcPeeringConnectionOptionsRequest, schemas.ModifyVpcPeeringConnectionOptionsResult), output: &ModifyVpcPeeringConnectionOptionsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyVpcPeeringConnectionOptions{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyVpcPeeringConnectionOptions"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyVpcPeeringConnectionOptionsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyVpcPeeringConnectionOptions(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -161,22 +176,8 @@ func (c *Client) addOperationModifyVpcPeeringConnectionOptionsMiddlewares(stack 
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyVpcPeeringConnectionOptions(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyVpcPeeringConnectionOptions",
-	}
 }

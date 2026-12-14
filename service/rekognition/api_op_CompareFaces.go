@@ -4,11 +4,10 @@ package rekognition
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rekognition/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rekognition/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Compares a face in the source input image with each of the 100 largest faces
@@ -127,6 +126,31 @@ type CompareFacesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CompareFacesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CompareFacesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CompareFacesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.QualityFilter != "" {
+		s.WriteString(schemas.CompareFacesRequest_QualityFilter, string(v.QualityFilter))
+	}
+	if v.SimilarityThreshold != nil {
+		s.WriteFloat32(schemas.CompareFacesRequest_SimilarityThreshold, *v.SimilarityThreshold)
+	}
+	if v.SourceImage != nil {
+		s.WriteStruct(schemas.CompareFacesRequest_SourceImage)
+		v.SourceImage.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TargetImage != nil {
+		s.WriteStruct(schemas.CompareFacesRequest_TargetImage)
+		v.TargetImage.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type CompareFacesOutput struct {
 
 	// An array of faces in the target image that match the source image face. Each
@@ -177,77 +201,80 @@ type CompareFacesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CompareFacesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CompareFacesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CompareFacesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FaceMatches != nil {
+		serializeCompareFacesMatchList(s, schemas.CompareFacesResponse_FaceMatches, v.FaceMatches)
+	}
+	if v.SourceImageFace != nil {
+		s.WriteStruct(schemas.CompareFacesResponse_SourceImageFace)
+		v.SourceImageFace.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourceImageOrientationCorrection != "" {
+		s.WriteString(schemas.CompareFacesResponse_SourceImageOrientationCorrection, string(v.SourceImageOrientationCorrection))
+	}
+	if v.TargetImageOrientationCorrection != "" {
+		s.WriteString(schemas.CompareFacesResponse_TargetImageOrientationCorrection, string(v.TargetImageOrientationCorrection))
+	}
+	if v.UnmatchedFaces != nil {
+		serializeCompareFacesUnmatchList(s, schemas.CompareFacesResponse_UnmatchedFaces, v.UnmatchedFaces)
+	}
+}
+func (v *CompareFacesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CompareFacesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CompareFacesResponse_FaceMatches:
+			return deserializeCompareFacesMatchList(d, schemas.CompareFacesResponse_FaceMatches, &v.FaceMatches)
+		case schemas.CompareFacesResponse_SourceImageFace:
+			v.SourceImageFace = &types.ComparedSourceImageFace{}
+			return v.SourceImageFace.Deserialize(d)
+		case schemas.CompareFacesResponse_SourceImageOrientationCorrection:
+			var ev string
+			if err := d.ReadString(schemas.CompareFacesResponse_SourceImageOrientationCorrection, &ev); err != nil {
+				return err
+			}
+			v.SourceImageOrientationCorrection = types.OrientationCorrection(ev)
+			return nil
+		case schemas.CompareFacesResponse_TargetImageOrientationCorrection:
+			var ev string
+			if err := d.ReadString(schemas.CompareFacesResponse_TargetImageOrientationCorrection, &ev); err != nil {
+				return err
+			}
+			v.TargetImageOrientationCorrection = types.OrientationCorrection(ev)
+			return nil
+		case schemas.CompareFacesResponse_UnmatchedFaces:
+			return deserializeCompareFacesUnmatchList(d, schemas.CompareFacesResponse_UnmatchedFaces, &v.UnmatchedFaces)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCompareFacesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CompareFaces, schemas.CompareFacesRequest, schemas.CompareFacesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpCompareFaces{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CompareFaces, schemas.CompareFacesRequest, schemas.CompareFacesResponse), output: &CompareFacesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpCompareFaces{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CompareFaces"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCompareFacesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCompareFaces(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -262,22 +289,8 @@ func (c *Client) addOperationCompareFacesMiddlewares(stack *middleware.Stack, op
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCompareFaces(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CompareFaces",
-	}
 }

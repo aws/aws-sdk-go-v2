@@ -10,6 +10,26 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
+type validateOpAssociateContract struct {
+}
+
+func (*validateOpAssociateContract) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAssociateContract) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AssociateContractInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAssociateContractInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpAssociateSourceViews struct {
 }
 
@@ -25,6 +45,26 @@ func (m *validateOpAssociateSourceViews) HandleInitialize(ctx context.Context, i
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpAssociateSourceViewsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCancelContractualInvestmentAttestation struct {
+}
+
+func (*validateOpCancelContractualInvestmentAttestation) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCancelContractualInvestmentAttestation) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CancelContractualInvestmentAttestationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCancelContractualInvestmentAttestationInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -50,6 +90,26 @@ func (m *validateOpCreateBillingView) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateContractualInvestmentAttestation struct {
+}
+
+func (*validateOpCreateContractualInvestmentAttestation) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateContractualInvestmentAttestation) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateContractualInvestmentAttestationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateContractualInvestmentAttestationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteBillingView struct {
 }
 
@@ -65,6 +125,26 @@ func (m *validateOpDeleteBillingView) HandleInitialize(ctx context.Context, in m
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteBillingViewInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDisassociateContract struct {
+}
+
+func (*validateOpDisassociateContract) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDisassociateContract) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DisassociateContractInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDisassociateContractInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -90,6 +170,26 @@ func (m *validateOpDisassociateSourceViews) HandleInitialize(ctx context.Context
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetBillingPreferences struct {
+}
+
+func (*validateOpGetBillingPreferences) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetBillingPreferences) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetBillingPreferencesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetBillingPreferencesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetBillingView struct {
 }
 
@@ -105,6 +205,106 @@ func (m *validateOpGetBillingView) HandleInitialize(ctx context.Context, in midd
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetBillingViewInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetContractInformation struct {
+}
+
+func (*validateOpGetContractInformation) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetContractInformation) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetContractInformationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetContractInformationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetCreditAllocationHistory struct {
+}
+
+func (*validateOpGetCreditAllocationHistory) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetCreditAllocationHistory) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetCreditAllocationHistoryInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetCreditAllocationHistoryInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetCredits struct {
+}
+
+func (*validateOpGetCredits) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetCredits) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetCreditsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetCreditsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetEnterpriseSupportChargeSummary struct {
+}
+
+func (*validateOpGetEnterpriseSupportChargeSummary) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetEnterpriseSupportChargeSummary) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetEnterpriseSupportChargeSummaryInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetEnterpriseSupportChargeSummaryInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetEnterpriseSupportContractDetails struct {
+}
+
+func (*validateOpGetEnterpriseSupportContractDetails) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetEnterpriseSupportContractDetails) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetEnterpriseSupportContractDetailsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetEnterpriseSupportContractDetailsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -150,6 +350,106 @@ func (m *validateOpListBillingViews) HandleInitialize(ctx context.Context, in mi
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpListBusinessSupportAccountCharges struct {
+}
+
+func (*validateOpListBusinessSupportAccountCharges) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListBusinessSupportAccountCharges) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListBusinessSupportAccountChargesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListBusinessSupportAccountChargesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListContractualInvestmentAttestations struct {
+}
+
+func (*validateOpListContractualInvestmentAttestations) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListContractualInvestmentAttestations) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListContractualInvestmentAttestationsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListContractualInvestmentAttestationsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListContractualInvestments struct {
+}
+
+func (*validateOpListContractualInvestments) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListContractualInvestments) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListContractualInvestmentsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListContractualInvestmentsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListContractualInvestmentSummaries struct {
+}
+
+func (*validateOpListContractualInvestmentSummaries) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListContractualInvestmentSummaries) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListContractualInvestmentSummariesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListContractualInvestmentSummariesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListEnterpriseSupportLinkedAccountCharges struct {
+}
+
+func (*validateOpListEnterpriseSupportLinkedAccountCharges) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListEnterpriseSupportLinkedAccountCharges) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListEnterpriseSupportLinkedAccountChargesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListEnterpriseSupportLinkedAccountChargesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListSourceViewsForBillingView struct {
 }
 
@@ -190,6 +490,46 @@ func (m *validateOpListTagsForResource) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpRedeemCredits struct {
+}
+
+func (*validateOpRedeemCredits) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpRedeemCredits) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*RedeemCreditsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpRedeemCreditsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpSplitCredit struct {
+}
+
+func (*validateOpSplitCredit) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpSplitCredit) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*SplitCreditInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpSplitCreditInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpTagResource struct {
 }
 
@@ -205,6 +545,26 @@ func (m *validateOpTagResource) HandleInitialize(ctx context.Context, in middlew
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpTagResourceInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpTransferCredit struct {
+}
+
+func (*validateOpTransferCredit) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpTransferCredit) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*TransferCreditInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpTransferCreditInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -230,6 +590,26 @@ func (m *validateOpUntagResource) HandleInitialize(ctx context.Context, in middl
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateBillingPreferences struct {
+}
+
+func (*validateOpUpdateBillingPreferences) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateBillingPreferences) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateBillingPreferencesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateBillingPreferencesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateBillingView struct {
 }
 
@@ -250,24 +630,64 @@ func (m *validateOpUpdateBillingView) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+func addOpAssociateContractValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAssociateContract{}, middleware.After)
+}
+
 func addOpAssociateSourceViewsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAssociateSourceViews{}, middleware.After)
+}
+
+func addOpCancelContractualInvestmentAttestationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCancelContractualInvestmentAttestation{}, middleware.After)
 }
 
 func addOpCreateBillingViewValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateBillingView{}, middleware.After)
 }
 
+func addOpCreateContractualInvestmentAttestationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateContractualInvestmentAttestation{}, middleware.After)
+}
+
 func addOpDeleteBillingViewValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteBillingView{}, middleware.After)
+}
+
+func addOpDisassociateContractValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDisassociateContract{}, middleware.After)
 }
 
 func addOpDisassociateSourceViewsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDisassociateSourceViews{}, middleware.After)
 }
 
+func addOpGetBillingPreferencesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetBillingPreferences{}, middleware.After)
+}
+
 func addOpGetBillingViewValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetBillingView{}, middleware.After)
+}
+
+func addOpGetContractInformationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetContractInformation{}, middleware.After)
+}
+
+func addOpGetCreditAllocationHistoryValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetCreditAllocationHistory{}, middleware.After)
+}
+
+func addOpGetCreditsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetCredits{}, middleware.After)
+}
+
+func addOpGetEnterpriseSupportChargeSummaryValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetEnterpriseSupportChargeSummary{}, middleware.After)
+}
+
+func addOpGetEnterpriseSupportContractDetailsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetEnterpriseSupportContractDetails{}, middleware.After)
 }
 
 func addOpGetResourcePolicyValidationMiddleware(stack *middleware.Stack) error {
@@ -278,6 +698,26 @@ func addOpListBillingViewsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListBillingViews{}, middleware.After)
 }
 
+func addOpListBusinessSupportAccountChargesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListBusinessSupportAccountCharges{}, middleware.After)
+}
+
+func addOpListContractualInvestmentAttestationsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListContractualInvestmentAttestations{}, middleware.After)
+}
+
+func addOpListContractualInvestmentsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListContractualInvestments{}, middleware.After)
+}
+
+func addOpListContractualInvestmentSummariesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListContractualInvestmentSummaries{}, middleware.After)
+}
+
+func addOpListEnterpriseSupportLinkedAccountChargesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListEnterpriseSupportLinkedAccountCharges{}, middleware.After)
+}
+
 func addOpListSourceViewsForBillingViewValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListSourceViewsForBillingView{}, middleware.After)
 }
@@ -286,12 +726,28 @@ func addOpListTagsForResourceValidationMiddleware(stack *middleware.Stack) error
 	return stack.Initialize.Add(&validateOpListTagsForResource{}, middleware.After)
 }
 
+func addOpRedeemCreditsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpRedeemCredits{}, middleware.After)
+}
+
+func addOpSplitCreditValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpSplitCredit{}, middleware.After)
+}
+
 func addOpTagResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpTagResource{}, middleware.After)
 }
 
+func addOpTransferCreditValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpTransferCredit{}, middleware.After)
+}
+
 func addOpUntagResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUntagResource{}, middleware.After)
+}
+
+func addOpUpdateBillingPreferencesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateBillingPreferences{}, middleware.After)
 }
 
 func addOpUpdateBillingViewValidationMiddleware(stack *middleware.Stack) error {
@@ -308,6 +764,195 @@ func validateActiveTimeRange(v *types.ActiveTimeRange) error {
 	}
 	if v.ActiveBeforeInclusive == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ActiveBeforeInclusive"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAdditionalRecipient(v *types.AdditionalRecipient) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AdditionalRecipient"}
+	if v.Email == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Email"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAdditionalRecipients(v []types.AdditionalRecipient) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AdditionalRecipients"}
+	for i := range v {
+		if err := validateAdditionalRecipient(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAmount(v *types.Amount) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Amount"}
+	if v.CurrencyCode == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CurrencyCode"))
+	}
+	if v.CurrencyAmount == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CurrencyAmount"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateApproverDetails(v *types.ApproverDetails) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ApproverDetails"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Title == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Title"))
+	}
+	if v.Email == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Email"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAttestationDetails(v *types.AttestationDetails) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AttestationDetails"}
+	if v.AttestationValue == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AttestationValue"))
+	} else if v.AttestationValue != nil {
+		if err := validateAttestationValue(v.AttestationValue); err != nil {
+			invalidParams.AddNested("AttestationValue", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.InvestmentDistributions != nil {
+		if err := validateInvestmentDistributions(v.InvestmentDistributions); err != nil {
+			invalidParams.AddNested("InvestmentDistributions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAttestationQuantities(v []types.AttestationQuantity) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AttestationQuantities"}
+	for i := range v {
+		if err := validateAttestationQuantity(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAttestationQuantity(v *types.AttestationQuantity) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AttestationQuantity"}
+	if v.AttestationVolume == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AttestationVolume"))
+	}
+	if v.AttestationUnit == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AttestationUnit"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAttestationValue(v types.AttestationValue) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AttestationValue"}
+	switch uv := v.(type) {
+	case *types.AttestationValueMemberAttestationAmount:
+		if err := validateAmount(&uv.Value); err != nil {
+			invalidParams.AddNested("[attestationAmount]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.AttestationValueMemberAttestationQuantities:
+		if err := validateAttestationQuantities(uv.Value); err != nil {
+			invalidParams.AddNested("[attestationQuantities]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateBillingPreferenceForKey(v *types.BillingPreferenceForKey) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BillingPreferenceForKey"}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if len(v.Value) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Value"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateBillingPreferencesPerKey(v []types.BillingPreferenceForKey) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BillingPreferencesPerKey"}
+	for i := range v {
+		if err := validateBillingPreferenceForKey(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -379,6 +1024,45 @@ func validateExpression(v *types.Expression) error {
 	}
 }
 
+func validateInvestmentDistribution(v *types.InvestmentDistribution) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "InvestmentDistribution"}
+	if v.AccountId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AccountId"))
+	}
+	if v.InvestmentAmount == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InvestmentAmount"))
+	} else if v.InvestmentAmount != nil {
+		if err := validateAmount(v.InvestmentAmount); err != nil {
+			invalidParams.AddNested("InvestmentAmount", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateInvestmentDistributions(v []types.InvestmentDistribution) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "InvestmentDistributions"}
+	for i := range v {
+		if err := validateInvestmentDistribution(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateResourceTag(v *types.ResourceTag) error {
 	if v == nil {
 		return nil
@@ -401,6 +1085,38 @@ func validateResourceTagList(v []types.ResourceTag) error {
 	invalidParams := smithy.InvalidParamsError{Context: "ResourceTagList"}
 	for i := range v {
 		if err := validateResourceTag(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSplitPortion(v *types.SplitPortion) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SplitPortion"}
+	if v.Amount == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Amount"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSplitPortions(v []types.SplitPortion) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SplitPortions"}
+	for i := range v {
+		if err := validateSplitPortion(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
 	}
@@ -464,6 +1180,24 @@ func validateTagValues(v *types.TagValues) error {
 	}
 }
 
+func validateOpAssociateContractInput(v *AssociateContractInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AssociateContractInput"}
+	if v.ContractArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContractArn"))
+	}
+	if v.ContractDocumentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContractDocumentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpAssociateSourceViewsInput(v *AssociateSourceViewsInput) error {
 	if v == nil {
 		return nil
@@ -474,6 +1208,27 @@ func validateOpAssociateSourceViewsInput(v *AssociateSourceViewsInput) error {
 	}
 	if v.SourceViews == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SourceViews"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCancelContractualInvestmentAttestationInput(v *CancelContractualInvestmentAttestationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CancelContractualInvestmentAttestationInput"}
+	if v.AttestationId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AttestationId"))
+	}
+	if v.ContractArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContractArn"))
+	}
+	if v.Reason == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Reason"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -510,6 +1265,49 @@ func validateOpCreateBillingViewInput(v *CreateBillingViewInput) error {
 	}
 }
 
+func validateOpCreateContractualInvestmentAttestationInput(v *CreateContractualInvestmentAttestationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateContractualInvestmentAttestationInput"}
+	if v.ContractArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContractArn"))
+	}
+	if v.InvestmentSummaryId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InvestmentSummaryId"))
+	}
+	if v.InvestmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InvestmentId"))
+	}
+	if v.ContractDocumentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContractDocumentId"))
+	}
+	if v.ApproverDetails == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ApproverDetails"))
+	} else if v.ApproverDetails != nil {
+		if err := validateApproverDetails(v.ApproverDetails); err != nil {
+			invalidParams.AddNested("ApproverDetails", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.AttestationDetails == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AttestationDetails"))
+	} else if v.AttestationDetails != nil {
+		if err := validateAttestationDetails(v.AttestationDetails); err != nil {
+			invalidParams.AddNested("AttestationDetails", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.AdditionalRecipients != nil {
+		if err := validateAdditionalRecipients(v.AdditionalRecipients); err != nil {
+			invalidParams.AddNested("AdditionalRecipients", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteBillingViewInput(v *DeleteBillingViewInput) error {
 	if v == nil {
 		return nil
@@ -517,6 +1315,21 @@ func validateOpDeleteBillingViewInput(v *DeleteBillingViewInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteBillingViewInput"}
 	if v.Arn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Arn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDisassociateContractInput(v *DisassociateContractInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DisassociateContractInput"}
+	if v.ContractArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContractArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -543,6 +1356,21 @@ func validateOpDisassociateSourceViewsInput(v *DisassociateSourceViewsInput) err
 	}
 }
 
+func validateOpGetBillingPreferencesInput(v *GetBillingPreferencesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetBillingPreferencesInput"}
+	if v.Features == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Features"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetBillingViewInput(v *GetBillingViewInput) error {
 	if v == nil {
 		return nil
@@ -550,6 +1378,90 @@ func validateOpGetBillingViewInput(v *GetBillingViewInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "GetBillingViewInput"}
 	if v.Arn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Arn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetContractInformationInput(v *GetContractInformationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetContractInformationInput"}
+	if v.ContractArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContractArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetCreditAllocationHistoryInput(v *GetCreditAllocationHistoryInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetCreditAllocationHistoryInput"}
+	if v.AccountId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AccountId"))
+	}
+	if v.StartDate == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("StartDate"))
+	}
+	if v.EndDate == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EndDate"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetCreditsInput(v *GetCreditsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetCreditsInput"}
+	if v.AccountId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AccountId"))
+	}
+	if v.StartDate == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("StartDate"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetEnterpriseSupportChargeSummaryInput(v *GetEnterpriseSupportChargeSummaryInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetEnterpriseSupportChargeSummaryInput"}
+	if v.BillingMonth == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("BillingMonth"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetEnterpriseSupportContractDetailsInput(v *GetEnterpriseSupportContractDetailsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetEnterpriseSupportContractDetailsInput"}
+	if v.BillingMonth == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("BillingMonth"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -595,6 +1507,84 @@ func validateOpListBillingViewsInput(v *ListBillingViewsInput) error {
 	}
 }
 
+func validateOpListBusinessSupportAccountChargesInput(v *ListBusinessSupportAccountChargesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListBusinessSupportAccountChargesInput"}
+	if v.BillingMonth == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("BillingMonth"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListContractualInvestmentAttestationsInput(v *ListContractualInvestmentAttestationsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListContractualInvestmentAttestationsInput"}
+	if v.ContractArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContractArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListContractualInvestmentsInput(v *ListContractualInvestmentsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListContractualInvestmentsInput"}
+	if v.ContractArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContractArn"))
+	}
+	if v.InvestmentSummaryId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InvestmentSummaryId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListContractualInvestmentSummariesInput(v *ListContractualInvestmentSummariesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListContractualInvestmentSummariesInput"}
+	if v.ContractArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContractArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListEnterpriseSupportLinkedAccountChargesInput(v *ListEnterpriseSupportLinkedAccountChargesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListEnterpriseSupportLinkedAccountChargesInput"}
+	if v.BillingMonth == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("BillingMonth"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListSourceViewsForBillingViewInput(v *ListSourceViewsForBillingViewInput) error {
 	if v == nil {
 		return nil
@@ -625,6 +1615,43 @@ func validateOpListTagsForResourceInput(v *ListTagsForResourceInput) error {
 	}
 }
 
+func validateOpRedeemCreditsInput(v *RedeemCreditsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RedeemCreditsInput"}
+	if v.PromoCode == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PromoCode"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpSplitCreditInput(v *SplitCreditInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SplitCreditInput"}
+	if v.CreditId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CreditId"))
+	}
+	if v.Portions == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Portions"))
+	} else if v.Portions != nil {
+		if err := validateSplitPortions(v.Portions); err != nil {
+			invalidParams.AddNested("Portions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpTagResourceInput(v *TagResourceInput) error {
 	if v == nil {
 		return nil
@@ -647,6 +1674,24 @@ func validateOpTagResourceInput(v *TagResourceInput) error {
 	}
 }
 
+func validateOpTransferCreditInput(v *TransferCreditInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TransferCreditInput"}
+	if v.CreditId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CreditId"))
+	}
+	if v.DestinationAccountId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DestinationAccountId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUntagResourceInput(v *UntagResourceInput) error {
 	if v == nil {
 		return nil
@@ -657,6 +1702,28 @@ func validateOpUntagResourceInput(v *UntagResourceInput) error {
 	}
 	if v.ResourceTagKeys == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ResourceTagKeys"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateBillingPreferencesInput(v *UpdateBillingPreferencesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateBillingPreferencesInput"}
+	if len(v.Feature) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Feature"))
+	}
+	if v.BillingPreferencesPerKey == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("BillingPreferencesPerKey"))
+	} else if v.BillingPreferencesPerKey != nil {
+		if err := validateBillingPreferencesPerKey(v.BillingPreferencesPerKey); err != nil {
+			invalidParams.AddNested("BillingPreferencesPerKey", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

@@ -170,6 +170,18 @@ func TestCheckSnapshot_CreateFunctionUrlConfig(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateLayer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateLayer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateLayer")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteAlias(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteAlias(context.Background(), nil, func(o *Options) {
@@ -199,6 +211,18 @@ func TestCheckSnapshot_DeleteCodeSigningConfig(t *testing.T) {
 	_, err := svc.DeleteCodeSigningConfig(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteCodeSigningConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteDurableExecution(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteDurableExecution(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteDurableExecution")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -278,6 +302,18 @@ func TestCheckSnapshot_DeleteFunctionUrlConfig(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteLayer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteLayer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteLayer")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteLayerVersion(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteLayerVersion(context.Background(), nil, func(o *Options) {
@@ -295,6 +331,18 @@ func TestCheckSnapshot_DeleteProvisionedConcurrencyConfig(t *testing.T) {
 	_, err := svc.DeleteProvisionedConcurrencyConfig(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteProvisionedConcurrencyConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteResourcePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteResourcePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteResourcePolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -494,6 +542,18 @@ func TestCheckSnapshot_GetFunctionUrlConfig(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetLayer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetLayer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetLayer")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetLayerVersion(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetLayerVersion(context.Background(), nil, func(o *Options) {
@@ -547,6 +607,18 @@ func TestCheckSnapshot_GetProvisionedConcurrencyConfig(t *testing.T) {
 	_, err := svc.GetProvisionedConcurrencyConfig(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetProvisionedConcurrencyConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetResourcePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetResourcePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetResourcePolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -782,6 +854,18 @@ func TestCheckSnapshot_ListVersionsByFunction(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_PauseDurableExecution(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PauseDurableExecution(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PauseDurableExecution")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_PublishLayerVersion(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PublishLayerVersion(context.Background(), nil, func(o *Options) {
@@ -878,6 +962,18 @@ func TestCheckSnapshot_PutProvisionedConcurrencyConfig(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_PutResourcePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutResourcePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutResourcePolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_PutRuntimeManagementConfig(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutRuntimeManagementConfig(context.Background(), nil, func(o *Options) {
@@ -907,6 +1003,18 @@ func TestCheckSnapshot_RemovePermission(t *testing.T) {
 	_, err := svc.RemovePermission(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "RemovePermission")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ResumeDurableExecution(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ResumeDurableExecution(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ResumeDurableExecution")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1081,6 +1189,18 @@ func TestCheckSnapshot_UpdateFunctionUrlConfig(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestCheckSnapshot_UpdateLayer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateLayer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateLayer")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
 func TestUpdateSnapshot_AddLayerVersionPermission(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AddLayerVersionPermission(context.Background(), nil, func(o *Options) {
@@ -1189,6 +1309,18 @@ func TestUpdateSnapshot_CreateFunctionUrlConfig(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreateLayer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateLayer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateLayer")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteAlias(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteAlias(context.Background(), nil, func(o *Options) {
@@ -1218,6 +1350,18 @@ func TestUpdateSnapshot_DeleteCodeSigningConfig(t *testing.T) {
 	_, err := svc.DeleteCodeSigningConfig(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteCodeSigningConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteDurableExecution(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteDurableExecution(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteDurableExecution")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1297,6 +1441,18 @@ func TestUpdateSnapshot_DeleteFunctionUrlConfig(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteLayer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteLayer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteLayer")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteLayerVersion(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteLayerVersion(context.Background(), nil, func(o *Options) {
@@ -1314,6 +1470,18 @@ func TestUpdateSnapshot_DeleteProvisionedConcurrencyConfig(t *testing.T) {
 	_, err := svc.DeleteProvisionedConcurrencyConfig(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteProvisionedConcurrencyConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteResourcePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteResourcePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteResourcePolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1513,6 +1681,18 @@ func TestUpdateSnapshot_GetFunctionUrlConfig(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetLayer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetLayer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetLayer")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetLayerVersion(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetLayerVersion(context.Background(), nil, func(o *Options) {
@@ -1566,6 +1746,18 @@ func TestUpdateSnapshot_GetProvisionedConcurrencyConfig(t *testing.T) {
 	_, err := svc.GetProvisionedConcurrencyConfig(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetProvisionedConcurrencyConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetResourcePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetResourcePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetResourcePolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1801,6 +1993,18 @@ func TestUpdateSnapshot_ListVersionsByFunction(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_PauseDurableExecution(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PauseDurableExecution(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PauseDurableExecution")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_PublishLayerVersion(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PublishLayerVersion(context.Background(), nil, func(o *Options) {
@@ -1897,6 +2101,18 @@ func TestUpdateSnapshot_PutProvisionedConcurrencyConfig(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_PutResourcePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutResourcePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutResourcePolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_PutRuntimeManagementConfig(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutRuntimeManagementConfig(context.Background(), nil, func(o *Options) {
@@ -1926,6 +2142,18 @@ func TestUpdateSnapshot_RemovePermission(t *testing.T) {
 	_, err := svc.RemovePermission(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "RemovePermission")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ResumeDurableExecution(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ResumeDurableExecution(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ResumeDurableExecution")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2094,6 +2322,18 @@ func TestUpdateSnapshot_UpdateFunctionUrlConfig(t *testing.T) {
 	_, err := svc.UpdateFunctionUrlConfig(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateFunctionUrlConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateLayer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateLayer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateLayer")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

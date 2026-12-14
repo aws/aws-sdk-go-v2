@@ -4,11 +4,10 @@ package cleanroomsml
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cleanroomsml/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cleanroomsml/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Create or update the resource policy for a configured audience model.
@@ -50,6 +49,27 @@ type PutConfiguredAudienceModelPolicyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PutConfiguredAudienceModelPolicyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PutConfiguredAudienceModelPolicyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutConfiguredAudienceModelPolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConfiguredAudienceModelArn != nil {
+		s.WriteString(schemas.PutConfiguredAudienceModelPolicyRequest_configuredAudienceModelArn, *v.ConfiguredAudienceModelArn)
+	}
+	if v.ConfiguredAudienceModelPolicy != nil {
+		s.WriteString(schemas.PutConfiguredAudienceModelPolicyRequest_configuredAudienceModelPolicy, *v.ConfiguredAudienceModelPolicy)
+	}
+	if v.PolicyExistenceCondition != "" {
+		s.WriteString(schemas.PutConfiguredAudienceModelPolicyRequest_policyExistenceCondition, string(v.PolicyExistenceCondition))
+	}
+	if v.PreviousPolicyHash != nil {
+		s.WriteString(schemas.PutConfiguredAudienceModelPolicyRequest_previousPolicyHash, *v.PreviousPolicyHash)
+	}
+}
+
 type PutConfiguredAudienceModelPolicyOutput struct {
 
 	// The IAM resource policy.
@@ -69,77 +89,54 @@ type PutConfiguredAudienceModelPolicyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PutConfiguredAudienceModelPolicyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PutConfiguredAudienceModelPolicyResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutConfiguredAudienceModelPolicyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConfiguredAudienceModelPolicy != nil {
+		s.WriteString(schemas.PutConfiguredAudienceModelPolicyResponse_configuredAudienceModelPolicy, *v.ConfiguredAudienceModelPolicy)
+	}
+	if v.PolicyHash != nil {
+		s.WriteString(schemas.PutConfiguredAudienceModelPolicyResponse_policyHash, *v.PolicyHash)
+	}
+}
+func (v *PutConfiguredAudienceModelPolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PutConfiguredAudienceModelPolicyResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PutConfiguredAudienceModelPolicyResponse_configuredAudienceModelPolicy:
+			v.ConfiguredAudienceModelPolicy = new(string)
+			return d.ReadString(schemas.PutConfiguredAudienceModelPolicyResponse_configuredAudienceModelPolicy, v.ConfiguredAudienceModelPolicy)
+		case schemas.PutConfiguredAudienceModelPolicyResponse_policyHash:
+			v.PolicyHash = new(string)
+			return d.ReadString(schemas.PutConfiguredAudienceModelPolicyResponse_policyHash, v.PolicyHash)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationPutConfiguredAudienceModelPolicyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PutConfiguredAudienceModelPolicy, schemas.PutConfiguredAudienceModelPolicyRequest, schemas.PutConfiguredAudienceModelPolicyResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpPutConfiguredAudienceModelPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PutConfiguredAudienceModelPolicy, schemas.PutConfiguredAudienceModelPolicyRequest, schemas.PutConfiguredAudienceModelPolicyResponse), output: &PutConfiguredAudienceModelPolicyOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpPutConfiguredAudienceModelPolicy{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "PutConfiguredAudienceModelPolicy"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpPutConfiguredAudienceModelPolicyValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opPutConfiguredAudienceModelPolicy(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -154,22 +151,8 @@ func (c *Client) addOperationPutConfiguredAudienceModelPolicyMiddlewares(stack *
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opPutConfiguredAudienceModelPolicy(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "PutConfiguredAudienceModelPolicy",
-	}
 }

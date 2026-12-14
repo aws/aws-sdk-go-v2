@@ -1,0 +1,5 @@
+POST /service/OvertureService/operation/DescribeLocations
+
+Accept: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+

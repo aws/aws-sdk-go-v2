@@ -4,11 +4,10 @@ package customerprofiles
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -52,6 +51,12 @@ type UpdateEventTriggerInput struct {
 	// periods.
 	EventTriggerLimits *types.EventTriggerLimits
 
+	// Defines a filter on the intents of a profile. When set, the destination is
+	// triggered only if the event trigger conditions are met and the profile's intents
+	// also meet this filter. The intent types used in the filter must be enabled in
+	// the intent definition of the domain.
+	IntentFilterDefinition *types.IntentFilterDefinition
+
 	// The unique name of the object type.
 	ObjectTypeName *string
 
@@ -60,6 +65,43 @@ type UpdateEventTriggerInput struct {
 	SegmentFilter *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateEventTriggerInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateEventTriggerRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateEventTriggerInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.UpdateEventTriggerRequest_Description, *v.Description)
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.UpdateEventTriggerRequest_DomainName, *v.DomainName)
+	}
+	if v.EventTriggerConditions != nil {
+		serializeEventTriggerConditions(s, schemas.UpdateEventTriggerRequest_EventTriggerConditions, v.EventTriggerConditions)
+	}
+	if v.EventTriggerLimits != nil {
+		s.WriteStruct(schemas.UpdateEventTriggerRequest_EventTriggerLimits)
+		v.EventTriggerLimits.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EventTriggerName != nil {
+		s.WriteString(schemas.UpdateEventTriggerRequest_EventTriggerName, *v.EventTriggerName)
+	}
+	if v.IntentFilterDefinition != nil {
+		s.WriteStruct(schemas.UpdateEventTriggerRequest_IntentFilterDefinition)
+		v.IntentFilterDefinition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ObjectTypeName != nil {
+		s.WriteString(schemas.UpdateEventTriggerRequest_ObjectTypeName, *v.ObjectTypeName)
+	}
+	if v.SegmentFilter != nil {
+		s.WriteString(schemas.UpdateEventTriggerRequest_SegmentFilter, *v.SegmentFilter)
+	}
 }
 
 type UpdateEventTriggerOutput struct {
@@ -82,6 +124,10 @@ type UpdateEventTriggerOutput struct {
 	// The unique name of the event trigger.
 	EventTriggerName *string
 
+	// The filter on the intents of a profile. The destination is triggered only for
+	// profiles whose intents meet this filter.
+	IntentFilterDefinition *types.IntentFilterDefinition
+
 	// The timestamp of when the event trigger was most recently updated.
 	LastUpdatedAt *time.Time
 
@@ -101,77 +147,104 @@ type UpdateEventTriggerOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateEventTriggerOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateEventTriggerResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateEventTriggerOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.UpdateEventTriggerResponse_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.UpdateEventTriggerResponse_Description, *v.Description)
+	}
+	if v.EventTriggerConditions != nil {
+		serializeEventTriggerConditions(s, schemas.UpdateEventTriggerResponse_EventTriggerConditions, v.EventTriggerConditions)
+	}
+	if v.EventTriggerLimits != nil {
+		s.WriteStruct(schemas.UpdateEventTriggerResponse_EventTriggerLimits)
+		v.EventTriggerLimits.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EventTriggerName != nil {
+		s.WriteString(schemas.UpdateEventTriggerResponse_EventTriggerName, *v.EventTriggerName)
+	}
+	if v.IntentFilterDefinition != nil {
+		s.WriteStruct(schemas.UpdateEventTriggerResponse_IntentFilterDefinition)
+		v.IntentFilterDefinition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastUpdatedAt != nil {
+		s.WriteTime(schemas.UpdateEventTriggerResponse_LastUpdatedAt, *v.LastUpdatedAt)
+	}
+	if v.ObjectTypeName != nil {
+		s.WriteString(schemas.UpdateEventTriggerResponse_ObjectTypeName, *v.ObjectTypeName)
+	}
+	if v.SegmentFilter != nil {
+		s.WriteString(schemas.UpdateEventTriggerResponse_SegmentFilter, *v.SegmentFilter)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.UpdateEventTriggerResponse_Tags, v.Tags)
+	}
+}
+func (v *UpdateEventTriggerOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateEventTriggerResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateEventTriggerResponse_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.UpdateEventTriggerResponse_CreatedAt, v.CreatedAt)
+		case schemas.UpdateEventTriggerResponse_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.UpdateEventTriggerResponse_Description, v.Description)
+		case schemas.UpdateEventTriggerResponse_EventTriggerConditions:
+			return deserializeEventTriggerConditions(d, schemas.UpdateEventTriggerResponse_EventTriggerConditions, &v.EventTriggerConditions)
+		case schemas.UpdateEventTriggerResponse_EventTriggerLimits:
+			v.EventTriggerLimits = &types.EventTriggerLimits{}
+			return v.EventTriggerLimits.Deserialize(d)
+		case schemas.UpdateEventTriggerResponse_EventTriggerName:
+			v.EventTriggerName = new(string)
+			return d.ReadString(schemas.UpdateEventTriggerResponse_EventTriggerName, v.EventTriggerName)
+		case schemas.UpdateEventTriggerResponse_IntentFilterDefinition:
+			v.IntentFilterDefinition = &types.IntentFilterDefinition{}
+			return v.IntentFilterDefinition.Deserialize(d)
+		case schemas.UpdateEventTriggerResponse_LastUpdatedAt:
+			v.LastUpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.UpdateEventTriggerResponse_LastUpdatedAt, v.LastUpdatedAt)
+		case schemas.UpdateEventTriggerResponse_ObjectTypeName:
+			v.ObjectTypeName = new(string)
+			return d.ReadString(schemas.UpdateEventTriggerResponse_ObjectTypeName, v.ObjectTypeName)
+		case schemas.UpdateEventTriggerResponse_SegmentFilter:
+			v.SegmentFilter = new(string)
+			return d.ReadString(schemas.UpdateEventTriggerResponse_SegmentFilter, v.SegmentFilter)
+		case schemas.UpdateEventTriggerResponse_Tags:
+			return deserializeTagMap(d, schemas.UpdateEventTriggerResponse_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateEventTriggerMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateEventTrigger, schemas.UpdateEventTriggerRequest, schemas.UpdateEventTriggerResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpUpdateEventTrigger{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateEventTrigger, schemas.UpdateEventTriggerRequest, schemas.UpdateEventTriggerResponse), output: &UpdateEventTriggerOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpUpdateEventTrigger{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateEventTrigger"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateEventTriggerValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateEventTrigger(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -186,22 +259,8 @@ func (c *Client) addOperationUpdateEventTriggerMiddlewares(stack *middleware.Sta
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateEventTrigger(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateEventTrigger",
-	}
 }

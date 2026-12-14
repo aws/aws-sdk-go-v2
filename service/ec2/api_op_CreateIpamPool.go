@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Create an IP address pool for Amazon VPC IP Address Manager (IPAM). In IPAM, a
@@ -151,6 +151,68 @@ type CreateIpamPoolInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateIpamPoolInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateIpamPoolRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateIpamPoolInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AddressFamily != "" {
+		s.WriteString(schemas.CreateIpamPoolRequest_AddressFamily, string(v.AddressFamily))
+	}
+	if v.AllocationDefaultNetmaskLength != nil {
+		s.WriteInt32(schemas.CreateIpamPoolRequest_AllocationDefaultNetmaskLength, *v.AllocationDefaultNetmaskLength)
+	}
+	if v.AllocationMaxNetmaskLength != nil {
+		s.WriteInt32(schemas.CreateIpamPoolRequest_AllocationMaxNetmaskLength, *v.AllocationMaxNetmaskLength)
+	}
+	if v.AllocationMinNetmaskLength != nil {
+		s.WriteInt32(schemas.CreateIpamPoolRequest_AllocationMinNetmaskLength, *v.AllocationMinNetmaskLength)
+	}
+	if v.AllocationResourceTags != nil {
+		serializeRequestIpamResourceTagList(s, schemas.CreateIpamPoolRequest_AllocationResourceTags, v.AllocationResourceTags)
+	}
+	if v.AutoImport != nil {
+		s.WriteBool(schemas.CreateIpamPoolRequest_AutoImport, *v.AutoImport)
+	}
+	if v.AwsService != "" {
+		s.WriteString(schemas.CreateIpamPoolRequest_AwsService, string(v.AwsService))
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateIpamPoolRequest_ClientToken, *v.ClientToken)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateIpamPoolRequest_Description, *v.Description)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateIpamPoolRequest_DryRun, *v.DryRun)
+	}
+	if v.IpamScopeId != nil {
+		s.WriteString(schemas.CreateIpamPoolRequest_IpamScopeId, *v.IpamScopeId)
+	}
+	if v.Locale != nil {
+		s.WriteString(schemas.CreateIpamPoolRequest_Locale, *v.Locale)
+	}
+	if v.PublicIpSource != "" {
+		s.WriteString(schemas.CreateIpamPoolRequest_PublicIpSource, string(v.PublicIpSource))
+	}
+	if v.PubliclyAdvertisable != nil {
+		s.WriteBool(schemas.CreateIpamPoolRequest_PubliclyAdvertisable, *v.PubliclyAdvertisable)
+	}
+	if v.SourceIpamPoolId != nil {
+		s.WriteString(schemas.CreateIpamPoolRequest_SourceIpamPoolId, *v.SourceIpamPoolId)
+	}
+	if v.SourceResource != nil {
+		s.WriteStruct(schemas.CreateIpamPoolRequest_SourceResource)
+		v.SourceResource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateIpamPoolRequest_TagSpecifications, v.TagSpecifications)
+	}
+}
+
 type CreateIpamPoolOutput struct {
 
 	// Information about the IPAM pool created.
@@ -162,65 +224,44 @@ type CreateIpamPoolOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateIpamPoolOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateIpamPoolResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateIpamPoolOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IpamPool != nil {
+		s.WriteStruct(schemas.CreateIpamPoolResult_IpamPool)
+		v.IpamPool.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateIpamPoolOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateIpamPoolResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateIpamPoolResult_IpamPool:
+			v.IpamPool = &types.IpamPool{}
+			return v.IpamPool.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateIpamPoolMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateIpamPool, schemas.CreateIpamPoolRequest, schemas.CreateIpamPoolResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateIpamPool{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateIpamPool, schemas.CreateIpamPoolRequest, schemas.CreateIpamPoolResult), output: &CreateIpamPoolOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateIpamPool{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateIpamPool"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -230,12 +271,6 @@ func (c *Client) addOperationCreateIpamPoolMiddlewares(stack *middleware.Stack, 
 		return err
 	}
 	if err = addOpCreateIpamPoolValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateIpamPool(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -248,12 +283,6 @@ func (c *Client) addOperationCreateIpamPoolMiddlewares(stack *middleware.Stack, 
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -293,12 +322,4 @@ func (m *idempotencyToken_initializeOpCreateIpamPool) HandleInitialize(ctx conte
 }
 func addIdempotencyToken_opCreateIpamPoolMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateIpamPool{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateIpamPool(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateIpamPool",
-	}
 }

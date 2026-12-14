@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Allocates an Elastic IP address to your Amazon Web Services account. After you
@@ -99,6 +98,39 @@ type AllocateAddressInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AllocateAddressInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AllocateAddressRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AllocateAddressInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Address != nil {
+		s.WriteString(schemas.AllocateAddressRequest_Address, *v.Address)
+	}
+	if v.CustomerOwnedIpv4Pool != nil {
+		s.WriteString(schemas.AllocateAddressRequest_CustomerOwnedIpv4Pool, *v.CustomerOwnedIpv4Pool)
+	}
+	if v.Domain != "" {
+		s.WriteString(schemas.AllocateAddressRequest_Domain, string(v.Domain))
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.AllocateAddressRequest_DryRun, *v.DryRun)
+	}
+	if v.IpamPoolId != nil {
+		s.WriteString(schemas.AllocateAddressRequest_IpamPoolId, *v.IpamPoolId)
+	}
+	if v.NetworkBorderGroup != nil {
+		s.WriteString(schemas.AllocateAddressRequest_NetworkBorderGroup, *v.NetworkBorderGroup)
+	}
+	if v.PublicIpv4Pool != nil {
+		s.WriteString(schemas.AllocateAddressRequest_PublicIpv4Pool, *v.PublicIpv4Pool)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.AllocateAddressRequest_TagSpecifications, v.TagSpecifications)
+	}
+}
+
 type AllocateAddressOutput struct {
 
 	// The ID that represents the allocation of the Elastic IP address.
@@ -134,74 +166,91 @@ type AllocateAddressOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AllocateAddressOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AllocateAddressResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AllocateAddressOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllocationId != nil {
+		s.WriteString(schemas.AllocateAddressResult_AllocationId, *v.AllocationId)
+	}
+	if v.CarrierIp != nil {
+		s.WriteString(schemas.AllocateAddressResult_CarrierIp, *v.CarrierIp)
+	}
+	if v.CustomerOwnedIp != nil {
+		s.WriteString(schemas.AllocateAddressResult_CustomerOwnedIp, *v.CustomerOwnedIp)
+	}
+	if v.CustomerOwnedIpv4Pool != nil {
+		s.WriteString(schemas.AllocateAddressResult_CustomerOwnedIpv4Pool, *v.CustomerOwnedIpv4Pool)
+	}
+	if v.Domain != "" {
+		s.WriteString(schemas.AllocateAddressResult_Domain, string(v.Domain))
+	}
+	if v.NetworkBorderGroup != nil {
+		s.WriteString(schemas.AllocateAddressResult_NetworkBorderGroup, *v.NetworkBorderGroup)
+	}
+	if v.PublicIp != nil {
+		s.WriteString(schemas.AllocateAddressResult_PublicIp, *v.PublicIp)
+	}
+	if v.PublicIpv4Pool != nil {
+		s.WriteString(schemas.AllocateAddressResult_PublicIpv4Pool, *v.PublicIpv4Pool)
+	}
+}
+func (v *AllocateAddressOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AllocateAddressResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AllocateAddressResult_AllocationId:
+			v.AllocationId = new(string)
+			return d.ReadString(schemas.AllocateAddressResult_AllocationId, v.AllocationId)
+		case schemas.AllocateAddressResult_CarrierIp:
+			v.CarrierIp = new(string)
+			return d.ReadString(schemas.AllocateAddressResult_CarrierIp, v.CarrierIp)
+		case schemas.AllocateAddressResult_CustomerOwnedIp:
+			v.CustomerOwnedIp = new(string)
+			return d.ReadString(schemas.AllocateAddressResult_CustomerOwnedIp, v.CustomerOwnedIp)
+		case schemas.AllocateAddressResult_CustomerOwnedIpv4Pool:
+			v.CustomerOwnedIpv4Pool = new(string)
+			return d.ReadString(schemas.AllocateAddressResult_CustomerOwnedIpv4Pool, v.CustomerOwnedIpv4Pool)
+		case schemas.AllocateAddressResult_Domain:
+			var ev string
+			if err := d.ReadString(schemas.AllocateAddressResult_Domain, &ev); err != nil {
+				return err
+			}
+			v.Domain = types.DomainType(ev)
+			return nil
+		case schemas.AllocateAddressResult_NetworkBorderGroup:
+			v.NetworkBorderGroup = new(string)
+			return d.ReadString(schemas.AllocateAddressResult_NetworkBorderGroup, v.NetworkBorderGroup)
+		case schemas.AllocateAddressResult_PublicIp:
+			v.PublicIp = new(string)
+			return d.ReadString(schemas.AllocateAddressResult_PublicIp, v.PublicIp)
+		case schemas.AllocateAddressResult_PublicIpv4Pool:
+			v.PublicIpv4Pool = new(string)
+			return d.ReadString(schemas.AllocateAddressResult_PublicIpv4Pool, v.PublicIpv4Pool)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationAllocateAddressMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AllocateAddress, schemas.AllocateAddressRequest, schemas.AllocateAddressResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpAllocateAddress{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AllocateAddress, schemas.AllocateAddressRequest, schemas.AllocateAddressResult), output: &AllocateAddressOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpAllocateAddress{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "AllocateAddress"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opAllocateAddress(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -216,22 +265,8 @@ func (c *Client) addOperationAllocateAddressMiddlewares(stack *middleware.Stack,
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opAllocateAddress(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "AllocateAddress",
-	}
 }

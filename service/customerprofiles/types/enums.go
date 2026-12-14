@@ -54,6 +54,8 @@ const (
 	AttributeDimensionTypeGreaterThanOrEqual AttributeDimensionType = "GREATER_THAN_OR_EQUAL"
 	AttributeDimensionTypeLessThanOrEqual    AttributeDimensionType = "LESS_THAN_OR_EQUAL"
 	AttributeDimensionTypeEqual              AttributeDimensionType = "EQUAL"
+	AttributeDimensionTypeListContains       AttributeDimensionType = "LIST_CONTAINS"
+	AttributeDimensionTypeListContainsAll    AttributeDimensionType = "LIST_CONTAINS_ALL"
 )
 
 // Values returns all known values for AttributeDimensionType. Note that this can
@@ -77,6 +79,8 @@ func (AttributeDimensionType) Values() []AttributeDimensionType {
 		"GREATER_THAN_OR_EQUAL",
 		"LESS_THAN_OR_EQUAL",
 		"EQUAL",
+		"LIST_CONTAINS",
+		"LIST_CONTAINS_ALL",
 	}
 }
 
@@ -276,6 +280,25 @@ func (DateDimensionType) Values() []DateDimensionType {
 	}
 }
 
+type DiversityCapType string
+
+// Enum values for DiversityCapType
+const (
+	DiversityCapTypePercentage DiversityCapType = "PERCENTAGE"
+	DiversityCapTypeValue      DiversityCapType = "VALUE"
+)
+
+// Values returns all known values for DiversityCapType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DiversityCapType) Values() []DiversityCapType {
+	return []DiversityCapType{
+		"PERCENTAGE",
+		"VALUE",
+	}
+}
+
 type EstimateStatus string
 
 // Enum values for EstimateStatus
@@ -332,6 +355,51 @@ const (
 func (EventStreamState) Values() []EventStreamState {
 	return []EventStreamState{
 		"RUNNING",
+		"STOPPED",
+	}
+}
+
+type EventSubscriptionSegmentStatus string
+
+// Enum values for EventSubscriptionSegmentStatus
+const (
+	EventSubscriptionSegmentStatusStarting EventSubscriptionSegmentStatus = "STARTING"
+	EventSubscriptionSegmentStatusRunning  EventSubscriptionSegmentStatus = "RUNNING"
+	EventSubscriptionSegmentStatusStopped  EventSubscriptionSegmentStatus = "STOPPED"
+	EventSubscriptionSegmentStatusFailed   EventSubscriptionSegmentStatus = "FAILED"
+)
+
+// Values returns all known values for EventSubscriptionSegmentStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EventSubscriptionSegmentStatus) Values() []EventSubscriptionSegmentStatus {
+	return []EventSubscriptionSegmentStatus{
+		"STARTING",
+		"RUNNING",
+		"STOPPED",
+		"FAILED",
+	}
+}
+
+type EventSubscriptionState string
+
+// Enum values for EventSubscriptionState
+const (
+	EventSubscriptionStateRunning   EventSubscriptionState = "RUNNING"
+	EventSubscriptionStateUnhealthy EventSubscriptionState = "UNHEALTHY"
+	EventSubscriptionStateStopped   EventSubscriptionState = "STOPPED"
+)
+
+// Values returns all known values for EventSubscriptionState. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EventSubscriptionState) Values() []EventSubscriptionState {
+	return []EventSubscriptionState{
+		"RUNNING",
+		"UNHEALTHY",
 		"STOPPED",
 	}
 }
@@ -535,6 +603,99 @@ func (IncludeOptions) Values() []IncludeOptions {
 		"ALL",
 		"ANY",
 		"NONE",
+	}
+}
+
+type IntentDomain string
+
+// Enum values for IntentDomain
+const (
+	IntentDomainDefault IntentDomain = "DEFAULT"
+)
+
+// Values returns all known values for IntentDomain. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IntentDomain) Values() []IntentDomain {
+	return []IntentDomain{
+		"DEFAULT",
+	}
+}
+
+type IntentErrorCode string
+
+// Enum values for IntentErrorCode
+const (
+	IntentErrorCodeInsufficientData    IntentErrorCode = "INSUFFICIENT_DATA"
+	IntentErrorCodeIntentNotEnabled    IntentErrorCode = "INTENT_NOT_ENABLED"
+	IntentErrorCodeInternalServerError IntentErrorCode = "INTERNAL_SERVER_ERROR"
+)
+
+// Values returns all known values for IntentErrorCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IntentErrorCode) Values() []IntentErrorCode {
+	return []IntentErrorCode{
+		"INSUFFICIENT_DATA",
+		"INTENT_NOT_ENABLED",
+		"INTERNAL_SERVER_ERROR",
+	}
+}
+
+type IntentFilterComparisonOperator string
+
+// Enum values for IntentFilterComparisonOperator
+const (
+	IntentFilterComparisonOperatorInclusive          IntentFilterComparisonOperator = "INCLUSIVE"
+	IntentFilterComparisonOperatorExclusive          IntentFilterComparisonOperator = "EXCLUSIVE"
+	IntentFilterComparisonOperatorContains           IntentFilterComparisonOperator = "CONTAINS"
+	IntentFilterComparisonOperatorGreaterThan        IntentFilterComparisonOperator = "GREATER_THAN"
+	IntentFilterComparisonOperatorLessThan           IntentFilterComparisonOperator = "LESS_THAN"
+	IntentFilterComparisonOperatorGreaterThanOrEqual IntentFilterComparisonOperator = "GREATER_THAN_OR_EQUAL"
+	IntentFilterComparisonOperatorLessThanOrEqual    IntentFilterComparisonOperator = "LESS_THAN_OR_EQUAL"
+	IntentFilterComparisonOperatorEqual              IntentFilterComparisonOperator = "EQUAL"
+)
+
+// Values returns all known values for IntentFilterComparisonOperator. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IntentFilterComparisonOperator) Values() []IntentFilterComparisonOperator {
+	return []IntentFilterComparisonOperator{
+		"INCLUSIVE",
+		"EXCLUSIVE",
+		"CONTAINS",
+		"GREATER_THAN",
+		"LESS_THAN",
+		"GREATER_THAN_OR_EQUAL",
+		"LESS_THAN_OR_EQUAL",
+		"EQUAL",
+	}
+}
+
+type IntentType string
+
+// Enum values for IntentType
+const (
+	IntentTypePriceSensitivity        IntentType = "PRICE_SENSITIVITY"
+	IntentTypeWebSessionSummary       IntentType = "WEB_SESSION_SUMMARY"
+	IntentTypeUpgradeUpsellPropensity IntentType = "UPGRADE_UPSELL_PROPENSITY"
+	IntentTypeLastSearchIntent        IntentType = "LAST_SEARCH_INTENT"
+)
+
+// Values returns all known values for IntentType. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IntentType) Values() []IntentType {
+	return []IntentType{
+		"PRICE_SENSITIVITY",
+		"WEB_SESSION_SUMMARY",
+		"UPGRADE_UPSELL_PROPENSITY",
+		"LAST_SEARCH_INTENT",
 	}
 }
 
@@ -760,10 +921,11 @@ type PeriodUnit string
 
 // Enum values for PeriodUnit
 const (
-	PeriodUnitHours  PeriodUnit = "HOURS"
-	PeriodUnitDays   PeriodUnit = "DAYS"
-	PeriodUnitWeeks  PeriodUnit = "WEEKS"
-	PeriodUnitMonths PeriodUnit = "MONTHS"
+	PeriodUnitMinutes PeriodUnit = "MINUTES"
+	PeriodUnitHours   PeriodUnit = "HOURS"
+	PeriodUnitDays    PeriodUnit = "DAYS"
+	PeriodUnitWeeks   PeriodUnit = "WEEKS"
+	PeriodUnitMonths  PeriodUnit = "MONTHS"
 )
 
 // Values returns all known values for PeriodUnit. Note that this can be expanded
@@ -772,6 +934,7 @@ const (
 // The ordering of this slice is not guaranteed to be stable across updates.
 func (PeriodUnit) Values() []PeriodUnit {
 	return []PeriodUnit{
+		"MINUTES",
 		"HOURS",
 		"DAYS",
 		"WEEKS",
@@ -1111,6 +1274,23 @@ func (SalesforceConnectorOperator) Values() []SalesforceConnectorOperator {
 	}
 }
 
+type ScheduleConfigurationUnit string
+
+// Enum values for ScheduleConfigurationUnit
+const (
+	ScheduleConfigurationUnitHourly ScheduleConfigurationUnit = "HOURLY"
+)
+
+// Values returns all known values for ScheduleConfigurationUnit. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ScheduleConfigurationUnit) Values() []ScheduleConfigurationUnit {
+	return []ScheduleConfigurationUnit{
+		"HOURLY",
+	}
+}
+
 type Scope string
 
 // Enum values for Scope
@@ -1188,6 +1368,29 @@ func (SegmentSortOrder) Values() []SegmentSortOrder {
 	return []SegmentSortOrder{
 		"ASC",
 		"DESC",
+	}
+}
+
+type SegmentSubscriptionStatus string
+
+// Enum values for SegmentSubscriptionStatus
+const (
+	SegmentSubscriptionStatusStarting SegmentSubscriptionStatus = "STARTING"
+	SegmentSubscriptionStatusRunning  SegmentSubscriptionStatus = "RUNNING"
+	SegmentSubscriptionStatusStopped  SegmentSubscriptionStatus = "STOPPED"
+	SegmentSubscriptionStatusFailed   SegmentSubscriptionStatus = "FAILED"
+)
+
+// Values returns all known values for SegmentSubscriptionStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SegmentSubscriptionStatus) Values() []SegmentSubscriptionStatus {
+	return []SegmentSubscriptionStatus{
+		"STARTING",
+		"RUNNING",
+		"STOPPED",
+		"FAILED",
 	}
 }
 
@@ -1370,14 +1573,15 @@ type Statistic string
 
 // Enum values for Statistic
 const (
-	StatisticFirstOccurrence Statistic = "FIRST_OCCURRENCE"
-	StatisticLastOccurrence  Statistic = "LAST_OCCURRENCE"
-	StatisticCount           Statistic = "COUNT"
-	StatisticSum             Statistic = "SUM"
-	StatisticMinimum         Statistic = "MINIMUM"
-	StatisticMaximum         Statistic = "MAXIMUM"
-	StatisticAverage         Statistic = "AVERAGE"
-	StatisticMaxOccurrence   Statistic = "MAX_OCCURRENCE"
+	StatisticFirstOccurrence   Statistic = "FIRST_OCCURRENCE"
+	StatisticLastOccurrence    Statistic = "LAST_OCCURRENCE"
+	StatisticCount             Statistic = "COUNT"
+	StatisticSum               Statistic = "SUM"
+	StatisticMinimum           Statistic = "MINIMUM"
+	StatisticMaximum           Statistic = "MAXIMUM"
+	StatisticAverage           Statistic = "AVERAGE"
+	StatisticMaxOccurrence     Statistic = "MAX_OCCURRENCE"
+	StatisticRecentOccurrences Statistic = "RECENT_OCCURRENCES"
 )
 
 // Values returns all known values for Statistic. Note that this can be expanded
@@ -1394,6 +1598,7 @@ func (Statistic) Values() []Statistic {
 		"MAXIMUM",
 		"AVERAGE",
 		"MAX_OCCURRENCE",
+		"RECENT_OCCURRENCES",
 	}
 }
 
@@ -1467,6 +1672,44 @@ func (StringDimensionType) Values() []StringDimensionType {
 		"CONTAINS",
 		"BEGINS_WITH",
 		"ENDS_WITH",
+	}
+}
+
+type SubscriptionEvent string
+
+// Enum values for SubscriptionEvent
+const (
+	SubscriptionEventJoined SubscriptionEvent = "JOINED"
+	SubscriptionEventLeft   SubscriptionEvent = "LEFT"
+)
+
+// Values returns all known values for SubscriptionEvent. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SubscriptionEvent) Values() []SubscriptionEvent {
+	return []SubscriptionEvent{
+		"JOINED",
+		"LEFT",
+	}
+}
+
+type SubscriptionEventType string
+
+// Enum values for SubscriptionEventType
+const (
+	SubscriptionEventTypeLive     SubscriptionEventType = "LIVE"
+	SubscriptionEventTypeSchedule SubscriptionEventType = "SCHEDULE"
+)
+
+// Values returns all known values for SubscriptionEventType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SubscriptionEventType) Values() []SubscriptionEventType {
+	return []SubscriptionEventType{
+		"LIVE",
+		"SCHEDULE",
 	}
 }
 

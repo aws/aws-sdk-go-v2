@@ -11,6 +11,15 @@ func ExampleAcmCertificateMetadataFilter_outputUsage() {
 	var union types.AcmCertificateMetadataFilter
 	// type switches can be used to check the union value
 	switch v := union.(type) {
+	case *types.AcmCertificateMetadataFilterMemberAcmeAccountId:
+		_ = v.Value // Value is string
+
+	case *types.AcmCertificateMetadataFilterMemberAcmeEndpointArn:
+		_ = v.Value // Value is string
+
+	case *types.AcmCertificateMetadataFilterMemberCertificateKeyPairOrigin:
+		_ = v.Value // Value is types.CertificateKeyPairOrigin
+
 	case *types.AcmCertificateMetadataFilterMemberExported:
 		_ = v.Value // Value is bool
 
@@ -25,6 +34,9 @@ func ExampleAcmCertificateMetadataFilter_outputUsage() {
 
 	case *types.AcmCertificateMetadataFilterMemberRenewalStatus:
 		_ = v.Value // Value is types.RenewalStatus
+
+	case *types.AcmCertificateMetadataFilterMemberRootHierarchyType:
+		_ = v.Value // Value is types.RootHierarchyType
 
 	case *types.AcmCertificateMetadataFilterMemberStatus:
 		_ = v.Value // Value is types.CertificateStatus
@@ -45,12 +57,56 @@ func ExampleAcmCertificateMetadataFilter_outputUsage() {
 }
 
 var _ types.CertificateType
+var _ *string
+var _ *string
 var _ types.CertificateExport
 var _ types.CertificateManagedBy
 var _ *bool
+var _ types.RootHierarchyType
+var _ types.CertificateKeyPairOrigin
 var _ types.CertificateStatus
 var _ types.RenewalStatus
 var _ types.ValidationMethod
+
+func ExampleAgentUsageDetail_outputUsage() {
+	var union types.AgentUsageDetail
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.AgentUsageDetailMemberAutomation:
+		_ = v.Value // Value is types.AgentAutomationDetail
+
+	case *types.AgentUsageDetailMemberDiscovery:
+		_ = v.Value // Value is types.AgentDiscoveryDetail
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.AgentAutomationDetail
+var _ *types.AgentDiscoveryDetail
+
+func ExampleCertificateAuthority_outputUsage() {
+	var union types.CertificateAuthority
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.CertificateAuthorityMemberPublicCertificateAuthority:
+		_ = v.Value // Value is types.PublicCertificateAuthority
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.PublicCertificateAuthority
 
 func ExampleCertificateFilter_outputUsage() {
 	var union types.CertificateFilter
@@ -125,6 +181,24 @@ func ExampleCertificateMetadata_outputUsage() {
 
 var _ *types.AcmCertificateMetadata
 
+func ExampleFindingScope_outputUsage() {
+	var union types.FindingScope
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.FindingScopeMemberSeries:
+		_ = v.Value // Value is types.SeriesFindingContext
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.SeriesFindingContext
+
 func ExampleGeneralName_outputUsage() {
 	var union types.GeneralName
 	// type switches can be used to check the union value
@@ -163,6 +237,212 @@ var _ *types.DistinguishedName
 var _ *string
 var _ *types.OtherName
 
+func ExampleInventoryAggregateRequest_outputUsage() {
+	var union types.InventoryAggregateRequest
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.InventoryAggregateRequestMemberExpiryWindow:
+		_ = v.Value // Value is types.InventoryExpiryWindowOptions
+
+	case *types.InventoryAggregateRequestMemberHighestFindingSeverity:
+		_ = v.Value // Value is types.InventoryHighestFindingSeverityOptions
+
+	case *types.InventoryAggregateRequestMemberInUse:
+		_ = v.Value // Value is types.InventoryInUseOptions
+
+	case *types.InventoryAggregateRequestMemberIssuanceType:
+		_ = v.Value // Value is types.InventoryIssuanceTypeOptions
+
+	case *types.InventoryAggregateRequestMemberKeyAlgorithm:
+		_ = v.Value // Value is types.InventoryKeyAlgorithmOptions
+
+	case *types.InventoryAggregateRequestMemberRegion:
+		_ = v.Value // Value is types.InventoryRegionOptions
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.InventoryIssuanceTypeOptions
+var _ *types.InventoryKeyAlgorithmOptions
+var _ *types.InventoryExpiryWindowOptions
+var _ *types.InventoryHighestFindingSeverityOptions
+var _ *types.InventoryInUseOptions
+var _ *types.InventoryRegionOptions
+
+func ExampleInventoryFilterPredicate_outputUsage() {
+	var union types.InventoryFilterPredicate
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.InventoryFilterPredicateMemberAccountId:
+		_ = v.Value // Value is string
+
+	case *types.InventoryFilterPredicateMemberAcmCertificateArn:
+		_ = v.Value // Value is types.AcmCertificateArnPredicate
+
+	case *types.InventoryFilterPredicateMemberDomain:
+		_ = v.Value // Value is types.DomainPredicate
+
+	case *types.InventoryFilterPredicateMemberHighestFindingSeverity:
+		_ = v.Value // Value is types.CertificateHealthSeverity
+
+	case *types.InventoryFilterPredicateMemberIdentifier:
+		_ = v.Value // Value is string
+
+	case *types.InventoryFilterPredicateMemberIssuanceType:
+		_ = v.Value // Value is types.IssuanceType
+
+	case *types.InventoryFilterPredicateMemberIssuer:
+		_ = v.Value // Value is string
+
+	case *types.InventoryFilterPredicateMemberIssuerWords:
+		_ = v.Value // Value is string
+
+	case *types.InventoryFilterPredicateMemberKeyAlgorithm:
+		_ = v.Value // Value is types.InventoryKeyAlgorithm
+
+	case *types.InventoryFilterPredicateMemberMaterialType:
+		_ = v.Value // Value is types.MaterialType
+
+	case *types.InventoryFilterPredicateMemberNotAfter:
+		_ = v.Value // Value is types.InventoryTimeRange
+
+	case *types.InventoryFilterPredicateMemberPcaCertificateArn:
+		_ = v.Value // Value is string
+
+	case *types.InventoryFilterPredicateMemberPcaCertificateAuthorityArn:
+		_ = v.Value // Value is types.PrivateCaCertificateAuthorityArnPredicate
+
+	case *types.InventoryFilterPredicateMemberRegion:
+		_ = v.Value // Value is string
+
+	case *types.InventoryFilterPredicateMemberRelatedResourceType:
+		_ = v.Value // Value is types.RelatedResourceType
+
+	case *types.InventoryFilterPredicateMemberSignatureAlgorithm:
+		_ = v.Value // Value is string
+
+	case *types.InventoryFilterPredicateMemberUsageStatus:
+		_ = v.Value // Value is types.InventoryUsageStatus
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ types.InventoryKeyAlgorithm
+var _ types.RelatedResourceType
+var _ types.InventoryUsageStatus
+var _ *string
+var _ *string
+var _ *string
+var _ *string
+var _ *string
+var _ *string
+var _ types.IssuanceType
+var _ *types.PrivateCaCertificateAuthorityArnPredicate
+var _ *types.DomainPredicate
+var _ types.MaterialType
+var _ *types.AcmCertificateArnPredicate
+var _ types.CertificateHealthSeverity
+var _ *types.InventoryTimeRange
+
+func ExampleInventoryFilterStatement_outputUsage() {
+	var union types.InventoryFilterStatement
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.InventoryFilterStatementMemberAnd:
+		_ = v.Value // Value is []types.InventoryFilterStatement
+
+	case *types.InventoryFilterStatementMemberFilter:
+		_ = v.Value // Value is types.InventoryFilterPredicate
+
+	case *types.InventoryFilterStatementMemberNot:
+		_ = v.Value // Value is types.InventoryFilterStatement
+
+	case *types.InventoryFilterStatementMemberOr:
+		_ = v.Value // Value is []types.InventoryFilterStatement
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ types.InventoryFilterStatement
+var _ []types.InventoryFilterStatement
+var _ types.InventoryFilterPredicate
+
+func ExampleInventoryRelatedResourceMetadata_outputUsage() {
+	var union types.InventoryRelatedResourceMetadata
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.InventoryRelatedResourceMetadataMemberAcmCertificate:
+		_ = v.Value // Value is types.AcmMetadataCertificate
+
+	case *types.InventoryRelatedResourceMetadataMemberPcaCertificateAuthority:
+		_ = v.Value // Value is types.PrivateCaMetadataCertificateAuthority
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.PrivateCaMetadataCertificateAuthority
+var _ *types.AcmMetadataCertificate
+
+func ExamplePrevalidationDetails_outputUsage() {
+	var union types.PrevalidationDetails
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.PrevalidationDetailsMemberDnsPrevalidation:
+		_ = v.Value // Value is types.DnsPrevalidationDetails
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.DnsPrevalidationDetails
+
+func ExamplePrevalidationOptions_outputUsage() {
+	var union types.PrevalidationOptions
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.PrevalidationOptionsMemberDnsPrevalidation:
+		_ = v.Value // Value is types.DnsPrevalidationOptions
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.DnsPrevalidationOptions
+
 func ExampleSubjectAlternativeNameFilter_outputUsage() {
 	var union types.SubjectAlternativeNameFilter
 	// type switches can be used to check the union value
@@ -198,6 +478,50 @@ func ExampleSubjectFilter_outputUsage() {
 }
 
 var _ *types.CommonNameFilter
+
+func ExampleUsageTarget_outputUsage() {
+	var union types.UsageTarget
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.UsageTargetMemberArn:
+		_ = v.Value // Value is string
+
+	case *types.UsageTargetMemberResourceIdentifier:
+		_ = v.Value // Value is types.ResourceIdentifier
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *string
+var _ *types.ResourceIdentifier
+
+func ExampleValidationChallenge_outputUsage() {
+	var union types.ValidationChallenge
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ValidationChallengeMemberDnsValidationChallenge:
+		_ = v.Value // Value is types.DnsValidationChallenge
+
+	case *types.ValidationChallengeMemberEmailValidationChallenge:
+		_ = v.Value // Value is types.EmailValidationChallenge
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.EmailValidationChallenge
+var _ *types.DnsValidationChallenge
 
 func ExampleX509AttributeFilter_outputUsage() {
 	var union types.X509AttributeFilter

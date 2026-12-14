@@ -4,11 +4,10 @@ package rekognition
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rekognition/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rekognition/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Searches for UserIDs within a collection based on a FaceId or UserId . This API
@@ -56,6 +55,30 @@ type SearchUsersInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SearchUsersInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SearchUsersRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SearchUsersInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CollectionId != nil {
+		s.WriteString(schemas.SearchUsersRequest_CollectionId, *v.CollectionId)
+	}
+	if v.FaceId != nil {
+		s.WriteString(schemas.SearchUsersRequest_FaceId, *v.FaceId)
+	}
+	if v.MaxUsers != nil {
+		s.WriteInt32(schemas.SearchUsersRequest_MaxUsers, *v.MaxUsers)
+	}
+	if v.UserId != nil {
+		s.WriteString(schemas.SearchUsersRequest_UserId, *v.UserId)
+	}
+	if v.UserMatchThreshold != nil {
+		s.WriteFloat32(schemas.SearchUsersRequest_UserMatchThreshold, *v.UserMatchThreshold)
+	}
+}
+
 type SearchUsersOutput struct {
 
 	// Version number of the face detection model associated with the input
@@ -79,77 +102,69 @@ type SearchUsersOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SearchUsersOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SearchUsersResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SearchUsersOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FaceModelVersion != nil {
+		s.WriteString(schemas.SearchUsersResponse_FaceModelVersion, *v.FaceModelVersion)
+	}
+	if v.SearchedFace != nil {
+		s.WriteStruct(schemas.SearchUsersResponse_SearchedFace)
+		v.SearchedFace.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SearchedUser != nil {
+		s.WriteStruct(schemas.SearchUsersResponse_SearchedUser)
+		v.SearchedUser.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UserMatches != nil {
+		serializeUserMatchList(s, schemas.SearchUsersResponse_UserMatches, v.UserMatches)
+	}
+}
+func (v *SearchUsersOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SearchUsersResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SearchUsersResponse_FaceModelVersion:
+			v.FaceModelVersion = new(string)
+			return d.ReadString(schemas.SearchUsersResponse_FaceModelVersion, v.FaceModelVersion)
+		case schemas.SearchUsersResponse_SearchedFace:
+			v.SearchedFace = &types.SearchedFace{}
+			return v.SearchedFace.Deserialize(d)
+		case schemas.SearchUsersResponse_SearchedUser:
+			v.SearchedUser = &types.SearchedUser{}
+			return v.SearchedUser.Deserialize(d)
+		case schemas.SearchUsersResponse_UserMatches:
+			return deserializeUserMatchList(d, schemas.SearchUsersResponse_UserMatches, &v.UserMatches)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationSearchUsersMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SearchUsers, schemas.SearchUsersRequest, schemas.SearchUsersResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpSearchUsers{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SearchUsers, schemas.SearchUsersRequest, schemas.SearchUsersResponse), output: &SearchUsersOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpSearchUsers{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "SearchUsers"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpSearchUsersValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opSearchUsers(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -164,22 +179,8 @@ func (c *Client) addOperationSearchUsersMiddlewares(stack *middleware.Stack, opt
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opSearchUsers(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "SearchUsers",
-	}
 }

@@ -4,11 +4,10 @@ package migrationhuborchestrator
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/migrationhuborchestrator/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/migrationhuborchestrator/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Retry a failed step in a migration workflow.
@@ -47,6 +46,40 @@ type RetryWorkflowStepInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RetryWorkflowStepInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RetryWorkflowStepRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RetryWorkflowStepInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.RetryWorkflowStepRequest_id, *v.Id)
+	}
+	if v.StepGroupId != nil {
+		s.WriteString(schemas.RetryWorkflowStepRequest_stepGroupId, *v.StepGroupId)
+	}
+	if v.WorkflowId != nil {
+		s.WriteString(schemas.RetryWorkflowStepRequest_workflowId, *v.WorkflowId)
+	}
+}
+func (v *RetryWorkflowStepInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RetryWorkflowStepRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RetryWorkflowStepRequest_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.RetryWorkflowStepRequest_id, v.Id)
+		case schemas.RetryWorkflowStepRequest_stepGroupId:
+			v.StepGroupId = new(string)
+			return d.ReadString(schemas.RetryWorkflowStepRequest_stepGroupId, v.StepGroupId)
+		case schemas.RetryWorkflowStepRequest_workflowId:
+			v.WorkflowId = new(string)
+			return d.ReadString(schemas.RetryWorkflowStepRequest_workflowId, v.WorkflowId)
+		}
+		return nil
+	})
+}
+
 type RetryWorkflowStepOutput struct {
 
 	// The ID of the step.
@@ -67,77 +100,70 @@ type RetryWorkflowStepOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RetryWorkflowStepOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RetryWorkflowStepResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RetryWorkflowStepOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.RetryWorkflowStepResponse_id, *v.Id)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.RetryWorkflowStepResponse_status, string(v.Status))
+	}
+	if v.StepGroupId != nil {
+		s.WriteString(schemas.RetryWorkflowStepResponse_stepGroupId, *v.StepGroupId)
+	}
+	if v.WorkflowId != nil {
+		s.WriteString(schemas.RetryWorkflowStepResponse_workflowId, *v.WorkflowId)
+	}
+}
+func (v *RetryWorkflowStepOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RetryWorkflowStepResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RetryWorkflowStepResponse_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.RetryWorkflowStepResponse_id, v.Id)
+		case schemas.RetryWorkflowStepResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.RetryWorkflowStepResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.StepStatus(ev)
+			return nil
+		case schemas.RetryWorkflowStepResponse_stepGroupId:
+			v.StepGroupId = new(string)
+			return d.ReadString(schemas.RetryWorkflowStepResponse_stepGroupId, v.StepGroupId)
+		case schemas.RetryWorkflowStepResponse_workflowId:
+			v.WorkflowId = new(string)
+			return d.ReadString(schemas.RetryWorkflowStepResponse_workflowId, v.WorkflowId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationRetryWorkflowStepMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RetryWorkflowStep, schemas.RetryWorkflowStepRequest, schemas.RetryWorkflowStepResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpRetryWorkflowStep{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RetryWorkflowStep, schemas.RetryWorkflowStepRequest, schemas.RetryWorkflowStepResponse), output: &RetryWorkflowStepOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpRetryWorkflowStep{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "RetryWorkflowStep"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpRetryWorkflowStepValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opRetryWorkflowStep(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -152,22 +178,8 @@ func (c *Client) addOperationRetryWorkflowStepMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opRetryWorkflowStep(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "RetryWorkflowStep",
-	}
 }

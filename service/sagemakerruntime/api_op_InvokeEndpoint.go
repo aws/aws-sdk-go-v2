@@ -4,10 +4,9 @@ package sagemakerruntime
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/sagemakerruntime/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // After you deploy a model into production using Amazon SageMaker AI hosting
@@ -112,6 +111,15 @@ type InvokeEndpointInput struct {
 	// [Capture Data]: https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-data-capture.html
 	InferenceId *string
 
+	// An optional, stable identifier that serves as a routing hint for prefix-aware
+	// routing. The service routes requests with the same prefix and the same
+	// identifier to the same instance. If requests from different applications might
+	// have the same prompt prefix, set a different identifier for each application to
+	// differentiate their routing decisions.
+	//
+	// Applies only to endpoints configured with a RoutingStrategy of PREFIX_AWARE .
+	PrefixAwareId *string
+
 	// Creates a stateful session or identifies an existing one. You can do one of the
 	// following:
 	//
@@ -147,6 +155,54 @@ type InvokeEndpointInput struct {
 	TargetVariant *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *InvokeEndpointInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvokeEndpointInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvokeEndpointInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Accept != nil {
+		s.WriteString(schemas.InvokeEndpointInput_Accept, *v.Accept)
+	}
+	if v.Body != nil {
+		s.WriteBlob(schemas.InvokeEndpointInput_Body, v.Body)
+	}
+	if v.ContentType != nil {
+		s.WriteString(schemas.InvokeEndpointInput_ContentType, *v.ContentType)
+	}
+	if v.CustomAttributes != nil {
+		s.WriteString(schemas.InvokeEndpointInput_CustomAttributes, *v.CustomAttributes)
+	}
+	if v.EnableExplanations != nil {
+		s.WriteString(schemas.InvokeEndpointInput_EnableExplanations, *v.EnableExplanations)
+	}
+	if v.EndpointName != nil {
+		s.WriteString(schemas.InvokeEndpointInput_EndpointName, *v.EndpointName)
+	}
+	if v.InferenceComponentName != nil {
+		s.WriteString(schemas.InvokeEndpointInput_InferenceComponentName, *v.InferenceComponentName)
+	}
+	if v.InferenceId != nil {
+		s.WriteString(schemas.InvokeEndpointInput_InferenceId, *v.InferenceId)
+	}
+	if v.PrefixAwareId != nil {
+		s.WriteString(schemas.InvokeEndpointInput_PrefixAwareId, *v.PrefixAwareId)
+	}
+	if v.SessionId != nil {
+		s.WriteString(schemas.InvokeEndpointInput_SessionId, *v.SessionId)
+	}
+	if v.TargetContainerHostname != nil {
+		s.WriteString(schemas.InvokeEndpointInput_TargetContainerHostname, *v.TargetContainerHostname)
+	}
+	if v.TargetModel != nil {
+		s.WriteString(schemas.InvokeEndpointInput_TargetModel, *v.TargetModel)
+	}
+	if v.TargetVariant != nil {
+		s.WriteString(schemas.InvokeEndpointInput_TargetVariant, *v.TargetVariant)
+	}
 }
 
 type InvokeEndpointOutput struct {
@@ -206,77 +262,77 @@ type InvokeEndpointOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *InvokeEndpointOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvokeEndpointOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvokeEndpointOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Body != nil {
+		s.WriteBlob(schemas.InvokeEndpointOutput_Body, v.Body)
+	}
+	if v.ClosedSessionId != nil {
+		s.WriteString(schemas.InvokeEndpointOutput_ClosedSessionId, *v.ClosedSessionId)
+	}
+	if v.ContentType != nil {
+		s.WriteString(schemas.InvokeEndpointOutput_ContentType, *v.ContentType)
+	}
+	if v.CustomAttributes != nil {
+		s.WriteString(schemas.InvokeEndpointOutput_CustomAttributes, *v.CustomAttributes)
+	}
+	if v.InvokedProductionVariant != nil {
+		s.WriteString(schemas.InvokeEndpointOutput_InvokedProductionVariant, *v.InvokedProductionVariant)
+	}
+	if v.NewSessionId != nil {
+		s.WriteString(schemas.InvokeEndpointOutput_NewSessionId, *v.NewSessionId)
+	}
+}
+func (v *InvokeEndpointOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvokeEndpointOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvokeEndpointOutput_Body:
+			return d.ReadBlob(schemas.InvokeEndpointOutput_Body, &v.Body)
+		case schemas.InvokeEndpointOutput_ClosedSessionId:
+			v.ClosedSessionId = new(string)
+			return d.ReadString(schemas.InvokeEndpointOutput_ClosedSessionId, v.ClosedSessionId)
+		case schemas.InvokeEndpointOutput_ContentType:
+			v.ContentType = new(string)
+			return d.ReadString(schemas.InvokeEndpointOutput_ContentType, v.ContentType)
+		case schemas.InvokeEndpointOutput_CustomAttributes:
+			v.CustomAttributes = new(string)
+			return d.ReadString(schemas.InvokeEndpointOutput_CustomAttributes, v.CustomAttributes)
+		case schemas.InvokeEndpointOutput_InvokedProductionVariant:
+			v.InvokedProductionVariant = new(string)
+			return d.ReadString(schemas.InvokeEndpointOutput_InvokedProductionVariant, v.InvokedProductionVariant)
+		case schemas.InvokeEndpointOutput_NewSessionId:
+			v.NewSessionId = new(string)
+			return d.ReadString(schemas.InvokeEndpointOutput_NewSessionId, v.NewSessionId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationInvokeEndpointMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.InvokeEndpoint, schemas.InvokeEndpointInput, schemas.InvokeEndpointOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpInvokeEndpoint{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.InvokeEndpoint, schemas.InvokeEndpointInput, schemas.InvokeEndpointOutput), output: &InvokeEndpointOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpInvokeEndpoint{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "InvokeEndpoint"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpInvokeEndpointValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opInvokeEndpoint(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -291,22 +347,8 @@ func (c *Client) addOperationInvokeEndpointMiddlewares(stack *middleware.Stack, 
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opInvokeEndpoint(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "InvokeEndpoint",
-	}
 }

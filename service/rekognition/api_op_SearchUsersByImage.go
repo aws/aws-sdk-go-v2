@@ -4,11 +4,10 @@ package rekognition
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rekognition/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rekognition/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Searches for UserIDs using a supplied image. It first detects the largest face
@@ -88,6 +87,32 @@ type SearchUsersByImageInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SearchUsersByImageInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SearchUsersByImageRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SearchUsersByImageInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CollectionId != nil {
+		s.WriteString(schemas.SearchUsersByImageRequest_CollectionId, *v.CollectionId)
+	}
+	if v.Image != nil {
+		s.WriteStruct(schemas.SearchUsersByImageRequest_Image)
+		v.Image.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MaxUsers != nil {
+		s.WriteInt32(schemas.SearchUsersByImageRequest_MaxUsers, *v.MaxUsers)
+	}
+	if v.QualityFilter != "" {
+		s.WriteString(schemas.SearchUsersByImageRequest_QualityFilter, string(v.QualityFilter))
+	}
+	if v.UserMatchThreshold != nil {
+		s.WriteFloat32(schemas.SearchUsersByImageRequest_UserMatchThreshold, *v.UserMatchThreshold)
+	}
+}
+
 type SearchUsersByImageOutput struct {
 
 	// Version number of the face detection model associated with the input collection
@@ -116,77 +141,66 @@ type SearchUsersByImageOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SearchUsersByImageOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SearchUsersByImageResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SearchUsersByImageOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FaceModelVersion != nil {
+		s.WriteString(schemas.SearchUsersByImageResponse_FaceModelVersion, *v.FaceModelVersion)
+	}
+	if v.SearchedFace != nil {
+		s.WriteStruct(schemas.SearchUsersByImageResponse_SearchedFace)
+		v.SearchedFace.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UnsearchedFaces != nil {
+		serializeUnsearchedFacesList(s, schemas.SearchUsersByImageResponse_UnsearchedFaces, v.UnsearchedFaces)
+	}
+	if v.UserMatches != nil {
+		serializeUserMatchList(s, schemas.SearchUsersByImageResponse_UserMatches, v.UserMatches)
+	}
+}
+func (v *SearchUsersByImageOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SearchUsersByImageResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SearchUsersByImageResponse_FaceModelVersion:
+			v.FaceModelVersion = new(string)
+			return d.ReadString(schemas.SearchUsersByImageResponse_FaceModelVersion, v.FaceModelVersion)
+		case schemas.SearchUsersByImageResponse_SearchedFace:
+			v.SearchedFace = &types.SearchedFaceDetails{}
+			return v.SearchedFace.Deserialize(d)
+		case schemas.SearchUsersByImageResponse_UnsearchedFaces:
+			return deserializeUnsearchedFacesList(d, schemas.SearchUsersByImageResponse_UnsearchedFaces, &v.UnsearchedFaces)
+		case schemas.SearchUsersByImageResponse_UserMatches:
+			return deserializeUserMatchList(d, schemas.SearchUsersByImageResponse_UserMatches, &v.UserMatches)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationSearchUsersByImageMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SearchUsersByImage, schemas.SearchUsersByImageRequest, schemas.SearchUsersByImageResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpSearchUsersByImage{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SearchUsersByImage, schemas.SearchUsersByImageRequest, schemas.SearchUsersByImageResponse), output: &SearchUsersByImageOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpSearchUsersByImage{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "SearchUsersByImage"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpSearchUsersByImageValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opSearchUsersByImage(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -201,22 +215,8 @@ func (c *Client) addOperationSearchUsersByImageMiddlewares(stack *middleware.Sta
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opSearchUsersByImage(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "SearchUsersByImage",
-	}
 }

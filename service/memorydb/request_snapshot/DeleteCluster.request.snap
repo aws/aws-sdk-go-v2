@@ -1,0 +1,7 @@
+POST /service/AmazonMemoryDB/operation/DeleteCluster
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kClusterNameo__ClusterName__qFinalSnapshotNameu__FinalSnapshotName__vMultiRegionClusterNamex__MultiRegionClusterName__ÿ

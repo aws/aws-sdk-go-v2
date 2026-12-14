@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateKeyPairResponse><keyFingerprint>__KeyFingerprint__</keyFingerprint><keyMaterial>__KeyMaterial__</keyMaterial><keyName>__KeyName__</keyName><keyPairId>__KeyPairId__</keyPairId><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></CreateKeyPairResponse>

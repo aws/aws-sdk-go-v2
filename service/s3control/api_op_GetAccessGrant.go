@@ -5,7 +5,6 @@ package s3control
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
@@ -81,6 +80,10 @@ type GetAccessGrantOutput struct {
 	// application associated with your Identity Center instance. If the grant includes
 	// an application ARN, the grantee can only access the S3 data through this
 	// application.
+	//
+	// Grants with an application ARN match only users who sign in through an IAM
+	// Identity Center instance that uses the legacy experience, not the simplified
+	// experience for trusted identity propagation.
 	ApplicationArn *string
 
 	// The date and time when you created the access grant.
@@ -90,11 +93,15 @@ type GetAccessGrantOutput struct {
 	// appending the Subprefix to the location scope.
 	GrantScope *string
 
-	// The user, group, or role to which you are granting access. You can grant access
-	// to an IAM user or role. If you have added a corporate directory to Amazon Web
-	// Services IAM Identity Center and associated this Identity Center instance with
-	// the S3 Access Grants instance, the grantee can also be a corporate directory
-	// user or group.
+	// The user, group, role, or attribute to which you are granting access. The
+	// grantee can be an IAM user or role, a directory user or group, or an attribute.
+	// A directory user or group comes from your corporate directory. Your users can
+	// sign in through IAM Identity Center or through [IAM federation with trusted identity propagation (TIP)]. IAM Identity Center instances
+	// use the legacy experience until you turn on the [simplified experience for trusted identity propagation]. If your instance uses the
+	// legacy experience, associate it with your S3 Access Grants instance.
+	//
+	// [simplified experience for trusted identity propagation]: https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html
+	// [IAM federation with trusted identity propagation (TIP)]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation.html
 	Grantee *types.Grantee
 
 	// The type of permission that was granted in the access grant. Can be one of the
@@ -114,9 +121,6 @@ type GetAccessGrantOutput struct {
 }
 
 func (c *Client) addOperationGetAccessGrantMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
-		return err
-	}
 	err = stack.Serialize.Add(&awsRestxml_serializeOpGetAccessGrant{}, middleware.After)
 	if err != nil {
 		return err
@@ -125,56 +129,17 @@ func (c *Client) addOperationGetAccessGrantMiddlewares(stack *middleware.Stack, 
 	if err != nil {
 		return err
 	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetAccessGrant"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
-	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = s3controlcust.AddUpdateOutpostARN(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -189,13 +154,7 @@ func (c *Client) addOperationGetAccessGrantMiddlewares(stack *middleware.Stack, 
 	if err = addOpGetAccessGrantValidationMiddleware(stack); err != nil {
 		return err
 	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetAccessGrant(options.Region), middleware.Before); err != nil {
-		return err
-	}
 	if err = addMetadataRetrieverMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addGetAccessGrantUpdateEndpoint(stack, options); err != nil {
@@ -217,12 +176,6 @@ func (c *Client) addOperationGetAccessGrantMiddlewares(stack *middleware.Stack, 
 		return err
 	}
 	if err = s3controlcust.AddDisableHostPrefixMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -271,14 +224,6 @@ func (m *endpointPrefix_opGetAccessGrantMiddleware) HandleFinalize(ctx context.C
 }
 func addEndpointPrefix_opGetAccessGrantMiddleware(stack *middleware.Stack) error {
 	return stack.Finalize.Insert(&endpointPrefix_opGetAccessGrantMiddleware{}, "ResolveEndpointV2", middleware.After)
-}
-
-func newServiceMetadataMiddleware_opGetAccessGrant(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetAccessGrant",
-	}
 }
 
 func copyGetAccessGrantInputForUpdateEndpoint(params interface{}) (interface{}, error) {

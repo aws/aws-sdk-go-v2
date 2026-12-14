@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"AppArn":"__AppArn__","AppName":"__AppName__","Backend":{"DatabaseUsage":{"LastUsedAt":946684800,"MonthlyBackendCapacityUnitHours":1},"MigrationsDirectory":"__MigrationsDirectory__","Status":"READY"},"CreatedAt":946684800,"SourceConfig":{"GitHubSource":{"RepositoryUrl":"__RepositoryUrl__"}},"UpdatedAt":946684800,"WafConfigs":[{"StatusReason":"__StatusReason__","StatusReasonCode":"WEBACL_NOT_FOUND","WafStatus":"ASSOCIATING","WebAclArn":"__WebAclArn__"},{"StatusReason":"__StatusReason__","StatusReasonCode":"WEBACL_NOT_FOUND","WafStatus":"ASSOCIATING","WebAclArn":"__WebAclArn__"}],"Web":{"BuildConfig":{"BuildCommand":"__BuildCommand__","InstallCommand":"__InstallCommand__","OutputDirectory":"__OutputDirectory__","RootDirectory":"__RootDirectory__"}}}

@@ -4,10 +4,9 @@ package iotdataplane
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/iotdataplane/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Gets the details of a single retained message for the specified topic.
@@ -49,6 +48,18 @@ type GetRetainedMessageInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetRetainedMessageInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetRetainedMessageRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetRetainedMessageInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Topic != nil {
+		s.WriteString(schemas.GetRetainedMessageRequest_topic, *v.Topic)
+	}
+}
+
 // The output from the GetRetainedMessage operation.
 type GetRetainedMessageOutput struct {
 
@@ -80,77 +91,68 @@ type GetRetainedMessageOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetRetainedMessageOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetRetainedMessageResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetRetainedMessageOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LastModifiedTime != 0 {
+		s.WriteInt64(schemas.GetRetainedMessageResponse_lastModifiedTime, v.LastModifiedTime)
+	}
+	if v.Payload != nil {
+		s.WriteBlob(schemas.GetRetainedMessageResponse_payload, v.Payload)
+	}
+	if v.Qos != 0 {
+		s.WriteInt32(schemas.GetRetainedMessageResponse_qos, v.Qos)
+	}
+	if v.Topic != nil {
+		s.WriteString(schemas.GetRetainedMessageResponse_topic, *v.Topic)
+	}
+	if v.UserProperties != nil {
+		s.WriteBlob(schemas.GetRetainedMessageResponse_userProperties, v.UserProperties)
+	}
+}
+func (v *GetRetainedMessageOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetRetainedMessageResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetRetainedMessageResponse_lastModifiedTime:
+			return d.ReadInt64(schemas.GetRetainedMessageResponse_lastModifiedTime, &v.LastModifiedTime)
+		case schemas.GetRetainedMessageResponse_payload:
+			return d.ReadBlob(schemas.GetRetainedMessageResponse_payload, &v.Payload)
+		case schemas.GetRetainedMessageResponse_qos:
+			return d.ReadInt32(schemas.GetRetainedMessageResponse_qos, &v.Qos)
+		case schemas.GetRetainedMessageResponse_topic:
+			v.Topic = new(string)
+			return d.ReadString(schemas.GetRetainedMessageResponse_topic, v.Topic)
+		case schemas.GetRetainedMessageResponse_userProperties:
+			return d.ReadBlob(schemas.GetRetainedMessageResponse_userProperties, &v.UserProperties)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetRetainedMessageMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetRetainedMessage, schemas.GetRetainedMessageRequest, schemas.GetRetainedMessageResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetRetainedMessage{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetRetainedMessage, schemas.GetRetainedMessageRequest, schemas.GetRetainedMessageResponse), output: &GetRetainedMessageOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetRetainedMessage{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetRetainedMessage"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetRetainedMessageValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetRetainedMessage(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -165,22 +167,8 @@ func (c *Client) addOperationGetRetainedMessageMiddlewares(stack *middleware.Sta
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetRetainedMessage(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetRetainedMessage",
-	}
 }

@@ -1,0 +1,5 @@
+POST /v1/agreement-acceptances
+
+Content-Type: application/json
+
+{"agreementName":"__AgreementName__","tags":[{"key":"__Key__","value":"__Value__"},{"key":"__Key__","value":"__Value__"}]}

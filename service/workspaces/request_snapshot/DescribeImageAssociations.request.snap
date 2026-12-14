@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/DescribeImageAssociations
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿wAssociatedResourceTypesŸkAPPLICATIONkAPPLICATIONÿgImageIdk__ImageId__ÿ

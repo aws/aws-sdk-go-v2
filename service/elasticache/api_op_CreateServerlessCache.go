@@ -4,11 +4,10 @@ package elasticache
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elasticache/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elasticache/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a serverless cache.
@@ -44,6 +43,13 @@ type CreateServerlessCacheInput struct {
 	// the cache.
 	CacheUsageLimits *types.CacheUsageLimits
 
+	// The connection type for the serverless cache. Must be either vpc | public . Use
+	// vpc to access the cache through a VPC endpoint, or public to access the cache
+	// over the internet. If not specified, defaults to vpc . This value cannot be
+	// changed after the serverless cache is created. Setting this to public requires
+	// Valkey 9 or above.
+	ConnectionType types.ConnectionType
+
 	// The daily time that snapshots will be created from the new serverless cache. By
 	// default this number is populated with 0, i.e. no snapshots will be created on an
 	// automatic daily basis. Available for Valkey, Redis OSS and Serverless Memcached
@@ -55,6 +61,14 @@ type CreateServerlessCacheInput struct {
 	// length is 255 characters.
 	Description *string
 
+	// Which serverless cache integrations to enable. Valid values are:
+	//
+	//   - dynamodb – DynamoDB integration.
+	//
+	// DynamoDB integration requires the Valkey engine with a major engine version of
+	// 9 or above. If not specified, no integrations are enabled.
+	Integrations []types.IntegrationRequest
+
 	// ARN of the customer managed key for encrypting the data at rest. If no KMS key
 	// is provided, a default service key is used.
 	KmsKeyId *string
@@ -64,7 +78,7 @@ type CreateServerlessCacheInput struct {
 	MajorEngineVersion *string
 
 	// The IP protocol version used by the serverless cache. Must be either ipv4 | ipv6
-	// | dual_stack . ipv6 is only supported with ipv6-only subnets. If not specified,
+	// | dual_stack . ipv6 is only supported with IPv6-only subnets. If not specified,
 	// defaults to ipv4 , unless all provided subnets are IPv6-only, in which case it
 	// defaults to ipv6 .
 	NetworkType types.NetworkType
@@ -100,6 +114,65 @@ type CreateServerlessCacheInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateServerlessCacheInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateServerlessCacheRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateServerlessCacheInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CacheUsageLimits != nil {
+		s.WriteStruct(schemas.CreateServerlessCacheRequest_CacheUsageLimits)
+		v.CacheUsageLimits.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ConnectionType != "" {
+		s.WriteString(schemas.CreateServerlessCacheRequest_ConnectionType, string(v.ConnectionType))
+	}
+	if v.DailySnapshotTime != nil {
+		s.WriteString(schemas.CreateServerlessCacheRequest_DailySnapshotTime, *v.DailySnapshotTime)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateServerlessCacheRequest_Description, *v.Description)
+	}
+	if v.Engine != nil {
+		s.WriteString(schemas.CreateServerlessCacheRequest_Engine, *v.Engine)
+	}
+	if v.Integrations != nil {
+		serializeIntegrationRequestList(s, schemas.CreateServerlessCacheRequest_Integrations, v.Integrations)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.CreateServerlessCacheRequest_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.MajorEngineVersion != nil {
+		s.WriteString(schemas.CreateServerlessCacheRequest_MajorEngineVersion, *v.MajorEngineVersion)
+	}
+	if v.NetworkType != "" {
+		s.WriteString(schemas.CreateServerlessCacheRequest_NetworkType, string(v.NetworkType))
+	}
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIdsList(s, schemas.CreateServerlessCacheRequest_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.ServerlessCacheName != nil {
+		s.WriteString(schemas.CreateServerlessCacheRequest_ServerlessCacheName, *v.ServerlessCacheName)
+	}
+	if v.SnapshotArnsToRestore != nil {
+		serializeSnapshotArnsList(s, schemas.CreateServerlessCacheRequest_SnapshotArnsToRestore, v.SnapshotArnsToRestore)
+	}
+	if v.SnapshotRetentionLimit != nil {
+		s.WriteInt32(schemas.CreateServerlessCacheRequest_SnapshotRetentionLimit, *v.SnapshotRetentionLimit)
+	}
+	if v.SubnetIds != nil {
+		serializeSubnetIdsList(s, schemas.CreateServerlessCacheRequest_SubnetIds, v.SubnetIds)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateServerlessCacheRequest_Tags, v.Tags)
+	}
+	if v.UserGroupId != nil {
+		s.WriteString(schemas.CreateServerlessCacheRequest_UserGroupId, *v.UserGroupId)
+	}
+}
+
 type CreateServerlessCacheOutput struct {
 
 	// The response for the attempt to create the serverless cache.
@@ -111,77 +184,50 @@ type CreateServerlessCacheOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateServerlessCacheOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateServerlessCacheResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateServerlessCacheOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ServerlessCache != nil {
+		s.WriteStruct(schemas.CreateServerlessCacheResponse_ServerlessCache)
+		v.ServerlessCache.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateServerlessCacheOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateServerlessCacheResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateServerlessCacheResponse_ServerlessCache:
+			v.ServerlessCache = &types.ServerlessCache{}
+			return v.ServerlessCache.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateServerlessCacheMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateServerlessCache, schemas.CreateServerlessCacheRequest, schemas.CreateServerlessCacheResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpCreateServerlessCache{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateServerlessCache, schemas.CreateServerlessCacheRequest, schemas.CreateServerlessCacheResponse), output: &CreateServerlessCacheOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpCreateServerlessCache{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateServerlessCache"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateServerlessCacheValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateServerlessCache(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -196,22 +242,8 @@ func (c *Client) addOperationCreateServerlessCacheMiddlewares(stack *middleware.
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateServerlessCache(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateServerlessCache",
-	}
 }

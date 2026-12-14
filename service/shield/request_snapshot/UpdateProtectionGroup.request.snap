@@ -1,0 +1,7 @@
+POST /service/AWSShield_20160616/operation/UpdateProtectionGroup
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kAggregationcSUMgMembersŸj__Member__j__Member__ÿgPatterncALLqProtectionGroupIdu__ProtectionGroupId__lResourceTypewCLOUDFRONT_DISTRIBUTIONÿ

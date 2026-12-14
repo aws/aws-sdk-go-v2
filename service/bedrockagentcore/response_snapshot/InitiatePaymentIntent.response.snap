@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"partnerIntentData":"__Document__","partnerIntentReference":"__PartnerIntentReference__","paymentConnectorId":"__PaymentConnectorId__","paymentIntentId":"__PaymentIntentId__","paymentManagerArn":"__PaymentManagerArn__"}

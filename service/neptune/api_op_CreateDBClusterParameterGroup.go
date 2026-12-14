@@ -4,11 +4,10 @@ package neptune
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/neptune/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/neptune/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a new DB cluster parameter group.
@@ -24,18 +23,6 @@ import (
 // group with a running DB cluster, you need to reboot the DB instances in the DB
 // cluster without failover for the new DB cluster parameter group and associated
 // settings to take effect.
-//
-// After you create a DB cluster parameter group, you should wait at least 5
-// minutes before creating your first DB cluster that uses that DB cluster
-// parameter group as the default parameter group. This allows Amazon Neptune to
-// fully complete the create action before the DB cluster parameter group is used
-// as the default for a new DB cluster. This is especially important for parameters
-// that are critical when creating the default database for a DB cluster, such as
-// the character set for the default database defined by the character_set_database
-// parameter. You can use the Parameter Groups option of the [Amazon Neptune console]or the DescribeDBClusterParameters command to
-// verify that your DB cluster parameter group has been created or modified.
-//
-// [Amazon Neptune console]: https://console.aws.amazon.com/rds/
 func (c *Client) CreateDBClusterParameterGroup(ctx context.Context, params *CreateDBClusterParameterGroupInput, optFns ...func(*Options)) (*CreateDBClusterParameterGroupOutput, error) {
 	if params == nil {
 		params = &CreateDBClusterParameterGroupInput{}
@@ -83,6 +70,27 @@ type CreateDBClusterParameterGroupInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateDBClusterParameterGroupInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateDBClusterParameterGroupMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateDBClusterParameterGroupInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DBClusterParameterGroupName != nil {
+		s.WriteString(schemas.CreateDBClusterParameterGroupMessage_DBClusterParameterGroupName, *v.DBClusterParameterGroupName)
+	}
+	if v.DBParameterGroupFamily != nil {
+		s.WriteString(schemas.CreateDBClusterParameterGroupMessage_DBParameterGroupFamily, *v.DBParameterGroupFamily)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateDBClusterParameterGroupMessage_Description, *v.Description)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateDBClusterParameterGroupMessage_Tags, v.Tags)
+	}
+}
+
 type CreateDBClusterParameterGroupOutput struct {
 
 	// Contains the details of an Amazon Neptune DB cluster parameter group.
@@ -96,77 +104,50 @@ type CreateDBClusterParameterGroupOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateDBClusterParameterGroupOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateDBClusterParameterGroupResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateDBClusterParameterGroupOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DBClusterParameterGroup != nil {
+		s.WriteStruct(schemas.CreateDBClusterParameterGroupResult_DBClusterParameterGroup)
+		v.DBClusterParameterGroup.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateDBClusterParameterGroupOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateDBClusterParameterGroupResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateDBClusterParameterGroupResult_DBClusterParameterGroup:
+			v.DBClusterParameterGroup = &types.DBClusterParameterGroup{}
+			return v.DBClusterParameterGroup.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateDBClusterParameterGroupMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateDBClusterParameterGroup, schemas.CreateDBClusterParameterGroupMessage, schemas.CreateDBClusterParameterGroupResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpCreateDBClusterParameterGroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateDBClusterParameterGroup, schemas.CreateDBClusterParameterGroupMessage, schemas.CreateDBClusterParameterGroupResult), output: &CreateDBClusterParameterGroupOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpCreateDBClusterParameterGroup{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateDBClusterParameterGroup"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateDBClusterParameterGroupValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateDBClusterParameterGroup(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -181,22 +162,8 @@ func (c *Client) addOperationCreateDBClusterParameterGroupMiddlewares(stack *mid
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateDBClusterParameterGroup(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateDBClusterParameterGroup",
-	}
 }

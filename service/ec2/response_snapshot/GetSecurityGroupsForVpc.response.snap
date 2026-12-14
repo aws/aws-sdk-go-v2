@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetSecurityGroupsForVpcResponse><nextToken>__NextToken__</nextToken><securityGroupForVpcSet><item><description>__Description__</description><groupId>__GroupId__</groupId><groupName>__GroupName__</groupName><ownerId>__OwnerId__</ownerId><primaryVpcId>__PrimaryVpcId__</primaryVpcId><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></item><item><description>__Description__</description><groupId>__GroupId__</groupId><groupName>__GroupName__</groupName><ownerId>__OwnerId__</ownerId><primaryVpcId>__PrimaryVpcId__</primaryVpcId><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></item></securityGroupForVpcSet></GetSecurityGroupsForVpcResponse>

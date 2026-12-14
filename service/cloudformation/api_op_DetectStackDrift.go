@@ -4,10 +4,9 @@ package cloudformation
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Detects whether a stack's actual configuration differs, or has drifted, from
@@ -63,6 +62,21 @@ type DetectStackDriftInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DetectStackDriftInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DetectStackDriftInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DetectStackDriftInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LogicalResourceIds != nil {
+		serializeLogicalResourceIds(s, schemas.DetectStackDriftInput_LogicalResourceIds, v.LogicalResourceIds)
+	}
+	if v.StackName != nil {
+		s.WriteString(schemas.DetectStackDriftInput_StackName, *v.StackName)
+	}
+}
+
 type DetectStackDriftOutput struct {
 
 	// The ID of the drift detection results of this operation.
@@ -80,77 +94,48 @@ type DetectStackDriftOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DetectStackDriftOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DetectStackDriftOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DetectStackDriftOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StackDriftDetectionId != nil {
+		s.WriteString(schemas.DetectStackDriftOutput_StackDriftDetectionId, *v.StackDriftDetectionId)
+	}
+}
+func (v *DetectStackDriftOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DetectStackDriftOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DetectStackDriftOutput_StackDriftDetectionId:
+			v.StackDriftDetectionId = new(string)
+			return d.ReadString(schemas.DetectStackDriftOutput_StackDriftDetectionId, v.StackDriftDetectionId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDetectStackDriftMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DetectStackDrift, schemas.DetectStackDriftInput, schemas.DetectStackDriftOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDetectStackDrift{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DetectStackDrift, schemas.DetectStackDriftInput, schemas.DetectStackDriftOutput), output: &DetectStackDriftOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDetectStackDrift{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DetectStackDrift"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDetectStackDriftValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDetectStackDrift(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -165,22 +150,8 @@ func (c *Client) addOperationDetectStackDriftMiddlewares(stack *middleware.Stack
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDetectStackDrift(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DetectStackDrift",
-	}
 }

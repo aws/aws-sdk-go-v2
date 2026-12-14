@@ -4,7 +4,11 @@ package types
 
 import (
 	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcore/document"
+	internaldocument "github.com/aws/aws-sdk-go-v2/service/bedrockagentcore/internal/document"
+	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcore/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
+	smithyprelude "github.com/aws/smithy-go/prelude"
 	"time"
 )
 
@@ -18,6 +22,30 @@ type A2aDescriptor struct {
 	AgentCard *AgentCardDefinition
 
 	noSmithyDocumentSerde
+}
+
+func (v *A2aDescriptor) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.A2aDescriptor)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *A2aDescriptor) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentCard != nil {
+		s.WriteStruct(schemas.A2aDescriptor_agentCard)
+		v.AgentCard.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *A2aDescriptor) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.A2aDescriptor, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.A2aDescriptor_agentCard:
+			v.AgentCard = &AgentCardDefinition{}
+			return v.AgentCard.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // The evaluation configuration for an A/B test, specifying which online
@@ -40,6 +68,12 @@ type ABTestEvaluationConfigMemberOnlineEvaluationConfigArn struct {
 }
 
 func (*ABTestEvaluationConfigMemberOnlineEvaluationConfigArn) isABTestEvaluationConfig() {}
+func (v *ABTestEvaluationConfigMemberOnlineEvaluationConfigArn) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.ABTestEvaluationConfig_onlineEvaluationConfigArn, v.Value)
+}
+func (v *ABTestEvaluationConfigMemberOnlineEvaluationConfigArn) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.ABTestEvaluationConfig_onlineEvaluationConfigArn, &v.Value)
+}
 
 // Per-variant online evaluation configurations, allowing different evaluation
 // settings for each variant.
@@ -50,6 +84,12 @@ type ABTestEvaluationConfigMemberPerVariantOnlineEvaluationConfig struct {
 }
 
 func (*ABTestEvaluationConfigMemberPerVariantOnlineEvaluationConfig) isABTestEvaluationConfig() {}
+func (v *ABTestEvaluationConfigMemberPerVariantOnlineEvaluationConfig) Serialize(s smithy.ShapeSerializer) {
+	serializePerVariantOnlineEvaluationConfigList(s, schemas.ABTestEvaluationConfig_perVariantOnlineEvaluationConfig, v.Value)
+}
+func (v *ABTestEvaluationConfigMemberPerVariantOnlineEvaluationConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializePerVariantOnlineEvaluationConfigList(d, schemas.ABTestEvaluationConfig_perVariantOnlineEvaluationConfig, &v.Value)
+}
 
 // The statistical results of an A/B test.
 type ABTestResults struct {
@@ -63,6 +103,33 @@ type ABTestResults struct {
 	AnalysisTimestamp *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *ABTestResults) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ABTestResults)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ABTestResults) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnalysisTimestamp != nil {
+		s.WriteTime(schemas.ABTestResults_analysisTimestamp, *v.AnalysisTimestamp)
+	}
+	if v.EvaluatorMetrics != nil {
+		serializeEvaluatorMetricList(s, schemas.ABTestResults_evaluatorMetrics, v.EvaluatorMetrics)
+	}
+}
+func (v *ABTestResults) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ABTestResults, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ABTestResults_analysisTimestamp:
+			v.AnalysisTimestamp = new(time.Time)
+			return d.ReadTime(schemas.ABTestResults_analysisTimestamp, v.AnalysisTimestamp)
+		case schemas.ABTestResults_evaluatorMetrics:
+			return deserializeEvaluatorMetricList(d, schemas.ABTestResults_evaluatorMetrics, &v.EvaluatorMetrics)
+		}
+		return nil
+	})
 }
 
 // Summary information about an A/B test.
@@ -112,6 +179,84 @@ type ABTestSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ABTestSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ABTestSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ABTestSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AbTestArn != nil {
+		s.WriteString(schemas.ABTestSummary_abTestArn, *v.AbTestArn)
+	}
+	if v.AbTestId != nil {
+		s.WriteString(schemas.ABTestSummary_abTestId, *v.AbTestId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ABTestSummary_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ABTestSummary_description, *v.Description)
+	}
+	if v.ExecutionStatus != "" {
+		s.WriteString(schemas.ABTestSummary_executionStatus, string(v.ExecutionStatus))
+	}
+	if v.GatewayArn != nil {
+		s.WriteString(schemas.ABTestSummary_gatewayArn, *v.GatewayArn)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ABTestSummary_name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ABTestSummary_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.ABTestSummary_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *ABTestSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ABTestSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ABTestSummary_abTestArn:
+			v.AbTestArn = new(string)
+			return d.ReadString(schemas.ABTestSummary_abTestArn, v.AbTestArn)
+		case schemas.ABTestSummary_abTestId:
+			v.AbTestId = new(string)
+			return d.ReadString(schemas.ABTestSummary_abTestId, v.AbTestId)
+		case schemas.ABTestSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ABTestSummary_createdAt, v.CreatedAt)
+		case schemas.ABTestSummary_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ABTestSummary_description, v.Description)
+		case schemas.ABTestSummary_executionStatus:
+			var ev string
+			if err := d.ReadString(schemas.ABTestSummary_executionStatus, &ev); err != nil {
+				return err
+			}
+			v.ExecutionStatus = ABTestExecutionStatus(ev)
+			return nil
+		case schemas.ABTestSummary_gatewayArn:
+			v.GatewayArn = new(string)
+			return d.ReadString(schemas.ABTestSummary_gatewayArn, v.GatewayArn)
+		case schemas.ABTestSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ABTestSummary_name, v.Name)
+		case schemas.ABTestSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.ABTestSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = ABTestStatus(ev)
+			return nil
+		case schemas.ABTestSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.ABTestSummary_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // Contains summary information about an actor in an AgentCore Memory resource.
 type ActorSummary struct {
 
@@ -121,6 +266,104 @@ type ActorSummary struct {
 	ActorId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ActorSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ActorSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ActorSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActorId != nil {
+		s.WriteString(schemas.ActorSummary_actorId, *v.ActorId)
+	}
+}
+func (v *ActorSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ActorSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ActorSummary_actorId:
+			v.ActorId = new(string)
+			return d.ReadString(schemas.ActorSummary_actorId, v.ActorId)
+		}
+		return nil
+	})
+}
+
+// A session affected by a detected failure pattern, including root cause details.
+type AffectedSession struct {
+
+	// An explanation of how the failure manifested in this session.
+	//
+	// This member is required.
+	Explanation *string
+
+	// The list of spans where failures were detected in this session.
+	//
+	// This member is required.
+	FailureSpans []FailureSpanDetail
+
+	// The type of fix recommended for this failure.
+	//
+	// This member is required.
+	FixType *string
+
+	// The specific fix recommendation for this session.
+	//
+	// This member is required.
+	Recommendation *string
+
+	// The unique identifier of the affected session.
+	//
+	// This member is required.
+	SessionId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AffectedSession) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AffectedSession)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AffectedSession) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Explanation != nil {
+		s.WriteString(schemas.AffectedSession_explanation, *v.Explanation)
+	}
+	if v.FailureSpans != nil {
+		serializeFailureSpanDetailList(s, schemas.AffectedSession_failureSpans, v.FailureSpans)
+	}
+	if v.FixType != nil {
+		s.WriteString(schemas.AffectedSession_fixType, *v.FixType)
+	}
+	if v.Recommendation != nil {
+		s.WriteString(schemas.AffectedSession_recommendation, *v.Recommendation)
+	}
+	if v.SessionId != nil {
+		s.WriteString(schemas.AffectedSession_sessionId, *v.SessionId)
+	}
+}
+func (v *AffectedSession) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AffectedSession, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AffectedSession_explanation:
+			v.Explanation = new(string)
+			return d.ReadString(schemas.AffectedSession_explanation, v.Explanation)
+		case schemas.AffectedSession_failureSpans:
+			return deserializeFailureSpanDetailList(d, schemas.AffectedSession_failureSpans, &v.FailureSpans)
+		case schemas.AffectedSession_fixType:
+			v.FixType = new(string)
+			return d.ReadString(schemas.AffectedSession_fixType, v.FixType)
+		case schemas.AffectedSession_recommendation:
+			v.Recommendation = new(string)
+			return d.ReadString(schemas.AffectedSession_recommendation, v.Recommendation)
+		case schemas.AffectedSession_sessionId:
+			v.SessionId = new(string)
+			return d.ReadString(schemas.AffectedSession_sessionId, v.SessionId)
+		}
+		return nil
+	})
 }
 
 //	The agent card definition for A2A descriptors, including the schema version
@@ -137,6 +380,370 @@ type AgentCardDefinition struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AgentCardDefinition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentCardDefinition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentCardDefinition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InlineContent != nil {
+		s.WriteString(schemas.AgentCardDefinition_inlineContent, *v.InlineContent)
+	}
+	if v.SchemaVersion != nil {
+		s.WriteString(schemas.AgentCardDefinition_schemaVersion, *v.SchemaVersion)
+	}
+}
+func (v *AgentCardDefinition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentCardDefinition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentCardDefinition_inlineContent:
+			v.InlineContent = new(string)
+			return d.ReadString(schemas.AgentCardDefinition_inlineContent, v.InlineContent)
+		case schemas.AgentCardDefinition_schemaVersion:
+			v.SchemaVersion = new(string)
+			return d.ReadString(schemas.AgentCardDefinition_schemaVersion, v.SchemaVersion)
+		}
+		return nil
+	})
+}
+
+// The configuration for invoking an agent hosted on AgentCore Runtime. Each
+// scenario runs in its own runtime session, and the turns of a scenario are sent
+// in order within that session. The batch evaluation uses your credentials to read
+// the agent runtime endpoint and the dataset, invoke the agent runtime, and read
+// the resulting traces. You must have permission for these actions.
+type AgentCoreRuntimeInvocation struct {
+
+	// The Amazon Resource Name (ARN) of the agent runtime endpoint to invoke. Specify
+	// an endpoint in the same account and Region as the batch evaluation. The service
+	// requires the endpoint and its agent runtime version to be ready. The agent
+	// runtime must use the HTTP protocol and IAM inbound authorization.
+	//
+	// This member is required.
+	AgentRuntimeEndpointArn *string
+
+	// A JSON object template for the request payload sent to the agent for each turn.
+	// The template must contain the placeholder {{turn.input}} exactly once, as the
+	// complete value of a JSON string and not as a field name. The service replaces
+	// the placeholder with the input of the turn. If the input isn't a string, the
+	// service inserts it as a JSON value. If you don't specify a template, the service
+	// uses {"prompt": "{{turn.input}}"} .
+	RequestTemplate *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgentCoreRuntimeInvocation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentCoreRuntimeInvocation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentCoreRuntimeInvocation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentRuntimeEndpointArn != nil {
+		s.WriteString(schemas.AgentCoreRuntimeInvocation_agentRuntimeEndpointArn, *v.AgentRuntimeEndpointArn)
+	}
+	if v.RequestTemplate != nil {
+		s.WriteString(schemas.AgentCoreRuntimeInvocation_requestTemplate, *v.RequestTemplate)
+	}
+}
+func (v *AgentCoreRuntimeInvocation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentCoreRuntimeInvocation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentCoreRuntimeInvocation_agentRuntimeEndpointArn:
+			v.AgentRuntimeEndpointArn = new(string)
+			return d.ReadString(schemas.AgentCoreRuntimeInvocation_agentRuntimeEndpointArn, v.AgentRuntimeEndpointArn)
+		case schemas.AgentCoreRuntimeInvocation_requestTemplate:
+			v.RequestTemplate = new(string)
+			return d.ReadString(schemas.AgentCoreRuntimeInvocation_requestTemplate, v.RequestTemplate)
+		}
+		return nil
+	})
+}
+
+// The details of the agent hosted on AgentCore Runtime that a batch evaluation
+// invoked.
+type AgentCoreRuntimeInvocationDetails struct {
+
+	// The Amazon Resource Name (ARN) of the agent runtime endpoint that the batch
+	// evaluation invoked.
+	//
+	// This member is required.
+	AgentRuntimeEndpointArn *string
+
+	// The version of the agent runtime that the endpoint pointed to when the batch
+	// evaluation started. If you update the endpoint after the batch evaluation
+	// starts, each later turn uses the version that the endpoint points to when the
+	// turn runs.
+	//
+	// This member is required.
+	AgentRuntimeVersion *string
+
+	// The request payload template that the batch evaluation used for each turn. If
+	// the request didn't specify a template, this is the default template.
+	RequestTemplate *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgentCoreRuntimeInvocationDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentCoreRuntimeInvocationDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentCoreRuntimeInvocationDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentRuntimeEndpointArn != nil {
+		s.WriteString(schemas.AgentCoreRuntimeInvocationDetails_agentRuntimeEndpointArn, *v.AgentRuntimeEndpointArn)
+	}
+	if v.AgentRuntimeVersion != nil {
+		s.WriteString(schemas.AgentCoreRuntimeInvocationDetails_agentRuntimeVersion, *v.AgentRuntimeVersion)
+	}
+	if v.RequestTemplate != nil {
+		s.WriteString(schemas.AgentCoreRuntimeInvocationDetails_requestTemplate, *v.RequestTemplate)
+	}
+}
+func (v *AgentCoreRuntimeInvocationDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentCoreRuntimeInvocationDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentCoreRuntimeInvocationDetails_agentRuntimeEndpointArn:
+			v.AgentRuntimeEndpointArn = new(string)
+			return d.ReadString(schemas.AgentCoreRuntimeInvocationDetails_agentRuntimeEndpointArn, v.AgentRuntimeEndpointArn)
+		case schemas.AgentCoreRuntimeInvocationDetails_agentRuntimeVersion:
+			v.AgentRuntimeVersion = new(string)
+			return d.ReadString(schemas.AgentCoreRuntimeInvocationDetails_agentRuntimeVersion, v.AgentRuntimeVersion)
+		case schemas.AgentCoreRuntimeInvocationDetails_requestTemplate:
+			v.RequestTemplate = new(string)
+			return d.ReadString(schemas.AgentCoreRuntimeInvocationDetails_requestTemplate, v.RequestTemplate)
+		}
+		return nil
+	})
+}
+
+// Contains summary information about an Amazon Bedrock AgentCore Agent Insight,
+// including its label, description, and creation time. This structure is returned
+// by ListAgentInsights ; use GetAgentInsight to retrieve the sample sessions and
+// root causes for a specific insight.
+type AgentInsightSummary struct {
+
+	// The unique identifier of the Agent Insight.
+	//
+	// This member is required.
+	AgentInsightId *string
+
+	// The application that the Agent Insight belongs to.
+	//
+	// This member is required.
+	ApplicationName *string
+
+	// Specifies whether the Agent Insight is active or archived. Valid values:
+	//
+	//   - ACTIVE - The insight is currently active.
+	//
+	//   - ARCHIVED - The insight has been archived.
+	//
+	// This member is required.
+	ArchiveStatus AgentInsightArchiveStatus
+
+	// The date and time when the Agent Insight was first created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// Specifies whether customer-encrypted metadata is available for the Agent
+	// Insight.
+	//
+	// This member is required.
+	CustomerMetadataStatus AgentInsightCustomerMetadataStatus
+
+	// A generated description of the Agent Insight that explains the detected pattern
+	// and its observed behavior across sessions.
+	//
+	// This member is required.
+	Description *string
+
+	// A generated display label for the Agent Insight. This is a human-readable
+	// summary of the detected pattern, not an identifier.
+	//
+	// This member is required.
+	Name *string
+
+	// The type of insight.
+	//
+	// This member is required.
+	Type InsightType
+
+	// The date and time when the Agent Insight was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The number of sessions affected by the insight pattern.
+	AffectedSessionCount *int32
+
+	// The Batch Evaluation that produced this Insight, when applicable.
+	BatchEvaluationId *string
+
+	// The most recent date and time when the insight pattern was observed.
+	LastSeenAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgentInsightSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentInsightSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentInsightSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AffectedSessionCount != nil {
+		s.WriteInt32(schemas.AgentInsightSummary_affectedSessionCount, *v.AffectedSessionCount)
+	}
+	if v.AgentInsightId != nil {
+		s.WriteString(schemas.AgentInsightSummary_agentInsightId, *v.AgentInsightId)
+	}
+	if v.ApplicationName != nil {
+		s.WriteString(schemas.AgentInsightSummary_applicationName, *v.ApplicationName)
+	}
+	if v.ArchiveStatus != "" {
+		s.WriteString(schemas.AgentInsightSummary_archiveStatus, string(v.ArchiveStatus))
+	}
+	if v.BatchEvaluationId != nil {
+		s.WriteString(schemas.AgentInsightSummary_batchEvaluationId, *v.BatchEvaluationId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.AgentInsightSummary_createdAt, *v.CreatedAt)
+	}
+	if v.CustomerMetadataStatus != "" {
+		s.WriteString(schemas.AgentInsightSummary_customerMetadataStatus, string(v.CustomerMetadataStatus))
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.AgentInsightSummary_description, *v.Description)
+	}
+	if v.LastSeenAt != nil {
+		s.WriteTime(schemas.AgentInsightSummary_lastSeenAt, *v.LastSeenAt)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AgentInsightSummary_name, *v.Name)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.AgentInsightSummary_type, string(v.Type))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.AgentInsightSummary_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *AgentInsightSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentInsightSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentInsightSummary_affectedSessionCount:
+			v.AffectedSessionCount = new(int32)
+			return d.ReadInt32(schemas.AgentInsightSummary_affectedSessionCount, v.AffectedSessionCount)
+		case schemas.AgentInsightSummary_agentInsightId:
+			v.AgentInsightId = new(string)
+			return d.ReadString(schemas.AgentInsightSummary_agentInsightId, v.AgentInsightId)
+		case schemas.AgentInsightSummary_applicationName:
+			v.ApplicationName = new(string)
+			return d.ReadString(schemas.AgentInsightSummary_applicationName, v.ApplicationName)
+		case schemas.AgentInsightSummary_archiveStatus:
+			var ev string
+			if err := d.ReadString(schemas.AgentInsightSummary_archiveStatus, &ev); err != nil {
+				return err
+			}
+			v.ArchiveStatus = AgentInsightArchiveStatus(ev)
+			return nil
+		case schemas.AgentInsightSummary_batchEvaluationId:
+			v.BatchEvaluationId = new(string)
+			return d.ReadString(schemas.AgentInsightSummary_batchEvaluationId, v.BatchEvaluationId)
+		case schemas.AgentInsightSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.AgentInsightSummary_createdAt, v.CreatedAt)
+		case schemas.AgentInsightSummary_customerMetadataStatus:
+			var ev string
+			if err := d.ReadString(schemas.AgentInsightSummary_customerMetadataStatus, &ev); err != nil {
+				return err
+			}
+			v.CustomerMetadataStatus = AgentInsightCustomerMetadataStatus(ev)
+			return nil
+		case schemas.AgentInsightSummary_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.AgentInsightSummary_description, v.Description)
+		case schemas.AgentInsightSummary_lastSeenAt:
+			v.LastSeenAt = new(time.Time)
+			return d.ReadTime(schemas.AgentInsightSummary_lastSeenAt, v.LastSeenAt)
+		case schemas.AgentInsightSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AgentInsightSummary_name, v.Name)
+		case schemas.AgentInsightSummary_type:
+			var ev string
+			if err := d.ReadString(schemas.AgentInsightSummary_type, &ev); err != nil {
+				return err
+			}
+			v.Type = InsightType(ev)
+			return nil
+		case schemas.AgentInsightSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.AgentInsightSummary_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// The agent that the batch evaluation invokes with each scenario in the dataset.
+//
+// The following types satisfy this interface:
+//
+//	AgentInvocationConfigMemberAgentCoreRuntime
+type AgentInvocationConfig interface {
+	isAgentInvocationConfig()
+}
+
+// The configuration for invoking an agent hosted on AgentCore Runtime.
+type AgentInvocationConfigMemberAgentCoreRuntime struct {
+	Value AgentCoreRuntimeInvocation
+
+	noSmithyDocumentSerde
+}
+
+func (*AgentInvocationConfigMemberAgentCoreRuntime) isAgentInvocationConfig() {}
+func (v *AgentInvocationConfigMemberAgentCoreRuntime) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentInvocationConfig_agentCoreRuntime)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AgentInvocationConfigMemberAgentCoreRuntime) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The agent that a batch evaluation invoked with each scenario in the dataset.
+//
+// The following types satisfy this interface:
+//
+//	AgentInvocationDetailsMemberAgentCoreRuntime
+type AgentInvocationDetails interface {
+	isAgentInvocationDetails()
+}
+
+// The details of the agent hosted on AgentCore Runtime that the batch evaluation
+// invoked.
+type AgentInvocationDetailsMemberAgentCoreRuntime struct {
+	Value AgentCoreRuntimeInvocationDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*AgentInvocationDetailsMemberAgentCoreRuntime) isAgentInvocationDetails() {}
+func (v *AgentInvocationDetailsMemberAgentCoreRuntime) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentInvocationDetails_agentCoreRuntime)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AgentInvocationDetailsMemberAgentCoreRuntime) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // The agent skills descriptor configuration for a registry record.
 type AgentSkillsDescriptor struct {
 
@@ -151,15 +758,66 @@ type AgentSkillsDescriptor struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AgentSkillsDescriptor) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentSkillsDescriptor)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentSkillsDescriptor) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SkillDefinition != nil {
+		s.WriteStruct(schemas.AgentSkillsDescriptor_skillDefinition)
+		v.SkillDefinition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SkillMd != nil {
+		s.WriteStruct(schemas.AgentSkillsDescriptor_skillMd)
+		v.SkillMd.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AgentSkillsDescriptor) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentSkillsDescriptor, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentSkillsDescriptor_skillDefinition:
+			v.SkillDefinition = &SkillDefinition{}
+			return v.SkillDefinition.Deserialize(d)
+		case schemas.AgentSkillsDescriptor_skillMd:
+			v.SkillMd = &SkillMdDefinition{}
+			return v.SkillMd.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // The configuration specifying where to read agent traces from for recommendation
 // analysis.
 //
 // The following types satisfy this interface:
 //
+//	AgentTracesConfigMemberBatchEvaluation
 //	AgentTracesConfigMemberCloudwatchLogs
+//	AgentTracesConfigMemberOnlineEvaluation
 //	AgentTracesConfigMemberSessionSpans
 type AgentTracesConfig interface {
 	isAgentTracesConfig()
+}
+
+// Use a completed batch evaluation as the source of agent traces.
+type AgentTracesConfigMemberBatchEvaluation struct {
+	Value BatchEvaluationTraceConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*AgentTracesConfigMemberBatchEvaluation) isAgentTracesConfig() {}
+func (v *AgentTracesConfigMemberBatchEvaluation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentTracesConfig_batchEvaluation)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AgentTracesConfigMemberBatchEvaluation) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // Agent traces read from CloudWatch Logs.
@@ -170,6 +828,32 @@ type AgentTracesConfigMemberCloudwatchLogs struct {
 }
 
 func (*AgentTracesConfigMemberCloudwatchLogs) isAgentTracesConfig() {}
+func (v *AgentTracesConfigMemberCloudwatchLogs) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentTracesConfig_cloudwatchLogs)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AgentTracesConfigMemberCloudwatchLogs) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Agent traces from an online evaluation configuration over a specified time
+// range.
+type AgentTracesConfigMemberOnlineEvaluation struct {
+	Value OnlineEvaluationTraceConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*AgentTracesConfigMemberOnlineEvaluation) isAgentTracesConfig() {}
+func (v *AgentTracesConfigMemberOnlineEvaluation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentTracesConfig_onlineEvaluation)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AgentTracesConfigMemberOnlineEvaluation) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Agent traces provided as inline session spans in OpenTelemetry format.
 type AgentTracesConfigMemberSessionSpans struct {
@@ -179,11 +863,17 @@ type AgentTracesConfigMemberSessionSpans struct {
 }
 
 func (*AgentTracesConfigMemberSessionSpans) isAgentTracesConfig() {}
+func (v *AgentTracesConfigMemberSessionSpans) Serialize(s smithy.ShapeSerializer) {
+	serializeSpans(s, schemas.AgentTracesConfig_sessionSpans, v.Value)
+}
+func (v *AgentTracesConfigMemberSessionSpans) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeSpans(d, schemas.AgentTracesConfig_sessionSpans, &v.Value)
+}
 
-// Money amount with currency
+// Represents a monetary amount with a currency.
 type Amount struct {
 
-	// The currency code for this amount.
+	// The currency code for the amount.
 	//
 	// This member is required.
 	Currency Currency
@@ -194,6 +884,38 @@ type Amount struct {
 	Value *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Amount) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Amount)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Amount) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Currency != "" {
+		s.WriteString(schemas.Amount_currency, string(v.Currency))
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.Amount_value, *v.Value)
+	}
+}
+func (v *Amount) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Amount, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Amount_currency:
+			var ev string
+			if err := d.ReadString(schemas.Amount_currency, &ev); err != nil {
+				return err
+			}
+			v.Currency = Currency(ev)
+			return nil
+		case schemas.Amount_value:
+			v.Value = new(string)
+			return d.ReadString(schemas.Amount_value, v.Value)
+		}
+		return nil
+	})
 }
 
 // The configuration for a stream that enables programmatic control of a browser
@@ -219,6 +941,38 @@ type AutomationStream struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AutomationStream) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutomationStream)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutomationStream) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StreamEndpoint != nil {
+		s.WriteString(schemas.AutomationStream_streamEndpoint, *v.StreamEndpoint)
+	}
+	if v.StreamStatus != "" {
+		s.WriteString(schemas.AutomationStream_streamStatus, string(v.StreamStatus))
+	}
+}
+func (v *AutomationStream) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutomationStream, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AutomationStream_streamEndpoint:
+			v.StreamEndpoint = new(string)
+			return d.ReadString(schemas.AutomationStream_streamEndpoint, v.StreamEndpoint)
+		case schemas.AutomationStream_streamStatus:
+			var ev string
+			if err := d.ReadString(schemas.AutomationStream_streamStatus, &ev); err != nil {
+				return err
+			}
+			v.StreamStatus = AutomationStreamStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Contains information about an update to an automation stream.
 type AutomationStreamUpdate struct {
 
@@ -228,16 +982,223 @@ type AutomationStreamUpdate struct {
 	noSmithyDocumentSerde
 }
 
-// Available session limits. Currently only budget is supported.
+func (v *AutomationStreamUpdate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutomationStreamUpdate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutomationStreamUpdate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StreamStatus != "" {
+		s.WriteString(schemas.AutomationStreamUpdate_streamStatus, string(v.StreamStatus))
+	}
+}
+func (v *AutomationStreamUpdate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutomationStreamUpdate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AutomationStreamUpdate_streamStatus:
+			var ev string
+			if err := d.ReadString(schemas.AutomationStreamUpdate_streamStatus, &ev); err != nil {
+				return err
+			}
+			v.StreamStatus = AutomationStreamStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The available spending limits for a payment session.
 type AvailableLimits struct {
 
-	// The available spend amount for this session.
+	// The remaining available amount that can be spent.
 	AvailableSpendAmount *Amount
 
 	// The timestamp when the available limits were last updated.
 	UpdatedAt *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *AvailableLimits) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AvailableLimits)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AvailableLimits) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailableSpendAmount != nil {
+		s.WriteStruct(schemas.AvailableLimits_availableSpendAmount)
+		v.AvailableSpendAmount.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.AvailableLimits_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *AvailableLimits) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AvailableLimits, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AvailableLimits_availableSpendAmount:
+			v.AvailableSpendAmount = &Amount{}
+			return v.AvailableSpendAmount.Deserialize(d)
+		case schemas.AvailableLimits_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.AvailableLimits_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Optional settings for an Amazon Web Services Billing payment.
+type AwsBillingPaymentOptions struct {
+
+	// The agent's public key for Demonstrating Proof of Possession (DPoP), as
+	// described in RFC 9449. If you specify a key, the payment token is bound to it,
+	// and the seller can verify that the token is presented by the holder of the
+	// matching private key. If you don't specify a key, the payment token isn't bound
+	// to a key.
+	DpopJwk *DpopJwk
+
+	noSmithyDocumentSerde
+}
+
+func (v *AwsBillingPaymentOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AwsBillingPaymentOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AwsBillingPaymentOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DpopJwk != nil {
+		s.WriteStruct(schemas.AwsBillingPaymentOptions_dpopJwk)
+		v.DpopJwk.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AwsBillingPaymentOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AwsBillingPaymentOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AwsBillingPaymentOptions_dpopJwk:
+			v.DpopJwk = &DpopJwk{}
+			return v.DpopJwk.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The input for an Amazon Web Services Billing x402 payment. The payment pays an
+// Amazon Web Services Marketplace seller's x402 (HTTP 402) payment requirement and
+// is billed to the Amazon Web Services account that owns the payment manager,
+// through the payment manager's Amazon Web Services Billing payment connector.
+type AwsBillingX402PaymentInput struct {
+
+	// The seller's x402 payment requirement for Amazon Web Services Billing, passed
+	// unchanged as a JSON object. The service reads the seller-signed quote token from
+	// extra.quoteToken and returns a ValidationException if it is missing or invalid.
+	// Any change to the quote token invalidates its signature.
+	//
+	// This member is required.
+	Payload document.Interface
+
+	// The x402 protocol version of the seller's HTTP 402 response, from its
+	// x402Version field. For example, 2 .
+	//
+	// This member is required.
+	Version *string
+
+	// Optional settings for the Amazon Web Services Billing payment.
+	Options *AwsBillingPaymentOptions
+
+	noSmithyDocumentSerde
+}
+
+func (v *AwsBillingX402PaymentInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AwsBillingX402PaymentInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AwsBillingX402PaymentInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Options != nil {
+		s.WriteStruct(schemas.AwsBillingX402PaymentInput_options)
+		v.Options.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Payload != nil {
+		s.WriteDocument(schemas.AwsBillingX402PaymentInput_payload, &smithydocument.Opaque{Value: v.Payload})
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.AwsBillingX402PaymentInput_version, *v.Version)
+	}
+}
+func (v *AwsBillingX402PaymentInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AwsBillingX402PaymentInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AwsBillingX402PaymentInput_options:
+			v.Options = &AwsBillingPaymentOptions{}
+			return v.Options.Deserialize(d)
+		case schemas.AwsBillingX402PaymentInput_payload:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.AwsBillingX402PaymentInput_payload, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.Payload = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		case schemas.AwsBillingX402PaymentInput_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.AwsBillingX402PaymentInput_version, v.Version)
+		}
+		return nil
+	})
+}
+
+// The output of an Amazon Web Services Billing x402 payment.
+type AwsBillingX402PaymentOutput struct {
+
+	// The payment token, a signed JSON Web Token (JWT). Include it when you retry
+	// your request to the seller. Treat the payment token as a credential: don't log
+	// or share it.
+	//
+	// This member is required.
+	PaymentToken *string
+
+	// The x402 protocol version. This is the same value as the version in the request.
+	//
+	// This member is required.
+	Version *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AwsBillingX402PaymentOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AwsBillingX402PaymentOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AwsBillingX402PaymentOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PaymentToken != nil {
+		s.WriteString(schemas.AwsBillingX402PaymentOutput_paymentToken, *v.PaymentToken)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.AwsBillingX402PaymentOutput_version, *v.Version)
+	}
+}
+func (v *AwsBillingX402PaymentOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AwsBillingX402PaymentOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AwsBillingX402PaymentOutput_paymentToken:
+			v.PaymentToken = new(string)
+			return d.ReadString(schemas.AwsBillingX402PaymentOutput_paymentToken, v.PaymentToken)
+		case schemas.AwsBillingX402PaymentOutput_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.AwsBillingX402PaymentOutput_version, v.Version)
+		}
+		return nil
+	})
 }
 
 // Configuration for HTTP Basic Authentication using credentials stored in Amazon
@@ -261,7 +1222,63 @@ type BasicAuth struct {
 	noSmithyDocumentSerde
 }
 
-// Summary representation for list responses
+func (v *BasicAuth) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BasicAuth)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BasicAuth) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SecretArn != nil {
+		s.WriteString(schemas.BasicAuth_secretArn, *v.SecretArn)
+	}
+}
+func (v *BasicAuth) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BasicAuth, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BasicAuth_secretArn:
+			v.SecretArn = new(string)
+			return d.ReadString(schemas.BasicAuth_secretArn, v.SecretArn)
+		}
+		return nil
+	})
+}
+
+// A batch evaluation source for a dataset generation. The generation reads the
+// sessions the batch evaluation evaluated, so there is no time window.
+type BatchEvaluationSourceConfig struct {
+
+	// The Amazon Resource Name (ARN) of the batch evaluation.
+	//
+	// This member is required.
+	BatchEvaluationArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *BatchEvaluationSourceConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchEvaluationSourceConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchEvaluationSourceConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BatchEvaluationArn != nil {
+		s.WriteString(schemas.BatchEvaluationSourceConfig_batchEvaluationArn, *v.BatchEvaluationArn)
+	}
+}
+func (v *BatchEvaluationSourceConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchEvaluationSourceConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchEvaluationSourceConfig_batchEvaluationArn:
+			v.BatchEvaluationArn = new(string)
+			return d.ReadString(schemas.BatchEvaluationSourceConfig_batchEvaluationArn, v.BatchEvaluationArn)
+		}
+		return nil
+	})
+}
+
+// Summary representation for list responses.
 type BatchEvaluationSummary struct {
 
 	// The Amazon Resource Name (ARN) of the batch evaluation.
@@ -301,10 +1318,141 @@ type BatchEvaluationSummary struct {
 	// The list of evaluators applied during the batch evaluation.
 	Evaluators []Evaluator
 
+	// The list of insight analyses applied during the batch evaluation.
+	Insights []Insight
+
+	// The ARN of the KMS key used to encrypt evaluation data.
+	KmsKeyArn *string
+
 	// The timestamp when the batch evaluation was last updated.
 	UpdatedAt *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *BatchEvaluationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchEvaluationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchEvaluationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BatchEvaluationArn != nil {
+		s.WriteString(schemas.BatchEvaluationSummary_batchEvaluationArn, *v.BatchEvaluationArn)
+	}
+	if v.BatchEvaluationId != nil {
+		s.WriteString(schemas.BatchEvaluationSummary_batchEvaluationId, *v.BatchEvaluationId)
+	}
+	if v.BatchEvaluationName != nil {
+		s.WriteString(schemas.BatchEvaluationSummary_batchEvaluationName, *v.BatchEvaluationName)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.BatchEvaluationSummary_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.BatchEvaluationSummary_description, *v.Description)
+	}
+	if v.ErrorDetails != nil {
+		serializeErrorDetailsList(s, schemas.BatchEvaluationSummary_errorDetails, v.ErrorDetails)
+	}
+	if v.EvaluationResults != nil {
+		s.WriteStruct(schemas.BatchEvaluationSummary_evaluationResults)
+		v.EvaluationResults.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Evaluators != nil {
+		serializeEvaluatorList(s, schemas.BatchEvaluationSummary_evaluators, v.Evaluators)
+	}
+	if v.Insights != nil {
+		serializeInsightList(s, schemas.BatchEvaluationSummary_insights, v.Insights)
+	}
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.BatchEvaluationSummary_kmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.BatchEvaluationSummary_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.BatchEvaluationSummary_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *BatchEvaluationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchEvaluationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchEvaluationSummary_batchEvaluationArn:
+			v.BatchEvaluationArn = new(string)
+			return d.ReadString(schemas.BatchEvaluationSummary_batchEvaluationArn, v.BatchEvaluationArn)
+		case schemas.BatchEvaluationSummary_batchEvaluationId:
+			v.BatchEvaluationId = new(string)
+			return d.ReadString(schemas.BatchEvaluationSummary_batchEvaluationId, v.BatchEvaluationId)
+		case schemas.BatchEvaluationSummary_batchEvaluationName:
+			v.BatchEvaluationName = new(string)
+			return d.ReadString(schemas.BatchEvaluationSummary_batchEvaluationName, v.BatchEvaluationName)
+		case schemas.BatchEvaluationSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.BatchEvaluationSummary_createdAt, v.CreatedAt)
+		case schemas.BatchEvaluationSummary_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.BatchEvaluationSummary_description, v.Description)
+		case schemas.BatchEvaluationSummary_errorDetails:
+			return deserializeErrorDetailsList(d, schemas.BatchEvaluationSummary_errorDetails, &v.ErrorDetails)
+		case schemas.BatchEvaluationSummary_evaluationResults:
+			v.EvaluationResults = &EvaluationJobResults{}
+			return v.EvaluationResults.Deserialize(d)
+		case schemas.BatchEvaluationSummary_evaluators:
+			return deserializeEvaluatorList(d, schemas.BatchEvaluationSummary_evaluators, &v.Evaluators)
+		case schemas.BatchEvaluationSummary_insights:
+			return deserializeInsightList(d, schemas.BatchEvaluationSummary_insights, &v.Insights)
+		case schemas.BatchEvaluationSummary_kmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.BatchEvaluationSummary_kmsKeyArn, v.KmsKeyArn)
+		case schemas.BatchEvaluationSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.BatchEvaluationSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = BatchEvaluationStatus(ev)
+			return nil
+		case schemas.BatchEvaluationSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.BatchEvaluationSummary_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Configuration for using a batch evaluation as the source of agent traces for
+// recommendations.
+type BatchEvaluationTraceConfig struct {
+
+	// The ARN of the completed batch evaluation to use as the trace source.
+	//
+	// This member is required.
+	BatchEvaluationArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *BatchEvaluationTraceConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchEvaluationTraceConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchEvaluationTraceConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BatchEvaluationArn != nil {
+		s.WriteString(schemas.BatchEvaluationTraceConfig_batchEvaluationArn, *v.BatchEvaluationArn)
+	}
+}
+func (v *BatchEvaluationTraceConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchEvaluationTraceConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchEvaluationTraceConfig_batchEvaluationArn:
+			v.BatchEvaluationArn = new(string)
+			return d.ReadString(schemas.BatchEvaluationTraceConfig_batchEvaluationArn, v.BatchEvaluationArn)
+		}
+		return nil
+	})
 }
 
 // Contains information about a branch in an AgentCore Memory resource. Branches
@@ -322,6 +1470,34 @@ type Branch struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Branch) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Branch)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Branch) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.Branch_name, *v.Name)
+	}
+	if v.RootEventId != nil {
+		s.WriteString(schemas.Branch_rootEventId, *v.RootEventId)
+	}
+}
+func (v *Branch) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Branch, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Branch_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Branch_name, v.Name)
+		case schemas.Branch_rootEventId:
+			v.RootEventId = new(string)
+			return d.ReadString(schemas.Branch_rootEventId, v.RootEventId)
+		}
+		return nil
+	})
+}
+
 // Contains filter criteria for branches when listing events.
 type BranchFilter struct {
 
@@ -335,6 +1511,34 @@ type BranchFilter struct {
 	IncludeParentBranches *bool
 
 	noSmithyDocumentSerde
+}
+
+func (v *BranchFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BranchFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BranchFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IncludeParentBranches != nil {
+		s.WriteBool(schemas.BranchFilter_includeParentBranches, *v.IncludeParentBranches)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.BranchFilter_name, *v.Name)
+	}
+}
+func (v *BranchFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BranchFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BranchFilter_includeParentBranches:
+			v.IncludeParentBranches = new(bool)
+			return d.ReadBool(schemas.BranchFilter_includeParentBranches, v.IncludeParentBranches)
+		case schemas.BranchFilter_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.BranchFilter_name, v.Name)
+		}
+		return nil
+	})
 }
 
 // The browser action to perform. Exactly one member must be set per request.
@@ -361,6 +1565,14 @@ type BrowserActionMemberKeyPress struct {
 }
 
 func (*BrowserActionMemberKeyPress) isBrowserAction() {}
+func (v *BrowserActionMemberKeyPress) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserAction_keyPress)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *BrowserActionMemberKeyPress) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Press a key combination.
 type BrowserActionMemberKeyShortcut struct {
@@ -370,6 +1582,14 @@ type BrowserActionMemberKeyShortcut struct {
 }
 
 func (*BrowserActionMemberKeyShortcut) isBrowserAction() {}
+func (v *BrowserActionMemberKeyShortcut) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserAction_keyShortcut)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *BrowserActionMemberKeyShortcut) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Type a string of text.
 type BrowserActionMemberKeyType struct {
@@ -379,6 +1599,14 @@ type BrowserActionMemberKeyType struct {
 }
 
 func (*BrowserActionMemberKeyType) isBrowserAction() {}
+func (v *BrowserActionMemberKeyType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserAction_keyType)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *BrowserActionMemberKeyType) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Click at the specified coordinates.
 type BrowserActionMemberMouseClick struct {
@@ -388,6 +1616,14 @@ type BrowserActionMemberMouseClick struct {
 }
 
 func (*BrowserActionMemberMouseClick) isBrowserAction() {}
+func (v *BrowserActionMemberMouseClick) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserAction_mouseClick)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *BrowserActionMemberMouseClick) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Drag from a start position to an end position.
 type BrowserActionMemberMouseDrag struct {
@@ -397,6 +1633,14 @@ type BrowserActionMemberMouseDrag struct {
 }
 
 func (*BrowserActionMemberMouseDrag) isBrowserAction() {}
+func (v *BrowserActionMemberMouseDrag) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserAction_mouseDrag)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *BrowserActionMemberMouseDrag) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Move the cursor to the specified coordinates.
 type BrowserActionMemberMouseMove struct {
@@ -406,6 +1650,14 @@ type BrowserActionMemberMouseMove struct {
 }
 
 func (*BrowserActionMemberMouseMove) isBrowserAction() {}
+func (v *BrowserActionMemberMouseMove) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserAction_mouseMove)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *BrowserActionMemberMouseMove) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Scroll at the specified position.
 type BrowserActionMemberMouseScroll struct {
@@ -415,6 +1667,14 @@ type BrowserActionMemberMouseScroll struct {
 }
 
 func (*BrowserActionMemberMouseScroll) isBrowserAction() {}
+func (v *BrowserActionMemberMouseScroll) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserAction_mouseScroll)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *BrowserActionMemberMouseScroll) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Capture a full-screen screenshot.
 type BrowserActionMemberScreenshot struct {
@@ -424,6 +1684,14 @@ type BrowserActionMemberScreenshot struct {
 }
 
 func (*BrowserActionMemberScreenshot) isBrowserAction() {}
+func (v *BrowserActionMemberScreenshot) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserAction_screenshot)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *BrowserActionMemberScreenshot) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The result of a browser action execution. Exactly one member is set, matching
 // the action that was performed.
@@ -450,6 +1718,14 @@ type BrowserActionResultMemberKeyPress struct {
 }
 
 func (*BrowserActionResultMemberKeyPress) isBrowserActionResult() {}
+func (v *BrowserActionResultMemberKeyPress) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserActionResult_keyPress)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *BrowserActionResultMemberKeyPress) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The result of a key shortcut action.
 type BrowserActionResultMemberKeyShortcut struct {
@@ -459,6 +1735,14 @@ type BrowserActionResultMemberKeyShortcut struct {
 }
 
 func (*BrowserActionResultMemberKeyShortcut) isBrowserActionResult() {}
+func (v *BrowserActionResultMemberKeyShortcut) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserActionResult_keyShortcut)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *BrowserActionResultMemberKeyShortcut) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The result of a key type action.
 type BrowserActionResultMemberKeyType struct {
@@ -468,6 +1752,14 @@ type BrowserActionResultMemberKeyType struct {
 }
 
 func (*BrowserActionResultMemberKeyType) isBrowserActionResult() {}
+func (v *BrowserActionResultMemberKeyType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserActionResult_keyType)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *BrowserActionResultMemberKeyType) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The result of a mouse click action.
 type BrowserActionResultMemberMouseClick struct {
@@ -477,6 +1769,14 @@ type BrowserActionResultMemberMouseClick struct {
 }
 
 func (*BrowserActionResultMemberMouseClick) isBrowserActionResult() {}
+func (v *BrowserActionResultMemberMouseClick) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserActionResult_mouseClick)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *BrowserActionResultMemberMouseClick) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The result of a mouse drag action.
 type BrowserActionResultMemberMouseDrag struct {
@@ -486,6 +1786,14 @@ type BrowserActionResultMemberMouseDrag struct {
 }
 
 func (*BrowserActionResultMemberMouseDrag) isBrowserActionResult() {}
+func (v *BrowserActionResultMemberMouseDrag) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserActionResult_mouseDrag)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *BrowserActionResultMemberMouseDrag) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The result of a mouse move action.
 type BrowserActionResultMemberMouseMove struct {
@@ -495,6 +1803,14 @@ type BrowserActionResultMemberMouseMove struct {
 }
 
 func (*BrowserActionResultMemberMouseMove) isBrowserActionResult() {}
+func (v *BrowserActionResultMemberMouseMove) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserActionResult_mouseMove)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *BrowserActionResultMemberMouseMove) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The result of a mouse scroll action.
 type BrowserActionResultMemberMouseScroll struct {
@@ -504,6 +1820,14 @@ type BrowserActionResultMemberMouseScroll struct {
 }
 
 func (*BrowserActionResultMemberMouseScroll) isBrowserActionResult() {}
+func (v *BrowserActionResultMemberMouseScroll) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserActionResult_mouseScroll)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *BrowserActionResultMemberMouseScroll) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The result of a screenshot action.
 type BrowserActionResultMemberScreenshot struct {
@@ -513,6 +1837,14 @@ type BrowserActionResultMemberScreenshot struct {
 }
 
 func (*BrowserActionResultMemberScreenshot) isBrowserActionResult() {}
+func (v *BrowserActionResultMemberScreenshot) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserActionResult_screenshot)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *BrowserActionResultMemberScreenshot) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Browser enterprise policy configuration.
 type BrowserEnterprisePolicy struct {
@@ -528,6 +1860,37 @@ type BrowserEnterprisePolicy struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BrowserEnterprisePolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserEnterprisePolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BrowserEnterprisePolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Location != nil {
+		serializeResourceLocation(s, schemas.BrowserEnterprisePolicy_location, v.Location)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.BrowserEnterprisePolicy_type, string(v.Type))
+	}
+}
+func (v *BrowserEnterprisePolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BrowserEnterprisePolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BrowserEnterprisePolicy_location:
+			return deserializeResourceLocation(d, schemas.BrowserEnterprisePolicy_location, &v.Location)
+		case schemas.BrowserEnterprisePolicy_type:
+			var ev string
+			if err := d.ReadString(schemas.BrowserEnterprisePolicy_type, &ev); err != nil {
+				return err
+			}
+			v.Type = BrowserEnterprisePolicyType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Browser extension configuration.
 type BrowserExtension struct {
 
@@ -538,6 +1901,27 @@ type BrowserExtension struct {
 	Location ResourceLocation
 
 	noSmithyDocumentSerde
+}
+
+func (v *BrowserExtension) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserExtension)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BrowserExtension) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Location != nil {
+		serializeResourceLocation(s, schemas.BrowserExtension_location, v.Location)
+	}
+}
+func (v *BrowserExtension) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BrowserExtension, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BrowserExtension_location:
+			return deserializeResourceLocation(d, schemas.BrowserExtension_location, &v.Location)
+		}
+		return nil
+	})
 }
 
 // The configuration for a browser profile in Amazon Bedrock AgentCore. A browser
@@ -555,6 +1939,28 @@ type BrowserProfileConfiguration struct {
 	ProfileIdentifier *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *BrowserProfileConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserProfileConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BrowserProfileConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ProfileIdentifier != nil {
+		s.WriteString(schemas.BrowserProfileConfiguration_profileIdentifier, *v.ProfileIdentifier)
+	}
+}
+func (v *BrowserProfileConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BrowserProfileConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BrowserProfileConfiguration_profileIdentifier:
+			v.ProfileIdentifier = new(string)
+			return d.ReadString(schemas.BrowserProfileConfiguration_profileIdentifier, v.ProfileIdentifier)
+		}
+		return nil
+	})
 }
 
 // The collection of streams associated with a browser session in Amazon Bedrock
@@ -576,6 +1982,38 @@ type BrowserSessionStream struct {
 	LiveViewStream *LiveViewStream
 
 	noSmithyDocumentSerde
+}
+
+func (v *BrowserSessionStream) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserSessionStream)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BrowserSessionStream) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutomationStream != nil {
+		s.WriteStruct(schemas.BrowserSessionStream_automationStream)
+		v.AutomationStream.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LiveViewStream != nil {
+		s.WriteStruct(schemas.BrowserSessionStream_liveViewStream)
+		v.LiveViewStream.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *BrowserSessionStream) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BrowserSessionStream, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BrowserSessionStream_automationStream:
+			v.AutomationStream = &AutomationStream{}
+			return v.AutomationStream.Deserialize(d)
+		case schemas.BrowserSessionStream_liveViewStream:
+			v.LiveViewStream = &LiveViewStream{}
+			return v.LiveViewStream.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // A condensed representation of a browser session in Amazon Bedrock AgentCore.
@@ -619,6 +2057,156 @@ type BrowserSessionSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BrowserSessionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BrowserSessionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BrowserSessionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BrowserIdentifier != nil {
+		s.WriteString(schemas.BrowserSessionSummary_browserIdentifier, *v.BrowserIdentifier)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.BrowserSessionSummary_createdAt, *v.CreatedAt)
+	}
+	if v.LastUpdatedAt != nil {
+		s.WriteTime(schemas.BrowserSessionSummary_lastUpdatedAt, *v.LastUpdatedAt)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.BrowserSessionSummary_name, *v.Name)
+	}
+	if v.SessionId != nil {
+		s.WriteString(schemas.BrowserSessionSummary_sessionId, *v.SessionId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.BrowserSessionSummary_status, string(v.Status))
+	}
+}
+func (v *BrowserSessionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BrowserSessionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BrowserSessionSummary_browserIdentifier:
+			v.BrowserIdentifier = new(string)
+			return d.ReadString(schemas.BrowserSessionSummary_browserIdentifier, v.BrowserIdentifier)
+		case schemas.BrowserSessionSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.BrowserSessionSummary_createdAt, v.CreatedAt)
+		case schemas.BrowserSessionSummary_lastUpdatedAt:
+			v.LastUpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.BrowserSessionSummary_lastUpdatedAt, v.LastUpdatedAt)
+		case schemas.BrowserSessionSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.BrowserSessionSummary_name, v.Name)
+		case schemas.BrowserSessionSummary_sessionId:
+			v.SessionId = new(string)
+			return d.ReadString(schemas.BrowserSessionSummary_sessionId, v.SessionId)
+		case schemas.BrowserSessionSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.BrowserSessionSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = BrowserSessionStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A capture of previously-authorized funds against a payment intent. Created by
+// CapturePaymentIntent (FUTURE) or at Authorize (INSTANT).
+type Capture struct {
+
+	// The amount captured.
+	//
+	// This member is required.
+	CaptureAmount *PaymentIntentAmount
+
+	// The AgentCore identifier for this capture.
+	//
+	// This member is required.
+	CaptureId *string
+
+	// The timestamp when this capture was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The status of this capture.
+	//
+	// This member is required.
+	Status CaptureStatus
+
+	// The timestamp when this capture was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The provider capture reference (Stripe the pi/charge, PayPal/Amazon Pay capture
+	// id).
+	PartnerCaptureReference *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *Capture) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Capture)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Capture) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CaptureAmount != nil {
+		s.WriteStruct(schemas.Capture_captureAmount)
+		v.CaptureAmount.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CaptureId != nil {
+		s.WriteString(schemas.Capture_captureId, *v.CaptureId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.Capture_createdAt, *v.CreatedAt)
+	}
+	if v.PartnerCaptureReference != nil {
+		s.WriteString(schemas.Capture_partnerCaptureReference, *v.PartnerCaptureReference)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.Capture_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.Capture_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *Capture) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Capture, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Capture_captureAmount:
+			v.CaptureAmount = &PaymentIntentAmount{}
+			return v.CaptureAmount.Deserialize(d)
+		case schemas.Capture_captureId:
+			v.CaptureId = new(string)
+			return d.ReadString(schemas.Capture_captureId, v.CaptureId)
+		case schemas.Capture_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.Capture_createdAt, v.CreatedAt)
+		case schemas.Capture_partnerCaptureReference:
+			v.PartnerCaptureReference = new(string)
+			return d.ReadString(schemas.Capture_partnerCaptureReference, v.PartnerCaptureReference)
+		case schemas.Capture_status:
+			var ev string
+			if err := d.ReadString(schemas.Capture_status, &ev); err != nil {
+				return err
+			}
+			v.Status = CaptureStatus(ev)
+			return nil
+		case schemas.Capture_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.Capture_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // A certificate to install in the browser or code interpreter session.
 type Certificate struct {
 
@@ -628,6 +2216,27 @@ type Certificate struct {
 	Location CertificateLocation
 
 	noSmithyDocumentSerde
+}
+
+func (v *Certificate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Certificate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Certificate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Location != nil {
+		serializeCertificateLocation(s, schemas.Certificate_location, v.Location)
+	}
+}
+func (v *Certificate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Certificate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Certificate_location:
+			return deserializeCertificateLocation(d, schemas.Certificate_location, &v.Location)
+		}
+		return nil
+	})
 }
 
 // The location from which to retrieve a certificate.
@@ -647,6 +2256,14 @@ type CertificateLocationMemberSecretsManager struct {
 }
 
 func (*CertificateLocationMemberSecretsManager) isCertificateLocation() {}
+func (v *CertificateLocationMemberSecretsManager) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CertificateLocation_secretsManager)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *CertificateLocationMemberSecretsManager) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Filter configuration for narrowing down CloudWatch Logs sessions for evaluation.
 type CloudWatchFilterConfig struct {
@@ -655,10 +2272,49 @@ type CloudWatchFilterConfig struct {
 	// are included in the evaluation.
 	SessionIds []string
 
+	// A list of session and trace ID pairs that restrict evaluation to specific
+	// traces within a session. If specified, only the listed traces are evaluated
+	// instead of the entire session.
+	SessionTraceIds []SessionTraceIds
+
 	// The time range filter for selecting sessions to evaluate.
 	TimeRange *SessionFilterConfig
 
 	noSmithyDocumentSerde
+}
+
+func (v *CloudWatchFilterConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CloudWatchFilterConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CloudWatchFilterConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SessionIds != nil {
+		serializeEvaluationStringList(s, schemas.CloudWatchFilterConfig_sessionIds, v.SessionIds)
+	}
+	if v.SessionTraceIds != nil {
+		serializeSessionTraceIdsList(s, schemas.CloudWatchFilterConfig_sessionTraceIds, v.SessionTraceIds)
+	}
+	if v.TimeRange != nil {
+		s.WriteStruct(schemas.CloudWatchFilterConfig_timeRange)
+		v.TimeRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CloudWatchFilterConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CloudWatchFilterConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CloudWatchFilterConfig_sessionIds:
+			return deserializeEvaluationStringList(d, schemas.CloudWatchFilterConfig_sessionIds, &v.SessionIds)
+		case schemas.CloudWatchFilterConfig_sessionTraceIds:
+			return deserializeSessionTraceIdsList(d, schemas.CloudWatchFilterConfig_sessionTraceIds, &v.SessionTraceIds)
+		case schemas.CloudWatchFilterConfig_timeRange:
+			v.TimeRange = &SessionFilterConfig{}
+			return v.TimeRange.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // A filter for narrowing down agent traces from CloudWatch Logs based on
@@ -683,6 +2339,43 @@ type CloudWatchLogsFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CloudWatchLogsFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CloudWatchLogsFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CloudWatchLogsFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.CloudWatchLogsFilter_key, *v.Key)
+	}
+	if v.Operator != "" {
+		s.WriteString(schemas.CloudWatchLogsFilter_operator, string(v.Operator))
+	}
+	if v.Value != nil {
+		serializeFilterValue(s, schemas.CloudWatchLogsFilter_value, v.Value)
+	}
+}
+func (v *CloudWatchLogsFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CloudWatchLogsFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CloudWatchLogsFilter_key:
+			v.Key = new(string)
+			return d.ReadString(schemas.CloudWatchLogsFilter_key, v.Key)
+		case schemas.CloudWatchLogsFilter_operator:
+			var ev string
+			if err := d.ReadString(schemas.CloudWatchLogsFilter_operator, &ev); err != nil {
+				return err
+			}
+			v.Operator = CloudWatchLogsFilterOperator(ev)
+			return nil
+		case schemas.CloudWatchLogsFilter_value:
+			return deserializeFilterValue(d, schemas.CloudWatchLogsFilter_value, &v.Value)
+		}
+		return nil
+	})
+}
+
 // A rule configuration for filtering agent traces from CloudWatch Logs.
 type CloudWatchLogsRule struct {
 
@@ -692,14 +2385,29 @@ type CloudWatchLogsRule struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CloudWatchLogsRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CloudWatchLogsRule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CloudWatchLogsRule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filters != nil {
+		serializeCloudWatchLogsFilterList(s, schemas.CloudWatchLogsRule_filters, v.Filters)
+	}
+}
+func (v *CloudWatchLogsRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CloudWatchLogsRule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CloudWatchLogsRule_filters:
+			return deserializeCloudWatchLogsFilterList(d, schemas.CloudWatchLogsRule_filters, &v.Filters)
+		}
+		return nil
+	})
+}
+
 // The configuration for reading agent traces from CloudWatch Logs.
 type CloudWatchLogsSource struct {
-
-	// The list of CloudWatch log group names to read agent traces from. Maximum of 5
-	// log groups.
-	//
-	// This member is required.
-	LogGroupNames []string
 
 	// The list of agent service names to filter traces within the specified log
 	// groups.
@@ -710,7 +2418,128 @@ type CloudWatchLogsSource struct {
 	// Optional filter configuration to narrow down which sessions to evaluate.
 	FilterConfig *CloudWatchFilterConfig
 
+	// The list of CloudWatch log group name prefixes to read agent traces from.
+	// Specify this instead of logGroupNames to match log groups by prefix. Maximum of
+	// 5 prefixes. Specify either logGroupNames or logGroupNamePrefixes , not both. One
+	// of the two is required.
+	LogGroupNamePrefixes []string
+
+	// The list of CloudWatch log group names to read agent traces from. Maximum of 10
+	// log groups.
+	LogGroupNames []string
+
 	noSmithyDocumentSerde
+}
+
+func (v *CloudWatchLogsSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CloudWatchLogsSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CloudWatchLogsSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FilterConfig != nil {
+		s.WriteStruct(schemas.CloudWatchLogsSource_filterConfig)
+		v.FilterConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LogGroupNamePrefixes != nil {
+		serializeLogGroupNamePrefixList(s, schemas.CloudWatchLogsSource_logGroupNamePrefixes, v.LogGroupNamePrefixes)
+	}
+	if v.LogGroupNames != nil {
+		serializeLogGroupNameList(s, schemas.CloudWatchLogsSource_logGroupNames, v.LogGroupNames)
+	}
+	if v.ServiceNames != nil {
+		serializeEvaluationStringList(s, schemas.CloudWatchLogsSource_serviceNames, v.ServiceNames)
+	}
+}
+func (v *CloudWatchLogsSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CloudWatchLogsSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CloudWatchLogsSource_filterConfig:
+			v.FilterConfig = &CloudWatchFilterConfig{}
+			return v.FilterConfig.Deserialize(d)
+		case schemas.CloudWatchLogsSource_logGroupNamePrefixes:
+			return deserializeLogGroupNamePrefixList(d, schemas.CloudWatchLogsSource_logGroupNamePrefixes, &v.LogGroupNamePrefixes)
+		case schemas.CloudWatchLogsSource_logGroupNames:
+			return deserializeLogGroupNameList(d, schemas.CloudWatchLogsSource_logGroupNames, &v.LogGroupNames)
+		case schemas.CloudWatchLogsSource_serviceNames:
+			return deserializeEvaluationStringList(d, schemas.CloudWatchLogsSource_serviceNames, &v.ServiceNames)
+		}
+		return nil
+	})
+}
+
+// A CloudWatch Logs source for a dataset generation. Specify either logGroupNames
+// or logGroupNamePrefixes .
+type CloudWatchLogsSourceConfig struct {
+
+	// The service name of the agent, which matches the service.name resource
+	// attribute in its traces. Specify exactly one.
+	//
+	// This member is required.
+	ServiceNames []string
+
+	// The end of the time window to read sessions from. The default is the time the
+	// generation starts.
+	EndTime *time.Time
+
+	// Prefixes of the names of the log groups to read, from 1 to 5. You can't specify
+	// this together with logGroupNames .
+	LogGroupNamePrefixes []string
+
+	// The names of the log groups to read, from 1 to 5. You can't specify this
+	// together with logGroupNamePrefixes .
+	LogGroupNames []string
+
+	// The start of the time window to read sessions from. The default is 7 days
+	// before endTime .
+	StartTime *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *CloudWatchLogsSourceConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CloudWatchLogsSourceConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CloudWatchLogsSourceConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndTime != nil {
+		s.WriteTime(schemas.CloudWatchLogsSourceConfig_endTime, *v.EndTime)
+	}
+	if v.LogGroupNamePrefixes != nil {
+		serializeCloudWatchLogsSourceConfigLogGroupNamePrefixesList(s, schemas.CloudWatchLogsSourceConfig_logGroupNamePrefixes, v.LogGroupNamePrefixes)
+	}
+	if v.LogGroupNames != nil {
+		serializeCloudWatchLogsSourceConfigLogGroupNamesList(s, schemas.CloudWatchLogsSourceConfig_logGroupNames, v.LogGroupNames)
+	}
+	if v.ServiceNames != nil {
+		serializeServiceNameList(s, schemas.CloudWatchLogsSourceConfig_serviceNames, v.ServiceNames)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.CloudWatchLogsSourceConfig_startTime, *v.StartTime)
+	}
+}
+func (v *CloudWatchLogsSourceConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CloudWatchLogsSourceConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CloudWatchLogsSourceConfig_endTime:
+			v.EndTime = new(time.Time)
+			return d.ReadTime(schemas.CloudWatchLogsSourceConfig_endTime, v.EndTime)
+		case schemas.CloudWatchLogsSourceConfig_logGroupNamePrefixes:
+			return deserializeCloudWatchLogsSourceConfigLogGroupNamePrefixesList(d, schemas.CloudWatchLogsSourceConfig_logGroupNamePrefixes, &v.LogGroupNamePrefixes)
+		case schemas.CloudWatchLogsSourceConfig_logGroupNames:
+			return deserializeCloudWatchLogsSourceConfigLogGroupNamesList(d, schemas.CloudWatchLogsSourceConfig_logGroupNames, &v.LogGroupNames)
+		case schemas.CloudWatchLogsSourceConfig_serviceNames:
+			return deserializeServiceNameList(d, schemas.CloudWatchLogsSourceConfig_serviceNames, &v.ServiceNames)
+		case schemas.CloudWatchLogsSourceConfig_startTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.CloudWatchLogsSourceConfig_startTime, v.StartTime)
+		}
+		return nil
+	})
 }
 
 // Configuration for reading agent traces from CloudWatch Logs for recommendation
@@ -743,20 +2572,124 @@ type CloudWatchLogsTraceConfig struct {
 	noSmithyDocumentSerde
 }
 
-// CloudWatch Logs destination for batch evaluation results
+func (v *CloudWatchLogsTraceConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CloudWatchLogsTraceConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CloudWatchLogsTraceConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndTime != nil {
+		s.WriteTime(schemas.CloudWatchLogsTraceConfig_endTime, *v.EndTime)
+	}
+	if v.LogGroupArns != nil {
+		serializeLogGroupArnList(s, schemas.CloudWatchLogsTraceConfig_logGroupArns, v.LogGroupArns)
+	}
+	if v.Rule != nil {
+		s.WriteStruct(schemas.CloudWatchLogsTraceConfig_rule)
+		v.Rule.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ServiceNames != nil {
+		serializeServiceNameList(s, schemas.CloudWatchLogsTraceConfig_serviceNames, v.ServiceNames)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.CloudWatchLogsTraceConfig_startTime, *v.StartTime)
+	}
+}
+func (v *CloudWatchLogsTraceConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CloudWatchLogsTraceConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CloudWatchLogsTraceConfig_endTime:
+			v.EndTime = new(time.Time)
+			return d.ReadTime(schemas.CloudWatchLogsTraceConfig_endTime, v.EndTime)
+		case schemas.CloudWatchLogsTraceConfig_logGroupArns:
+			return deserializeLogGroupArnList(d, schemas.CloudWatchLogsTraceConfig_logGroupArns, &v.LogGroupArns)
+		case schemas.CloudWatchLogsTraceConfig_rule:
+			v.Rule = &CloudWatchLogsRule{}
+			return v.Rule.Deserialize(d)
+		case schemas.CloudWatchLogsTraceConfig_serviceNames:
+			return deserializeServiceNameList(d, schemas.CloudWatchLogsTraceConfig_serviceNames, &v.ServiceNames)
+		case schemas.CloudWatchLogsTraceConfig_startTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.CloudWatchLogsTraceConfig_startTime, v.StartTime)
+		}
+		return nil
+	})
+}
+
+// CloudWatch Logs destination for batch evaluation results.
 type CloudWatchOutputConfig struct {
 
 	// The name of the CloudWatch log group where evaluation results will be written.
-	//
-	// This member is required.
+	// This value doesn't apply when resultDestination is SOURCE_LOG_GROUP , because
+	// results are written back to the trace source log group. The name can't be under
+	// the service-reserved /aws/bedrock-agentcore/evaluations/ namespace, apart from
+	// the service-managed default group.
 	LogGroupName *string
 
 	// The name of the CloudWatch log stream where evaluation results will be written.
-	//
-	// This member is required.
 	LogStreamName *string
 
+	// The CloudWatch metrics namespace where evaluation result metrics are published.
+	// If you omit this value, the service publishes metrics to
+	// Bedrock-AgentCore/Evaluations . This value can't begin with AWS/ .
+	MetricsNamespace *string
+
+	// The destination where evaluation results are written. Valid values:
+	//
+	//   - DEDICATED_LOG_GROUP (default) – Writes results to a dedicated result log
+	//   group.
+	//
+	//   - SOURCE_LOG_GROUP – Writes results back to the log group that the agent
+	//   traces were read from. If you use this value, don't specify logGroupName .
+	ResultDestination ResultDestination
+
 	noSmithyDocumentSerde
+}
+
+func (v *CloudWatchOutputConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CloudWatchOutputConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CloudWatchOutputConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LogGroupName != nil {
+		s.WriteString(schemas.CloudWatchOutputConfig_logGroupName, *v.LogGroupName)
+	}
+	if v.LogStreamName != nil {
+		s.WriteString(schemas.CloudWatchOutputConfig_logStreamName, *v.LogStreamName)
+	}
+	if v.MetricsNamespace != nil {
+		s.WriteString(schemas.CloudWatchOutputConfig_metricsNamespace, *v.MetricsNamespace)
+	}
+	if v.ResultDestination != "" {
+		s.WriteString(schemas.CloudWatchOutputConfig_resultDestination, string(v.ResultDestination))
+	}
+}
+func (v *CloudWatchOutputConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CloudWatchOutputConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CloudWatchOutputConfig_logGroupName:
+			v.LogGroupName = new(string)
+			return d.ReadString(schemas.CloudWatchOutputConfig_logGroupName, v.LogGroupName)
+		case schemas.CloudWatchOutputConfig_logStreamName:
+			v.LogStreamName = new(string)
+			return d.ReadString(schemas.CloudWatchOutputConfig_logStreamName, v.LogStreamName)
+		case schemas.CloudWatchOutputConfig_metricsNamespace:
+			v.MetricsNamespace = new(string)
+			return d.ReadString(schemas.CloudWatchOutputConfig_metricsNamespace, v.MetricsNamespace)
+		case schemas.CloudWatchOutputConfig_resultDestination:
+			var ev string
+			if err := d.ReadString(schemas.CloudWatchOutputConfig_resultDestination, &ev); err != nil {
+				return err
+			}
+			v.ResultDestination = ResultDestination(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // The output produced by executing code in a code interpreter session in Amazon
@@ -785,6 +2718,41 @@ type CodeInterpreterResult struct {
 	StructuredContent *ToolResultStructuredContent
 
 	noSmithyDocumentSerde
+}
+
+func (v *CodeInterpreterResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CodeInterpreterResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CodeInterpreterResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Content != nil {
+		serializeContentBlockList(s, schemas.CodeInterpreterResult_content, v.Content)
+	}
+	if v.IsError != nil {
+		s.WriteBool(schemas.CodeInterpreterResult_isError, *v.IsError)
+	}
+	if v.StructuredContent != nil {
+		s.WriteStruct(schemas.CodeInterpreterResult_structuredContent)
+		v.StructuredContent.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CodeInterpreterResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CodeInterpreterResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CodeInterpreterResult_content:
+			return deserializeContentBlockList(d, schemas.CodeInterpreterResult_content, &v.Content)
+		case schemas.CodeInterpreterResult_isError:
+			v.IsError = new(bool)
+			return d.ReadBool(schemas.CodeInterpreterResult_isError, v.IsError)
+		case schemas.CodeInterpreterResult_structuredContent:
+			v.StructuredContent = &ToolResultStructuredContent{}
+			return v.StructuredContent.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // A condensed representation of a code interpreter session in Amazon Bedrock
@@ -828,6 +2796,62 @@ type CodeInterpreterSessionSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CodeInterpreterSessionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CodeInterpreterSessionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CodeInterpreterSessionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CodeInterpreterIdentifier != nil {
+		s.WriteString(schemas.CodeInterpreterSessionSummary_codeInterpreterIdentifier, *v.CodeInterpreterIdentifier)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.CodeInterpreterSessionSummary_createdAt, *v.CreatedAt)
+	}
+	if v.LastUpdatedAt != nil {
+		s.WriteTime(schemas.CodeInterpreterSessionSummary_lastUpdatedAt, *v.LastUpdatedAt)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CodeInterpreterSessionSummary_name, *v.Name)
+	}
+	if v.SessionId != nil {
+		s.WriteString(schemas.CodeInterpreterSessionSummary_sessionId, *v.SessionId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CodeInterpreterSessionSummary_status, string(v.Status))
+	}
+}
+func (v *CodeInterpreterSessionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CodeInterpreterSessionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CodeInterpreterSessionSummary_codeInterpreterIdentifier:
+			v.CodeInterpreterIdentifier = new(string)
+			return d.ReadString(schemas.CodeInterpreterSessionSummary_codeInterpreterIdentifier, v.CodeInterpreterIdentifier)
+		case schemas.CodeInterpreterSessionSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.CodeInterpreterSessionSummary_createdAt, v.CreatedAt)
+		case schemas.CodeInterpreterSessionSummary_lastUpdatedAt:
+			v.LastUpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.CodeInterpreterSessionSummary_lastUpdatedAt, v.LastUpdatedAt)
+		case schemas.CodeInterpreterSessionSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CodeInterpreterSessionSummary_name, v.Name)
+		case schemas.CodeInterpreterSessionSummary_sessionId:
+			v.SessionId = new(string)
+			return d.ReadString(schemas.CodeInterpreterSessionSummary_sessionId, v.SessionId)
+		case schemas.CodeInterpreterSessionSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.CodeInterpreterSessionSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = CodeInterpreterSessionStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Contains output from a code interpreter stream.
 //
 // The following types satisfy this interface:
@@ -849,8 +2873,16 @@ type CodeInterpreterStreamOutputMemberResult struct {
 }
 
 func (*CodeInterpreterStreamOutputMemberResult) isCodeInterpreterStreamOutput() {}
+func (v *CodeInterpreterStreamOutputMemberResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CodeInterpreterStreamOutput_result)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *CodeInterpreterStreamOutputMemberResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
-// Coinbase CDP token request parameters
+// Coinbase CDP token request parameters.
 type CoinbaseCdpTokenRequestInput struct {
 
 	// The HTTP method for the payment API request.
@@ -863,30 +2895,107 @@ type CoinbaseCdpTokenRequestInput struct {
 	// This member is required.
 	RequestPath *string
 
-	// Set to true for wallet write operations (requires walletSecret configured)
+	// Set to true for wallet write operations (requires walletSecret configured).
 	IncludeWalletAuthToken bool
 
-	// Request body JSON - used to generate wallet auth JWT
+	// Request body JSON — used to generate wallet auth JWT.
 	RequestBody *string
 
-	// Optional - defaults to "api.cdp.coinbase.com"
+	// The host for the payment API request. Defaults to "api.cdp.coinbase.com".
 	RequestHost *string
 
 	noSmithyDocumentSerde
 }
 
-// Coinbase CDP token response
+func (v *CoinbaseCdpTokenRequestInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoinbaseCdpTokenRequestInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoinbaseCdpTokenRequestInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IncludeWalletAuthToken != false {
+		s.WriteBool(schemas.CoinbaseCdpTokenRequestInput_includeWalletAuthToken, v.IncludeWalletAuthToken)
+	}
+	if v.RequestBody != nil {
+		s.WriteString(schemas.CoinbaseCdpTokenRequestInput_requestBody, *v.RequestBody)
+	}
+	if v.RequestHost != nil {
+		s.WriteString(schemas.CoinbaseCdpTokenRequestInput_requestHost, *v.RequestHost)
+	}
+	if v.RequestMethod != "" {
+		s.WriteString(schemas.CoinbaseCdpTokenRequestInput_requestMethod, string(v.RequestMethod))
+	}
+	if v.RequestPath != nil {
+		s.WriteString(schemas.CoinbaseCdpTokenRequestInput_requestPath, *v.RequestPath)
+	}
+}
+func (v *CoinbaseCdpTokenRequestInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoinbaseCdpTokenRequestInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoinbaseCdpTokenRequestInput_includeWalletAuthToken:
+			return d.ReadBool(schemas.CoinbaseCdpTokenRequestInput_includeWalletAuthToken, &v.IncludeWalletAuthToken)
+		case schemas.CoinbaseCdpTokenRequestInput_requestBody:
+			v.RequestBody = new(string)
+			return d.ReadString(schemas.CoinbaseCdpTokenRequestInput_requestBody, v.RequestBody)
+		case schemas.CoinbaseCdpTokenRequestInput_requestHost:
+			v.RequestHost = new(string)
+			return d.ReadString(schemas.CoinbaseCdpTokenRequestInput_requestHost, v.RequestHost)
+		case schemas.CoinbaseCdpTokenRequestInput_requestMethod:
+			var ev string
+			if err := d.ReadString(schemas.CoinbaseCdpTokenRequestInput_requestMethod, &ev); err != nil {
+				return err
+			}
+			v.RequestMethod = PaymentHttpMethodType(ev)
+			return nil
+		case schemas.CoinbaseCdpTokenRequestInput_requestPath:
+			v.RequestPath = new(string)
+			return d.ReadString(schemas.CoinbaseCdpTokenRequestInput_requestPath, v.RequestPath)
+		}
+		return nil
+	})
+}
+
+// Coinbase CDP token response.
 type CoinbaseCdpTokenResponseOutput struct {
 
-	// Bearer Token for Authorization header
+	// Bearer Token for Authorization header.
 	//
 	// This member is required.
 	BearerToken *string
 
-	// Wallet Auth Token for X-Wallet-Auth header
+	// Wallet Auth Token for X-Wallet-Auth header.
 	WalletAuthToken *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CoinbaseCdpTokenResponseOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoinbaseCdpTokenResponseOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoinbaseCdpTokenResponseOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BearerToken != nil {
+		s.WriteString(schemas.CoinbaseCdpTokenResponseOutput_bearerToken, *v.BearerToken)
+	}
+	if v.WalletAuthToken != nil {
+		s.WriteString(schemas.CoinbaseCdpTokenResponseOutput_walletAuthToken, *v.WalletAuthToken)
+	}
+}
+func (v *CoinbaseCdpTokenResponseOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoinbaseCdpTokenResponseOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoinbaseCdpTokenResponseOutput_bearerToken:
+			v.BearerToken = new(string)
+			return d.ReadString(schemas.CoinbaseCdpTokenResponseOutput_bearerToken, v.BearerToken)
+		case schemas.CoinbaseCdpTokenResponseOutput_walletAuthToken:
+			v.WalletAuthToken = new(string)
+			return d.ReadString(schemas.CoinbaseCdpTokenResponseOutput_walletAuthToken, v.WalletAuthToken)
+		}
+		return nil
+	})
 }
 
 // A confidence interval for a statistical measurement.
@@ -899,6 +3008,34 @@ type ConfidenceInterval struct {
 	Upper *float64
 
 	noSmithyDocumentSerde
+}
+
+func (v *ConfidenceInterval) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConfidenceInterval)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConfidenceInterval) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Lower != nil {
+		s.WriteFloat64(schemas.ConfidenceInterval_lower, *v.Lower)
+	}
+	if v.Upper != nil {
+		s.WriteFloat64(schemas.ConfidenceInterval_upper, *v.Upper)
+	}
+}
+func (v *ConfidenceInterval) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConfidenceInterval, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConfidenceInterval_lower:
+			v.Lower = new(float64)
+			return d.ReadFloat64(schemas.ConfidenceInterval_lower, v.Lower)
+		case schemas.ConfidenceInterval_upper:
+			v.Upper = new(float64)
+			return d.ReadFloat64(schemas.ConfidenceInterval_upper, v.Upper)
+		}
+		return nil
+	})
 }
 
 // A reference to a specific version of a configuration bundle.
@@ -915,6 +3052,34 @@ type ConfigurationBundleRef struct {
 	BundleVersion *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ConfigurationBundleRef) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConfigurationBundleRef)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConfigurationBundleRef) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BundleArn != nil {
+		s.WriteString(schemas.ConfigurationBundleRef_bundleArn, *v.BundleArn)
+	}
+	if v.BundleVersion != nil {
+		s.WriteString(schemas.ConfigurationBundleRef_bundleVersion, *v.BundleVersion)
+	}
+}
+func (v *ConfigurationBundleRef) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConfigurationBundleRef, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConfigurationBundleRef_bundleArn:
+			v.BundleArn = new(string)
+			return d.ReadString(schemas.ConfigurationBundleRef_bundleArn, v.BundleArn)
+		case schemas.ConfigurationBundleRef_bundleVersion:
+			v.BundleVersion = new(string)
+			return d.ReadString(schemas.ConfigurationBundleRef_bundleVersion, v.BundleVersion)
+		}
+		return nil
+	})
 }
 
 // Maps a tool name to its JSON path within a configuration bundle.
@@ -934,6 +3099,34 @@ type ConfigurationBundleToolEntry struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ConfigurationBundleToolEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConfigurationBundleToolEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConfigurationBundleToolEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ToolDescriptionJsonPath != nil {
+		s.WriteString(schemas.ConfigurationBundleToolEntry_toolDescriptionJsonPath, *v.ToolDescriptionJsonPath)
+	}
+	if v.ToolName != nil {
+		s.WriteString(schemas.ConfigurationBundleToolEntry_toolName, *v.ToolName)
+	}
+}
+func (v *ConfigurationBundleToolEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConfigurationBundleToolEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConfigurationBundleToolEntry_toolDescriptionJsonPath:
+			v.ToolDescriptionJsonPath = new(string)
+			return d.ReadString(schemas.ConfigurationBundleToolEntry_toolDescriptionJsonPath, v.ToolDescriptionJsonPath)
+		case schemas.ConfigurationBundleToolEntry_toolName:
+			v.ToolName = new(string)
+			return d.ReadString(schemas.ConfigurationBundleToolEntry_toolName, v.ToolName)
+		}
+		return nil
+	})
+}
+
 // Contains the content of a memory item.
 //
 // The following types satisfy this interface:
@@ -951,6 +3144,12 @@ type ContentMemberText struct {
 }
 
 func (*ContentMemberText) isContent() {}
+func (v *ContentMemberText) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.Content_text, v.Value)
+}
+func (v *ContentMemberText) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.Content_text, &v.Value)
+}
 
 // A block of content in a response.
 type ContentBlock struct {
@@ -987,6 +3186,81 @@ type ContentBlock struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ContentBlock) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContentBlock)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContentBlock) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Data != nil {
+		s.WriteBlob(schemas.ContentBlock_data, v.Data)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ContentBlock_description, *v.Description)
+	}
+	if v.MimeType != nil {
+		s.WriteString(schemas.ContentBlock_mimeType, *v.MimeType)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ContentBlock_name, *v.Name)
+	}
+	if v.Resource != nil {
+		s.WriteStruct(schemas.ContentBlock_resource)
+		v.Resource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Size != nil {
+		s.WriteInt64(schemas.ContentBlock_size, *v.Size)
+	}
+	if v.Text != nil {
+		s.WriteString(schemas.ContentBlock_text, *v.Text)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.ContentBlock_type, string(v.Type))
+	}
+	if v.Uri != nil {
+		s.WriteString(schemas.ContentBlock_uri, *v.Uri)
+	}
+}
+func (v *ContentBlock) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContentBlock, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContentBlock_data:
+			return d.ReadBlob(schemas.ContentBlock_data, &v.Data)
+		case schemas.ContentBlock_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ContentBlock_description, v.Description)
+		case schemas.ContentBlock_mimeType:
+			v.MimeType = new(string)
+			return d.ReadString(schemas.ContentBlock_mimeType, v.MimeType)
+		case schemas.ContentBlock_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ContentBlock_name, v.Name)
+		case schemas.ContentBlock_resource:
+			v.Resource = &ResourceContent{}
+			return v.Resource.Deserialize(d)
+		case schemas.ContentBlock_size:
+			v.Size = new(int64)
+			return d.ReadInt64(schemas.ContentBlock_size, v.Size)
+		case schemas.ContentBlock_text:
+			v.Text = new(string)
+			return d.ReadString(schemas.ContentBlock_text, v.Text)
+		case schemas.ContentBlock_type:
+			var ev string
+			if err := d.ReadString(schemas.ContentBlock_type, &ev); err != nil {
+				return err
+			}
+			v.Type = ContentBlockType(ev)
+			return nil
+		case schemas.ContentBlock_uri:
+			v.Uri = new(string)
+			return d.ReadString(schemas.ContentBlock_uri, v.Uri)
+		}
+		return nil
+	})
+}
+
 // An event that contains incremental output from a command execution. This event
 // streams standard output and standard error content as it becomes available
 // during command execution.
@@ -1003,10 +3277,80 @@ type ContentDeltaEvent struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ContentDeltaEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContentDeltaEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContentDeltaEvent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Stderr != nil {
+		s.WriteString(schemas.ContentDeltaEvent_stderr, *v.Stderr)
+	}
+	if v.Stdout != nil {
+		s.WriteString(schemas.ContentDeltaEvent_stdout, *v.Stdout)
+	}
+}
+func (v *ContentDeltaEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContentDeltaEvent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContentDeltaEvent_stderr:
+			v.Stderr = new(string)
+			return d.ReadString(schemas.ContentDeltaEvent_stderr, v.Stderr)
+		case schemas.ContentDeltaEvent_stdout:
+			v.Stdout = new(string)
+			return d.ReadString(schemas.ContentDeltaEvent_stdout, v.Stdout)
+		}
+		return nil
+	})
+}
+
+// The source of the content to ingest. Only inline content is supported.
+//
+// The following types satisfy this interface:
+//
+//	ContentSourceMemberInline
+type ContentSource interface {
+	isContentSource()
+}
+
+// The content included directly in the request.
+type ContentSourceMemberInline struct {
+	Value InlineMemoryContent
+
+	noSmithyDocumentSerde
+}
+
+func (*ContentSourceMemberInline) isContentSource() {}
+func (v *ContentSourceMemberInline) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContentSource_inline)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ContentSourceMemberInline) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // An event that signals the start of content streaming from a command execution.
 // This event is sent when the command begins producing output.
 type ContentStartEvent struct {
 	noSmithyDocumentSerde
+}
+
+func (v *ContentStartEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContentStartEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContentStartEvent) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *ContentStartEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContentStartEvent, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
 }
 
 // An event that signals the completion of a command execution. This event
@@ -1028,6 +3372,38 @@ type ContentStopEvent struct {
 	Status CommandExecutionStatus
 
 	noSmithyDocumentSerde
+}
+
+func (v *ContentStopEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContentStopEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContentStopEvent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExitCode != nil {
+		s.WriteInt32(schemas.ContentStopEvent_exitCode, *v.ExitCode)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ContentStopEvent_status, string(v.Status))
+	}
+}
+func (v *ContentStopEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContentStopEvent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContentStopEvent_exitCode:
+			v.ExitCode = new(int32)
+			return d.ReadInt32(schemas.ContentStopEvent_exitCode, v.ExitCode)
+		case schemas.ContentStopEvent_status:
+			var ev string
+			if err := d.ReadString(schemas.ContentStopEvent_status, &ev); err != nil {
+				return err
+			}
+			v.Status = CommandExecutionStatus(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 //	The contextual information associated with an evaluation, including span
@@ -1053,6 +3429,14 @@ type ContextMemberSpanContext struct {
 }
 
 func (*ContextMemberSpanContext) isContext() {}
+func (v *ContextMemberSpanContext) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Context_spanContext)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ContextMemberSpanContext) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Statistics for the control variant in an A/B test.
 type ControlStats struct {
@@ -1075,6 +3459,40 @@ type ControlStats struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ControlStats) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ControlStats)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ControlStats) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Mean != nil {
+		s.WriteFloat64(schemas.ControlStats_mean, *v.Mean)
+	}
+	if v.SampleSize != nil {
+		s.WriteInt32(schemas.ControlStats_sampleSize, *v.SampleSize)
+	}
+	if v.VariantName != nil {
+		s.WriteString(schemas.ControlStats_variantName, *v.VariantName)
+	}
+}
+func (v *ControlStats) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ControlStats, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ControlStats_mean:
+			v.Mean = new(float64)
+			return d.ReadFloat64(schemas.ControlStats_mean, v.Mean)
+		case schemas.ControlStats_sampleSize:
+			v.SampleSize = new(int32)
+			return d.ReadInt32(schemas.ControlStats_sampleSize, v.SampleSize)
+		case schemas.ControlStats_variantName:
+			v.VariantName = new(string)
+			return d.ReadString(schemas.ControlStats_variantName, v.VariantName)
+		}
+		return nil
+	})
+}
+
 // Contains conversational content for an event payload.
 type Conversational struct {
 
@@ -1092,15 +3510,115 @@ type Conversational struct {
 	noSmithyDocumentSerde
 }
 
-// X402 payment requirement input
+func (v *Conversational) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Conversational)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Conversational) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Content != nil {
+		serializeContent(s, schemas.Conversational_content, v.Content)
+	}
+	if v.Role != "" {
+		s.WriteString(schemas.Conversational_role, string(v.Role))
+	}
+}
+func (v *Conversational) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Conversational, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Conversational_content:
+			return deserializeContent(d, schemas.Conversational_content, &v.Content)
+		case schemas.Conversational_role:
+			var ev string
+			if err := d.ReadString(schemas.Conversational_role, &ev); err != nil {
+				return err
+			}
+			v.Role = Role(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The input for a crypto X402 payment.
 type CryptoX402PaymentInput struct {
 
-	// This can hold any JSON-like object
+	// The X402 payment payload.
 	//
 	// This member is required.
 	Payload document.Interface
 
-	// The X402 protocol version (e.g., "v1", "v2")
+	// The version of the X402 protocol.
+	//
+	// This member is required.
+	Version *string
+
+	// The maximum on-chain Permit2 allowance to grant before signing the payment
+	// authorization, in the asset's smallest denomination. This field is valid only
+	// for the upto (metered) scheme; supplying it for the exact scheme returns a
+	// validation error.
+	//
+	// When set, the service approves an ERC-20 allowance for this amount before
+	// processing the payment. The approval sets, rather than adds to, the wallet's
+	// allowance. Set this field only when the wallet needs approving, for example on
+	// its first upto payment, to avoid a redundant on-chain transaction. Omit the
+	// field to skip allowance handling. This is the default, and the only behavior for
+	// the exact scheme.
+	Permit2AllowanceLimit *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CryptoX402PaymentInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CryptoX402PaymentInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CryptoX402PaymentInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Payload != nil {
+		s.WriteDocument(schemas.CryptoX402PaymentInput_payload, &smithydocument.Opaque{Value: v.Payload})
+	}
+	if v.Permit2AllowanceLimit != nil {
+		s.WriteString(schemas.CryptoX402PaymentInput_permit2AllowanceLimit, *v.Permit2AllowanceLimit)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.CryptoX402PaymentInput_version, *v.Version)
+	}
+}
+func (v *CryptoX402PaymentInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CryptoX402PaymentInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CryptoX402PaymentInput_payload:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.CryptoX402PaymentInput_payload, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.Payload = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		case schemas.CryptoX402PaymentInput_permit2AllowanceLimit:
+			v.Permit2AllowanceLimit = new(string)
+			return d.ReadString(schemas.CryptoX402PaymentInput_permit2AllowanceLimit, v.Permit2AllowanceLimit)
+		case schemas.CryptoX402PaymentInput_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.CryptoX402PaymentInput_version, v.Version)
+		}
+		return nil
+	})
+}
+
+// The output from a crypto X402 payment.
+type CryptoX402PaymentOutput struct {
+
+	// The X402 payment response payload.
+	//
+	// This member is required.
+	Payload document.Interface
+
+	// The version of the X402 protocol.
 	//
 	// This member is required.
 	Version *string
@@ -1108,20 +3626,84 @@ type CryptoX402PaymentInput struct {
 	noSmithyDocumentSerde
 }
 
-// X402 payment requirement output
-type CryptoX402PaymentOutput struct {
+func (v *CryptoX402PaymentOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CryptoX402PaymentOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
 
-	// This can hold any JSON-like object
+func (v *CryptoX402PaymentOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Payload != nil {
+		s.WriteDocument(schemas.CryptoX402PaymentOutput_payload, &smithydocument.Opaque{Value: v.Payload})
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.CryptoX402PaymentOutput_version, *v.Version)
+	}
+}
+func (v *CryptoX402PaymentOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CryptoX402PaymentOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CryptoX402PaymentOutput_payload:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.CryptoX402PaymentOutput_payload, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.Payload = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		case schemas.CryptoX402PaymentOutput_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.CryptoX402PaymentOutput_version, v.Version)
+		}
+		return nil
+	})
+}
+
+// A custom data identifier, defined by a regular expression.
+type CustomDataIdentifier struct {
+
+	// The name of the custom data identifier. It can't be the same as the name of a
+	// managed data identifier.
 	//
 	// This member is required.
-	Payload document.Interface
+	Name *string
 
-	// The X402 protocol version (e.g., "1", "2")
+	// The regular expression that matches the data to mask. Lookahead and lookbehind
+	// aren't supported.
 	//
 	// This member is required.
-	Version *string
+	Regex *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CustomDataIdentifier) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CustomDataIdentifier)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CustomDataIdentifier) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.CustomDataIdentifier_name, *v.Name)
+	}
+	if v.Regex != nil {
+		s.WriteString(schemas.CustomDataIdentifier_regex, *v.Regex)
+	}
+}
+func (v *CustomDataIdentifier) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CustomDataIdentifier, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CustomDataIdentifier_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CustomDataIdentifier_name, v.Name)
+		case schemas.CustomDataIdentifier_regex:
+			v.Regex = new(string)
+			return d.ReadString(schemas.CustomDataIdentifier_regex, v.Regex)
+		}
+		return nil
+	})
 }
 
 // A custom descriptor configuration for a registry record.
@@ -1133,16 +3715,339 @@ type CustomDescriptor struct {
 	noSmithyDocumentSerde
 }
 
-// Where to pull session spans from
+func (v *CustomDescriptor) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CustomDescriptor)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CustomDescriptor) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InlineContent != nil {
+		s.WriteString(schemas.CustomDescriptor_inlineContent, *v.InlineContent)
+	}
+}
+func (v *CustomDescriptor) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CustomDescriptor, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CustomDescriptor_inlineContent:
+			v.InlineContent = new(string)
+			return d.ReadString(schemas.CustomDescriptor_inlineContent, v.InlineContent)
+		}
+		return nil
+	})
+}
+
+// Identifies the dataset and the version of it that a batch evaluation ran.
+type DatasetDetails struct {
+
+	// The unique identifier of the dataset.
+	//
+	// This member is required.
+	DatasetId *string
+
+	// The version of the dataset that the batch evaluation ran. If the request didn't
+	// specify a version, this is the latest published version when the batch
+	// evaluation started.
+	//
+	// This member is required.
+	DatasetVersion *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DatasetDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DatasetDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DatasetDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DatasetId != nil {
+		s.WriteString(schemas.DatasetDetails_datasetId, *v.DatasetId)
+	}
+	if v.DatasetVersion != nil {
+		s.WriteString(schemas.DatasetDetails_datasetVersion, *v.DatasetVersion)
+	}
+}
+func (v *DatasetDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DatasetDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DatasetDetails_datasetId:
+			v.DatasetId = new(string)
+			return d.ReadString(schemas.DatasetDetails_datasetId, v.DatasetId)
+		case schemas.DatasetDetails_datasetVersion:
+			v.DatasetVersion = new(string)
+			return d.ReadString(schemas.DatasetDetails_datasetVersion, v.DatasetVersion)
+		}
+		return nil
+	})
+}
+
+// The configuration for running the scenarios in a dataset against an agent as
+// part of a batch evaluation.
+type DatasetExecutionConfig struct {
+
+	// Specifies the agent runtime endpoint and the request template that the batch
+	// evaluation uses to invoke the agent for each scenario in the dataset.
+	//
+	// This member is required.
+	AgentInvocation AgentInvocationConfig
+
+	// The dataset whose scenarios are sent to the agent. The dataset must use the
+	// predefined evaluation schema, and the version that runs must contain between 1
+	// and 1,000 scenarios.
+	//
+	// This member is required.
+	Dataset *DatasetSource
+
+	noSmithyDocumentSerde
+}
+
+func (v *DatasetExecutionConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DatasetExecutionConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DatasetExecutionConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentInvocation != nil {
+		serializeAgentInvocationConfig(s, schemas.DatasetExecutionConfig_agentInvocation, v.AgentInvocation)
+	}
+	if v.Dataset != nil {
+		s.WriteStruct(schemas.DatasetExecutionConfig_dataset)
+		v.Dataset.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DatasetExecutionConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DatasetExecutionConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DatasetExecutionConfig_agentInvocation:
+			return deserializeAgentInvocationConfig(d, schemas.DatasetExecutionConfig_agentInvocation, &v.AgentInvocation)
+		case schemas.DatasetExecutionConfig_dataset:
+			v.Dataset = &DatasetSource{}
+			return v.Dataset.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The details of the dataset and agent that a batch evaluation ran.
+type DatasetExecutionDetails struct {
+
+	// The agent that the batch evaluation invoked.
+	//
+	// This member is required.
+	AgentInvocation AgentInvocationDetails
+
+	// The dataset and the version of it that the batch evaluation ran.
+	//
+	// This member is required.
+	Dataset *DatasetDetails
+
+	noSmithyDocumentSerde
+}
+
+func (v *DatasetExecutionDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DatasetExecutionDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DatasetExecutionDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentInvocation != nil {
+		serializeAgentInvocationDetails(s, schemas.DatasetExecutionDetails_agentInvocation, v.AgentInvocation)
+	}
+	if v.Dataset != nil {
+		s.WriteStruct(schemas.DatasetExecutionDetails_dataset)
+		v.Dataset.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DatasetExecutionDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DatasetExecutionDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DatasetExecutionDetails_agentInvocation:
+			return deserializeAgentInvocationDetails(d, schemas.DatasetExecutionDetails_agentInvocation, &v.AgentInvocation)
+		case schemas.DatasetExecutionDetails_dataset:
+			v.Dataset = &DatasetDetails{}
+			return v.Dataset.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A summary of a dataset generation. To get its counts and the request it was
+// started with, call GetDatasetGeneration .
+type DatasetGenerationSummary struct {
+
+	// The time at which the dataset generation started.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The unique identifier of the dataset.
+	//
+	// This member is required.
+	DatasetId *string
+
+	// The unique identifier of the dataset generation.
+	//
+	// This member is required.
+	GenerationId *string
+
+	// The name of the dataset generation.
+	//
+	// This member is required.
+	Name *string
+
+	// The type of scenario the generation produces.
+	//
+	// This member is required.
+	ScenarioType ScenarioType
+
+	// The status of the dataset generation.
+	//
+	// This member is required.
+	Status DatasetGenerationStatus
+
+	// The time at which the dataset generation finished. Present only when the
+	// generation has finished.
+	CompletedAt *time.Time
+
+	// The description of the dataset generation.
+	Description *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DatasetGenerationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DatasetGenerationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DatasetGenerationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CompletedAt != nil {
+		s.WriteTime(schemas.DatasetGenerationSummary_completedAt, *v.CompletedAt)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.DatasetGenerationSummary_createdAt, *v.CreatedAt)
+	}
+	if v.DatasetId != nil {
+		s.WriteString(schemas.DatasetGenerationSummary_datasetId, *v.DatasetId)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.DatasetGenerationSummary_description, *v.Description)
+	}
+	if v.GenerationId != nil {
+		s.WriteString(schemas.DatasetGenerationSummary_generationId, *v.GenerationId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.DatasetGenerationSummary_name, *v.Name)
+	}
+	if v.ScenarioType != "" {
+		s.WriteString(schemas.DatasetGenerationSummary_scenarioType, string(v.ScenarioType))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.DatasetGenerationSummary_status, string(v.Status))
+	}
+}
+func (v *DatasetGenerationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DatasetGenerationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DatasetGenerationSummary_completedAt:
+			v.CompletedAt = new(time.Time)
+			return d.ReadTime(schemas.DatasetGenerationSummary_completedAt, v.CompletedAt)
+		case schemas.DatasetGenerationSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.DatasetGenerationSummary_createdAt, v.CreatedAt)
+		case schemas.DatasetGenerationSummary_datasetId:
+			v.DatasetId = new(string)
+			return d.ReadString(schemas.DatasetGenerationSummary_datasetId, v.DatasetId)
+		case schemas.DatasetGenerationSummary_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.DatasetGenerationSummary_description, v.Description)
+		case schemas.DatasetGenerationSummary_generationId:
+			v.GenerationId = new(string)
+			return d.ReadString(schemas.DatasetGenerationSummary_generationId, v.GenerationId)
+		case schemas.DatasetGenerationSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.DatasetGenerationSummary_name, v.Name)
+		case schemas.DatasetGenerationSummary_scenarioType:
+			var ev string
+			if err := d.ReadString(schemas.DatasetGenerationSummary_scenarioType, &ev); err != nil {
+				return err
+			}
+			v.ScenarioType = ScenarioType(ev)
+			return nil
+		case schemas.DatasetGenerationSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.DatasetGenerationSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = DatasetGenerationStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Identifies the dataset and the version of it to run.
+type DatasetSource struct {
+
+	// The unique identifier of the dataset.
+	//
+	// This member is required.
+	DatasetId *string
+
+	// The number of a published version of the dataset. You can't run the DRAFT
+	// version. If you don't specify a version, the batch evaluation uses the latest
+	// published version.
+	DatasetVersion *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DatasetSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DatasetSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DatasetSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DatasetId != nil {
+		s.WriteString(schemas.DatasetSource_datasetId, *v.DatasetId)
+	}
+	if v.DatasetVersion != nil {
+		s.WriteString(schemas.DatasetSource_datasetVersion, *v.DatasetVersion)
+	}
+}
+func (v *DatasetSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DatasetSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DatasetSource_datasetId:
+			v.DatasetId = new(string)
+			return d.ReadString(schemas.DatasetSource_datasetId, v.DatasetId)
+		case schemas.DatasetSource_datasetVersion:
+			v.DatasetVersion = new(string)
+			return d.ReadString(schemas.DatasetSource_datasetVersion, v.DatasetVersion)
+		}
+		return nil
+	})
+}
+
+// Configuration for the data source used in evaluation.
 //
 // The following types satisfy this interface:
 //
 //	DataSourceConfigMemberCloudWatchLogs
+//	DataSourceConfigMemberOnlineEvaluationConfigSource
 type DataSourceConfig interface {
 	isDataSourceConfig()
 }
 
-// Pull session spans from CloudWatch
+// Configuration for pulling agent session traces from CloudWatch Logs.
 type DataSourceConfigMemberCloudWatchLogs struct {
 	Value CloudWatchLogsSource
 
@@ -1150,6 +4055,31 @@ type DataSourceConfigMemberCloudWatchLogs struct {
 }
 
 func (*DataSourceConfigMemberCloudWatchLogs) isDataSourceConfig() {}
+func (v *DataSourceConfigMemberCloudWatchLogs) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataSourceConfig_cloudWatchLogs)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *DataSourceConfigMemberCloudWatchLogs) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Reference an existing OnlineEvaluationConfig as session source
+type DataSourceConfigMemberOnlineEvaluationConfigSource struct {
+	Value OnlineEvaluationConfigSource
+
+	noSmithyDocumentSerde
+}
+
+func (*DataSourceConfigMemberOnlineEvaluationConfigSource) isDataSourceConfig() {}
+func (v *DataSourceConfigMemberOnlineEvaluationConfigSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataSourceConfig_onlineEvaluationConfigSource)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *DataSourceConfigMemberOnlineEvaluationConfigSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 //	Contains the descriptor configuration for a registry record. Only the field
 //
@@ -1175,31 +4105,294 @@ type Descriptors struct {
 	noSmithyDocumentSerde
 }
 
-// Embedded Crypto wallet instrument details
+func (v *Descriptors) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Descriptors)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Descriptors) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.A2a != nil {
+		s.WriteStruct(schemas.Descriptors_a2a)
+		v.A2a.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AgentSkills != nil {
+		s.WriteStruct(schemas.Descriptors_agentSkills)
+		v.AgentSkills.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Custom != nil {
+		s.WriteStruct(schemas.Descriptors_custom)
+		v.Custom.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Mcp != nil {
+		s.WriteStruct(schemas.Descriptors_mcp)
+		v.Mcp.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *Descriptors) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Descriptors, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Descriptors_a2a:
+			v.A2a = &A2aDescriptor{}
+			return v.A2a.Deserialize(d)
+		case schemas.Descriptors_agentSkills:
+			v.AgentSkills = &AgentSkillsDescriptor{}
+			return v.AgentSkills.Deserialize(d)
+		case schemas.Descriptors_custom:
+			v.Custom = &CustomDescriptor{}
+			return v.Custom.Deserialize(d)
+		case schemas.Descriptors_mcp:
+			v.Mcp = &McpDescriptor{}
+			return v.Mcp.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The domains to include in or exclude from the results. A root domain also
+// matches its subdomains. For example, example.com also matches docs.example.com .
+type DomainFilter struct {
+
+	// The domains to never return results from.
+	Exclude []string
+
+	// The domains to return results from. Results from other domains are not returned.
+	Include []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DomainFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DomainFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DomainFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Exclude != nil {
+		serializeDomainList(s, schemas.DomainFilter_exclude, v.Exclude)
+	}
+	if v.Include != nil {
+		serializeDomainList(s, schemas.DomainFilter_include, v.Include)
+	}
+}
+func (v *DomainFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DomainFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DomainFilter_exclude:
+			return deserializeDomainList(d, schemas.DomainFilter_exclude, &v.Exclude)
+		case schemas.DomainFilter_include:
+			return deserializeDomainList(d, schemas.DomainFilter_include, &v.Include)
+		}
+		return nil
+	})
+}
+
+// An elliptic curve public key in JSON Web Key (JWK) format, as described in RFC
+// 7518 section 6.2, used to bind a payment token to the agent.
+type DpopJwk struct {
+
+	// The elliptic curve of the key.
+	//
+	// This member is required.
+	Crv JwkEllipticCurve
+
+	// The key type. The only valid value is EC .
+	//
+	// This member is required.
+	Kty JwkKeyType
+
+	// The x-coordinate of the elliptic curve point, base64url-encoded.
+	//
+	// This member is required.
+	X *string
+
+	// The y-coordinate of the elliptic curve point, base64url-encoded.
+	//
+	// This member is required.
+	Y *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DpopJwk) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DpopJwk)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DpopJwk) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Crv != "" {
+		s.WriteString(schemas.DpopJwk_crv, string(v.Crv))
+	}
+	if v.Kty != "" {
+		s.WriteString(schemas.DpopJwk_kty, string(v.Kty))
+	}
+	if v.X != nil {
+		s.WriteString(schemas.DpopJwk_x, *v.X)
+	}
+	if v.Y != nil {
+		s.WriteString(schemas.DpopJwk_y, *v.Y)
+	}
+}
+func (v *DpopJwk) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DpopJwk, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DpopJwk_crv:
+			var ev string
+			if err := d.ReadString(schemas.DpopJwk_crv, &ev); err != nil {
+				return err
+			}
+			v.Crv = JwkEllipticCurve(ev)
+			return nil
+		case schemas.DpopJwk_kty:
+			var ev string
+			if err := d.ReadString(schemas.DpopJwk_kty, &ev); err != nil {
+				return err
+			}
+			v.Kty = JwkKeyType(ev)
+			return nil
+		case schemas.DpopJwk_x:
+			v.X = new(string)
+			return d.ReadString(schemas.DpopJwk_x, v.X)
+		case schemas.DpopJwk_y:
+			v.Y = new(string)
+			return d.ReadString(schemas.DpopJwk_y, v.Y)
+		}
+		return nil
+	})
+}
+
+// The configuration for mounting an Amazon Elastic File System (Amazon EFS)
+// access point that you own into a session.
+type EfsConfiguration struct {
+
+	// The Amazon Resource Name (ARN) of the Amazon Elastic File System (Amazon EFS)
+	// access point to mount.
+	//
+	// This member is required.
+	AccessPointArn *string
+
+	// The Amazon Resource Name (ARN) of the Amazon Elastic File System (Amazon EFS)
+	// file system that owns the access point.
+	//
+	// This member is required.
+	FileSystemArn *string
+
+	// The absolute path within the session at which the access point is mounted, for
+	// example /mnt/efs . Each mount path must be unique across all file system
+	// configurations in the session.
+	//
+	// This member is required.
+	MountPath *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *EfsConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EfsConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EfsConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessPointArn != nil {
+		s.WriteString(schemas.EfsConfiguration_accessPointArn, *v.AccessPointArn)
+	}
+	if v.FileSystemArn != nil {
+		s.WriteString(schemas.EfsConfiguration_fileSystemArn, *v.FileSystemArn)
+	}
+	if v.MountPath != nil {
+		s.WriteString(schemas.EfsConfiguration_mountPath, *v.MountPath)
+	}
+}
+func (v *EfsConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EfsConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EfsConfiguration_accessPointArn:
+			v.AccessPointArn = new(string)
+			return d.ReadString(schemas.EfsConfiguration_accessPointArn, v.AccessPointArn)
+		case schemas.EfsConfiguration_fileSystemArn:
+			v.FileSystemArn = new(string)
+			return d.ReadString(schemas.EfsConfiguration_fileSystemArn, v.FileSystemArn)
+		case schemas.EfsConfiguration_mountPath:
+			v.MountPath = new(string)
+			return d.ReadString(schemas.EfsConfiguration_mountPath, v.MountPath)
+		}
+		return nil
+	})
+}
+
+// Embedded crypto wallet instrument details.
 type EmbeddedCryptoWallet struct {
 
-	// List of linkedAccounts linked to this wallet. Each linkedAccount represents a
-	// way the end user can authenticate to this wallet. Can be empty when adding a new
-	// linkedAccount to an existing wallet.
+	// List of linked accounts linked to this wallet. Each represents a way the end
+	// user can authenticate to this wallet.
 	//
 	// This member is required.
 	LinkedAccounts []LinkedAccount
 
 	// The blockchain network for this embedded crypto wallet. Supported networks:
-	// ETHEREUM, SOLANA
+	// ETHEREUM, SOLANA.
 	//
 	// This member is required.
 	Network CryptoWalletNetwork
 
-	// URL for the end user to complete a provider-specific action (e.g., wallet
-	// linking, onboarding). Returned by the payment connector during instrument
-	// creation.
+	// URL for the end user to complete a provider-specific action such as wallet
+	// linking or onboarding.
 	RedirectUrl *string
 
 	// The wallet address on the specified blockchain network.
 	WalletAddress *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *EmbeddedCryptoWallet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EmbeddedCryptoWallet)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EmbeddedCryptoWallet) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LinkedAccounts != nil {
+		serializeLinkedAccountList(s, schemas.EmbeddedCryptoWallet_linkedAccounts, v.LinkedAccounts)
+	}
+	if v.Network != "" {
+		s.WriteString(schemas.EmbeddedCryptoWallet_network, string(v.Network))
+	}
+	if v.RedirectUrl != nil {
+		s.WriteString(schemas.EmbeddedCryptoWallet_redirectUrl, *v.RedirectUrl)
+	}
+	if v.WalletAddress != nil {
+		s.WriteString(schemas.EmbeddedCryptoWallet_walletAddress, *v.WalletAddress)
+	}
+}
+func (v *EmbeddedCryptoWallet) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EmbeddedCryptoWallet, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EmbeddedCryptoWallet_linkedAccounts:
+			return deserializeLinkedAccountList(d, schemas.EmbeddedCryptoWallet_linkedAccounts, &v.LinkedAccounts)
+		case schemas.EmbeddedCryptoWallet_network:
+			var ev string
+			if err := d.ReadString(schemas.EmbeddedCryptoWallet_network, &ev); err != nil {
+				return err
+			}
+			v.Network = CryptoWalletNetwork(ev)
+			return nil
+		case schemas.EmbeddedCryptoWallet_redirectUrl:
+			v.RedirectUrl = new(string)
+			return d.ReadString(schemas.EmbeddedCryptoWallet_redirectUrl, v.RedirectUrl)
+		case schemas.EmbeddedCryptoWallet_walletAddress:
+			v.WalletAddress = new(string)
+			return d.ReadString(schemas.EmbeddedCryptoWallet_walletAddress, v.WalletAddress)
+		}
+		return nil
+	})
 }
 
 //	A content block for ground truth data in evaluation reference inputs. Supports
@@ -1223,6 +4416,12 @@ type EvaluationContentMemberText struct {
 }
 
 func (*EvaluationContentMemberText) isEvaluationContent() {}
+func (v *EvaluationContentMemberText) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.EvaluationContent_text, v.Value)
+}
+func (v *EvaluationContentMemberText) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.EvaluationContent_text, &v.Value)
+}
 
 // The expected tool call trajectory for trajectory-based evaluation.
 type EvaluationExpectedTrajectory struct {
@@ -1231,6 +4430,27 @@ type EvaluationExpectedTrajectory struct {
 	ToolNames []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *EvaluationExpectedTrajectory) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvaluationExpectedTrajectory)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EvaluationExpectedTrajectory) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ToolNames != nil {
+		serializeEvaluationToolNames(s, schemas.EvaluationExpectedTrajectory_toolNames, v.ToolNames)
+	}
+}
+func (v *EvaluationExpectedTrajectory) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EvaluationExpectedTrajectory, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EvaluationExpectedTrajectory_toolNames:
+			return deserializeEvaluationToolNames(d, schemas.EvaluationExpectedTrajectory_toolNames, &v.ToolNames)
+		}
+		return nil
+	})
 }
 
 //	The input data structure containing agent session spans in OpenTelemetry
@@ -1256,6 +4476,12 @@ type EvaluationInputMemberSessionSpans struct {
 }
 
 func (*EvaluationInputMemberSessionSpans) isEvaluationInput() {}
+func (v *EvaluationInputMemberSessionSpans) Serialize(s smithy.ShapeSerializer) {
+	serializeSpans(s, schemas.EvaluationInput_sessionSpans, v.Value)
+}
+func (v *EvaluationInputMemberSessionSpans) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeSpans(d, schemas.EvaluationInput_sessionSpans, &v.Value)
+}
 
 // Aggregated results from a batch evaluation, including session completion counts
 // and evaluator score summaries.
@@ -1282,6 +4508,57 @@ type EvaluationJobResults struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EvaluationJobResults) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvaluationJobResults)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EvaluationJobResults) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EvaluatorSummaries != nil {
+		serializeEvaluatorSummaryList(s, schemas.EvaluationJobResults_evaluatorSummaries, v.EvaluatorSummaries)
+	}
+	if v.NumberOfSessionsCompleted != nil {
+		s.WriteInt32(schemas.EvaluationJobResults_numberOfSessionsCompleted, *v.NumberOfSessionsCompleted)
+	}
+	if v.NumberOfSessionsFailed != nil {
+		s.WriteInt32(schemas.EvaluationJobResults_numberOfSessionsFailed, *v.NumberOfSessionsFailed)
+	}
+	if v.NumberOfSessionsIgnored != nil {
+		s.WriteInt32(schemas.EvaluationJobResults_numberOfSessionsIgnored, *v.NumberOfSessionsIgnored)
+	}
+	if v.NumberOfSessionsInProgress != nil {
+		s.WriteInt32(schemas.EvaluationJobResults_numberOfSessionsInProgress, *v.NumberOfSessionsInProgress)
+	}
+	if v.TotalNumberOfSessions != nil {
+		s.WriteInt32(schemas.EvaluationJobResults_totalNumberOfSessions, *v.TotalNumberOfSessions)
+	}
+}
+func (v *EvaluationJobResults) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EvaluationJobResults, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EvaluationJobResults_evaluatorSummaries:
+			return deserializeEvaluatorSummaryList(d, schemas.EvaluationJobResults_evaluatorSummaries, &v.EvaluatorSummaries)
+		case schemas.EvaluationJobResults_numberOfSessionsCompleted:
+			v.NumberOfSessionsCompleted = new(int32)
+			return d.ReadInt32(schemas.EvaluationJobResults_numberOfSessionsCompleted, v.NumberOfSessionsCompleted)
+		case schemas.EvaluationJobResults_numberOfSessionsFailed:
+			v.NumberOfSessionsFailed = new(int32)
+			return d.ReadInt32(schemas.EvaluationJobResults_numberOfSessionsFailed, v.NumberOfSessionsFailed)
+		case schemas.EvaluationJobResults_numberOfSessionsIgnored:
+			v.NumberOfSessionsIgnored = new(int32)
+			return d.ReadInt32(schemas.EvaluationJobResults_numberOfSessionsIgnored, v.NumberOfSessionsIgnored)
+		case schemas.EvaluationJobResults_numberOfSessionsInProgress:
+			v.NumberOfSessionsInProgress = new(int32)
+			return d.ReadInt32(schemas.EvaluationJobResults_numberOfSessionsInProgress, v.NumberOfSessionsInProgress)
+		case schemas.EvaluationJobResults_totalNumberOfSessions:
+			v.TotalNumberOfSessions = new(int32)
+			return d.ReadInt32(schemas.EvaluationJobResults_totalNumberOfSessions, v.TotalNumberOfSessions)
+		}
+		return nil
+	})
+}
+
 // Metadata for the evaluation, including session-specific ground truth data.
 //
 // The following types satisfy this interface:
@@ -1300,15 +4577,20 @@ type EvaluationMetadataMemberSessionMetadata struct {
 }
 
 func (*EvaluationMetadataMemberSessionMetadata) isEvaluationMetadata() {}
+func (v *EvaluationMetadataMemberSessionMetadata) Serialize(s smithy.ShapeSerializer) {
+	serializeSessionMetadataList(s, schemas.EvaluationMetadata_sessionMetadata, v.Value)
+}
+func (v *EvaluationMetadataMemberSessionMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeSessionMetadataList(d, schemas.EvaluationMetadata_sessionMetadata, &v.Value)
+}
 
 //	A reference input containing ground truth data for evaluation, scoped to a
 //
 // specific context level (session or trace) through its span context.
 type EvaluationReferenceInput struct {
 
-	//  The contextual information associated with an evaluation, including span
-	// context details that identify the specific traces and sessions being evaluated
-	// within the agent's execution flow.
+	//  The span context that identifies which session or trace this reference input
+	// applies to, used for correlating ground truth with agent output.
 	//
 	// This member is required.
 	Context Context
@@ -1330,6 +4612,45 @@ type EvaluationReferenceInput struct {
 	ExpectedTrajectory *EvaluationExpectedTrajectory
 
 	noSmithyDocumentSerde
+}
+
+func (v *EvaluationReferenceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvaluationReferenceInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EvaluationReferenceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Assertions != nil {
+		serializeEvaluationContentList(s, schemas.EvaluationReferenceInput_assertions, v.Assertions)
+	}
+	if v.Context != nil {
+		serializeContext(s, schemas.EvaluationReferenceInput_context, v.Context)
+	}
+	if v.ExpectedResponse != nil {
+		serializeEvaluationContent(s, schemas.EvaluationReferenceInput_expectedResponse, v.ExpectedResponse)
+	}
+	if v.ExpectedTrajectory != nil {
+		s.WriteStruct(schemas.EvaluationReferenceInput_expectedTrajectory)
+		v.ExpectedTrajectory.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *EvaluationReferenceInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EvaluationReferenceInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EvaluationReferenceInput_assertions:
+			return deserializeEvaluationContentList(d, schemas.EvaluationReferenceInput_assertions, &v.Assertions)
+		case schemas.EvaluationReferenceInput_context:
+			return deserializeContext(d, schemas.EvaluationReferenceInput_context, &v.Context)
+		case schemas.EvaluationReferenceInput_expectedResponse:
+			return deserializeEvaluationContent(d, schemas.EvaluationReferenceInput_expectedResponse, &v.ExpectedResponse)
+		case schemas.EvaluationReferenceInput_expectedTrajectory:
+			v.ExpectedTrajectory = &EvaluationExpectedTrajectory{}
+			return v.ExpectedTrajectory.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 //	The comprehensive result of an evaluation containing the score, explanation,
@@ -1376,6 +4697,12 @@ type EvaluationResultContent struct {
 	// resolve issues with evaluator configuration or input data.
 	ErrorMessage *string
 
+	//  The name of the dimension that this result scores. This field is set only on
+	// results produced by an evaluator that uses a multi-dimensional rating scale,
+	// where each dimension is scored independently. For evaluators with a single
+	// rating scale, this field is absent.
+	EvaluationDimensionName *string
+
 	//  The detailed explanation provided by the evaluator describing the reasoning
 	// behind the assigned score. This qualitative feedback helps understand why
 	// specific ratings were given and provides actionable insights for improvement.
@@ -1406,6 +4733,94 @@ type EvaluationResultContent struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EvaluationResultContent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvaluationResultContent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EvaluationResultContent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Context != nil {
+		serializeContext(s, schemas.EvaluationResultContent_context, v.Context)
+	}
+	if v.ErrorCode != nil {
+		s.WriteString(schemas.EvaluationResultContent_errorCode, *v.ErrorCode)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.EvaluationResultContent_errorMessage, *v.ErrorMessage)
+	}
+	if v.EvaluationDimensionName != nil {
+		s.WriteString(schemas.EvaluationResultContent_evaluationDimensionName, *v.EvaluationDimensionName)
+	}
+	if v.EvaluatorArn != nil {
+		s.WriteString(schemas.EvaluationResultContent_evaluatorArn, *v.EvaluatorArn)
+	}
+	if v.EvaluatorId != nil {
+		s.WriteString(schemas.EvaluationResultContent_evaluatorId, *v.EvaluatorId)
+	}
+	if v.EvaluatorName != nil {
+		s.WriteString(schemas.EvaluationResultContent_evaluatorName, *v.EvaluatorName)
+	}
+	if v.Explanation != nil {
+		s.WriteString(schemas.EvaluationResultContent_explanation, *v.Explanation)
+	}
+	if v.IgnoredReferenceInputFields != nil {
+		serializeIgnoredReferenceInputFields(s, schemas.EvaluationResultContent_ignoredReferenceInputFields, v.IgnoredReferenceInputFields)
+	}
+	if v.Label != nil {
+		s.WriteString(schemas.EvaluationResultContent_label, *v.Label)
+	}
+	if v.TokenUsage != nil {
+		s.WriteStruct(schemas.EvaluationResultContent_tokenUsage)
+		v.TokenUsage.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Value != nil {
+		s.WriteFloat64(schemas.EvaluationResultContent_value, *v.Value)
+	}
+}
+func (v *EvaluationResultContent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EvaluationResultContent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EvaluationResultContent_context:
+			return deserializeContext(d, schemas.EvaluationResultContent_context, &v.Context)
+		case schemas.EvaluationResultContent_errorCode:
+			v.ErrorCode = new(string)
+			return d.ReadString(schemas.EvaluationResultContent_errorCode, v.ErrorCode)
+		case schemas.EvaluationResultContent_errorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.EvaluationResultContent_errorMessage, v.ErrorMessage)
+		case schemas.EvaluationResultContent_evaluationDimensionName:
+			v.EvaluationDimensionName = new(string)
+			return d.ReadString(schemas.EvaluationResultContent_evaluationDimensionName, v.EvaluationDimensionName)
+		case schemas.EvaluationResultContent_evaluatorArn:
+			v.EvaluatorArn = new(string)
+			return d.ReadString(schemas.EvaluationResultContent_evaluatorArn, v.EvaluatorArn)
+		case schemas.EvaluationResultContent_evaluatorId:
+			v.EvaluatorId = new(string)
+			return d.ReadString(schemas.EvaluationResultContent_evaluatorId, v.EvaluatorId)
+		case schemas.EvaluationResultContent_evaluatorName:
+			v.EvaluatorName = new(string)
+			return d.ReadString(schemas.EvaluationResultContent_evaluatorName, v.EvaluatorName)
+		case schemas.EvaluationResultContent_explanation:
+			v.Explanation = new(string)
+			return d.ReadString(schemas.EvaluationResultContent_explanation, v.Explanation)
+		case schemas.EvaluationResultContent_ignoredReferenceInputFields:
+			return deserializeIgnoredReferenceInputFields(d, schemas.EvaluationResultContent_ignoredReferenceInputFields, &v.IgnoredReferenceInputFields)
+		case schemas.EvaluationResultContent_label:
+			v.Label = new(string)
+			return d.ReadString(schemas.EvaluationResultContent_label, v.Label)
+		case schemas.EvaluationResultContent_tokenUsage:
+			v.TokenUsage = &TokenUsage{}
+			return v.TokenUsage.Deserialize(d)
+		case schemas.EvaluationResultContent_value:
+			v.Value = new(float64)
+			return d.ReadFloat64(schemas.EvaluationResultContent_value, v.Value)
+		}
+		return nil
+	})
+}
+
 //	The specification of which trace or span IDs to evaluate within the provided
 //
 // input data. Allows precise targeting of evaluation at different levels: tool
@@ -1430,6 +4845,12 @@ type EvaluationTargetMemberSpanIds struct {
 }
 
 func (*EvaluationTargetMemberSpanIds) isEvaluationTarget() {}
+func (v *EvaluationTargetMemberSpanIds) Serialize(s smithy.ShapeSerializer) {
+	serializeSpanIds(s, schemas.EvaluationTarget_spanIds, v.Value)
+}
+func (v *EvaluationTargetMemberSpanIds) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeSpanIds(d, schemas.EvaluationTarget_spanIds, &v.Value)
+}
 
 //	The list of trace IDs to evaluate, representing complete request-response
 //
@@ -1442,8 +4863,14 @@ type EvaluationTargetMemberTraceIds struct {
 }
 
 func (*EvaluationTargetMemberTraceIds) isEvaluationTarget() {}
+func (v *EvaluationTargetMemberTraceIds) Serialize(s smithy.ShapeSerializer) {
+	serializeTraceIds(s, schemas.EvaluationTarget_traceIds, v.Value)
+}
+func (v *EvaluationTargetMemberTraceIds) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeTraceIds(d, schemas.EvaluationTarget_traceIds, &v.Value)
+}
 
-// An evaluator to run against sessions
+// An evaluator to run against sessions during batch evaluation.
 type Evaluator struct {
 
 	// The unique identifier of the evaluator. Can reference built-in evaluators
@@ -1453,6 +4880,112 @@ type Evaluator struct {
 	EvaluatorId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Evaluator) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Evaluator)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Evaluator) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EvaluatorId != nil {
+		s.WriteString(schemas.Evaluator_evaluatorId, *v.EvaluatorId)
+	}
+}
+func (v *Evaluator) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Evaluator, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Evaluator_evaluatorId:
+			v.EvaluatorId = new(string)
+			return d.ReadString(schemas.Evaluator_evaluatorId, v.EvaluatorId)
+		}
+		return nil
+	})
+}
+
+// A condition on a session's evaluation result.
+type EvaluatorFilter struct {
+
+	// The unique identifier of the evaluator whose result to compare.
+	//
+	// This member is required.
+	EvaluatorId *string
+
+	// How to compare the evaluation result with value .
+	//
+	// This member is required.
+	Operator GenerationFilterOperator
+
+	// The value to compare the evaluation result with. Use doubleValue for a score
+	// and stringValue for a label. booleanValue isn't supported.
+	//
+	// This member is required.
+	Value GenerationFilterValue
+
+	// How to combine the evaluator's per-trace or per-span results into one result
+	// for the session. Required for an evaluator that scores traces or spans. Don't
+	// specify it for an evaluator that scores sessions.
+	Aggregation ResultAggregation
+
+	// The dimension of the evaluator's result to compare. Required for an evaluator
+	// that scores more than one dimension. Don't specify it for any other evaluator.
+	EvaluationDimensionName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *EvaluatorFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvaluatorFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EvaluatorFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Aggregation != "" {
+		s.WriteString(schemas.EvaluatorFilter_aggregation, string(v.Aggregation))
+	}
+	if v.EvaluationDimensionName != nil {
+		s.WriteString(schemas.EvaluatorFilter_evaluationDimensionName, *v.EvaluationDimensionName)
+	}
+	if v.EvaluatorId != nil {
+		s.WriteString(schemas.EvaluatorFilter_evaluatorId, *v.EvaluatorId)
+	}
+	if v.Operator != "" {
+		s.WriteString(schemas.EvaluatorFilter_operator, string(v.Operator))
+	}
+	if v.Value != nil {
+		serializeGenerationFilterValue(s, schemas.EvaluatorFilter_value, v.Value)
+	}
+}
+func (v *EvaluatorFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EvaluatorFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EvaluatorFilter_aggregation:
+			var ev string
+			if err := d.ReadString(schemas.EvaluatorFilter_aggregation, &ev); err != nil {
+				return err
+			}
+			v.Aggregation = ResultAggregation(ev)
+			return nil
+		case schemas.EvaluatorFilter_evaluationDimensionName:
+			v.EvaluationDimensionName = new(string)
+			return d.ReadString(schemas.EvaluatorFilter_evaluationDimensionName, v.EvaluationDimensionName)
+		case schemas.EvaluatorFilter_evaluatorId:
+			v.EvaluatorId = new(string)
+			return d.ReadString(schemas.EvaluatorFilter_evaluatorId, v.EvaluatorId)
+		case schemas.EvaluatorFilter_operator:
+			var ev string
+			if err := d.ReadString(schemas.EvaluatorFilter_operator, &ev); err != nil {
+				return err
+			}
+			v.Operator = GenerationFilterOperator(ev)
+			return nil
+		case schemas.EvaluatorFilter_value:
+			return deserializeGenerationFilterValue(d, schemas.EvaluatorFilter_value, &v.Value)
+		}
+		return nil
+	})
 }
 
 // Statistical metrics for a single evaluator comparing control and treatment
@@ -1477,6 +5010,41 @@ type EvaluatorMetric struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EvaluatorMetric) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvaluatorMetric)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EvaluatorMetric) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ControlStats != nil {
+		s.WriteStruct(schemas.EvaluatorMetric_controlStats)
+		v.ControlStats.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EvaluatorArn != nil {
+		s.WriteString(schemas.EvaluatorMetric_evaluatorArn, *v.EvaluatorArn)
+	}
+	if v.VariantResults != nil {
+		serializeVariantResultList(s, schemas.EvaluatorMetric_variantResults, v.VariantResults)
+	}
+}
+func (v *EvaluatorMetric) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EvaluatorMetric, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EvaluatorMetric_controlStats:
+			v.ControlStats = &ControlStats{}
+			return v.ControlStats.Deserialize(d)
+		case schemas.EvaluatorMetric_evaluatorArn:
+			v.EvaluatorArn = new(string)
+			return d.ReadString(schemas.EvaluatorMetric_evaluatorArn, v.EvaluatorArn)
+		case schemas.EvaluatorMetric_variantResults:
+			return deserializeVariantResultList(d, schemas.EvaluatorMetric_variantResults, &v.VariantResults)
+		}
+		return nil
+	})
+}
+
 // Aggregated statistics for an evaluator.
 type EvaluatorStatistics struct {
 
@@ -1486,8 +5054,35 @@ type EvaluatorStatistics struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EvaluatorStatistics) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvaluatorStatistics)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EvaluatorStatistics) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AverageScore != nil {
+		s.WriteFloat64(schemas.EvaluatorStatistics_averageScore, *v.AverageScore)
+	}
+}
+func (v *EvaluatorStatistics) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EvaluatorStatistics, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EvaluatorStatistics_averageScore:
+			v.AverageScore = new(float64)
+			return d.ReadFloat64(schemas.EvaluatorStatistics_averageScore, v.AverageScore)
+		}
+		return nil
+	})
+}
+
 // Summary statistics for a single evaluator within a batch evaluation.
 type EvaluatorSummary struct {
+
+	// The name of the dimension that this summary covers. This field is set only for
+	// evaluators that use a multi-dimensional rating scale, where each dimension is
+	// summarized separately. For single-scale evaluators, this field is not set.
+	EvaluationDimensionName *string
 
 	// The unique identifier of the evaluator.
 	EvaluatorId *string
@@ -1502,6 +5097,54 @@ type EvaluatorSummary struct {
 	TotalFailed *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *EvaluatorSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvaluatorSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EvaluatorSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EvaluationDimensionName != nil {
+		s.WriteString(schemas.EvaluatorSummary_evaluationDimensionName, *v.EvaluationDimensionName)
+	}
+	if v.EvaluatorId != nil {
+		s.WriteString(schemas.EvaluatorSummary_evaluatorId, *v.EvaluatorId)
+	}
+	if v.Statistics != nil {
+		s.WriteStruct(schemas.EvaluatorSummary_statistics)
+		v.Statistics.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TotalEvaluated != nil {
+		s.WriteInt32(schemas.EvaluatorSummary_totalEvaluated, *v.TotalEvaluated)
+	}
+	if v.TotalFailed != nil {
+		s.WriteInt32(schemas.EvaluatorSummary_totalFailed, *v.TotalFailed)
+	}
+}
+func (v *EvaluatorSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EvaluatorSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EvaluatorSummary_evaluationDimensionName:
+			v.EvaluationDimensionName = new(string)
+			return d.ReadString(schemas.EvaluatorSummary_evaluationDimensionName, v.EvaluationDimensionName)
+		case schemas.EvaluatorSummary_evaluatorId:
+			v.EvaluatorId = new(string)
+			return d.ReadString(schemas.EvaluatorSummary_evaluatorId, v.EvaluatorId)
+		case schemas.EvaluatorSummary_statistics:
+			v.Statistics = &EvaluatorStatistics{}
+			return v.Statistics.Deserialize(d)
+		case schemas.EvaluatorSummary_totalEvaluated:
+			v.TotalEvaluated = new(int32)
+			return d.ReadInt32(schemas.EvaluatorSummary_totalEvaluated, v.TotalEvaluated)
+		case schemas.EvaluatorSummary_totalFailed:
+			v.TotalFailed = new(int32)
+			return d.ReadInt32(schemas.EvaluatorSummary_totalFailed, v.TotalFailed)
+		}
+		return nil
+	})
 }
 
 // Contains information about an event in an AgentCore Memory resource.
@@ -1546,6 +5189,70 @@ type Event struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Event) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Event)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Event) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActorId != nil {
+		s.WriteString(schemas.Event_actorId, *v.ActorId)
+	}
+	if v.Branch != nil {
+		s.WriteStruct(schemas.Event_branch)
+		v.Branch.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EventId != nil {
+		s.WriteString(schemas.Event_eventId, *v.EventId)
+	}
+	if v.EventTimestamp != nil {
+		s.WriteTime(schemas.Event_eventTimestamp, *v.EventTimestamp)
+	}
+	if v.MemoryId != nil {
+		s.WriteString(schemas.Event_memoryId, *v.MemoryId)
+	}
+	if v.Metadata != nil {
+		serializeMetadataMap(s, schemas.Event_metadata, v.Metadata)
+	}
+	if v.Payload != nil {
+		serializePayloadTypeList(s, schemas.Event_payload, v.Payload)
+	}
+	if v.SessionId != nil {
+		s.WriteString(schemas.Event_sessionId, *v.SessionId)
+	}
+}
+func (v *Event) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Event, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Event_actorId:
+			v.ActorId = new(string)
+			return d.ReadString(schemas.Event_actorId, v.ActorId)
+		case schemas.Event_branch:
+			v.Branch = &Branch{}
+			return v.Branch.Deserialize(d)
+		case schemas.Event_eventId:
+			v.EventId = new(string)
+			return d.ReadString(schemas.Event_eventId, v.EventId)
+		case schemas.Event_eventTimestamp:
+			v.EventTimestamp = new(time.Time)
+			return d.ReadTime(schemas.Event_eventTimestamp, v.EventTimestamp)
+		case schemas.Event_memoryId:
+			v.MemoryId = new(string)
+			return d.ReadString(schemas.Event_memoryId, v.MemoryId)
+		case schemas.Event_metadata:
+			return deserializeMetadataMap(d, schemas.Event_metadata, &v.Metadata)
+		case schemas.Event_payload:
+			return deserializePayloadTypeList(d, schemas.Event_payload, &v.Payload)
+		case schemas.Event_sessionId:
+			v.SessionId = new(string)
+			return d.ReadString(schemas.Event_sessionId, v.SessionId)
+		}
+		return nil
+	})
+}
+
 // Filter expression for retrieving events based on metadata associated with an
 // event.
 type EventMetadataFilterExpression struct {
@@ -1564,6 +5271,206 @@ type EventMetadataFilterExpression struct {
 	Right RightExpression
 
 	noSmithyDocumentSerde
+}
+
+func (v *EventMetadataFilterExpression) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EventMetadataFilterExpression)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EventMetadataFilterExpression) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Left != nil {
+		serializeLeftExpression(s, schemas.EventMetadataFilterExpression_left, v.Left)
+	}
+	if v.Operator != "" {
+		s.WriteString(schemas.EventMetadataFilterExpression_operator, string(v.Operator))
+	}
+	if v.Right != nil {
+		serializeRightExpression(s, schemas.EventMetadataFilterExpression_right, v.Right)
+	}
+}
+func (v *EventMetadataFilterExpression) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EventMetadataFilterExpression, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EventMetadataFilterExpression_left:
+			return deserializeLeftExpression(d, schemas.EventMetadataFilterExpression_left, &v.Left)
+		case schemas.EventMetadataFilterExpression_operator:
+			var ev string
+			if err := d.ReadString(schemas.EventMetadataFilterExpression_operator, &ev); err != nil {
+				return err
+			}
+			v.Operator = OperatorType(ev)
+			return nil
+		case schemas.EventMetadataFilterExpression_right:
+			return deserializeRightExpression(d, schemas.EventMetadataFilterExpression_right, &v.Right)
+		}
+		return nil
+	})
+}
+
+// A session associated with an execution summary cluster.
+type ExecutionSummaryAffectedSession struct {
+
+	// The approach taken by the agent during this session.
+	//
+	// This member is required.
+	ApproachTaken *string
+
+	// The final outcome of the session.
+	//
+	// This member is required.
+	FinalOutcome *string
+
+	// The unique identifier of the session.
+	//
+	// This member is required.
+	SessionId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExecutionSummaryAffectedSession) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExecutionSummaryAffectedSession)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExecutionSummaryAffectedSession) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApproachTaken != nil {
+		s.WriteString(schemas.ExecutionSummaryAffectedSession_approachTaken, *v.ApproachTaken)
+	}
+	if v.FinalOutcome != nil {
+		s.WriteString(schemas.ExecutionSummaryAffectedSession_finalOutcome, *v.FinalOutcome)
+	}
+	if v.SessionId != nil {
+		s.WriteString(schemas.ExecutionSummaryAffectedSession_sessionId, *v.SessionId)
+	}
+}
+func (v *ExecutionSummaryAffectedSession) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExecutionSummaryAffectedSession, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExecutionSummaryAffectedSession_approachTaken:
+			v.ApproachTaken = new(string)
+			return d.ReadString(schemas.ExecutionSummaryAffectedSession_approachTaken, v.ApproachTaken)
+		case schemas.ExecutionSummaryAffectedSession_finalOutcome:
+			v.FinalOutcome = new(string)
+			return d.ReadString(schemas.ExecutionSummaryAffectedSession_finalOutcome, v.FinalOutcome)
+		case schemas.ExecutionSummaryAffectedSession_sessionId:
+			v.SessionId = new(string)
+			return d.ReadString(schemas.ExecutionSummaryAffectedSession_sessionId, v.SessionId)
+		}
+		return nil
+	})
+}
+
+// A cluster of similar execution patterns identified across sessions.
+type ExecutionSummaryCluster struct {
+
+	// The number of sessions with this execution pattern.
+	//
+	// This member is required.
+	AffectedSessionCount *int32
+
+	// The list of sessions with this execution pattern.
+	//
+	// This member is required.
+	AffectedSessions []ExecutionSummaryAffectedSession
+
+	// The unique identifier of the execution summary cluster.
+	//
+	// This member is required.
+	ClusterId *int32
+
+	// A description of the execution pattern.
+	//
+	// This member is required.
+	Description *string
+
+	// The name of the execution pattern cluster.
+	//
+	// This member is required.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExecutionSummaryCluster) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExecutionSummaryCluster)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExecutionSummaryCluster) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AffectedSessionCount != nil {
+		s.WriteInt32(schemas.ExecutionSummaryCluster_affectedSessionCount, *v.AffectedSessionCount)
+	}
+	if v.AffectedSessions != nil {
+		serializeExecutionSummaryAffectedSessionList(s, schemas.ExecutionSummaryCluster_affectedSessions, v.AffectedSessions)
+	}
+	if v.ClusterId != nil {
+		s.WriteInt32(schemas.ExecutionSummaryCluster_clusterId, *v.ClusterId)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ExecutionSummaryCluster_description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ExecutionSummaryCluster_name, *v.Name)
+	}
+}
+func (v *ExecutionSummaryCluster) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExecutionSummaryCluster, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExecutionSummaryCluster_affectedSessionCount:
+			v.AffectedSessionCount = new(int32)
+			return d.ReadInt32(schemas.ExecutionSummaryCluster_affectedSessionCount, v.AffectedSessionCount)
+		case schemas.ExecutionSummaryCluster_affectedSessions:
+			return deserializeExecutionSummaryAffectedSessionList(d, schemas.ExecutionSummaryCluster_affectedSessions, &v.AffectedSessions)
+		case schemas.ExecutionSummaryCluster_clusterId:
+			v.ClusterId = new(int32)
+			return d.ReadInt32(schemas.ExecutionSummaryCluster_clusterId, v.ClusterId)
+		case schemas.ExecutionSummaryCluster_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ExecutionSummaryCluster_description, v.Description)
+		case schemas.ExecutionSummaryCluster_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ExecutionSummaryCluster_name, v.Name)
+		}
+		return nil
+	})
+}
+
+// The execution summary clustering result containing grouped execution patterns
+// identified across evaluated sessions.
+type ExecutionSummaryClusteringResultContent struct {
+
+	// The list of execution summary clusters identified across analyzed sessions.
+	//
+	// This member is required.
+	ExecutionSummaries []ExecutionSummaryCluster
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExecutionSummaryClusteringResultContent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExecutionSummaryClusteringResultContent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExecutionSummaryClusteringResultContent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExecutionSummaries != nil {
+		serializeExecutionSummaryClusterList(s, schemas.ExecutionSummaryClusteringResultContent_executionSummaries, v.ExecutionSummaries)
+	}
+}
+func (v *ExecutionSummaryClusteringResultContent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExecutionSummaryClusteringResultContent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExecutionSummaryClusteringResultContent_executionSummaries:
+			return deserializeExecutionSummaryClusterList(d, schemas.ExecutionSummaryClusteringResultContent_executionSummaries, &v.ExecutionSummaries)
+		}
+		return nil
+	})
 }
 
 // Configuration for a customer-managed external proxy server. Includes server
@@ -1596,6 +5503,78 @@ type ExternalProxy struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ExternalProxy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExternalProxy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExternalProxy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Credentials != nil {
+		serializeProxyCredentials(s, schemas.ExternalProxy_credentials, v.Credentials)
+	}
+	if v.DomainPatterns != nil {
+		serializeDomainPatterns(s, schemas.ExternalProxy_domainPatterns, v.DomainPatterns)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.ExternalProxy_port, *v.Port)
+	}
+	if v.Server != nil {
+		s.WriteString(schemas.ExternalProxy_server, *v.Server)
+	}
+}
+func (v *ExternalProxy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExternalProxy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExternalProxy_credentials:
+			return deserializeProxyCredentials(d, schemas.ExternalProxy_credentials, &v.Credentials)
+		case schemas.ExternalProxy_domainPatterns:
+			return deserializeDomainPatterns(d, schemas.ExternalProxy_domainPatterns, &v.DomainPatterns)
+		case schemas.ExternalProxy_port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.ExternalProxy_port, v.Port)
+		case schemas.ExternalProxy_server:
+			v.Server = new(string)
+			return d.ReadString(schemas.ExternalProxy_server, v.Server)
+		}
+		return nil
+	})
+}
+
+// The configuration for extraction behavior. Use this structure to specify
+// namespace variable keys and their values for namespace substitution during
+// long-term memory extraction.
+type ExtractionConfig struct {
+
+	// A map of namespaceKeys to their values. The service substitutes these values
+	// into namespaceTemplates during long-term memory extraction to control namespace
+	// hierarchy.
+	NamespaceVariables map[string]string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExtractionConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExtractionConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExtractionConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NamespaceVariables != nil {
+		serializeNamespaceVariablesMap(s, schemas.ExtractionConfig_namespaceVariables, v.NamespaceVariables)
+	}
+}
+func (v *ExtractionConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExtractionConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExtractionConfig_namespaceVariables:
+			return deserializeNamespaceVariablesMap(d, schemas.ExtractionConfig_namespaceVariables, &v.NamespaceVariables)
+		}
+		return nil
+	})
+}
+
 // Represents the metadata of a memory extraction job such as the message
 // identifiers that compose this job.
 type ExtractionJob struct {
@@ -1606,6 +5585,28 @@ type ExtractionJob struct {
 	JobId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ExtractionJob) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExtractionJob)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExtractionJob) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.JobId != nil {
+		s.WriteString(schemas.ExtractionJob_jobId, *v.JobId)
+	}
+}
+func (v *ExtractionJob) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExtractionJob, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExtractionJob_jobId:
+			v.JobId = new(string)
+			return d.ReadString(schemas.ExtractionJob_jobId, v.JobId)
+		}
+		return nil
+	})
 }
 
 // Filters for querying memory extraction jobs based on various criteria.
@@ -1630,6 +5631,50 @@ type ExtractionJobFilterInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ExtractionJobFilterInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExtractionJobFilterInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExtractionJobFilterInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActorId != nil {
+		s.WriteString(schemas.ExtractionJobFilterInput_actorId, *v.ActorId)
+	}
+	if v.SessionId != nil {
+		s.WriteString(schemas.ExtractionJobFilterInput_sessionId, *v.SessionId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ExtractionJobFilterInput_status, string(v.Status))
+	}
+	if v.StrategyId != nil {
+		s.WriteString(schemas.ExtractionJobFilterInput_strategyId, *v.StrategyId)
+	}
+}
+func (v *ExtractionJobFilterInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExtractionJobFilterInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExtractionJobFilterInput_actorId:
+			v.ActorId = new(string)
+			return d.ReadString(schemas.ExtractionJobFilterInput_actorId, v.ActorId)
+		case schemas.ExtractionJobFilterInput_sessionId:
+			v.SessionId = new(string)
+			return d.ReadString(schemas.ExtractionJobFilterInput_sessionId, v.SessionId)
+		case schemas.ExtractionJobFilterInput_status:
+			var ev string
+			if err := d.ReadString(schemas.ExtractionJobFilterInput_status, &ev); err != nil {
+				return err
+			}
+			v.Status = ExtractionJobStatus(ev)
+			return nil
+		case schemas.ExtractionJobFilterInput_strategyId:
+			v.StrategyId = new(string)
+			return d.ReadString(schemas.ExtractionJobFilterInput_strategyId, v.StrategyId)
+		}
+		return nil
+	})
+}
+
 // The list of messages that compose this extraction job.
 //
 // The following types satisfy this interface:
@@ -1647,6 +5692,12 @@ type ExtractionJobMessagesMemberMessagesList struct {
 }
 
 func (*ExtractionJobMessagesMemberMessagesList) isExtractionJobMessages() {}
+func (v *ExtractionJobMessagesMemberMessagesList) Serialize(s smithy.ShapeSerializer) {
+	serializeMessagesList(s, schemas.ExtractionJobMessages_messagesList, v.Value)
+}
+func (v *ExtractionJobMessagesMemberMessagesList) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeMessagesList(d, schemas.ExtractionJobMessages_messagesList, &v.Value)
+}
 
 // Metadata information associated with this extraction job.
 type ExtractionJobMetadata struct {
@@ -1679,6 +5730,307 @@ type ExtractionJobMetadata struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ExtractionJobMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExtractionJobMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExtractionJobMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActorId != nil {
+		s.WriteString(schemas.ExtractionJobMetadata_actorId, *v.ActorId)
+	}
+	if v.FailureReason != nil {
+		s.WriteString(schemas.ExtractionJobMetadata_failureReason, *v.FailureReason)
+	}
+	if v.JobID != nil {
+		s.WriteString(schemas.ExtractionJobMetadata_jobID, *v.JobID)
+	}
+	if v.Messages != nil {
+		serializeExtractionJobMessages(s, schemas.ExtractionJobMetadata_messages, v.Messages)
+	}
+	if v.SessionId != nil {
+		s.WriteString(schemas.ExtractionJobMetadata_sessionId, *v.SessionId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ExtractionJobMetadata_status, string(v.Status))
+	}
+	if v.StrategyId != nil {
+		s.WriteString(schemas.ExtractionJobMetadata_strategyId, *v.StrategyId)
+	}
+}
+func (v *ExtractionJobMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExtractionJobMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExtractionJobMetadata_actorId:
+			v.ActorId = new(string)
+			return d.ReadString(schemas.ExtractionJobMetadata_actorId, v.ActorId)
+		case schemas.ExtractionJobMetadata_failureReason:
+			v.FailureReason = new(string)
+			return d.ReadString(schemas.ExtractionJobMetadata_failureReason, v.FailureReason)
+		case schemas.ExtractionJobMetadata_jobID:
+			v.JobID = new(string)
+			return d.ReadString(schemas.ExtractionJobMetadata_jobID, v.JobID)
+		case schemas.ExtractionJobMetadata_messages:
+			return deserializeExtractionJobMessages(d, schemas.ExtractionJobMetadata_messages, &v.Messages)
+		case schemas.ExtractionJobMetadata_sessionId:
+			v.SessionId = new(string)
+			return d.ReadString(schemas.ExtractionJobMetadata_sessionId, v.SessionId)
+		case schemas.ExtractionJobMetadata_status:
+			var ev string
+			if err := d.ReadString(schemas.ExtractionJobMetadata_status, &ev); err != nil {
+				return err
+			}
+			v.Status = ExtractionJobStatus(ev)
+			return nil
+		case schemas.ExtractionJobMetadata_strategyId:
+			v.StrategyId = new(string)
+			return d.ReadString(schemas.ExtractionJobMetadata_strategyId, v.StrategyId)
+		}
+		return nil
+	})
+}
+
+// The failure analysis clustering result containing categorized failure clusters
+// with root causes and remediation recommendations.
+type FailureAnalysisResultContent struct {
+
+	// The list of failure category clusters identified across analyzed sessions.
+	//
+	// This member is required.
+	Failures []FailureCategoryCluster
+
+	noSmithyDocumentSerde
+}
+
+func (v *FailureAnalysisResultContent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailureAnalysisResultContent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailureAnalysisResultContent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Failures != nil {
+		serializeFailureCategoryClusterList(s, schemas.FailureAnalysisResultContent_failures, v.Failures)
+	}
+}
+func (v *FailureAnalysisResultContent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailureAnalysisResultContent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailureAnalysisResultContent_failures:
+			return deserializeFailureCategoryClusterList(d, schemas.FailureAnalysisResultContent_failures, &v.Failures)
+		}
+		return nil
+	})
+}
+
+// A top-level failure category identified by clustering similar failure patterns
+// across sessions.
+type FailureCategoryCluster struct {
+
+	// The number of sessions affected by this failure category.
+	//
+	// This member is required.
+	AffectedSessionCount *int32
+
+	// The unique identifier of the failure category cluster.
+	//
+	// This member is required.
+	ClusterId *int32
+
+	// A description of the failure category pattern.
+	//
+	// This member is required.
+	Description *string
+
+	// The name of the failure category.
+	//
+	// This member is required.
+	Name *string
+
+	// The list of failure subcategories within this category.
+	//
+	// This member is required.
+	SubCategories []FailureSubCategoryCluster
+
+	noSmithyDocumentSerde
+}
+
+func (v *FailureCategoryCluster) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailureCategoryCluster)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailureCategoryCluster) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AffectedSessionCount != nil {
+		s.WriteInt32(schemas.FailureCategoryCluster_affectedSessionCount, *v.AffectedSessionCount)
+	}
+	if v.ClusterId != nil {
+		s.WriteInt32(schemas.FailureCategoryCluster_clusterId, *v.ClusterId)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.FailureCategoryCluster_description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.FailureCategoryCluster_name, *v.Name)
+	}
+	if v.SubCategories != nil {
+		serializeFailureSubCategoryClusterList(s, schemas.FailureCategoryCluster_subCategories, v.SubCategories)
+	}
+}
+func (v *FailureCategoryCluster) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailureCategoryCluster, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailureCategoryCluster_affectedSessionCount:
+			v.AffectedSessionCount = new(int32)
+			return d.ReadInt32(schemas.FailureCategoryCluster_affectedSessionCount, v.AffectedSessionCount)
+		case schemas.FailureCategoryCluster_clusterId:
+			v.ClusterId = new(int32)
+			return d.ReadInt32(schemas.FailureCategoryCluster_clusterId, v.ClusterId)
+		case schemas.FailureCategoryCluster_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.FailureCategoryCluster_description, v.Description)
+		case schemas.FailureCategoryCluster_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.FailureCategoryCluster_name, v.Name)
+		case schemas.FailureCategoryCluster_subCategories:
+			return deserializeFailureSubCategoryClusterList(d, schemas.FailureCategoryCluster_subCategories, &v.SubCategories)
+		}
+		return nil
+	})
+}
+
+// Details about a specific span where a failure was detected.
+type FailureSpanDetail struct {
+
+	// The failure signals detected in this span.
+	//
+	// This member is required.
+	Signals []InsightsFailureSignal
+
+	// The unique identifier of the span where the failure occurred.
+	//
+	// This member is required.
+	SpanId *string
+
+	// The trace identifier associated with the failure span.
+	//
+	// This member is required.
+	TraceId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *FailureSpanDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailureSpanDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailureSpanDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Signals != nil {
+		serializeInsightsFailureSignalList(s, schemas.FailureSpanDetail_signals, v.Signals)
+	}
+	if v.SpanId != nil {
+		s.WriteString(schemas.FailureSpanDetail_spanId, *v.SpanId)
+	}
+	if v.TraceId != nil {
+		s.WriteString(schemas.FailureSpanDetail_traceId, *v.TraceId)
+	}
+}
+func (v *FailureSpanDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailureSpanDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailureSpanDetail_signals:
+			return deserializeInsightsFailureSignalList(d, schemas.FailureSpanDetail_signals, &v.Signals)
+		case schemas.FailureSpanDetail_spanId:
+			v.SpanId = new(string)
+			return d.ReadString(schemas.FailureSpanDetail_spanId, v.SpanId)
+		case schemas.FailureSpanDetail_traceId:
+			v.TraceId = new(string)
+			return d.ReadString(schemas.FailureSpanDetail_traceId, v.TraceId)
+		}
+		return nil
+	})
+}
+
+// A subcategory of failures within a top-level failure category.
+type FailureSubCategoryCluster struct {
+
+	// The number of sessions affected by this failure subcategory.
+	//
+	// This member is required.
+	AffectedSessionCount *int32
+
+	// The unique identifier of the failure subcategory cluster.
+	//
+	// This member is required.
+	ClusterId *int32
+
+	// A description of the failure subcategory pattern.
+	//
+	// This member is required.
+	Description *string
+
+	// The name of the failure subcategory.
+	//
+	// This member is required.
+	Name *string
+
+	// The list of root cause clusters identified within this subcategory.
+	//
+	// This member is required.
+	RootCauses []RootCauseCluster
+
+	noSmithyDocumentSerde
+}
+
+func (v *FailureSubCategoryCluster) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailureSubCategoryCluster)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailureSubCategoryCluster) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AffectedSessionCount != nil {
+		s.WriteInt32(schemas.FailureSubCategoryCluster_affectedSessionCount, *v.AffectedSessionCount)
+	}
+	if v.ClusterId != nil {
+		s.WriteInt32(schemas.FailureSubCategoryCluster_clusterId, *v.ClusterId)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.FailureSubCategoryCluster_description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.FailureSubCategoryCluster_name, *v.Name)
+	}
+	if v.RootCauses != nil {
+		serializeRootCauseClusterList(s, schemas.FailureSubCategoryCluster_rootCauses, v.RootCauses)
+	}
+}
+func (v *FailureSubCategoryCluster) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailureSubCategoryCluster, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailureSubCategoryCluster_affectedSessionCount:
+			v.AffectedSessionCount = new(int32)
+			return d.ReadInt32(schemas.FailureSubCategoryCluster_affectedSessionCount, v.AffectedSessionCount)
+		case schemas.FailureSubCategoryCluster_clusterId:
+			v.ClusterId = new(int32)
+			return d.ReadInt32(schemas.FailureSubCategoryCluster_clusterId, v.ClusterId)
+		case schemas.FailureSubCategoryCluster_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.FailureSubCategoryCluster_description, v.Description)
+		case schemas.FailureSubCategoryCluster_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.FailureSubCategoryCluster_name, v.Name)
+		case schemas.FailureSubCategoryCluster_rootCauses:
+			return deserializeRootCauseClusterList(d, schemas.FailureSubCategoryCluster_rootCauses, &v.RootCauses)
+		}
+		return nil
+	})
+}
+
 // Contains filter criteria for listing events.
 type FilterInput struct {
 
@@ -1689,6 +6041,35 @@ type FilterInput struct {
 	EventMetadata []EventMetadataFilterExpression
 
 	noSmithyDocumentSerde
+}
+
+func (v *FilterInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FilterInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FilterInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Branch != nil {
+		s.WriteStruct(schemas.FilterInput_branch)
+		v.Branch.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EventMetadata != nil {
+		serializeEventMetadataFilterList(s, schemas.FilterInput_eventMetadata, v.EventMetadata)
+	}
+}
+func (v *FilterInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FilterInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FilterInput_branch:
+			v.Branch = &BranchFilter{}
+			return v.Branch.Deserialize(d)
+		case schemas.FilterInput_eventMetadata:
+			return deserializeEventMetadataFilterList(d, schemas.FilterInput_eventMetadata, &v.EventMetadata)
+		}
+		return nil
+	})
 }
 
 // A value used in filter comparisons, supporting different data types.
@@ -1710,6 +6091,12 @@ type FilterValueMemberBooleanValue struct {
 }
 
 func (*FilterValueMemberBooleanValue) isFilterValue() {}
+func (v *FilterValueMemberBooleanValue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteBool(schemas.FilterValue_booleanValue, v.Value)
+}
+func (v *FilterValueMemberBooleanValue) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadBool(schemas.FilterValue_booleanValue, &v.Value)
+}
 
 // A numeric value for numerical filtering and comparisons.
 type FilterValueMemberDoubleValue struct {
@@ -1719,6 +6106,12 @@ type FilterValueMemberDoubleValue struct {
 }
 
 func (*FilterValueMemberDoubleValue) isFilterValue() {}
+func (v *FilterValueMemberDoubleValue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteFloat64(schemas.FilterValue_doubleValue, v.Value)
+}
+func (v *FilterValueMemberDoubleValue) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadFloat64(schemas.FilterValue_doubleValue, &v.Value)
+}
 
 // A string value for text-based filtering.
 type FilterValueMemberStringValue struct {
@@ -1728,6 +6121,12 @@ type FilterValueMemberStringValue struct {
 }
 
 func (*FilterValueMemberStringValue) isFilterValue() {}
+func (v *FilterValueMemberStringValue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.FilterValue_stringValue, v.Value)
+}
+func (v *FilterValueMemberStringValue) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.FilterValue_stringValue, &v.Value)
+}
 
 // A filter to restrict which gateway target paths are included in the A/B test.
 type GatewayFilter struct {
@@ -1738,7 +6137,663 @@ type GatewayFilter struct {
 	noSmithyDocumentSerde
 }
 
-// Where to pull ground truth from
+func (v *GatewayFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GatewayFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GatewayFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TargetPaths != nil {
+		serializeTargetPathList(s, schemas.GatewayFilter_targetPaths, v.TargetPaths)
+	}
+}
+func (v *GatewayFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GatewayFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GatewayFilter_targetPaths:
+			return deserializeTargetPathList(d, schemas.GatewayFilter_targetPaths, &v.TargetPaths)
+		}
+		return nil
+	})
+}
+
+// A condition on a session attribute.
+type GenerationAttributeFilter struct {
+
+	// The attribute key.
+	//
+	// This member is required.
+	Key *string
+
+	// How to compare the attribute with value .
+	//
+	// This member is required.
+	Operator GenerationFilterOperator
+
+	// The value to compare the attribute with.
+	//
+	// This member is required.
+	Value GenerationFilterValue
+
+	noSmithyDocumentSerde
+}
+
+func (v *GenerationAttributeFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GenerationAttributeFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GenerationAttributeFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.GenerationAttributeFilter_key, *v.Key)
+	}
+	if v.Operator != "" {
+		s.WriteString(schemas.GenerationAttributeFilter_operator, string(v.Operator))
+	}
+	if v.Value != nil {
+		serializeGenerationFilterValue(s, schemas.GenerationAttributeFilter_value, v.Value)
+	}
+}
+func (v *GenerationAttributeFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GenerationAttributeFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GenerationAttributeFilter_key:
+			v.Key = new(string)
+			return d.ReadString(schemas.GenerationAttributeFilter_key, v.Key)
+		case schemas.GenerationAttributeFilter_operator:
+			var ev string
+			if err := d.ReadString(schemas.GenerationAttributeFilter_operator, &ev); err != nil {
+				return err
+			}
+			v.Operator = GenerationFilterOperator(ev)
+			return nil
+		case schemas.GenerationAttributeFilter_value:
+			return deserializeGenerationFilterValue(d, schemas.GenerationAttributeFilter_value, &v.Value)
+		}
+		return nil
+	})
+}
+
+// The failures in a dataset generation that share an error code.
+type GenerationErrorDetail struct {
+
+	// The number of sessions and traces that failed with this error code. Absent for
+	// a generation that finished before failures were counted by code. In that case,
+	// sessionIds is a sample.
+	Count *int32
+
+	// The error code, for example ACCESS_DENIED or EXPIRED_CREDENTIALS . New codes can
+	// be added.
+	ErrorCode *string
+
+	// A description of the error.
+	ErrorMessage *string
+
+	// Up to 10 of the sessions that failed with this error code. Each entry is a
+	// session ID, or the ID of a trace named in the request.
+	SessionIds []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *GenerationErrorDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GenerationErrorDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GenerationErrorDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Count != nil {
+		s.WriteInt32(schemas.GenerationErrorDetail_count, *v.Count)
+	}
+	if v.ErrorCode != nil {
+		s.WriteString(schemas.GenerationErrorDetail_errorCode, *v.ErrorCode)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.GenerationErrorDetail_errorMessage, *v.ErrorMessage)
+	}
+	if v.SessionIds != nil {
+		serializeGenerationErrorSessionIdList(s, schemas.GenerationErrorDetail_sessionIds, v.SessionIds)
+	}
+}
+func (v *GenerationErrorDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GenerationErrorDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GenerationErrorDetail_count:
+			v.Count = new(int32)
+			return d.ReadInt32(schemas.GenerationErrorDetail_count, v.Count)
+		case schemas.GenerationErrorDetail_errorCode:
+			v.ErrorCode = new(string)
+			return d.ReadString(schemas.GenerationErrorDetail_errorCode, v.ErrorCode)
+		case schemas.GenerationErrorDetail_errorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.GenerationErrorDetail_errorMessage, v.ErrorMessage)
+		case schemas.GenerationErrorDetail_sessionIds:
+			return deserializeGenerationErrorSessionIdList(d, schemas.GenerationErrorDetail_sessionIds, &v.SessionIds)
+		}
+		return nil
+	})
+}
+
+// Conditions that a session must meet to be selected. A session must meet every
+// condition you specify. Attribute and turn count filters work with any source.
+// Evaluator filters need a source that has evaluation results.
+type GenerationFilters struct {
+
+	// Attribute conditions, up to 5. A session must meet all of them. An attribute on
+	// a span matches when any span in the session meets the condition.
+	AttributeFilters []GenerationAttributeFilter
+
+	// Conditions on evaluation results, up to 10. A session must meet all of them.
+	// You can use these only with an onlineEvaluation or batchEvaluation source. A
+	// cloudWatchLogs source has no evaluation results.
+	EvaluatorFilters []EvaluatorFilter
+
+	// The range of turns a session can have. For example, set max to 1 for
+	// single-turn sessions only, or min to 2 for multi-turn sessions only. Sessions
+	// with more than 100 turns are never selected.
+	TurnCount *TurnCountRange
+
+	noSmithyDocumentSerde
+}
+
+func (v *GenerationFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GenerationFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GenerationFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributeFilters != nil {
+		serializeGenerationAttributeFilterList(s, schemas.GenerationFilters_attributeFilters, v.AttributeFilters)
+	}
+	if v.EvaluatorFilters != nil {
+		serializeEvaluatorFilterList(s, schemas.GenerationFilters_evaluatorFilters, v.EvaluatorFilters)
+	}
+	if v.TurnCount != nil {
+		s.WriteStruct(schemas.GenerationFilters_turnCount)
+		v.TurnCount.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GenerationFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GenerationFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GenerationFilters_attributeFilters:
+			return deserializeGenerationAttributeFilterList(d, schemas.GenerationFilters_attributeFilters, &v.AttributeFilters)
+		case schemas.GenerationFilters_evaluatorFilters:
+			return deserializeEvaluatorFilterList(d, schemas.GenerationFilters_evaluatorFilters, &v.EvaluatorFilters)
+		case schemas.GenerationFilters_turnCount:
+			v.TurnCount = &TurnCountRange{}
+			return v.TurnCount.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The value a filter compares with. Specify exactly one. Attribute filters
+// support all three types. Evaluator filters support stringValue and doubleValue .
+//
+// The following types satisfy this interface:
+//
+//	GenerationFilterValueMemberBooleanValue
+//	GenerationFilterValueMemberDoubleValue
+//	GenerationFilterValueMemberStringValue
+type GenerationFilterValue interface {
+	isGenerationFilterValue()
+}
+
+// A Boolean value.
+type GenerationFilterValueMemberBooleanValue struct {
+	Value bool
+
+	noSmithyDocumentSerde
+}
+
+func (*GenerationFilterValueMemberBooleanValue) isGenerationFilterValue() {}
+func (v *GenerationFilterValueMemberBooleanValue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteBool(schemas.GenerationFilterValue_booleanValue, v.Value)
+}
+func (v *GenerationFilterValueMemberBooleanValue) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadBool(schemas.GenerationFilterValue_booleanValue, &v.Value)
+}
+
+// A numeric value.
+type GenerationFilterValueMemberDoubleValue struct {
+	Value float64
+
+	noSmithyDocumentSerde
+}
+
+func (*GenerationFilterValueMemberDoubleValue) isGenerationFilterValue() {}
+func (v *GenerationFilterValueMemberDoubleValue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteFloat64(schemas.GenerationFilterValue_doubleValue, v.Value)
+}
+func (v *GenerationFilterValueMemberDoubleValue) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadFloat64(schemas.GenerationFilterValue_doubleValue, &v.Value)
+}
+
+// A string value.
+type GenerationFilterValueMemberStringValue struct {
+	Value string
+
+	noSmithyDocumentSerde
+}
+
+func (*GenerationFilterValueMemberStringValue) isGenerationFilterValue() {}
+func (v *GenerationFilterValueMemberStringValue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.GenerationFilterValue_stringValue, v.Value)
+}
+func (v *GenerationFilterValueMemberStringValue) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.GenerationFilterValue_stringValue, &v.Value)
+}
+
+// The number of session and trace IDs a dataset generation was started with.
+type GenerationIdentifierCounts struct {
+
+	// The number of session IDs in the request.
+	SessionIdCount *int32
+
+	// The number of trace IDs in the request.
+	TraceIdCount *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *GenerationIdentifierCounts) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GenerationIdentifierCounts)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GenerationIdentifierCounts) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SessionIdCount != nil {
+		s.WriteInt32(schemas.GenerationIdentifierCounts_sessionIdCount, *v.SessionIdCount)
+	}
+	if v.TraceIdCount != nil {
+		s.WriteInt32(schemas.GenerationIdentifierCounts_traceIdCount, *v.TraceIdCount)
+	}
+}
+func (v *GenerationIdentifierCounts) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GenerationIdentifierCounts, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GenerationIdentifierCounts_sessionIdCount:
+			v.SessionIdCount = new(int32)
+			return d.ReadInt32(schemas.GenerationIdentifierCounts_sessionIdCount, v.SessionIdCount)
+		case schemas.GenerationIdentifierCounts_traceIdCount:
+			v.TraceIdCount = new(int32)
+			return d.ReadInt32(schemas.GenerationIdentifierCounts_traceIdCount, v.TraceIdCount)
+		}
+		return nil
+	})
+}
+
+// The sessions and traces to generate examples from. Specify at least one session
+// ID or trace ID. A session with more than 100 turns is reported as an error and
+// produces no example.
+type GenerationIdentifiers struct {
+
+	// The IDs of the sessions to use, up to 25.
+	SessionIds []string
+
+	// The IDs of the traces to use, up to 25.
+	TraceIds []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *GenerationIdentifiers) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GenerationIdentifiers)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GenerationIdentifiers) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SessionIds != nil {
+		serializeGenerationSessionIdList(s, schemas.GenerationIdentifiers_sessionIds, v.SessionIds)
+	}
+	if v.TraceIds != nil {
+		serializeGenerationTraceIdList(s, schemas.GenerationIdentifiers_traceIds, v.TraceIds)
+	}
+}
+func (v *GenerationIdentifiers) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GenerationIdentifiers, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GenerationIdentifiers_sessionIds:
+			return deserializeGenerationSessionIdList(d, schemas.GenerationIdentifiers_sessionIds, &v.SessionIds)
+		case schemas.GenerationIdentifiers_traceIds:
+			return deserializeGenerationTraceIdList(d, schemas.GenerationIdentifiers_traceIds, &v.TraceIds)
+		}
+		return nil
+	})
+}
+
+// Counts of the sessions, scenarios and examples a dataset generation has
+// processed.
+type GenerationResults struct {
+
+	// The number of added examples that have reference fields.
+	ExamplesWithGroundTruth *int32
+
+	// The number of examples added to the dataset's draft.
+	ExamplesWritten *int32
+
+	// The number of scenarios left out as duplicates, of each other or of examples
+	// already in the draft.
+	ScenariosDeduplicated *int32
+
+	// The number of scenarios generated.
+	ScenariosGenerated *int32
+
+	// The number of sessions dropped because of an error. See errorDetails for the
+	// errors.
+	SessionsFailed *int32
+
+	// The number of sessions that matched the filters or were named in the request,
+	// before sampling. This includes sessions that later failed.
+	SessionsMatched *int32
+
+	// The number of sessions left after sampling.
+	SessionsSelected *int32
+
+	// The number of sessions left out because an evaluator filter had no result to
+	// compare, either because the session wasn't evaluated yet or because the
+	// evaluation failed.
+	SessionsUnscored *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *GenerationResults) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GenerationResults)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GenerationResults) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExamplesWithGroundTruth != nil {
+		s.WriteInt32(schemas.GenerationResults_examplesWithGroundTruth, *v.ExamplesWithGroundTruth)
+	}
+	if v.ExamplesWritten != nil {
+		s.WriteInt32(schemas.GenerationResults_examplesWritten, *v.ExamplesWritten)
+	}
+	if v.ScenariosDeduplicated != nil {
+		s.WriteInt32(schemas.GenerationResults_scenariosDeduplicated, *v.ScenariosDeduplicated)
+	}
+	if v.ScenariosGenerated != nil {
+		s.WriteInt32(schemas.GenerationResults_scenariosGenerated, *v.ScenariosGenerated)
+	}
+	if v.SessionsFailed != nil {
+		s.WriteInt32(schemas.GenerationResults_sessionsFailed, *v.SessionsFailed)
+	}
+	if v.SessionsMatched != nil {
+		s.WriteInt32(schemas.GenerationResults_sessionsMatched, *v.SessionsMatched)
+	}
+	if v.SessionsSelected != nil {
+		s.WriteInt32(schemas.GenerationResults_sessionsSelected, *v.SessionsSelected)
+	}
+	if v.SessionsUnscored != nil {
+		s.WriteInt32(schemas.GenerationResults_sessionsUnscored, *v.SessionsUnscored)
+	}
+}
+func (v *GenerationResults) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GenerationResults, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GenerationResults_examplesWithGroundTruth:
+			v.ExamplesWithGroundTruth = new(int32)
+			return d.ReadInt32(schemas.GenerationResults_examplesWithGroundTruth, v.ExamplesWithGroundTruth)
+		case schemas.GenerationResults_examplesWritten:
+			v.ExamplesWritten = new(int32)
+			return d.ReadInt32(schemas.GenerationResults_examplesWritten, v.ExamplesWritten)
+		case schemas.GenerationResults_scenariosDeduplicated:
+			v.ScenariosDeduplicated = new(int32)
+			return d.ReadInt32(schemas.GenerationResults_scenariosDeduplicated, v.ScenariosDeduplicated)
+		case schemas.GenerationResults_scenariosGenerated:
+			v.ScenariosGenerated = new(int32)
+			return d.ReadInt32(schemas.GenerationResults_scenariosGenerated, v.ScenariosGenerated)
+		case schemas.GenerationResults_sessionsFailed:
+			v.SessionsFailed = new(int32)
+			return d.ReadInt32(schemas.GenerationResults_sessionsFailed, v.SessionsFailed)
+		case schemas.GenerationResults_sessionsMatched:
+			v.SessionsMatched = new(int32)
+			return d.ReadInt32(schemas.GenerationResults_sessionsMatched, v.SessionsMatched)
+		case schemas.GenerationResults_sessionsSelected:
+			v.SessionsSelected = new(int32)
+			return d.ReadInt32(schemas.GenerationResults_sessionsSelected, v.SessionsSelected)
+		case schemas.GenerationResults_sessionsUnscored:
+			v.SessionsUnscored = new(int32)
+			return d.ReadInt32(schemas.GenerationResults_sessionsUnscored, v.SessionsUnscored)
+		}
+		return nil
+	})
+}
+
+// How many scenarios a dataset generation produces.
+type GenerationSamplingConfig struct {
+
+	// The maximum number of scenarios to generate, from 1 to 1,000. The default is
+	// 100. The generation produces at most one scenario for each selected session. The
+	// dataset's draft examples plus this value can't be more than 1,000.
+	MaxScenarios *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *GenerationSamplingConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GenerationSamplingConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GenerationSamplingConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxScenarios != nil {
+		s.WriteInt32(schemas.GenerationSamplingConfig_maxScenarios, *v.MaxScenarios)
+	}
+}
+func (v *GenerationSamplingConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GenerationSamplingConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GenerationSamplingConfig_maxScenarios:
+			v.MaxScenarios = new(int32)
+			return d.ReadInt32(schemas.GenerationSamplingConfig_maxScenarios, v.MaxScenarios)
+		}
+		return nil
+	})
+}
+
+// How a dataset generation chooses sessions. Specify exactly one: filters, to
+// have AgentCore find matching sessions, or identifiers, to name the sessions and
+// traces yourself. Sessions and traces you name aren't filtered further.
+//
+// The following types satisfy this interface:
+//
+//	GenerationSelectionMemberFilters
+//	GenerationSelectionMemberIdentifiers
+type GenerationSelection interface {
+	isGenerationSelection()
+}
+
+// Conditions that a session must meet to be selected.
+type GenerationSelectionMemberFilters struct {
+	Value GenerationFilters
+
+	noSmithyDocumentSerde
+}
+
+func (*GenerationSelectionMemberFilters) isGenerationSelection() {}
+func (v *GenerationSelectionMemberFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GenerationSelection_filters)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *GenerationSelectionMemberFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The sessions and traces to use.
+type GenerationSelectionMemberIdentifiers struct {
+	Value GenerationIdentifiers
+
+	noSmithyDocumentSerde
+}
+
+func (*GenerationSelectionMemberIdentifiers) isGenerationSelection() {}
+func (v *GenerationSelectionMemberIdentifiers) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GenerationSelection_identifiers)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *GenerationSelectionMemberIdentifiers) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// How a dataset generation was asked to choose sessions. Filters are returned as
+// submitted. Session and trace IDs are returned as counts, and the IDs themselves
+// are never returned.
+//
+// The following types satisfy this interface:
+//
+//	GenerationSelectionRecordMemberFilters
+//	GenerationSelectionRecordMemberIdentifiers
+type GenerationSelectionRecord interface {
+	isGenerationSelectionRecord()
+}
+
+// The filters the generation was started with.
+type GenerationSelectionRecordMemberFilters struct {
+	Value GenerationFilters
+
+	noSmithyDocumentSerde
+}
+
+func (*GenerationSelectionRecordMemberFilters) isGenerationSelectionRecord() {}
+func (v *GenerationSelectionRecordMemberFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GenerationSelectionRecord_filters)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *GenerationSelectionRecordMemberFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The number of session and trace IDs the generation was started with.
+type GenerationSelectionRecordMemberIdentifiers struct {
+	Value GenerationIdentifierCounts
+
+	noSmithyDocumentSerde
+}
+
+func (*GenerationSelectionRecordMemberIdentifiers) isGenerationSelectionRecord() {}
+func (v *GenerationSelectionRecordMemberIdentifiers) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GenerationSelectionRecord_identifiers)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *GenerationSelectionRecordMemberIdentifiers) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The source of a dataset generation.
+//
+// The following types satisfy this interface:
+//
+//	GenerationSourceMemberTraceGeneration
+type GenerationSource interface {
+	isGenerationSource()
+}
+
+// Generates examples from your agent's traces.
+type GenerationSourceMemberTraceGeneration struct {
+	Value TraceGenerationSource
+
+	noSmithyDocumentSerde
+}
+
+func (*GenerationSourceMemberTraceGeneration) isGenerationSource() {}
+func (v *GenerationSourceMemberTraceGeneration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GenerationSource_traceGeneration)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *GenerationSourceMemberTraceGeneration) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The source a dataset generation was started with.
+//
+// The following types satisfy this interface:
+//
+//	GenerationSourceRecordMemberTraceGeneration
+type GenerationSourceRecord interface {
+	isGenerationSourceRecord()
+}
+
+// The trace source the generation was started with.
+type GenerationSourceRecordMemberTraceGeneration struct {
+	Value TraceGenerationRecord
+
+	noSmithyDocumentSerde
+}
+
+func (*GenerationSourceRecordMemberTraceGeneration) isGenerationSourceRecord() {}
+func (v *GenerationSourceRecordMemberTraceGeneration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GenerationSourceRecord_traceGeneration)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *GenerationSourceRecordMemberTraceGeneration) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Reference fields to copy from the sessions into the generated examples.
+type GroundTruthConfig struct {
+
+	// The reference fields to copy. Values are copied from the session as observed,
+	// not generated.
+	//
+	// This member is required.
+	Fields []GroundTruthField
+
+	// Evaluator conditions that a selected session must also meet to have reference
+	// fields copied. If you don't specify these, the generation uses the evaluator
+	// filters from selection . If the selection names sessions and traces by ID, every
+	// selected session gets reference fields. Specify an empty list to give every
+	// selected session reference fields. You can't specify quality filters with a
+	// cloudWatchLogs source.
+	QualityFilters []EvaluatorFilter
+
+	noSmithyDocumentSerde
+}
+
+func (v *GroundTruthConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GroundTruthConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GroundTruthConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Fields != nil {
+		serializeGroundTruthFieldList(s, schemas.GroundTruthConfig_fields, v.Fields)
+	}
+	if v.QualityFilters != nil {
+		serializeEvaluatorFilterList(s, schemas.GroundTruthConfig_qualityFilters, v.QualityFilters)
+	}
+}
+func (v *GroundTruthConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GroundTruthConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GroundTruthConfig_fields:
+			return deserializeGroundTruthFieldList(d, schemas.GroundTruthConfig_fields, &v.Fields)
+		case schemas.GroundTruthConfig_qualityFilters:
+			return deserializeEvaluatorFilterList(d, schemas.GroundTruthConfig_qualityFilters, &v.QualityFilters)
+		}
+		return nil
+	})
+}
+
+// Where to pull ground truth from.
 //
 // The following types satisfy this interface:
 //
@@ -1747,7 +6802,7 @@ type GroundTruthSource interface {
 	isGroundTruthSource()
 }
 
-// Provide ground truth inline
+// Inline ground truth data provided directly in the request.
 type GroundTruthSourceMemberInline struct {
 	Value InlineGroundTruth
 
@@ -1755,6 +6810,14 @@ type GroundTruthSourceMemberInline struct {
 }
 
 func (*GroundTruthSourceMemberInline) isGroundTruthSource() {}
+func (v *GroundTruthSourceMemberInline) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GroundTruthSource_inline)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *GroundTruthSourceMemberInline) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Ground truth data for a single conversation turn.
 type GroundTruthTurn struct {
@@ -1766,6 +6829,32 @@ type GroundTruthTurn struct {
 	Input GroundTruthTurnInput
 
 	noSmithyDocumentSerde
+}
+
+func (v *GroundTruthTurn) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GroundTruthTurn)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GroundTruthTurn) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExpectedResponse != nil {
+		serializeEvaluationContent(s, schemas.GroundTruthTurn_expectedResponse, v.ExpectedResponse)
+	}
+	if v.Input != nil {
+		serializeGroundTruthTurnInput(s, schemas.GroundTruthTurn_input, v.Input)
+	}
+}
+func (v *GroundTruthTurn) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GroundTruthTurn, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GroundTruthTurn_expectedResponse:
+			return deserializeEvaluationContent(d, schemas.GroundTruthTurn_expectedResponse, &v.ExpectedResponse)
+		case schemas.GroundTruthTurn_input:
+			return deserializeGroundTruthTurnInput(d, schemas.GroundTruthTurn_input, &v.Input)
+		}
+		return nil
+	})
 }
 
 // The input for a ground truth conversation turn.
@@ -1785,6 +6874,12 @@ type GroundTruthTurnInputMemberPrompt struct {
 }
 
 func (*GroundTruthTurnInputMemberPrompt) isGroundTruthTurnInput() {}
+func (v *GroundTruthTurnInputMemberPrompt) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.GroundTruthTurnInput_prompt, v.Value)
+}
+func (v *GroundTruthTurnInputMemberPrompt) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.GroundTruthTurnInput_prompt, &v.Value)
+}
 
 // Configuration for AgentCore Browser.
 type HarnessAgentCoreBrowserConfig struct {
@@ -1795,6 +6890,28 @@ type HarnessAgentCoreBrowserConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *HarnessAgentCoreBrowserConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessAgentCoreBrowserConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessAgentCoreBrowserConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BrowserArn != nil {
+		s.WriteString(schemas.HarnessAgentCoreBrowserConfig_browserArn, *v.BrowserArn)
+	}
+}
+func (v *HarnessAgentCoreBrowserConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessAgentCoreBrowserConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessAgentCoreBrowserConfig_browserArn:
+			v.BrowserArn = new(string)
+			return d.ReadString(schemas.HarnessAgentCoreBrowserConfig_browserArn, v.BrowserArn)
+		}
+		return nil
+	})
+}
+
 // Configuration for AgentCore Code Interpreter.
 type HarnessAgentCoreCodeInterpreterConfig struct {
 
@@ -1802,6 +6919,28 @@ type HarnessAgentCoreCodeInterpreterConfig struct {
 	CodeInterpreterArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *HarnessAgentCoreCodeInterpreterConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessAgentCoreCodeInterpreterConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessAgentCoreCodeInterpreterConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CodeInterpreterArn != nil {
+		s.WriteString(schemas.HarnessAgentCoreCodeInterpreterConfig_codeInterpreterArn, *v.CodeInterpreterArn)
+	}
+}
+func (v *HarnessAgentCoreCodeInterpreterConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessAgentCoreCodeInterpreterConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessAgentCoreCodeInterpreterConfig_codeInterpreterArn:
+			v.CodeInterpreterArn = new(string)
+			return d.ReadString(schemas.HarnessAgentCoreCodeInterpreterConfig_codeInterpreterArn, v.CodeInterpreterArn)
+		}
+		return nil
+	})
 }
 
 // Configuration for AgentCore Gateway.
@@ -1819,6 +6958,33 @@ type HarnessAgentCoreGatewayConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *HarnessAgentCoreGatewayConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessAgentCoreGatewayConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessAgentCoreGatewayConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GatewayArn != nil {
+		s.WriteString(schemas.HarnessAgentCoreGatewayConfig_gatewayArn, *v.GatewayArn)
+	}
+	if v.OutboundAuth != nil {
+		serializeHarnessGatewayOutboundAuth(s, schemas.HarnessAgentCoreGatewayConfig_outboundAuth, v.OutboundAuth)
+	}
+}
+func (v *HarnessAgentCoreGatewayConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessAgentCoreGatewayConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessAgentCoreGatewayConfig_gatewayArn:
+			v.GatewayArn = new(string)
+			return d.ReadString(schemas.HarnessAgentCoreGatewayConfig_gatewayArn, v.GatewayArn)
+		case schemas.HarnessAgentCoreGatewayConfig_outboundAuth:
+			return deserializeHarnessGatewayOutboundAuth(d, schemas.HarnessAgentCoreGatewayConfig_outboundAuth, &v.OutboundAuth)
+		}
+		return nil
+	})
+}
+
 // Configuration for an Amazon Bedrock model provider.
 type HarnessBedrockModelConfig struct {
 
@@ -1826,6 +6992,12 @@ type HarnessBedrockModelConfig struct {
 	//
 	// This member is required.
 	ModelId *string
+
+	// Provider-specific parameters passed through to the model provider unchanged.
+	AdditionalParams document.Interface
+
+	// The API format to use when calling the Bedrock provider.
+	ApiFormat HarnessBedrockApiFormat
 
 	// The maximum number of tokens to allow in the generated response per iteration.
 	MaxTokens *int32
@@ -1837,6 +7009,68 @@ type HarnessBedrockModelConfig struct {
 	TopP *float32
 
 	noSmithyDocumentSerde
+}
+
+func (v *HarnessBedrockModelConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessBedrockModelConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessBedrockModelConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdditionalParams != nil {
+		s.WriteDocument(schemas.HarnessBedrockModelConfig_additionalParams, &smithydocument.Opaque{Value: v.AdditionalParams})
+	}
+	if v.ApiFormat != "" {
+		s.WriteString(schemas.HarnessBedrockModelConfig_apiFormat, string(v.ApiFormat))
+	}
+	if v.MaxTokens != nil {
+		s.WriteInt32(schemas.HarnessBedrockModelConfig_maxTokens, *v.MaxTokens)
+	}
+	if v.ModelId != nil {
+		s.WriteString(schemas.HarnessBedrockModelConfig_modelId, *v.ModelId)
+	}
+	if v.Temperature != nil {
+		s.WriteFloat32(schemas.HarnessBedrockModelConfig_temperature, *v.Temperature)
+	}
+	if v.TopP != nil {
+		s.WriteFloat32(schemas.HarnessBedrockModelConfig_topP, *v.TopP)
+	}
+}
+func (v *HarnessBedrockModelConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessBedrockModelConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessBedrockModelConfig_additionalParams:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.HarnessBedrockModelConfig_additionalParams, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.AdditionalParams = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		case schemas.HarnessBedrockModelConfig_apiFormat:
+			var ev string
+			if err := d.ReadString(schemas.HarnessBedrockModelConfig_apiFormat, &ev); err != nil {
+				return err
+			}
+			v.ApiFormat = HarnessBedrockApiFormat(ev)
+			return nil
+		case schemas.HarnessBedrockModelConfig_maxTokens:
+			v.MaxTokens = new(int32)
+			return d.ReadInt32(schemas.HarnessBedrockModelConfig_maxTokens, v.MaxTokens)
+		case schemas.HarnessBedrockModelConfig_modelId:
+			v.ModelId = new(string)
+			return d.ReadString(schemas.HarnessBedrockModelConfig_modelId, v.ModelId)
+		case schemas.HarnessBedrockModelConfig_temperature:
+			v.Temperature = new(float32)
+			return d.ReadFloat32(schemas.HarnessBedrockModelConfig_temperature, v.Temperature)
+		case schemas.HarnessBedrockModelConfig_topP:
+			v.TopP = new(float32)
+			return d.ReadFloat32(schemas.HarnessBedrockModelConfig_topP, v.TopP)
+		}
+		return nil
+	})
 }
 
 // A content block within a message.
@@ -1859,6 +7093,12 @@ type HarnessContentBlockMemberReasoningContent struct {
 }
 
 func (*HarnessContentBlockMemberReasoningContent) isHarnessContentBlock() {}
+func (v *HarnessContentBlockMemberReasoningContent) Serialize(s smithy.ShapeSerializer) {
+	serializeHarnessReasoningContentBlock(s, schemas.HarnessContentBlock_reasoningContent, v.Value)
+}
+func (v *HarnessContentBlockMemberReasoningContent) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeHarnessReasoningContentBlock(d, schemas.HarnessContentBlock_reasoningContent, &v.Value)
+}
 
 // Text content.
 type HarnessContentBlockMemberText struct {
@@ -1868,6 +7108,12 @@ type HarnessContentBlockMemberText struct {
 }
 
 func (*HarnessContentBlockMemberText) isHarnessContentBlock() {}
+func (v *HarnessContentBlockMemberText) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.HarnessContentBlock_text, v.Value)
+}
+func (v *HarnessContentBlockMemberText) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.HarnessContentBlock_text, &v.Value)
+}
 
 // A tool execution result.
 type HarnessContentBlockMemberToolResult struct {
@@ -1877,6 +7123,14 @@ type HarnessContentBlockMemberToolResult struct {
 }
 
 func (*HarnessContentBlockMemberToolResult) isHarnessContentBlock() {}
+func (v *HarnessContentBlockMemberToolResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessContentBlock_toolResult)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessContentBlockMemberToolResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A tool use request from the model.
 type HarnessContentBlockMemberToolUse struct {
@@ -1886,6 +7140,14 @@ type HarnessContentBlockMemberToolUse struct {
 }
 
 func (*HarnessContentBlockMemberToolUse) isHarnessContentBlock() {}
+func (v *HarnessContentBlockMemberToolUse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessContentBlock_toolUse)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessContentBlockMemberToolUse) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A delta update to a content block.
 //
@@ -1894,6 +7156,7 @@ func (*HarnessContentBlockMemberToolUse) isHarnessContentBlock() {}
 //	HarnessContentBlockDeltaMemberReasoningContent
 //	HarnessContentBlockDeltaMemberText
 //	HarnessContentBlockDeltaMemberToolResult
+//	HarnessContentBlockDeltaMemberToolResultMetadata
 //	HarnessContentBlockDeltaMemberToolUse
 type HarnessContentBlockDelta interface {
 	isHarnessContentBlockDelta()
@@ -1907,6 +7170,12 @@ type HarnessContentBlockDeltaMemberReasoningContent struct {
 }
 
 func (*HarnessContentBlockDeltaMemberReasoningContent) isHarnessContentBlockDelta() {}
+func (v *HarnessContentBlockDeltaMemberReasoningContent) Serialize(s smithy.ShapeSerializer) {
+	serializeHarnessReasoningContentBlockDelta(s, schemas.HarnessContentBlockDelta_reasoningContent, v.Value)
+}
+func (v *HarnessContentBlockDeltaMemberReasoningContent) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeHarnessReasoningContentBlockDelta(d, schemas.HarnessContentBlockDelta_reasoningContent, &v.Value)
+}
 
 // A text delta.
 type HarnessContentBlockDeltaMemberText struct {
@@ -1916,6 +7185,12 @@ type HarnessContentBlockDeltaMemberText struct {
 }
 
 func (*HarnessContentBlockDeltaMemberText) isHarnessContentBlockDelta() {}
+func (v *HarnessContentBlockDeltaMemberText) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.HarnessContentBlockDelta_text, v.Value)
+}
+func (v *HarnessContentBlockDeltaMemberText) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.HarnessContentBlockDelta_text, &v.Value)
+}
 
 // A tool result delta.
 type HarnessContentBlockDeltaMemberToolResult struct {
@@ -1925,6 +7200,29 @@ type HarnessContentBlockDeltaMemberToolResult struct {
 }
 
 func (*HarnessContentBlockDeltaMemberToolResult) isHarnessContentBlockDelta() {}
+func (v *HarnessContentBlockDeltaMemberToolResult) Serialize(s smithy.ShapeSerializer) {
+	serializeHarnessToolResultBlocksDelta(s, schemas.HarnessContentBlockDelta_toolResult, v.Value)
+}
+func (v *HarnessContentBlockDeltaMemberToolResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeHarnessToolResultBlocksDelta(d, schemas.HarnessContentBlockDelta_toolResult, &v.Value)
+}
+
+// A tool result metadata delta.
+type HarnessContentBlockDeltaMemberToolResultMetadata struct {
+	Value HarnessToolResultMetadataBlockDelta
+
+	noSmithyDocumentSerde
+}
+
+func (*HarnessContentBlockDeltaMemberToolResultMetadata) isHarnessContentBlockDelta() {}
+func (v *HarnessContentBlockDeltaMemberToolResultMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessContentBlockDelta_toolResultMetadata)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessContentBlockDeltaMemberToolResultMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A tool use input delta.
 type HarnessContentBlockDeltaMemberToolUse struct {
@@ -1934,6 +7232,14 @@ type HarnessContentBlockDeltaMemberToolUse struct {
 }
 
 func (*HarnessContentBlockDeltaMemberToolUse) isHarnessContentBlockDelta() {}
+func (v *HarnessContentBlockDeltaMemberToolUse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessContentBlockDelta_toolUse)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessContentBlockDeltaMemberToolUse) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Event containing a delta update to a content block.
 type HarnessContentBlockDeltaEvent struct {
@@ -1949,6 +7255,33 @@ type HarnessContentBlockDeltaEvent struct {
 	Delta HarnessContentBlockDelta
 
 	noSmithyDocumentSerde
+}
+
+func (v *HarnessContentBlockDeltaEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessContentBlockDeltaEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessContentBlockDeltaEvent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContentBlockIndex != nil {
+		s.WriteInt32(schemas.HarnessContentBlockDeltaEvent_contentBlockIndex, *v.ContentBlockIndex)
+	}
+	if v.Delta != nil {
+		serializeHarnessContentBlockDelta(s, schemas.HarnessContentBlockDeltaEvent_delta, v.Delta)
+	}
+}
+func (v *HarnessContentBlockDeltaEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessContentBlockDeltaEvent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessContentBlockDeltaEvent_contentBlockIndex:
+			v.ContentBlockIndex = new(int32)
+			return d.ReadInt32(schemas.HarnessContentBlockDeltaEvent_contentBlockIndex, v.ContentBlockIndex)
+		case schemas.HarnessContentBlockDeltaEvent_delta:
+			return deserializeHarnessContentBlockDelta(d, schemas.HarnessContentBlockDeltaEvent_delta, &v.Delta)
+		}
+		return nil
+	})
 }
 
 // The start payload for a content block.
@@ -1969,6 +7302,14 @@ type HarnessContentBlockStartMemberToolResult struct {
 }
 
 func (*HarnessContentBlockStartMemberToolResult) isHarnessContentBlockStart() {}
+func (v *HarnessContentBlockStartMemberToolResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessContentBlockStart_toolResult)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessContentBlockStartMemberToolResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Start of a tool use content block.
 type HarnessContentBlockStartMemberToolUse struct {
@@ -1978,6 +7319,14 @@ type HarnessContentBlockStartMemberToolUse struct {
 }
 
 func (*HarnessContentBlockStartMemberToolUse) isHarnessContentBlockStart() {}
+func (v *HarnessContentBlockStartMemberToolUse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessContentBlockStart_toolUse)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessContentBlockStartMemberToolUse) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Event indicating the start of a content block.
 type HarnessContentBlockStartEvent struct {
@@ -1995,6 +7344,33 @@ type HarnessContentBlockStartEvent struct {
 	noSmithyDocumentSerde
 }
 
+func (v *HarnessContentBlockStartEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessContentBlockStartEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessContentBlockStartEvent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContentBlockIndex != nil {
+		s.WriteInt32(schemas.HarnessContentBlockStartEvent_contentBlockIndex, *v.ContentBlockIndex)
+	}
+	if v.Start != nil {
+		serializeHarnessContentBlockStart(s, schemas.HarnessContentBlockStartEvent_start, v.Start)
+	}
+}
+func (v *HarnessContentBlockStartEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessContentBlockStartEvent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessContentBlockStartEvent_contentBlockIndex:
+			v.ContentBlockIndex = new(int32)
+			return d.ReadInt32(schemas.HarnessContentBlockStartEvent_contentBlockIndex, v.ContentBlockIndex)
+		case schemas.HarnessContentBlockStartEvent_start:
+			return deserializeHarnessContentBlockStart(d, schemas.HarnessContentBlockStartEvent_start, &v.Start)
+		}
+		return nil
+	})
+}
+
 // Event indicating the end of a content block.
 type HarnessContentBlockStopEvent struct {
 
@@ -2004,6 +7380,28 @@ type HarnessContentBlockStopEvent struct {
 	ContentBlockIndex *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *HarnessContentBlockStopEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessContentBlockStopEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessContentBlockStopEvent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContentBlockIndex != nil {
+		s.WriteInt32(schemas.HarnessContentBlockStopEvent_contentBlockIndex, *v.ContentBlockIndex)
+	}
+}
+func (v *HarnessContentBlockStopEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessContentBlockStopEvent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessContentBlockStopEvent_contentBlockIndex:
+			v.ContentBlockIndex = new(int32)
+			return d.ReadInt32(schemas.HarnessContentBlockStopEvent_contentBlockIndex, v.ContentBlockIndex)
+		}
+		return nil
+	})
 }
 
 // Authentication method for calling a Gateway.
@@ -2025,6 +7423,14 @@ type HarnessGatewayOutboundAuthMemberAwsIam struct {
 }
 
 func (*HarnessGatewayOutboundAuthMemberAwsIam) isHarnessGatewayOutboundAuth() {}
+func (v *HarnessGatewayOutboundAuthMemberAwsIam) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessGatewayOutboundAuth_awsIam)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessGatewayOutboundAuthMemberAwsIam) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // No authentication.
 type HarnessGatewayOutboundAuthMemberNone struct {
@@ -2034,8 +7440,19 @@ type HarnessGatewayOutboundAuthMemberNone struct {
 }
 
 func (*HarnessGatewayOutboundAuthMemberNone) isHarnessGatewayOutboundAuth() {}
+func (v *HarnessGatewayOutboundAuthMemberNone) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessGatewayOutboundAuth_none)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessGatewayOutboundAuthMemberNone) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // OAuth 2.0 authentication via AgentCore Identity.
+//
+// The AUTHORIZATION_CODE grant type is not supported for outbound authentication
+// from a harness to an AgentCore Gateway, even when defaultReturnUrl is specified.
 type HarnessGatewayOutboundAuthMemberOauth struct {
 	Value OAuthCredentialProvider
 
@@ -2043,6 +7460,14 @@ type HarnessGatewayOutboundAuthMemberOauth struct {
 }
 
 func (*HarnessGatewayOutboundAuthMemberOauth) isHarnessGatewayOutboundAuth() {}
+func (v *HarnessGatewayOutboundAuthMemberOauth) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessGatewayOutboundAuth_oauth)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessGatewayOutboundAuthMemberOauth) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Configuration for a Google Gemini model provider. Requires an API key stored in
 // AgentCore Identity.
@@ -2058,6 +7483,10 @@ type HarnessGeminiModelConfig struct {
 	// This member is required.
 	ModelId *string
 
+	// Provider-specific parameters passed through to the Gemini model provider
+	// unchanged.
+	AdditionalParams document.Interface
+
 	// The maximum number of tokens to allow in the generated response per iteration.
 	MaxTokens *int32
 
@@ -2071,6 +7500,153 @@ type HarnessGeminiModelConfig struct {
 	TopP *float32
 
 	noSmithyDocumentSerde
+}
+
+func (v *HarnessGeminiModelConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessGeminiModelConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessGeminiModelConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdditionalParams != nil {
+		s.WriteDocument(schemas.HarnessGeminiModelConfig_additionalParams, &smithydocument.Opaque{Value: v.AdditionalParams})
+	}
+	if v.ApiKeyArn != nil {
+		s.WriteString(schemas.HarnessGeminiModelConfig_apiKeyArn, *v.ApiKeyArn)
+	}
+	if v.MaxTokens != nil {
+		s.WriteInt32(schemas.HarnessGeminiModelConfig_maxTokens, *v.MaxTokens)
+	}
+	if v.ModelId != nil {
+		s.WriteString(schemas.HarnessGeminiModelConfig_modelId, *v.ModelId)
+	}
+	if v.Temperature != nil {
+		s.WriteFloat32(schemas.HarnessGeminiModelConfig_temperature, *v.Temperature)
+	}
+	if v.TopK != nil {
+		s.WriteInt32(schemas.HarnessGeminiModelConfig_topK, *v.TopK)
+	}
+	if v.TopP != nil {
+		s.WriteFloat32(schemas.HarnessGeminiModelConfig_topP, *v.TopP)
+	}
+}
+func (v *HarnessGeminiModelConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessGeminiModelConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessGeminiModelConfig_additionalParams:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.HarnessGeminiModelConfig_additionalParams, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.AdditionalParams = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		case schemas.HarnessGeminiModelConfig_apiKeyArn:
+			v.ApiKeyArn = new(string)
+			return d.ReadString(schemas.HarnessGeminiModelConfig_apiKeyArn, v.ApiKeyArn)
+		case schemas.HarnessGeminiModelConfig_maxTokens:
+			v.MaxTokens = new(int32)
+			return d.ReadInt32(schemas.HarnessGeminiModelConfig_maxTokens, v.MaxTokens)
+		case schemas.HarnessGeminiModelConfig_modelId:
+			v.ModelId = new(string)
+			return d.ReadString(schemas.HarnessGeminiModelConfig_modelId, v.ModelId)
+		case schemas.HarnessGeminiModelConfig_temperature:
+			v.Temperature = new(float32)
+			return d.ReadFloat32(schemas.HarnessGeminiModelConfig_temperature, v.Temperature)
+		case schemas.HarnessGeminiModelConfig_topK:
+			v.TopK = new(int32)
+			return d.ReadInt32(schemas.HarnessGeminiModelConfig_topK, v.TopK)
+		case schemas.HarnessGeminiModelConfig_topP:
+			v.TopP = new(float32)
+			return d.ReadFloat32(schemas.HarnessGeminiModelConfig_topP, v.TopP)
+		}
+		return nil
+	})
+}
+
+// A lifecycle hook event emitted in the invocation stream for visibility into
+// hook decisions.
+type HarnessHookEvent struct {
+
+	// The unique identifier for this hook event.
+	//
+	// This member is required.
+	HookEventId *string
+
+	// The name of the hook that ran.
+	//
+	// This member is required.
+	Name *string
+
+	// The type of lifecycle hook event.
+	//
+	// This member is required.
+	Type HarnessHookEventType
+
+	// The decision applied to the hook event. This field is present only for blocking
+	// Lambda targets.
+	Decision HarnessHookDecision
+
+	// The optional reason for the applied decision.
+	Reason *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *HarnessHookEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessHookEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessHookEvent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Decision != "" {
+		s.WriteString(schemas.HarnessHookEvent_decision, string(v.Decision))
+	}
+	if v.HookEventId != nil {
+		s.WriteString(schemas.HarnessHookEvent_hookEventId, *v.HookEventId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.HarnessHookEvent_name, *v.Name)
+	}
+	if v.Reason != nil {
+		s.WriteString(schemas.HarnessHookEvent_reason, *v.Reason)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.HarnessHookEvent_type, string(v.Type))
+	}
+}
+func (v *HarnessHookEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessHookEvent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessHookEvent_decision:
+			var ev string
+			if err := d.ReadString(schemas.HarnessHookEvent_decision, &ev); err != nil {
+				return err
+			}
+			v.Decision = HarnessHookDecision(ev)
+			return nil
+		case schemas.HarnessHookEvent_hookEventId:
+			v.HookEventId = new(string)
+			return d.ReadString(schemas.HarnessHookEvent_hookEventId, v.HookEventId)
+		case schemas.HarnessHookEvent_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.HarnessHookEvent_name, v.Name)
+		case schemas.HarnessHookEvent_reason:
+			v.Reason = new(string)
+			return d.ReadString(schemas.HarnessHookEvent_reason, v.Reason)
+		case schemas.HarnessHookEvent_type:
+			var ev string
+			if err := d.ReadString(schemas.HarnessHookEvent_type, &ev); err != nil {
+				return err
+			}
+			v.Type = HarnessHookEventType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Configuration for an inline function tool. When the agent calls this tool, the
@@ -2090,6 +7666,135 @@ type HarnessInlineFunctionConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *HarnessInlineFunctionConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessInlineFunctionConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessInlineFunctionConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.HarnessInlineFunctionConfig_description, *v.Description)
+	}
+	if v.InputSchema != nil {
+		s.WriteDocument(schemas.HarnessInlineFunctionConfig_inputSchema, &smithydocument.Opaque{Value: v.InputSchema})
+	}
+}
+func (v *HarnessInlineFunctionConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessInlineFunctionConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessInlineFunctionConfig_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.HarnessInlineFunctionConfig_description, v.Description)
+		case schemas.HarnessInlineFunctionConfig_inputSchema:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.HarnessInlineFunctionConfig_inputSchema, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.InputSchema = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		}
+		return nil
+	})
+}
+
+// Configuration for a LiteLLM model provider, enabling connection to third-party
+// model providers.
+type HarnessLiteLlmModelConfig struct {
+
+	// The LiteLLM model identifier (e.g., "anthropic/claude-3-sonnet").
+	//
+	// This member is required.
+	ModelId *string
+
+	// Provider-specific parameters passed through to the model provider unchanged.
+	AdditionalParams document.Interface
+
+	// The base URL for the model provider's API endpoint.
+	ApiBase *string
+
+	// The ARN of the API key in AgentCore Identity for authenticating with the model
+	// provider.
+	ApiKeyArn *string
+
+	// The maximum number of tokens to allow in the generated response per iteration.
+	MaxTokens *int32
+
+	// The temperature to set when calling the model.
+	Temperature *float32
+
+	// The topP set when calling the model.
+	TopP *float32
+
+	noSmithyDocumentSerde
+}
+
+func (v *HarnessLiteLlmModelConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessLiteLlmModelConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessLiteLlmModelConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdditionalParams != nil {
+		s.WriteDocument(schemas.HarnessLiteLlmModelConfig_additionalParams, &smithydocument.Opaque{Value: v.AdditionalParams})
+	}
+	if v.ApiBase != nil {
+		s.WriteString(schemas.HarnessLiteLlmModelConfig_apiBase, *v.ApiBase)
+	}
+	if v.ApiKeyArn != nil {
+		s.WriteString(schemas.HarnessLiteLlmModelConfig_apiKeyArn, *v.ApiKeyArn)
+	}
+	if v.MaxTokens != nil {
+		s.WriteInt32(schemas.HarnessLiteLlmModelConfig_maxTokens, *v.MaxTokens)
+	}
+	if v.ModelId != nil {
+		s.WriteString(schemas.HarnessLiteLlmModelConfig_modelId, *v.ModelId)
+	}
+	if v.Temperature != nil {
+		s.WriteFloat32(schemas.HarnessLiteLlmModelConfig_temperature, *v.Temperature)
+	}
+	if v.TopP != nil {
+		s.WriteFloat32(schemas.HarnessLiteLlmModelConfig_topP, *v.TopP)
+	}
+}
+func (v *HarnessLiteLlmModelConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessLiteLlmModelConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessLiteLlmModelConfig_additionalParams:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.HarnessLiteLlmModelConfig_additionalParams, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.AdditionalParams = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		case schemas.HarnessLiteLlmModelConfig_apiBase:
+			v.ApiBase = new(string)
+			return d.ReadString(schemas.HarnessLiteLlmModelConfig_apiBase, v.ApiBase)
+		case schemas.HarnessLiteLlmModelConfig_apiKeyArn:
+			v.ApiKeyArn = new(string)
+			return d.ReadString(schemas.HarnessLiteLlmModelConfig_apiKeyArn, v.ApiKeyArn)
+		case schemas.HarnessLiteLlmModelConfig_maxTokens:
+			v.MaxTokens = new(int32)
+			return d.ReadInt32(schemas.HarnessLiteLlmModelConfig_maxTokens, v.MaxTokens)
+		case schemas.HarnessLiteLlmModelConfig_modelId:
+			v.ModelId = new(string)
+			return d.ReadString(schemas.HarnessLiteLlmModelConfig_modelId, v.ModelId)
+		case schemas.HarnessLiteLlmModelConfig_temperature:
+			v.Temperature = new(float32)
+			return d.ReadFloat32(schemas.HarnessLiteLlmModelConfig_temperature, v.Temperature)
+		case schemas.HarnessLiteLlmModelConfig_topP:
+			v.TopP = new(float32)
+			return d.ReadFloat32(schemas.HarnessLiteLlmModelConfig_topP, v.TopP)
+		}
+		return nil
+	})
+}
+
 // A message in the conversation.
 type HarnessMessage struct {
 
@@ -2106,6 +7811,37 @@ type HarnessMessage struct {
 	noSmithyDocumentSerde
 }
 
+func (v *HarnessMessage) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessMessage) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Content != nil {
+		serializeHarnessContentBlocks(s, schemas.HarnessMessage_content, v.Content)
+	}
+	if v.Role != "" {
+		s.WriteString(schemas.HarnessMessage_role, string(v.Role))
+	}
+}
+func (v *HarnessMessage) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessMessage_content:
+			return deserializeHarnessContentBlocks(d, schemas.HarnessMessage_content, &v.Content)
+		case schemas.HarnessMessage_role:
+			var ev string
+			if err := d.ReadString(schemas.HarnessMessage_role, &ev); err != nil {
+				return err
+			}
+			v.Role = HarnessConversationRole(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Event indicating the start of a message.
 type HarnessMessageStartEvent struct {
 
@@ -2117,6 +7853,32 @@ type HarnessMessageStartEvent struct {
 	noSmithyDocumentSerde
 }
 
+func (v *HarnessMessageStartEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessMessageStartEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessMessageStartEvent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Role != "" {
+		s.WriteString(schemas.HarnessMessageStartEvent_role, string(v.Role))
+	}
+}
+func (v *HarnessMessageStartEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessMessageStartEvent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessMessageStartEvent_role:
+			var ev string
+			if err := d.ReadString(schemas.HarnessMessageStartEvent_role, &ev); err != nil {
+				return err
+			}
+			v.Role = HarnessConversationRole(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Event indicating the end of a message.
 type HarnessMessageStopEvent struct {
 
@@ -2126,6 +7888,32 @@ type HarnessMessageStopEvent struct {
 	StopReason HarnessStopReason
 
 	noSmithyDocumentSerde
+}
+
+func (v *HarnessMessageStopEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessMessageStopEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessMessageStopEvent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StopReason != "" {
+		s.WriteString(schemas.HarnessMessageStopEvent_stopReason, string(v.StopReason))
+	}
+}
+func (v *HarnessMessageStopEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessMessageStopEvent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessMessageStopEvent_stopReason:
+			var ev string
+			if err := d.ReadString(schemas.HarnessMessageStopEvent_stopReason, &ev); err != nil {
+				return err
+			}
+			v.StopReason = HarnessStopReason(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Token usage and latency metrics for the invocation.
@@ -2144,12 +7932,45 @@ type HarnessMetadataEvent struct {
 	noSmithyDocumentSerde
 }
 
+func (v *HarnessMetadataEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessMetadataEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessMetadataEvent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Metrics != nil {
+		s.WriteStruct(schemas.HarnessMetadataEvent_metrics)
+		v.Metrics.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Usage != nil {
+		s.WriteStruct(schemas.HarnessMetadataEvent_usage)
+		v.Usage.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *HarnessMetadataEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessMetadataEvent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessMetadataEvent_metrics:
+			v.Metrics = &HarnessStreamMetrics{}
+			return v.Metrics.Deserialize(d)
+		case schemas.HarnessMetadataEvent_usage:
+			v.Usage = &HarnessTokenUsage{}
+			return v.Usage.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Specification of which model to use.
 //
 // The following types satisfy this interface:
 //
 //	HarnessModelConfigurationMemberBedrockModelConfig
 //	HarnessModelConfigurationMemberGeminiModelConfig
+//	HarnessModelConfigurationMemberLiteLlmModelConfig
 //	HarnessModelConfigurationMemberOpenAiModelConfig
 type HarnessModelConfiguration interface {
 	isHarnessModelConfiguration()
@@ -2163,6 +7984,14 @@ type HarnessModelConfigurationMemberBedrockModelConfig struct {
 }
 
 func (*HarnessModelConfigurationMemberBedrockModelConfig) isHarnessModelConfiguration() {}
+func (v *HarnessModelConfigurationMemberBedrockModelConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessModelConfiguration_bedrockModelConfig)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessModelConfigurationMemberBedrockModelConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Configuration for a Google Gemini model.
 type HarnessModelConfigurationMemberGeminiModelConfig struct {
@@ -2172,6 +8001,31 @@ type HarnessModelConfigurationMemberGeminiModelConfig struct {
 }
 
 func (*HarnessModelConfigurationMemberGeminiModelConfig) isHarnessModelConfiguration() {}
+func (v *HarnessModelConfigurationMemberGeminiModelConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessModelConfiguration_geminiModelConfig)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessModelConfigurationMemberGeminiModelConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The LiteLLM model configuration for connecting to third-party model providers.
+type HarnessModelConfigurationMemberLiteLlmModelConfig struct {
+	Value HarnessLiteLlmModelConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*HarnessModelConfigurationMemberLiteLlmModelConfig) isHarnessModelConfiguration() {}
+func (v *HarnessModelConfigurationMemberLiteLlmModelConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessModelConfiguration_liteLlmModelConfig)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessModelConfigurationMemberLiteLlmModelConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Configuration for an OpenAI model.
 type HarnessModelConfigurationMemberOpenAiModelConfig struct {
@@ -2181,6 +8035,14 @@ type HarnessModelConfigurationMemberOpenAiModelConfig struct {
 }
 
 func (*HarnessModelConfigurationMemberOpenAiModelConfig) isHarnessModelConfiguration() {}
+func (v *HarnessModelConfigurationMemberOpenAiModelConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessModelConfiguration_openAiModelConfig)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessModelConfigurationMemberOpenAiModelConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Configuration for an OpenAI model provider. Requires an API key stored in
 // AgentCore Identity.
@@ -2196,6 +8058,15 @@ type HarnessOpenAiModelConfig struct {
 	// This member is required.
 	ModelId *string
 
+	// Provider-specific parameters passed through to the model provider unchanged.
+	AdditionalParams document.Interface
+
+	// Optional custom endpoint URL for an OpenAI-compatible endpoint.
+	ApiBase *string
+
+	// The API format to use when calling the OpenAI provider.
+	ApiFormat HarnessOpenAiApiFormat
+
 	// The maximum number of tokens to allow in the generated response per iteration.
 	MaxTokens *int32
 
@@ -2206,6 +8077,80 @@ type HarnessOpenAiModelConfig struct {
 	TopP *float32
 
 	noSmithyDocumentSerde
+}
+
+func (v *HarnessOpenAiModelConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessOpenAiModelConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessOpenAiModelConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdditionalParams != nil {
+		s.WriteDocument(schemas.HarnessOpenAiModelConfig_additionalParams, &smithydocument.Opaque{Value: v.AdditionalParams})
+	}
+	if v.ApiBase != nil {
+		s.WriteString(schemas.HarnessOpenAiModelConfig_apiBase, *v.ApiBase)
+	}
+	if v.ApiFormat != "" {
+		s.WriteString(schemas.HarnessOpenAiModelConfig_apiFormat, string(v.ApiFormat))
+	}
+	if v.ApiKeyArn != nil {
+		s.WriteString(schemas.HarnessOpenAiModelConfig_apiKeyArn, *v.ApiKeyArn)
+	}
+	if v.MaxTokens != nil {
+		s.WriteInt32(schemas.HarnessOpenAiModelConfig_maxTokens, *v.MaxTokens)
+	}
+	if v.ModelId != nil {
+		s.WriteString(schemas.HarnessOpenAiModelConfig_modelId, *v.ModelId)
+	}
+	if v.Temperature != nil {
+		s.WriteFloat32(schemas.HarnessOpenAiModelConfig_temperature, *v.Temperature)
+	}
+	if v.TopP != nil {
+		s.WriteFloat32(schemas.HarnessOpenAiModelConfig_topP, *v.TopP)
+	}
+}
+func (v *HarnessOpenAiModelConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessOpenAiModelConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessOpenAiModelConfig_additionalParams:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.HarnessOpenAiModelConfig_additionalParams, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.AdditionalParams = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		case schemas.HarnessOpenAiModelConfig_apiBase:
+			v.ApiBase = new(string)
+			return d.ReadString(schemas.HarnessOpenAiModelConfig_apiBase, v.ApiBase)
+		case schemas.HarnessOpenAiModelConfig_apiFormat:
+			var ev string
+			if err := d.ReadString(schemas.HarnessOpenAiModelConfig_apiFormat, &ev); err != nil {
+				return err
+			}
+			v.ApiFormat = HarnessOpenAiApiFormat(ev)
+			return nil
+		case schemas.HarnessOpenAiModelConfig_apiKeyArn:
+			v.ApiKeyArn = new(string)
+			return d.ReadString(schemas.HarnessOpenAiModelConfig_apiKeyArn, v.ApiKeyArn)
+		case schemas.HarnessOpenAiModelConfig_maxTokens:
+			v.MaxTokens = new(int32)
+			return d.ReadInt32(schemas.HarnessOpenAiModelConfig_maxTokens, v.MaxTokens)
+		case schemas.HarnessOpenAiModelConfig_modelId:
+			v.ModelId = new(string)
+			return d.ReadString(schemas.HarnessOpenAiModelConfig_modelId, v.ModelId)
+		case schemas.HarnessOpenAiModelConfig_temperature:
+			v.Temperature = new(float32)
+			return d.ReadFloat32(schemas.HarnessOpenAiModelConfig_temperature, v.Temperature)
+		case schemas.HarnessOpenAiModelConfig_topP:
+			v.TopP = new(float32)
+			return d.ReadFloat32(schemas.HarnessOpenAiModelConfig_topP, v.TopP)
+		}
+		return nil
+	})
 }
 
 // Reasoning content from the model.
@@ -2226,6 +8171,14 @@ type HarnessReasoningContentBlockMemberReasoningText struct {
 }
 
 func (*HarnessReasoningContentBlockMemberReasoningText) isHarnessReasoningContentBlock() {}
+func (v *HarnessReasoningContentBlockMemberReasoningText) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessReasoningContentBlock_reasoningText)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessReasoningContentBlockMemberReasoningText) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Redacted reasoning content.
 type HarnessReasoningContentBlockMemberRedactedContent struct {
@@ -2235,6 +8188,12 @@ type HarnessReasoningContentBlockMemberRedactedContent struct {
 }
 
 func (*HarnessReasoningContentBlockMemberRedactedContent) isHarnessReasoningContentBlock() {}
+func (v *HarnessReasoningContentBlockMemberRedactedContent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteBlob(schemas.HarnessReasoningContentBlock_redactedContent, v.Value)
+}
+func (v *HarnessReasoningContentBlockMemberRedactedContent) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadBlob(schemas.HarnessReasoningContentBlock_redactedContent, &v.Value)
+}
 
 // A delta update to a reasoning content block.
 //
@@ -2256,6 +8215,12 @@ type HarnessReasoningContentBlockDeltaMemberRedactedContent struct {
 
 func (*HarnessReasoningContentBlockDeltaMemberRedactedContent) isHarnessReasoningContentBlockDelta() {
 }
+func (v *HarnessReasoningContentBlockDeltaMemberRedactedContent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteBlob(schemas.HarnessReasoningContentBlockDelta_redactedContent, v.Value)
+}
+func (v *HarnessReasoningContentBlockDeltaMemberRedactedContent) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadBlob(schemas.HarnessReasoningContentBlockDelta_redactedContent, &v.Value)
+}
 
 // Signature for the reasoning content.
 type HarnessReasoningContentBlockDeltaMemberSignature struct {
@@ -2265,6 +8230,12 @@ type HarnessReasoningContentBlockDeltaMemberSignature struct {
 }
 
 func (*HarnessReasoningContentBlockDeltaMemberSignature) isHarnessReasoningContentBlockDelta() {}
+func (v *HarnessReasoningContentBlockDeltaMemberSignature) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.HarnessReasoningContentBlockDelta_signature, v.Value)
+}
+func (v *HarnessReasoningContentBlockDeltaMemberSignature) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.HarnessReasoningContentBlockDelta_signature, &v.Value)
+}
 
 // Reasoning text delta.
 type HarnessReasoningContentBlockDeltaMemberText struct {
@@ -2274,6 +8245,12 @@ type HarnessReasoningContentBlockDeltaMemberText struct {
 }
 
 func (*HarnessReasoningContentBlockDeltaMemberText) isHarnessReasoningContentBlockDelta() {}
+func (v *HarnessReasoningContentBlockDeltaMemberText) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.HarnessReasoningContentBlockDelta_text, v.Value)
+}
+func (v *HarnessReasoningContentBlockDeltaMemberText) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.HarnessReasoningContentBlockDelta_text, &v.Value)
+}
 
 // A block of reasoning text from the model.
 type HarnessReasoningTextBlock struct {
@@ -2289,6 +8266,34 @@ type HarnessReasoningTextBlock struct {
 	noSmithyDocumentSerde
 }
 
+func (v *HarnessReasoningTextBlock) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessReasoningTextBlock)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessReasoningTextBlock) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Signature != nil {
+		s.WriteString(schemas.HarnessReasoningTextBlock_signature, *v.Signature)
+	}
+	if v.Text != nil {
+		s.WriteString(schemas.HarnessReasoningTextBlock_text, *v.Text)
+	}
+}
+func (v *HarnessReasoningTextBlock) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessReasoningTextBlock, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessReasoningTextBlock_signature:
+			v.Signature = new(string)
+			return d.ReadString(schemas.HarnessReasoningTextBlock_signature, v.Signature)
+		case schemas.HarnessReasoningTextBlock_text:
+			v.Text = new(string)
+			return d.ReadString(schemas.HarnessReasoningTextBlock_text, v.Text)
+		}
+		return nil
+	})
+}
+
 // Configuration for connecting to a remote MCP server.
 type HarnessRemoteMcpConfig struct {
 
@@ -2300,16 +8305,134 @@ type HarnessRemoteMcpConfig struct {
 	// Custom headers to include when connecting to the remote MCP server.
 	Headers map[string]string
 
+	// How the harness authenticates to this MCP server. Defaults to no authentication.
+	OutboundAuth HarnessRemoteMcpOutboundAuth
+
 	noSmithyDocumentSerde
+}
+
+func (v *HarnessRemoteMcpConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessRemoteMcpConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessRemoteMcpConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Headers != nil {
+		serializeHttpHeadersMap(s, schemas.HarnessRemoteMcpConfig_headers, v.Headers)
+	}
+	if v.OutboundAuth != nil {
+		serializeHarnessRemoteMcpOutboundAuth(s, schemas.HarnessRemoteMcpConfig_outboundAuth, v.OutboundAuth)
+	}
+	if v.Url != nil {
+		s.WriteString(schemas.HarnessRemoteMcpConfig_url, *v.Url)
+	}
+}
+func (v *HarnessRemoteMcpConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessRemoteMcpConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessRemoteMcpConfig_headers:
+			return deserializeHttpHeadersMap(d, schemas.HarnessRemoteMcpConfig_headers, &v.Headers)
+		case schemas.HarnessRemoteMcpConfig_outboundAuth:
+			return deserializeHarnessRemoteMcpOutboundAuth(d, schemas.HarnessRemoteMcpConfig_outboundAuth, &v.OutboundAuth)
+		case schemas.HarnessRemoteMcpConfig_url:
+			v.Url = new(string)
+			return d.ReadString(schemas.HarnessRemoteMcpConfig_url, v.Url)
+		}
+		return nil
+	})
+}
+
+// Authentication method for calling a remote MCP server.
+//
+// The following types satisfy this interface:
+//
+//	HarnessRemoteMcpOutboundAuthMemberAwsIam
+//	HarnessRemoteMcpOutboundAuthMemberNone
+type HarnessRemoteMcpOutboundAuth interface {
+	isHarnessRemoteMcpOutboundAuth()
+}
+
+// Sign requests to the remote MCP server with Signature Version 4 (SigV4) using
+// the harness execution role. If you don't specify a Region, the harness Region is
+// used.
+type HarnessRemoteMcpOutboundAuthMemberAwsIam struct {
+	Value IamCredentialProvider
+
+	noSmithyDocumentSerde
+}
+
+func (*HarnessRemoteMcpOutboundAuthMemberAwsIam) isHarnessRemoteMcpOutboundAuth() {}
+func (v *HarnessRemoteMcpOutboundAuthMemberAwsIam) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessRemoteMcpOutboundAuth_awsIam)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessRemoteMcpOutboundAuthMemberAwsIam) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// No authentication.
+type HarnessRemoteMcpOutboundAuthMemberNone struct {
+	Value Unit
+
+	noSmithyDocumentSerde
+}
+
+func (*HarnessRemoteMcpOutboundAuthMemberNone) isHarnessRemoteMcpOutboundAuth() {}
+func (v *HarnessRemoteMcpOutboundAuthMemberNone) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessRemoteMcpOutboundAuth_none)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessRemoteMcpOutboundAuthMemberNone) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // A skill available to the agent.
 //
 // The following types satisfy this interface:
 //
+//	HarnessSkillMemberAwsSkills
+//	HarnessSkillMemberGit
 //	HarnessSkillMemberPath
+//	HarnessSkillMemberS3
 type HarnessSkill interface {
 	isHarnessSkill()
+}
+
+// Amazon Web Services Skills baked into the Harness's underlying Runtime.
+type HarnessSkillMemberAwsSkills struct {
+	Value HarnessSkillAwsSkillsSource
+
+	noSmithyDocumentSerde
+}
+
+func (*HarnessSkillMemberAwsSkills) isHarnessSkill() {}
+func (v *HarnessSkillMemberAwsSkills) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessSkill_awsSkills)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessSkillMemberAwsSkills) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A git repository containing the skill.
+type HarnessSkillMemberGit struct {
+	Value HarnessSkillGitSource
+
+	noSmithyDocumentSerde
+}
+
+func (*HarnessSkillMemberGit) isHarnessSkill() {}
+func (v *HarnessSkillMemberGit) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessSkill_git)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessSkillMemberGit) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // The filesystem path to the skill definition.
@@ -2320,6 +8443,188 @@ type HarnessSkillMemberPath struct {
 }
 
 func (*HarnessSkillMemberPath) isHarnessSkill() {}
+func (v *HarnessSkillMemberPath) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.HarnessSkill_path, v.Value)
+}
+func (v *HarnessSkillMemberPath) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.HarnessSkill_path, &v.Value)
+}
+
+// An S3 source containing the skill.
+type HarnessSkillMemberS3 struct {
+	Value HarnessSkillS3Source
+
+	noSmithyDocumentSerde
+}
+
+func (*HarnessSkillMemberS3) isHarnessSkill() {}
+func (v *HarnessSkillMemberS3) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessSkill_s3)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessSkillMemberS3) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Passed to show that Amazon Web Services Skills should be included.
+type HarnessSkillAwsSkillsSource struct {
+
+	// Optionally filter allowed skills with glob syntax, e.g., ['core-skills/*'].
+	Paths []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *HarnessSkillAwsSkillsSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessSkillAwsSkillsSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessSkillAwsSkillsSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Paths != nil {
+		serializeHarnessAwsSkillPaths(s, schemas.HarnessSkillAwsSkillsSource_paths, v.Paths)
+	}
+}
+func (v *HarnessSkillAwsSkillsSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessSkillAwsSkillsSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessSkillAwsSkillsSource_paths:
+			return deserializeHarnessAwsSkillPaths(d, schemas.HarnessSkillAwsSkillsSource_paths, &v.Paths)
+		}
+		return nil
+	})
+}
+
+// Authentication configuration for accessing a private git repository.
+type HarnessSkillGitAuth struct {
+
+	// The ARN of the credential in AgentCore Identity containing the password or
+	// personal access token.
+	//
+	// This member is required.
+	CredentialArn *string
+
+	// Username for authentication. Defaults to 'oauth2' if not specified.
+	Username *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *HarnessSkillGitAuth) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessSkillGitAuth)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessSkillGitAuth) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CredentialArn != nil {
+		s.WriteString(schemas.HarnessSkillGitAuth_credentialArn, *v.CredentialArn)
+	}
+	if v.Username != nil {
+		s.WriteString(schemas.HarnessSkillGitAuth_username, *v.Username)
+	}
+}
+func (v *HarnessSkillGitAuth) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessSkillGitAuth, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessSkillGitAuth_credentialArn:
+			v.CredentialArn = new(string)
+			return d.ReadString(schemas.HarnessSkillGitAuth_credentialArn, v.CredentialArn)
+		case schemas.HarnessSkillGitAuth_username:
+			v.Username = new(string)
+			return d.ReadString(schemas.HarnessSkillGitAuth_username, v.Username)
+		}
+		return nil
+	})
+}
+
+// A git repository source for a skill.
+type HarnessSkillGitSource struct {
+
+	// The HTTPS URL of the git repository.
+	//
+	// This member is required.
+	Url *string
+
+	// Authentication configuration for private repositories.
+	Auth *HarnessSkillGitAuth
+
+	// Subdirectory within the repository containing the skill.
+	Path *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *HarnessSkillGitSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessSkillGitSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessSkillGitSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Auth != nil {
+		s.WriteStruct(schemas.HarnessSkillGitSource_auth)
+		v.Auth.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.HarnessSkillGitSource_path, *v.Path)
+	}
+	if v.Url != nil {
+		s.WriteString(schemas.HarnessSkillGitSource_url, *v.Url)
+	}
+}
+func (v *HarnessSkillGitSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessSkillGitSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessSkillGitSource_auth:
+			v.Auth = &HarnessSkillGitAuth{}
+			return v.Auth.Deserialize(d)
+		case schemas.HarnessSkillGitSource_path:
+			v.Path = new(string)
+			return d.ReadString(schemas.HarnessSkillGitSource_path, v.Path)
+		case schemas.HarnessSkillGitSource_url:
+			v.Url = new(string)
+			return d.ReadString(schemas.HarnessSkillGitSource_url, v.Url)
+		}
+		return nil
+	})
+}
+
+// An S3 source for a skill.
+type HarnessSkillS3Source struct {
+
+	// The S3 URI pointing to the skill directory (e.g., s3://bucket/skills/my-skill/).
+	//
+	// This member is required.
+	Uri *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *HarnessSkillS3Source) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessSkillS3Source)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessSkillS3Source) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Uri != nil {
+		s.WriteString(schemas.HarnessSkillS3Source_uri, *v.Uri)
+	}
+}
+func (v *HarnessSkillS3Source) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessSkillS3Source, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessSkillS3Source_uri:
+			v.Uri = new(string)
+			return d.ReadString(schemas.HarnessSkillS3Source_uri, v.Uri)
+		}
+		return nil
+	})
+}
 
 // Latency metrics for the invocation.
 type HarnessStreamMetrics struct {
@@ -2330,6 +8635,28 @@ type HarnessStreamMetrics struct {
 	LatencyMs *int64
 
 	noSmithyDocumentSerde
+}
+
+func (v *HarnessStreamMetrics) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessStreamMetrics)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessStreamMetrics) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LatencyMs != nil {
+		s.WriteInt64(schemas.HarnessStreamMetrics_latencyMs, *v.LatencyMs)
+	}
+}
+func (v *HarnessStreamMetrics) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessStreamMetrics, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessStreamMetrics_latencyMs:
+			v.LatencyMs = new(int64)
+			return d.ReadInt64(schemas.HarnessStreamMetrics_latencyMs, v.LatencyMs)
+		}
+		return nil
+	})
 }
 
 // A content block in the system prompt.
@@ -2349,6 +8676,12 @@ type HarnessSystemContentBlockMemberText struct {
 }
 
 func (*HarnessSystemContentBlockMemberText) isHarnessSystemContentBlock() {}
+func (v *HarnessSystemContentBlockMemberText) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.HarnessSystemContentBlock_text, v.Value)
+}
+func (v *HarnessSystemContentBlockMemberText) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.HarnessSystemContentBlock_text, &v.Value)
+}
 
 // Token usage counts for the invocation.
 type HarnessTokenUsage struct {
@@ -2377,6 +8710,52 @@ type HarnessTokenUsage struct {
 	noSmithyDocumentSerde
 }
 
+func (v *HarnessTokenUsage) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessTokenUsage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessTokenUsage) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CacheReadInputTokens != nil {
+		s.WriteInt32(schemas.HarnessTokenUsage_cacheReadInputTokens, *v.CacheReadInputTokens)
+	}
+	if v.CacheWriteInputTokens != nil {
+		s.WriteInt32(schemas.HarnessTokenUsage_cacheWriteInputTokens, *v.CacheWriteInputTokens)
+	}
+	if v.InputTokens != nil {
+		s.WriteInt32(schemas.HarnessTokenUsage_inputTokens, *v.InputTokens)
+	}
+	if v.OutputTokens != nil {
+		s.WriteInt32(schemas.HarnessTokenUsage_outputTokens, *v.OutputTokens)
+	}
+	if v.TotalTokens != nil {
+		s.WriteInt32(schemas.HarnessTokenUsage_totalTokens, *v.TotalTokens)
+	}
+}
+func (v *HarnessTokenUsage) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessTokenUsage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessTokenUsage_cacheReadInputTokens:
+			v.CacheReadInputTokens = new(int32)
+			return d.ReadInt32(schemas.HarnessTokenUsage_cacheReadInputTokens, v.CacheReadInputTokens)
+		case schemas.HarnessTokenUsage_cacheWriteInputTokens:
+			v.CacheWriteInputTokens = new(int32)
+			return d.ReadInt32(schemas.HarnessTokenUsage_cacheWriteInputTokens, v.CacheWriteInputTokens)
+		case schemas.HarnessTokenUsage_inputTokens:
+			v.InputTokens = new(int32)
+			return d.ReadInt32(schemas.HarnessTokenUsage_inputTokens, v.InputTokens)
+		case schemas.HarnessTokenUsage_outputTokens:
+			v.OutputTokens = new(int32)
+			return d.ReadInt32(schemas.HarnessTokenUsage_outputTokens, v.OutputTokens)
+		case schemas.HarnessTokenUsage_totalTokens:
+			v.TotalTokens = new(int32)
+			return d.ReadInt32(schemas.HarnessTokenUsage_totalTokens, v.TotalTokens)
+		}
+		return nil
+	})
+}
+
 // A tool available to the agent loop.
 type HarnessTool struct {
 
@@ -2392,6 +8771,43 @@ type HarnessTool struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *HarnessTool) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessTool)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessTool) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Config != nil {
+		serializeHarnessToolConfiguration(s, schemas.HarnessTool_config, v.Config)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.HarnessTool_name, *v.Name)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.HarnessTool_type, string(v.Type))
+	}
+}
+func (v *HarnessTool) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessTool, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessTool_config:
+			return deserializeHarnessToolConfiguration(d, schemas.HarnessTool_config, &v.Config)
+		case schemas.HarnessTool_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.HarnessTool_name, v.Name)
+		case schemas.HarnessTool_type:
+			var ev string
+			if err := d.ReadString(schemas.HarnessTool_type, &ev); err != nil {
+				return err
+			}
+			v.Type = HarnessToolType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Configuration union for different tool types.
@@ -2415,6 +8831,14 @@ type HarnessToolConfigurationMemberAgentCoreBrowser struct {
 }
 
 func (*HarnessToolConfigurationMemberAgentCoreBrowser) isHarnessToolConfiguration() {}
+func (v *HarnessToolConfigurationMemberAgentCoreBrowser) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessToolConfiguration_agentCoreBrowser)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessToolConfigurationMemberAgentCoreBrowser) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Configuration for AgentCore Code Interpreter.
 type HarnessToolConfigurationMemberAgentCoreCodeInterpreter struct {
@@ -2424,6 +8848,14 @@ type HarnessToolConfigurationMemberAgentCoreCodeInterpreter struct {
 }
 
 func (*HarnessToolConfigurationMemberAgentCoreCodeInterpreter) isHarnessToolConfiguration() {}
+func (v *HarnessToolConfigurationMemberAgentCoreCodeInterpreter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessToolConfiguration_agentCoreCodeInterpreter)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessToolConfigurationMemberAgentCoreCodeInterpreter) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Configuration for AgentCore Gateway.
 type HarnessToolConfigurationMemberAgentCoreGateway struct {
@@ -2433,6 +8865,14 @@ type HarnessToolConfigurationMemberAgentCoreGateway struct {
 }
 
 func (*HarnessToolConfigurationMemberAgentCoreGateway) isHarnessToolConfiguration() {}
+func (v *HarnessToolConfigurationMemberAgentCoreGateway) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessToolConfiguration_agentCoreGateway)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessToolConfigurationMemberAgentCoreGateway) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Configuration for an inline function tool.
 type HarnessToolConfigurationMemberInlineFunction struct {
@@ -2442,6 +8882,14 @@ type HarnessToolConfigurationMemberInlineFunction struct {
 }
 
 func (*HarnessToolConfigurationMemberInlineFunction) isHarnessToolConfiguration() {}
+func (v *HarnessToolConfigurationMemberInlineFunction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessToolConfiguration_inlineFunction)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessToolConfigurationMemberInlineFunction) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Configuration for remote MCP server.
 type HarnessToolConfigurationMemberRemoteMcp struct {
@@ -2451,6 +8899,14 @@ type HarnessToolConfigurationMemberRemoteMcp struct {
 }
 
 func (*HarnessToolConfigurationMemberRemoteMcp) isHarnessToolConfiguration() {}
+func (v *HarnessToolConfigurationMemberRemoteMcp) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessToolConfiguration_remoteMcp)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HarnessToolConfigurationMemberRemoteMcp) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The result of a tool execution.
 type HarnessToolResultBlock struct {
@@ -2474,6 +8930,53 @@ type HarnessToolResultBlock struct {
 	noSmithyDocumentSerde
 }
 
+func (v *HarnessToolResultBlock) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessToolResultBlock)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessToolResultBlock) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Content != nil {
+		serializeHarnessToolResultContentBlocks(s, schemas.HarnessToolResultBlock_content, v.Content)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.HarnessToolResultBlock_status, string(v.Status))
+	}
+	if v.ToolUseId != nil {
+		s.WriteString(schemas.HarnessToolResultBlock_toolUseId, *v.ToolUseId)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.HarnessToolResultBlock_type, string(v.Type))
+	}
+}
+func (v *HarnessToolResultBlock) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessToolResultBlock, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessToolResultBlock_content:
+			return deserializeHarnessToolResultContentBlocks(d, schemas.HarnessToolResultBlock_content, &v.Content)
+		case schemas.HarnessToolResultBlock_status:
+			var ev string
+			if err := d.ReadString(schemas.HarnessToolResultBlock_status, &ev); err != nil {
+				return err
+			}
+			v.Status = HarnessToolUseStatus(ev)
+			return nil
+		case schemas.HarnessToolResultBlock_toolUseId:
+			v.ToolUseId = new(string)
+			return d.ReadString(schemas.HarnessToolResultBlock_toolUseId, v.ToolUseId)
+		case schemas.HarnessToolResultBlock_type:
+			var ev string
+			if err := d.ReadString(schemas.HarnessToolResultBlock_type, &ev); err != nil {
+				return err
+			}
+			v.Type = HarnessToolUseType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A delta update to a tool result content block.
 //
 // The following types satisfy this interface:
@@ -2492,6 +8995,19 @@ type HarnessToolResultBlockDeltaMemberJson struct {
 }
 
 func (*HarnessToolResultBlockDeltaMemberJson) isHarnessToolResultBlockDelta() {}
+func (v *HarnessToolResultBlockDeltaMemberJson) Serialize(s smithy.ShapeSerializer) {
+	s.WriteDocument(schemas.HarnessToolResultBlockDelta_json, &smithydocument.Opaque{Value: v.Value})
+}
+func (v *HarnessToolResultBlockDeltaMemberJson) Deserialize(d smithy.ShapeDeserializer) error {
+	var dv smithydocument.Value
+	if err := d.ReadDocument(schemas.HarnessToolResultBlockDelta_json, &dv); err != nil {
+		return err
+	}
+	if ov, ok := dv.(smithydocument.Opaque); ok {
+		v.Value = internaldocument.NewDocumentUnmarshaler(ov.Value)
+	}
+	return nil
+}
 
 // A text tool result delta.
 type HarnessToolResultBlockDeltaMemberText struct {
@@ -2501,6 +9017,12 @@ type HarnessToolResultBlockDeltaMemberText struct {
 }
 
 func (*HarnessToolResultBlockDeltaMemberText) isHarnessToolResultBlockDelta() {}
+func (v *HarnessToolResultBlockDeltaMemberText) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.HarnessToolResultBlockDelta_text, v.Value)
+}
+func (v *HarnessToolResultBlockDeltaMemberText) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.HarnessToolResultBlockDelta_text, &v.Value)
+}
 
 // Start payload for a tool result content block.
 type HarnessToolResultBlockStart struct {
@@ -2514,6 +9036,38 @@ type HarnessToolResultBlockStart struct {
 	Status HarnessToolUseStatus
 
 	noSmithyDocumentSerde
+}
+
+func (v *HarnessToolResultBlockStart) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessToolResultBlockStart)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessToolResultBlockStart) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.HarnessToolResultBlockStart_status, string(v.Status))
+	}
+	if v.ToolUseId != nil {
+		s.WriteString(schemas.HarnessToolResultBlockStart_toolUseId, *v.ToolUseId)
+	}
+}
+func (v *HarnessToolResultBlockStart) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessToolResultBlockStart, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessToolResultBlockStart_status:
+			var ev string
+			if err := d.ReadString(schemas.HarnessToolResultBlockStart_status, &ev); err != nil {
+				return err
+			}
+			v.Status = HarnessToolUseStatus(ev)
+			return nil
+		case schemas.HarnessToolResultBlockStart_toolUseId:
+			v.ToolUseId = new(string)
+			return d.ReadString(schemas.HarnessToolResultBlockStart_toolUseId, v.ToolUseId)
+		}
+		return nil
+	})
 }
 
 // A content block within a tool result.
@@ -2534,6 +9088,19 @@ type HarnessToolResultContentBlockMemberJson struct {
 }
 
 func (*HarnessToolResultContentBlockMemberJson) isHarnessToolResultContentBlock() {}
+func (v *HarnessToolResultContentBlockMemberJson) Serialize(s smithy.ShapeSerializer) {
+	s.WriteDocument(schemas.HarnessToolResultContentBlock_json, &smithydocument.Opaque{Value: v.Value})
+}
+func (v *HarnessToolResultContentBlockMemberJson) Deserialize(d smithy.ShapeDeserializer) error {
+	var dv smithydocument.Value
+	if err := d.ReadDocument(schemas.HarnessToolResultContentBlock_json, &dv); err != nil {
+		return err
+	}
+	if ov, ok := dv.(smithydocument.Opaque); ok {
+		v.Value = internaldocument.NewDocumentUnmarshaler(ov.Value)
+	}
+	return nil
+}
 
 // Text content.
 type HarnessToolResultContentBlockMemberText struct {
@@ -2543,6 +9110,45 @@ type HarnessToolResultContentBlockMemberText struct {
 }
 
 func (*HarnessToolResultContentBlockMemberText) isHarnessToolResultContentBlock() {}
+func (v *HarnessToolResultContentBlockMemberText) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.HarnessToolResultContentBlock_text, v.Value)
+}
+func (v *HarnessToolResultContentBlockMemberText) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.HarnessToolResultContentBlock_text, &v.Value)
+}
+
+// Delta payload for a tool result metadata.
+type HarnessToolResultMetadataBlockDelta struct {
+
+	// The partial JSON-string fragment of the tool result metadata.
+	//
+	// This member is required.
+	Metadata *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *HarnessToolResultMetadataBlockDelta) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessToolResultMetadataBlockDelta)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessToolResultMetadataBlockDelta) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Metadata != nil {
+		s.WriteString(schemas.HarnessToolResultMetadataBlockDelta_metadata, *v.Metadata)
+	}
+}
+func (v *HarnessToolResultMetadataBlockDelta) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessToolResultMetadataBlockDelta, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessToolResultMetadataBlockDelta_metadata:
+			v.Metadata = new(string)
+			return d.ReadString(schemas.HarnessToolResultMetadataBlockDelta_metadata, v.Metadata)
+		}
+		return nil
+	})
+}
 
 // A tool use request from the model.
 type HarnessToolUseBlock struct {
@@ -2571,6 +9177,62 @@ type HarnessToolUseBlock struct {
 	noSmithyDocumentSerde
 }
 
+func (v *HarnessToolUseBlock) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessToolUseBlock)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessToolUseBlock) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Input != nil {
+		s.WriteDocument(schemas.HarnessToolUseBlock_input, &smithydocument.Opaque{Value: v.Input})
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.HarnessToolUseBlock_name, *v.Name)
+	}
+	if v.ServerName != nil {
+		s.WriteString(schemas.HarnessToolUseBlock_serverName, *v.ServerName)
+	}
+	if v.ToolUseId != nil {
+		s.WriteString(schemas.HarnessToolUseBlock_toolUseId, *v.ToolUseId)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.HarnessToolUseBlock_type, string(v.Type))
+	}
+}
+func (v *HarnessToolUseBlock) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessToolUseBlock, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessToolUseBlock_input:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.HarnessToolUseBlock_input, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.Input = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		case schemas.HarnessToolUseBlock_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.HarnessToolUseBlock_name, v.Name)
+		case schemas.HarnessToolUseBlock_serverName:
+			v.ServerName = new(string)
+			return d.ReadString(schemas.HarnessToolUseBlock_serverName, v.ServerName)
+		case schemas.HarnessToolUseBlock_toolUseId:
+			v.ToolUseId = new(string)
+			return d.ReadString(schemas.HarnessToolUseBlock_toolUseId, v.ToolUseId)
+		case schemas.HarnessToolUseBlock_type:
+			var ev string
+			if err := d.ReadString(schemas.HarnessToolUseBlock_type, &ev); err != nil {
+				return err
+			}
+			v.Type = HarnessToolUseType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Delta payload for tool use input.
 type HarnessToolUseBlockDelta struct {
 
@@ -2580,6 +9242,28 @@ type HarnessToolUseBlockDelta struct {
 	Input *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *HarnessToolUseBlockDelta) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessToolUseBlockDelta)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessToolUseBlockDelta) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Input != nil {
+		s.WriteString(schemas.HarnessToolUseBlockDelta_input, *v.Input)
+	}
+}
+func (v *HarnessToolUseBlockDelta) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessToolUseBlockDelta, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessToolUseBlockDelta_input:
+			v.Input = new(string)
+			return d.ReadString(schemas.HarnessToolUseBlockDelta_input, v.Input)
+		}
+		return nil
+	})
 }
 
 // Start payload for a tool use content block.
@@ -2604,15 +9288,150 @@ type HarnessToolUseBlockStart struct {
 	noSmithyDocumentSerde
 }
 
+func (v *HarnessToolUseBlockStart) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HarnessToolUseBlockStart)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HarnessToolUseBlockStart) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.HarnessToolUseBlockStart_name, *v.Name)
+	}
+	if v.ServerName != nil {
+		s.WriteString(schemas.HarnessToolUseBlockStart_serverName, *v.ServerName)
+	}
+	if v.ToolUseId != nil {
+		s.WriteString(schemas.HarnessToolUseBlockStart_toolUseId, *v.ToolUseId)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.HarnessToolUseBlockStart_type, string(v.Type))
+	}
+}
+func (v *HarnessToolUseBlockStart) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HarnessToolUseBlockStart, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HarnessToolUseBlockStart_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.HarnessToolUseBlockStart_name, v.Name)
+		case schemas.HarnessToolUseBlockStart_serverName:
+			v.ServerName = new(string)
+			return d.ReadString(schemas.HarnessToolUseBlockStart_serverName, v.ServerName)
+		case schemas.HarnessToolUseBlockStart_toolUseId:
+			v.ToolUseId = new(string)
+			return d.ReadString(schemas.HarnessToolUseBlockStart_toolUseId, v.ToolUseId)
+		case schemas.HarnessToolUseBlockStart_type:
+			var ev string
+			if err := d.ReadString(schemas.HarnessToolUseBlockStart_type, &ev); err != nil {
+				return err
+			}
+			v.Type = HarnessToolUseType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// An IAM credential provider for authenticating requests. This structure contains
+// the configuration for authenticating with a target endpoint using IAM
+// credentials and SigV4 signing.
+type IamCredentialProvider struct {
+
+	// The name of the Amazon Web Services service used for SigV4 signing. This value
+	// identifies the service to authenticate with when sending requests to the target
+	// endpoint.
+	//
+	// This member is required.
+	Service *string
+
+	// The Amazon Web Services Region used for SigV4 signing. If not specified,
+	// defaults to the Region of the resource that makes the request.
+	Region *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *IamCredentialProvider) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IamCredentialProvider)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IamCredentialProvider) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Region != nil {
+		s.WriteString(schemas.IamCredentialProvider_region, *v.Region)
+	}
+	if v.Service != nil {
+		s.WriteString(schemas.IamCredentialProvider_service, *v.Service)
+	}
+}
+func (v *IamCredentialProvider) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IamCredentialProvider, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IamCredentialProvider_region:
+			v.Region = new(string)
+			return d.ReadString(schemas.IamCredentialProvider_region, v.Region)
+		case schemas.IamCredentialProvider_service:
+			v.Service = new(string)
+			return d.ReadString(schemas.IamCredentialProvider_service, v.Service)
+		}
+		return nil
+	})
+}
+
+// A single content payload item to ingest. A payload item contains either
+// conversational or JSON content.
+//
+// The following types satisfy this interface:
+//
+//	IngestPayloadTypeMemberConversational
+//	IngestPayloadTypeMemberJson
+type IngestPayloadType interface {
+	isIngestPayloadType()
+}
+
+// The conversational content for this payload item.
+type IngestPayloadTypeMemberConversational struct {
+	Value Conversational
+
+	noSmithyDocumentSerde
+}
+
+func (*IngestPayloadTypeMemberConversational) isIngestPayloadType() {}
+func (v *IngestPayloadTypeMemberConversational) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IngestPayloadType_conversational)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *IngestPayloadTypeMemberConversational) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The JSON content for this payload item.
+type IngestPayloadTypeMemberJson struct {
+	Value MemoryJsonData
+
+	noSmithyDocumentSerde
+}
+
+func (*IngestPayloadTypeMemberJson) isIngestPayloadType() {}
+func (v *IngestPayloadTypeMemberJson) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IngestPayloadType_json)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *IngestPayloadTypeMemberJson) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // Inline ground truth data containing assertions, expected trajectories, and
 // per-turn expected responses.
 type InlineGroundTruth struct {
 
-	// assertions for evaluation, reuses common model EvaluationContentList
+	// Assertions for evaluation, reuses common model EvaluationContentList.
 	Assertions []EvaluationContent
 
-	// expectedTrajectory for evaluation, reuses common model
-	// EvaluationExpectedTrajectory
+	// The expected tool call sequence for trajectory evaluation.
 	ExpectedTrajectory *EvaluationExpectedTrajectory
 
 	// A list of per-turn ground truth data, each containing an input prompt and
@@ -2620,6 +9439,72 @@ type InlineGroundTruth struct {
 	Turns []GroundTruthTurn
 
 	noSmithyDocumentSerde
+}
+
+func (v *InlineGroundTruth) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InlineGroundTruth)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InlineGroundTruth) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Assertions != nil {
+		serializeEvaluationContentList(s, schemas.InlineGroundTruth_assertions, v.Assertions)
+	}
+	if v.ExpectedTrajectory != nil {
+		s.WriteStruct(schemas.InlineGroundTruth_expectedTrajectory)
+		v.ExpectedTrajectory.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Turns != nil {
+		serializeGroundTruthTurnList(s, schemas.InlineGroundTruth_turns, v.Turns)
+	}
+}
+func (v *InlineGroundTruth) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InlineGroundTruth, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InlineGroundTruth_assertions:
+			return deserializeEvaluationContentList(d, schemas.InlineGroundTruth_assertions, &v.Assertions)
+		case schemas.InlineGroundTruth_expectedTrajectory:
+			v.ExpectedTrajectory = &EvaluationExpectedTrajectory{}
+			return v.ExpectedTrajectory.Deserialize(d)
+		case schemas.InlineGroundTruth_turns:
+			return deserializeGroundTruthTurnList(d, schemas.InlineGroundTruth_turns, &v.Turns)
+		}
+		return nil
+	})
+}
+
+// The content included directly in the request as one or more payload items.
+type InlineMemoryContent struct {
+
+	// The list of content payload items to ingest.
+	//
+	// This member is required.
+	Payload []IngestPayloadType
+
+	noSmithyDocumentSerde
+}
+
+func (v *InlineMemoryContent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InlineMemoryContent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InlineMemoryContent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Payload != nil {
+		serializeIngestPayloadList(s, schemas.InlineMemoryContent_payload, v.Payload)
+	}
+}
+func (v *InlineMemoryContent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InlineMemoryContent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InlineMemoryContent_payload:
+			return deserializeIngestPayloadList(d, schemas.InlineMemoryContent_payload, &v.Payload)
+		}
+		return nil
+	})
 }
 
 // A block of input content.
@@ -2639,6 +9524,304 @@ type InputContentBlock struct {
 	noSmithyDocumentSerde
 }
 
+func (v *InputContentBlock) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InputContentBlock)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InputContentBlock) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Blob != nil {
+		s.WriteBlob(schemas.InputContentBlock_blob, v.Blob)
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.InputContentBlock_path, *v.Path)
+	}
+	if v.Text != nil {
+		s.WriteString(schemas.InputContentBlock_text, *v.Text)
+	}
+}
+func (v *InputContentBlock) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InputContentBlock, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InputContentBlock_blob:
+			return d.ReadBlob(schemas.InputContentBlock_blob, &v.Blob)
+		case schemas.InputContentBlock_path:
+			v.Path = new(string)
+			return d.ReadString(schemas.InputContentBlock_path, v.Path)
+		case schemas.InputContentBlock_text:
+			v.Text = new(string)
+			return d.ReadString(schemas.InputContentBlock_text, v.Text)
+		}
+		return nil
+	})
+}
+
+// A reference to an insight analysis to run against sessions during batch
+// evaluation. Insights provide deeper analysis beyond individual evaluator scores,
+// including failure detection, user intent clustering, and execution
+// summarization.
+type Insight struct {
+
+	// The unique identifier of the insight to run.
+	//
+	// This member is required.
+	InsightId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *Insight) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Insight)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Insight) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InsightId != nil {
+		s.WriteString(schemas.Insight_insightId, *v.InsightId)
+	}
+}
+func (v *Insight) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Insight, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Insight_insightId:
+			v.InsightId = new(string)
+			return d.ReadString(schemas.Insight_insightId, v.InsightId)
+		}
+		return nil
+	})
+}
+
+// An insight that groups related failures found across the sessions in a batch
+// evaluation.
+type InsightResult struct {
+
+	// The timestamp when the insight was generated.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// A description of the failure pattern that the insight represents.
+	//
+	// This member is required.
+	Description *string
+
+	// A generated label for the insight. The name is not an identifier and can differ
+	// between batch evaluations.
+	//
+	// This member is required.
+	Name *string
+
+	// The type of insight. FAILURE indicates a group of related failures.
+	//
+	// This member is required.
+	Type InsightType
+
+	// The number of distinct sessions affected by the insight.
+	AffectedSessionCount *int32
+
+	// The root causes identified for the insight.
+	RootCauses []InsightRootCause
+
+	// A sample of up to 10 sessions affected by the insight. Returned only when the
+	// insight has no root causes. Otherwise, sample sessions are returned for each
+	// root cause.
+	SampleSessions []SampleSession
+
+	noSmithyDocumentSerde
+}
+
+func (v *InsightResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InsightResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InsightResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AffectedSessionCount != nil {
+		s.WriteInt32(schemas.InsightResult_affectedSessionCount, *v.AffectedSessionCount)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.InsightResult_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.InsightResult_description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.InsightResult_name, *v.Name)
+	}
+	if v.RootCauses != nil {
+		serializeInsightRootCauseList(s, schemas.InsightResult_rootCauses, v.RootCauses)
+	}
+	if v.SampleSessions != nil {
+		serializeInsightSampleSessionList(s, schemas.InsightResult_sampleSessions, v.SampleSessions)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.InsightResult_type, string(v.Type))
+	}
+}
+func (v *InsightResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InsightResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InsightResult_affectedSessionCount:
+			v.AffectedSessionCount = new(int32)
+			return d.ReadInt32(schemas.InsightResult_affectedSessionCount, v.AffectedSessionCount)
+		case schemas.InsightResult_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.InsightResult_createdAt, v.CreatedAt)
+		case schemas.InsightResult_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.InsightResult_description, v.Description)
+		case schemas.InsightResult_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.InsightResult_name, v.Name)
+		case schemas.InsightResult_rootCauses:
+			return deserializeInsightRootCauseList(d, schemas.InsightResult_rootCauses, &v.RootCauses)
+		case schemas.InsightResult_sampleSessions:
+			return deserializeInsightSampleSessionList(d, schemas.InsightResult_sampleSessions, &v.SampleSessions)
+		case schemas.InsightResult_type:
+			var ev string
+			if err := d.ReadString(schemas.InsightResult_type, &ev); err != nil {
+				return err
+			}
+			v.Type = InsightType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A root cause that contributes to an insight.
+type InsightRootCause struct {
+
+	// An explanation of how the root cause leads to the failures in the insight.
+	//
+	// This member is required.
+	Explanation *string
+
+	// A generated label for the root cause.
+	//
+	// This member is required.
+	Name *string
+
+	// The number of distinct sessions affected by the root cause. A session can be
+	// affected by more than one root cause of the same insight.
+	AffectedSessionCount *int32
+
+	// A sample of up to 10 sessions affected by the root cause.
+	SampleSessions []SampleSession
+
+	// A suggested change to the agent that addresses the root cause.
+	SuggestedFix *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *InsightRootCause) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InsightRootCause)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InsightRootCause) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AffectedSessionCount != nil {
+		s.WriteInt32(schemas.InsightRootCause_affectedSessionCount, *v.AffectedSessionCount)
+	}
+	if v.Explanation != nil {
+		s.WriteString(schemas.InsightRootCause_explanation, *v.Explanation)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.InsightRootCause_name, *v.Name)
+	}
+	if v.SampleSessions != nil {
+		serializeInsightSampleSessionList(s, schemas.InsightRootCause_sampleSessions, v.SampleSessions)
+	}
+	if v.SuggestedFix != nil {
+		s.WriteString(schemas.InsightRootCause_suggestedFix, *v.SuggestedFix)
+	}
+}
+func (v *InsightRootCause) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InsightRootCause, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InsightRootCause_affectedSessionCount:
+			v.AffectedSessionCount = new(int32)
+			return d.ReadInt32(schemas.InsightRootCause_affectedSessionCount, v.AffectedSessionCount)
+		case schemas.InsightRootCause_explanation:
+			v.Explanation = new(string)
+			return d.ReadString(schemas.InsightRootCause_explanation, v.Explanation)
+		case schemas.InsightRootCause_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.InsightRootCause_name, v.Name)
+		case schemas.InsightRootCause_sampleSessions:
+			return deserializeInsightSampleSessionList(d, schemas.InsightRootCause_sampleSessions, &v.SampleSessions)
+		case schemas.InsightRootCause_suggestedFix:
+			v.SuggestedFix = new(string)
+			return d.ReadString(schemas.InsightRootCause_suggestedFix, v.SuggestedFix)
+		}
+		return nil
+	})
+}
+
+// A signal indicating a detected failure within a span.
+type InsightsFailureSignal struct {
+
+	// The failure category classification for this signal.
+	//
+	// This member is required.
+	Category InsightsFailureCategory
+
+	// The confidence score of the failure detection.
+	//
+	// This member is required.
+	Confidence *float64
+
+	// The evidence supporting the failure detection.
+	//
+	// This member is required.
+	Evidence *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *InsightsFailureSignal) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InsightsFailureSignal)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InsightsFailureSignal) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Category != "" {
+		s.WriteString(schemas.InsightsFailureSignal_category, string(v.Category))
+	}
+	if v.Confidence != nil {
+		s.WriteFloat64(schemas.InsightsFailureSignal_confidence, *v.Confidence)
+	}
+	if v.Evidence != nil {
+		s.WriteString(schemas.InsightsFailureSignal_evidence, *v.Evidence)
+	}
+}
+func (v *InsightsFailureSignal) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InsightsFailureSignal, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InsightsFailureSignal_category:
+			var ev string
+			if err := d.ReadString(schemas.InsightsFailureSignal_category, &ev); err != nil {
+				return err
+			}
+			v.Category = InsightsFailureCategory(ev)
+			return nil
+		case schemas.InsightsFailureSignal_confidence:
+			v.Confidence = new(float64)
+			return d.ReadFloat64(schemas.InsightsFailureSignal_confidence, v.Confidence)
+		case schemas.InsightsFailureSignal_evidence:
+			v.Evidence = new(string)
+			return d.ReadString(schemas.InsightsFailureSignal_evidence, v.Evidence)
+		}
+		return nil
+	})
+}
+
 // The request body structure for the InvokeAgentRuntimeCommand operation,
 // containing the command to execute and optional configuration parameters.
 type InvokeAgentRuntimeCommandRequestBody struct {
@@ -2655,6 +9838,34 @@ type InvokeAgentRuntimeCommandRequestBody struct {
 	Timeout *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *InvokeAgentRuntimeCommandRequestBody) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvokeAgentRuntimeCommandRequestBody)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvokeAgentRuntimeCommandRequestBody) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Command != nil {
+		s.WriteString(schemas.InvokeAgentRuntimeCommandRequestBody_command, *v.Command)
+	}
+	if v.Timeout != nil {
+		s.WriteInt32(schemas.InvokeAgentRuntimeCommandRequestBody_timeout, *v.Timeout)
+	}
+}
+func (v *InvokeAgentRuntimeCommandRequestBody) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvokeAgentRuntimeCommandRequestBody, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvokeAgentRuntimeCommandRequestBody_command:
+			v.Command = new(string)
+			return d.ReadString(schemas.InvokeAgentRuntimeCommandRequestBody_command, v.Command)
+		case schemas.InvokeAgentRuntimeCommandRequestBody_timeout:
+			v.Timeout = new(int32)
+			return d.ReadInt32(schemas.InvokeAgentRuntimeCommandRequestBody_timeout, v.Timeout)
+		}
+		return nil
+	})
 }
 
 // The streaming output union for the InvokeAgentRuntimeCommand operation. This
@@ -2677,6 +9888,14 @@ type InvokeAgentRuntimeCommandStreamOutputMemberChunk struct {
 }
 
 func (*InvokeAgentRuntimeCommandStreamOutputMemberChunk) isInvokeAgentRuntimeCommandStreamOutput() {}
+func (v *InvokeAgentRuntimeCommandStreamOutputMemberChunk) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvokeAgentRuntimeCommandStreamOutput_chunk)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *InvokeAgentRuntimeCommandStreamOutputMemberChunk) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The streaming events returned by a harness invocation.
 //
@@ -2685,6 +9904,7 @@ func (*InvokeAgentRuntimeCommandStreamOutputMemberChunk) isInvokeAgentRuntimeCom
 //	InvokeHarnessStreamOutputMemberContentBlockDelta
 //	InvokeHarnessStreamOutputMemberContentBlockStart
 //	InvokeHarnessStreamOutputMemberContentBlockStop
+//	InvokeHarnessStreamOutputMemberHookEvent
 //	InvokeHarnessStreamOutputMemberMessageStart
 //	InvokeHarnessStreamOutputMemberMessageStop
 //	InvokeHarnessStreamOutputMemberMetadata
@@ -2700,6 +9920,14 @@ type InvokeHarnessStreamOutputMemberContentBlockDelta struct {
 }
 
 func (*InvokeHarnessStreamOutputMemberContentBlockDelta) isInvokeHarnessStreamOutput() {}
+func (v *InvokeHarnessStreamOutputMemberContentBlockDelta) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvokeHarnessStreamOutput_contentBlockDelta)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *InvokeHarnessStreamOutputMemberContentBlockDelta) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Indicates the start of a new content block.
 type InvokeHarnessStreamOutputMemberContentBlockStart struct {
@@ -2709,6 +9937,14 @@ type InvokeHarnessStreamOutputMemberContentBlockStart struct {
 }
 
 func (*InvokeHarnessStreamOutputMemberContentBlockStart) isInvokeHarnessStreamOutput() {}
+func (v *InvokeHarnessStreamOutputMemberContentBlockStart) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvokeHarnessStreamOutput_contentBlockStart)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *InvokeHarnessStreamOutputMemberContentBlockStart) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Indicates the end of the current content block.
 type InvokeHarnessStreamOutputMemberContentBlockStop struct {
@@ -2718,6 +9954,31 @@ type InvokeHarnessStreamOutputMemberContentBlockStop struct {
 }
 
 func (*InvokeHarnessStreamOutputMemberContentBlockStop) isInvokeHarnessStreamOutput() {}
+func (v *InvokeHarnessStreamOutputMemberContentBlockStop) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvokeHarnessStreamOutput_contentBlockStop)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *InvokeHarnessStreamOutputMemberContentBlockStop) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A lifecycle hook event emitted when a configured hook runs.
+type InvokeHarnessStreamOutputMemberHookEvent struct {
+	Value HarnessHookEvent
+
+	noSmithyDocumentSerde
+}
+
+func (*InvokeHarnessStreamOutputMemberHookEvent) isInvokeHarnessStreamOutput() {}
+func (v *InvokeHarnessStreamOutputMemberHookEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvokeHarnessStreamOutput_hookEvent)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *InvokeHarnessStreamOutputMemberHookEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Indicates the start of a new message from the agent.
 type InvokeHarnessStreamOutputMemberMessageStart struct {
@@ -2727,6 +9988,14 @@ type InvokeHarnessStreamOutputMemberMessageStart struct {
 }
 
 func (*InvokeHarnessStreamOutputMemberMessageStart) isInvokeHarnessStreamOutput() {}
+func (v *InvokeHarnessStreamOutputMemberMessageStart) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvokeHarnessStreamOutput_messageStart)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *InvokeHarnessStreamOutputMemberMessageStart) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Indicates the end of the current message.
 type InvokeHarnessStreamOutputMemberMessageStop struct {
@@ -2736,6 +10005,14 @@ type InvokeHarnessStreamOutputMemberMessageStop struct {
 }
 
 func (*InvokeHarnessStreamOutputMemberMessageStop) isInvokeHarnessStreamOutput() {}
+func (v *InvokeHarnessStreamOutputMemberMessageStop) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvokeHarnessStreamOutput_messageStop)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *InvokeHarnessStreamOutputMemberMessageStop) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Token usage and latency metrics for the invocation.
 type InvokeHarnessStreamOutputMemberMetadata struct {
@@ -2745,6 +10022,14 @@ type InvokeHarnessStreamOutputMemberMetadata struct {
 }
 
 func (*InvokeHarnessStreamOutputMemberMetadata) isInvokeHarnessStreamOutput() {}
+func (v *InvokeHarnessStreamOutputMemberMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvokeHarnessStreamOutput_metadata)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *InvokeHarnessStreamOutputMemberMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Arguments for a key press action.
 type KeyPressArguments struct {
@@ -2758,6 +10043,34 @@ type KeyPressArguments struct {
 	Presses *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *KeyPressArguments) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KeyPressArguments)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KeyPressArguments) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.KeyPressArguments_key, *v.Key)
+	}
+	if v.Presses != nil {
+		s.WriteInt32(schemas.KeyPressArguments_presses, *v.Presses)
+	}
+}
+func (v *KeyPressArguments) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KeyPressArguments, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KeyPressArguments_key:
+			v.Key = new(string)
+			return d.ReadString(schemas.KeyPressArguments_key, v.Key)
+		case schemas.KeyPressArguments_presses:
+			v.Presses = new(int32)
+			return d.ReadInt32(schemas.KeyPressArguments_presses, v.Presses)
+		}
+		return nil
+	})
 }
 
 // The result of a key press action.
@@ -2774,6 +10087,38 @@ type KeyPressResult struct {
 	noSmithyDocumentSerde
 }
 
+func (v *KeyPressResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KeyPressResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KeyPressResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Error != nil {
+		s.WriteString(schemas.KeyPressResult_error, *v.Error)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.KeyPressResult_status, string(v.Status))
+	}
+}
+func (v *KeyPressResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KeyPressResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KeyPressResult_error:
+			v.Error = new(string)
+			return d.ReadString(schemas.KeyPressResult_error, v.Error)
+		case schemas.KeyPressResult_status:
+			var ev string
+			if err := d.ReadString(schemas.KeyPressResult_status, &ev); err != nil {
+				return err
+			}
+			v.Status = BrowserActionStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Arguments for a key shortcut action.
 type KeyShortcutArguments struct {
 
@@ -2783,6 +10128,27 @@ type KeyShortcutArguments struct {
 	Keys []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *KeyShortcutArguments) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KeyShortcutArguments)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KeyShortcutArguments) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Keys != nil {
+		serializeKeyList(s, schemas.KeyShortcutArguments_keys, v.Keys)
+	}
+}
+func (v *KeyShortcutArguments) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KeyShortcutArguments, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KeyShortcutArguments_keys:
+			return deserializeKeyList(d, schemas.KeyShortcutArguments_keys, &v.Keys)
+		}
+		return nil
+	})
 }
 
 // The result of a key shortcut action.
@@ -2799,6 +10165,38 @@ type KeyShortcutResult struct {
 	noSmithyDocumentSerde
 }
 
+func (v *KeyShortcutResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KeyShortcutResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KeyShortcutResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Error != nil {
+		s.WriteString(schemas.KeyShortcutResult_error, *v.Error)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.KeyShortcutResult_status, string(v.Status))
+	}
+}
+func (v *KeyShortcutResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KeyShortcutResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KeyShortcutResult_error:
+			v.Error = new(string)
+			return d.ReadString(schemas.KeyShortcutResult_error, v.Error)
+		case schemas.KeyShortcutResult_status:
+			var ev string
+			if err := d.ReadString(schemas.KeyShortcutResult_status, &ev); err != nil {
+				return err
+			}
+			v.Status = BrowserActionStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Arguments for a key type action.
 type KeyTypeArguments struct {
 
@@ -2808,6 +10206,28 @@ type KeyTypeArguments struct {
 	Text *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *KeyTypeArguments) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KeyTypeArguments)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KeyTypeArguments) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Text != nil {
+		s.WriteString(schemas.KeyTypeArguments_text, *v.Text)
+	}
+}
+func (v *KeyTypeArguments) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KeyTypeArguments, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KeyTypeArguments_text:
+			v.Text = new(string)
+			return d.ReadString(schemas.KeyTypeArguments_text, v.Text)
+		}
+		return nil
+	})
 }
 
 // The result of a key type action.
@@ -2822,6 +10242,38 @@ type KeyTypeResult struct {
 	Error *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *KeyTypeResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KeyTypeResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KeyTypeResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Error != nil {
+		s.WriteString(schemas.KeyTypeResult_error, *v.Error)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.KeyTypeResult_status, string(v.Status))
+	}
+}
+func (v *KeyTypeResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KeyTypeResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KeyTypeResult_error:
+			v.Error = new(string)
+			return d.ReadString(schemas.KeyTypeResult_error, v.Error)
+		case schemas.KeyTypeResult_status:
+			var ev string
+			if err := d.ReadString(schemas.KeyTypeResult_status, &ev); err != nil {
+				return err
+			}
+			v.Status = BrowserActionStatus(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Left expression of the event metadata filter.
@@ -2841,10 +10293,15 @@ type LeftExpressionMemberMetadataKey struct {
 }
 
 func (*LeftExpressionMemberMetadataKey) isLeftExpression() {}
+func (v *LeftExpressionMemberMetadataKey) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.LeftExpression_metadataKey, v.Value)
+}
+func (v *LeftExpressionMemberMetadataKey) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.LeftExpression_metadataKey, &v.Value)
+}
 
-// Represents different linkedAccounts that can be linked to an embedded wallet.
-// This union supports multiple linkedAccount approaches: email, SMS, JWT, and
-// OAuth2.
+// Represents different linked accounts that can be linked to an embedded wallet.
+// Supports email, SMS, JWT, and OAuth2 approaches.
 //
 // The following types satisfy this interface:
 //
@@ -2856,7 +10313,7 @@ type LinkedAccount interface {
 	isLinkedAccount()
 }
 
-// Developer JWT linkedAccount with key ID and subject
+// Developer JWT linked account with key ID and subject.
 type LinkedAccountMemberDeveloperJwt struct {
 	Value LinkedAccountDeveloperJwt
 
@@ -2864,8 +10321,16 @@ type LinkedAccountMemberDeveloperJwt struct {
 }
 
 func (*LinkedAccountMemberDeveloperJwt) isLinkedAccount() {}
+func (v *LinkedAccountMemberDeveloperJwt) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LinkedAccount_developerJwt)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *LinkedAccountMemberDeveloperJwt) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
-// Email-based linkedAccount
+// Email-based linked account.
 type LinkedAccountMemberEmail struct {
 	Value LinkedAccountEmail
 
@@ -2873,8 +10338,16 @@ type LinkedAccountMemberEmail struct {
 }
 
 func (*LinkedAccountMemberEmail) isLinkedAccount() {}
+func (v *LinkedAccountMemberEmail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LinkedAccount_email)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *LinkedAccountMemberEmail) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
-// OAuth2 provider linkedAccount (Google, Apple, X, Telegram, GitHub)
+// OAuth2 provider linked account (Google, Apple, X, Telegram, GitHub).
 type LinkedAccountMemberOAuth2 struct {
 	Value LinkedAccountOAuth2
 
@@ -2882,8 +10355,14 @@ type LinkedAccountMemberOAuth2 struct {
 }
 
 func (*LinkedAccountMemberOAuth2) isLinkedAccount() {}
+func (v *LinkedAccountMemberOAuth2) Serialize(s smithy.ShapeSerializer) {
+	serializeLinkedAccountOAuth2(s, schemas.LinkedAccount_oAuth2, v.Value)
+}
+func (v *LinkedAccountMemberOAuth2) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeLinkedAccountOAuth2(d, schemas.LinkedAccount_oAuth2, &v.Value)
+}
 
-// SMS-based linkedAccount using phone number
+// SMS-based linked account using phone number.
 type LinkedAccountMemberSms struct {
 	Value LinkedAccountSms
 
@@ -2891,6 +10370,14 @@ type LinkedAccountMemberSms struct {
 }
 
 func (*LinkedAccountMemberSms) isLinkedAccount() {}
+func (v *LinkedAccountMemberSms) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LinkedAccount_sms)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *LinkedAccountMemberSms) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Authentication method using JWT with key ID and subject claims.
 type LinkedAccountDeveloperJwt struct {
@@ -2910,15 +10397,65 @@ type LinkedAccountDeveloperJwt struct {
 	noSmithyDocumentSerde
 }
 
-// LinkedAccount using an email address.
+func (v *LinkedAccountDeveloperJwt) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LinkedAccountDeveloperJwt)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LinkedAccountDeveloperJwt) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Kid != nil {
+		s.WriteString(schemas.LinkedAccountDeveloperJwt_kid, *v.Kid)
+	}
+	if v.Sub != nil {
+		s.WriteString(schemas.LinkedAccountDeveloperJwt_sub, *v.Sub)
+	}
+}
+func (v *LinkedAccountDeveloperJwt) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LinkedAccountDeveloperJwt, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LinkedAccountDeveloperJwt_kid:
+			v.Kid = new(string)
+			return d.ReadString(schemas.LinkedAccountDeveloperJwt_kid, v.Kid)
+		case schemas.LinkedAccountDeveloperJwt_sub:
+			v.Sub = new(string)
+			return d.ReadString(schemas.LinkedAccountDeveloperJwt_sub, v.Sub)
+		}
+		return nil
+	})
+}
+
+// Linked account using an email address.
 type LinkedAccountEmail struct {
 
-	// The email address used for linkedAccount. Must be a valid email format.
+	// The email address used for the linked account. Must be a valid email format.
 	//
 	// This member is required.
 	EmailAddress *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *LinkedAccountEmail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LinkedAccountEmail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LinkedAccountEmail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EmailAddress != nil {
+		s.WriteString(schemas.LinkedAccountEmail_emailAddress, *v.EmailAddress)
+	}
+}
+func (v *LinkedAccountEmail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LinkedAccountEmail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LinkedAccountEmail_emailAddress:
+			v.EmailAddress = new(string)
+			return d.ReadString(schemas.LinkedAccountEmail_emailAddress, v.EmailAddress)
+		}
+		return nil
+	})
 }
 
 // Authentication method using OAuth2 providers. Supports Google, Apple, X,
@@ -2935,7 +10472,7 @@ type LinkedAccountOAuth2 interface {
 	isLinkedAccountOAuth2()
 }
 
-// Apple OAuth2 authentication
+// Apple OAuth2 authentication.
 type LinkedAccountOAuth2MemberApple struct {
 	Value OAuth2Authentication
 
@@ -2943,8 +10480,16 @@ type LinkedAccountOAuth2MemberApple struct {
 }
 
 func (*LinkedAccountOAuth2MemberApple) isLinkedAccountOAuth2() {}
+func (v *LinkedAccountOAuth2MemberApple) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LinkedAccountOAuth2_apple)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *LinkedAccountOAuth2MemberApple) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
-// GitHub OAuth2 authentication
+// GitHub OAuth2 authentication.
 type LinkedAccountOAuth2MemberGithub struct {
 	Value OAuth2Authentication
 
@@ -2952,8 +10497,16 @@ type LinkedAccountOAuth2MemberGithub struct {
 }
 
 func (*LinkedAccountOAuth2MemberGithub) isLinkedAccountOAuth2() {}
+func (v *LinkedAccountOAuth2MemberGithub) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LinkedAccountOAuth2_github)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *LinkedAccountOAuth2MemberGithub) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
-// Google OAuth2 authentication
+// Google OAuth2 authentication.
 type LinkedAccountOAuth2MemberGoogle struct {
 	Value OAuth2Authentication
 
@@ -2961,8 +10514,16 @@ type LinkedAccountOAuth2MemberGoogle struct {
 }
 
 func (*LinkedAccountOAuth2MemberGoogle) isLinkedAccountOAuth2() {}
+func (v *LinkedAccountOAuth2MemberGoogle) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LinkedAccountOAuth2_google)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *LinkedAccountOAuth2MemberGoogle) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
-// Telegram OAuth2 authentication
+// Telegram OAuth2 authentication.
 type LinkedAccountOAuth2MemberTelegram struct {
 	Value OAuth2Authentication
 
@@ -2970,8 +10531,16 @@ type LinkedAccountOAuth2MemberTelegram struct {
 }
 
 func (*LinkedAccountOAuth2MemberTelegram) isLinkedAccountOAuth2() {}
+func (v *LinkedAccountOAuth2MemberTelegram) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LinkedAccountOAuth2_telegram)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *LinkedAccountOAuth2MemberTelegram) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
-// X (formerly Twitter) OAuth2 authentication
+// X (formerly Twitter) OAuth2 authentication.
 type LinkedAccountOAuth2MemberX struct {
 	Value OAuth2Authentication
 
@@ -2979,17 +10548,46 @@ type LinkedAccountOAuth2MemberX struct {
 }
 
 func (*LinkedAccountOAuth2MemberX) isLinkedAccountOAuth2() {}
+func (v *LinkedAccountOAuth2MemberX) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LinkedAccountOAuth2_x)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *LinkedAccountOAuth2MemberX) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
-// LinkedAccount using a phone number in E.164 format.
+// Linked account using a phone number in E.164 format.
 type LinkedAccountSms struct {
 
-	// The phone number in E.164 format (e.g., +1234567890). Must be a valid E.164
-	// formatted phone number starting with + and containing 1-15 digits.
+	// The phone number in E.164 format (e.g., +1234567890).
 	//
 	// This member is required.
 	PhoneNumber *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *LinkedAccountSms) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LinkedAccountSms)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LinkedAccountSms) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PhoneNumber != nil {
+		s.WriteString(schemas.LinkedAccountSms_phoneNumber, *v.PhoneNumber)
+	}
+}
+func (v *LinkedAccountSms) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LinkedAccountSms, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LinkedAccountSms_phoneNumber:
+			v.PhoneNumber = new(string)
+			return d.ReadString(schemas.LinkedAccountSms_phoneNumber, v.PhoneNumber)
+		}
+		return nil
+	})
 }
 
 // The configuration for a stream that provides a visual representation of a
@@ -3003,6 +10601,28 @@ type LiveViewStream struct {
 	StreamEndpoint *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *LiveViewStream) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LiveViewStream)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LiveViewStream) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StreamEndpoint != nil {
+		s.WriteString(schemas.LiveViewStream_streamEndpoint, *v.StreamEndpoint)
+	}
+}
+func (v *LiveViewStream) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LiveViewStream, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LiveViewStream_streamEndpoint:
+			v.StreamEndpoint = new(string)
+			return d.ReadString(schemas.LiveViewStream_streamEndpoint, v.StreamEndpoint)
+		}
+		return nil
+	})
 }
 
 //	The MCP (Model Context Protocol) descriptor configuration for a registry
@@ -3023,6 +10643,38 @@ type McpDescriptor struct {
 	noSmithyDocumentSerde
 }
 
+func (v *McpDescriptor) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.McpDescriptor)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *McpDescriptor) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Server != nil {
+		s.WriteStruct(schemas.McpDescriptor_server)
+		v.Server.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tools != nil {
+		s.WriteStruct(schemas.McpDescriptor_tools)
+		v.Tools.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *McpDescriptor) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.McpDescriptor, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.McpDescriptor_server:
+			v.Server = &ServerDefinition{}
+			return v.Server.Deserialize(d)
+		case schemas.McpDescriptor_tools:
+			v.Tools = &ToolsDefinition{}
+			return v.Tools.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Contains the content of a memory record.
 //
 // The following types satisfy this interface:
@@ -3040,6 +10692,53 @@ type MemoryContentMemberText struct {
 }
 
 func (*MemoryContentMemberText) isMemoryContent() {}
+func (v *MemoryContentMemberText) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.MemoryContent_text, v.Value)
+}
+func (v *MemoryContentMemberText) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.MemoryContent_text, &v.Value)
+}
+
+// Contains non-conversational, JSON-formatted content for an event payload. JSON
+// payloads are extracted into long-term memory.
+type MemoryJsonData struct {
+
+	// The JSON content of the payload. Accepts any JSON value, including objects,
+	// arrays, strings, numbers, booleans, and null. The maximum size is 100 KB.
+	//
+	// This member is required.
+	Content document.Interface
+
+	noSmithyDocumentSerde
+}
+
+func (v *MemoryJsonData) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MemoryJsonData)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MemoryJsonData) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Content != nil {
+		s.WriteDocument(schemas.MemoryJsonData_content, &smithydocument.Opaque{Value: v.Content})
+	}
+}
+func (v *MemoryJsonData) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MemoryJsonData, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MemoryJsonData_content:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.MemoryJsonData_content, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.Content = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		}
+		return nil
+	})
+}
 
 // Filters to apply to metadata associated with a memory. Specify the metadata key
 // and value in the left and right fields and use the operator field to define the
@@ -3062,6 +10761,42 @@ type MemoryMetadataFilterExpression struct {
 	Right MemoryRecordRightExpression
 
 	noSmithyDocumentSerde
+}
+
+func (v *MemoryMetadataFilterExpression) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MemoryMetadataFilterExpression)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MemoryMetadataFilterExpression) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Left != nil {
+		serializeMemoryRecordLeftExpression(s, schemas.MemoryMetadataFilterExpression_left, v.Left)
+	}
+	if v.Operator != "" {
+		s.WriteString(schemas.MemoryMetadataFilterExpression_operator, string(v.Operator))
+	}
+	if v.Right != nil {
+		serializeMemoryRecordRightExpression(s, schemas.MemoryMetadataFilterExpression_right, v.Right)
+	}
+}
+func (v *MemoryMetadataFilterExpression) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MemoryMetadataFilterExpression, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MemoryMetadataFilterExpression_left:
+			return deserializeMemoryRecordLeftExpression(d, schemas.MemoryMetadataFilterExpression_left, &v.Left)
+		case schemas.MemoryMetadataFilterExpression_operator:
+			var ev string
+			if err := d.ReadString(schemas.MemoryMetadataFilterExpression_operator, &ev); err != nil {
+				return err
+			}
+			v.Operator = MemoryRecordOperatorType(ev)
+			return nil
+		case schemas.MemoryMetadataFilterExpression_right:
+			return deserializeMemoryRecordRightExpression(d, schemas.MemoryMetadataFilterExpression_right, &v.Right)
+		}
+		return nil
+	})
 }
 
 // Contains information about a memory record in an AgentCore Memory resource.
@@ -3093,10 +10828,84 @@ type MemoryRecord struct {
 	// This member is required.
 	Namespaces []string
 
+	// The timestamp at which the memory record expires and becomes eligible for
+	// deletion. This value is set when a record expiry (long-term memory time-to-live)
+	// applies to the record, either from the strategy the record belongs to or from a
+	// record expiry provided on the batch request that created or updated it. If the
+	// record has no expiry configured, this value is not present and the record does
+	// not expire.
+	ExpiresAt *time.Time
+
 	// A map of metadata key-value pairs associated with a memory record.
 	Metadata map[string]MemoryRecordMetadataValue
 
+	// The timestamp based on which the memory record was ingested. This reflects the
+	// time of the source content that the record was derived from, which can differ
+	// from createdAt , the time the record itself was written.
+	Timestamp *time.Time
+
 	noSmithyDocumentSerde
+}
+
+func (v *MemoryRecord) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MemoryRecord)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MemoryRecord) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Content != nil {
+		serializeMemoryContent(s, schemas.MemoryRecord_content, v.Content)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.MemoryRecord_createdAt, *v.CreatedAt)
+	}
+	if v.ExpiresAt != nil {
+		s.WriteTime(schemas.MemoryRecord_expiresAt, *v.ExpiresAt)
+	}
+	if v.MemoryRecordId != nil {
+		s.WriteString(schemas.MemoryRecord_memoryRecordId, *v.MemoryRecordId)
+	}
+	if v.MemoryStrategyId != nil {
+		s.WriteString(schemas.MemoryRecord_memoryStrategyId, *v.MemoryStrategyId)
+	}
+	if v.Metadata != nil {
+		serializeMemoryRecordMetadataMap(s, schemas.MemoryRecord_metadata, v.Metadata)
+	}
+	if v.Namespaces != nil {
+		serializeNamespacesList(s, schemas.MemoryRecord_namespaces, v.Namespaces)
+	}
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.MemoryRecord_timestamp, *v.Timestamp)
+	}
+}
+func (v *MemoryRecord) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MemoryRecord, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MemoryRecord_content:
+			return deserializeMemoryContent(d, schemas.MemoryRecord_content, &v.Content)
+		case schemas.MemoryRecord_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.MemoryRecord_createdAt, v.CreatedAt)
+		case schemas.MemoryRecord_expiresAt:
+			v.ExpiresAt = new(time.Time)
+			return d.ReadTime(schemas.MemoryRecord_expiresAt, v.ExpiresAt)
+		case schemas.MemoryRecord_memoryRecordId:
+			v.MemoryRecordId = new(string)
+			return d.ReadString(schemas.MemoryRecord_memoryRecordId, v.MemoryRecordId)
+		case schemas.MemoryRecord_memoryStrategyId:
+			v.MemoryStrategyId = new(string)
+			return d.ReadString(schemas.MemoryRecord_memoryStrategyId, v.MemoryStrategyId)
+		case schemas.MemoryRecord_metadata:
+			return deserializeMemoryRecordMetadataMap(d, schemas.MemoryRecord_metadata, &v.Metadata)
+		case schemas.MemoryRecord_namespaces:
+			return deserializeNamespacesList(d, schemas.MemoryRecord_namespaces, &v.Namespaces)
+		case schemas.MemoryRecord_timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.MemoryRecord_timestamp, v.Timestamp)
+		}
+		return nil
+	})
 }
 
 // Input structure to create a new memory record.
@@ -3131,6 +10940,55 @@ type MemoryRecordCreateInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MemoryRecordCreateInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MemoryRecordCreateInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MemoryRecordCreateInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Content != nil {
+		serializeMemoryContent(s, schemas.MemoryRecordCreateInput_content, v.Content)
+	}
+	if v.MemoryStrategyId != nil {
+		s.WriteString(schemas.MemoryRecordCreateInput_memoryStrategyId, *v.MemoryStrategyId)
+	}
+	if v.Metadata != nil {
+		serializeMemoryRecordMetadataMap(s, schemas.MemoryRecordCreateInput_metadata, v.Metadata)
+	}
+	if v.Namespaces != nil {
+		serializeNamespacesList(s, schemas.MemoryRecordCreateInput_namespaces, v.Namespaces)
+	}
+	if v.RequestIdentifier != nil {
+		s.WriteString(schemas.MemoryRecordCreateInput_requestIdentifier, *v.RequestIdentifier)
+	}
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.MemoryRecordCreateInput_timestamp, *v.Timestamp)
+	}
+}
+func (v *MemoryRecordCreateInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MemoryRecordCreateInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MemoryRecordCreateInput_content:
+			return deserializeMemoryContent(d, schemas.MemoryRecordCreateInput_content, &v.Content)
+		case schemas.MemoryRecordCreateInput_memoryStrategyId:
+			v.MemoryStrategyId = new(string)
+			return d.ReadString(schemas.MemoryRecordCreateInput_memoryStrategyId, v.MemoryStrategyId)
+		case schemas.MemoryRecordCreateInput_metadata:
+			return deserializeMemoryRecordMetadataMap(d, schemas.MemoryRecordCreateInput_metadata, &v.Metadata)
+		case schemas.MemoryRecordCreateInput_namespaces:
+			return deserializeNamespacesList(d, schemas.MemoryRecordCreateInput_namespaces, &v.Namespaces)
+		case schemas.MemoryRecordCreateInput_requestIdentifier:
+			v.RequestIdentifier = new(string)
+			return d.ReadString(schemas.MemoryRecordCreateInput_requestIdentifier, v.RequestIdentifier)
+		case schemas.MemoryRecordCreateInput_timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.MemoryRecordCreateInput_timestamp, v.Timestamp)
+		}
+		return nil
+	})
+}
+
 // Input structure to delete an existing memory record.
 type MemoryRecordDeleteInput struct {
 
@@ -3139,7 +10997,39 @@ type MemoryRecordDeleteInput struct {
 	// This member is required.
 	MemoryRecordId *string
 
+	// The namespace of the memory record being deleted. This value is used for IAM
+	// condition key authorization.
+	Namespace *string
+
 	noSmithyDocumentSerde
+}
+
+func (v *MemoryRecordDeleteInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MemoryRecordDeleteInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MemoryRecordDeleteInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MemoryRecordId != nil {
+		s.WriteString(schemas.MemoryRecordDeleteInput_memoryRecordId, *v.MemoryRecordId)
+	}
+	if v.Namespace != nil {
+		s.WriteString(schemas.MemoryRecordDeleteInput_namespace, *v.Namespace)
+	}
+}
+func (v *MemoryRecordDeleteInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MemoryRecordDeleteInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MemoryRecordDeleteInput_memoryRecordId:
+			v.MemoryRecordId = new(string)
+			return d.ReadString(schemas.MemoryRecordDeleteInput_memoryRecordId, v.MemoryRecordId)
+		case schemas.MemoryRecordDeleteInput_namespace:
+			v.Namespace = new(string)
+			return d.ReadString(schemas.MemoryRecordDeleteInput_namespace, v.Namespace)
+		}
+		return nil
+	})
 }
 
 // The left-hand side of a memory record metadata filter expression.
@@ -3159,6 +11049,12 @@ type MemoryRecordLeftExpressionMemberMetadataKey struct {
 }
 
 func (*MemoryRecordLeftExpressionMemberMetadataKey) isMemoryRecordLeftExpression() {}
+func (v *MemoryRecordLeftExpressionMemberMetadataKey) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.MemoryRecordLeftExpression_metadataKey, v.Value)
+}
+func (v *MemoryRecordLeftExpressionMemberMetadataKey) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.MemoryRecordLeftExpression_metadataKey, &v.Value)
+}
 
 // The value of a memory record metadata entry.
 //
@@ -3180,6 +11076,12 @@ type MemoryRecordMetadataValueMemberDateTimeValue struct {
 }
 
 func (*MemoryRecordMetadataValueMemberDateTimeValue) isMemoryRecordMetadataValue() {}
+func (v *MemoryRecordMetadataValueMemberDateTimeValue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteTime(schemas.MemoryRecordMetadataValue_dateTimeValue, v.Value)
+}
+func (v *MemoryRecordMetadataValueMemberDateTimeValue) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadTime(schemas.MemoryRecordMetadataValue_dateTimeValue, &v.Value)
+}
 
 // A numeric value.
 type MemoryRecordMetadataValueMemberNumberValue struct {
@@ -3189,6 +11091,12 @@ type MemoryRecordMetadataValueMemberNumberValue struct {
 }
 
 func (*MemoryRecordMetadataValueMemberNumberValue) isMemoryRecordMetadataValue() {}
+func (v *MemoryRecordMetadataValueMemberNumberValue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteFloat64(schemas.MemoryRecordMetadataValue_numberValue, v.Value)
+}
+func (v *MemoryRecordMetadataValueMemberNumberValue) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadFloat64(schemas.MemoryRecordMetadataValue_numberValue, &v.Value)
+}
 
 // A list of string values.
 type MemoryRecordMetadataValueMemberStringListValue struct {
@@ -3198,6 +11106,12 @@ type MemoryRecordMetadataValueMemberStringListValue struct {
 }
 
 func (*MemoryRecordMetadataValueMemberStringListValue) isMemoryRecordMetadataValue() {}
+func (v *MemoryRecordMetadataValueMemberStringListValue) Serialize(s smithy.ShapeSerializer) {
+	serializeStringValueList(s, schemas.MemoryRecordMetadataValue_stringListValue, v.Value)
+}
+func (v *MemoryRecordMetadataValueMemberStringListValue) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeStringValueList(d, schemas.MemoryRecordMetadataValue_stringListValue, &v.Value)
+}
 
 // A string value.
 type MemoryRecordMetadataValueMemberStringValue struct {
@@ -3207,6 +11121,12 @@ type MemoryRecordMetadataValueMemberStringValue struct {
 }
 
 func (*MemoryRecordMetadataValueMemberStringValue) isMemoryRecordMetadataValue() {}
+func (v *MemoryRecordMetadataValueMemberStringValue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.MemoryRecordMetadataValue_stringValue, v.Value)
+}
+func (v *MemoryRecordMetadataValueMemberStringValue) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.MemoryRecordMetadataValue_stringValue, &v.Value)
+}
 
 // Output information returned after processing a memory record operation.
 type MemoryRecordOutput struct {
@@ -3234,6 +11154,56 @@ type MemoryRecordOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MemoryRecordOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MemoryRecordOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MemoryRecordOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != nil {
+		s.WriteInt32(schemas.MemoryRecordOutput_errorCode, *v.ErrorCode)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.MemoryRecordOutput_errorMessage, *v.ErrorMessage)
+	}
+	if v.MemoryRecordId != nil {
+		s.WriteString(schemas.MemoryRecordOutput_memoryRecordId, *v.MemoryRecordId)
+	}
+	if v.RequestIdentifier != nil {
+		s.WriteString(schemas.MemoryRecordOutput_requestIdentifier, *v.RequestIdentifier)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.MemoryRecordOutput_status, string(v.Status))
+	}
+}
+func (v *MemoryRecordOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MemoryRecordOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MemoryRecordOutput_errorCode:
+			v.ErrorCode = new(int32)
+			return d.ReadInt32(schemas.MemoryRecordOutput_errorCode, v.ErrorCode)
+		case schemas.MemoryRecordOutput_errorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.MemoryRecordOutput_errorMessage, v.ErrorMessage)
+		case schemas.MemoryRecordOutput_memoryRecordId:
+			v.MemoryRecordId = new(string)
+			return d.ReadString(schemas.MemoryRecordOutput_memoryRecordId, v.MemoryRecordId)
+		case schemas.MemoryRecordOutput_requestIdentifier:
+			v.RequestIdentifier = new(string)
+			return d.ReadString(schemas.MemoryRecordOutput_requestIdentifier, v.RequestIdentifier)
+		case schemas.MemoryRecordOutput_status:
+			var ev string
+			if err := d.ReadString(schemas.MemoryRecordOutput_status, &ev); err != nil {
+				return err
+			}
+			v.Status = MemoryRecordStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The right-hand side of a memory record metadata filter expression.
 //
 // The following types satisfy this interface:
@@ -3251,6 +11221,12 @@ type MemoryRecordRightExpressionMemberMetadataValue struct {
 }
 
 func (*MemoryRecordRightExpressionMemberMetadataValue) isMemoryRecordRightExpression() {}
+func (v *MemoryRecordRightExpressionMemberMetadataValue) Serialize(s smithy.ShapeSerializer) {
+	serializeMemoryRecordMetadataValue(s, schemas.MemoryRecordRightExpression_metadataValue, v.Value)
+}
+func (v *MemoryRecordRightExpressionMemberMetadataValue) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeMemoryRecordMetadataValue(d, schemas.MemoryRecordRightExpression_metadataValue, &v.Value)
+}
 
 // Contains summary information about a memory record.
 type MemoryRecordSummary struct {
@@ -3287,7 +11263,73 @@ type MemoryRecordSummary struct {
 	// result. Higher values indicate greater relevance to the search query.
 	Score *float64
 
+	// The timestamp based on which the memory record was ingested. This reflects the
+	// time of the source content that the record was derived from, which can differ
+	// from createdAt , the time the record itself was written.
+	Timestamp *time.Time
+
 	noSmithyDocumentSerde
+}
+
+func (v *MemoryRecordSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MemoryRecordSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MemoryRecordSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Content != nil {
+		serializeMemoryContent(s, schemas.MemoryRecordSummary_content, v.Content)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.MemoryRecordSummary_createdAt, *v.CreatedAt)
+	}
+	if v.MemoryRecordId != nil {
+		s.WriteString(schemas.MemoryRecordSummary_memoryRecordId, *v.MemoryRecordId)
+	}
+	if v.MemoryStrategyId != nil {
+		s.WriteString(schemas.MemoryRecordSummary_memoryStrategyId, *v.MemoryStrategyId)
+	}
+	if v.Metadata != nil {
+		serializeMemoryRecordMetadataMap(s, schemas.MemoryRecordSummary_metadata, v.Metadata)
+	}
+	if v.Namespaces != nil {
+		serializeNamespacesList(s, schemas.MemoryRecordSummary_namespaces, v.Namespaces)
+	}
+	if v.Score != nil {
+		s.WriteFloat64(schemas.MemoryRecordSummary_score, *v.Score)
+	}
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.MemoryRecordSummary_timestamp, *v.Timestamp)
+	}
+}
+func (v *MemoryRecordSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MemoryRecordSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MemoryRecordSummary_content:
+			return deserializeMemoryContent(d, schemas.MemoryRecordSummary_content, &v.Content)
+		case schemas.MemoryRecordSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.MemoryRecordSummary_createdAt, v.CreatedAt)
+		case schemas.MemoryRecordSummary_memoryRecordId:
+			v.MemoryRecordId = new(string)
+			return d.ReadString(schemas.MemoryRecordSummary_memoryRecordId, v.MemoryRecordId)
+		case schemas.MemoryRecordSummary_memoryStrategyId:
+			v.MemoryStrategyId = new(string)
+			return d.ReadString(schemas.MemoryRecordSummary_memoryStrategyId, v.MemoryStrategyId)
+		case schemas.MemoryRecordSummary_metadata:
+			return deserializeMemoryRecordMetadataMap(d, schemas.MemoryRecordSummary_metadata, &v.Metadata)
+		case schemas.MemoryRecordSummary_namespaces:
+			return deserializeNamespacesList(d, schemas.MemoryRecordSummary_namespaces, &v.Namespaces)
+		case schemas.MemoryRecordSummary_score:
+			v.Score = new(float64)
+			return d.ReadFloat64(schemas.MemoryRecordSummary_score, v.Score)
+		case schemas.MemoryRecordSummary_timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.MemoryRecordSummary_timestamp, v.Timestamp)
+		}
+		return nil
+	})
 }
 
 // Input structure to update an existing memory record.
@@ -3316,7 +11358,110 @@ type MemoryRecordUpdateInput struct {
 	// The updated list of namespace identifiers for categorizing the memory record.
 	Namespaces []string
 
+	// The namespaces of the source memory record being updated. This value is used
+	// for IAM condition key authorization.
+	SourceNamespaces []string
+
 	noSmithyDocumentSerde
+}
+
+func (v *MemoryRecordUpdateInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MemoryRecordUpdateInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MemoryRecordUpdateInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Content != nil {
+		serializeMemoryContent(s, schemas.MemoryRecordUpdateInput_content, v.Content)
+	}
+	if v.MemoryRecordId != nil {
+		s.WriteString(schemas.MemoryRecordUpdateInput_memoryRecordId, *v.MemoryRecordId)
+	}
+	if v.MemoryStrategyId != nil {
+		s.WriteString(schemas.MemoryRecordUpdateInput_memoryStrategyId, *v.MemoryStrategyId)
+	}
+	if v.Metadata != nil {
+		serializeMemoryRecordMetadataMap(s, schemas.MemoryRecordUpdateInput_metadata, v.Metadata)
+	}
+	if v.Namespaces != nil {
+		serializeNamespacesList(s, schemas.MemoryRecordUpdateInput_namespaces, v.Namespaces)
+	}
+	if v.SourceNamespaces != nil {
+		serializeNamespacesList(s, schemas.MemoryRecordUpdateInput_sourceNamespaces, v.SourceNamespaces)
+	}
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.MemoryRecordUpdateInput_timestamp, *v.Timestamp)
+	}
+}
+func (v *MemoryRecordUpdateInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MemoryRecordUpdateInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MemoryRecordUpdateInput_content:
+			return deserializeMemoryContent(d, schemas.MemoryRecordUpdateInput_content, &v.Content)
+		case schemas.MemoryRecordUpdateInput_memoryRecordId:
+			v.MemoryRecordId = new(string)
+			return d.ReadString(schemas.MemoryRecordUpdateInput_memoryRecordId, v.MemoryRecordId)
+		case schemas.MemoryRecordUpdateInput_memoryStrategyId:
+			v.MemoryStrategyId = new(string)
+			return d.ReadString(schemas.MemoryRecordUpdateInput_memoryStrategyId, v.MemoryStrategyId)
+		case schemas.MemoryRecordUpdateInput_metadata:
+			return deserializeMemoryRecordMetadataMap(d, schemas.MemoryRecordUpdateInput_metadata, &v.Metadata)
+		case schemas.MemoryRecordUpdateInput_namespaces:
+			return deserializeNamespacesList(d, schemas.MemoryRecordUpdateInput_namespaces, &v.Namespaces)
+		case schemas.MemoryRecordUpdateInput_sourceNamespaces:
+			return deserializeNamespacesList(d, schemas.MemoryRecordUpdateInput_sourceNamespaces, &v.SourceNamespaces)
+		case schemas.MemoryRecordUpdateInput_timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.MemoryRecordUpdateInput_timestamp, v.Timestamp)
+		}
+		return nil
+	})
+}
+
+// A merchant (payee) that receives the payment. Copied into the Payment Mandate
+// payee from trusted server state when the buyer confirms; the agent does not
+// supply it at authorization.
+type Merchant struct {
+
+	// The merchant name. The widget shows it to the buyer on the Trusted Surface.
+	//
+	// This member is required.
+	Name *string
+
+	// The optional website URL. The widget shows it so the buyer can confirm the
+	// payee.
+	Website *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *Merchant) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Merchant)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Merchant) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.Merchant_name, *v.Name)
+	}
+	if v.Website != nil {
+		s.WriteString(schemas.Merchant_website, *v.Website)
+	}
+}
+func (v *Merchant) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Merchant, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Merchant_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Merchant_name, v.Name)
+		case schemas.Merchant_website:
+			v.Website = new(string)
+			return d.ReadString(schemas.Merchant_website, v.Website)
+		}
+		return nil
+	})
 }
 
 // Metadata information associated with this message.
@@ -3333,6 +11478,34 @@ type MessageMetadata struct {
 	MessageIndex *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *MessageMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MessageMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MessageMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EventId != nil {
+		s.WriteString(schemas.MessageMetadata_eventId, *v.EventId)
+	}
+	if v.MessageIndex != nil {
+		s.WriteInt32(schemas.MessageMetadata_messageIndex, *v.MessageIndex)
+	}
+}
+func (v *MessageMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MessageMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MessageMetadata_eventId:
+			v.EventId = new(string)
+			return d.ReadString(schemas.MessageMetadata_eventId, v.EventId)
+		case schemas.MessageMetadata_messageIndex:
+			v.MessageIndex = new(int32)
+			return d.ReadInt32(schemas.MessageMetadata_messageIndex, v.MessageIndex)
+		}
+		return nil
+	})
 }
 
 // Value associated with the eventMetadata key.
@@ -3352,6 +11525,12 @@ type MetadataValueMemberStringValue struct {
 }
 
 func (*MetadataValueMemberStringValue) isMetadataValue() {}
+func (v *MetadataValueMemberStringValue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.MetadataValue_stringValue, v.Value)
+}
+func (v *MetadataValueMemberStringValue) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.MetadataValue_stringValue, &v.Value)
+}
 
 // Arguments for a mouse click action.
 type MouseClickArguments struct {
@@ -3375,6 +11554,50 @@ type MouseClickArguments struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MouseClickArguments) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MouseClickArguments)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MouseClickArguments) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Button != "" {
+		s.WriteString(schemas.MouseClickArguments_button, string(v.Button))
+	}
+	if v.ClickCount != nil {
+		s.WriteInt32(schemas.MouseClickArguments_clickCount, *v.ClickCount)
+	}
+	if v.X != nil {
+		s.WriteInt32(schemas.MouseClickArguments_x, *v.X)
+	}
+	if v.Y != nil {
+		s.WriteInt32(schemas.MouseClickArguments_y, *v.Y)
+	}
+}
+func (v *MouseClickArguments) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MouseClickArguments, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MouseClickArguments_button:
+			var ev string
+			if err := d.ReadString(schemas.MouseClickArguments_button, &ev); err != nil {
+				return err
+			}
+			v.Button = MouseButton(ev)
+			return nil
+		case schemas.MouseClickArguments_clickCount:
+			v.ClickCount = new(int32)
+			return d.ReadInt32(schemas.MouseClickArguments_clickCount, v.ClickCount)
+		case schemas.MouseClickArguments_x:
+			v.X = new(int32)
+			return d.ReadInt32(schemas.MouseClickArguments_x, v.X)
+		case schemas.MouseClickArguments_y:
+			v.Y = new(int32)
+			return d.ReadInt32(schemas.MouseClickArguments_y, v.Y)
+		}
+		return nil
+	})
+}
+
 // The result of a mouse click action.
 type MouseClickResult struct {
 
@@ -3387,6 +11610,38 @@ type MouseClickResult struct {
 	Error *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *MouseClickResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MouseClickResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MouseClickResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Error != nil {
+		s.WriteString(schemas.MouseClickResult_error, *v.Error)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.MouseClickResult_status, string(v.Status))
+	}
+}
+func (v *MouseClickResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MouseClickResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MouseClickResult_error:
+			v.Error = new(string)
+			return d.ReadString(schemas.MouseClickResult_error, v.Error)
+		case schemas.MouseClickResult_status:
+			var ev string
+			if err := d.ReadString(schemas.MouseClickResult_status, &ev); err != nil {
+				return err
+			}
+			v.Status = BrowserActionStatus(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Arguments for a mouse drag action.
@@ -3418,6 +11673,56 @@ type MouseDragArguments struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MouseDragArguments) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MouseDragArguments)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MouseDragArguments) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Button != "" {
+		s.WriteString(schemas.MouseDragArguments_button, string(v.Button))
+	}
+	if v.EndX != nil {
+		s.WriteInt32(schemas.MouseDragArguments_endX, *v.EndX)
+	}
+	if v.EndY != nil {
+		s.WriteInt32(schemas.MouseDragArguments_endY, *v.EndY)
+	}
+	if v.StartX != nil {
+		s.WriteInt32(schemas.MouseDragArguments_startX, *v.StartX)
+	}
+	if v.StartY != nil {
+		s.WriteInt32(schemas.MouseDragArguments_startY, *v.StartY)
+	}
+}
+func (v *MouseDragArguments) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MouseDragArguments, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MouseDragArguments_button:
+			var ev string
+			if err := d.ReadString(schemas.MouseDragArguments_button, &ev); err != nil {
+				return err
+			}
+			v.Button = MouseButton(ev)
+			return nil
+		case schemas.MouseDragArguments_endX:
+			v.EndX = new(int32)
+			return d.ReadInt32(schemas.MouseDragArguments_endX, v.EndX)
+		case schemas.MouseDragArguments_endY:
+			v.EndY = new(int32)
+			return d.ReadInt32(schemas.MouseDragArguments_endY, v.EndY)
+		case schemas.MouseDragArguments_startX:
+			v.StartX = new(int32)
+			return d.ReadInt32(schemas.MouseDragArguments_startX, v.StartX)
+		case schemas.MouseDragArguments_startY:
+			v.StartY = new(int32)
+			return d.ReadInt32(schemas.MouseDragArguments_startY, v.StartY)
+		}
+		return nil
+	})
+}
+
 // The result of a mouse drag action.
 type MouseDragResult struct {
 
@@ -3430,6 +11735,38 @@ type MouseDragResult struct {
 	Error *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *MouseDragResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MouseDragResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MouseDragResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Error != nil {
+		s.WriteString(schemas.MouseDragResult_error, *v.Error)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.MouseDragResult_status, string(v.Status))
+	}
+}
+func (v *MouseDragResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MouseDragResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MouseDragResult_error:
+			v.Error = new(string)
+			return d.ReadString(schemas.MouseDragResult_error, v.Error)
+		case schemas.MouseDragResult_status:
+			var ev string
+			if err := d.ReadString(schemas.MouseDragResult_status, &ev); err != nil {
+				return err
+			}
+			v.Status = BrowserActionStatus(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Arguments for a mouse move action.
@@ -3448,6 +11785,34 @@ type MouseMoveArguments struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MouseMoveArguments) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MouseMoveArguments)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MouseMoveArguments) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.X != nil {
+		s.WriteInt32(schemas.MouseMoveArguments_x, *v.X)
+	}
+	if v.Y != nil {
+		s.WriteInt32(schemas.MouseMoveArguments_y, *v.Y)
+	}
+}
+func (v *MouseMoveArguments) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MouseMoveArguments, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MouseMoveArguments_x:
+			v.X = new(int32)
+			return d.ReadInt32(schemas.MouseMoveArguments_x, v.X)
+		case schemas.MouseMoveArguments_y:
+			v.Y = new(int32)
+			return d.ReadInt32(schemas.MouseMoveArguments_y, v.Y)
+		}
+		return nil
+	})
+}
+
 // The result of a mouse move action.
 type MouseMoveResult struct {
 
@@ -3460,6 +11825,38 @@ type MouseMoveResult struct {
 	Error *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *MouseMoveResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MouseMoveResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MouseMoveResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Error != nil {
+		s.WriteString(schemas.MouseMoveResult_error, *v.Error)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.MouseMoveResult_status, string(v.Status))
+	}
+}
+func (v *MouseMoveResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MouseMoveResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MouseMoveResult_error:
+			v.Error = new(string)
+			return d.ReadString(schemas.MouseMoveResult_error, v.Error)
+		case schemas.MouseMoveResult_status:
+			var ev string
+			if err := d.ReadString(schemas.MouseMoveResult_status, &ev); err != nil {
+				return err
+			}
+			v.Status = BrowserActionStatus(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Arguments for a mouse scroll action.
@@ -3485,6 +11882,46 @@ type MouseScrollArguments struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MouseScrollArguments) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MouseScrollArguments)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MouseScrollArguments) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeltaX != nil {
+		s.WriteInt32(schemas.MouseScrollArguments_deltaX, *v.DeltaX)
+	}
+	if v.DeltaY != nil {
+		s.WriteInt32(schemas.MouseScrollArguments_deltaY, *v.DeltaY)
+	}
+	if v.X != nil {
+		s.WriteInt32(schemas.MouseScrollArguments_x, *v.X)
+	}
+	if v.Y != nil {
+		s.WriteInt32(schemas.MouseScrollArguments_y, *v.Y)
+	}
+}
+func (v *MouseScrollArguments) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MouseScrollArguments, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MouseScrollArguments_deltaX:
+			v.DeltaX = new(int32)
+			return d.ReadInt32(schemas.MouseScrollArguments_deltaX, v.DeltaX)
+		case schemas.MouseScrollArguments_deltaY:
+			v.DeltaY = new(int32)
+			return d.ReadInt32(schemas.MouseScrollArguments_deltaY, v.DeltaY)
+		case schemas.MouseScrollArguments_x:
+			v.X = new(int32)
+			return d.ReadInt32(schemas.MouseScrollArguments_x, v.X)
+		case schemas.MouseScrollArguments_y:
+			v.Y = new(int32)
+			return d.ReadInt32(schemas.MouseScrollArguments_y, v.Y)
+		}
+		return nil
+	})
+}
+
 // The result of a mouse scroll action.
 type MouseScrollResult struct {
 
@@ -3499,8 +11936,163 @@ type MouseScrollResult struct {
 	noSmithyDocumentSerde
 }
 
-// OAuth2 authentication information for third-party providers. Supports Google,
-// Apple, X, Telegram, and GitHub providers.
+func (v *MouseScrollResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MouseScrollResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MouseScrollResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Error != nil {
+		s.WriteString(schemas.MouseScrollResult_error, *v.Error)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.MouseScrollResult_status, string(v.Status))
+	}
+}
+func (v *MouseScrollResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MouseScrollResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MouseScrollResult_error:
+			v.Error = new(string)
+			return d.ReadString(schemas.MouseScrollResult_error, v.Error)
+		case schemas.MouseScrollResult_status:
+			var ev string
+			if err := d.ReadString(schemas.MouseScrollResult_status, &ev); err != nil {
+				return err
+			}
+			v.Status = BrowserActionStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Contains the payment challenge from a 402 Payment Required response. Forward
+// the raw WWW-Authenticate: Payment header value verbatim. In response, you
+// receive a payment credential that satisfies the challenge. Provide exactly one
+// challenge per request.
+type MppPaymentInput struct {
+
+	// The MPP protocol version, for example "1" or "2".
+	//
+	// This member is required.
+	Version *string
+
+	// The raw WWW-Authenticate: Payment header value from the 402 response, passed
+	// verbatim. Provide exactly one entry. The service uses this value to generate the
+	// payment credential.
+	//
+	// This member is required.
+	WwwAuthenticateHeaders []string
+
+	// Authorizes the service to sign a payment whose blockchain network (gas) fees
+	// are charged to your wallet, on top of the payment amount.
+	//
+	// The challenge indicates who sponsors the network fees. When the challenge does
+	// not sponsor them, the service signs the payment only if this field is true .
+	// Otherwise it returns a validation error, so you can decide whether to pay the
+	// fees or obtain a challenge that sponsors them.
+	//
+	// Optional. When omitted or false , you decline to pay network fees. This field
+	// has no effect on challenges that already sponsor the fees.
+	BuyerPaysGasFees *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *MppPaymentInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MppPaymentInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MppPaymentInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BuyerPaysGasFees != nil {
+		s.WriteBool(schemas.MppPaymentInput_buyerPaysGasFees, *v.BuyerPaysGasFees)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.MppPaymentInput_version, *v.Version)
+	}
+	if v.WwwAuthenticateHeaders != nil {
+		serializeWwwAuthenticateHeaderList(s, schemas.MppPaymentInput_wwwAuthenticateHeaders, v.WwwAuthenticateHeaders)
+	}
+}
+func (v *MppPaymentInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MppPaymentInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MppPaymentInput_buyerPaysGasFees:
+			v.BuyerPaysGasFees = new(bool)
+			return d.ReadBool(schemas.MppPaymentInput_buyerPaysGasFees, v.BuyerPaysGasFees)
+		case schemas.MppPaymentInput_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.MppPaymentInput_version, v.Version)
+		case schemas.MppPaymentInput_wwwAuthenticateHeaders:
+			return deserializeWwwAuthenticateHeaderList(d, schemas.MppPaymentInput_wwwAuthenticateHeaders, &v.WwwAuthenticateHeaders)
+		}
+		return nil
+	})
+}
+
+// Contains the payment credential, ready to retry the request.
+type MppPaymentOutput struct {
+
+	// Ready-to-send value for the Authorization header, in the form "Payment
+	// <base64url-token>". Attach this header and retry the original request. To
+	// inspect the full credential, base64url-decode the token.
+	//
+	// This member is required.
+	PaymentCredential *string
+
+	// The id of the challenge that was paid, echoed from the input challenge so you
+	// can correlate the result without decoding the credential.
+	//
+	// This member is required.
+	SelectedPaymentId *string
+
+	// The MPP protocol version, for example "1" or "2".
+	//
+	// This member is required.
+	Version *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *MppPaymentOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MppPaymentOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MppPaymentOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PaymentCredential != nil {
+		s.WriteString(schemas.MppPaymentOutput_paymentCredential, *v.PaymentCredential)
+	}
+	if v.SelectedPaymentId != nil {
+		s.WriteString(schemas.MppPaymentOutput_selectedPaymentId, *v.SelectedPaymentId)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.MppPaymentOutput_version, *v.Version)
+	}
+}
+func (v *MppPaymentOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MppPaymentOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MppPaymentOutput_paymentCredential:
+			v.PaymentCredential = new(string)
+			return d.ReadString(schemas.MppPaymentOutput_paymentCredential, v.PaymentCredential)
+		case schemas.MppPaymentOutput_selectedPaymentId:
+			v.SelectedPaymentId = new(string)
+			return d.ReadString(schemas.MppPaymentOutput_selectedPaymentId, v.SelectedPaymentId)
+		case schemas.MppPaymentOutput_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.MppPaymentOutput_version, v.Version)
+		}
+		return nil
+	})
+}
+
+// OAuth2 authentication information for third-party providers.
 type OAuth2Authentication struct {
 
 	// The subject (sub) claim from the OAuth2 provider. Uniquely identifies the user
@@ -3509,16 +12101,56 @@ type OAuth2Authentication struct {
 	// This member is required.
 	Sub *string
 
-	// The email address from the OAuth2 provider (optional).
+	// The email address from the OAuth2 provider.
 	EmailAddress *string
 
-	// The user's name from the OAuth2 provider (optional).
+	// The user's name from the OAuth2 provider.
 	Name *string
 
-	// The username from the OAuth2 provider (optional).
+	// The username from the OAuth2 provider.
 	Username *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *OAuth2Authentication) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OAuth2Authentication)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OAuth2Authentication) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EmailAddress != nil {
+		s.WriteString(schemas.OAuth2Authentication_emailAddress, *v.EmailAddress)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.OAuth2Authentication_name, *v.Name)
+	}
+	if v.Sub != nil {
+		s.WriteString(schemas.OAuth2Authentication_sub, *v.Sub)
+	}
+	if v.Username != nil {
+		s.WriteString(schemas.OAuth2Authentication_username, *v.Username)
+	}
+}
+func (v *OAuth2Authentication) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OAuth2Authentication, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OAuth2Authentication_emailAddress:
+			v.EmailAddress = new(string)
+			return d.ReadString(schemas.OAuth2Authentication_emailAddress, v.EmailAddress)
+		case schemas.OAuth2Authentication_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.OAuth2Authentication_name, v.Name)
+		case schemas.OAuth2Authentication_sub:
+			v.Sub = new(string)
+			return d.ReadString(schemas.OAuth2Authentication_sub, v.Sub)
+		case schemas.OAuth2Authentication_username:
+			v.Username = new(string)
+			return d.ReadString(schemas.OAuth2Authentication_username, v.Username)
+		}
+		return nil
+	})
 }
 
 // Configuration for an OAuth 2.0 credential provider used to authenticate tool
@@ -3547,7 +12179,215 @@ type OAuthCredentialProvider struct {
 	noSmithyDocumentSerde
 }
 
-// Output destination configuration
+func (v *OAuthCredentialProvider) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OAuthCredentialProvider)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OAuthCredentialProvider) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomParameters != nil {
+		serializeOAuthCustomParameters(s, schemas.OAuthCredentialProvider_customParameters, v.CustomParameters)
+	}
+	if v.DefaultReturnUrl != nil {
+		s.WriteString(schemas.OAuthCredentialProvider_defaultReturnUrl, *v.DefaultReturnUrl)
+	}
+	if v.GrantType != "" {
+		s.WriteString(schemas.OAuthCredentialProvider_grantType, string(v.GrantType))
+	}
+	if v.ProviderArn != nil {
+		s.WriteString(schemas.OAuthCredentialProvider_providerArn, *v.ProviderArn)
+	}
+	if v.Scopes != nil {
+		serializeOAuthScopes(s, schemas.OAuthCredentialProvider_scopes, v.Scopes)
+	}
+}
+func (v *OAuthCredentialProvider) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OAuthCredentialProvider, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OAuthCredentialProvider_customParameters:
+			return deserializeOAuthCustomParameters(d, schemas.OAuthCredentialProvider_customParameters, &v.CustomParameters)
+		case schemas.OAuthCredentialProvider_defaultReturnUrl:
+			v.DefaultReturnUrl = new(string)
+			return d.ReadString(schemas.OAuthCredentialProvider_defaultReturnUrl, v.DefaultReturnUrl)
+		case schemas.OAuthCredentialProvider_grantType:
+			var ev string
+			if err := d.ReadString(schemas.OAuthCredentialProvider_grantType, &ev); err != nil {
+				return err
+			}
+			v.GrantType = OAuthGrantType(ev)
+			return nil
+		case schemas.OAuthCredentialProvider_providerArn:
+			v.ProviderArn = new(string)
+			return d.ReadString(schemas.OAuthCredentialProvider_providerArn, v.ProviderArn)
+		case schemas.OAuthCredentialProvider_scopes:
+			return deserializeOAuthScopes(d, schemas.OAuthCredentialProvider_scopes, &v.Scopes)
+		}
+		return nil
+	})
+}
+
+// A reference to an existing online evaluation configuration to use as the data
+// source for batch evaluation.
+type OnlineEvaluationConfigSource struct {
+
+	// The Amazon Resource Name (ARN) of the online evaluation configuration to use as
+	// the session source.
+	//
+	// This member is required.
+	OnlineEvaluationConfigArn *string
+
+	// Optional session filter configuration to narrow down which sessions from the
+	// online evaluation configuration to include.
+	TimeRange *SessionFilterConfig
+
+	noSmithyDocumentSerde
+}
+
+func (v *OnlineEvaluationConfigSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OnlineEvaluationConfigSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OnlineEvaluationConfigSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OnlineEvaluationConfigArn != nil {
+		s.WriteString(schemas.OnlineEvaluationConfigSource_onlineEvaluationConfigArn, *v.OnlineEvaluationConfigArn)
+	}
+	if v.TimeRange != nil {
+		s.WriteStruct(schemas.OnlineEvaluationConfigSource_timeRange)
+		v.TimeRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *OnlineEvaluationConfigSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OnlineEvaluationConfigSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OnlineEvaluationConfigSource_onlineEvaluationConfigArn:
+			v.OnlineEvaluationConfigArn = new(string)
+			return d.ReadString(schemas.OnlineEvaluationConfigSource_onlineEvaluationConfigArn, v.OnlineEvaluationConfigArn)
+		case schemas.OnlineEvaluationConfigSource_timeRange:
+			v.TimeRange = &SessionFilterConfig{}
+			return v.TimeRange.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// An online evaluation source for a dataset generation.
+type OnlineEvaluationSourceConfig struct {
+
+	// The Amazon Resource Name (ARN) of the online evaluation configuration.
+	//
+	// This member is required.
+	OnlineEvaluationConfigArn *string
+
+	// The end of the time window to read sessions from. The default is the time the
+	// generation starts.
+	EndTime *time.Time
+
+	// The start of the time window to read sessions from. The default is 7 days
+	// before endTime .
+	StartTime *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *OnlineEvaluationSourceConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OnlineEvaluationSourceConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OnlineEvaluationSourceConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndTime != nil {
+		s.WriteTime(schemas.OnlineEvaluationSourceConfig_endTime, *v.EndTime)
+	}
+	if v.OnlineEvaluationConfigArn != nil {
+		s.WriteString(schemas.OnlineEvaluationSourceConfig_onlineEvaluationConfigArn, *v.OnlineEvaluationConfigArn)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.OnlineEvaluationSourceConfig_startTime, *v.StartTime)
+	}
+}
+func (v *OnlineEvaluationSourceConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OnlineEvaluationSourceConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OnlineEvaluationSourceConfig_endTime:
+			v.EndTime = new(time.Time)
+			return d.ReadTime(schemas.OnlineEvaluationSourceConfig_endTime, v.EndTime)
+		case schemas.OnlineEvaluationSourceConfig_onlineEvaluationConfigArn:
+			v.OnlineEvaluationConfigArn = new(string)
+			return d.ReadString(schemas.OnlineEvaluationSourceConfig_onlineEvaluationConfigArn, v.OnlineEvaluationConfigArn)
+		case schemas.OnlineEvaluationSourceConfig_startTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.OnlineEvaluationSourceConfig_startTime, v.StartTime)
+		}
+		return nil
+	})
+}
+
+// Contains the configuration for reusing agent traces from an online evaluation
+// configuration for recommendation analysis. Because online evaluation is a
+// continuous stream, a time range specifies which evaluated sessions the
+// recommendation includes.
+type OnlineEvaluationTraceConfig struct {
+
+	// The end time of the time range. Only sessions evaluated before this timestamp
+	// are included.
+	//
+	// This member is required.
+	EndTime *time.Time
+
+	// The ARN of the online evaluation configuration to reuse sessions from.
+	//
+	// This member is required.
+	OnlineEvaluationConfigArn *string
+
+	// The start time of the time range. Only sessions evaluated at or after this
+	// timestamp are included.
+	//
+	// This member is required.
+	StartTime *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *OnlineEvaluationTraceConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OnlineEvaluationTraceConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OnlineEvaluationTraceConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndTime != nil {
+		s.WriteTime(schemas.OnlineEvaluationTraceConfig_endTime, *v.EndTime)
+	}
+	if v.OnlineEvaluationConfigArn != nil {
+		s.WriteString(schemas.OnlineEvaluationTraceConfig_onlineEvaluationConfigArn, *v.OnlineEvaluationConfigArn)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.OnlineEvaluationTraceConfig_startTime, *v.StartTime)
+	}
+}
+func (v *OnlineEvaluationTraceConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OnlineEvaluationTraceConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OnlineEvaluationTraceConfig_endTime:
+			v.EndTime = new(time.Time)
+			return d.ReadTime(schemas.OnlineEvaluationTraceConfig_endTime, v.EndTime)
+		case schemas.OnlineEvaluationTraceConfig_onlineEvaluationConfigArn:
+			v.OnlineEvaluationConfigArn = new(string)
+			return d.ReadString(schemas.OnlineEvaluationTraceConfig_onlineEvaluationConfigArn, v.OnlineEvaluationConfigArn)
+		case schemas.OnlineEvaluationTraceConfig_startTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.OnlineEvaluationTraceConfig_startTime, v.StartTime)
+		}
+		return nil
+	})
+}
+
+// Output destination configuration.
 //
 // The following types satisfy this interface:
 //
@@ -3564,6 +12404,14 @@ type OutputConfigMemberCloudWatchConfig struct {
 }
 
 func (*OutputConfigMemberCloudWatchConfig) isOutputConfig() {}
+func (v *OutputConfigMemberCloudWatchConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OutputConfig_cloudWatchConfig)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *OutputConfigMemberCloudWatchConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Contains the payload content for an event.
 //
@@ -3571,6 +12419,7 @@ func (*OutputConfigMemberCloudWatchConfig) isOutputConfig() {}
 //
 //	PayloadTypeMemberBlob
 //	PayloadTypeMemberConversational
+//	PayloadTypeMemberJson
 type PayloadType interface {
 	isPayloadType()
 }
@@ -3583,6 +12432,19 @@ type PayloadTypeMemberBlob struct {
 }
 
 func (*PayloadTypeMemberBlob) isPayloadType() {}
+func (v *PayloadTypeMemberBlob) Serialize(s smithy.ShapeSerializer) {
+	s.WriteDocument(schemas.PayloadType_blob, &smithydocument.Opaque{Value: v.Value})
+}
+func (v *PayloadTypeMemberBlob) Deserialize(d smithy.ShapeDeserializer) error {
+	var dv smithydocument.Value
+	if err := d.ReadDocument(schemas.PayloadType_blob, &dv); err != nil {
+		return err
+	}
+	if ov, ok := dv.(smithydocument.Opaque); ok {
+		v.Value = internaldocument.NewDocumentUnmarshaler(ov.Value)
+	}
+	return nil
+}
 
 // The conversational content of the payload.
 type PayloadTypeMemberConversational struct {
@@ -3592,17 +12454,64 @@ type PayloadTypeMemberConversational struct {
 }
 
 func (*PayloadTypeMemberConversational) isPayloadType() {}
+func (v *PayloadTypeMemberConversational) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PayloadType_conversational)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PayloadTypeMemberConversational) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
-// Payment request details union
+// The JSON content of the payload. Use this type to store non-conversational,
+// JSON-formatted data, such as behavioral events, activity logs, or system events.
+type PayloadTypeMemberJson struct {
+	Value MemoryJsonData
+
+	noSmithyDocumentSerde
+}
+
+func (*PayloadTypeMemberJson) isPayloadType() {}
+func (v *PayloadTypeMemberJson) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PayloadType_json)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PayloadTypeMemberJson) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The payment input details, which vary by payment type.
 //
 // The following types satisfy this interface:
 //
+//	PaymentInputMemberAwsBillingX402
 //	PaymentInputMemberCryptoX402
+//	PaymentInputMemberMpp
 type PaymentInput interface {
 	isPaymentInput()
 }
 
-// X402 payment requirement input
+// Input for an Amazon Web Services Billing x402 payment, which pays an Amazon Web
+// Services Marketplace seller's quote and charges it to the Amazon Web Services
+// account that owns the payment manager.
+type PaymentInputMemberAwsBillingX402 struct {
+	Value AwsBillingX402PaymentInput
+
+	noSmithyDocumentSerde
+}
+
+func (*PaymentInputMemberAwsBillingX402) isPaymentInput() {}
+func (v *PaymentInputMemberAwsBillingX402) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentInput_awsBillingX402)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentInputMemberAwsBillingX402) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Input for a crypto X402 payment.
 type PaymentInputMemberCryptoX402 struct {
 	Value CryptoX402PaymentInput
 
@@ -3610,8 +12519,36 @@ type PaymentInputMemberCryptoX402 struct {
 }
 
 func (*PaymentInputMemberCryptoX402) isPaymentInput() {}
+func (v *PaymentInputMemberCryptoX402) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentInput_cryptoX402)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentInputMemberCryptoX402) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
-// Represents a payment instrument
+// Contains the payment challenge from a 402 Payment Required response. Forward
+// the raw WWW-Authenticate: Payment header value verbatim. In response, you
+// receive a payment credential that satisfies the challenge. Provide exactly one
+// challenge per request.
+type PaymentInputMemberMpp struct {
+	Value MppPaymentInput
+
+	noSmithyDocumentSerde
+}
+
+func (*PaymentInputMemberMpp) isPaymentInput() {}
+func (v *PaymentInputMemberMpp) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentInput_mpp)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentInputMemberMpp) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Represents a payment instrument.
 type PaymentInstrument struct {
 
 	// The timestamp when this payment instrument was created.
@@ -3662,7 +12599,84 @@ type PaymentInstrument struct {
 	noSmithyDocumentSerde
 }
 
-// Details specific to the instrument type
+func (v *PaymentInstrument) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentInstrument)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PaymentInstrument) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PaymentInstrument_createdAt, *v.CreatedAt)
+	}
+	if v.PaymentConnectorId != nil {
+		s.WriteString(schemas.PaymentInstrument_paymentConnectorId, *v.PaymentConnectorId)
+	}
+	if v.PaymentInstrumentDetails != nil {
+		serializePaymentInstrumentDetails(s, schemas.PaymentInstrument_paymentInstrumentDetails, v.PaymentInstrumentDetails)
+	}
+	if v.PaymentInstrumentId != nil {
+		s.WriteString(schemas.PaymentInstrument_paymentInstrumentId, *v.PaymentInstrumentId)
+	}
+	if v.PaymentInstrumentType != "" {
+		s.WriteString(schemas.PaymentInstrument_paymentInstrumentType, string(v.PaymentInstrumentType))
+	}
+	if v.PaymentManagerArn != nil {
+		s.WriteString(schemas.PaymentInstrument_paymentManagerArn, *v.PaymentManagerArn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.PaymentInstrument_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PaymentInstrument_updatedAt, *v.UpdatedAt)
+	}
+	if v.UserId != nil {
+		s.WriteString(schemas.PaymentInstrument_userId, *v.UserId)
+	}
+}
+func (v *PaymentInstrument) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PaymentInstrument, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PaymentInstrument_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PaymentInstrument_createdAt, v.CreatedAt)
+		case schemas.PaymentInstrument_paymentConnectorId:
+			v.PaymentConnectorId = new(string)
+			return d.ReadString(schemas.PaymentInstrument_paymentConnectorId, v.PaymentConnectorId)
+		case schemas.PaymentInstrument_paymentInstrumentDetails:
+			return deserializePaymentInstrumentDetails(d, schemas.PaymentInstrument_paymentInstrumentDetails, &v.PaymentInstrumentDetails)
+		case schemas.PaymentInstrument_paymentInstrumentId:
+			v.PaymentInstrumentId = new(string)
+			return d.ReadString(schemas.PaymentInstrument_paymentInstrumentId, v.PaymentInstrumentId)
+		case schemas.PaymentInstrument_paymentInstrumentType:
+			var ev string
+			if err := d.ReadString(schemas.PaymentInstrument_paymentInstrumentType, &ev); err != nil {
+				return err
+			}
+			v.PaymentInstrumentType = PaymentInstrumentType(ev)
+			return nil
+		case schemas.PaymentInstrument_paymentManagerArn:
+			v.PaymentManagerArn = new(string)
+			return d.ReadString(schemas.PaymentInstrument_paymentManagerArn, v.PaymentManagerArn)
+		case schemas.PaymentInstrument_status:
+			var ev string
+			if err := d.ReadString(schemas.PaymentInstrument_status, &ev); err != nil {
+				return err
+			}
+			v.Status = PaymentInstrumentStatus(ev)
+			return nil
+		case schemas.PaymentInstrument_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PaymentInstrument_updatedAt, v.UpdatedAt)
+		case schemas.PaymentInstrument_userId:
+			v.UserId = new(string)
+			return d.ReadString(schemas.PaymentInstrument_userId, v.UserId)
+		}
+		return nil
+	})
+}
+
+// Details specific to the instrument type.
 //
 // The following types satisfy this interface:
 //
@@ -3671,7 +12685,7 @@ type PaymentInstrumentDetails interface {
 	isPaymentInstrumentDetails()
 }
 
-// Embedded crypto wallet managed directly by end user
+// Embedded crypto wallet managed directly by end user.
 type PaymentInstrumentDetailsMemberEmbeddedCryptoWallet struct {
 	Value EmbeddedCryptoWallet
 
@@ -3679,8 +12693,16 @@ type PaymentInstrumentDetailsMemberEmbeddedCryptoWallet struct {
 }
 
 func (*PaymentInstrumentDetailsMemberEmbeddedCryptoWallet) isPaymentInstrumentDetails() {}
+func (v *PaymentInstrumentDetailsMemberEmbeddedCryptoWallet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentInstrumentDetails_embeddedCryptoWallet)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentInstrumentDetailsMemberEmbeddedCryptoWallet) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
-// Summary of a payment instrument for list operations
+// Summary of a payment instrument for list operations.
 type PaymentInstrumentSummary struct {
 
 	// The timestamp when this payment instrument was created.
@@ -3726,17 +12748,578 @@ type PaymentInstrumentSummary struct {
 	noSmithyDocumentSerde
 }
 
-// Payment response payload union. We will support versioning by introducing other
-// model in this union
+func (v *PaymentInstrumentSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentInstrumentSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PaymentInstrumentSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PaymentInstrumentSummary_createdAt, *v.CreatedAt)
+	}
+	if v.PaymentConnectorId != nil {
+		s.WriteString(schemas.PaymentInstrumentSummary_paymentConnectorId, *v.PaymentConnectorId)
+	}
+	if v.PaymentInstrumentId != nil {
+		s.WriteString(schemas.PaymentInstrumentSummary_paymentInstrumentId, *v.PaymentInstrumentId)
+	}
+	if v.PaymentInstrumentType != "" {
+		s.WriteString(schemas.PaymentInstrumentSummary_paymentInstrumentType, string(v.PaymentInstrumentType))
+	}
+	if v.PaymentManagerArn != nil {
+		s.WriteString(schemas.PaymentInstrumentSummary_paymentManagerArn, *v.PaymentManagerArn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.PaymentInstrumentSummary_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PaymentInstrumentSummary_updatedAt, *v.UpdatedAt)
+	}
+	if v.UserId != nil {
+		s.WriteString(schemas.PaymentInstrumentSummary_userId, *v.UserId)
+	}
+}
+func (v *PaymentInstrumentSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PaymentInstrumentSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PaymentInstrumentSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PaymentInstrumentSummary_createdAt, v.CreatedAt)
+		case schemas.PaymentInstrumentSummary_paymentConnectorId:
+			v.PaymentConnectorId = new(string)
+			return d.ReadString(schemas.PaymentInstrumentSummary_paymentConnectorId, v.PaymentConnectorId)
+		case schemas.PaymentInstrumentSummary_paymentInstrumentId:
+			v.PaymentInstrumentId = new(string)
+			return d.ReadString(schemas.PaymentInstrumentSummary_paymentInstrumentId, v.PaymentInstrumentId)
+		case schemas.PaymentInstrumentSummary_paymentInstrumentType:
+			var ev string
+			if err := d.ReadString(schemas.PaymentInstrumentSummary_paymentInstrumentType, &ev); err != nil {
+				return err
+			}
+			v.PaymentInstrumentType = PaymentInstrumentType(ev)
+			return nil
+		case schemas.PaymentInstrumentSummary_paymentManagerArn:
+			v.PaymentManagerArn = new(string)
+			return d.ReadString(schemas.PaymentInstrumentSummary_paymentManagerArn, v.PaymentManagerArn)
+		case schemas.PaymentInstrumentSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.PaymentInstrumentSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = PaymentInstrumentStatus(ev)
+			return nil
+		case schemas.PaymentInstrumentSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PaymentInstrumentSummary_updatedAt, v.UpdatedAt)
+		case schemas.PaymentInstrumentSummary_userId:
+			v.UserId = new(string)
+			return d.ReadString(schemas.PaymentInstrumentSummary_userId, v.UserId)
+		}
+		return nil
+	})
+}
+
+// Represents a payment intent
+type PaymentIntent struct {
+
+	// Buyer Approval state for the current PaymentIntent version.
+	//
+	// This member is required.
+	BuyerApprovalStatus BuyerApprovalStatus
+
+	// The checkout details for this payment intent.
+	//
+	// This member is required.
+	CheckoutDetails *PaymentIntentCheckoutDetails
+
+	// The timestamp when this payment intent was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The single connector selected when this payment intent was created.
+	//
+	// This member is required.
+	PaymentConnectorId *string
+
+	// The unique identifier for this payment intent.
+	//
+	// This member is required.
+	PaymentIntentId *string
+
+	// The ARN of the payment manager that owns this payment intent.
+	//
+	// This member is required.
+	PaymentManagerArn *string
+
+	// The current status of this payment intent.
+	//
+	// This member is required.
+	Status PaymentIntentStatus
+
+	// The timestamp when this payment intent was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The immutable version represented by this response.
+	//
+	// This member is required.
+	Version *int32
+
+	// The amount held at Authorize (for FUTURE); normally equal to
+	// checkoutDetails.totalAmount.
+	AuthorizedAmount *PaymentIntentAmount
+
+	// The capture timing strategy for this intent (INSTANT | FUTURE). Set at
+	// CreatePaymentIntent.
+	CaptureStrategy CaptureStrategy
+
+	// The cumulative amount captured across all captures (aggregate roll-up).
+	CapturedAmount *PaymentIntentAmount
+
+	// The captures created against this intent (populated on Get). Empty until first
+	// capture.
+	Captures []Capture
+
+	// The provider authorization reference produced at Authorize (Stripe pi_, PayPal
+	// authorization_id, Amazon Pay chargeId). Consumed by CapturePaymentIntent and
+	// CancelPaymentIntent.
+	PartnerAuthorizationReference *string
+
+	// The PSP session reference created by InitiatePaymentIntent.
+	PartnerIntentReference *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PaymentIntent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentIntent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PaymentIntent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AuthorizedAmount != nil {
+		s.WriteStruct(schemas.PaymentIntent_authorizedAmount)
+		v.AuthorizedAmount.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.BuyerApprovalStatus != "" {
+		s.WriteString(schemas.PaymentIntent_buyerApprovalStatus, string(v.BuyerApprovalStatus))
+	}
+	if v.CaptureStrategy != "" {
+		s.WriteString(schemas.PaymentIntent_captureStrategy, string(v.CaptureStrategy))
+	}
+	if v.CapturedAmount != nil {
+		s.WriteStruct(schemas.PaymentIntent_capturedAmount)
+		v.CapturedAmount.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Captures != nil {
+		serializeCaptureList(s, schemas.PaymentIntent_captures, v.Captures)
+	}
+	if v.CheckoutDetails != nil {
+		s.WriteStruct(schemas.PaymentIntent_checkoutDetails)
+		v.CheckoutDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PaymentIntent_createdAt, *v.CreatedAt)
+	}
+	if v.PartnerAuthorizationReference != nil {
+		s.WriteString(schemas.PaymentIntent_partnerAuthorizationReference, *v.PartnerAuthorizationReference)
+	}
+	if v.PartnerIntentReference != nil {
+		s.WriteString(schemas.PaymentIntent_partnerIntentReference, *v.PartnerIntentReference)
+	}
+	if v.PaymentConnectorId != nil {
+		s.WriteString(schemas.PaymentIntent_paymentConnectorId, *v.PaymentConnectorId)
+	}
+	if v.PaymentIntentId != nil {
+		s.WriteString(schemas.PaymentIntent_paymentIntentId, *v.PaymentIntentId)
+	}
+	if v.PaymentManagerArn != nil {
+		s.WriteString(schemas.PaymentIntent_paymentManagerArn, *v.PaymentManagerArn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.PaymentIntent_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PaymentIntent_updatedAt, *v.UpdatedAt)
+	}
+	if v.Version != nil {
+		s.WriteInt32(schemas.PaymentIntent_version, *v.Version)
+	}
+}
+func (v *PaymentIntent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PaymentIntent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PaymentIntent_authorizedAmount:
+			v.AuthorizedAmount = &PaymentIntentAmount{}
+			return v.AuthorizedAmount.Deserialize(d)
+		case schemas.PaymentIntent_buyerApprovalStatus:
+			var ev string
+			if err := d.ReadString(schemas.PaymentIntent_buyerApprovalStatus, &ev); err != nil {
+				return err
+			}
+			v.BuyerApprovalStatus = BuyerApprovalStatus(ev)
+			return nil
+		case schemas.PaymentIntent_captureStrategy:
+			var ev string
+			if err := d.ReadString(schemas.PaymentIntent_captureStrategy, &ev); err != nil {
+				return err
+			}
+			v.CaptureStrategy = CaptureStrategy(ev)
+			return nil
+		case schemas.PaymentIntent_capturedAmount:
+			v.CapturedAmount = &PaymentIntentAmount{}
+			return v.CapturedAmount.Deserialize(d)
+		case schemas.PaymentIntent_captures:
+			return deserializeCaptureList(d, schemas.PaymentIntent_captures, &v.Captures)
+		case schemas.PaymentIntent_checkoutDetails:
+			v.CheckoutDetails = &PaymentIntentCheckoutDetails{}
+			return v.CheckoutDetails.Deserialize(d)
+		case schemas.PaymentIntent_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PaymentIntent_createdAt, v.CreatedAt)
+		case schemas.PaymentIntent_partnerAuthorizationReference:
+			v.PartnerAuthorizationReference = new(string)
+			return d.ReadString(schemas.PaymentIntent_partnerAuthorizationReference, v.PartnerAuthorizationReference)
+		case schemas.PaymentIntent_partnerIntentReference:
+			v.PartnerIntentReference = new(string)
+			return d.ReadString(schemas.PaymentIntent_partnerIntentReference, v.PartnerIntentReference)
+		case schemas.PaymentIntent_paymentConnectorId:
+			v.PaymentConnectorId = new(string)
+			return d.ReadString(schemas.PaymentIntent_paymentConnectorId, v.PaymentConnectorId)
+		case schemas.PaymentIntent_paymentIntentId:
+			v.PaymentIntentId = new(string)
+			return d.ReadString(schemas.PaymentIntent_paymentIntentId, v.PaymentIntentId)
+		case schemas.PaymentIntent_paymentManagerArn:
+			v.PaymentManagerArn = new(string)
+			return d.ReadString(schemas.PaymentIntent_paymentManagerArn, v.PaymentManagerArn)
+		case schemas.PaymentIntent_status:
+			var ev string
+			if err := d.ReadString(schemas.PaymentIntent_status, &ev); err != nil {
+				return err
+			}
+			v.Status = PaymentIntentStatus(ev)
+			return nil
+		case schemas.PaymentIntent_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PaymentIntent_updatedAt, v.UpdatedAt)
+		case schemas.PaymentIntent_version:
+			v.Version = new(int32)
+			return d.ReadInt32(schemas.PaymentIntent_version, v.Version)
+		}
+		return nil
+	})
+}
+
+// Money amount with currency for payment intents, captures, and the mandates and
+// buyer approvals that bind to them. Separate from Amount , which payment sessions
+// use, so the currencies supported for traditional commerce can grow without
+// widening session budgets.
+type PaymentIntentAmount struct {
+
+	// The currency code for this amount.
+	//
+	// This member is required.
+	Currency PaymentIntentCurrency
+
+	// The numeric value of the amount.
+	//
+	// This member is required.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PaymentIntentAmount) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentIntentAmount)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PaymentIntentAmount) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Currency != "" {
+		s.WriteString(schemas.PaymentIntentAmount_currency, string(v.Currency))
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.PaymentIntentAmount_value, *v.Value)
+	}
+}
+func (v *PaymentIntentAmount) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PaymentIntentAmount, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PaymentIntentAmount_currency:
+			var ev string
+			if err := d.ReadString(schemas.PaymentIntentAmount_currency, &ev); err != nil {
+				return err
+			}
+			v.Currency = PaymentIntentCurrency(ev)
+			return nil
+		case schemas.PaymentIntentAmount_value:
+			v.Value = new(string)
+			return d.ReadString(schemas.PaymentIntentAmount_value, v.Value)
+		}
+		return nil
+	})
+}
+
+// The non-item parts of a payment intent's total. Each amount is optional, must
+// be zero or more, and must be in the same currency as totalAmount .
+type PaymentIntentAmountBreakdown struct {
+
+	// The discount applied to the order, as a positive amount that is subtracted from
+	// the total.
+	Discount *PaymentIntentAmount
+
+	// The shipping charge for the order.
+	Shipping *PaymentIntentAmount
+
+	// The tax charged on the order.
+	Tax *PaymentIntentAmount
+
+	noSmithyDocumentSerde
+}
+
+func (v *PaymentIntentAmountBreakdown) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentIntentAmountBreakdown)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PaymentIntentAmountBreakdown) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Discount != nil {
+		s.WriteStruct(schemas.PaymentIntentAmountBreakdown_discount)
+		v.Discount.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Shipping != nil {
+		s.WriteStruct(schemas.PaymentIntentAmountBreakdown_shipping)
+		v.Shipping.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tax != nil {
+		s.WriteStruct(schemas.PaymentIntentAmountBreakdown_tax)
+		v.Tax.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *PaymentIntentAmountBreakdown) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PaymentIntentAmountBreakdown, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PaymentIntentAmountBreakdown_discount:
+			v.Discount = &PaymentIntentAmount{}
+			return v.Discount.Deserialize(d)
+		case schemas.PaymentIntentAmountBreakdown_shipping:
+			v.Shipping = &PaymentIntentAmount{}
+			return v.Shipping.Deserialize(d)
+		case schemas.PaymentIntentAmountBreakdown_tax:
+			v.Tax = &PaymentIntentAmount{}
+			return v.Tax.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Checkout details for a payment intent
+type PaymentIntentCheckoutDetails struct {
+
+	// The merchant (payee) that receives this payment. The service copies it into the
+	// Payment Mandate payee when the buyer confirms, so the payee is trusted server
+	// state — the agent does not supply it at authorization.
+	//
+	// This member is required.
+	Merchant *Merchant
+
+	// The total amount for this payment intent.
+	//
+	// This member is required.
+	TotalAmount *PaymentIntentAmount
+
+	// The shipping, tax and discount that make up totalAmount alongside the line
+	// items. Optional; absent means none of them apply.
+	AmountBreakdown *PaymentIntentAmountBreakdown
+
+	// How to interpret totalAmount. EXACT (default) charges totalAmount exactly. UPTO
+	// treats totalAmount as a ceiling for the save-and-reuse flow: off-session charges
+	// accumulate up to it, and the service rejects any charge that would take the
+	// total above it. Optional; absent means EXACT, so existing callers are
+	// unaffected.
+	AmountMode AmountMode
+
+	// The line items included in this payment intent. When present, the service
+	// requires the sum of amount × quantity across them, plus amountBreakdown.shipping
+	// and amountBreakdown.tax , minus amountBreakdown.discount , to equal totalAmount
+	// , or, for a SETUP intent whose totalAmount is an UPTO ceiling, not to exceed it.
+	LineItems []PaymentLineItem
+
+	// The merchant's reference identifier. The service sends it to the payment
+	// provider. Optional.
+	ReferenceId *string
+
+	// The URL to redirect to after payment selection.
+	ReturnUrl *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PaymentIntentCheckoutDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentIntentCheckoutDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PaymentIntentCheckoutDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AmountBreakdown != nil {
+		s.WriteStruct(schemas.PaymentIntentCheckoutDetails_amountBreakdown)
+		v.AmountBreakdown.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AmountMode != "" {
+		s.WriteString(schemas.PaymentIntentCheckoutDetails_amountMode, string(v.AmountMode))
+	}
+	if v.LineItems != nil {
+		serializePaymentLineItems(s, schemas.PaymentIntentCheckoutDetails_lineItems, v.LineItems)
+	}
+	if v.Merchant != nil {
+		s.WriteStruct(schemas.PaymentIntentCheckoutDetails_merchant)
+		v.Merchant.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ReferenceId != nil {
+		s.WriteString(schemas.PaymentIntentCheckoutDetails_referenceId, *v.ReferenceId)
+	}
+	if v.ReturnUrl != nil {
+		s.WriteString(schemas.PaymentIntentCheckoutDetails_returnUrl, *v.ReturnUrl)
+	}
+	if v.TotalAmount != nil {
+		s.WriteStruct(schemas.PaymentIntentCheckoutDetails_totalAmount)
+		v.TotalAmount.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *PaymentIntentCheckoutDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PaymentIntentCheckoutDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PaymentIntentCheckoutDetails_amountBreakdown:
+			v.AmountBreakdown = &PaymentIntentAmountBreakdown{}
+			return v.AmountBreakdown.Deserialize(d)
+		case schemas.PaymentIntentCheckoutDetails_amountMode:
+			var ev string
+			if err := d.ReadString(schemas.PaymentIntentCheckoutDetails_amountMode, &ev); err != nil {
+				return err
+			}
+			v.AmountMode = AmountMode(ev)
+			return nil
+		case schemas.PaymentIntentCheckoutDetails_lineItems:
+			return deserializePaymentLineItems(d, schemas.PaymentIntentCheckoutDetails_lineItems, &v.LineItems)
+		case schemas.PaymentIntentCheckoutDetails_merchant:
+			v.Merchant = &Merchant{}
+			return v.Merchant.Deserialize(d)
+		case schemas.PaymentIntentCheckoutDetails_referenceId:
+			v.ReferenceId = new(string)
+			return d.ReadString(schemas.PaymentIntentCheckoutDetails_referenceId, v.ReferenceId)
+		case schemas.PaymentIntentCheckoutDetails_returnUrl:
+			v.ReturnUrl = new(string)
+			return d.ReadString(schemas.PaymentIntentCheckoutDetails_returnUrl, v.ReturnUrl)
+		case schemas.PaymentIntentCheckoutDetails_totalAmount:
+			v.TotalAmount = &PaymentIntentAmount{}
+			return v.TotalAmount.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A line item in a payment intent
+type PaymentLineItem struct {
+
+	// The unit price of one item. The line total is amount × quantity .
+	//
+	// This member is required.
+	Amount *PaymentIntentAmount
+
+	// The quantity of this line item. Defaults to 1 if not specified.
+	//
+	// This member is required.
+	Quantity *int32
+
+	// The SKU identifier for this line item.
+	//
+	// This member is required.
+	Sku *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PaymentLineItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentLineItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PaymentLineItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Amount != nil {
+		s.WriteStruct(schemas.PaymentLineItem_amount)
+		v.Amount.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.PaymentLineItem_quantity, *v.Quantity)
+	}
+	if v.Sku != nil {
+		s.WriteString(schemas.PaymentLineItem_sku, *v.Sku)
+	}
+}
+func (v *PaymentLineItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PaymentLineItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PaymentLineItem_amount:
+			v.Amount = &PaymentIntentAmount{}
+			return v.Amount.Deserialize(d)
+		case schemas.PaymentLineItem_quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.PaymentLineItem_quantity, v.Quantity)
+		case schemas.PaymentLineItem_sku:
+			v.Sku = new(string)
+			return d.ReadString(schemas.PaymentLineItem_sku, v.Sku)
+		}
+		return nil
+	})
+}
+
+// The payment output details, which vary by payment type.
 //
 // The following types satisfy this interface:
 //
+//	PaymentOutputMemberAwsBillingX402
 //	PaymentOutputMemberCryptoX402
+//	PaymentOutputMemberMpp
 type PaymentOutput interface {
 	isPaymentOutput()
 }
 
-// X402 payment requirement output
+// Output from an Amazon Web Services Billing x402 payment.
+type PaymentOutputMemberAwsBillingX402 struct {
+	Value AwsBillingX402PaymentOutput
+
+	noSmithyDocumentSerde
+}
+
+func (*PaymentOutputMemberAwsBillingX402) isPaymentOutput() {}
+func (v *PaymentOutputMemberAwsBillingX402) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentOutput_awsBillingX402)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentOutputMemberAwsBillingX402) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Output from a crypto X402 payment.
 type PaymentOutputMemberCryptoX402 struct {
 	Value CryptoX402PaymentOutput
 
@@ -3744,11 +13327,36 @@ type PaymentOutputMemberCryptoX402 struct {
 }
 
 func (*PaymentOutputMemberCryptoX402) isPaymentOutput() {}
+func (v *PaymentOutputMemberCryptoX402) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentOutput_cryptoX402)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentOutputMemberCryptoX402) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
-// Payment manager session
+// Contains the payment credential, ready to retry the request.
+type PaymentOutputMemberMpp struct {
+	Value MppPaymentOutput
+
+	noSmithyDocumentSerde
+}
+
+func (*PaymentOutputMemberMpp) isPaymentOutput() {}
+func (v *PaymentOutputMemberMpp) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentOutput_mpp)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentOutputMemberMpp) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A payment session for managing payment transactions.
 type PaymentSession struct {
 
-	// The timestamp when this payment session was created.
+	// The timestamp when the session was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
@@ -3763,34 +13371,102 @@ type PaymentSession struct {
 	// This member is required.
 	PaymentManagerArn *string
 
-	// The unique identifier for this payment session.
+	// The unique identifier of the payment session.
 	//
 	// This member is required.
 	PaymentSessionId *string
 
-	// The timestamp when this payment session was last updated.
+	// The timestamp when the session was last updated.
 	//
 	// This member is required.
 	UpdatedAt *time.Time
 
-	// The user ID associated with this payment session.
+	// The user ID associated with this session.
 	//
 	// This member is required.
 	UserId *string
 
-	// The available limits for this session after accounting for processed payments.
+	// The current available spending limits.
 	AvailableLimits *AvailableLimits
 
-	// The spending limits for this session.
+	// The spending limits for the payment session.
 	Limits *SessionLimits
 
 	noSmithyDocumentSerde
 }
 
-// Summary of a payment session for list operations
+func (v *PaymentSession) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentSession)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PaymentSession) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailableLimits != nil {
+		s.WriteStruct(schemas.PaymentSession_availableLimits)
+		v.AvailableLimits.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PaymentSession_createdAt, *v.CreatedAt)
+	}
+	if v.ExpiryTimeInMinutes != nil {
+		s.WriteInt32(schemas.PaymentSession_expiryTimeInMinutes, *v.ExpiryTimeInMinutes)
+	}
+	if v.Limits != nil {
+		s.WriteStruct(schemas.PaymentSession_limits)
+		v.Limits.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PaymentManagerArn != nil {
+		s.WriteString(schemas.PaymentSession_paymentManagerArn, *v.PaymentManagerArn)
+	}
+	if v.PaymentSessionId != nil {
+		s.WriteString(schemas.PaymentSession_paymentSessionId, *v.PaymentSessionId)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PaymentSession_updatedAt, *v.UpdatedAt)
+	}
+	if v.UserId != nil {
+		s.WriteString(schemas.PaymentSession_userId, *v.UserId)
+	}
+}
+func (v *PaymentSession) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PaymentSession, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PaymentSession_availableLimits:
+			v.AvailableLimits = &AvailableLimits{}
+			return v.AvailableLimits.Deserialize(d)
+		case schemas.PaymentSession_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PaymentSession_createdAt, v.CreatedAt)
+		case schemas.PaymentSession_expiryTimeInMinutes:
+			v.ExpiryTimeInMinutes = new(int32)
+			return d.ReadInt32(schemas.PaymentSession_expiryTimeInMinutes, v.ExpiryTimeInMinutes)
+		case schemas.PaymentSession_limits:
+			v.Limits = &SessionLimits{}
+			return v.Limits.Deserialize(d)
+		case schemas.PaymentSession_paymentManagerArn:
+			v.PaymentManagerArn = new(string)
+			return d.ReadString(schemas.PaymentSession_paymentManagerArn, v.PaymentManagerArn)
+		case schemas.PaymentSession_paymentSessionId:
+			v.PaymentSessionId = new(string)
+			return d.ReadString(schemas.PaymentSession_paymentSessionId, v.PaymentSessionId)
+		case schemas.PaymentSession_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PaymentSession_updatedAt, v.UpdatedAt)
+		case schemas.PaymentSession_userId:
+			v.UserId = new(string)
+			return d.ReadString(schemas.PaymentSession_userId, v.UserId)
+		}
+		return nil
+	})
+}
+
+// Summary information about a payment session.
 type PaymentSessionSummary struct {
 
-	// The timestamp when this payment session was created.
+	// The timestamp when the session was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
@@ -3805,17 +13481,17 @@ type PaymentSessionSummary struct {
 	// This member is required.
 	PaymentManagerArn *string
 
-	// The unique identifier for this payment session.
+	// The unique identifier of the payment session.
 	//
 	// This member is required.
 	PaymentSessionId *string
 
-	// The timestamp when this payment session was last updated.
+	// The timestamp when the session was last updated.
 	//
 	// This member is required.
 	UpdatedAt *time.Time
 
-	// The user ID associated with this payment session.
+	// The user ID associated with this session.
 	//
 	// This member is required.
 	UserId *string
@@ -3823,17 +13499,71 @@ type PaymentSessionSummary struct {
 	noSmithyDocumentSerde
 }
 
-// VENDOR-SPECIFIC TOKEN REQUEST CONFIGURATION - Input
+func (v *PaymentSessionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentSessionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PaymentSessionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PaymentSessionSummary_createdAt, *v.CreatedAt)
+	}
+	if v.ExpiryTimeInMinutes != nil {
+		s.WriteInt32(schemas.PaymentSessionSummary_expiryTimeInMinutes, *v.ExpiryTimeInMinutes)
+	}
+	if v.PaymentManagerArn != nil {
+		s.WriteString(schemas.PaymentSessionSummary_paymentManagerArn, *v.PaymentManagerArn)
+	}
+	if v.PaymentSessionId != nil {
+		s.WriteString(schemas.PaymentSessionSummary_paymentSessionId, *v.PaymentSessionId)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PaymentSessionSummary_updatedAt, *v.UpdatedAt)
+	}
+	if v.UserId != nil {
+		s.WriteString(schemas.PaymentSessionSummary_userId, *v.UserId)
+	}
+}
+func (v *PaymentSessionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PaymentSessionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PaymentSessionSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PaymentSessionSummary_createdAt, v.CreatedAt)
+		case schemas.PaymentSessionSummary_expiryTimeInMinutes:
+			v.ExpiryTimeInMinutes = new(int32)
+			return d.ReadInt32(schemas.PaymentSessionSummary_expiryTimeInMinutes, v.ExpiryTimeInMinutes)
+		case schemas.PaymentSessionSummary_paymentManagerArn:
+			v.PaymentManagerArn = new(string)
+			return d.ReadString(schemas.PaymentSessionSummary_paymentManagerArn, v.PaymentManagerArn)
+		case schemas.PaymentSessionSummary_paymentSessionId:
+			v.PaymentSessionId = new(string)
+			return d.ReadString(schemas.PaymentSessionSummary_paymentSessionId, v.PaymentSessionId)
+		case schemas.PaymentSessionSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PaymentSessionSummary_updatedAt, v.UpdatedAt)
+		case schemas.PaymentSessionSummary_userId:
+			v.UserId = new(string)
+			return d.ReadString(schemas.PaymentSessionSummary_userId, v.UserId)
+		}
+		return nil
+	})
+}
+
+// Vendor-specific token request configuration.
 //
 // The following types satisfy this interface:
 //
 //	PaymentTokenRequestInputMemberCoinbaseCdpTokenRequest
+//	PaymentTokenRequestInputMemberPayPalTokenRequest
 //	PaymentTokenRequestInputMemberStripePrivyTokenRequest
+//	PaymentTokenRequestInputMemberStripeTokenRequest
 type PaymentTokenRequestInput interface {
 	isPaymentTokenRequestInput()
 }
 
-// Coinbase CDP token request parameters
+// The Coinbase CDP token request.
 type PaymentTokenRequestInputMemberCoinbaseCdpTokenRequest struct {
 	Value CoinbaseCdpTokenRequestInput
 
@@ -3841,8 +13571,33 @@ type PaymentTokenRequestInputMemberCoinbaseCdpTokenRequest struct {
 }
 
 func (*PaymentTokenRequestInputMemberCoinbaseCdpTokenRequest) isPaymentTokenRequestInput() {}
+func (v *PaymentTokenRequestInputMemberCoinbaseCdpTokenRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentTokenRequestInput_coinbaseCdpTokenRequest)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentTokenRequestInputMemberCoinbaseCdpTokenRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
-// StripePrivy token request parameters
+// Request for a short-lived PayPal OAuth2 access token.
+type PaymentTokenRequestInputMemberPayPalTokenRequest struct {
+	Value PayPalTokenRequestInput
+
+	noSmithyDocumentSerde
+}
+
+func (*PaymentTokenRequestInputMemberPayPalTokenRequest) isPaymentTokenRequestInput() {}
+func (v *PaymentTokenRequestInputMemberPayPalTokenRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentTokenRequestInput_payPalTokenRequest)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentTokenRequestInputMemberPayPalTokenRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The Stripe Privy token request.
 type PaymentTokenRequestInputMemberStripePrivyTokenRequest struct {
 	Value StripePrivyTokenRequestInput
 
@@ -3850,18 +13605,45 @@ type PaymentTokenRequestInputMemberStripePrivyTokenRequest struct {
 }
 
 func (*PaymentTokenRequestInputMemberStripePrivyTokenRequest) isPaymentTokenRequestInput() {}
+func (v *PaymentTokenRequestInputMemberStripePrivyTokenRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentTokenRequestInput_stripePrivyTokenRequest)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentTokenRequestInputMemberStripePrivyTokenRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
-// VENDOR-SPECIFIC TOKEN RESPONSE CONFIGURATION - Output
+// Request for the Stripe restricted key that the credential provider stores.
+type PaymentTokenRequestInputMemberStripeTokenRequest struct {
+	Value StripeTokenRequestInput
+
+	noSmithyDocumentSerde
+}
+
+func (*PaymentTokenRequestInputMemberStripeTokenRequest) isPaymentTokenRequestInput() {}
+func (v *PaymentTokenRequestInputMemberStripeTokenRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentTokenRequestInput_stripeTokenRequest)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentTokenRequestInputMemberStripeTokenRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Vendor-specific token response configuration.
 //
 // The following types satisfy this interface:
 //
 //	PaymentTokenResponseOutputMemberCoinbaseCdpTokenResponse
+//	PaymentTokenResponseOutputMemberPayPalTokenResponse
 //	PaymentTokenResponseOutputMemberStripePrivyTokenResponse
+//	PaymentTokenResponseOutputMemberStripeTokenResponse
 type PaymentTokenResponseOutput interface {
 	isPaymentTokenResponseOutput()
 }
 
-// Coinbase CDP token response
+// The Coinbase CDP token response.
 type PaymentTokenResponseOutputMemberCoinbaseCdpTokenResponse struct {
 	Value CoinbaseCdpTokenResponseOutput
 
@@ -3869,9 +13651,33 @@ type PaymentTokenResponseOutputMemberCoinbaseCdpTokenResponse struct {
 }
 
 func (*PaymentTokenResponseOutputMemberCoinbaseCdpTokenResponse) isPaymentTokenResponseOutput() {}
+func (v *PaymentTokenResponseOutputMemberCoinbaseCdpTokenResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentTokenResponseOutput_coinbaseCdpTokenResponse)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentTokenResponseOutputMemberCoinbaseCdpTokenResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
-// StripePrivy token response containing appId, basicAuthToken, and optionally
-// authorizationSignature
+// The short-lived PayPal OAuth2 access token and the environment it is valid in.
+type PaymentTokenResponseOutputMemberPayPalTokenResponse struct {
+	Value PayPalTokenResponseOutput
+
+	noSmithyDocumentSerde
+}
+
+func (*PaymentTokenResponseOutputMemberPayPalTokenResponse) isPaymentTokenResponseOutput() {}
+func (v *PaymentTokenResponseOutputMemberPayPalTokenResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentTokenResponseOutput_payPalTokenResponse)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentTokenResponseOutputMemberPayPalTokenResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The Stripe Privy token response.
 type PaymentTokenResponseOutputMemberStripePrivyTokenResponse struct {
 	Value StripePrivyTokenResponseOutput
 
@@ -3879,6 +13685,122 @@ type PaymentTokenResponseOutputMemberStripePrivyTokenResponse struct {
 }
 
 func (*PaymentTokenResponseOutputMemberStripePrivyTokenResponse) isPaymentTokenResponseOutput() {}
+func (v *PaymentTokenResponseOutputMemberStripePrivyTokenResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentTokenResponseOutput_stripePrivyTokenResponse)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentTokenResponseOutputMemberStripePrivyTokenResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The Stripe restricted key that the credential provider stores.
+type PaymentTokenResponseOutputMemberStripeTokenResponse struct {
+	Value StripeTokenResponseOutput
+
+	noSmithyDocumentSerde
+}
+
+func (*PaymentTokenResponseOutputMemberStripeTokenResponse) isPaymentTokenResponseOutput() {}
+func (v *PaymentTokenResponseOutputMemberStripeTokenResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentTokenResponseOutput_stripeTokenResponse)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentTokenResponseOutputMemberStripeTokenResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// PayPal token request. Takes no parameters. The service mints a short-lived
+// OAuth2 bearer from the credential provider's PayPal client ID and client secret.
+type PayPalTokenRequestInput struct {
+	noSmithyDocumentSerde
+}
+
+func (v *PayPalTokenRequestInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PayPalTokenRequestInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PayPalTokenRequestInput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *PayPalTokenRequestInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PayPalTokenRequestInput, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// PayPal token response carrying the short-lived OAuth2 bearer and the
+// environment it is valid in.
+type PayPalTokenResponseOutput struct {
+
+	// Bearer credential for the Authorization header. A short-lived OAuth2 access
+	// token minted from the merchant's clientId/clientSecret. The caller applies it as
+	// Authorization: Bearer <bearerToken> .
+	//
+	// This member is required.
+	BearerToken *string
+
+	// The provider's PayPal environment. The bearer is valid only against this
+	// environment's API: https://api-m.paypal.com for LIVE,
+	// https://api-m.sandbox.paypal.com for SANDBOX.
+	Environment PayPalEnvironmentType
+
+	// Space-delimited OAuth2 scopes granted to the token, when PayPal returns them.
+	Scope *string
+
+	// Unix timestamp (seconds) when the bearer token expires.
+	TokenExpiry *int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *PayPalTokenResponseOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PayPalTokenResponseOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PayPalTokenResponseOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BearerToken != nil {
+		s.WriteString(schemas.PayPalTokenResponseOutput_bearerToken, *v.BearerToken)
+	}
+	if v.Environment != "" {
+		s.WriteString(schemas.PayPalTokenResponseOutput_environment, string(v.Environment))
+	}
+	if v.Scope != nil {
+		s.WriteString(schemas.PayPalTokenResponseOutput_scope, *v.Scope)
+	}
+	if v.TokenExpiry != nil {
+		s.WriteInt64(schemas.PayPalTokenResponseOutput_tokenExpiry, *v.TokenExpiry)
+	}
+}
+func (v *PayPalTokenResponseOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PayPalTokenResponseOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PayPalTokenResponseOutput_bearerToken:
+			v.BearerToken = new(string)
+			return d.ReadString(schemas.PayPalTokenResponseOutput_bearerToken, v.BearerToken)
+		case schemas.PayPalTokenResponseOutput_environment:
+			var ev string
+			if err := d.ReadString(schemas.PayPalTokenResponseOutput_environment, &ev); err != nil {
+				return err
+			}
+			v.Environment = PayPalEnvironmentType(ev)
+			return nil
+		case schemas.PayPalTokenResponseOutput_scope:
+			v.Scope = new(string)
+			return d.ReadString(schemas.PayPalTokenResponseOutput_scope, v.Scope)
+		case schemas.PayPalTokenResponseOutput_tokenExpiry:
+			v.TokenExpiry = new(int64)
+			return d.ReadInt64(schemas.PayPalTokenResponseOutput_tokenExpiry, v.TokenExpiry)
+		}
+		return nil
+	})
+}
 
 // An online evaluation configuration associated with a specific A/B test variant.
 type PerVariantOnlineEvaluationConfig struct {
@@ -3895,6 +13817,34 @@ type PerVariantOnlineEvaluationConfig struct {
 	OnlineEvaluationConfigArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *PerVariantOnlineEvaluationConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PerVariantOnlineEvaluationConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PerVariantOnlineEvaluationConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.PerVariantOnlineEvaluationConfig_name, *v.Name)
+	}
+	if v.OnlineEvaluationConfigArn != nil {
+		s.WriteString(schemas.PerVariantOnlineEvaluationConfig_onlineEvaluationConfigArn, *v.OnlineEvaluationConfigArn)
+	}
+}
+func (v *PerVariantOnlineEvaluationConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PerVariantOnlineEvaluationConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PerVariantOnlineEvaluationConfig_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.PerVariantOnlineEvaluationConfig_name, v.Name)
+		case schemas.PerVariantOnlineEvaluationConfig_onlineEvaluationConfigArn:
+			v.OnlineEvaluationConfigArn = new(string)
+			return d.ReadString(schemas.PerVariantOnlineEvaluationConfig_onlineEvaluationConfigArn, v.OnlineEvaluationConfigArn)
+		}
+		return nil
+	})
 }
 
 // Union type representing different proxy configurations. Currently supports
@@ -3915,6 +13865,14 @@ type ProxyMemberExternalProxy struct {
 }
 
 func (*ProxyMemberExternalProxy) isProxy() {}
+func (v *ProxyMemberExternalProxy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Proxy_externalProxy)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ProxyMemberExternalProxy) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Configuration for domains that should bypass all proxies and connect directly
 // to the internet. These bypass rules take precedence over all proxy routing
@@ -3928,6 +13886,27 @@ type ProxyBypass struct {
 	DomainPatterns []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ProxyBypass) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProxyBypass)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProxyBypass) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainPatterns != nil {
+		serializeDomainPatterns(s, schemas.ProxyBypass_domainPatterns, v.DomainPatterns)
+	}
+}
+func (v *ProxyBypass) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProxyBypass, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProxyBypass_domainPatterns:
+			return deserializeDomainPatterns(d, schemas.ProxyBypass_domainPatterns, &v.DomainPatterns)
+		}
+		return nil
+	})
 }
 
 // Configuration for routing browser traffic through customer-managed proxy
@@ -3951,6 +13930,35 @@ type ProxyConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ProxyConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProxyConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProxyConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bypass != nil {
+		s.WriteStruct(schemas.ProxyConfiguration_bypass)
+		v.Bypass.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Proxies != nil {
+		serializeProxies(s, schemas.ProxyConfiguration_proxies, v.Proxies)
+	}
+}
+func (v *ProxyConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProxyConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProxyConfiguration_bypass:
+			v.Bypass = &ProxyBypass{}
+			return v.Bypass.Deserialize(d)
+		case schemas.ProxyConfiguration_proxies:
+			return deserializeProxies(d, schemas.ProxyConfiguration_proxies, &v.Proxies)
+		}
+		return nil
+	})
+}
+
 // Union type representing different proxy authentication methods. Currently
 // supports HTTP Basic Authentication (username and password).
 //
@@ -3970,6 +13978,59 @@ type ProxyCredentialsMemberBasicAuth struct {
 }
 
 func (*ProxyCredentialsMemberBasicAuth) isProxyCredentials() {}
+func (v *ProxyCredentialsMemberBasicAuth) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProxyCredentials_basicAuth)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ProxyCredentialsMemberBasicAuth) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A publication time range for the results. Both bounds are optional, and both
+// are inclusive. If publishedAfter is later than publishedBefore , the request
+// fails with a ValidationException .
+type PublishedDateFilter struct {
+
+	// The earliest publication time of the results, inclusive.
+	PublishedAfter *time.Time
+
+	// The latest publication time of the results, inclusive. A date without a time,
+	// such as one passed to the Amazon Web Services CLI, means midnight UTC. To
+	// include a whole day, use the last second of that day, for example
+	// 2026-01-31T23:59:59Z .
+	PublishedBefore *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *PublishedDateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PublishedDateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublishedDateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PublishedAfter != nil {
+		s.WriteTime(schemas.PublishedDateFilter_publishedAfter, *v.PublishedAfter)
+	}
+	if v.PublishedBefore != nil {
+		s.WriteTime(schemas.PublishedDateFilter_publishedBefore, *v.PublishedBefore)
+	}
+}
+func (v *PublishedDateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PublishedDateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PublishedDateFilter_publishedAfter:
+			v.PublishedAfter = new(time.Time)
+			return d.ReadTime(schemas.PublishedDateFilter_publishedAfter, v.PublishedAfter)
+		case schemas.PublishedDateFilter_publishedBefore:
+			v.PublishedBefore = new(time.Time)
+			return d.ReadTime(schemas.PublishedDateFilter_publishedBefore, v.PublishedBefore)
+		}
+		return nil
+	})
+}
 
 // The configuration for a recommendation, varying by recommendation type.
 //
@@ -3989,6 +14050,14 @@ type RecommendationConfigMemberSystemPromptRecommendationConfig struct {
 }
 
 func (*RecommendationConfigMemberSystemPromptRecommendationConfig) isRecommendationConfig() {}
+func (v *RecommendationConfigMemberSystemPromptRecommendationConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecommendationConfig_systemPromptRecommendationConfig)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RecommendationConfigMemberSystemPromptRecommendationConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The configuration for a tool description recommendation.
 type RecommendationConfigMemberToolDescriptionRecommendationConfig struct {
@@ -3998,6 +14067,14 @@ type RecommendationConfigMemberToolDescriptionRecommendationConfig struct {
 }
 
 func (*RecommendationConfigMemberToolDescriptionRecommendationConfig) isRecommendationConfig() {}
+func (v *RecommendationConfigMemberToolDescriptionRecommendationConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecommendationConfig_toolDescriptionRecommendationConfig)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RecommendationConfigMemberToolDescriptionRecommendationConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The evaluation configuration for assessing recommendation quality.
 type RecommendationEvaluationConfig struct {
@@ -4010,6 +14087,27 @@ type RecommendationEvaluationConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RecommendationEvaluationConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecommendationEvaluationConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecommendationEvaluationConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Evaluators != nil {
+		serializeRecommendationEvaluatorList(s, schemas.RecommendationEvaluationConfig_evaluators, v.Evaluators)
+	}
+}
+func (v *RecommendationEvaluationConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RecommendationEvaluationConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RecommendationEvaluationConfig_evaluators:
+			return deserializeRecommendationEvaluatorList(d, schemas.RecommendationEvaluationConfig_evaluators, &v.Evaluators)
+		}
+		return nil
+	})
+}
+
 // A reference to an evaluator used for recommendation assessment.
 type RecommendationEvaluatorReference struct {
 
@@ -4019,6 +14117,28 @@ type RecommendationEvaluatorReference struct {
 	EvaluatorArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *RecommendationEvaluatorReference) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecommendationEvaluatorReference)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecommendationEvaluatorReference) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EvaluatorArn != nil {
+		s.WriteString(schemas.RecommendationEvaluatorReference_evaluatorArn, *v.EvaluatorArn)
+	}
+}
+func (v *RecommendationEvaluatorReference) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RecommendationEvaluatorReference, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RecommendationEvaluatorReference_evaluatorArn:
+			v.EvaluatorArn = new(string)
+			return d.ReadString(schemas.RecommendationEvaluatorReference_evaluatorArn, v.EvaluatorArn)
+		}
+		return nil
+	})
 }
 
 // The result of a recommendation, containing the optimized output.
@@ -4039,6 +14159,14 @@ type RecommendationResultMemberSystemPromptRecommendationResult struct {
 }
 
 func (*RecommendationResultMemberSystemPromptRecommendationResult) isRecommendationResult() {}
+func (v *RecommendationResultMemberSystemPromptRecommendationResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecommendationResult_systemPromptRecommendationResult)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RecommendationResultMemberSystemPromptRecommendationResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The result of a tool description recommendation.
 type RecommendationResultMemberToolDescriptionRecommendationResult struct {
@@ -4048,6 +14176,14 @@ type RecommendationResultMemberToolDescriptionRecommendationResult struct {
 }
 
 func (*RecommendationResultMemberToolDescriptionRecommendationResult) isRecommendationResult() {}
+func (v *RecommendationResultMemberToolDescriptionRecommendationResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecommendationResult_toolDescriptionRecommendationResult)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RecommendationResultMemberToolDescriptionRecommendationResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A configuration bundle reference in a recommendation result.
 type RecommendationResultConfigurationBundle struct {
@@ -4064,6 +14200,34 @@ type RecommendationResultConfigurationBundle struct {
 	VersionId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *RecommendationResultConfigurationBundle) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecommendationResultConfigurationBundle)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecommendationResultConfigurationBundle) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BundleArn != nil {
+		s.WriteString(schemas.RecommendationResultConfigurationBundle_bundleArn, *v.BundleArn)
+	}
+	if v.VersionId != nil {
+		s.WriteString(schemas.RecommendationResultConfigurationBundle_versionId, *v.VersionId)
+	}
+}
+func (v *RecommendationResultConfigurationBundle) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RecommendationResultConfigurationBundle, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RecommendationResultConfigurationBundle_bundleArn:
+			v.BundleArn = new(string)
+			return d.ReadString(schemas.RecommendationResultConfigurationBundle_bundleArn, v.BundleArn)
+		case schemas.RecommendationResultConfigurationBundle_versionId:
+			v.VersionId = new(string)
+			return d.ReadString(schemas.RecommendationResultConfigurationBundle_versionId, v.VersionId)
+		}
+		return nil
+	})
 }
 
 // Summary information about a recommendation.
@@ -4108,6 +14272,212 @@ type RecommendationSummary struct {
 	Description *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *RecommendationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecommendationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecommendationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.RecommendationSummary_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.RecommendationSummary_description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RecommendationSummary_name, *v.Name)
+	}
+	if v.RecommendationArn != nil {
+		s.WriteString(schemas.RecommendationSummary_recommendationArn, *v.RecommendationArn)
+	}
+	if v.RecommendationId != nil {
+		s.WriteString(schemas.RecommendationSummary_recommendationId, *v.RecommendationId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.RecommendationSummary_status, string(v.Status))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.RecommendationSummary_type, string(v.Type))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.RecommendationSummary_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *RecommendationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RecommendationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RecommendationSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.RecommendationSummary_createdAt, v.CreatedAt)
+		case schemas.RecommendationSummary_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.RecommendationSummary_description, v.Description)
+		case schemas.RecommendationSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RecommendationSummary_name, v.Name)
+		case schemas.RecommendationSummary_recommendationArn:
+			v.RecommendationArn = new(string)
+			return d.ReadString(schemas.RecommendationSummary_recommendationArn, v.RecommendationArn)
+		case schemas.RecommendationSummary_recommendationId:
+			v.RecommendationId = new(string)
+			return d.ReadString(schemas.RecommendationSummary_recommendationId, v.RecommendationId)
+		case schemas.RecommendationSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.RecommendationSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = RecommendationStatus(ev)
+			return nil
+		case schemas.RecommendationSummary_type:
+			var ev string
+			if err := d.ReadString(schemas.RecommendationSummary_type, &ev); err != nil {
+				return err
+			}
+			v.Type = RecommendationType(ev)
+			return nil
+		case schemas.RecommendationSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.RecommendationSummary_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Specifies the record expiry (long-term memory time-to-live) applied to the
+// records in a batch request. Provide exactly one of recordExpiryDurationDays or
+// action . Set recordExpiryDurationDays to configure or update the expiry, or set
+// action to REMOVE to remove a previously configured expiry.
+//
+// The following types satisfy this interface:
+//
+//	RecordExpirySpecificationMemberAction
+//	RecordExpirySpecificationMemberRecordExpiryDurationDays
+type RecordExpirySpecification interface {
+	isRecordExpirySpecification()
+}
+
+// The action to apply to the existing record expiry configuration. Set to REMOVE
+// to remove a previously configured expiry so that the records no longer expire.
+// This value does not apply when creating records.
+type RecordExpirySpecificationMemberAction struct {
+	Value RecordExpiryAction
+
+	noSmithyDocumentSerde
+}
+
+func (*RecordExpirySpecificationMemberAction) isRecordExpirySpecification() {}
+func (v *RecordExpirySpecificationMemberAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.RecordExpirySpecification_action, string(v.Value))
+}
+func (v *RecordExpirySpecificationMemberAction) Deserialize(d smithy.ShapeDeserializer) error {
+	var s string
+	if err := d.ReadString(schemas.RecordExpirySpecification_action, &s); err != nil {
+		return err
+	}
+	v.Value = RecordExpiryAction(s)
+	return nil
+}
+
+// The duration, in days, after which the records in this request expire. The
+// minimum is 31 days.
+type RecordExpirySpecificationMemberRecordExpiryDurationDays struct {
+	Value int32
+
+	noSmithyDocumentSerde
+}
+
+func (*RecordExpirySpecificationMemberRecordExpiryDurationDays) isRecordExpirySpecification() {}
+func (v *RecordExpirySpecificationMemberRecordExpiryDurationDays) Serialize(s smithy.ShapeSerializer) {
+	s.WriteInt32(schemas.RecordExpirySpecification_recordExpiryDurationDays, v.Value)
+}
+func (v *RecordExpirySpecificationMemberRecordExpiryDurationDays) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadInt32(schemas.RecordExpirySpecification_recordExpiryDurationDays, &v.Value)
+}
+
+// Sensitive data to mask in generated examples. Nothing is redacted unless you
+// specify at least one identifier. Each character of a match is replaced with * ,
+// so a masked value keeps its length. If detection fails, the generation fails and
+// no examples are written.
+type RedactionConfiguration struct {
+
+	// Custom data identifiers to apply, up to 10. You can use custom identifiers
+	// without any managed identifiers.
+	CustomDataIdentifiers []CustomDataIdentifier
+
+	// The managed data identifiers to apply. These match the CloudWatch Logs managed
+	// data identifiers.
+	Identifiers []RedactionIdentifier
+
+	noSmithyDocumentSerde
+}
+
+func (v *RedactionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RedactionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RedactionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomDataIdentifiers != nil {
+		serializeCustomDataIdentifierList(s, schemas.RedactionConfiguration_customDataIdentifiers, v.CustomDataIdentifiers)
+	}
+	if v.Identifiers != nil {
+		serializeRedactionIdentifierList(s, schemas.RedactionConfiguration_identifiers, v.Identifiers)
+	}
+}
+func (v *RedactionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RedactionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RedactionConfiguration_customDataIdentifiers:
+			return deserializeCustomDataIdentifierList(d, schemas.RedactionConfiguration_customDataIdentifiers, &v.CustomDataIdentifiers)
+		case schemas.RedactionConfiguration_identifiers:
+			return deserializeRedactionIdentifierList(d, schemas.RedactionConfiguration_identifiers, &v.Identifiers)
+		}
+		return nil
+	})
+}
+
+// A summary of what redaction found in a dataset generation. It contains counts
+// only, never the masked data.
+type RedactionSummary struct {
+
+	// The number of matches for each data identifier.
+	FindingCounts map[string]int32
+
+	// The number of scenarios scanned for sensitive data.
+	ScenariosScanned *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *RedactionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RedactionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RedactionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FindingCounts != nil {
+		serializeFindingCountMap(s, schemas.RedactionSummary_findingCounts, v.FindingCounts)
+	}
+	if v.ScenariosScanned != nil {
+		s.WriteInt32(schemas.RedactionSummary_scenariosScanned, *v.ScenariosScanned)
+	}
+}
+func (v *RedactionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RedactionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RedactionSummary_findingCounts:
+			return deserializeFindingCountMap(d, schemas.RedactionSummary_findingCounts, &v.FindingCounts)
+		case schemas.RedactionSummary_scenariosScanned:
+			v.ScenariosScanned = new(int32)
+			return d.ReadInt32(schemas.RedactionSummary_scenariosScanned, v.ScenariosScanned)
+		}
+		return nil
+	})
 }
 
 // Summary information about a registry record.
@@ -4169,6 +14539,98 @@ type RegistryRecordSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RegistryRecordSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegistryRecordSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegistryRecordSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.RegistryRecordSummary_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.RegistryRecordSummary_description, *v.Description)
+	}
+	if v.DescriptorType != "" {
+		s.WriteString(schemas.RegistryRecordSummary_descriptorType, string(v.DescriptorType))
+	}
+	if v.Descriptors != nil {
+		s.WriteStruct(schemas.RegistryRecordSummary_descriptors)
+		v.Descriptors.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RegistryRecordSummary_name, *v.Name)
+	}
+	if v.RecordArn != nil {
+		s.WriteString(schemas.RegistryRecordSummary_recordArn, *v.RecordArn)
+	}
+	if v.RecordId != nil {
+		s.WriteString(schemas.RegistryRecordSummary_recordId, *v.RecordId)
+	}
+	if v.RegistryArn != nil {
+		s.WriteString(schemas.RegistryRecordSummary_registryArn, *v.RegistryArn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.RegistryRecordSummary_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.RegistryRecordSummary_updatedAt, *v.UpdatedAt)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.RegistryRecordSummary_version, *v.Version)
+	}
+}
+func (v *RegistryRecordSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegistryRecordSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RegistryRecordSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.RegistryRecordSummary_createdAt, v.CreatedAt)
+		case schemas.RegistryRecordSummary_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.RegistryRecordSummary_description, v.Description)
+		case schemas.RegistryRecordSummary_descriptorType:
+			var ev string
+			if err := d.ReadString(schemas.RegistryRecordSummary_descriptorType, &ev); err != nil {
+				return err
+			}
+			v.DescriptorType = DescriptorType(ev)
+			return nil
+		case schemas.RegistryRecordSummary_descriptors:
+			v.Descriptors = &Descriptors{}
+			return v.Descriptors.Deserialize(d)
+		case schemas.RegistryRecordSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RegistryRecordSummary_name, v.Name)
+		case schemas.RegistryRecordSummary_recordArn:
+			v.RecordArn = new(string)
+			return d.ReadString(schemas.RegistryRecordSummary_recordArn, v.RecordArn)
+		case schemas.RegistryRecordSummary_recordId:
+			v.RecordId = new(string)
+			return d.ReadString(schemas.RegistryRecordSummary_recordId, v.RecordId)
+		case schemas.RegistryRecordSummary_registryArn:
+			v.RegistryArn = new(string)
+			return d.ReadString(schemas.RegistryRecordSummary_registryArn, v.RegistryArn)
+		case schemas.RegistryRecordSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.RegistryRecordSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = RegistryRecordStatus(ev)
+			return nil
+		case schemas.RegistryRecordSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.RegistryRecordSummary_updatedAt, v.UpdatedAt)
+		case schemas.RegistryRecordSummary_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.RegistryRecordSummary_version, v.Version)
+		}
+		return nil
+	})
+}
+
 // Contains information about resource content.
 type ResourceContent struct {
 
@@ -4192,6 +14654,55 @@ type ResourceContent struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResourceContent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceContent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResourceContent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Blob != nil {
+		s.WriteBlob(schemas.ResourceContent_blob, v.Blob)
+	}
+	if v.MimeType != nil {
+		s.WriteString(schemas.ResourceContent_mimeType, *v.MimeType)
+	}
+	if v.Text != nil {
+		s.WriteString(schemas.ResourceContent_text, *v.Text)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.ResourceContent_type, string(v.Type))
+	}
+	if v.Uri != nil {
+		s.WriteString(schemas.ResourceContent_uri, *v.Uri)
+	}
+}
+func (v *ResourceContent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResourceContent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResourceContent_blob:
+			return d.ReadBlob(schemas.ResourceContent_blob, &v.Blob)
+		case schemas.ResourceContent_mimeType:
+			v.MimeType = new(string)
+			return d.ReadString(schemas.ResourceContent_mimeType, v.MimeType)
+		case schemas.ResourceContent_text:
+			v.Text = new(string)
+			return d.ReadString(schemas.ResourceContent_text, v.Text)
+		case schemas.ResourceContent_type:
+			var ev string
+			if err := d.ReadString(schemas.ResourceContent_type, &ev); err != nil {
+				return err
+			}
+			v.Type = ResourceContentType(ev)
+			return nil
+		case schemas.ResourceContent_uri:
+			v.Uri = new(string)
+			return d.ReadString(schemas.ResourceContent_uri, v.Uri)
+		}
+		return nil
+	})
+}
+
 // The location of the browser extension.
 //
 // The following types satisfy this interface:
@@ -4210,6 +14721,14 @@ type ResourceLocationMemberS3 struct {
 }
 
 func (*ResourceLocationMemberS3) isResourceLocation() {}
+func (v *ResourceLocationMemberS3) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceLocation_s3)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ResourceLocationMemberS3) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A structure representing a response chunk that contains exactly one of the
 // possible event types: contentStart , contentDelta , or contentStop .
@@ -4230,6 +14749,46 @@ type ResponseChunk struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResponseChunk) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseChunk)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseChunk) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContentDelta != nil {
+		s.WriteStruct(schemas.ResponseChunk_contentDelta)
+		v.ContentDelta.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ContentStart != nil {
+		s.WriteStruct(schemas.ResponseChunk_contentStart)
+		v.ContentStart.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ContentStop != nil {
+		s.WriteStruct(schemas.ResponseChunk_contentStop)
+		v.ContentStop.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ResponseChunk) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseChunk, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseChunk_contentDelta:
+			v.ContentDelta = &ContentDeltaEvent{}
+			return v.ContentDelta.Deserialize(d)
+		case schemas.ResponseChunk_contentStart:
+			v.ContentStart = &ContentStartEvent{}
+			return v.ContentStart.Deserialize(d)
+		case schemas.ResponseChunk_contentStop:
+			v.ContentStop = &ContentStopEvent{}
+			return v.ContentStop.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Right expression of the eventMetadata filter.
 //
 // The following types satisfy this interface:
@@ -4247,6 +14806,159 @@ type RightExpressionMemberMetadataValue struct {
 }
 
 func (*RightExpressionMemberMetadataValue) isRightExpression() {}
+func (v *RightExpressionMemberMetadataValue) Serialize(s smithy.ShapeSerializer) {
+	serializeMetadataValue(s, schemas.RightExpression_metadataValue, v.Value)
+}
+func (v *RightExpressionMemberMetadataValue) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeMetadataValue(d, schemas.RightExpression_metadataValue, &v.Value)
+}
+
+// A cluster of similar root causes identified within a failure subcategory.
+type RootCauseCluster struct {
+
+	// The number of sessions affected by this root cause.
+	//
+	// This member is required.
+	AffectedSessionCount *int32
+
+	// The list of sessions affected by this root cause.
+	//
+	// This member is required.
+	AffectedSessions []AffectedSession
+
+	// The unique identifier of the root cause cluster.
+	//
+	// This member is required.
+	ClusterId *int32
+
+	// The name of the root cause cluster.
+	//
+	// This member is required.
+	Name *string
+
+	// The recommended fix for this root cause.
+	//
+	// This member is required.
+	Recommendation *string
+
+	// The root cause explanation for this cluster of failures.
+	//
+	// This member is required.
+	RootCause *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RootCauseCluster) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RootCauseCluster)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RootCauseCluster) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AffectedSessionCount != nil {
+		s.WriteInt32(schemas.RootCauseCluster_affectedSessionCount, *v.AffectedSessionCount)
+	}
+	if v.AffectedSessions != nil {
+		serializeAffectedSessionList(s, schemas.RootCauseCluster_affectedSessions, v.AffectedSessions)
+	}
+	if v.ClusterId != nil {
+		s.WriteInt32(schemas.RootCauseCluster_clusterId, *v.ClusterId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RootCauseCluster_name, *v.Name)
+	}
+	if v.Recommendation != nil {
+		s.WriteString(schemas.RootCauseCluster_recommendation, *v.Recommendation)
+	}
+	if v.RootCause != nil {
+		s.WriteString(schemas.RootCauseCluster_rootCause, *v.RootCause)
+	}
+}
+func (v *RootCauseCluster) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RootCauseCluster, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RootCauseCluster_affectedSessionCount:
+			v.AffectedSessionCount = new(int32)
+			return d.ReadInt32(schemas.RootCauseCluster_affectedSessionCount, v.AffectedSessionCount)
+		case schemas.RootCauseCluster_affectedSessions:
+			return deserializeAffectedSessionList(d, schemas.RootCauseCluster_affectedSessions, &v.AffectedSessions)
+		case schemas.RootCauseCluster_clusterId:
+			v.ClusterId = new(int32)
+			return d.ReadInt32(schemas.RootCauseCluster_clusterId, v.ClusterId)
+		case schemas.RootCauseCluster_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RootCauseCluster_name, v.Name)
+		case schemas.RootCauseCluster_recommendation:
+			v.Recommendation = new(string)
+			return d.ReadString(schemas.RootCauseCluster_recommendation, v.Recommendation)
+		case schemas.RootCauseCluster_rootCause:
+			v.RootCause = new(string)
+			return d.ReadString(schemas.RootCauseCluster_rootCause, v.RootCause)
+		}
+		return nil
+	})
+}
+
+// The configuration for mounting an Amazon Simple Storage Service (Amazon S3)
+// Files access point that you own into a session.
+type S3FilesConfiguration struct {
+
+	// The Amazon Resource Name (ARN) of the Amazon Simple Storage Service (Amazon S3)
+	// Files access point to mount.
+	//
+	// This member is required.
+	AccessPointArn *string
+
+	// The Amazon Resource Name (ARN) of the Amazon Simple Storage Service (Amazon S3)
+	// Files file system that owns the access point.
+	//
+	// This member is required.
+	FileSystemArn *string
+
+	// The absolute path within the session at which the access point is mounted, for
+	// example /mnt/s3data . Each mount path must be unique across all file system
+	// configurations in the session.
+	//
+	// This member is required.
+	MountPath *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *S3FilesConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.S3FilesConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *S3FilesConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessPointArn != nil {
+		s.WriteString(schemas.S3FilesConfiguration_accessPointArn, *v.AccessPointArn)
+	}
+	if v.FileSystemArn != nil {
+		s.WriteString(schemas.S3FilesConfiguration_fileSystemArn, *v.FileSystemArn)
+	}
+	if v.MountPath != nil {
+		s.WriteString(schemas.S3FilesConfiguration_mountPath, *v.MountPath)
+	}
+}
+func (v *S3FilesConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.S3FilesConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.S3FilesConfiguration_accessPointArn:
+			v.AccessPointArn = new(string)
+			return d.ReadString(schemas.S3FilesConfiguration_accessPointArn, v.AccessPointArn)
+		case schemas.S3FilesConfiguration_fileSystemArn:
+			v.FileSystemArn = new(string)
+			return d.ReadString(schemas.S3FilesConfiguration_fileSystemArn, v.FileSystemArn)
+		case schemas.S3FilesConfiguration_mountPath:
+			v.MountPath = new(string)
+			return d.ReadString(schemas.S3FilesConfiguration_mountPath, v.MountPath)
+		}
+		return nil
+	})
+}
 
 // The Amazon S3 location configuration of a resource.
 type S3Location struct {
@@ -4267,6 +14979,92 @@ type S3Location struct {
 	noSmithyDocumentSerde
 }
 
+func (v *S3Location) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.S3Location)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *S3Location) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bucket != nil {
+		s.WriteString(schemas.S3Location_bucket, *v.Bucket)
+	}
+	if v.Prefix != nil {
+		s.WriteString(schemas.S3Location_prefix, *v.Prefix)
+	}
+	if v.VersionId != nil {
+		s.WriteString(schemas.S3Location_versionId, *v.VersionId)
+	}
+}
+func (v *S3Location) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.S3Location, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.S3Location_bucket:
+			v.Bucket = new(string)
+			return d.ReadString(schemas.S3Location_bucket, v.Bucket)
+		case schemas.S3Location_prefix:
+			v.Prefix = new(string)
+			return d.ReadString(schemas.S3Location_prefix, v.Prefix)
+		case schemas.S3Location_versionId:
+			v.VersionId = new(string)
+			return d.ReadString(schemas.S3Location_versionId, v.VersionId)
+		}
+		return nil
+	})
+}
+
+// A session affected by an insight or root cause. Use the session ID to find the
+// per-session evaluation results in CloudWatch Logs.
+type SampleSession struct {
+
+	// The unique identifier of the session.
+	//
+	// This member is required.
+	SessionId *string
+
+	// The failures found in the session that belong to the insight or root cause, up
+	// to 10.
+	Findings []SessionFinding
+
+	// The latest timestamp observed for the session in the batch evaluation input.
+	LastSeenAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *SampleSession) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SampleSession)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SampleSession) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Findings != nil {
+		serializeSessionFindingList(s, schemas.SampleSession_findings, v.Findings)
+	}
+	if v.LastSeenAt != nil {
+		s.WriteTime(schemas.SampleSession_lastSeenAt, *v.LastSeenAt)
+	}
+	if v.SessionId != nil {
+		s.WriteString(schemas.SampleSession_sessionId, *v.SessionId)
+	}
+}
+func (v *SampleSession) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SampleSession, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SampleSession_findings:
+			return deserializeSessionFindingList(d, schemas.SampleSession_findings, &v.Findings)
+		case schemas.SampleSession_lastSeenAt:
+			v.LastSeenAt = new(time.Time)
+			return d.ReadTime(schemas.SampleSession_lastSeenAt, v.LastSeenAt)
+		case schemas.SampleSession_sessionId:
+			v.SessionId = new(string)
+			return d.ReadString(schemas.SampleSession_sessionId, v.SessionId)
+		}
+		return nil
+	})
+}
+
 // Arguments for a screenshot action.
 type ScreenshotArguments struct {
 
@@ -4274,6 +15072,32 @@ type ScreenshotArguments struct {
 	Format ScreenshotFormat
 
 	noSmithyDocumentSerde
+}
+
+func (v *ScreenshotArguments) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScreenshotArguments)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScreenshotArguments) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Format != "" {
+		s.WriteString(schemas.ScreenshotArguments_format, string(v.Format))
+	}
+}
+func (v *ScreenshotArguments) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScreenshotArguments, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScreenshotArguments_format:
+			var ev string
+			if err := d.ReadString(schemas.ScreenshotArguments_format, &ev); err != nil {
+				return err
+			}
+			v.Format = ScreenshotFormat(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // The result of a screenshot action.
@@ -4291,6 +15115,43 @@ type ScreenshotResult struct {
 	Error *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ScreenshotResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScreenshotResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScreenshotResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Data != nil {
+		s.WriteBlob(schemas.ScreenshotResult_data, v.Data)
+	}
+	if v.Error != nil {
+		s.WriteString(schemas.ScreenshotResult_error, *v.Error)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ScreenshotResult_status, string(v.Status))
+	}
+}
+func (v *ScreenshotResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScreenshotResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScreenshotResult_data:
+			return d.ReadBlob(schemas.ScreenshotResult_data, &v.Data)
+		case schemas.ScreenshotResult_error:
+			v.Error = new(string)
+			return d.ReadString(schemas.ScreenshotResult_error, v.Error)
+		case schemas.ScreenshotResult_status:
+			var ev string
+			if err := d.ReadString(schemas.ScreenshotResult_status, &ev); err != nil {
+				return err
+			}
+			v.Status = BrowserActionStatus(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Contains search criteria for retrieving memory records.
@@ -4314,6 +15175,45 @@ type SearchCriteria struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SearchCriteria) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SearchCriteria)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SearchCriteria) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MemoryStrategyId != nil {
+		s.WriteString(schemas.SearchCriteria_memoryStrategyId, *v.MemoryStrategyId)
+	}
+	if v.MetadataFilters != nil {
+		serializeMemoryMetadataFilterList(s, schemas.SearchCriteria_metadataFilters, v.MetadataFilters)
+	}
+	if v.SearchQuery != nil {
+		s.WriteString(schemas.SearchCriteria_searchQuery, *v.SearchQuery)
+	}
+	if v.TopK != nil {
+		s.WriteInt32(schemas.SearchCriteria_topK, *v.TopK)
+	}
+}
+func (v *SearchCriteria) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SearchCriteria, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SearchCriteria_memoryStrategyId:
+			v.MemoryStrategyId = new(string)
+			return d.ReadString(schemas.SearchCriteria_memoryStrategyId, v.MemoryStrategyId)
+		case schemas.SearchCriteria_metadataFilters:
+			return deserializeMemoryMetadataFilterList(d, schemas.SearchCriteria_metadataFilters, &v.MetadataFilters)
+		case schemas.SearchCriteria_searchQuery:
+			v.SearchQuery = new(string)
+			return d.ReadString(schemas.SearchCriteria_searchQuery, v.SearchQuery)
+		case schemas.SearchCriteria_topK:
+			v.TopK = new(int32)
+			return d.ReadInt32(schemas.SearchCriteria_topK, v.TopK)
+		}
+		return nil
+	})
+}
+
 // The Amazon Web Services Secrets Manager location configuration.
 type SecretsManagerLocation struct {
 
@@ -4324,6 +15224,28 @@ type SecretsManagerLocation struct {
 	SecretArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *SecretsManagerLocation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SecretsManagerLocation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SecretsManagerLocation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SecretArn != nil {
+		s.WriteString(schemas.SecretsManagerLocation_secretArn, *v.SecretArn)
+	}
+}
+func (v *SecretsManagerLocation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SecretsManagerLocation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SecretsManagerLocation_secretArn:
+			v.SecretArn = new(string)
+			return d.ReadString(schemas.SecretsManagerLocation_secretArn, v.SecretArn)
+		}
+		return nil
+	})
 }
 
 //	The MCP server definition with a schema version and inline content. The
@@ -4341,6 +15263,34 @@ type ServerDefinition struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ServerDefinition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServerDefinition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServerDefinition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InlineContent != nil {
+		s.WriteString(schemas.ServerDefinition_inlineContent, *v.InlineContent)
+	}
+	if v.SchemaVersion != nil {
+		s.WriteString(schemas.ServerDefinition_schemaVersion, *v.SchemaVersion)
+	}
+}
+func (v *ServerDefinition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServerDefinition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServerDefinition_inlineContent:
+			v.InlineContent = new(string)
+			return d.ReadString(schemas.ServerDefinition_inlineContent, v.InlineContent)
+		case schemas.ServerDefinition_schemaVersion:
+			v.SchemaVersion = new(string)
+			return d.ReadString(schemas.ServerDefinition_schemaVersion, v.SchemaVersion)
+		}
+		return nil
+	})
+}
+
 // Contains filter criteria for listing sessions.
 type SessionFilter struct {
 
@@ -4349,6 +15299,32 @@ type SessionFilter struct {
 	EventFilter EventFilterCondition
 
 	noSmithyDocumentSerde
+}
+
+func (v *SessionFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SessionFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SessionFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EventFilter != "" {
+		s.WriteString(schemas.SessionFilter_eventFilter, string(v.EventFilter))
+	}
+}
+func (v *SessionFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SessionFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SessionFilter_eventFilter:
+			var ev string
+			if err := d.ReadString(schemas.SessionFilter_eventFilter, &ev); err != nil {
+				return err
+			}
+			v.EventFilter = EventFilterCondition(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // A time range filter for selecting sessions. Specifies the start and end times
@@ -4366,15 +15342,141 @@ type SessionFilterConfig struct {
 	noSmithyDocumentSerde
 }
 
-// Session spending limits
+func (v *SessionFilterConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SessionFilterConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SessionFilterConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndTime != nil {
+		s.WriteTime(schemas.SessionFilterConfig_endTime, *v.EndTime)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.SessionFilterConfig_startTime, *v.StartTime)
+	}
+}
+func (v *SessionFilterConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SessionFilterConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SessionFilterConfig_endTime:
+			v.EndTime = new(time.Time)
+			return d.ReadTime(schemas.SessionFilterConfig_endTime, v.EndTime)
+		case schemas.SessionFilterConfig_startTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.SessionFilterConfig_startTime, v.StartTime)
+		}
+		return nil
+	})
+}
+
+// A failure found in a session.
+type SessionFinding struct {
+
+	// A description of the failure.
+	//
+	// This member is required.
+	Description *string
+
+	// The category of the failure.
+	Category *string
+
+	// The confidence that the finding is a failure, from 0 to 1.
+	Confidence *float64
+
+	// The identifier or name of the location in the session where the failure was
+	// found, interpreted according to targetType .
+	TargetId *string
+
+	// The type of location that targetId refers to.
+	TargetType FindingTargetType
+
+	noSmithyDocumentSerde
+}
+
+func (v *SessionFinding) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SessionFinding)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SessionFinding) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Category != nil {
+		s.WriteString(schemas.SessionFinding_category, *v.Category)
+	}
+	if v.Confidence != nil {
+		s.WriteFloat64(schemas.SessionFinding_confidence, *v.Confidence)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.SessionFinding_description, *v.Description)
+	}
+	if v.TargetId != nil {
+		s.WriteString(schemas.SessionFinding_targetId, *v.TargetId)
+	}
+	if v.TargetType != "" {
+		s.WriteString(schemas.SessionFinding_targetType, string(v.TargetType))
+	}
+}
+func (v *SessionFinding) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SessionFinding, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SessionFinding_category:
+			v.Category = new(string)
+			return d.ReadString(schemas.SessionFinding_category, v.Category)
+		case schemas.SessionFinding_confidence:
+			v.Confidence = new(float64)
+			return d.ReadFloat64(schemas.SessionFinding_confidence, v.Confidence)
+		case schemas.SessionFinding_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.SessionFinding_description, v.Description)
+		case schemas.SessionFinding_targetId:
+			v.TargetId = new(string)
+			return d.ReadString(schemas.SessionFinding_targetId, v.TargetId)
+		case schemas.SessionFinding_targetType:
+			var ev string
+			if err := d.ReadString(schemas.SessionFinding_targetType, &ev); err != nil {
+				return err
+			}
+			v.TargetType = FindingTargetType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The spending limits configuration for a payment session.
 type SessionLimits struct {
 
-	// The maximum amount that can be spent in this session.
+	// The maximum amount that can be spent in the session.
 	//
 	// This member is required.
 	MaxSpendAmount *Amount
 
 	noSmithyDocumentSerde
+}
+
+func (v *SessionLimits) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SessionLimits)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SessionLimits) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxSpendAmount != nil {
+		s.WriteStruct(schemas.SessionLimits_maxSpendAmount)
+		v.MaxSpendAmount.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SessionLimits) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SessionLimits, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SessionLimits_maxSpendAmount:
+			v.MaxSpendAmount = &Amount{}
+			return v.MaxSpendAmount.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Metadata for a specific session in a batch evaluation, including ground truth
@@ -4400,6 +15502,44 @@ type SessionMetadataShape struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SessionMetadataShape) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SessionMetadataShape)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SessionMetadataShape) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GroundTruth != nil {
+		serializeGroundTruthSource(s, schemas.SessionMetadataShape_groundTruth, v.GroundTruth)
+	}
+	if v.Metadata != nil {
+		serializeStringMap(s, schemas.SessionMetadataShape_metadata, v.Metadata)
+	}
+	if v.SessionId != nil {
+		s.WriteString(schemas.SessionMetadataShape_sessionId, *v.SessionId)
+	}
+	if v.TestScenarioId != nil {
+		s.WriteString(schemas.SessionMetadataShape_testScenarioId, *v.TestScenarioId)
+	}
+}
+func (v *SessionMetadataShape) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SessionMetadataShape, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SessionMetadataShape_groundTruth:
+			return deserializeGroundTruthSource(d, schemas.SessionMetadataShape_groundTruth, &v.GroundTruth)
+		case schemas.SessionMetadataShape_metadata:
+			return deserializeStringMap(d, schemas.SessionMetadataShape_metadata, &v.Metadata)
+		case schemas.SessionMetadataShape_sessionId:
+			v.SessionId = new(string)
+			return d.ReadString(schemas.SessionMetadataShape_sessionId, v.SessionId)
+		case schemas.SessionMetadataShape_testScenarioId:
+			v.TestScenarioId = new(string)
+			return d.ReadString(schemas.SessionMetadataShape_testScenarioId, v.TestScenarioId)
+		}
+		return nil
+	})
+}
+
 // Contains summary information about a session in an AgentCore Memory resource.
 type SessionSummary struct {
 
@@ -4421,6 +15561,84 @@ type SessionSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SessionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SessionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SessionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActorId != nil {
+		s.WriteString(schemas.SessionSummary_actorId, *v.ActorId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.SessionSummary_createdAt, *v.CreatedAt)
+	}
+	if v.SessionId != nil {
+		s.WriteString(schemas.SessionSummary_sessionId, *v.SessionId)
+	}
+}
+func (v *SessionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SessionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SessionSummary_actorId:
+			v.ActorId = new(string)
+			return d.ReadString(schemas.SessionSummary_actorId, v.ActorId)
+		case schemas.SessionSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.SessionSummary_createdAt, v.CreatedAt)
+		case schemas.SessionSummary_sessionId:
+			v.SessionId = new(string)
+			return d.ReadString(schemas.SessionSummary_sessionId, v.SessionId)
+		}
+		return nil
+	})
+}
+
+// A pairing of a session with the specific trace IDs to evaluate within that
+// session. Use this to evaluate individual traces rather than an entire session.
+type SessionTraceIds struct {
+
+	// The unique identifier of the session that contains the traces to evaluate.
+	//
+	// This member is required.
+	SessionId *string
+
+	// The list of trace IDs within the session to evaluate.
+	//
+	// This member is required.
+	TraceIds []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SessionTraceIds) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SessionTraceIds)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SessionTraceIds) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SessionId != nil {
+		s.WriteString(schemas.SessionTraceIds_sessionId, *v.SessionId)
+	}
+	if v.TraceIds != nil {
+		serializeTraceIdList(s, schemas.SessionTraceIds_traceIds, v.TraceIds)
+	}
+}
+func (v *SessionTraceIds) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SessionTraceIds, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SessionTraceIds_sessionId:
+			v.SessionId = new(string)
+			return d.ReadString(schemas.SessionTraceIds_sessionId, v.SessionId)
+		case schemas.SessionTraceIds_traceIds:
+			return deserializeTraceIdList(d, schemas.SessionTraceIds_traceIds, &v.TraceIds)
+		}
+		return nil
+	})
+}
+
 // The structured skill definition with a schema version and inline content.
 type SkillDefinition struct {
 
@@ -4434,6 +15652,34 @@ type SkillDefinition struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SkillDefinition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SkillDefinition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SkillDefinition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InlineContent != nil {
+		s.WriteString(schemas.SkillDefinition_inlineContent, *v.InlineContent)
+	}
+	if v.SchemaVersion != nil {
+		s.WriteString(schemas.SkillDefinition_schemaVersion, *v.SchemaVersion)
+	}
+}
+func (v *SkillDefinition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SkillDefinition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SkillDefinition_inlineContent:
+			v.InlineContent = new(string)
+			return d.ReadString(schemas.SkillDefinition_inlineContent, v.InlineContent)
+		case schemas.SkillDefinition_schemaVersion:
+			v.SchemaVersion = new(string)
+			return d.ReadString(schemas.SkillDefinition_schemaVersion, v.SchemaVersion)
+		}
+		return nil
+	})
+}
+
 // The skill markdown definition for agent skills descriptors.
 type SkillMdDefinition struct {
 
@@ -4441,6 +15687,28 @@ type SkillMdDefinition struct {
 	InlineContent *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *SkillMdDefinition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SkillMdDefinition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SkillMdDefinition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InlineContent != nil {
+		s.WriteString(schemas.SkillMdDefinition_inlineContent, *v.InlineContent)
+	}
+}
+func (v *SkillMdDefinition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SkillMdDefinition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SkillMdDefinition_inlineContent:
+			v.InlineContent = new(string)
+			return d.ReadString(schemas.SkillMdDefinition_inlineContent, v.InlineContent)
+		}
+		return nil
+	})
 }
 
 //	The contextual information that uniquely identifies a span within the
@@ -4469,6 +15737,40 @@ type SpanContext struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SpanContext) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SpanContext)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SpanContext) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SessionId != nil {
+		s.WriteString(schemas.SpanContext_sessionId, *v.SessionId)
+	}
+	if v.SpanId != nil {
+		s.WriteString(schemas.SpanContext_spanId, *v.SpanId)
+	}
+	if v.TraceId != nil {
+		s.WriteString(schemas.SpanContext_traceId, *v.TraceId)
+	}
+}
+func (v *SpanContext) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SpanContext, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SpanContext_sessionId:
+			v.SessionId = new(string)
+			return d.ReadString(schemas.SpanContext_sessionId, v.SessionId)
+		case schemas.SpanContext_spanId:
+			v.SpanId = new(string)
+			return d.ReadString(schemas.SpanContext_spanId, v.SpanId)
+		case schemas.SpanContext_traceId:
+			v.TraceId = new(string)
+			return d.ReadString(schemas.SpanContext_traceId, v.TraceId)
+		}
+		return nil
+	})
+}
+
 // Contains information about an update to a stream.
 //
 // The following types satisfy this interface:
@@ -4486,11 +15788,19 @@ type StreamUpdateMemberAutomationStreamUpdate struct {
 }
 
 func (*StreamUpdateMemberAutomationStreamUpdate) isStreamUpdate() {}
+func (v *StreamUpdateMemberAutomationStreamUpdate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StreamUpdate_automationStreamUpdate)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *StreamUpdateMemberAutomationStreamUpdate) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
-// StripePrivy token request parameters
+// Stripe Privy token request parameters.
 type StripePrivyTokenRequestInput struct {
 
-	// Request body JSON for the Privy API call
+	// Request body JSON for the Privy API call.
 	//
 	// This member is required.
 	RequestBody *string
@@ -4500,38 +15810,202 @@ type StripePrivyTokenRequestInput struct {
 	// This member is required.
 	RequestPath *string
 
-	// Set to true to generate privy-authorization-signature
+	// Set to true to generate privy-authorization-signature.
 	IncludeAuthorizationSignature bool
 
-	// Optional - defaults to "api.privy.io"
+	// The host for the Privy API request. Defaults to "api.privy.io".
 	RequestHost *string
 
 	noSmithyDocumentSerde
 }
 
-// StripePrivy token response containing appId, basicAuthToken, and optionally
-// authorizationSignature
+func (v *StripePrivyTokenRequestInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StripePrivyTokenRequestInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StripePrivyTokenRequestInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IncludeAuthorizationSignature != false {
+		s.WriteBool(schemas.StripePrivyTokenRequestInput_includeAuthorizationSignature, v.IncludeAuthorizationSignature)
+	}
+	if v.RequestBody != nil {
+		s.WriteString(schemas.StripePrivyTokenRequestInput_requestBody, *v.RequestBody)
+	}
+	if v.RequestHost != nil {
+		s.WriteString(schemas.StripePrivyTokenRequestInput_requestHost, *v.RequestHost)
+	}
+	if v.RequestPath != nil {
+		s.WriteString(schemas.StripePrivyTokenRequestInput_requestPath, *v.RequestPath)
+	}
+}
+func (v *StripePrivyTokenRequestInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StripePrivyTokenRequestInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StripePrivyTokenRequestInput_includeAuthorizationSignature:
+			return d.ReadBool(schemas.StripePrivyTokenRequestInput_includeAuthorizationSignature, &v.IncludeAuthorizationSignature)
+		case schemas.StripePrivyTokenRequestInput_requestBody:
+			v.RequestBody = new(string)
+			return d.ReadString(schemas.StripePrivyTokenRequestInput_requestBody, v.RequestBody)
+		case schemas.StripePrivyTokenRequestInput_requestHost:
+			v.RequestHost = new(string)
+			return d.ReadString(schemas.StripePrivyTokenRequestInput_requestHost, v.RequestHost)
+		case schemas.StripePrivyTokenRequestInput_requestPath:
+			v.RequestPath = new(string)
+			return d.ReadString(schemas.StripePrivyTokenRequestInput_requestPath, v.RequestPath)
+		}
+		return nil
+	})
+}
+
+// Stripe Privy token response containing appId, basicAuthToken, and optionally
+// authorizationSignature.
 type StripePrivyTokenResponseOutput struct {
 
-	// The Privy app ID for the privy-app-id header
+	// The Privy app ID for the privy-app-id header.
 	//
 	// This member is required.
 	AppId *string
 
-	// Base64-encoded Basic Auth token (appId:appSecret) for the Authorization header
+	// Base64-encoded Basic Auth token (appId:appSecret) for the Authorization header.
 	//
 	// This member is required.
 	BasicAuthToken *string
 
 	// Base64-encoded ECDSA P-256 authorization signature (only present when
-	// includeAuthorizationSignature is true)
+	// includeAuthorizationSignature is true).
 	AuthorizationSignature *string
 
-	// Unix timestamp in milliseconds when the authorization signature expires. Set as
-	// privy-request-expiry header.
+	// Unix timestamp in milliseconds when the authorization signature expires.
 	RequestExpiry *int64
 
 	noSmithyDocumentSerde
+}
+
+func (v *StripePrivyTokenResponseOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StripePrivyTokenResponseOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StripePrivyTokenResponseOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AppId != nil {
+		s.WriteString(schemas.StripePrivyTokenResponseOutput_appId, *v.AppId)
+	}
+	if v.AuthorizationSignature != nil {
+		s.WriteString(schemas.StripePrivyTokenResponseOutput_authorizationSignature, *v.AuthorizationSignature)
+	}
+	if v.BasicAuthToken != nil {
+		s.WriteString(schemas.StripePrivyTokenResponseOutput_basicAuthToken, *v.BasicAuthToken)
+	}
+	if v.RequestExpiry != nil {
+		s.WriteInt64(schemas.StripePrivyTokenResponseOutput_requestExpiry, *v.RequestExpiry)
+	}
+}
+func (v *StripePrivyTokenResponseOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StripePrivyTokenResponseOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StripePrivyTokenResponseOutput_appId:
+			v.AppId = new(string)
+			return d.ReadString(schemas.StripePrivyTokenResponseOutput_appId, v.AppId)
+		case schemas.StripePrivyTokenResponseOutput_authorizationSignature:
+			v.AuthorizationSignature = new(string)
+			return d.ReadString(schemas.StripePrivyTokenResponseOutput_authorizationSignature, v.AuthorizationSignature)
+		case schemas.StripePrivyTokenResponseOutput_basicAuthToken:
+			v.BasicAuthToken = new(string)
+			return d.ReadString(schemas.StripePrivyTokenResponseOutput_basicAuthToken, v.BasicAuthToken)
+		case schemas.StripePrivyTokenResponseOutput_requestExpiry:
+			v.RequestExpiry = new(int64)
+			return d.ReadInt64(schemas.StripePrivyTokenResponseOutput_requestExpiry, v.RequestExpiry)
+		}
+		return nil
+	})
+}
+
+// Stripe token request. Intentionally empty: the vend takes no parameters.
+//
+// The member exists because paymentTokenRequest is @required and a union needs
+// exactly one member set, so a Stripe caller has to select this one. Nothing about
+// the request varies the result.
+//
+// No requestPath: unlike Coinbase and Privy, Stripe is a bearer partner, so the
+// declared path cannot constrain anything. A signature is valid only over the call
+// it was computed for; a restricted key is not, and the caller can send it to any
+// path Stripe accepts. What limits a restricted key is the scope the merchant set
+// on it in the Stripe Dashboard.
+//
+// No requestHost: there is a single Stripe host, api.stripe.com, in live and test
+// mode alike, and the mode comes from the key rather than from the caller.
+type StripeTokenRequestInput struct {
+	noSmithyDocumentSerde
+}
+
+func (v *StripeTokenRequestInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StripeTokenRequestInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StripeTokenRequestInput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *StripeTokenRequestInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StripeTokenRequestInput, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// Stripe token response carrying the bearer credential for the Authorization
+// header.
+//
+// One member, because that is all a bearer partner needs. A MANUAL restricted key
+// does not expire and only the merchant can revoke it, so there is no expiry to
+// report. Task 06's QUICK_CREATE tokens do expire; adding an optional expiry
+// member then is additive and breaks no client.
+type StripeTokenResponseOutput struct {
+
+	// Bearer credential for the Authorization header. A merchant-created restricted
+	// key (rk_live_* or rk_test_*) for a MANUAL connector. The caller applies it as
+	// Authorization: Bearer <bearerToken> .
+	//
+	// This member is required.
+	BearerToken *string
+
+	// Stripe publishable key (pk_live_* or pk_test_*). Present only when one is
+	// stored on the provider. Public by design, so the caller returns it to the
+	// browser for the Payment Element.
+	PublishableKey *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *StripeTokenResponseOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StripeTokenResponseOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StripeTokenResponseOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BearerToken != nil {
+		s.WriteString(schemas.StripeTokenResponseOutput_bearerToken, *v.BearerToken)
+	}
+	if v.PublishableKey != nil {
+		s.WriteString(schemas.StripeTokenResponseOutput_publishableKey, *v.PublishableKey)
+	}
+}
+func (v *StripeTokenResponseOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StripeTokenResponseOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StripeTokenResponseOutput_bearerToken:
+			v.BearerToken = new(string)
+			return d.ReadString(schemas.StripeTokenResponseOutput_bearerToken, v.BearerToken)
+		case schemas.StripeTokenResponseOutput_publishableKey:
+			v.PublishableKey = new(string)
+			return d.ReadString(schemas.StripeTokenResponseOutput_publishableKey, v.PublishableKey)
+		}
+		return nil
+	})
 }
 
 // The system prompt input, either as inline text or from a configuration bundle.
@@ -4552,6 +16026,14 @@ type SystemPromptConfigMemberConfigurationBundle struct {
 }
 
 func (*SystemPromptConfigMemberConfigurationBundle) isSystemPromptConfig() {}
+func (v *SystemPromptConfigMemberConfigurationBundle) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SystemPromptConfig_configurationBundle)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *SystemPromptConfigMemberConfigurationBundle) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The system prompt text provided inline.
 type SystemPromptConfigMemberText struct {
@@ -4561,6 +16043,12 @@ type SystemPromptConfigMemberText struct {
 }
 
 func (*SystemPromptConfigMemberText) isSystemPromptConfig() {}
+func (v *SystemPromptConfigMemberText) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.SystemPromptConfig_text, v.Value)
+}
+func (v *SystemPromptConfigMemberText) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.SystemPromptConfig_text, &v.Value)
+}
 
 // A system prompt sourced from a configuration bundle version.
 type SystemPromptConfigurationBundle struct {
@@ -4583,6 +16071,40 @@ type SystemPromptConfigurationBundle struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SystemPromptConfigurationBundle) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SystemPromptConfigurationBundle)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SystemPromptConfigurationBundle) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BundleArn != nil {
+		s.WriteString(schemas.SystemPromptConfigurationBundle_bundleArn, *v.BundleArn)
+	}
+	if v.SystemPromptJsonPath != nil {
+		s.WriteString(schemas.SystemPromptConfigurationBundle_systemPromptJsonPath, *v.SystemPromptJsonPath)
+	}
+	if v.VersionId != nil {
+		s.WriteString(schemas.SystemPromptConfigurationBundle_versionId, *v.VersionId)
+	}
+}
+func (v *SystemPromptConfigurationBundle) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SystemPromptConfigurationBundle, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SystemPromptConfigurationBundle_bundleArn:
+			v.BundleArn = new(string)
+			return d.ReadString(schemas.SystemPromptConfigurationBundle_bundleArn, v.BundleArn)
+		case schemas.SystemPromptConfigurationBundle_systemPromptJsonPath:
+			v.SystemPromptJsonPath = new(string)
+			return d.ReadString(schemas.SystemPromptConfigurationBundle_systemPromptJsonPath, v.SystemPromptJsonPath)
+		case schemas.SystemPromptConfigurationBundle_versionId:
+			v.VersionId = new(string)
+			return d.ReadString(schemas.SystemPromptConfigurationBundle_versionId, v.VersionId)
+		}
+		return nil
+	})
+}
+
 // Configuration for generating system prompt optimization recommendations.
 type SystemPromptRecommendationConfig struct {
 
@@ -4591,18 +16113,50 @@ type SystemPromptRecommendationConfig struct {
 	// This member is required.
 	AgentTraces AgentTracesConfig
 
-	// The evaluation configuration specifying which evaluator to use for assessing
-	// recommendation quality.
-	//
-	// This member is required.
-	EvaluationConfig *RecommendationEvaluationConfig
-
 	// The current system prompt to optimize.
 	//
 	// This member is required.
 	SystemPrompt SystemPromptConfig
 
+	// The evaluation configuration specifying which evaluator to use for assessing
+	// recommendation quality.
+	EvaluationConfig *RecommendationEvaluationConfig
+
 	noSmithyDocumentSerde
+}
+
+func (v *SystemPromptRecommendationConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SystemPromptRecommendationConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SystemPromptRecommendationConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentTraces != nil {
+		serializeAgentTracesConfig(s, schemas.SystemPromptRecommendationConfig_agentTraces, v.AgentTraces)
+	}
+	if v.EvaluationConfig != nil {
+		s.WriteStruct(schemas.SystemPromptRecommendationConfig_evaluationConfig)
+		v.EvaluationConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SystemPrompt != nil {
+		serializeSystemPromptConfig(s, schemas.SystemPromptRecommendationConfig_systemPrompt, v.SystemPrompt)
+	}
+}
+func (v *SystemPromptRecommendationConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SystemPromptRecommendationConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SystemPromptRecommendationConfig_agentTraces:
+			return deserializeAgentTracesConfig(d, schemas.SystemPromptRecommendationConfig_agentTraces, &v.AgentTraces)
+		case schemas.SystemPromptRecommendationConfig_evaluationConfig:
+			v.EvaluationConfig = &RecommendationEvaluationConfig{}
+			return v.EvaluationConfig.Deserialize(d)
+		case schemas.SystemPromptRecommendationConfig_systemPrompt:
+			return deserializeSystemPromptConfig(d, schemas.SystemPromptRecommendationConfig_systemPrompt, &v.SystemPrompt)
+		}
+		return nil
+	})
 }
 
 // The result of a system prompt recommendation, containing the optimized prompt.
@@ -4618,10 +16172,62 @@ type SystemPromptRecommendationResult struct {
 	// The error message if the recommendation failed.
 	ErrorMessage *string
 
+	// An explanation of why the recommendation was generated and what patterns were
+	// identified in the agent traces.
+	Explanation *string
+
 	// The optimized system prompt text generated by the recommendation.
 	RecommendedSystemPrompt *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *SystemPromptRecommendationResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SystemPromptRecommendationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SystemPromptRecommendationResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConfigurationBundle != nil {
+		s.WriteStruct(schemas.SystemPromptRecommendationResult_configurationBundle)
+		v.ConfigurationBundle.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ErrorCode != nil {
+		s.WriteString(schemas.SystemPromptRecommendationResult_errorCode, *v.ErrorCode)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.SystemPromptRecommendationResult_errorMessage, *v.ErrorMessage)
+	}
+	if v.Explanation != nil {
+		s.WriteString(schemas.SystemPromptRecommendationResult_explanation, *v.Explanation)
+	}
+	if v.RecommendedSystemPrompt != nil {
+		s.WriteString(schemas.SystemPromptRecommendationResult_recommendedSystemPrompt, *v.RecommendedSystemPrompt)
+	}
+}
+func (v *SystemPromptRecommendationResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SystemPromptRecommendationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SystemPromptRecommendationResult_configurationBundle:
+			v.ConfigurationBundle = &RecommendationResultConfigurationBundle{}
+			return v.ConfigurationBundle.Deserialize(d)
+		case schemas.SystemPromptRecommendationResult_errorCode:
+			v.ErrorCode = new(string)
+			return d.ReadString(schemas.SystemPromptRecommendationResult_errorCode, v.ErrorCode)
+		case schemas.SystemPromptRecommendationResult_errorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.SystemPromptRecommendationResult_errorMessage, v.ErrorMessage)
+		case schemas.SystemPromptRecommendationResult_explanation:
+			v.Explanation = new(string)
+			return d.ReadString(schemas.SystemPromptRecommendationResult_explanation, v.Explanation)
+		case schemas.SystemPromptRecommendationResult_recommendedSystemPrompt:
+			v.RecommendedSystemPrompt = new(string)
+			return d.ReadString(schemas.SystemPromptRecommendationResult_recommendedSystemPrompt, v.RecommendedSystemPrompt)
+		}
+		return nil
+	})
 }
 
 // A reference to a gateway target.
@@ -4635,7 +16241,29 @@ type TargetRef struct {
 	noSmithyDocumentSerde
 }
 
-// A single token balance entry
+func (v *TargetRef) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TargetRef)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TargetRef) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.TargetRef_name, *v.Name)
+	}
+}
+func (v *TargetRef) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TargetRef, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TargetRef_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.TargetRef_name, v.Name)
+		}
+		return nil
+	})
+}
+
+// A single token balance entry.
 type TokenBalance struct {
 
 	// Raw balance in the smallest denomination (e.g., USDC base units where 1 USDC =
@@ -4667,6 +16295,64 @@ type TokenBalance struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TokenBalance) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TokenBalance)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TokenBalance) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Amount != nil {
+		s.WriteString(schemas.TokenBalance_amount, *v.Amount)
+	}
+	if v.Chain != "" {
+		s.WriteString(schemas.TokenBalance_chain, string(v.Chain))
+	}
+	if v.Decimals != nil {
+		s.WriteInt32(schemas.TokenBalance_decimals, *v.Decimals)
+	}
+	if v.Network != "" {
+		s.WriteString(schemas.TokenBalance_network, string(v.Network))
+	}
+	if v.Token != "" {
+		s.WriteString(schemas.TokenBalance_token, string(v.Token))
+	}
+}
+func (v *TokenBalance) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TokenBalance, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TokenBalance_amount:
+			v.Amount = new(string)
+			return d.ReadString(schemas.TokenBalance_amount, v.Amount)
+		case schemas.TokenBalance_chain:
+			var ev string
+			if err := d.ReadString(schemas.TokenBalance_chain, &ev); err != nil {
+				return err
+			}
+			v.Chain = BlockchainChainId(ev)
+			return nil
+		case schemas.TokenBalance_decimals:
+			v.Decimals = new(int32)
+			return d.ReadInt32(schemas.TokenBalance_decimals, v.Decimals)
+		case schemas.TokenBalance_network:
+			var ev string
+			if err := d.ReadString(schemas.TokenBalance_network, &ev); err != nil {
+				return err
+			}
+			v.Network = CryptoWalletNetwork(ev)
+			return nil
+		case schemas.TokenBalance_token:
+			var ev string
+			if err := d.ReadString(schemas.TokenBalance_token, &ev); err != nil {
+				return err
+			}
+			v.Token = InstrumentBalanceToken(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 //	The token consumption statistics for language model operations during
 //
 // evaluation. Provides detailed breakdown of input, output, and total tokens used
@@ -4689,6 +16375,40 @@ type TokenUsage struct {
 	TotalTokens *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *TokenUsage) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TokenUsage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TokenUsage) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InputTokens != nil {
+		s.WriteInt32(schemas.TokenUsage_inputTokens, *v.InputTokens)
+	}
+	if v.OutputTokens != nil {
+		s.WriteInt32(schemas.TokenUsage_outputTokens, *v.OutputTokens)
+	}
+	if v.TotalTokens != nil {
+		s.WriteInt32(schemas.TokenUsage_totalTokens, *v.TotalTokens)
+	}
+}
+func (v *TokenUsage) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TokenUsage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TokenUsage_inputTokens:
+			v.InputTokens = new(int32)
+			return d.ReadInt32(schemas.TokenUsage_inputTokens, v.InputTokens)
+		case schemas.TokenUsage_outputTokens:
+			v.OutputTokens = new(int32)
+			return d.ReadInt32(schemas.TokenUsage_outputTokens, v.OutputTokens)
+		case schemas.TokenUsage_totalTokens:
+			v.TotalTokens = new(int32)
+			return d.ReadInt32(schemas.TokenUsage_totalTokens, v.TotalTokens)
+		}
+		return nil
+	})
 }
 
 // The collection of arguments that specify the operation to perform and its
@@ -4734,6 +16454,88 @@ type ToolArguments struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ToolArguments) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ToolArguments)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ToolArguments) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClearContext != nil {
+		s.WriteBool(schemas.ToolArguments_clearContext, *v.ClearContext)
+	}
+	if v.Code != nil {
+		s.WriteString(schemas.ToolArguments_code, *v.Code)
+	}
+	if v.Command != nil {
+		s.WriteString(schemas.ToolArguments_command, *v.Command)
+	}
+	if v.Content != nil {
+		serializeInputContentBlockList(s, schemas.ToolArguments_content, v.Content)
+	}
+	if v.DirectoryPath != nil {
+		s.WriteString(schemas.ToolArguments_directoryPath, *v.DirectoryPath)
+	}
+	if v.Language != "" {
+		s.WriteString(schemas.ToolArguments_language, string(v.Language))
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.ToolArguments_path, *v.Path)
+	}
+	if v.Paths != nil {
+		serializeStringList(s, schemas.ToolArguments_paths, v.Paths)
+	}
+	if v.Runtime != "" {
+		s.WriteString(schemas.ToolArguments_runtime, string(v.Runtime))
+	}
+	if v.TaskId != nil {
+		s.WriteString(schemas.ToolArguments_taskId, *v.TaskId)
+	}
+}
+func (v *ToolArguments) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ToolArguments, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ToolArguments_clearContext:
+			v.ClearContext = new(bool)
+			return d.ReadBool(schemas.ToolArguments_clearContext, v.ClearContext)
+		case schemas.ToolArguments_code:
+			v.Code = new(string)
+			return d.ReadString(schemas.ToolArguments_code, v.Code)
+		case schemas.ToolArguments_command:
+			v.Command = new(string)
+			return d.ReadString(schemas.ToolArguments_command, v.Command)
+		case schemas.ToolArguments_content:
+			return deserializeInputContentBlockList(d, schemas.ToolArguments_content, &v.Content)
+		case schemas.ToolArguments_directoryPath:
+			v.DirectoryPath = new(string)
+			return d.ReadString(schemas.ToolArguments_directoryPath, v.DirectoryPath)
+		case schemas.ToolArguments_language:
+			var ev string
+			if err := d.ReadString(schemas.ToolArguments_language, &ev); err != nil {
+				return err
+			}
+			v.Language = ProgrammingLanguage(ev)
+			return nil
+		case schemas.ToolArguments_path:
+			v.Path = new(string)
+			return d.ReadString(schemas.ToolArguments_path, v.Path)
+		case schemas.ToolArguments_paths:
+			return deserializeStringList(d, schemas.ToolArguments_paths, &v.Paths)
+		case schemas.ToolArguments_runtime:
+			var ev string
+			if err := d.ReadString(schemas.ToolArguments_runtime, &ev); err != nil {
+				return err
+			}
+			v.Runtime = LanguageRuntime(ev)
+			return nil
+		case schemas.ToolArguments_taskId:
+			v.TaskId = new(string)
+			return d.ReadString(schemas.ToolArguments_taskId, v.TaskId)
+		}
+		return nil
+	})
+}
+
 // The tool description content.
 //
 // The following types satisfy this interface:
@@ -4751,6 +16553,12 @@ type ToolDescriptionConfigMemberText struct {
 }
 
 func (*ToolDescriptionConfigMemberText) isToolDescriptionConfig() {}
+func (v *ToolDescriptionConfigMemberText) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.ToolDescriptionConfig_text, v.Value)
+}
+func (v *ToolDescriptionConfigMemberText) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.ToolDescriptionConfig_text, &v.Value)
+}
 
 // Tool descriptions sourced from a configuration bundle version.
 type ToolDescriptionConfigurationBundle struct {
@@ -4774,6 +16582,39 @@ type ToolDescriptionConfigurationBundle struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ToolDescriptionConfigurationBundle) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ToolDescriptionConfigurationBundle)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ToolDescriptionConfigurationBundle) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BundleArn != nil {
+		s.WriteString(schemas.ToolDescriptionConfigurationBundle_bundleArn, *v.BundleArn)
+	}
+	if v.Tools != nil {
+		serializeConfigurationBundleToolEntryList(s, schemas.ToolDescriptionConfigurationBundle_tools, v.Tools)
+	}
+	if v.VersionId != nil {
+		s.WriteString(schemas.ToolDescriptionConfigurationBundle_versionId, *v.VersionId)
+	}
+}
+func (v *ToolDescriptionConfigurationBundle) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ToolDescriptionConfigurationBundle, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ToolDescriptionConfigurationBundle_bundleArn:
+			v.BundleArn = new(string)
+			return d.ReadString(schemas.ToolDescriptionConfigurationBundle_bundleArn, v.BundleArn)
+		case schemas.ToolDescriptionConfigurationBundle_tools:
+			return deserializeConfigurationBundleToolEntryList(d, schemas.ToolDescriptionConfigurationBundle_tools, &v.Tools)
+		case schemas.ToolDescriptionConfigurationBundle_versionId:
+			v.VersionId = new(string)
+			return d.ReadString(schemas.ToolDescriptionConfigurationBundle_versionId, v.VersionId)
+		}
+		return nil
+	})
+}
+
 // A tool description input containing the tool name and its current description.
 type ToolDescriptionInput struct {
 
@@ -4790,6 +16631,33 @@ type ToolDescriptionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ToolDescriptionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ToolDescriptionInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ToolDescriptionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ToolDescription != nil {
+		serializeToolDescriptionConfig(s, schemas.ToolDescriptionInput_toolDescription, v.ToolDescription)
+	}
+	if v.ToolName != nil {
+		s.WriteString(schemas.ToolDescriptionInput_toolName, *v.ToolName)
+	}
+}
+func (v *ToolDescriptionInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ToolDescriptionInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ToolDescriptionInput_toolDescription:
+			return deserializeToolDescriptionConfig(d, schemas.ToolDescriptionInput_toolDescription, &v.ToolDescription)
+		case schemas.ToolDescriptionInput_toolName:
+			v.ToolName = new(string)
+			return d.ReadString(schemas.ToolDescriptionInput_toolName, v.ToolName)
+		}
+		return nil
+	})
+}
+
 // The output for a single tool description recommendation.
 type ToolDescriptionOutput struct {
 
@@ -4798,10 +16666,48 @@ type ToolDescriptionOutput struct {
 	// This member is required.
 	ToolName *string
 
+	// An explanation of why the recommendation was generated for this tool and what
+	// patterns were identified in the agent traces.
+	Explanation *string
+
 	// The optimized tool description text generated by the recommendation.
 	RecommendedToolDescription *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ToolDescriptionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ToolDescriptionOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ToolDescriptionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Explanation != nil {
+		s.WriteString(schemas.ToolDescriptionOutput_explanation, *v.Explanation)
+	}
+	if v.RecommendedToolDescription != nil {
+		s.WriteString(schemas.ToolDescriptionOutput_recommendedToolDescription, *v.RecommendedToolDescription)
+	}
+	if v.ToolName != nil {
+		s.WriteString(schemas.ToolDescriptionOutput_toolName, *v.ToolName)
+	}
+}
+func (v *ToolDescriptionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ToolDescriptionOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ToolDescriptionOutput_explanation:
+			v.Explanation = new(string)
+			return d.ReadString(schemas.ToolDescriptionOutput_explanation, v.Explanation)
+		case schemas.ToolDescriptionOutput_recommendedToolDescription:
+			v.RecommendedToolDescription = new(string)
+			return d.ReadString(schemas.ToolDescriptionOutput_recommendedToolDescription, v.RecommendedToolDescription)
+		case schemas.ToolDescriptionOutput_toolName:
+			v.ToolName = new(string)
+			return d.ReadString(schemas.ToolDescriptionOutput_toolName, v.ToolName)
+		}
+		return nil
+	})
 }
 
 // Configuration for generating tool description optimization recommendations.
@@ -4818,6 +16724,32 @@ type ToolDescriptionRecommendationConfig struct {
 	ToolDescription ToolDescriptionSource
 
 	noSmithyDocumentSerde
+}
+
+func (v *ToolDescriptionRecommendationConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ToolDescriptionRecommendationConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ToolDescriptionRecommendationConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentTraces != nil {
+		serializeAgentTracesConfig(s, schemas.ToolDescriptionRecommendationConfig_agentTraces, v.AgentTraces)
+	}
+	if v.ToolDescription != nil {
+		serializeToolDescriptionSource(s, schemas.ToolDescriptionRecommendationConfig_toolDescription, v.ToolDescription)
+	}
+}
+func (v *ToolDescriptionRecommendationConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ToolDescriptionRecommendationConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ToolDescriptionRecommendationConfig_agentTraces:
+			return deserializeAgentTracesConfig(d, schemas.ToolDescriptionRecommendationConfig_agentTraces, &v.AgentTraces)
+		case schemas.ToolDescriptionRecommendationConfig_toolDescription:
+			return deserializeToolDescriptionSource(d, schemas.ToolDescriptionRecommendationConfig_toolDescription, &v.ToolDescription)
+		}
+		return nil
+	})
 }
 
 // The result of a tool description recommendation, containing optimized
@@ -4840,6 +16772,47 @@ type ToolDescriptionRecommendationResult struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ToolDescriptionRecommendationResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ToolDescriptionRecommendationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ToolDescriptionRecommendationResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConfigurationBundle != nil {
+		s.WriteStruct(schemas.ToolDescriptionRecommendationResult_configurationBundle)
+		v.ConfigurationBundle.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ErrorCode != nil {
+		s.WriteString(schemas.ToolDescriptionRecommendationResult_errorCode, *v.ErrorCode)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.ToolDescriptionRecommendationResult_errorMessage, *v.ErrorMessage)
+	}
+	if v.Tools != nil {
+		serializeToolDescriptionResultList(s, schemas.ToolDescriptionRecommendationResult_tools, v.Tools)
+	}
+}
+func (v *ToolDescriptionRecommendationResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ToolDescriptionRecommendationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ToolDescriptionRecommendationResult_configurationBundle:
+			v.ConfigurationBundle = &RecommendationResultConfigurationBundle{}
+			return v.ConfigurationBundle.Deserialize(d)
+		case schemas.ToolDescriptionRecommendationResult_errorCode:
+			v.ErrorCode = new(string)
+			return d.ReadString(schemas.ToolDescriptionRecommendationResult_errorCode, v.ErrorCode)
+		case schemas.ToolDescriptionRecommendationResult_errorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.ToolDescriptionRecommendationResult_errorMessage, v.ErrorMessage)
+		case schemas.ToolDescriptionRecommendationResult_tools:
+			return deserializeToolDescriptionResultList(d, schemas.ToolDescriptionRecommendationResult_tools, &v.Tools)
+		}
+		return nil
+	})
+}
+
 // The source of tool descriptions, either inline text or from a configuration
 // bundle.
 //
@@ -4859,6 +16832,14 @@ type ToolDescriptionSourceMemberConfigurationBundle struct {
 }
 
 func (*ToolDescriptionSourceMemberConfigurationBundle) isToolDescriptionSource() {}
+func (v *ToolDescriptionSourceMemberConfigurationBundle) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ToolDescriptionSource_configurationBundle)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ToolDescriptionSourceMemberConfigurationBundle) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Tool descriptions provided as inline text.
 type ToolDescriptionSourceMemberToolDescriptionText struct {
@@ -4868,6 +16849,14 @@ type ToolDescriptionSourceMemberToolDescriptionText struct {
 }
 
 func (*ToolDescriptionSourceMemberToolDescriptionText) isToolDescriptionSource() {}
+func (v *ToolDescriptionSourceMemberToolDescriptionText) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ToolDescriptionSource_toolDescriptionText)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ToolDescriptionSourceMemberToolDescriptionText) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Inline tool description input containing a list of tools.
 type ToolDescriptionTextInput struct {
@@ -4878,6 +16867,27 @@ type ToolDescriptionTextInput struct {
 	Tools []ToolDescriptionInput
 
 	noSmithyDocumentSerde
+}
+
+func (v *ToolDescriptionTextInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ToolDescriptionTextInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ToolDescriptionTextInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Tools != nil {
+		serializeToolDescriptionList(s, schemas.ToolDescriptionTextInput_tools, v.Tools)
+	}
+}
+func (v *ToolDescriptionTextInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ToolDescriptionTextInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ToolDescriptionTextInput_tools:
+			return deserializeToolDescriptionList(d, schemas.ToolDescriptionTextInput_tools, &v.Tools)
+		}
+		return nil
+	})
 }
 
 // Contains structured content from a tool result.
@@ -4904,6 +16914,62 @@ type ToolResultStructuredContent struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ToolResultStructuredContent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ToolResultStructuredContent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ToolResultStructuredContent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExecutionTime != nil {
+		s.WriteFloat64(schemas.ToolResultStructuredContent_executionTime, *v.ExecutionTime)
+	}
+	if v.ExitCode != nil {
+		s.WriteInt32(schemas.ToolResultStructuredContent_exitCode, *v.ExitCode)
+	}
+	if v.Stderr != nil {
+		s.WriteString(schemas.ToolResultStructuredContent_stderr, *v.Stderr)
+	}
+	if v.Stdout != nil {
+		s.WriteString(schemas.ToolResultStructuredContent_stdout, *v.Stdout)
+	}
+	if v.TaskId != nil {
+		s.WriteString(schemas.ToolResultStructuredContent_taskId, *v.TaskId)
+	}
+	if v.TaskStatus != "" {
+		s.WriteString(schemas.ToolResultStructuredContent_taskStatus, string(v.TaskStatus))
+	}
+}
+func (v *ToolResultStructuredContent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ToolResultStructuredContent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ToolResultStructuredContent_executionTime:
+			v.ExecutionTime = new(float64)
+			return d.ReadFloat64(schemas.ToolResultStructuredContent_executionTime, v.ExecutionTime)
+		case schemas.ToolResultStructuredContent_exitCode:
+			v.ExitCode = new(int32)
+			return d.ReadInt32(schemas.ToolResultStructuredContent_exitCode, v.ExitCode)
+		case schemas.ToolResultStructuredContent_stderr:
+			v.Stderr = new(string)
+			return d.ReadString(schemas.ToolResultStructuredContent_stderr, v.Stderr)
+		case schemas.ToolResultStructuredContent_stdout:
+			v.Stdout = new(string)
+			return d.ReadString(schemas.ToolResultStructuredContent_stdout, v.Stdout)
+		case schemas.ToolResultStructuredContent_taskId:
+			v.TaskId = new(string)
+			return d.ReadString(schemas.ToolResultStructuredContent_taskId, v.TaskId)
+		case schemas.ToolResultStructuredContent_taskStatus:
+			var ev string
+			if err := d.ReadString(schemas.ToolResultStructuredContent_taskStatus, &ev); err != nil {
+				return err
+			}
+			v.TaskStatus = TaskStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 //	The MCP tools definition with a protocol version and inline content. The
 //
 // protocolVersion identifies the MCP protocol version that the tools conform to.
@@ -4920,6 +16986,343 @@ type ToolsDefinition struct {
 	ProtocolVersion *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ToolsDefinition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ToolsDefinition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ToolsDefinition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InlineContent != nil {
+		s.WriteString(schemas.ToolsDefinition_inlineContent, *v.InlineContent)
+	}
+	if v.ProtocolVersion != nil {
+		s.WriteString(schemas.ToolsDefinition_protocolVersion, *v.ProtocolVersion)
+	}
+}
+func (v *ToolsDefinition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ToolsDefinition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ToolsDefinition_inlineContent:
+			v.InlineContent = new(string)
+			return d.ReadString(schemas.ToolsDefinition_inlineContent, v.InlineContent)
+		case schemas.ToolsDefinition_protocolVersion:
+			v.ProtocolVersion = new(string)
+			return d.ReadString(schemas.ToolsDefinition_protocolVersion, v.ProtocolVersion)
+		}
+		return nil
+	})
+}
+
+// Specifies a file system to mount into the session by providing exactly one of
+// the following:
+//
+//   - s3FilesConfiguration - Mounts an Amazon Simple Storage Service (Amazon S3)
+//     Files access point.
+//
+//   - efsConfiguration - Mounts an Amazon Elastic File System (Amazon EFS) access
+//     point.
+//
+// The following types satisfy this interface:
+//
+//	ToolsFileSystemConfigurationMemberEfsConfiguration
+//	ToolsFileSystemConfigurationMemberS3FilesConfiguration
+type ToolsFileSystemConfiguration interface {
+	isToolsFileSystemConfiguration()
+}
+
+// The configuration for mounting your own Amazon Elastic File System (Amazon EFS)
+// access point into the session.
+type ToolsFileSystemConfigurationMemberEfsConfiguration struct {
+	Value EfsConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*ToolsFileSystemConfigurationMemberEfsConfiguration) isToolsFileSystemConfiguration() {}
+func (v *ToolsFileSystemConfigurationMemberEfsConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ToolsFileSystemConfiguration_efsConfiguration)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ToolsFileSystemConfigurationMemberEfsConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration for mounting your own Amazon Simple Storage Service (Amazon
+// S3) Files access point into the session.
+type ToolsFileSystemConfigurationMemberS3FilesConfiguration struct {
+	Value S3FilesConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*ToolsFileSystemConfigurationMemberS3FilesConfiguration) isToolsFileSystemConfiguration() {}
+func (v *ToolsFileSystemConfigurationMemberS3FilesConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ToolsFileSystemConfiguration_s3FilesConfiguration)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ToolsFileSystemConfigurationMemberS3FilesConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The trace source a dataset generation was started with.
+type TraceGenerationRecord struct {
+
+	// The reference fields the generation copies into the examples. If the request
+	// didn't specify quality filters, the filters the generation applies are returned
+	// here.
+	GroundTruth *GroundTruthConfig
+
+	// The sensitive data the generation masks in the examples.
+	RedactionConfiguration *RedactionConfiguration
+
+	// How many scenarios the generation produces.
+	Sampling *GenerationSamplingConfig
+
+	// How the generation chooses sessions. Filters are returned as submitted, with
+	// the resolved maximum turn count. Session and trace IDs are returned as counts.
+	// If this is absent, the request had no selection.
+	Selection GenerationSelectionRecord
+
+	// Where the generation reads sessions from, including the resolved time window.
+	SourceConfig TraceSourceConfig
+
+	noSmithyDocumentSerde
+}
+
+func (v *TraceGenerationRecord) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TraceGenerationRecord)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TraceGenerationRecord) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GroundTruth != nil {
+		s.WriteStruct(schemas.TraceGenerationRecord_groundTruth)
+		v.GroundTruth.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RedactionConfiguration != nil {
+		s.WriteStruct(schemas.TraceGenerationRecord_redactionConfiguration)
+		v.RedactionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Sampling != nil {
+		s.WriteStruct(schemas.TraceGenerationRecord_sampling)
+		v.Sampling.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Selection != nil {
+		serializeGenerationSelectionRecord(s, schemas.TraceGenerationRecord_selection, v.Selection)
+	}
+	if v.SourceConfig != nil {
+		serializeTraceSourceConfig(s, schemas.TraceGenerationRecord_sourceConfig, v.SourceConfig)
+	}
+}
+func (v *TraceGenerationRecord) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TraceGenerationRecord, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TraceGenerationRecord_groundTruth:
+			v.GroundTruth = &GroundTruthConfig{}
+			return v.GroundTruth.Deserialize(d)
+		case schemas.TraceGenerationRecord_redactionConfiguration:
+			v.RedactionConfiguration = &RedactionConfiguration{}
+			return v.RedactionConfiguration.Deserialize(d)
+		case schemas.TraceGenerationRecord_sampling:
+			v.Sampling = &GenerationSamplingConfig{}
+			return v.Sampling.Deserialize(d)
+		case schemas.TraceGenerationRecord_selection:
+			return deserializeGenerationSelectionRecord(d, schemas.TraceGenerationRecord_selection, &v.Selection)
+		case schemas.TraceGenerationRecord_sourceConfig:
+			return deserializeTraceSourceConfig(d, schemas.TraceGenerationRecord_sourceConfig, &v.SourceConfig)
+		}
+		return nil
+	})
+}
+
+// Settings for generating examples from your agent's traces.
+type TraceGenerationSource struct {
+
+	// Where to read the sessions from.
+	//
+	// This member is required.
+	SourceConfig TraceSourceConfig
+
+	// Reference fields to copy from the sessions into the examples. If you don't
+	// specify this, the examples have no reference fields.
+	GroundTruth *GroundTruthConfig
+
+	// Sensitive data to mask in the examples. If you don't specify this, nothing is
+	// redacted.
+	RedactionConfiguration *RedactionConfiguration
+
+	// How many scenarios to generate from the selected sessions.
+	Sampling *GenerationSamplingConfig
+
+	// How to choose sessions from the source. If you don't specify a selection, the
+	// generation uses every session in the source and time window that has at most 100
+	// turns.
+	Selection GenerationSelection
+
+	noSmithyDocumentSerde
+}
+
+func (v *TraceGenerationSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TraceGenerationSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TraceGenerationSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GroundTruth != nil {
+		s.WriteStruct(schemas.TraceGenerationSource_groundTruth)
+		v.GroundTruth.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RedactionConfiguration != nil {
+		s.WriteStruct(schemas.TraceGenerationSource_redactionConfiguration)
+		v.RedactionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Sampling != nil {
+		s.WriteStruct(schemas.TraceGenerationSource_sampling)
+		v.Sampling.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Selection != nil {
+		serializeGenerationSelection(s, schemas.TraceGenerationSource_selection, v.Selection)
+	}
+	if v.SourceConfig != nil {
+		serializeTraceSourceConfig(s, schemas.TraceGenerationSource_sourceConfig, v.SourceConfig)
+	}
+}
+func (v *TraceGenerationSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TraceGenerationSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TraceGenerationSource_groundTruth:
+			v.GroundTruth = &GroundTruthConfig{}
+			return v.GroundTruth.Deserialize(d)
+		case schemas.TraceGenerationSource_redactionConfiguration:
+			v.RedactionConfiguration = &RedactionConfiguration{}
+			return v.RedactionConfiguration.Deserialize(d)
+		case schemas.TraceGenerationSource_sampling:
+			v.Sampling = &GenerationSamplingConfig{}
+			return v.Sampling.Deserialize(d)
+		case schemas.TraceGenerationSource_selection:
+			return deserializeGenerationSelection(d, schemas.TraceGenerationSource_selection, &v.Selection)
+		case schemas.TraceGenerationSource_sourceConfig:
+			return deserializeTraceSourceConfig(d, schemas.TraceGenerationSource_sourceConfig, &v.SourceConfig)
+		}
+		return nil
+	})
+}
+
+// Where a dataset generation reads sessions from. Specify exactly one source.
+//
+// The following types satisfy this interface:
+//
+//	TraceSourceConfigMemberBatchEvaluation
+//	TraceSourceConfigMemberCloudWatchLogs
+//	TraceSourceConfigMemberOnlineEvaluation
+type TraceSourceConfig interface {
+	isTraceSourceConfig()
+}
+
+// Reads sessions, with their evaluation results, from a batch evaluation.
+type TraceSourceConfigMemberBatchEvaluation struct {
+	Value BatchEvaluationSourceConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*TraceSourceConfigMemberBatchEvaluation) isTraceSourceConfig() {}
+func (v *TraceSourceConfigMemberBatchEvaluation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TraceSourceConfig_batchEvaluation)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TraceSourceConfigMemberBatchEvaluation) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Reads sessions from CloudWatch Logs log groups.
+type TraceSourceConfigMemberCloudWatchLogs struct {
+	Value CloudWatchLogsSourceConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*TraceSourceConfigMemberCloudWatchLogs) isTraceSourceConfig() {}
+func (v *TraceSourceConfigMemberCloudWatchLogs) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TraceSourceConfig_cloudWatchLogs)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TraceSourceConfigMemberCloudWatchLogs) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Reads sessions, with their evaluation results, from an online evaluation
+// configuration.
+type TraceSourceConfigMemberOnlineEvaluation struct {
+	Value OnlineEvaluationSourceConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*TraceSourceConfigMemberOnlineEvaluation) isTraceSourceConfig() {}
+func (v *TraceSourceConfigMemberOnlineEvaluation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TraceSourceConfig_onlineEvaluation)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TraceSourceConfigMemberOnlineEvaluation) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A range of turn counts. Each bound is from 1 to 100, and min can't be greater
+// than max .
+type TurnCountRange struct {
+
+	// The maximum number of turns. The default is 100.
+	Max *int32
+
+	// The minimum number of turns.
+	Min *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *TurnCountRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TurnCountRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TurnCountRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Max != nil {
+		s.WriteInt32(schemas.TurnCountRange_max, *v.Max)
+	}
+	if v.Min != nil {
+		s.WriteInt32(schemas.TurnCountRange_min, *v.Min)
+	}
+}
+func (v *TurnCountRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TurnCountRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TurnCountRange_max:
+			v.Max = new(int32)
+			return d.ReadInt32(schemas.TurnCountRange_max, v.Max)
+		case schemas.TurnCountRange_min:
+			v.Min = new(int32)
+			return d.ReadInt32(schemas.TurnCountRange_min, v.Min)
+		}
+		return nil
+	})
 }
 
 // The OAuth2.0 token or user ID that was used to generate the workload access
@@ -4942,6 +17345,12 @@ type UserIdentifierMemberUserId struct {
 }
 
 func (*UserIdentifierMemberUserId) isUserIdentifier() {}
+func (v *UserIdentifierMemberUserId) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.UserIdentifier_userId, v.Value)
+}
+func (v *UserIdentifierMemberUserId) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.UserIdentifier_userId, &v.Value)
+}
 
 // The OAuth2.0 token issued by the user’s identity provider that was used to
 // generate the workload access token
@@ -4952,6 +17361,164 @@ type UserIdentifierMemberUserToken struct {
 }
 
 func (*UserIdentifierMemberUserToken) isUserIdentifier() {}
+func (v *UserIdentifierMemberUserToken) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.UserIdentifier_userToken, v.Value)
+}
+func (v *UserIdentifierMemberUserToken) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.UserIdentifier_userToken, &v.Value)
+}
+
+// A session associated with a user intent cluster.
+type UserIntentAffectedSession struct {
+
+	// The unique identifier of the session.
+	//
+	// This member is required.
+	SessionId *string
+
+	// The user messages from this session that contributed to the intent cluster.
+	//
+	// This member is required.
+	UserMessages []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *UserIntentAffectedSession) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UserIntentAffectedSession)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UserIntentAffectedSession) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SessionId != nil {
+		s.WriteString(schemas.UserIntentAffectedSession_sessionId, *v.SessionId)
+	}
+	if v.UserMessages != nil {
+		serializeUserIntentList(s, schemas.UserIntentAffectedSession_userMessages, v.UserMessages)
+	}
+}
+func (v *UserIntentAffectedSession) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UserIntentAffectedSession, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UserIntentAffectedSession_sessionId:
+			v.SessionId = new(string)
+			return d.ReadString(schemas.UserIntentAffectedSession_sessionId, v.SessionId)
+		case schemas.UserIntentAffectedSession_userMessages:
+			return deserializeUserIntentList(d, schemas.UserIntentAffectedSession_userMessages, &v.UserMessages)
+		}
+		return nil
+	})
+}
+
+// A cluster of similar user intents identified across sessions.
+type UserIntentCluster struct {
+
+	// The number of sessions with this user intent.
+	//
+	// This member is required.
+	AffectedSessionCount *int32
+
+	// The list of sessions with this user intent.
+	//
+	// This member is required.
+	AffectedSessions []UserIntentAffectedSession
+
+	// The unique identifier of the user intent cluster.
+	//
+	// This member is required.
+	ClusterId *int32
+
+	// A description of the user intent pattern.
+	//
+	// This member is required.
+	Description *string
+
+	// The name of the user intent cluster.
+	//
+	// This member is required.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *UserIntentCluster) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UserIntentCluster)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UserIntentCluster) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AffectedSessionCount != nil {
+		s.WriteInt32(schemas.UserIntentCluster_affectedSessionCount, *v.AffectedSessionCount)
+	}
+	if v.AffectedSessions != nil {
+		serializeUserIntentAffectedSessionList(s, schemas.UserIntentCluster_affectedSessions, v.AffectedSessions)
+	}
+	if v.ClusterId != nil {
+		s.WriteInt32(schemas.UserIntentCluster_clusterId, *v.ClusterId)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.UserIntentCluster_description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.UserIntentCluster_name, *v.Name)
+	}
+}
+func (v *UserIntentCluster) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UserIntentCluster, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UserIntentCluster_affectedSessionCount:
+			v.AffectedSessionCount = new(int32)
+			return d.ReadInt32(schemas.UserIntentCluster_affectedSessionCount, v.AffectedSessionCount)
+		case schemas.UserIntentCluster_affectedSessions:
+			return deserializeUserIntentAffectedSessionList(d, schemas.UserIntentCluster_affectedSessions, &v.AffectedSessions)
+		case schemas.UserIntentCluster_clusterId:
+			v.ClusterId = new(int32)
+			return d.ReadInt32(schemas.UserIntentCluster_clusterId, v.ClusterId)
+		case schemas.UserIntentCluster_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.UserIntentCluster_description, v.Description)
+		case schemas.UserIntentCluster_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.UserIntentCluster_name, v.Name)
+		}
+		return nil
+	})
+}
+
+// The user intent clustering result containing grouped user intents identified
+// across evaluated sessions.
+type UserIntentClusteringResultContent struct {
+
+	// The list of user intent clusters identified across analyzed sessions.
+	//
+	// This member is required.
+	UserIntents []UserIntentCluster
+
+	noSmithyDocumentSerde
+}
+
+func (v *UserIntentClusteringResultContent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UserIntentClusteringResultContent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UserIntentClusteringResultContent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.UserIntents != nil {
+		serializeUserIntentClusterList(s, schemas.UserIntentClusteringResultContent_userIntents, v.UserIntents)
+	}
+}
+func (v *UserIntentClusteringResultContent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UserIntentClusteringResultContent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UserIntentClusteringResultContent_userIntents:
+			return deserializeUserIntentClusterList(d, schemas.UserIntentClusteringResultContent_userIntents, &v.UserIntents)
+		}
+		return nil
+	})
+}
 
 // Stores information about a field passed inside a request that resulted in an
 // exception.
@@ -4968,6 +17535,34 @@ type ValidationExceptionField struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ValidationExceptionField) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ValidationExceptionField)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ValidationExceptionField) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.ValidationExceptionField_message, *v.Message)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ValidationExceptionField_name, *v.Name)
+	}
+}
+func (v *ValidationExceptionField) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ValidationExceptionField, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ValidationExceptionField_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_message, v.Message)
+		case schemas.ValidationExceptionField_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_name, v.Name)
+		}
+		return nil
+	})
 }
 
 // A variant in an A/B test, representing either the control (C) or treatment (T1)
@@ -4994,6 +17589,42 @@ type Variant struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Variant) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Variant)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Variant) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.Variant_name, *v.Name)
+	}
+	if v.VariantConfiguration != nil {
+		s.WriteStruct(schemas.Variant_variantConfiguration)
+		v.VariantConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Weight != nil {
+		s.WriteInt32(schemas.Variant_weight, *v.Weight)
+	}
+}
+func (v *Variant) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Variant, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Variant_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Variant_name, v.Name)
+		case schemas.Variant_variantConfiguration:
+			v.VariantConfiguration = &VariantConfiguration{}
+			return v.VariantConfiguration.Deserialize(d)
+		case schemas.Variant_weight:
+			v.Weight = new(int32)
+			return d.ReadInt32(schemas.Variant_weight, v.Weight)
+		}
+		return nil
+	})
+}
+
 // The configuration for an A/B test variant.
 type VariantConfiguration struct {
 
@@ -5004,6 +17635,38 @@ type VariantConfiguration struct {
 	Target *TargetRef
 
 	noSmithyDocumentSerde
+}
+
+func (v *VariantConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VariantConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VariantConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConfigurationBundle != nil {
+		s.WriteStruct(schemas.VariantConfiguration_configurationBundle)
+		v.ConfigurationBundle.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Target != nil {
+		s.WriteStruct(schemas.VariantConfiguration_target)
+		v.Target.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *VariantConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VariantConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VariantConfiguration_configurationBundle:
+			v.ConfigurationBundle = &ConfigurationBundleRef{}
+			return v.ConfigurationBundle.Deserialize(d)
+		case schemas.VariantConfiguration_target:
+			v.Target = &TargetRef{}
+			return v.Target.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Statistical results for a treatment variant compared against the control.
@@ -5044,6 +17707,72 @@ type VariantResult struct {
 	noSmithyDocumentSerde
 }
 
+func (v *VariantResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VariantResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VariantResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AbsoluteChange != nil {
+		s.WriteFloat64(schemas.VariantResult_absoluteChange, *v.AbsoluteChange)
+	}
+	if v.ConfidenceInterval != nil {
+		s.WriteStruct(schemas.VariantResult_confidenceInterval)
+		v.ConfidenceInterval.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IsSignificant != nil {
+		s.WriteBool(schemas.VariantResult_isSignificant, *v.IsSignificant)
+	}
+	if v.Mean != nil {
+		s.WriteFloat64(schemas.VariantResult_mean, *v.Mean)
+	}
+	if v.PValue != nil {
+		s.WriteFloat64(schemas.VariantResult_pValue, *v.PValue)
+	}
+	if v.PercentChange != nil {
+		s.WriteFloat64(schemas.VariantResult_percentChange, *v.PercentChange)
+	}
+	if v.SampleSize != nil {
+		s.WriteInt32(schemas.VariantResult_sampleSize, *v.SampleSize)
+	}
+	if v.VariantName != nil {
+		s.WriteString(schemas.VariantResult_variantName, *v.VariantName)
+	}
+}
+func (v *VariantResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VariantResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VariantResult_absoluteChange:
+			v.AbsoluteChange = new(float64)
+			return d.ReadFloat64(schemas.VariantResult_absoluteChange, v.AbsoluteChange)
+		case schemas.VariantResult_confidenceInterval:
+			v.ConfidenceInterval = &ConfidenceInterval{}
+			return v.ConfidenceInterval.Deserialize(d)
+		case schemas.VariantResult_isSignificant:
+			v.IsSignificant = new(bool)
+			return d.ReadBool(schemas.VariantResult_isSignificant, v.IsSignificant)
+		case schemas.VariantResult_mean:
+			v.Mean = new(float64)
+			return d.ReadFloat64(schemas.VariantResult_mean, v.Mean)
+		case schemas.VariantResult_pValue:
+			v.PValue = new(float64)
+			return d.ReadFloat64(schemas.VariantResult_pValue, v.PValue)
+		case schemas.VariantResult_percentChange:
+			v.PercentChange = new(float64)
+			return d.ReadFloat64(schemas.VariantResult_percentChange, v.PercentChange)
+		case schemas.VariantResult_sampleSize:
+			v.SampleSize = new(int32)
+			return d.ReadInt32(schemas.VariantResult_sampleSize, v.SampleSize)
+		case schemas.VariantResult_variantName:
+			v.VariantName = new(string)
+			return d.ReadString(schemas.VariantResult_variantName, v.VariantName)
+		}
+		return nil
+	})
+}
+
 // The configuration that defines the dimensions of a browser viewport in a
 // browser session. The viewport determines the visible area of web content and
 // affects how web pages are rendered and displayed. Proper viewport configuration
@@ -5065,8 +17794,188 @@ type ViewPort struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ViewPort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ViewPort)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ViewPort) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Height != nil {
+		s.WriteInt32(schemas.ViewPort_height, *v.Height)
+	}
+	if v.Width != nil {
+		s.WriteInt32(schemas.ViewPort_width, *v.Width)
+	}
+}
+func (v *ViewPort) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ViewPort, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ViewPort_height:
+			v.Height = new(int32)
+			return d.ReadInt32(schemas.ViewPort_height, v.Height)
+		case schemas.ViewPort_width:
+			v.Width = new(int32)
+			return d.ReadInt32(schemas.ViewPort_width, v.Width)
+		}
+		return nil
+	})
+}
+
+// The filters to apply to a web search.
+type WebSearchFilters struct {
+
+	// The domains to include in or exclude from the results.
+	DomainFilter *DomainFilter
+
+	// The publication time range of the results.
+	PublishedDateFilter *PublishedDateFilter
+
+	noSmithyDocumentSerde
+}
+
+func (v *WebSearchFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WebSearchFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WebSearchFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainFilter != nil {
+		s.WriteStruct(schemas.WebSearchFilters_domainFilter)
+		v.DomainFilter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PublishedDateFilter != nil {
+		s.WriteStruct(schemas.WebSearchFilters_publishedDateFilter)
+		v.PublishedDateFilter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *WebSearchFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WebSearchFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WebSearchFilters_domainFilter:
+			v.DomainFilter = &DomainFilter{}
+			return v.DomainFilter.Deserialize(d)
+		case schemas.WebSearchFilters_publishedDateFilter:
+			v.PublishedDateFilter = &PublishedDateFilter{}
+			return v.PublishedDateFilter.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A web search result.
+type WebSearchResult struct {
+
+	// A text extract from the page.
+	//
+	// This member is required.
+	Text *string
+
+	// The time the page was published. This field is absent when the publication time
+	// is not known.
+	PublishedAt *time.Time
+
+	// The title of the page.
+	Title *string
+
+	// The URL of the page.
+	Url *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WebSearchResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WebSearchResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WebSearchResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PublishedAt != nil {
+		s.WriteTime(schemas.WebSearchResult_publishedAt, *v.PublishedAt)
+	}
+	if v.Text != nil {
+		s.WriteString(schemas.WebSearchResult_text, *v.Text)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.WebSearchResult_title, *v.Title)
+	}
+	if v.Url != nil {
+		s.WriteString(schemas.WebSearchResult_url, *v.Url)
+	}
+}
+func (v *WebSearchResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WebSearchResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WebSearchResult_publishedAt:
+			v.PublishedAt = new(time.Time)
+			return d.ReadTime(schemas.WebSearchResult_publishedAt, v.PublishedAt)
+		case schemas.WebSearchResult_text:
+			v.Text = new(string)
+			return d.ReadString(schemas.WebSearchResult_text, v.Text)
+		case schemas.WebSearchResult_title:
+			v.Title = new(string)
+			return d.ReadString(schemas.WebSearchResult_title, v.Title)
+		case schemas.WebSearchResult_url:
+			v.Url = new(string)
+			return d.ReadString(schemas.WebSearchResult_url, v.Url)
+		}
+		return nil
+	})
+}
+
+// The geographic location to use for the web search.
+type WebSearchUserLocation struct {
+
+	// The two-letter ISO 3166-1 alpha-2 country code. The code is case-insensitive.
+	Country *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WebSearchUserLocation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WebSearchUserLocation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WebSearchUserLocation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Country != nil {
+		s.WriteString(schemas.WebSearchUserLocation_country, *v.Country)
+	}
+}
+func (v *WebSearchUserLocation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WebSearchUserLocation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WebSearchUserLocation_country:
+			v.Country = new(string)
+			return d.ReadString(schemas.WebSearchUserLocation_country, v.Country)
+		}
+		return nil
+	})
+}
+
 type Unit struct {
 	noSmithyDocumentSerde
+}
+
+func (v *Unit) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(smithyprelude.Unit)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Unit) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *Unit) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, smithyprelude.Unit, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
 }
 
 type noSmithyDocumentSerde = smithydocument.NoSerde
@@ -5081,12 +17990,15 @@ type UnknownUnionMember struct {
 }
 
 func (*UnknownUnionMember) isABTestEvaluationConfig()                {}
+func (*UnknownUnionMember) isAgentInvocationConfig()                 {}
+func (*UnknownUnionMember) isAgentInvocationDetails()                {}
 func (*UnknownUnionMember) isAgentTracesConfig()                     {}
 func (*UnknownUnionMember) isBrowserAction()                         {}
 func (*UnknownUnionMember) isBrowserActionResult()                   {}
 func (*UnknownUnionMember) isCertificateLocation()                   {}
 func (*UnknownUnionMember) isCodeInterpreterStreamOutput()           {}
 func (*UnknownUnionMember) isContent()                               {}
+func (*UnknownUnionMember) isContentSource()                         {}
 func (*UnknownUnionMember) isContext()                               {}
 func (*UnknownUnionMember) isDataSourceConfig()                      {}
 func (*UnknownUnionMember) isEvaluationContent()                     {}
@@ -5095,6 +18007,11 @@ func (*UnknownUnionMember) isEvaluationMetadata()                    {}
 func (*UnknownUnionMember) isEvaluationTarget()                      {}
 func (*UnknownUnionMember) isExtractionJobMessages()                 {}
 func (*UnknownUnionMember) isFilterValue()                           {}
+func (*UnknownUnionMember) isGenerationFilterValue()                 {}
+func (*UnknownUnionMember) isGenerationSelection()                   {}
+func (*UnknownUnionMember) isGenerationSelectionRecord()             {}
+func (*UnknownUnionMember) isGenerationSource()                      {}
+func (*UnknownUnionMember) isGenerationSourceRecord()                {}
 func (*UnknownUnionMember) isGroundTruthSource()                     {}
 func (*UnknownUnionMember) isGroundTruthTurnInput()                  {}
 func (*UnknownUnionMember) isHarnessContentBlock()                   {}
@@ -5104,11 +18021,13 @@ func (*UnknownUnionMember) isHarnessGatewayOutboundAuth()            {}
 func (*UnknownUnionMember) isHarnessModelConfiguration()             {}
 func (*UnknownUnionMember) isHarnessReasoningContentBlock()          {}
 func (*UnknownUnionMember) isHarnessReasoningContentBlockDelta()     {}
+func (*UnknownUnionMember) isHarnessRemoteMcpOutboundAuth()          {}
 func (*UnknownUnionMember) isHarnessSkill()                          {}
 func (*UnknownUnionMember) isHarnessSystemContentBlock()             {}
 func (*UnknownUnionMember) isHarnessToolConfiguration()              {}
 func (*UnknownUnionMember) isHarnessToolResultBlockDelta()           {}
 func (*UnknownUnionMember) isHarnessToolResultContentBlock()         {}
+func (*UnknownUnionMember) isIngestPayloadType()                     {}
 func (*UnknownUnionMember) isInvokeAgentRuntimeCommandStreamOutput() {}
 func (*UnknownUnionMember) isInvokeHarnessStreamOutput()             {}
 func (*UnknownUnionMember) isLeftExpression()                        {}
@@ -5130,10 +18049,13 @@ func (*UnknownUnionMember) isProxy()                                 {}
 func (*UnknownUnionMember) isProxyCredentials()                      {}
 func (*UnknownUnionMember) isRecommendationConfig()                  {}
 func (*UnknownUnionMember) isRecommendationResult()                  {}
+func (*UnknownUnionMember) isRecordExpirySpecification()             {}
 func (*UnknownUnionMember) isResourceLocation()                      {}
 func (*UnknownUnionMember) isRightExpression()                       {}
 func (*UnknownUnionMember) isStreamUpdate()                          {}
 func (*UnknownUnionMember) isSystemPromptConfig()                    {}
 func (*UnknownUnionMember) isToolDescriptionConfig()                 {}
 func (*UnknownUnionMember) isToolDescriptionSource()                 {}
+func (*UnknownUnionMember) isToolsFileSystemConfiguration()          {}
+func (*UnknownUnionMember) isTraceSourceConfig()                     {}
 func (*UnknownUnionMember) isUserIdentifier()                        {}

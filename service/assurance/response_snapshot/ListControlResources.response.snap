@@ -1,0 +1,6 @@
+200
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿inextTokenm__NextToken__iresourcesŸ¿iaccountIdm__AccountId__fregionj__Region__rresourceIdentifierv__ResourceIdentifier__lresourceTypep__ResourceType__ÿ¿iaccountIdm__AccountId__fregionj__Region__rresourceIdentifierv__ResourceIdentifier__lresourceTypep__ResourceType__ÿÿÿ

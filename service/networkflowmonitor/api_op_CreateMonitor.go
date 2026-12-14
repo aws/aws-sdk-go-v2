@@ -5,10 +5,10 @@ package networkflowmonitor
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/networkflowmonitor/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/networkflowmonitor/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -88,6 +88,33 @@ type CreateMonitorInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateMonitorInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateMonitorInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateMonitorInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateMonitorInput_clientToken, *v.ClientToken)
+	}
+	if v.LocalResources != nil {
+		serializeMonitorLocalResources(s, schemas.CreateMonitorInput_localResources, v.LocalResources)
+	}
+	if v.MonitorName != nil {
+		s.WriteString(schemas.CreateMonitorInput_monitorName, *v.MonitorName)
+	}
+	if v.RemoteResources != nil {
+		serializeMonitorRemoteResources(s, schemas.CreateMonitorInput_remoteResources, v.RemoteResources)
+	}
+	if v.ScopeArn != nil {
+		s.WriteString(schemas.CreateMonitorInput_scopeArn, *v.ScopeArn)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateMonitorInput_tags, v.Tags)
+	}
+}
+
 type CreateMonitorOutput struct {
 
 	// The date and time when the monitor was created.
@@ -147,65 +174,85 @@ type CreateMonitorOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateMonitorOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateMonitorOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateMonitorOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.CreateMonitorOutput_createdAt, *v.CreatedAt)
+	}
+	if v.LocalResources != nil {
+		serializeMonitorLocalResources(s, schemas.CreateMonitorOutput_localResources, v.LocalResources)
+	}
+	if v.ModifiedAt != nil {
+		s.WriteTime(schemas.CreateMonitorOutput_modifiedAt, *v.ModifiedAt)
+	}
+	if v.MonitorArn != nil {
+		s.WriteString(schemas.CreateMonitorOutput_monitorArn, *v.MonitorArn)
+	}
+	if v.MonitorName != nil {
+		s.WriteString(schemas.CreateMonitorOutput_monitorName, *v.MonitorName)
+	}
+	if v.MonitorStatus != "" {
+		s.WriteString(schemas.CreateMonitorOutput_monitorStatus, string(v.MonitorStatus))
+	}
+	if v.RemoteResources != nil {
+		serializeMonitorRemoteResources(s, schemas.CreateMonitorOutput_remoteResources, v.RemoteResources)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateMonitorOutput_tags, v.Tags)
+	}
+}
+func (v *CreateMonitorOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateMonitorOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateMonitorOutput_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateMonitorOutput_createdAt, v.CreatedAt)
+		case schemas.CreateMonitorOutput_localResources:
+			return deserializeMonitorLocalResources(d, schemas.CreateMonitorOutput_localResources, &v.LocalResources)
+		case schemas.CreateMonitorOutput_modifiedAt:
+			v.ModifiedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateMonitorOutput_modifiedAt, v.ModifiedAt)
+		case schemas.CreateMonitorOutput_monitorArn:
+			v.MonitorArn = new(string)
+			return d.ReadString(schemas.CreateMonitorOutput_monitorArn, v.MonitorArn)
+		case schemas.CreateMonitorOutput_monitorName:
+			v.MonitorName = new(string)
+			return d.ReadString(schemas.CreateMonitorOutput_monitorName, v.MonitorName)
+		case schemas.CreateMonitorOutput_monitorStatus:
+			var ev string
+			if err := d.ReadString(schemas.CreateMonitorOutput_monitorStatus, &ev); err != nil {
+				return err
+			}
+			v.MonitorStatus = types.MonitorStatus(ev)
+			return nil
+		case schemas.CreateMonitorOutput_remoteResources:
+			return deserializeMonitorRemoteResources(d, schemas.CreateMonitorOutput_remoteResources, &v.RemoteResources)
+		case schemas.CreateMonitorOutput_tags:
+			return deserializeTagMap(d, schemas.CreateMonitorOutput_tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateMonitorMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateMonitor, schemas.CreateMonitorInput, schemas.CreateMonitorOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateMonitor{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateMonitor, schemas.CreateMonitorInput, schemas.CreateMonitorOutput), output: &CreateMonitorOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateMonitor{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateMonitor"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -215,12 +262,6 @@ func (c *Client) addOperationCreateMonitorMiddlewares(stack *middleware.Stack, o
 		return err
 	}
 	if err = addOpCreateMonitorValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateMonitor(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -233,12 +274,6 @@ func (c *Client) addOperationCreateMonitorMiddlewares(stack *middleware.Stack, o
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -278,12 +313,4 @@ func (m *idempotencyToken_initializeOpCreateMonitor) HandleInitialize(ctx contex
 }
 func addIdempotencyToken_opCreateMonitorMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateMonitor{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateMonitor(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateMonitor",
-	}
 }

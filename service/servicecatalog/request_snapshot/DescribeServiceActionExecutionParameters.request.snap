@@ -1,0 +1,7 @@
+POST /service/AWS242ServiceCatalogService/operation/DescribeServiceActionExecutionParameters
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nAcceptLanguager__AcceptLanguage__tProvisionedProductIdx__ProvisionedProductId__oServiceActionIds__ServiceActionId__ÿ

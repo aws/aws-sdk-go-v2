@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Describes one or more Traffic Mirror filters.
@@ -55,6 +55,30 @@ type DescribeTrafficMirrorFiltersInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeTrafficMirrorFiltersInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeTrafficMirrorFiltersRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeTrafficMirrorFiltersInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeTrafficMirrorFiltersRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeTrafficMirrorFiltersRequest_Filters, v.Filters)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeTrafficMirrorFiltersRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeTrafficMirrorFiltersRequest_NextToken, *v.NextToken)
+	}
+	if v.TrafficMirrorFilterIds != nil {
+		serializeTrafficMirrorFilterIdList(s, schemas.DescribeTrafficMirrorFiltersRequest_TrafficMirrorFilterIds, v.TrafficMirrorFilterIds)
+	}
+}
+
 type DescribeTrafficMirrorFiltersOutput struct {
 
 	// The token to use to retrieve the next page of results. The value is null when
@@ -70,74 +94,50 @@ type DescribeTrafficMirrorFiltersOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeTrafficMirrorFiltersOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeTrafficMirrorFiltersResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeTrafficMirrorFiltersOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeTrafficMirrorFiltersResult_NextToken, *v.NextToken)
+	}
+	if v.TrafficMirrorFilters != nil {
+		serializeTrafficMirrorFilterSet(s, schemas.DescribeTrafficMirrorFiltersResult_TrafficMirrorFilters, v.TrafficMirrorFilters)
+	}
+}
+func (v *DescribeTrafficMirrorFiltersOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeTrafficMirrorFiltersResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeTrafficMirrorFiltersResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeTrafficMirrorFiltersResult_NextToken, v.NextToken)
+		case schemas.DescribeTrafficMirrorFiltersResult_TrafficMirrorFilters:
+			return deserializeTrafficMirrorFilterSet(d, schemas.DescribeTrafficMirrorFiltersResult_TrafficMirrorFilters, &v.TrafficMirrorFilters)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeTrafficMirrorFiltersMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeTrafficMirrorFilters, schemas.DescribeTrafficMirrorFiltersRequest, schemas.DescribeTrafficMirrorFiltersResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeTrafficMirrorFilters{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeTrafficMirrorFilters, schemas.DescribeTrafficMirrorFiltersRequest, schemas.DescribeTrafficMirrorFiltersResult), output: &DescribeTrafficMirrorFiltersOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeTrafficMirrorFilters{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeTrafficMirrorFilters"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeTrafficMirrorFilters(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -150,12 +150,6 @@ func (c *Client) addOperationDescribeTrafficMirrorFiltersMiddlewares(stack *midd
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -260,11 +254,3 @@ type DescribeTrafficMirrorFiltersAPIClient interface {
 }
 
 var _ DescribeTrafficMirrorFiltersAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeTrafficMirrorFilters(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeTrafficMirrorFilters",
-	}
-}

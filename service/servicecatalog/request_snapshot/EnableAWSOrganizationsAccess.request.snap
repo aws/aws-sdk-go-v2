@@ -1,0 +1,7 @@
+POST /service/AWS242ServiceCatalogService/operation/EnableAWSOrganizationsAccess
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿ÿ

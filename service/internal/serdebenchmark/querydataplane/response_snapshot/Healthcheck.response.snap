@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<HealthcheckResponse><HealthcheckResult><ok>__Ok__</ok></HealthcheckResult></HealthcheckResponse>

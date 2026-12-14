@@ -220,6 +220,7 @@ const (
 	CategoryActivated  Category = "ACTIVATED"
 	CategoryThirdParty Category = "THIRD_PARTY"
 	CategoryAwsTypes   Category = "AWS_TYPES"
+	CategoryAwsManaged Category = "AWS_MANAGED"
 )
 
 // Values returns all known values for Category. Note that this can be expanded in
@@ -232,6 +233,7 @@ func (Category) Values() []Category {
 		"ACTIVATED",
 		"THIRD_PARTY",
 		"AWS_TYPES",
+		"AWS_MANAGED",
 	}
 }
 
@@ -417,6 +419,25 @@ func (DeletionMode) Values() []DeletionMode {
 	}
 }
 
+type DeploymentConfigMode string
+
+// Enum values for DeploymentConfigMode
+const (
+	DeploymentConfigModeStandard DeploymentConfigMode = "STANDARD"
+	DeploymentConfigModeExpress  DeploymentConfigMode = "EXPRESS"
+)
+
+// Values returns all known values for DeploymentConfigMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DeploymentConfigMode) Values() []DeploymentConfigMode {
+	return []DeploymentConfigMode{
+		"STANDARD",
+		"EXPRESS",
+	}
+}
+
 type DeploymentMode string
 
 // Enum values for DeploymentMode
@@ -499,6 +520,7 @@ type DriftIgnoredReason string
 const (
 	DriftIgnoredReasonManagedByAws      DriftIgnoredReason = "MANAGED_BY_AWS"
 	DriftIgnoredReasonWriteOnlyProperty DriftIgnoredReason = "WRITE_ONLY_PROPERTY"
+	DriftIgnoredReasonSensitiveProperty DriftIgnoredReason = "SENSITIVE_PROPERTY"
 )
 
 // Values returns all known values for DriftIgnoredReason. Note that this can be
@@ -509,6 +531,7 @@ func (DriftIgnoredReason) Values() []DriftIgnoredReason {
 	return []DriftIgnoredReason{
 		"MANAGED_BY_AWS",
 		"WRITE_ONLY_PROPERTY",
+		"SENSITIVE_PROPERTY",
 	}
 }
 
@@ -728,6 +751,25 @@ func (HandlerErrorCode) Values() []HandlerErrorCode {
 		"NonCompliant",
 		"Unknown",
 		"UnsupportedTarget",
+	}
+}
+
+type HookCategory string
+
+// Enum values for HookCategory
+const (
+	HookCategoryManaged HookCategory = "MANAGED"
+	HookCategoryCustom  HookCategory = "CUSTOM"
+)
+
+// Values returns all known values for HookCategory. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (HookCategory) Values() []HookCategory {
+	return []HookCategory{
+		"MANAGED",
+		"CUSTOM",
 	}
 }
 
@@ -1819,6 +1861,35 @@ func (StackStatus) Values() []StackStatus {
 	}
 }
 
+type StageStatus string
+
+// Enum values for StageStatus
+const (
+	StageStatusPending        StageStatus = "PENDING"
+	StageStatusNotApplicable  StageStatus = "NOT_APPLICABLE"
+	StageStatusNotStarted     StageStatus = "NOT_STARTED"
+	StageStatusInProgress     StageStatus = "IN_PROGRESS"
+	StageStatusSucceeded      StageStatus = "SUCCEEDED"
+	StageStatusPartialSuccess StageStatus = "PARTIAL_SUCCESS"
+	StageStatusFailed         StageStatus = "FAILED"
+)
+
+// Values returns all known values for StageStatus. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (StageStatus) Values() []StageStatus {
+	return []StageStatus{
+		"PENDING",
+		"NOT_APPLICABLE",
+		"NOT_STARTED",
+		"IN_PROGRESS",
+		"SUCCEEDED",
+		"PARTIAL_SUCCESS",
+		"FAILED",
+	}
+}
+
 type TemplateFormat string
 
 // Enum values for TemplateFormat
@@ -1945,6 +2016,7 @@ type Visibility string
 const (
 	VisibilityPublic  Visibility = "PUBLIC"
 	VisibilityPrivate Visibility = "PRIVATE"
+	VisibilityOrg     Visibility = "ORG"
 )
 
 // Values returns all known values for Visibility. Note that this can be expanded
@@ -1955,6 +2027,7 @@ func (Visibility) Values() []Visibility {
 	return []Visibility{
 		"PUBLIC",
 		"PRIVATE",
+		"ORG",
 	}
 }
 

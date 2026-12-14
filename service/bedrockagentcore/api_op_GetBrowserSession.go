@@ -4,11 +4,10 @@ package bedrockagentcore
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcore/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcore/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -61,6 +60,21 @@ type GetBrowserSessionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetBrowserSessionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetBrowserSessionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetBrowserSessionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BrowserIdentifier != nil {
+		s.WriteString(schemas.GetBrowserSessionRequest_browserIdentifier, *v.BrowserIdentifier)
+	}
+	if v.SessionId != nil {
+		s.WriteString(schemas.GetBrowserSessionRequest_sessionId, *v.SessionId)
+	}
+}
+
 type GetBrowserSessionOutput struct {
 
 	// The identifier of the browser.
@@ -86,6 +100,10 @@ type GetBrowserSessionOutput struct {
 
 	// The list of browser extensions that are configured in the browser session.
 	Extensions []types.BrowserExtension
+
+	// The file system configurations for the browser session. Each entry describes an
+	// access point and its mount path.
+	FilesystemConfigurations []types.ToolsFileSystemConfiguration
 
 	// The time at which the browser session was last updated.
 	LastUpdatedAt *time.Time
@@ -130,77 +148,146 @@ type GetBrowserSessionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetBrowserSessionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetBrowserSessionResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetBrowserSessionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BrowserIdentifier != nil {
+		s.WriteString(schemas.GetBrowserSessionResponse_browserIdentifier, *v.BrowserIdentifier)
+	}
+	if v.Certificates != nil {
+		serializeCertificates(s, schemas.GetBrowserSessionResponse_certificates, v.Certificates)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GetBrowserSessionResponse_createdAt, *v.CreatedAt)
+	}
+	if v.EnterprisePolicies != nil {
+		serializeBrowserEnterprisePolicies(s, schemas.GetBrowserSessionResponse_enterprisePolicies, v.EnterprisePolicies)
+	}
+	if v.Extensions != nil {
+		serializeBrowserExtensions(s, schemas.GetBrowserSessionResponse_extensions, v.Extensions)
+	}
+	if v.FilesystemConfigurations != nil {
+		serializeToolsFileSystemConfigurations(s, schemas.GetBrowserSessionResponse_filesystemConfigurations, v.FilesystemConfigurations)
+	}
+	if v.LastUpdatedAt != nil {
+		s.WriteTime(schemas.GetBrowserSessionResponse_lastUpdatedAt, *v.LastUpdatedAt)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GetBrowserSessionResponse_name, *v.Name)
+	}
+	if v.ProfileConfiguration != nil {
+		s.WriteStruct(schemas.GetBrowserSessionResponse_profileConfiguration)
+		v.ProfileConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProxyConfiguration != nil {
+		s.WriteStruct(schemas.GetBrowserSessionResponse_proxyConfiguration)
+		v.ProxyConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SessionId != nil {
+		s.WriteString(schemas.GetBrowserSessionResponse_sessionId, *v.SessionId)
+	}
+	if v.SessionReplayArtifact != nil {
+		s.WriteString(schemas.GetBrowserSessionResponse_sessionReplayArtifact, *v.SessionReplayArtifact)
+	}
+	if v.SessionTimeoutSeconds != nil {
+		s.WriteInt32(schemas.GetBrowserSessionResponse_sessionTimeoutSeconds, *v.SessionTimeoutSeconds)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GetBrowserSessionResponse_status, string(v.Status))
+	}
+	if v.Streams != nil {
+		s.WriteStruct(schemas.GetBrowserSessionResponse_streams)
+		v.Streams.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ViewPort != nil {
+		s.WriteStruct(schemas.GetBrowserSessionResponse_viewPort)
+		v.ViewPort.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetBrowserSessionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetBrowserSessionResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetBrowserSessionResponse_browserIdentifier:
+			v.BrowserIdentifier = new(string)
+			return d.ReadString(schemas.GetBrowserSessionResponse_browserIdentifier, v.BrowserIdentifier)
+		case schemas.GetBrowserSessionResponse_certificates:
+			return deserializeCertificates(d, schemas.GetBrowserSessionResponse_certificates, &v.Certificates)
+		case schemas.GetBrowserSessionResponse_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetBrowserSessionResponse_createdAt, v.CreatedAt)
+		case schemas.GetBrowserSessionResponse_enterprisePolicies:
+			return deserializeBrowserEnterprisePolicies(d, schemas.GetBrowserSessionResponse_enterprisePolicies, &v.EnterprisePolicies)
+		case schemas.GetBrowserSessionResponse_extensions:
+			return deserializeBrowserExtensions(d, schemas.GetBrowserSessionResponse_extensions, &v.Extensions)
+		case schemas.GetBrowserSessionResponse_filesystemConfigurations:
+			return deserializeToolsFileSystemConfigurations(d, schemas.GetBrowserSessionResponse_filesystemConfigurations, &v.FilesystemConfigurations)
+		case schemas.GetBrowserSessionResponse_lastUpdatedAt:
+			v.LastUpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetBrowserSessionResponse_lastUpdatedAt, v.LastUpdatedAt)
+		case schemas.GetBrowserSessionResponse_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GetBrowserSessionResponse_name, v.Name)
+		case schemas.GetBrowserSessionResponse_profileConfiguration:
+			v.ProfileConfiguration = &types.BrowserProfileConfiguration{}
+			return v.ProfileConfiguration.Deserialize(d)
+		case schemas.GetBrowserSessionResponse_proxyConfiguration:
+			v.ProxyConfiguration = &types.ProxyConfiguration{}
+			return v.ProxyConfiguration.Deserialize(d)
+		case schemas.GetBrowserSessionResponse_sessionId:
+			v.SessionId = new(string)
+			return d.ReadString(schemas.GetBrowserSessionResponse_sessionId, v.SessionId)
+		case schemas.GetBrowserSessionResponse_sessionReplayArtifact:
+			v.SessionReplayArtifact = new(string)
+			return d.ReadString(schemas.GetBrowserSessionResponse_sessionReplayArtifact, v.SessionReplayArtifact)
+		case schemas.GetBrowserSessionResponse_sessionTimeoutSeconds:
+			v.SessionTimeoutSeconds = new(int32)
+			return d.ReadInt32(schemas.GetBrowserSessionResponse_sessionTimeoutSeconds, v.SessionTimeoutSeconds)
+		case schemas.GetBrowserSessionResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.GetBrowserSessionResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.BrowserSessionStatus(ev)
+			return nil
+		case schemas.GetBrowserSessionResponse_streams:
+			v.Streams = &types.BrowserSessionStream{}
+			return v.Streams.Deserialize(d)
+		case schemas.GetBrowserSessionResponse_viewPort:
+			v.ViewPort = &types.ViewPort{}
+			return v.ViewPort.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetBrowserSessionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetBrowserSession, schemas.GetBrowserSessionRequest, schemas.GetBrowserSessionResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetBrowserSession{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetBrowserSession, schemas.GetBrowserSessionRequest, schemas.GetBrowserSessionResponse), output: &GetBrowserSessionOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetBrowserSession{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetBrowserSession"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetBrowserSessionValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetBrowserSession(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -215,22 +302,8 @@ func (c *Client) addOperationGetBrowserSessionMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetBrowserSession(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetBrowserSession",
-	}
 }

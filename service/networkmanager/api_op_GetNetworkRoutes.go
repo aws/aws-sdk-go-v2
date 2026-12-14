@@ -5,10 +5,10 @@ package networkmanager
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/networkmanager/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/networkmanager/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -50,6 +50,12 @@ type GetNetworkRoutesInput struct {
 	// The most specific route that matches the traffic (longest prefix match).
 	LongestPrefixMatches []string
 
+	// The maximum number of results to return.
+	MaxResults *int32
+
+	// The token for the next page of results.
+	NextToken *string
+
 	// The IDs of the prefix lists.
 	PrefixListIds []string
 
@@ -69,7 +75,59 @@ type GetNetworkRoutesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetNetworkRoutesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetNetworkRoutesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetNetworkRoutesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationFilters != nil {
+		serializeFilterMap(s, schemas.GetNetworkRoutesRequest_DestinationFilters, v.DestinationFilters)
+	}
+	if v.ExactCidrMatches != nil {
+		serializeConstrainedStringList(s, schemas.GetNetworkRoutesRequest_ExactCidrMatches, v.ExactCidrMatches)
+	}
+	if v.GlobalNetworkId != nil {
+		s.WriteString(schemas.GetNetworkRoutesRequest_GlobalNetworkId, *v.GlobalNetworkId)
+	}
+	if v.LongestPrefixMatches != nil {
+		serializeConstrainedStringList(s, schemas.GetNetworkRoutesRequest_LongestPrefixMatches, v.LongestPrefixMatches)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.GetNetworkRoutesRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetNetworkRoutesRequest_NextToken, *v.NextToken)
+	}
+	if v.PrefixListIds != nil {
+		serializeConstrainedStringList(s, schemas.GetNetworkRoutesRequest_PrefixListIds, v.PrefixListIds)
+	}
+	if v.RouteTableIdentifier != nil {
+		s.WriteStruct(schemas.GetNetworkRoutesRequest_RouteTableIdentifier)
+		v.RouteTableIdentifier.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.States != nil {
+		serializeRouteStateList(s, schemas.GetNetworkRoutesRequest_States, v.States)
+	}
+	if v.SubnetOfMatches != nil {
+		serializeConstrainedStringList(s, schemas.GetNetworkRoutesRequest_SubnetOfMatches, v.SubnetOfMatches)
+	}
+	if v.SupernetOfMatches != nil {
+		serializeConstrainedStringList(s, schemas.GetNetworkRoutesRequest_SupernetOfMatches, v.SupernetOfMatches)
+	}
+	if v.Types != nil {
+		serializeRouteTypeList(s, schemas.GetNetworkRoutesRequest_Types, v.Types)
+	}
+}
+
 type GetNetworkRoutesOutput struct {
+
+	// Describes the network function group route table that the routes are from. This
+	// field is present only when you specify CoreNetworkNetworkFunctionGroup in
+	// RouteTableIdentifier .
+	CoreNetworkNetworkFunctionGroup *types.CoreNetworkNetworkFunctionGroupIdentifier
 
 	// Describes a core network segment edge.
 	CoreNetworkSegmentEdge *types.CoreNetworkSegmentEdgeIdentifier
@@ -77,10 +135,13 @@ type GetNetworkRoutesOutput struct {
 	// The network routes.
 	NetworkRoutes []types.NetworkRoute
 
+	// The token for the next page of results.
+	NextToken *string
+
 	// The ARN of the route table.
 	RouteTableArn *string
 
-	// The route table creation time.
+	// The time when Network Manager last collected the routes in the route table.
 	RouteTableTimestamp *time.Time
 
 	// The route table type.
@@ -92,77 +153,91 @@ type GetNetworkRoutesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetNetworkRoutesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetNetworkRoutesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetNetworkRoutesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CoreNetworkNetworkFunctionGroup != nil {
+		s.WriteStruct(schemas.GetNetworkRoutesResponse_CoreNetworkNetworkFunctionGroup)
+		v.CoreNetworkNetworkFunctionGroup.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CoreNetworkSegmentEdge != nil {
+		s.WriteStruct(schemas.GetNetworkRoutesResponse_CoreNetworkSegmentEdge)
+		v.CoreNetworkSegmentEdge.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NetworkRoutes != nil {
+		serializeNetworkRouteList(s, schemas.GetNetworkRoutesResponse_NetworkRoutes, v.NetworkRoutes)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetNetworkRoutesResponse_NextToken, *v.NextToken)
+	}
+	if v.RouteTableArn != nil {
+		s.WriteString(schemas.GetNetworkRoutesResponse_RouteTableArn, *v.RouteTableArn)
+	}
+	if v.RouteTableTimestamp != nil {
+		s.WriteTime(schemas.GetNetworkRoutesResponse_RouteTableTimestamp, *v.RouteTableTimestamp)
+	}
+	if v.RouteTableType != "" {
+		s.WriteString(schemas.GetNetworkRoutesResponse_RouteTableType, string(v.RouteTableType))
+	}
+}
+func (v *GetNetworkRoutesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetNetworkRoutesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetNetworkRoutesResponse_CoreNetworkNetworkFunctionGroup:
+			v.CoreNetworkNetworkFunctionGroup = &types.CoreNetworkNetworkFunctionGroupIdentifier{}
+			return v.CoreNetworkNetworkFunctionGroup.Deserialize(d)
+		case schemas.GetNetworkRoutesResponse_CoreNetworkSegmentEdge:
+			v.CoreNetworkSegmentEdge = &types.CoreNetworkSegmentEdgeIdentifier{}
+			return v.CoreNetworkSegmentEdge.Deserialize(d)
+		case schemas.GetNetworkRoutesResponse_NetworkRoutes:
+			return deserializeNetworkRouteList(d, schemas.GetNetworkRoutesResponse_NetworkRoutes, &v.NetworkRoutes)
+		case schemas.GetNetworkRoutesResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.GetNetworkRoutesResponse_NextToken, v.NextToken)
+		case schemas.GetNetworkRoutesResponse_RouteTableArn:
+			v.RouteTableArn = new(string)
+			return d.ReadString(schemas.GetNetworkRoutesResponse_RouteTableArn, v.RouteTableArn)
+		case schemas.GetNetworkRoutesResponse_RouteTableTimestamp:
+			v.RouteTableTimestamp = new(time.Time)
+			return d.ReadTime(schemas.GetNetworkRoutesResponse_RouteTableTimestamp, v.RouteTableTimestamp)
+		case schemas.GetNetworkRoutesResponse_RouteTableType:
+			var ev string
+			if err := d.ReadString(schemas.GetNetworkRoutesResponse_RouteTableType, &ev); err != nil {
+				return err
+			}
+			v.RouteTableType = types.RouteTableType(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetNetworkRoutesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetNetworkRoutes, schemas.GetNetworkRoutesRequest, schemas.GetNetworkRoutesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetNetworkRoutes{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetNetworkRoutes, schemas.GetNetworkRoutesRequest, schemas.GetNetworkRoutesResponse), output: &GetNetworkRoutesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetNetworkRoutes{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetNetworkRoutes"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetNetworkRoutesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetNetworkRoutes(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -177,22 +252,101 @@ func (c *Client) addOperationGetNetworkRoutesMiddlewares(stack *middleware.Stack
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
 }
 
-func newServiceMetadataMiddleware_opGetNetworkRoutes(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetNetworkRoutes",
+// GetNetworkRoutesPaginatorOptions is the paginator options for GetNetworkRoutes
+type GetNetworkRoutesPaginatorOptions struct {
+	// The maximum number of results to return.
+	Limit int32
+
+	// Set to true if pagination should stop if the service returns a pagination token
+	// that matches the most recent token provided to the service.
+	StopOnDuplicateToken bool
+}
+
+// GetNetworkRoutesPaginator is a paginator for GetNetworkRoutes
+type GetNetworkRoutesPaginator struct {
+	options   GetNetworkRoutesPaginatorOptions
+	client    GetNetworkRoutesAPIClient
+	params    *GetNetworkRoutesInput
+	nextToken *string
+	firstPage bool
+}
+
+// NewGetNetworkRoutesPaginator returns a new GetNetworkRoutesPaginator
+func NewGetNetworkRoutesPaginator(client GetNetworkRoutesAPIClient, params *GetNetworkRoutesInput, optFns ...func(*GetNetworkRoutesPaginatorOptions)) *GetNetworkRoutesPaginator {
+	if params == nil {
+		params = &GetNetworkRoutesInput{}
+	}
+
+	options := GetNetworkRoutesPaginatorOptions{}
+	if params.MaxResults != nil {
+		options.Limit = *params.MaxResults
+	}
+
+	for _, fn := range optFns {
+		fn(&options)
+	}
+
+	return &GetNetworkRoutesPaginator{
+		options:   options,
+		client:    client,
+		params:    params,
+		firstPage: true,
+		nextToken: params.NextToken,
 	}
 }
+
+// HasMorePages returns a boolean indicating whether more pages are available
+func (p *GetNetworkRoutesPaginator) HasMorePages() bool {
+	return p.firstPage || (p.nextToken != nil && len(*p.nextToken) != 0)
+}
+
+// NextPage retrieves the next GetNetworkRoutes page.
+func (p *GetNetworkRoutesPaginator) NextPage(ctx context.Context, optFns ...func(*Options)) (*GetNetworkRoutesOutput, error) {
+	if !p.HasMorePages() {
+		return nil, fmt.Errorf("no more pages available")
+	}
+
+	params := *p.params
+	params.NextToken = p.nextToken
+
+	var limit *int32
+	if p.options.Limit > 0 {
+		limit = &p.options.Limit
+	}
+	params.MaxResults = limit
+
+	optFns = append([]func(*Options){
+		addIsPaginatorUserAgent,
+	}, optFns...)
+	result, err := p.client.GetNetworkRoutes(ctx, &params, optFns...)
+	if err != nil {
+		return nil, err
+	}
+	p.firstPage = false
+
+	prevToken := p.nextToken
+	p.nextToken = result.NextToken
+
+	if p.options.StopOnDuplicateToken &&
+		prevToken != nil &&
+		p.nextToken != nil &&
+		*prevToken == *p.nextToken {
+		p.nextToken = nil
+	}
+
+	return result, nil
+}
+
+// GetNetworkRoutesAPIClient is a client that implements the GetNetworkRoutes
+// operation.
+type GetNetworkRoutesAPIClient interface {
+	GetNetworkRoutes(context.Context, *GetNetworkRoutesInput, ...func(*Options)) (*GetNetworkRoutesOutput, error)
+}
+
+var _ GetNetworkRoutesAPIClient = (*Client)(nil)

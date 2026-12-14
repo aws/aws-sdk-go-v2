@@ -5,10 +5,10 @@ package cloudformation
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudformation/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Lists the resources from a resource scan. The results can be filtered by
@@ -65,6 +65,36 @@ type ListResourceScanResourcesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListResourceScanResourcesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListResourceScanResourcesInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListResourceScanResourcesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListResourceScanResourcesInput_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListResourceScanResourcesInput_NextToken, *v.NextToken)
+	}
+	if v.ResourceIdentifier != nil {
+		s.WriteString(schemas.ListResourceScanResourcesInput_ResourceIdentifier, *v.ResourceIdentifier)
+	}
+	if v.ResourceScanId != nil {
+		s.WriteString(schemas.ListResourceScanResourcesInput_ResourceScanId, *v.ResourceScanId)
+	}
+	if v.ResourceTypePrefix != nil {
+		s.WriteString(schemas.ListResourceScanResourcesInput_ResourceTypePrefix, *v.ResourceTypePrefix)
+	}
+	if v.TagKey != nil {
+		s.WriteString(schemas.ListResourceScanResourcesInput_TagKey, *v.TagKey)
+	}
+	if v.TagValue != nil {
+		s.WriteString(schemas.ListResourceScanResourcesInput_TagValue, *v.TagValue)
+	}
+}
+
 type ListResourceScanResourcesOutput struct {
 
 	// If the request doesn't return all the remaining results, NextToken is set to a
@@ -83,77 +113,53 @@ type ListResourceScanResourcesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListResourceScanResourcesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListResourceScanResourcesOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListResourceScanResourcesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListResourceScanResourcesOutput_NextToken, *v.NextToken)
+	}
+	if v.Resources != nil {
+		serializeScannedResources(s, schemas.ListResourceScanResourcesOutput_Resources, v.Resources)
+	}
+}
+func (v *ListResourceScanResourcesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListResourceScanResourcesOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListResourceScanResourcesOutput_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListResourceScanResourcesOutput_NextToken, v.NextToken)
+		case schemas.ListResourceScanResourcesOutput_Resources:
+			return deserializeScannedResources(d, schemas.ListResourceScanResourcesOutput_Resources, &v.Resources)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListResourceScanResourcesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListResourceScanResources, schemas.ListResourceScanResourcesInput, schemas.ListResourceScanResourcesOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpListResourceScanResources{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListResourceScanResources, schemas.ListResourceScanResourcesInput, schemas.ListResourceScanResourcesOutput), output: &ListResourceScanResourcesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpListResourceScanResources{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListResourceScanResources"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpListResourceScanResourcesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListResourceScanResources(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -166,12 +172,6 @@ func (c *Client) addOperationListResourceScanResourcesMiddlewares(stack *middlew
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -277,11 +277,3 @@ type ListResourceScanResourcesAPIClient interface {
 }
 
 var _ ListResourceScanResourcesAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListResourceScanResources(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListResourceScanResources",
-	}
-}

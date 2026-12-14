@@ -4,11 +4,10 @@ package rekognition
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rekognition/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rekognition/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // This operation applies only to Amazon Rekognition Custom Labels.
@@ -125,6 +124,29 @@ type DetectCustomLabelsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DetectCustomLabelsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DetectCustomLabelsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DetectCustomLabelsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Image != nil {
+		s.WriteStruct(schemas.DetectCustomLabelsRequest_Image)
+		v.Image.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DetectCustomLabelsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.MinConfidence != nil {
+		s.WriteFloat32(schemas.DetectCustomLabelsRequest_MinConfidence, *v.MinConfidence)
+	}
+	if v.ProjectVersionArn != nil {
+		s.WriteString(schemas.DetectCustomLabelsRequest_ProjectVersionArn, *v.ProjectVersionArn)
+	}
+}
+
 type DetectCustomLabelsOutput struct {
 
 	// An array of custom labels detected in the input image.
@@ -136,77 +158,47 @@ type DetectCustomLabelsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DetectCustomLabelsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DetectCustomLabelsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DetectCustomLabelsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomLabels != nil {
+		serializeCustomLabels(s, schemas.DetectCustomLabelsResponse_CustomLabels, v.CustomLabels)
+	}
+}
+func (v *DetectCustomLabelsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DetectCustomLabelsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DetectCustomLabelsResponse_CustomLabels:
+			return deserializeCustomLabels(d, schemas.DetectCustomLabelsResponse_CustomLabels, &v.CustomLabels)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDetectCustomLabelsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DetectCustomLabels, schemas.DetectCustomLabelsRequest, schemas.DetectCustomLabelsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpDetectCustomLabels{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DetectCustomLabels, schemas.DetectCustomLabelsRequest, schemas.DetectCustomLabelsResponse), output: &DetectCustomLabelsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpDetectCustomLabels{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DetectCustomLabels"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDetectCustomLabelsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDetectCustomLabels(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -221,22 +213,8 @@ func (c *Client) addOperationDetectCustomLabelsMiddlewares(stack *middleware.Sta
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDetectCustomLabels(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DetectCustomLabels",
-	}
 }

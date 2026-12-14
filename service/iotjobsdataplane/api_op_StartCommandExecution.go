@@ -5,10 +5,10 @@ package iotjobsdataplane
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/iotjobsdataplane/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/iotjobsdataplane/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Using the command created with the CreateCommand API, start a command execution
@@ -63,6 +63,30 @@ type StartCommandExecutionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartCommandExecutionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartCommandExecutionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartCommandExecutionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.StartCommandExecutionRequest_clientToken, *v.ClientToken)
+	}
+	if v.CommandArn != nil {
+		s.WriteString(schemas.StartCommandExecutionRequest_commandArn, *v.CommandArn)
+	}
+	if v.ExecutionTimeoutSeconds != nil {
+		s.WriteInt64(schemas.StartCommandExecutionRequest_executionTimeoutSeconds, *v.ExecutionTimeoutSeconds)
+	}
+	if v.Parameters != nil {
+		serializeCommandExecutionParameterMap(s, schemas.StartCommandExecutionRequest_parameters, v.Parameters)
+	}
+	if v.TargetArn != nil {
+		s.WriteString(schemas.StartCommandExecutionRequest_targetArn, *v.TargetArn)
+	}
+}
+
 type StartCommandExecutionOutput struct {
 
 	// A unique identifier for the command execution.
@@ -74,65 +98,42 @@ type StartCommandExecutionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartCommandExecutionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartCommandExecutionResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartCommandExecutionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExecutionId != nil {
+		s.WriteString(schemas.StartCommandExecutionResponse_executionId, *v.ExecutionId)
+	}
+}
+func (v *StartCommandExecutionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StartCommandExecutionResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StartCommandExecutionResponse_executionId:
+			v.ExecutionId = new(string)
+			return d.ReadString(schemas.StartCommandExecutionResponse_executionId, v.ExecutionId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationStartCommandExecutionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartCommandExecution, schemas.StartCommandExecutionRequest, schemas.StartCommandExecutionResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpStartCommandExecution{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartCommandExecution, schemas.StartCommandExecutionRequest, schemas.StartCommandExecutionResponse), output: &StartCommandExecutionOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpStartCommandExecution{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "StartCommandExecution"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -142,12 +143,6 @@ func (c *Client) addOperationStartCommandExecutionMiddlewares(stack *middleware.
 		return err
 	}
 	if err = addOpStartCommandExecutionValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opStartCommandExecution(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -160,12 +155,6 @@ func (c *Client) addOperationStartCommandExecutionMiddlewares(stack *middleware.
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -205,12 +194,4 @@ func (m *idempotencyToken_initializeOpStartCommandExecution) HandleInitialize(ct
 }
 func addIdempotencyToken_opStartCommandExecutionMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpStartCommandExecution{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opStartCommandExecution(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "StartCommandExecution",
-	}
 }

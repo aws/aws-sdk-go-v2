@@ -1,0 +1,3 @@
+GET /apps/__AppId__/one-time-price/__OneTimePriceId__?scope=sandbox
+
+

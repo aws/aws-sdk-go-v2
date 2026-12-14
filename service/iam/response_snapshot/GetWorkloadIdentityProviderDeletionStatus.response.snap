@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetWorkloadIdentityProviderDeletionStatusResponse><GetWorkloadIdentityProviderDeletionStatusResult><Status>SUCCEEDED</Status><WorkloadIdentityProviderArn>__WorkloadIdentityProviderArn__</WorkloadIdentityProviderArn></GetWorkloadIdentityProviderDeletionStatusResult></GetWorkloadIdentityProviderDeletionStatusResponse>

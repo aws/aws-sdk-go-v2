@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Disable Amazon EC2 instances running in an SQL Server High Availability cluster
@@ -48,6 +47,21 @@ type DisableInstanceSqlHaStandbyDetectionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisableInstanceSqlHaStandbyDetectionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisableInstanceSqlHaStandbyDetectionsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisableInstanceSqlHaStandbyDetectionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DisableInstanceSqlHaStandbyDetectionsRequest_DryRun, *v.DryRun)
+	}
+	if v.InstanceIds != nil {
+		serializeInstanceIdUpdateStringList(s, schemas.DisableInstanceSqlHaStandbyDetectionsRequest_InstanceIds, v.InstanceIds)
+	}
+}
+
 type DisableInstanceSqlHaStandbyDetectionsOutput struct {
 
 	// Information about the instances that were disabled from SQL Server High
@@ -60,77 +74,47 @@ type DisableInstanceSqlHaStandbyDetectionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisableInstanceSqlHaStandbyDetectionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisableInstanceSqlHaStandbyDetectionsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisableInstanceSqlHaStandbyDetectionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Instances != nil {
+		serializeRegisteredInstanceList(s, schemas.DisableInstanceSqlHaStandbyDetectionsResult_Instances, v.Instances)
+	}
+}
+func (v *DisableInstanceSqlHaStandbyDetectionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DisableInstanceSqlHaStandbyDetectionsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DisableInstanceSqlHaStandbyDetectionsResult_Instances:
+			return deserializeRegisteredInstanceList(d, schemas.DisableInstanceSqlHaStandbyDetectionsResult_Instances, &v.Instances)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDisableInstanceSqlHaStandbyDetectionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisableInstanceSqlHaStandbyDetections, schemas.DisableInstanceSqlHaStandbyDetectionsRequest, schemas.DisableInstanceSqlHaStandbyDetectionsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDisableInstanceSqlHaStandbyDetections{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisableInstanceSqlHaStandbyDetections, schemas.DisableInstanceSqlHaStandbyDetectionsRequest, schemas.DisableInstanceSqlHaStandbyDetectionsResult), output: &DisableInstanceSqlHaStandbyDetectionsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDisableInstanceSqlHaStandbyDetections{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DisableInstanceSqlHaStandbyDetections"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDisableInstanceSqlHaStandbyDetectionsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDisableInstanceSqlHaStandbyDetections(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -145,22 +129,8 @@ func (c *Client) addOperationDisableInstanceSqlHaStandbyDetectionsMiddlewares(st
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDisableInstanceSqlHaStandbyDetections(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DisableInstanceSqlHaStandbyDetections",
-	}
 }

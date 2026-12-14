@@ -62,6 +62,18 @@ func testSnapshot(stack *middleware.Stack, operation string) error {
 	}
 	return snapshotOK{}
 }
+func TestCheckSnapshot_AuthorizePaymentIntent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AuthorizePaymentIntent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AuthorizePaymentIntent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_BatchCreateMemoryRecords(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.BatchCreateMemoryRecords(context.Background(), nil, func(o *Options) {
@@ -98,6 +110,30 @@ func TestCheckSnapshot_BatchUpdateMemoryRecords(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CancelPaymentIntent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CancelPaymentIntent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CancelPaymentIntent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CapturePaymentIntent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CapturePaymentIntent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CapturePaymentIntent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CompleteResourceTokenAuth(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CompleteResourceTokenAuth(context.Background(), nil, func(o *Options) {
@@ -122,6 +158,18 @@ func TestCheckSnapshot_CreateABTest(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateBuyerApprovalUrl(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateBuyerApprovalUrl(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateBuyerApprovalUrl")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateEvent(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateEvent(context.Background(), nil, func(o *Options) {
@@ -139,6 +187,18 @@ func TestCheckSnapshot_CreatePaymentInstrument(t *testing.T) {
 	_, err := svc.CreatePaymentInstrument(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "CreatePaymentInstrument")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreatePaymentIntent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreatePaymentIntent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreatePaymentIntent")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -175,6 +235,30 @@ func TestCheckSnapshot_DeleteBatchEvaluation(t *testing.T) {
 	_, err := svc.DeleteBatchEvaluation(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteBatchEvaluation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteCapacityProviderSession(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteCapacityProviderSession(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteCapacityProviderSession")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteDatasetGeneration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteDatasetGeneration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteDatasetGeneration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -278,6 +362,18 @@ func TestCheckSnapshot_GetAgentCard(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetAgentInsight(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetAgentInsight(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetAgentInsight")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetBatchEvaluation(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetBatchEvaluation(context.Background(), nil, func(o *Options) {
@@ -307,6 +403,18 @@ func TestCheckSnapshot_GetCodeInterpreterSession(t *testing.T) {
 	_, err := svc.GetCodeInterpreterSession(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetCodeInterpreterSession")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetDatasetGeneration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDatasetGeneration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetDatasetGeneration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -355,6 +463,18 @@ func TestCheckSnapshot_GetPaymentInstrumentBalance(t *testing.T) {
 	_, err := svc.GetPaymentInstrumentBalance(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetPaymentInstrumentBalance")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetPaymentIntent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetPaymentIntent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetPaymentIntent")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -458,6 +578,30 @@ func TestCheckSnapshot_GetWorkloadAccessTokenForUserId(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_IngestData(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.IngestData(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "IngestData")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_InitiatePaymentIntent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.InitiatePaymentIntent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "InitiatePaymentIntent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_InvokeAgentRuntime(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.InvokeAgentRuntime(context.Background(), nil, func(o *Options) {
@@ -518,6 +662,18 @@ func TestCheckSnapshot_InvokeHarness(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_InvokeWebSearch(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.InvokeWebSearch(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "InvokeWebSearch")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListABTests(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListABTests(context.Background(), nil, func(o *Options) {
@@ -535,6 +691,18 @@ func TestCheckSnapshot_ListActors(t *testing.T) {
 	_, err := svc.ListActors(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListActors")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListAgentInsights(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAgentInsights(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListAgentInsights")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -571,6 +739,18 @@ func TestCheckSnapshot_ListCodeInterpreterSessions(t *testing.T) {
 	_, err := svc.ListCodeInterpreterSessions(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListCodeInterpreterSessions")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListDatasetGenerations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListDatasetGenerations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListDatasetGenerations")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -746,6 +926,18 @@ func TestCheckSnapshot_StartCodeInterpreterSession(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_StartDatasetGeneration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartDatasetGeneration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StartDatasetGeneration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_StartMemoryExtractionJob(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StartMemoryExtractionJob(context.Background(), nil, func(o *Options) {
@@ -830,6 +1022,18 @@ func TestCheckSnapshot_UpdateABTest(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateAgentInsight(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateAgentInsight(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateAgentInsight")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateBrowserStream(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateBrowserStream(context.Background(), nil, func(o *Options) {
@@ -841,6 +1045,18 @@ func TestCheckSnapshot_UpdateBrowserStream(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+func TestUpdateSnapshot_AuthorizePaymentIntent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AuthorizePaymentIntent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AuthorizePaymentIntent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_BatchCreateMemoryRecords(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.BatchCreateMemoryRecords(context.Background(), nil, func(o *Options) {
@@ -877,6 +1093,30 @@ func TestUpdateSnapshot_BatchUpdateMemoryRecords(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CancelPaymentIntent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CancelPaymentIntent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CancelPaymentIntent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CapturePaymentIntent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CapturePaymentIntent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CapturePaymentIntent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CompleteResourceTokenAuth(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CompleteResourceTokenAuth(context.Background(), nil, func(o *Options) {
@@ -901,6 +1141,18 @@ func TestUpdateSnapshot_CreateABTest(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreateBuyerApprovalUrl(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateBuyerApprovalUrl(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateBuyerApprovalUrl")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateEvent(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateEvent(context.Background(), nil, func(o *Options) {
@@ -918,6 +1170,18 @@ func TestUpdateSnapshot_CreatePaymentInstrument(t *testing.T) {
 	_, err := svc.CreatePaymentInstrument(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreatePaymentInstrument")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreatePaymentIntent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreatePaymentIntent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreatePaymentIntent")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -954,6 +1218,30 @@ func TestUpdateSnapshot_DeleteBatchEvaluation(t *testing.T) {
 	_, err := svc.DeleteBatchEvaluation(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteBatchEvaluation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteCapacityProviderSession(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteCapacityProviderSession(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteCapacityProviderSession")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteDatasetGeneration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteDatasetGeneration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteDatasetGeneration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1057,6 +1345,18 @@ func TestUpdateSnapshot_GetAgentCard(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetAgentInsight(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetAgentInsight(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetAgentInsight")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetBatchEvaluation(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetBatchEvaluation(context.Background(), nil, func(o *Options) {
@@ -1086,6 +1386,18 @@ func TestUpdateSnapshot_GetCodeInterpreterSession(t *testing.T) {
 	_, err := svc.GetCodeInterpreterSession(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetCodeInterpreterSession")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetDatasetGeneration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDatasetGeneration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetDatasetGeneration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1134,6 +1446,18 @@ func TestUpdateSnapshot_GetPaymentInstrumentBalance(t *testing.T) {
 	_, err := svc.GetPaymentInstrumentBalance(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetPaymentInstrumentBalance")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetPaymentIntent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetPaymentIntent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetPaymentIntent")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1237,6 +1561,30 @@ func TestUpdateSnapshot_GetWorkloadAccessTokenForUserId(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_IngestData(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.IngestData(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "IngestData")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_InitiatePaymentIntent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.InitiatePaymentIntent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "InitiatePaymentIntent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_InvokeAgentRuntime(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.InvokeAgentRuntime(context.Background(), nil, func(o *Options) {
@@ -1297,6 +1645,18 @@ func TestUpdateSnapshot_InvokeHarness(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_InvokeWebSearch(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.InvokeWebSearch(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "InvokeWebSearch")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListABTests(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListABTests(context.Background(), nil, func(o *Options) {
@@ -1314,6 +1674,18 @@ func TestUpdateSnapshot_ListActors(t *testing.T) {
 	_, err := svc.ListActors(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListActors")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListAgentInsights(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAgentInsights(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListAgentInsights")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1350,6 +1722,18 @@ func TestUpdateSnapshot_ListCodeInterpreterSessions(t *testing.T) {
 	_, err := svc.ListCodeInterpreterSessions(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListCodeInterpreterSessions")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListDatasetGenerations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListDatasetGenerations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListDatasetGenerations")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1525,6 +1909,18 @@ func TestUpdateSnapshot_StartCodeInterpreterSession(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_StartDatasetGeneration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartDatasetGeneration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StartDatasetGeneration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_StartMemoryExtractionJob(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StartMemoryExtractionJob(context.Background(), nil, func(o *Options) {
@@ -1602,6 +1998,18 @@ func TestUpdateSnapshot_UpdateABTest(t *testing.T) {
 	_, err := svc.UpdateABTest(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateABTest")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateAgentInsight(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateAgentInsight(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateAgentInsight")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

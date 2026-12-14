@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"ApplianceArn":"__ApplianceArn__","ApplianceIamRoleArn":"__ApplianceIamRoleArn__","ApplianceManagementStatus":"PENDING","ApplianceName":"__ApplianceName__","ApplianceOperationMode":"PENDING","CreatedAt":946684800,"DeletedAt":946684800,"EnvironmentType":"EC2","HealthStatus":"UNKNOWN","NetworkConfiguration":{"DnsServers":["__Member__","__Member__"],"DomainName":"__DomainName__","NtpServers":["__Member__","__Member__"],"SearchDomains":["__Member__","__Member__"],"SubnetGateway":"__SubnetGateway__","SubnetMask":"__SubnetMask__"},"NodeFaultTolerance":1,"Notifications":[{"Message":"__Message__"},{"Message":"__Message__"}],"PatchedAt":946684800,"SoftwareVersion":"__SoftwareVersion__","Tags":{"key0":"__Value__"}}

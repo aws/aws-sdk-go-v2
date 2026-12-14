@@ -5,7 +5,8 @@ package omics
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/omics/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
@@ -59,6 +60,36 @@ type CreateRunGroupInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateRunGroupInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateRunGroupRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateRunGroupInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxCpus != nil {
+		s.WriteInt32(schemas.CreateRunGroupRequest_maxCpus, *v.MaxCpus)
+	}
+	if v.MaxDuration != nil {
+		s.WriteInt32(schemas.CreateRunGroupRequest_maxDuration, *v.MaxDuration)
+	}
+	if v.MaxGpus != nil {
+		s.WriteInt32(schemas.CreateRunGroupRequest_maxGpus, *v.MaxGpus)
+	}
+	if v.MaxRuns != nil {
+		s.WriteInt32(schemas.CreateRunGroupRequest_maxRuns, *v.MaxRuns)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateRunGroupRequest_name, *v.Name)
+	}
+	if v.RequestId != nil {
+		s.WriteString(schemas.CreateRunGroupRequest_requestId, *v.RequestId)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateRunGroupRequest_tags, v.Tags)
+	}
+}
+
 type CreateRunGroupOutput struct {
 
 	// The group's ARN.
@@ -76,65 +107,53 @@ type CreateRunGroupOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateRunGroupOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateRunGroupResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateRunGroupOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.CreateRunGroupResponse_arn, *v.Arn)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.CreateRunGroupResponse_id, *v.Id)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateRunGroupResponse_tags, v.Tags)
+	}
+}
+func (v *CreateRunGroupOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateRunGroupResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateRunGroupResponse_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.CreateRunGroupResponse_arn, v.Arn)
+		case schemas.CreateRunGroupResponse_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CreateRunGroupResponse_id, v.Id)
+		case schemas.CreateRunGroupResponse_tags:
+			return deserializeTagMap(d, schemas.CreateRunGroupResponse_tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateRunGroupMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateRunGroup, schemas.CreateRunGroupRequest, schemas.CreateRunGroupResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateRunGroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateRunGroup, schemas.CreateRunGroupRequest, schemas.CreateRunGroupResponse), output: &CreateRunGroupOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateRunGroup{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateRunGroup"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -149,12 +168,6 @@ func (c *Client) addOperationCreateRunGroupMiddlewares(stack *middleware.Stack, 
 	if err = addOpCreateRunGroupValidationMiddleware(stack); err != nil {
 		return err
 	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateRunGroup(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
-		return err
-	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
 		return err
 	}
@@ -165,12 +178,6 @@ func (c *Client) addOperationCreateRunGroupMiddlewares(stack *middleware.Stack, 
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -237,12 +244,4 @@ func (m *idempotencyToken_initializeOpCreateRunGroup) HandleInitialize(ctx conte
 }
 func addIdempotencyToken_opCreateRunGroupMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateRunGroup{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateRunGroup(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateRunGroup",
-	}
 }

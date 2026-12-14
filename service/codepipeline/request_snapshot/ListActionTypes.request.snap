@@ -1,0 +1,7 @@
+POST /service/CodePipeline_20150709/operation/ListActionTypes
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿qactionOwnerFiltercAWSinextTokenm__NextToken__lregionFilterp__RegionFilter__ÿ

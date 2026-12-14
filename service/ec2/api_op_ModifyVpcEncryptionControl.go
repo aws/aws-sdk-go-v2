@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies the encryption control configuration for a VPC. You can update the
@@ -40,6 +39,10 @@ type ModifyVpcEncryptionControlInput struct {
 	// This member is required.
 	VpcEncryptionControlId *string
 
+	// Specifies whether to exclude Amazon API Gateway V2 traffic from encryption
+	// enforcement.
+	ApiGatewayV2Exclusion types.VpcEncryptionControlExclusionStateInput
+
 	// Checks whether you have the required permissions for the action, without
 	// actually making the request, and provides an error response. If you have the
 	// required permissions, the error response is DryRunOperation . Otherwise, it is
@@ -53,6 +56,10 @@ type ModifyVpcEncryptionControlInput struct {
 	// Specifies whether to exclude Elastic File System traffic from encryption
 	// enforcement.
 	ElasticFileSystemExclusion types.VpcEncryptionControlExclusionStateInput
+
+	// Specifies whether to exclude Amazon Web Services Global Accelerator traffic
+	// from encryption enforcement.
+	GlobalAcceleratorExclusion types.VpcEncryptionControlExclusionStateInput
 
 	// Specifies whether to exclude internet gateway traffic from encryption
 	// enforcement.
@@ -82,6 +89,54 @@ type ModifyVpcEncryptionControlInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyVpcEncryptionControlInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyVpcEncryptionControlRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyVpcEncryptionControlInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApiGatewayV2Exclusion != "" {
+		s.WriteString(schemas.ModifyVpcEncryptionControlRequest_ApiGatewayV2Exclusion, string(v.ApiGatewayV2Exclusion))
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyVpcEncryptionControlRequest_DryRun, *v.DryRun)
+	}
+	if v.EgressOnlyInternetGatewayExclusion != "" {
+		s.WriteString(schemas.ModifyVpcEncryptionControlRequest_EgressOnlyInternetGatewayExclusion, string(v.EgressOnlyInternetGatewayExclusion))
+	}
+	if v.ElasticFileSystemExclusion != "" {
+		s.WriteString(schemas.ModifyVpcEncryptionControlRequest_ElasticFileSystemExclusion, string(v.ElasticFileSystemExclusion))
+	}
+	if v.GlobalAcceleratorExclusion != "" {
+		s.WriteString(schemas.ModifyVpcEncryptionControlRequest_GlobalAcceleratorExclusion, string(v.GlobalAcceleratorExclusion))
+	}
+	if v.InternetGatewayExclusion != "" {
+		s.WriteString(schemas.ModifyVpcEncryptionControlRequest_InternetGatewayExclusion, string(v.InternetGatewayExclusion))
+	}
+	if v.LambdaExclusion != "" {
+		s.WriteString(schemas.ModifyVpcEncryptionControlRequest_LambdaExclusion, string(v.LambdaExclusion))
+	}
+	if v.Mode != "" {
+		s.WriteString(schemas.ModifyVpcEncryptionControlRequest_Mode, string(v.Mode))
+	}
+	if v.NatGatewayExclusion != "" {
+		s.WriteString(schemas.ModifyVpcEncryptionControlRequest_NatGatewayExclusion, string(v.NatGatewayExclusion))
+	}
+	if v.VirtualPrivateGatewayExclusion != "" {
+		s.WriteString(schemas.ModifyVpcEncryptionControlRequest_VirtualPrivateGatewayExclusion, string(v.VirtualPrivateGatewayExclusion))
+	}
+	if v.VpcEncryptionControlId != nil {
+		s.WriteString(schemas.ModifyVpcEncryptionControlRequest_VpcEncryptionControlId, *v.VpcEncryptionControlId)
+	}
+	if v.VpcLatticeExclusion != "" {
+		s.WriteString(schemas.ModifyVpcEncryptionControlRequest_VpcLatticeExclusion, string(v.VpcLatticeExclusion))
+	}
+	if v.VpcPeeringExclusion != "" {
+		s.WriteString(schemas.ModifyVpcEncryptionControlRequest_VpcPeeringExclusion, string(v.VpcPeeringExclusion))
+	}
+}
+
 type ModifyVpcEncryptionControlOutput struct {
 
 	// Information about the VPC Encryption Control configuration.
@@ -93,77 +148,50 @@ type ModifyVpcEncryptionControlOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyVpcEncryptionControlOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyVpcEncryptionControlResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyVpcEncryptionControlOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.VpcEncryptionControl != nil {
+		s.WriteStruct(schemas.ModifyVpcEncryptionControlResult_VpcEncryptionControl)
+		v.VpcEncryptionControl.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ModifyVpcEncryptionControlOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyVpcEncryptionControlResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyVpcEncryptionControlResult_VpcEncryptionControl:
+			v.VpcEncryptionControl = &types.VpcEncryptionControl{}
+			return v.VpcEncryptionControl.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyVpcEncryptionControlMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyVpcEncryptionControl, schemas.ModifyVpcEncryptionControlRequest, schemas.ModifyVpcEncryptionControlResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyVpcEncryptionControl{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyVpcEncryptionControl, schemas.ModifyVpcEncryptionControlRequest, schemas.ModifyVpcEncryptionControlResult), output: &ModifyVpcEncryptionControlOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyVpcEncryptionControl{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyVpcEncryptionControl"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyVpcEncryptionControlValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyVpcEncryptionControl(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -178,22 +206,8 @@ func (c *Client) addOperationModifyVpcEncryptionControlMiddlewares(stack *middle
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyVpcEncryptionControl(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyVpcEncryptionControl",
-	}
 }

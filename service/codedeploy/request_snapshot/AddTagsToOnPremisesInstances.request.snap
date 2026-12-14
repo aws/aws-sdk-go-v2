@@ -1,0 +1,7 @@
+POST /service/CodeDeploy_20141006/operation/AddTagsToOnPremisesInstances
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿minstanceNamesŸj__Member__j__Member__ÿdtagsŸ¿cKeyg__Key__eValuei__Value__ÿ¿cKeyg__Key__eValuei__Value__ÿÿÿ

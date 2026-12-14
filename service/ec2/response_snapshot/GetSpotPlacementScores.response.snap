@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetSpotPlacementScoresResponse><nextToken>__NextToken__</nextToken><spotPlacementScoreSet><item><availabilityZoneId>__AvailabilityZoneId__</availabilityZoneId><region>__Region__</region><score>1</score></item><item><availabilityZoneId>__AvailabilityZoneId__</availabilityZoneId><region>__Region__</region><score>1</score></item></spotPlacementScoreSet></GetSpotPlacementScoresResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"autoEnable":{"ami":true,"codeRepository":true,"ec2":true,"ecr":true,"lambda":true,"lambdaCode":true},"maxAccountLimitReached":true}

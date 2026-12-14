@@ -1,0 +1,7 @@
+POST /service/AWS242ServiceCatalogService/operation/ListProvisionedProductPlans
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nAcceptLanguager__AcceptLanguage__qAccessLevelFilter¿cKeygAccounteValuei__Value__ÿhPageSizeiPageTokenm__PageToken__rProvisionProductIdv__ProvisionProductId__ÿ

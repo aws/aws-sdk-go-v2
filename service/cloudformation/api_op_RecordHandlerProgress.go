@@ -4,11 +4,10 @@ package cloudformation
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudformation/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Reports progress of a resource handler to CloudFormation.
@@ -75,6 +74,36 @@ type RecordHandlerProgressInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RecordHandlerProgressInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecordHandlerProgressInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecordHandlerProgressInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BearerToken != nil {
+		s.WriteString(schemas.RecordHandlerProgressInput_BearerToken, *v.BearerToken)
+	}
+	if v.ClientRequestToken != nil {
+		s.WriteString(schemas.RecordHandlerProgressInput_ClientRequestToken, *v.ClientRequestToken)
+	}
+	if v.CurrentOperationStatus != "" {
+		s.WriteString(schemas.RecordHandlerProgressInput_CurrentOperationStatus, string(v.CurrentOperationStatus))
+	}
+	if v.ErrorCode != "" {
+		s.WriteString(schemas.RecordHandlerProgressInput_ErrorCode, string(v.ErrorCode))
+	}
+	if v.OperationStatus != "" {
+		s.WriteString(schemas.RecordHandlerProgressInput_OperationStatus, string(v.OperationStatus))
+	}
+	if v.ResourceModel != nil {
+		s.WriteString(schemas.RecordHandlerProgressInput_ResourceModel, *v.ResourceModel)
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.RecordHandlerProgressInput_StatusMessage, *v.StatusMessage)
+	}
+}
+
 type RecordHandlerProgressOutput struct {
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -82,77 +111,42 @@ type RecordHandlerProgressOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RecordHandlerProgressOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecordHandlerProgressOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecordHandlerProgressOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *RecordHandlerProgressOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RecordHandlerProgressOutput, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationRecordHandlerProgressMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RecordHandlerProgress, schemas.RecordHandlerProgressInput, schemas.RecordHandlerProgressOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpRecordHandlerProgress{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RecordHandlerProgress, schemas.RecordHandlerProgressInput, schemas.RecordHandlerProgressOutput), output: &RecordHandlerProgressOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpRecordHandlerProgress{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "RecordHandlerProgress"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpRecordHandlerProgressValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opRecordHandlerProgress(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -167,22 +161,8 @@ func (c *Client) addOperationRecordHandlerProgressMiddlewares(stack *middleware.
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opRecordHandlerProgress(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "RecordHandlerProgress",
-	}
 }

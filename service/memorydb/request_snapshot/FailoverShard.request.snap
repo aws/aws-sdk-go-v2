@@ -1,0 +1,7 @@
+POST /service/AmazonMemoryDB/operation/FailoverShard
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kClusterNameo__ClusterName__iShardNamem__ShardName__ÿ

@@ -1,0 +1,8 @@
+{
+    "id": "75b68442-9d15-4782-b481-26c1c1c26aa4",
+    "type": "bugfix",
+    "description": "Apply `PresignPostOptions.ClientOptions` in `PresignPostObject`. Per-call client options, such as credentials, region or endpoint, were ignored and the POST policy was signed with the presign client's own configuration.",
+    "modules": [
+        "service/s3"
+    ]
+}

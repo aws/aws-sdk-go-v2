@@ -350,6 +350,18 @@ func TestCheckSnapshot_DeleteObject(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteObjectAnnotation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteObjectAnnotation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteObjectAnnotation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteObjects(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteObjects(context.Background(), nil, func(o *Options) {
@@ -439,6 +451,18 @@ func TestCheckSnapshot_GetBucketCors(t *testing.T) {
 	_, err := svc.GetBucketCors(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetBucketCors")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetBucketDefaultStorageClass(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetBucketDefaultStorageClass(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetBucketDefaultStorageClass")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -686,6 +710,18 @@ func TestCheckSnapshot_GetObjectAcl(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetObjectAnnotation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetObjectAnnotation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetObjectAnnotation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetObjectAttributes(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetObjectAttributes(context.Background(), nil, func(o *Options) {
@@ -751,6 +787,18 @@ func TestCheckSnapshot_GetObjectTorrent(t *testing.T) {
 	_, err := svc.GetObjectTorrent(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetObjectTorrent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetPart(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetPart(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetPart")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -878,6 +926,18 @@ func TestCheckSnapshot_ListMultipartUploads(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListObjectAnnotations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListObjectAnnotations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListObjectAnnotations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListObjects(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListObjects(context.Background(), nil, func(o *Options) {
@@ -979,6 +1039,18 @@ func TestCheckSnapshot_PutBucketCors(t *testing.T) {
 	_, err := svc.PutBucketCors(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "PutBucketCors")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutBucketDefaultStorageClass(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutBucketDefaultStorageClass(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutBucketDefaultStorageClass")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1178,6 +1250,18 @@ func TestCheckSnapshot_PutObjectAcl(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_PutObjectAnnotation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutObjectAnnotation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutObjectAnnotation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_PutObjectLegalHold(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutObjectLegalHold(context.Background(), nil, func(o *Options) {
@@ -1267,6 +1351,18 @@ func TestCheckSnapshot_SelectObjectContent(t *testing.T) {
 	_, err := svc.SelectObjectContent(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "SelectObjectContent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateBucketMetadataAnnotationTableConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateBucketMetadataAnnotationTableConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateBucketMetadataAnnotationTableConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1633,6 +1729,18 @@ func TestUpdateSnapshot_DeleteObject(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteObjectAnnotation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteObjectAnnotation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteObjectAnnotation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteObjects(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteObjects(context.Background(), nil, func(o *Options) {
@@ -1722,6 +1830,18 @@ func TestUpdateSnapshot_GetBucketCors(t *testing.T) {
 	_, err := svc.GetBucketCors(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetBucketCors")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetBucketDefaultStorageClass(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetBucketDefaultStorageClass(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetBucketDefaultStorageClass")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1969,6 +2089,18 @@ func TestUpdateSnapshot_GetObjectAcl(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetObjectAnnotation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetObjectAnnotation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetObjectAnnotation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetObjectAttributes(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetObjectAttributes(context.Background(), nil, func(o *Options) {
@@ -2034,6 +2166,18 @@ func TestUpdateSnapshot_GetObjectTorrent(t *testing.T) {
 	_, err := svc.GetObjectTorrent(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetObjectTorrent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetPart(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetPart(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetPart")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2161,6 +2305,18 @@ func TestUpdateSnapshot_ListMultipartUploads(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListObjectAnnotations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListObjectAnnotations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListObjectAnnotations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListObjects(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListObjects(context.Background(), nil, func(o *Options) {
@@ -2262,6 +2418,18 @@ func TestUpdateSnapshot_PutBucketCors(t *testing.T) {
 	_, err := svc.PutBucketCors(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "PutBucketCors")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutBucketDefaultStorageClass(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutBucketDefaultStorageClass(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutBucketDefaultStorageClass")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2461,6 +2629,18 @@ func TestUpdateSnapshot_PutObjectAcl(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_PutObjectAnnotation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutObjectAnnotation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutObjectAnnotation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_PutObjectLegalHold(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutObjectLegalHold(context.Background(), nil, func(o *Options) {
@@ -2550,6 +2730,18 @@ func TestUpdateSnapshot_SelectObjectContent(t *testing.T) {
 	_, err := svc.SelectObjectContent(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "SelectObjectContent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateBucketMetadataAnnotationTableConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateBucketMetadataAnnotationTableConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateBucketMetadataAnnotationTableConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

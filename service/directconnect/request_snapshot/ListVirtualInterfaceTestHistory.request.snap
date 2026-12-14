@@ -1,0 +1,7 @@
+POST /service/OvertureService/operation/ListVirtualInterfaceTestHistory
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿hbgpPeersŸj__Member__j__Member__ÿjmaxResultsinextTokenm__NextToken__fstatusj__Status__ftestIdj__TestId__rvirtualInterfaceIdv__VirtualInterfaceId__ÿ

@@ -4,11 +4,10 @@ package s3files
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/s3files/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3files/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a mount target resource as an endpoint for mounting the S3 File System
@@ -71,6 +70,33 @@ type CreateMountTargetInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateMountTargetInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateMountTargetRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateMountTargetInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FileSystemId != nil {
+		s.WriteString(schemas.CreateMountTargetRequest_fileSystemId, *v.FileSystemId)
+	}
+	if v.IpAddressType != "" {
+		s.WriteString(schemas.CreateMountTargetRequest_ipAddressType, string(v.IpAddressType))
+	}
+	if v.Ipv4Address != nil {
+		s.WriteString(schemas.CreateMountTargetRequest_ipv4Address, *v.Ipv4Address)
+	}
+	if v.Ipv6Address != nil {
+		s.WriteString(schemas.CreateMountTargetRequest_ipv6Address, *v.Ipv6Address)
+	}
+	if v.SecurityGroups != nil {
+		serializeSecurityGroups(s, schemas.CreateMountTargetRequest_securityGroups, v.SecurityGroups)
+	}
+	if v.SubnetId != nil {
+		s.WriteString(schemas.CreateMountTargetRequest_subnetId, *v.SubnetId)
+	}
+}
+
 type CreateMountTargetOutput struct {
 
 	// The ID of the mount target, assigned by S3 Files. This ID is used to reference
@@ -131,77 +157,117 @@ type CreateMountTargetOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateMountTargetOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateMountTargetResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateMountTargetOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.CreateMountTargetResponse_availabilityZoneId, *v.AvailabilityZoneId)
+	}
+	if v.FileSystemId != nil {
+		s.WriteString(schemas.CreateMountTargetResponse_fileSystemId, *v.FileSystemId)
+	}
+	if v.Ipv4Address != nil {
+		s.WriteString(schemas.CreateMountTargetResponse_ipv4Address, *v.Ipv4Address)
+	}
+	if v.Ipv6Address != nil {
+		s.WriteString(schemas.CreateMountTargetResponse_ipv6Address, *v.Ipv6Address)
+	}
+	if v.MountTargetId != nil {
+		s.WriteString(schemas.CreateMountTargetResponse_mountTargetId, *v.MountTargetId)
+	}
+	if v.NetworkInterfaceId != nil {
+		s.WriteString(schemas.CreateMountTargetResponse_networkInterfaceId, *v.NetworkInterfaceId)
+	}
+	if v.OwnerId != nil {
+		s.WriteString(schemas.CreateMountTargetResponse_ownerId, *v.OwnerId)
+	}
+	if v.SecurityGroups != nil {
+		serializeSecurityGroups(s, schemas.CreateMountTargetResponse_securityGroups, v.SecurityGroups)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CreateMountTargetResponse_status, string(v.Status))
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.CreateMountTargetResponse_statusMessage, *v.StatusMessage)
+	}
+	if v.SubnetId != nil {
+		s.WriteString(schemas.CreateMountTargetResponse_subnetId, *v.SubnetId)
+	}
+	if v.VpcId != nil {
+		s.WriteString(schemas.CreateMountTargetResponse_vpcId, *v.VpcId)
+	}
+}
+func (v *CreateMountTargetOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateMountTargetResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateMountTargetResponse_availabilityZoneId:
+			v.AvailabilityZoneId = new(string)
+			return d.ReadString(schemas.CreateMountTargetResponse_availabilityZoneId, v.AvailabilityZoneId)
+		case schemas.CreateMountTargetResponse_fileSystemId:
+			v.FileSystemId = new(string)
+			return d.ReadString(schemas.CreateMountTargetResponse_fileSystemId, v.FileSystemId)
+		case schemas.CreateMountTargetResponse_ipv4Address:
+			v.Ipv4Address = new(string)
+			return d.ReadString(schemas.CreateMountTargetResponse_ipv4Address, v.Ipv4Address)
+		case schemas.CreateMountTargetResponse_ipv6Address:
+			v.Ipv6Address = new(string)
+			return d.ReadString(schemas.CreateMountTargetResponse_ipv6Address, v.Ipv6Address)
+		case schemas.CreateMountTargetResponse_mountTargetId:
+			v.MountTargetId = new(string)
+			return d.ReadString(schemas.CreateMountTargetResponse_mountTargetId, v.MountTargetId)
+		case schemas.CreateMountTargetResponse_networkInterfaceId:
+			v.NetworkInterfaceId = new(string)
+			return d.ReadString(schemas.CreateMountTargetResponse_networkInterfaceId, v.NetworkInterfaceId)
+		case schemas.CreateMountTargetResponse_ownerId:
+			v.OwnerId = new(string)
+			return d.ReadString(schemas.CreateMountTargetResponse_ownerId, v.OwnerId)
+		case schemas.CreateMountTargetResponse_securityGroups:
+			return deserializeSecurityGroups(d, schemas.CreateMountTargetResponse_securityGroups, &v.SecurityGroups)
+		case schemas.CreateMountTargetResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.CreateMountTargetResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.LifeCycleState(ev)
+			return nil
+		case schemas.CreateMountTargetResponse_statusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.CreateMountTargetResponse_statusMessage, v.StatusMessage)
+		case schemas.CreateMountTargetResponse_subnetId:
+			v.SubnetId = new(string)
+			return d.ReadString(schemas.CreateMountTargetResponse_subnetId, v.SubnetId)
+		case schemas.CreateMountTargetResponse_vpcId:
+			v.VpcId = new(string)
+			return d.ReadString(schemas.CreateMountTargetResponse_vpcId, v.VpcId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateMountTargetMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateMountTarget, schemas.CreateMountTargetRequest, schemas.CreateMountTargetResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateMountTarget{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateMountTarget, schemas.CreateMountTargetRequest, schemas.CreateMountTargetResponse), output: &CreateMountTargetOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateMountTarget{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateMountTarget"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateMountTargetValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateMountTarget(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -216,22 +282,8 @@ func (c *Client) addOperationCreateMountTargetMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateMountTarget(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateMountTarget",
-	}
 }

@@ -1,0 +1,7 @@
+POST /service/Assurance/operation/StartAssessment
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿gcontextk__Context__icontrolIdm__ControlId__nenvironmentArnr__EnvironmentArn__iframeworkm__Framework__pframeworkVersiont__FrameworkVersion__gprojectk__Project__ÿ

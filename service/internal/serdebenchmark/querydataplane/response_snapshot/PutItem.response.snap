@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<PutItemResponse><PutItemResult><Attributes><entry><key>key0</key><value><S>__AttributeValueMemberS__</S></value></entry></Attributes><ConsumedCapacity><CapacityUnits>1</CapacityUnits><ReadCapacityUnits>1</ReadCapacityUnits><TableName>__TableName__</TableName><WriteCapacityUnits>1</WriteCapacityUnits></ConsumedCapacity><ItemCollectionMetrics><ItemCollectionKey><entry><key>key0</key><value><S>__AttributeValueMemberS__</S></value></entry></ItemCollectionKey><SizeEstimateRangeGB><member>1</member><member>1</member></SizeEstimateRangeGB></ItemCollectionMetrics></PutItemResult></PutItemResponse>

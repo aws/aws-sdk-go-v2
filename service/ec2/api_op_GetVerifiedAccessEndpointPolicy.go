@@ -4,10 +4,9 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Get the Verified Access policy associated with the endpoint.
@@ -42,6 +41,21 @@ type GetVerifiedAccessEndpointPolicyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetVerifiedAccessEndpointPolicyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetVerifiedAccessEndpointPolicyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetVerifiedAccessEndpointPolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.GetVerifiedAccessEndpointPolicyRequest_DryRun, *v.DryRun)
+	}
+	if v.VerifiedAccessEndpointId != nil {
+		s.WriteString(schemas.GetVerifiedAccessEndpointPolicyRequest_VerifiedAccessEndpointId, *v.VerifiedAccessEndpointId)
+	}
+}
+
 type GetVerifiedAccessEndpointPolicyOutput struct {
 
 	// The Verified Access policy document.
@@ -56,77 +70,54 @@ type GetVerifiedAccessEndpointPolicyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetVerifiedAccessEndpointPolicyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetVerifiedAccessEndpointPolicyResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetVerifiedAccessEndpointPolicyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PolicyDocument != nil {
+		s.WriteString(schemas.GetVerifiedAccessEndpointPolicyResult_PolicyDocument, *v.PolicyDocument)
+	}
+	if v.PolicyEnabled != nil {
+		s.WriteBool(schemas.GetVerifiedAccessEndpointPolicyResult_PolicyEnabled, *v.PolicyEnabled)
+	}
+}
+func (v *GetVerifiedAccessEndpointPolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetVerifiedAccessEndpointPolicyResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetVerifiedAccessEndpointPolicyResult_PolicyDocument:
+			v.PolicyDocument = new(string)
+			return d.ReadString(schemas.GetVerifiedAccessEndpointPolicyResult_PolicyDocument, v.PolicyDocument)
+		case schemas.GetVerifiedAccessEndpointPolicyResult_PolicyEnabled:
+			v.PolicyEnabled = new(bool)
+			return d.ReadBool(schemas.GetVerifiedAccessEndpointPolicyResult_PolicyEnabled, v.PolicyEnabled)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetVerifiedAccessEndpointPolicyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetVerifiedAccessEndpointPolicy, schemas.GetVerifiedAccessEndpointPolicyRequest, schemas.GetVerifiedAccessEndpointPolicyResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpGetVerifiedAccessEndpointPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetVerifiedAccessEndpointPolicy, schemas.GetVerifiedAccessEndpointPolicyRequest, schemas.GetVerifiedAccessEndpointPolicyResult), output: &GetVerifiedAccessEndpointPolicyOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpGetVerifiedAccessEndpointPolicy{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetVerifiedAccessEndpointPolicy"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetVerifiedAccessEndpointPolicyValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetVerifiedAccessEndpointPolicy(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -141,22 +132,8 @@ func (c *Client) addOperationGetVerifiedAccessEndpointPolicyMiddlewares(stack *m
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetVerifiedAccessEndpointPolicy(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetVerifiedAccessEndpointPolicy",
-	}
 }

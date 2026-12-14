@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Gets the current state of the Allowed AMIs setting and the list of Allowed AMIs
@@ -47,6 +46,18 @@ type GetAllowedImagesSettingsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetAllowedImagesSettingsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetAllowedImagesSettingsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetAllowedImagesSettingsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.GetAllowedImagesSettingsRequest_DryRun, *v.DryRun)
+	}
+}
+
 type GetAllowedImagesSettingsOutput struct {
 
 	// The list of criteria for images that are discoverable and usable in the account
@@ -82,74 +93,60 @@ type GetAllowedImagesSettingsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetAllowedImagesSettingsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetAllowedImagesSettingsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetAllowedImagesSettingsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ImageCriteria != nil {
+		serializeImageCriterionList(s, schemas.GetAllowedImagesSettingsResult_ImageCriteria, v.ImageCriteria)
+	}
+	if v.ManagedBy != "" {
+		s.WriteString(schemas.GetAllowedImagesSettingsResult_ManagedBy, string(v.ManagedBy))
+	}
+	if v.State != nil {
+		s.WriteString(schemas.GetAllowedImagesSettingsResult_State, *v.State)
+	}
+}
+func (v *GetAllowedImagesSettingsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetAllowedImagesSettingsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetAllowedImagesSettingsResult_ImageCriteria:
+			return deserializeImageCriterionList(d, schemas.GetAllowedImagesSettingsResult_ImageCriteria, &v.ImageCriteria)
+		case schemas.GetAllowedImagesSettingsResult_ManagedBy:
+			var ev string
+			if err := d.ReadString(schemas.GetAllowedImagesSettingsResult_ManagedBy, &ev); err != nil {
+				return err
+			}
+			v.ManagedBy = types.ManagedBy(ev)
+			return nil
+		case schemas.GetAllowedImagesSettingsResult_State:
+			v.State = new(string)
+			return d.ReadString(schemas.GetAllowedImagesSettingsResult_State, v.State)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetAllowedImagesSettingsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetAllowedImagesSettings, schemas.GetAllowedImagesSettingsRequest, schemas.GetAllowedImagesSettingsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpGetAllowedImagesSettings{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetAllowedImagesSettings, schemas.GetAllowedImagesSettingsRequest, schemas.GetAllowedImagesSettingsResult), output: &GetAllowedImagesSettingsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpGetAllowedImagesSettings{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetAllowedImagesSettings"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetAllowedImagesSettings(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -164,22 +161,8 @@ func (c *Client) addOperationGetAllowedImagesSettingsMiddlewares(stack *middlewa
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetAllowedImagesSettings(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetAllowedImagesSettings",
-	}
 }

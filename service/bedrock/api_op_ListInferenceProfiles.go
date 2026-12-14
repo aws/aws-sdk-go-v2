@@ -5,10 +5,10 @@ package bedrock
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/bedrock/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/bedrock/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns a list of inference profiles that you can use. For more information,
@@ -43,6 +43,20 @@ type ListInferenceProfilesInput struct {
 	// this field to return the next batch of results.
 	NextToken *string
 
+	// The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the
+	// project's trusted access program participation when determining which
+	// system-defined inference profiles to return. The project must belong to your
+	// account in the same AWS Region and partition as the request.
+	//
+	// If you omit this parameter or specify default , Amazon Bedrock uses your
+	// account's participation, including organization inheritance.
+	//
+	// A project that doesn't exist or is archived causes a ValidationException .
+	// Specifying a project other than default with typeEquals set to APPLICATION also
+	// causes a ValidationException . Omit typeEquals or set it to SYSTEM_DEFINED to
+	// list system-defined inference profiles for the project.
+	ProjectIdentifier *string
+
 	// Filters for inference profiles that match the type you specify.
 	//
 	//   - SYSTEM_DEFINED – The inference profile is defined by Amazon Bedrock. You can
@@ -54,6 +68,27 @@ type ListInferenceProfilesInput struct {
 	TypeEquals types.InferenceProfileType
 
 	noSmithyDocumentSerde
+}
+
+func (v *ListInferenceProfilesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListInferenceProfilesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListInferenceProfilesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListInferenceProfilesRequest_maxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListInferenceProfilesRequest_nextToken, *v.NextToken)
+	}
+	if v.ProjectIdentifier != nil {
+		s.WriteString(schemas.ListInferenceProfilesRequest_projectIdentifier, *v.ProjectIdentifier)
+	}
+	if v.TypeEquals != "" {
+		s.WriteString(schemas.ListInferenceProfilesRequest_typeEquals, string(v.TypeEquals))
+	}
 }
 
 type ListInferenceProfilesOutput struct {
@@ -72,74 +107,50 @@ type ListInferenceProfilesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListInferenceProfilesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListInferenceProfilesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListInferenceProfilesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InferenceProfileSummaries != nil {
+		serializeInferenceProfileSummaries(s, schemas.ListInferenceProfilesResponse_inferenceProfileSummaries, v.InferenceProfileSummaries)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListInferenceProfilesResponse_nextToken, *v.NextToken)
+	}
+}
+func (v *ListInferenceProfilesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListInferenceProfilesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListInferenceProfilesResponse_inferenceProfileSummaries:
+			return deserializeInferenceProfileSummaries(d, schemas.ListInferenceProfilesResponse_inferenceProfileSummaries, &v.InferenceProfileSummaries)
+		case schemas.ListInferenceProfilesResponse_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListInferenceProfilesResponse_nextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListInferenceProfilesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListInferenceProfiles, schemas.ListInferenceProfilesRequest, schemas.ListInferenceProfilesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpListInferenceProfiles{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListInferenceProfiles, schemas.ListInferenceProfilesRequest, schemas.ListInferenceProfilesResponse), output: &ListInferenceProfilesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpListInferenceProfiles{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListInferenceProfiles"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListInferenceProfiles(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -152,12 +163,6 @@ func (c *Client) addOperationListInferenceProfilesMiddlewares(stack *middleware.
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -262,11 +267,3 @@ type ListInferenceProfilesAPIClient interface {
 }
 
 var _ ListInferenceProfilesAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListInferenceProfiles(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListInferenceProfiles",
-	}
-}

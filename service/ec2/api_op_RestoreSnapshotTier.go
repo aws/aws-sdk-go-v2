@@ -4,10 +4,9 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -63,6 +62,27 @@ type RestoreSnapshotTierInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RestoreSnapshotTierInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RestoreSnapshotTierRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RestoreSnapshotTierInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.RestoreSnapshotTierRequest_DryRun, *v.DryRun)
+	}
+	if v.PermanentRestore != nil {
+		s.WriteBool(schemas.RestoreSnapshotTierRequest_PermanentRestore, *v.PermanentRestore)
+	}
+	if v.SnapshotId != nil {
+		s.WriteString(schemas.RestoreSnapshotTierRequest_SnapshotId, *v.SnapshotId)
+	}
+	if v.TemporaryRestoreDays != nil {
+		s.WriteInt32(schemas.RestoreSnapshotTierRequest_TemporaryRestoreDays, *v.TemporaryRestoreDays)
+	}
+}
+
 type RestoreSnapshotTierOutput struct {
 
 	// Indicates whether the snapshot is permanently restored. true indicates a
@@ -85,77 +105,66 @@ type RestoreSnapshotTierOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RestoreSnapshotTierOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RestoreSnapshotTierResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RestoreSnapshotTierOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IsPermanentRestore != nil {
+		s.WriteBool(schemas.RestoreSnapshotTierResult_IsPermanentRestore, *v.IsPermanentRestore)
+	}
+	if v.RestoreDuration != nil {
+		s.WriteInt32(schemas.RestoreSnapshotTierResult_RestoreDuration, *v.RestoreDuration)
+	}
+	if v.RestoreStartTime != nil {
+		s.WriteTime(schemas.RestoreSnapshotTierResult_RestoreStartTime, *v.RestoreStartTime)
+	}
+	if v.SnapshotId != nil {
+		s.WriteString(schemas.RestoreSnapshotTierResult_SnapshotId, *v.SnapshotId)
+	}
+}
+func (v *RestoreSnapshotTierOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RestoreSnapshotTierResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RestoreSnapshotTierResult_IsPermanentRestore:
+			v.IsPermanentRestore = new(bool)
+			return d.ReadBool(schemas.RestoreSnapshotTierResult_IsPermanentRestore, v.IsPermanentRestore)
+		case schemas.RestoreSnapshotTierResult_RestoreDuration:
+			v.RestoreDuration = new(int32)
+			return d.ReadInt32(schemas.RestoreSnapshotTierResult_RestoreDuration, v.RestoreDuration)
+		case schemas.RestoreSnapshotTierResult_RestoreStartTime:
+			v.RestoreStartTime = new(time.Time)
+			return d.ReadTime(schemas.RestoreSnapshotTierResult_RestoreStartTime, v.RestoreStartTime)
+		case schemas.RestoreSnapshotTierResult_SnapshotId:
+			v.SnapshotId = new(string)
+			return d.ReadString(schemas.RestoreSnapshotTierResult_SnapshotId, v.SnapshotId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationRestoreSnapshotTierMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RestoreSnapshotTier, schemas.RestoreSnapshotTierRequest, schemas.RestoreSnapshotTierResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpRestoreSnapshotTier{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RestoreSnapshotTier, schemas.RestoreSnapshotTierRequest, schemas.RestoreSnapshotTierResult), output: &RestoreSnapshotTierOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpRestoreSnapshotTier{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "RestoreSnapshotTier"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpRestoreSnapshotTierValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opRestoreSnapshotTier(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -170,22 +179,8 @@ func (c *Client) addOperationRestoreSnapshotTierMiddlewares(stack *middleware.St
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opRestoreSnapshotTier(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "RestoreSnapshotTier",
-	}
 }

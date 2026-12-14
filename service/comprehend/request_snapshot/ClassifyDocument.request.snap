@@ -1,0 +1,7 @@
+POST /service/Comprehend_20171127/operation/ClassifyDocument
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿eBytesDblobtDocumentReaderConfig¿rDocumentReadActionxTEXTRACT_DETECT_DOCUMENT_TEXTpDocumentReadModeoSERVICE_DEFAULTlFeatureTypesŸfTABLESfTABLESÿÿkEndpointArno__EndpointArn__dTexth__Text__ÿ

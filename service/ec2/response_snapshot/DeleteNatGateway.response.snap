@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteNatGatewayResponse><natGatewayId>__NatGatewayId__</natGatewayId></DeleteNatGatewayResponse>

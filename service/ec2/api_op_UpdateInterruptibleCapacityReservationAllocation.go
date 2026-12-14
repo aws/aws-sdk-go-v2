@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 //	Modifies the number of instances allocated to an interruptible reservation,
@@ -38,18 +37,45 @@ type UpdateInterruptibleCapacityReservationAllocationInput struct {
 	// This member is required.
 	CapacityReservationId *string
 
-	//  The new number of instances to allocate. Enter a higher number to add more
-	// capacity to share, or a lower number to reclaim capacity to your source Capacity
-	// Reservation.
-	//
-	// This member is required.
-	TargetInstanceCount *int32
-
 	//  Checks whether you have the required permissions for the action, without
 	// actually making the request, and provides an error response.
 	DryRun *bool
 
+	//  The new number of instances to allocate. Enter a higher number to add more
+	// capacity to share, or a lower number to reclaim capacity to your source Capacity
+	// Reservation.
+	TargetInstanceCount *int32
+
+	//  Specifies the updated behavior for the interruptible Capacity Reservation when
+	// you reduce its allocation to zero instances. Specify retain to keep the
+	// interruptible Capacity Reservation active at zero capacity so that you can
+	// allocate instances to it again later. Specify default to cancel the
+	// interruptible Capacity Reservation and return the capacity to your source
+	// Capacity Reservation.
+	ZeroSizePreference types.ZeroSizePreference
+
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateInterruptibleCapacityReservationAllocationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateInterruptibleCapacityReservationAllocationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateInterruptibleCapacityReservationAllocationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CapacityReservationId != nil {
+		s.WriteString(schemas.UpdateInterruptibleCapacityReservationAllocationRequest_CapacityReservationId, *v.CapacityReservationId)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.UpdateInterruptibleCapacityReservationAllocationRequest_DryRun, *v.DryRun)
+	}
+	if v.TargetInstanceCount != nil {
+		s.WriteInt32(schemas.UpdateInterruptibleCapacityReservationAllocationRequest_TargetInstanceCount, *v.TargetInstanceCount)
+	}
+	if v.ZeroSizePreference != "" {
+		s.WriteString(schemas.UpdateInterruptibleCapacityReservationAllocationRequest_ZeroSizePreference, string(v.ZeroSizePreference))
+	}
 }
 
 type UpdateInterruptibleCapacityReservationAllocationOutput struct {
@@ -80,77 +106,86 @@ type UpdateInterruptibleCapacityReservationAllocationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateInterruptibleCapacityReservationAllocationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateInterruptibleCapacityReservationAllocationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateInterruptibleCapacityReservationAllocationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InstanceCount != nil {
+		s.WriteInt32(schemas.UpdateInterruptibleCapacityReservationAllocationResult_InstanceCount, *v.InstanceCount)
+	}
+	if v.InterruptibleCapacityReservationId != nil {
+		s.WriteString(schemas.UpdateInterruptibleCapacityReservationAllocationResult_InterruptibleCapacityReservationId, *v.InterruptibleCapacityReservationId)
+	}
+	if v.InterruptionType != "" {
+		s.WriteString(schemas.UpdateInterruptibleCapacityReservationAllocationResult_InterruptionType, string(v.InterruptionType))
+	}
+	if v.SourceCapacityReservationId != nil {
+		s.WriteString(schemas.UpdateInterruptibleCapacityReservationAllocationResult_SourceCapacityReservationId, *v.SourceCapacityReservationId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.UpdateInterruptibleCapacityReservationAllocationResult_Status, string(v.Status))
+	}
+	if v.TargetInstanceCount != nil {
+		s.WriteInt32(schemas.UpdateInterruptibleCapacityReservationAllocationResult_TargetInstanceCount, *v.TargetInstanceCount)
+	}
+}
+func (v *UpdateInterruptibleCapacityReservationAllocationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateInterruptibleCapacityReservationAllocationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateInterruptibleCapacityReservationAllocationResult_InstanceCount:
+			v.InstanceCount = new(int32)
+			return d.ReadInt32(schemas.UpdateInterruptibleCapacityReservationAllocationResult_InstanceCount, v.InstanceCount)
+		case schemas.UpdateInterruptibleCapacityReservationAllocationResult_InterruptibleCapacityReservationId:
+			v.InterruptibleCapacityReservationId = new(string)
+			return d.ReadString(schemas.UpdateInterruptibleCapacityReservationAllocationResult_InterruptibleCapacityReservationId, v.InterruptibleCapacityReservationId)
+		case schemas.UpdateInterruptibleCapacityReservationAllocationResult_InterruptionType:
+			var ev string
+			if err := d.ReadString(schemas.UpdateInterruptibleCapacityReservationAllocationResult_InterruptionType, &ev); err != nil {
+				return err
+			}
+			v.InterruptionType = types.InterruptionType(ev)
+			return nil
+		case schemas.UpdateInterruptibleCapacityReservationAllocationResult_SourceCapacityReservationId:
+			v.SourceCapacityReservationId = new(string)
+			return d.ReadString(schemas.UpdateInterruptibleCapacityReservationAllocationResult_SourceCapacityReservationId, v.SourceCapacityReservationId)
+		case schemas.UpdateInterruptibleCapacityReservationAllocationResult_Status:
+			var ev string
+			if err := d.ReadString(schemas.UpdateInterruptibleCapacityReservationAllocationResult_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.InterruptibleCapacityReservationAllocationStatus(ev)
+			return nil
+		case schemas.UpdateInterruptibleCapacityReservationAllocationResult_TargetInstanceCount:
+			v.TargetInstanceCount = new(int32)
+			return d.ReadInt32(schemas.UpdateInterruptibleCapacityReservationAllocationResult_TargetInstanceCount, v.TargetInstanceCount)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateInterruptibleCapacityReservationAllocationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateInterruptibleCapacityReservationAllocation, schemas.UpdateInterruptibleCapacityReservationAllocationRequest, schemas.UpdateInterruptibleCapacityReservationAllocationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpUpdateInterruptibleCapacityReservationAllocation{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateInterruptibleCapacityReservationAllocation, schemas.UpdateInterruptibleCapacityReservationAllocationRequest, schemas.UpdateInterruptibleCapacityReservationAllocationResult), output: &UpdateInterruptibleCapacityReservationAllocationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpUpdateInterruptibleCapacityReservationAllocation{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateInterruptibleCapacityReservationAllocation"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateInterruptibleCapacityReservationAllocationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateInterruptibleCapacityReservationAllocation(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -165,22 +200,8 @@ func (c *Client) addOperationUpdateInterruptibleCapacityReservationAllocationMid
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateInterruptibleCapacityReservationAllocation(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateInterruptibleCapacityReservationAllocation",
-	}
 }

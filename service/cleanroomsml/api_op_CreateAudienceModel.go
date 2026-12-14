@@ -4,10 +4,9 @@ package cleanroomsml
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cleanroomsml/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -88,6 +87,36 @@ type CreateAudienceModelInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateAudienceModelInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateAudienceModelRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateAudienceModelInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.CreateAudienceModelRequest_description, *v.Description)
+	}
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.CreateAudienceModelRequest_kmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateAudienceModelRequest_name, *v.Name)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateAudienceModelRequest_tags, v.Tags)
+	}
+	if v.TrainingDataEndTime != nil {
+		s.WriteTime(schemas.CreateAudienceModelRequest_trainingDataEndTime, *v.TrainingDataEndTime)
+	}
+	if v.TrainingDataStartTime != nil {
+		s.WriteTime(schemas.CreateAudienceModelRequest_trainingDataStartTime, *v.TrainingDataStartTime)
+	}
+	if v.TrainingDatasetArn != nil {
+		s.WriteString(schemas.CreateAudienceModelRequest_trainingDatasetArn, *v.TrainingDatasetArn)
+	}
+}
+
 type CreateAudienceModelOutput struct {
 
 	// The Amazon Resource Name (ARN) of the audience model.
@@ -101,77 +130,48 @@ type CreateAudienceModelOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateAudienceModelOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateAudienceModelResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateAudienceModelOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AudienceModelArn != nil {
+		s.WriteString(schemas.CreateAudienceModelResponse_audienceModelArn, *v.AudienceModelArn)
+	}
+}
+func (v *CreateAudienceModelOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateAudienceModelResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateAudienceModelResponse_audienceModelArn:
+			v.AudienceModelArn = new(string)
+			return d.ReadString(schemas.CreateAudienceModelResponse_audienceModelArn, v.AudienceModelArn)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateAudienceModelMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateAudienceModel, schemas.CreateAudienceModelRequest, schemas.CreateAudienceModelResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateAudienceModel{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateAudienceModel, schemas.CreateAudienceModelRequest, schemas.CreateAudienceModelResponse), output: &CreateAudienceModelOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateAudienceModel{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateAudienceModel"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateAudienceModelValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateAudienceModel(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -186,22 +186,8 @@ func (c *Client) addOperationCreateAudienceModelMiddlewares(stack *middleware.St
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateAudienceModel(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateAudienceModel",
-	}
 }

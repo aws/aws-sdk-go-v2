@@ -4,14 +4,17 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Sets or replaces the criteria for Allowed AMIs.
+//
+// The ImageCriteria can include up to:
+//
+//   - 10 ImageCriterion
 //
 // The Allowed AMIs feature does not restrict the AMIs owned by your account.
 // Regardless of the criteria you set, the AMIs created by your account will always
@@ -51,6 +54,21 @@ type ReplaceImageCriteriaInAllowedImagesSettingsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ReplaceImageCriteriaInAllowedImagesSettingsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ReplaceImageCriteriaInAllowedImagesSettingsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ReplaceImageCriteriaInAllowedImagesSettingsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ReplaceImageCriteriaInAllowedImagesSettingsRequest_DryRun, *v.DryRun)
+	}
+	if v.ImageCriteria != nil {
+		serializeImageCriterionRequestList(s, schemas.ReplaceImageCriteriaInAllowedImagesSettingsRequest_ImageCriteria, v.ImageCriteria)
+	}
+}
+
 type ReplaceImageCriteriaInAllowedImagesSettingsOutput struct {
 
 	// Returns true if the request succeeds; otherwise, it returns an error.
@@ -62,74 +80,45 @@ type ReplaceImageCriteriaInAllowedImagesSettingsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ReplaceImageCriteriaInAllowedImagesSettingsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ReplaceImageCriteriaInAllowedImagesSettingsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ReplaceImageCriteriaInAllowedImagesSettingsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReturnValue != nil {
+		s.WriteBool(schemas.ReplaceImageCriteriaInAllowedImagesSettingsResult_ReturnValue, *v.ReturnValue)
+	}
+}
+func (v *ReplaceImageCriteriaInAllowedImagesSettingsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ReplaceImageCriteriaInAllowedImagesSettingsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ReplaceImageCriteriaInAllowedImagesSettingsResult_ReturnValue:
+			v.ReturnValue = new(bool)
+			return d.ReadBool(schemas.ReplaceImageCriteriaInAllowedImagesSettingsResult_ReturnValue, v.ReturnValue)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationReplaceImageCriteriaInAllowedImagesSettingsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ReplaceImageCriteriaInAllowedImagesSettings, schemas.ReplaceImageCriteriaInAllowedImagesSettingsRequest, schemas.ReplaceImageCriteriaInAllowedImagesSettingsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpReplaceImageCriteriaInAllowedImagesSettings{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ReplaceImageCriteriaInAllowedImagesSettings, schemas.ReplaceImageCriteriaInAllowedImagesSettingsRequest, schemas.ReplaceImageCriteriaInAllowedImagesSettingsResult), output: &ReplaceImageCriteriaInAllowedImagesSettingsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpReplaceImageCriteriaInAllowedImagesSettings{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ReplaceImageCriteriaInAllowedImagesSettings"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opReplaceImageCriteriaInAllowedImagesSettings(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -144,22 +133,8 @@ func (c *Client) addOperationReplaceImageCriteriaInAllowedImagesSettingsMiddlewa
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opReplaceImageCriteriaInAllowedImagesSettings(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ReplaceImageCriteriaInAllowedImagesSettings",
-	}
 }

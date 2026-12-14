@@ -5,16 +5,33 @@ package elasticbeanstalk
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elasticbeanstalk/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elasticbeanstalk/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithytime "github.com/aws/smithy-go/time"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	smithywaiter "github.com/aws/smithy-go/waiter"
 	"time"
 )
 
 // Returns descriptions for existing environments.
+//
+// This action only returns information about environments that the calling
+// principle has IAM permissions to access. For example, consider a case where a
+// user only has permission to access one of three environments. When the user
+// calls the DescribeEnvironments action, the response will only include the one
+// environment that the user has permission to access instead of all three
+// environments. If the user doesn’t have access to any of the environments an
+// empty result is returned.
+//
+// The [AWSElasticBeanstalkReadOnly] managed policy allows operators to view information about resources
+// related to Elastic Beanstalk environments. For more information, see [Managing Elastic Beanstalk user policies]in the
+// Elastic Beanstalk Developer Guide. For detailed instructions to attach a policy
+// to a user or group, see the section [Controlling access with managed policies]in the same topic.
+//
+// [AWSElasticBeanstalkReadOnly]: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSElasticBeanstalkReadOnly.html
+// [Managing Elastic Beanstalk user policies]: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.iam.managed-policies.html
+// [Controlling access with managed policies]: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.iam.managed-policies.html#iam-userpolicies-managed
 func (c *Client) DescribeEnvironments(ctx context.Context, params *DescribeEnvironmentsInput, optFns ...func(*Options)) (*DescribeEnvironmentsOutput, error) {
 	if params == nil {
 		params = &DescribeEnvironmentsInput{}
@@ -33,16 +50,16 @@ func (c *Client) DescribeEnvironments(ctx context.Context, params *DescribeEnvir
 // Request to describe one or more environments.
 type DescribeEnvironmentsInput struct {
 
-	// If specified, AWS Elastic Beanstalk restricts the returned descriptions to
-	// include only those that are associated with this application.
+	// If specified, Elastic Beanstalk restricts the returned descriptions to include
+	// only those that are associated with this application.
 	ApplicationName *string
 
-	// If specified, AWS Elastic Beanstalk restricts the returned descriptions to
-	// include only those that have the specified IDs.
+	// If specified, Elastic Beanstalk restricts the returned descriptions to include
+	// only those that have the specified IDs.
 	EnvironmentIds []string
 
-	// If specified, AWS Elastic Beanstalk restricts the returned descriptions to
-	// include only those that have the specified names.
+	// If specified, Elastic Beanstalk restricts the returned descriptions to include
+	// only those that have the specified names.
 	EnvironmentNames []string
 
 	// Indicates whether to include deleted environments:
@@ -71,11 +88,44 @@ type DescribeEnvironmentsInput struct {
 	// If no NextToken is specified, the first page is retrieved.
 	NextToken *string
 
-	// If specified, AWS Elastic Beanstalk restricts the returned descriptions to
-	// include only those that are associated with this application version.
+	// If specified, Elastic Beanstalk restricts the returned descriptions to include
+	// only those that are associated with this application version.
 	VersionLabel *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DescribeEnvironmentsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeEnvironmentsMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeEnvironmentsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplicationName != nil {
+		s.WriteString(schemas.DescribeEnvironmentsMessage_ApplicationName, *v.ApplicationName)
+	}
+	if v.EnvironmentIds != nil {
+		serializeEnvironmentIdList(s, schemas.DescribeEnvironmentsMessage_EnvironmentIds, v.EnvironmentIds)
+	}
+	if v.EnvironmentNames != nil {
+		serializeEnvironmentNamesList(s, schemas.DescribeEnvironmentsMessage_EnvironmentNames, v.EnvironmentNames)
+	}
+	if v.IncludeDeleted != nil {
+		s.WriteBool(schemas.DescribeEnvironmentsMessage_IncludeDeleted, *v.IncludeDeleted)
+	}
+	if v.IncludedDeletedBackTo != nil {
+		s.WriteTime(schemas.DescribeEnvironmentsMessage_IncludedDeletedBackTo, *v.IncludedDeletedBackTo)
+	}
+	if v.MaxRecords != nil {
+		s.WriteInt32(schemas.DescribeEnvironmentsMessage_MaxRecords, *v.MaxRecords)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeEnvironmentsMessage_NextToken, *v.NextToken)
+	}
+	if v.VersionLabel != nil {
+		s.WriteString(schemas.DescribeEnvironmentsMessage_VersionLabel, *v.VersionLabel)
+	}
 }
 
 // Result message containing a list of environment descriptions.
@@ -94,74 +144,50 @@ type DescribeEnvironmentsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeEnvironmentsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EnvironmentDescriptionsMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeEnvironmentsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Environments != nil {
+		serializeEnvironmentDescriptionsList(s, schemas.EnvironmentDescriptionsMessage_Environments, v.Environments)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.EnvironmentDescriptionsMessage_NextToken, *v.NextToken)
+	}
+}
+func (v *DescribeEnvironmentsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EnvironmentDescriptionsMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EnvironmentDescriptionsMessage_Environments:
+			return deserializeEnvironmentDescriptionsList(d, schemas.EnvironmentDescriptionsMessage_Environments, &v.Environments)
+		case schemas.EnvironmentDescriptionsMessage_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.EnvironmentDescriptionsMessage_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeEnvironmentsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeEnvironments, schemas.DescribeEnvironmentsMessage, schemas.EnvironmentDescriptionsMessage)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeEnvironments{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeEnvironments, schemas.DescribeEnvironmentsMessage, schemas.EnvironmentDescriptionsMessage), output: &DescribeEnvironmentsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeEnvironments{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeEnvironments"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeEnvironments(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -174,12 +200,6 @@ func (c *Client) addOperationDescribeEnvironmentsMiddlewares(stack *middleware.S
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -818,11 +838,3 @@ type DescribeEnvironmentsAPIClient interface {
 }
 
 var _ DescribeEnvironmentsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeEnvironments(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeEnvironments",
-	}
-}

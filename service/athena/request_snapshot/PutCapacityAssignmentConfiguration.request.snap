@@ -1,0 +1,5 @@
+PUT /capacity-reservations/__CapacityReservationName__/assignment-configuration
+
+Content-Type: application/json
+
+{"CapacityAssignments":[{"WorkGroupNames":["__Member__","__Member__"]},{"WorkGroupNames":["__Member__","__Member__"]}]}

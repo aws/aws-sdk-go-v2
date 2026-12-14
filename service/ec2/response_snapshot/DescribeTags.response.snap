@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeTagsResponse><nextToken>__NextToken__</nextToken><tagSet><item><key>__Key__</key><resourceId>__ResourceId__</resourceId><resourceType>capacity-reservation</resourceType><value>__Value__</value></item><item><key>__Key__</key><resourceId>__ResourceId__</resourceId><resourceType>capacity-reservation</resourceType><value>__Value__</value></item></tagSet></DescribeTagsResponse>

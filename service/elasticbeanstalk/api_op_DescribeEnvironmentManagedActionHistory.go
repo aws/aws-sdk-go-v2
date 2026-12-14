@@ -5,10 +5,10 @@ package elasticbeanstalk
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elasticbeanstalk/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elasticbeanstalk/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Lists an environment's completed and failed managed actions.
@@ -45,6 +45,27 @@ type DescribeEnvironmentManagedActionHistoryInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeEnvironmentManagedActionHistoryInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeEnvironmentManagedActionHistoryRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeEnvironmentManagedActionHistoryInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EnvironmentId != nil {
+		s.WriteString(schemas.DescribeEnvironmentManagedActionHistoryRequest_EnvironmentId, *v.EnvironmentId)
+	}
+	if v.EnvironmentName != nil {
+		s.WriteString(schemas.DescribeEnvironmentManagedActionHistoryRequest_EnvironmentName, *v.EnvironmentName)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.DescribeEnvironmentManagedActionHistoryRequest_MaxItems, *v.MaxItems)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeEnvironmentManagedActionHistoryRequest_NextToken, *v.NextToken)
+	}
+}
+
 // A result message containing a list of completed and failed managed actions.
 type DescribeEnvironmentManagedActionHistoryOutput struct {
 
@@ -60,74 +81,50 @@ type DescribeEnvironmentManagedActionHistoryOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeEnvironmentManagedActionHistoryOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeEnvironmentManagedActionHistoryResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeEnvironmentManagedActionHistoryOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ManagedActionHistoryItems != nil {
+		serializeManagedActionHistoryItems(s, schemas.DescribeEnvironmentManagedActionHistoryResult_ManagedActionHistoryItems, v.ManagedActionHistoryItems)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeEnvironmentManagedActionHistoryResult_NextToken, *v.NextToken)
+	}
+}
+func (v *DescribeEnvironmentManagedActionHistoryOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeEnvironmentManagedActionHistoryResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeEnvironmentManagedActionHistoryResult_ManagedActionHistoryItems:
+			return deserializeManagedActionHistoryItems(d, schemas.DescribeEnvironmentManagedActionHistoryResult_ManagedActionHistoryItems, &v.ManagedActionHistoryItems)
+		case schemas.DescribeEnvironmentManagedActionHistoryResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeEnvironmentManagedActionHistoryResult_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeEnvironmentManagedActionHistoryMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeEnvironmentManagedActionHistory, schemas.DescribeEnvironmentManagedActionHistoryRequest, schemas.DescribeEnvironmentManagedActionHistoryResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeEnvironmentManagedActionHistory{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeEnvironmentManagedActionHistory, schemas.DescribeEnvironmentManagedActionHistoryRequest, schemas.DescribeEnvironmentManagedActionHistoryResult), output: &DescribeEnvironmentManagedActionHistoryOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeEnvironmentManagedActionHistory{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeEnvironmentManagedActionHistory"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeEnvironmentManagedActionHistory(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -140,12 +137,6 @@ func (c *Client) addOperationDescribeEnvironmentManagedActionHistoryMiddlewares(
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -249,11 +240,3 @@ type DescribeEnvironmentManagedActionHistoryAPIClient interface {
 }
 
 var _ DescribeEnvironmentManagedActionHistoryAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeEnvironmentManagedActionHistory(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeEnvironmentManagedActionHistory",
-	}
-}

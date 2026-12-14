@@ -1,0 +1,7 @@
+POST /service/AWS242ServiceCatalogService/operation/DescribePortfolioShares
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿hPageSizeiPageTokenm__PageToken__kPortfolioIdo__PortfolioId__dTypegACCOUNTÿ

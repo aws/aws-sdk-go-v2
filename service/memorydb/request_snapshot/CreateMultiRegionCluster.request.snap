@@ -1,0 +1,7 @@
+POST /service/AmazonMemoryDB/operation/CreateMultiRegionCluster
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kDescriptiono__Description__fEnginej__Engine__mEngineVersionq__EngineVersion__xMultiRegionClusterNameSuffixx __MultiRegionClusterNameSuffix__xMultiRegionParameterGroupNamex!__MultiRegionParameterGroupName__hNodeTypel__NodeType__iNumShardsjTLSEnabledõdTagsŸ¿cKeyg__Key__eValuei__Value__ÿ¿cKeyg__Key__eValuei__Value__ÿÿÿ

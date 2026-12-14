@@ -5,10 +5,11 @@ package marketplaceagreement
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/marketplaceagreement/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/marketplaceagreement/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
+	"time"
 )
 
 // Creates an agreement request that acts as a quote for the terms you want to
@@ -52,6 +53,11 @@ type CreateAgreementRequestInput struct {
 	// This member is required.
 	RequestedTerms []types.RequestedTerm
 
+	// The contact information of the acceptor.
+	//
+	// Don't provide this parameter if the intent is AMEND .
+	AcceptorContact *types.AcceptorContact
+
 	// The agreement proposal signed by the proposer. The proposal includes the
 	// requested resources and the terms that outline an agreement outcome.
 	//
@@ -74,15 +80,81 @@ type CreateAgreementRequestInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateAgreementRequestInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateAgreementRequestInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateAgreementRequestInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceptorContact != nil {
+		s.WriteStruct(schemas.CreateAgreementRequestInput_acceptorContact)
+		v.AcceptorContact.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AgreementProposalIdentifier != nil {
+		s.WriteString(schemas.CreateAgreementRequestInput_agreementProposalIdentifier, *v.AgreementProposalIdentifier)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateAgreementRequestInput_clientToken, *v.ClientToken)
+	}
+	if v.Intent != "" {
+		s.WriteString(schemas.CreateAgreementRequestInput_intent, string(v.Intent))
+	}
+	if v.RequestedTerms != nil {
+		serializeRequestedTermList(s, schemas.CreateAgreementRequestInput_requestedTerms, v.RequestedTerms)
+	}
+	if v.SourceAgreementIdentifier != nil {
+		s.WriteString(schemas.CreateAgreementRequestInput_sourceAgreementIdentifier, *v.SourceAgreementIdentifier)
+	}
+	if v.TaxConfiguration != nil {
+		s.WriteStruct(schemas.CreateAgreementRequestInput_taxConfiguration)
+		v.TaxConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type CreateAgreementRequestOutput struct {
 
 	// The unique identifier of the agreement request created. Use this identifier
 	// with AcceptAgreementRequest to accept the agreement.
 	AgreementRequestId *string
 
+	// The type of agreement (for example, PurchaseAgreement ).
+	AgreementType *string
+
+	// Indicates whether the agreement request requires approval before it can be
+	// accepted. Values are REQUIRED and NOT_REQUIRED .
+	ApprovalRequirement types.ApprovalRequirement
+
 	// Provides details of the charges associated with the agreement request. This is
 	// only applicable when a request is created for PurchaseAgreement .
 	ChargeSummary *types.ChargeSummary
+
+	// The date and time when the agreement request was created.
+	CreatedAt *time.Time
+
+	// The current status of the agreement request. Possible values include:
+	//
+	//   - DRAFT – The agreement request has been created but not yet submitted for
+	//   approval.
+	//
+	//   - PENDING_APPROVAL – The agreement request is waiting for one or more
+	//   approvers to decide.
+	//
+	//   - APPROVED – All required approvals have been granted, but the agreement
+	//   request wasn't accepted automatically. Call AcceptAgreementRequest to accept
+	//   it. If the call fails, its error explains why.
+	//
+	//   - ACCEPTED – The agreement request has been accepted and the resulting
+	//   agreement has been created.
+	//
+	//   - REJECTED – At least one approver rejected the agreement request. It won't
+	//   proceed.
+	//
+	//   - CANCELLED – The agreement request was cancelled before completion, by the
+	//   acceptor or because the acceptor's account left its AWS organization.
+	Status types.AgreementRequestStatus
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -90,65 +162,85 @@ type CreateAgreementRequestOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateAgreementRequestOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateAgreementRequestOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateAgreementRequestOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgreementRequestId != nil {
+		s.WriteString(schemas.CreateAgreementRequestOutput_agreementRequestId, *v.AgreementRequestId)
+	}
+	if v.AgreementType != nil {
+		s.WriteString(schemas.CreateAgreementRequestOutput_agreementType, *v.AgreementType)
+	}
+	if v.ApprovalRequirement != "" {
+		s.WriteString(schemas.CreateAgreementRequestOutput_approvalRequirement, string(v.ApprovalRequirement))
+	}
+	if v.ChargeSummary != nil {
+		s.WriteStruct(schemas.CreateAgreementRequestOutput_chargeSummary)
+		v.ChargeSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.CreateAgreementRequestOutput_createdAt, *v.CreatedAt)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CreateAgreementRequestOutput_status, string(v.Status))
+	}
+}
+func (v *CreateAgreementRequestOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateAgreementRequestOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateAgreementRequestOutput_agreementRequestId:
+			v.AgreementRequestId = new(string)
+			return d.ReadString(schemas.CreateAgreementRequestOutput_agreementRequestId, v.AgreementRequestId)
+		case schemas.CreateAgreementRequestOutput_agreementType:
+			v.AgreementType = new(string)
+			return d.ReadString(schemas.CreateAgreementRequestOutput_agreementType, v.AgreementType)
+		case schemas.CreateAgreementRequestOutput_approvalRequirement:
+			var ev string
+			if err := d.ReadString(schemas.CreateAgreementRequestOutput_approvalRequirement, &ev); err != nil {
+				return err
+			}
+			v.ApprovalRequirement = types.ApprovalRequirement(ev)
+			return nil
+		case schemas.CreateAgreementRequestOutput_chargeSummary:
+			v.ChargeSummary = &types.ChargeSummary{}
+			return v.ChargeSummary.Deserialize(d)
+		case schemas.CreateAgreementRequestOutput_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateAgreementRequestOutput_createdAt, v.CreatedAt)
+		case schemas.CreateAgreementRequestOutput_status:
+			var ev string
+			if err := d.ReadString(schemas.CreateAgreementRequestOutput_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.AgreementRequestStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateAgreementRequestMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateAgreementRequest, schemas.CreateAgreementRequestInput, schemas.CreateAgreementRequestOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson10_serializeOpCreateAgreementRequest{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateAgreementRequest, schemas.CreateAgreementRequestInput, schemas.CreateAgreementRequestOutput), output: &CreateAgreementRequestOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson10_deserializeOpCreateAgreementRequest{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateAgreementRequest"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -158,12 +250,6 @@ func (c *Client) addOperationCreateAgreementRequestMiddlewares(stack *middleware
 		return err
 	}
 	if err = addOpCreateAgreementRequestValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateAgreementRequest(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -176,12 +262,6 @@ func (c *Client) addOperationCreateAgreementRequestMiddlewares(stack *middleware
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -221,12 +301,4 @@ func (m *idempotencyToken_initializeOpCreateAgreementRequest) HandleInitialize(c
 }
 func addIdempotencyToken_opCreateAgreementRequestMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateAgreementRequest{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateAgreementRequest(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateAgreementRequest",
-	}
 }

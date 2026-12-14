@@ -32,6 +32,106 @@
         "com.amazonaws.backup#ARN": {
             "type": "string"
         },
+        "com.amazonaws.backup#AccessPointArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#pattern": "^(arn:aws[a-z-]*:backup:[a-z-\\d]+:\\d{12}:accesspoint/)[\\da-z]{1}[\\da-z-]{1,48}[\\da-z]{1}(?<!-s3alias)(?<!-ext-s3alias)$"
+            }
+        },
+        "com.amazonaws.backup#AccessPointMetadataMap": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.backup#AccessPointMetadataMapKeyString"
+            },
+            "value": {
+                "target": "com.amazonaws.backup#AccessPointMetadataMapValueString"
+            },
+            "traits": {
+                "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.backup#AccessPointMetadataMapKeyString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1
+                }
+            }
+        },
+        "com.amazonaws.backup#AccessPointMetadataMapValueString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1
+                }
+            }
+        },
+        "com.amazonaws.backup#AccessPointName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 3,
+                    "max": 50
+                },
+                "smithy.api#pattern": "^[\\da-z]{1}[\\da-z-]{1,48}[\\da-z]{1}(?<!-s3alias)(?<!-ext-s3alias)$"
+            }
+        },
+        "com.amazonaws.backup#AccessPointPolicy": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 200000
+                }
+            }
+        },
+        "com.amazonaws.backup#AccessPointStatus": {
+            "type": "enum",
+            "members": {
+                "AVAILABLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AVAILABLE"
+                    }
+                },
+                "CREATING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CREATING"
+                    }
+                },
+                "DELETING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DELETING"
+                    }
+                },
+                "DISASSOCIATED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISASSOCIATED"
+                    }
+                },
+                "DISASSOCIATING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISASSOCIATING"
+                    }
+                },
+                "EXPIRED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EXPIRED"
+                    }
+                },
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILED"
+                    }
+                }
+            }
+        },
         "com.amazonaws.backup#AccountId": {
             "type": "string",
             "traits": {
@@ -215,6 +315,12 @@
                 "smithy.api#input": {}
             }
         },
+        "com.amazonaws.backup#BackupAccessPoints": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.backup#ListAccessPointsMember"
+            }
+        },
         "com.amazonaws.backup#BackupJob": {
             "type": "structure",
             "members": {
@@ -245,7 +351,7 @@
                 "VaultType": {
                     "target": "com.amazonaws.backup#string",
                     "traits": {
-                        "smithy.api#documentation": "<p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults and <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults.</p>"
+                        "smithy.api#documentation": "<p>The type of backup vault where the recovery point is stored. Valid values are\n         <code>BACKUP_VAULT</code> for standard backup vaults,\n         <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults, and\n         <code>LOCAL_BACKUP_VAULT</code> for local backup vaults on a backup appliance.</p>"
                     }
                 },
                 "VaultLockState": {
@@ -595,7 +701,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>This is a summary of jobs created \n         or running within the most recent 30 days.</p>\n         <p>The returned summary may contain the following:  \n         Region, Account, State, RestourceType, MessageCategory, \n         StartTime, EndTime, and Count of included jobs.</p>"
+                "smithy.api#documentation": "<p>This is a summary of jobs created \n         or running within the most recent 14 days.</p>\n         <p>The returned summary may contain the following:  \n         Region, Account, State, RestourceType, MessageCategory, \n         StartTime, EndTime, and Count of included jobs.</p>"
             }
         },
         "com.amazonaws.backup#BackupJobSummaryList": {
@@ -890,6 +996,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Contains your scanning configuration for the backup rule and includes the malware scanner, and scan mode of either full or incremental.</p>"
                     }
+                },
+                "LocalBackupConfiguration": {
+                    "target": "com.amazonaws.backup#LocalBackupConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Contains the backup settings for resources that you register with a backup appliance.\n         These settings apply only to registered resources, which always back up to the local\n         backup vault of their appliance. For other resources, Backup ignores this\n         setting.</p>"
+                    }
                 }
             },
             "traits": {
@@ -977,6 +1089,12 @@
                     "target": "com.amazonaws.backup#ScanActions",
                     "traits": {
                         "smithy.api#documentation": "<p>Contains your scanning configuration for the backup rule and includes the malware scanner, and scan mode of either full or incremental.</p>"
+                    }
+                },
+                "LocalBackupConfiguration": {
+                    "target": "com.amazonaws.backup#LocalBackupConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Contains the backup settings for resources that you register with a backup appliance.\n         These settings apply only to registered resources, which always back up to the local\n         backup vault of their appliance. For other resources, Backup ignores this\n         setting.</p>\n         <p>If you don't specify this setting, local backups are copied to the target backup\n         vault of the rule and are retained in the local backup vault for the number of days in\n         the rule's <code>Lifecycle</code>. For snapshot backups, Backup also deletes\n         a local backup earlier if a newer backup of the same resource exists in the local backup\n         vault and the copy to the target backup vault has completed successfully.</p>"
                     }
                 }
             },
@@ -1103,6 +1221,9 @@
             "traits": {
                 "smithy.api#documentation": "<p>Contains metadata about a <code>BackupSelection</code> object.</p>"
             }
+        },
+        "com.amazonaws.backup#BackupVaultArn": {
+            "type": "string"
         },
         "com.amazonaws.backup#BackupVaultEvent": {
             "type": "enum",
@@ -1250,6 +1371,84 @@
                     "traits": {
                         "smithy.api#enumValue": "EKS_BACKUP_OBJECT_FAILED"
                     }
+                },
+                "EKS_RESTORE_MODIFICATION_SUCCESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EKS_RESTORE_MODIFICATION_SUCCESS"
+                    }
+                },
+                "EKS_RESTORE_MODIFICATION_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EKS_RESTORE_MODIFICATION_FAILED"
+                    }
+                },
+                "LOG_BACKUP_PENDING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LOG_BACKUP_PENDING"
+                    }
+                },
+                "LOG_BACKUP_CAPTURING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LOG_BACKUP_CAPTURING"
+                    }
+                },
+                "LOG_BACKUP_NOT_CAPTURING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LOG_BACKUP_NOT_CAPTURING"
+                    }
+                },
+                "LOG_BACKUP_UNKNOWN": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LOG_BACKUP_UNKNOWN"
+                    }
+                },
+                "LOG_BACKUP_RANGE_BREAK": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LOG_BACKUP_RANGE_BREAK"
+                    }
+                },
+                "ACCESS_POINT_AVAILABLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACCESS_POINT_AVAILABLE"
+                    }
+                },
+                "ACCESS_POINT_CREATION_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACCESS_POINT_CREATION_FAILED"
+                    }
+                },
+                "ACCESS_POINT_DELETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACCESS_POINT_DELETED"
+                    }
+                },
+                "ACCESS_POINT_DELETION_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACCESS_POINT_DELETION_FAILED"
+                    }
+                },
+                "ACCESS_POINT_EXPIRED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACCESS_POINT_EXPIRED"
+                    }
+                },
+                "ACCESS_POINT_DISASSOCIATED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACCESS_POINT_DISASSOCIATED"
+                    }
                 }
             }
         },
@@ -1314,7 +1513,7 @@
                     "target": "com.amazonaws.backup#Long2",
                     "traits": {
                         "smithy.api#default": 0,
-                        "smithy.api#documentation": "<p>The number of recovery points that are stored in a backup vault.</p>"
+                        "smithy.api#documentation": "<p>The number of recovery points that are stored in a backup vault. Recovery point count\n         value displayed in the console can be an approximation.</p>"
                     }
                 },
                 "Locked": {
@@ -1345,6 +1544,12 @@
                     "target": "com.amazonaws.backup#EncryptionKeyType",
                     "traits": {
                         "smithy.api#documentation": "<p>The type of encryption key used for the backup vault. Valid values are CUSTOMER_MANAGED_KMS_KEY for customer-managed keys or Amazon Web Services_OWNED_KMS_KEY for Amazon Web Services-owned keys.</p>"
+                    }
+                },
+                "ApplianceArn": {
+                    "target": "com.amazonaws.backup#ARN",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the backup appliance that the local backup vault is\n         associated with. This value is returned only for local backup vaults.</p>"
                     }
                 }
             },
@@ -2027,7 +2232,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>This is a summary of copy jobs created \n         or running within the most recent 30 days.</p>\n         <p>The returned summary may contain the following:  \n         Region, Account, State, RestourceType, MessageCategory, \n         StartTime, EndTime, and Count of included jobs.</p>"
+                "smithy.api#documentation": "<p>This is a summary of copy jobs created \n         or running within the most recent 14 days.</p>\n         <p>The returned summary may contain the following:  \n         Region, Account, State, RestourceType, MessageCategory, \n         StartTime, EndTime, and Count of included jobs.</p>"
             }
         },
         "com.amazonaws.backup#CopyJobSummaryList": {
@@ -2040,6 +2245,112 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.backup#CopyJob"
+            }
+        },
+        "com.amazonaws.backup#CreateBackupAccessPoint": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.backup#CreateBackupAccessPointRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.backup#CreateBackupAccessPointResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.backup#AlreadyExistsException"
+                },
+                {
+                    "target": "com.amazonaws.backup#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.backup#InvalidParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.backup#InvalidRequestException"
+                },
+                {
+                    "target": "com.amazonaws.backup#LimitExceededException"
+                },
+                {
+                    "target": "com.amazonaws.backup#MissingParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.backup#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.backup#ServiceUnavailableException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Creates a backup access point for an Amazon S3 recovery point. A backup access point provides\n         on-demand, read-only access to the backup data in a recovery point through an Amazon S3 access point,\n         without initiating a restore.</p>\n         <p>While a backup access point is active for a recovery point, Backup pauses lifecycle transitions\n         and blocks deletion of that recovery point.</p>",
+                "smithy.api#http": {
+                    "method": "PUT",
+                    "uri": "/backup-access-point/create",
+                    "code": 201
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.backup#CreateBackupAccessPointRequest": {
+            "type": "structure",
+            "members": {
+                "AccessPointMetadata": {
+                    "target": "com.amazonaws.backup#AccessPointMetadataMap",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Metadata for the backup access point. For continuous (point-in-time) recovery points, you must include an\n         <code>AccessPointInTime</code> timestamp (in format <code>2021-11-27T03:30:27Z</code>). The access point\n         provides access to the content present in the backup at that specific time. You can specify any time\n         within the continuous backup's retention period, up to the latest restorable time. For snapshot recovery\n         points, do not include <code>AccessPointInTime</code>.</p>"
+                    }
+                },
+                "AccessPointPolicy": {
+                    "target": "com.amazonaws.backup#AccessPointPolicy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An optional resource-based policy, in JSON format, to apply to the underlying Amazon S3 access\n         point. The policy controls how backup data can be accessed through the access point. If you do not specify\n         a policy, access is governed by the caller's IAM permissions. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.html\">Configuring IAM policies\n            for using access points</a> in the <i>Amazon S3 User Guide</i>.</p>"
+                    }
+                },
+                "Name": {
+                    "target": "com.amazonaws.backup#AccessPointName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the backup access point. This name is shared with the Amazon S3 access point namespace.\n         It must be unique within your account and Region and cannot conflict with an existing Amazon S3 access\n         point. For more information about access point naming, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-restrictions-limitations-naming-rules.html\">Access points naming rules, restrictions, and limitations</a> in the <i>Amazon S3 User\n         Guide</i>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "RecoveryPointArn": {
+                    "target": "com.amazonaws.backup#RecoveryPointArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the recovery point for which to create the backup access point. The\n         recovery point must be an Amazon S3 recovery point in the <code>AVAILABLE</code>, <code>STOPPED</code>,\n         or <code>COMPLETED</code> state.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Tags": {
+                    "target": "com.amazonaws.backup#TagMap",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The tags to assign to the backup access point.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.backup#CreateBackupAccessPointResponse": {
+            "type": "structure",
+            "members": {
+                "AccessPointArn": {
+                    "target": "com.amazonaws.backup#AccessPointArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) that uniquely identifies the created backup access point.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.backup#AccessPointStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current status of the backup access point. A newly created backup access point begins in the\n         <code>CREATING</code> state and becomes usable when it reaches <code>AVAILABLE</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
             }
         },
         "com.amazonaws.backup#CreateBackupPlan": {
@@ -2542,6 +2853,113 @@
                     "target": "com.amazonaws.backup#RecoveryPointSelection",
                     "traits": {
                         "smithy.api#documentation": "<p>The criteria to assign to a set of resources, such as resource types or backup vaults.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.backup#CreateLocalBackupVault": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.backup#CreateLocalBackupVaultInput"
+            },
+            "output": {
+                "target": "com.amazonaws.backup#CreateLocalBackupVaultOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.backup#AlreadyExistsException"
+                },
+                {
+                    "target": "com.amazonaws.backup#InvalidParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.backup#LimitExceededException"
+                },
+                {
+                    "target": "com.amazonaws.backup#MissingParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.backup#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.backup#ServiceUnavailableException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Creates a local backup vault for a backup appliance. A local backup vault represents,\n         in the Amazon Web Services Cloud, the backup storage on a backup appliance that runs in\n         your own environment. Recovery points in a local backup vault are stored on the\n         appliance.</p>\n         <p>Resources that you register with a backup appliance always back up to the\n         appliance's local backup vault. To store those recovery points in the\n         Amazon Web Services Cloud, copy them to a backup vault or a logically air-gapped\n         backup vault.</p>\n         <p>Each backup appliance can have one local backup vault. A local backup vault must be\n         encrypted with a customer managed KMS key, and you can't change the key after you\n         create the vault.</p>\n         <note>\n            <p>Do not include sensitive data, such as passport numbers, in the name of a backup\n         vault.</p>\n         </note>",
+                "smithy.api#http": {
+                    "method": "PUT",
+                    "uri": "/local-backup-vaults/{BackupVaultName}",
+                    "code": 200
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.backup#CreateLocalBackupVaultInput": {
+            "type": "structure",
+            "members": {
+                "ApplianceArn": {
+                    "target": "com.amazonaws.backup#string",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the backup appliance to associate with the local\n         backup vault. The appliance must be activated and exist in the same account and Region.\n         You cannot create a local backup vault for an appliance that is pending activation or\n         being deleted.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "BackupVaultName": {
+                    "target": "com.amazonaws.backup#BackupVaultName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the local backup vault. The local backup vault represents, in the\n         Amazon Web Services Cloud, the backup storage on the backup appliance. Recovery points in\n         a local backup vault are stored on the appliance, not in the Amazon Web Services Cloud.\n         Backup vault names are unique to the account used to create them and the\n         Amazon Web Services Region where they are created. They consist of letters, numbers, and\n         hyphens.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "BackupVaultTags": {
+                    "target": "com.amazonaws.backup#Tags",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The tags to assign to the local backup vault.</p>"
+                    }
+                },
+                "EncryptionKeyArn": {
+                    "target": "com.amazonaws.backup#ARN",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the customer managed KMS key that is used to encrypt backups in the local\n         backup vault; for example,\n            <code>arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</code>.</p>\n         <p>A local backup vault can't use an Amazon Web Services owned key. You can't change the\n         key after the vault is created.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CreatorRequestId": {
+                    "target": "com.amazonaws.backup#string",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique string that identifies the request and allows failed requests to be retried\n         without the risk of running the operation twice. This parameter is optional.</p>\n         <p>If used, this parameter must contain 1 to 50 alphanumeric or '-_.' characters.</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.backup#CreateLocalBackupVaultOutput": {
+            "type": "structure",
+            "members": {
+                "BackupVaultName": {
+                    "target": "com.amazonaws.backup#BackupVaultName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the local backup vault. Backup vault names are unique to the account used\n         to create them and the Region where they are created.</p>"
+                    }
+                },
+                "BackupVaultArn": {
+                    "target": "com.amazonaws.backup#ARN",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An Amazon Resource Name (ARN) that uniquely identifies the local backup vault; for\n         example, <code>arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault</code>.</p>"
+                    }
+                },
+                "CreationDate": {
+                    "target": "com.amazonaws.backup#timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the local backup vault was created.</p>\n         <p>This value is in Unix format, Coordinated Universal Time (UTC), and accurate to\n         milliseconds. For example, the value 1516925490.087 represents Friday, January 26, 2018\n         12:11:30.087 AM.</p>"
                     }
                 }
             },
@@ -3196,6 +3614,9 @@
                     "target": "com.amazonaws.backup#CancelLegalHold"
                 },
                 {
+                    "target": "com.amazonaws.backup#CreateBackupAccessPoint"
+                },
+                {
                     "target": "com.amazonaws.backup#CreateBackupPlan"
                 },
                 {
@@ -3209,6 +3630,9 @@
                 },
                 {
                     "target": "com.amazonaws.backup#CreateLegalHold"
+                },
+                {
+                    "target": "com.amazonaws.backup#CreateLocalBackupVault"
                 },
                 {
                     "target": "com.amazonaws.backup#CreateLogicallyAirGappedBackupVault"
@@ -3227,6 +3651,9 @@
                 },
                 {
                     "target": "com.amazonaws.backup#CreateTieringConfiguration"
+                },
+                {
+                    "target": "com.amazonaws.backup#DeleteBackupAccessPoint"
                 },
                 {
                     "target": "com.amazonaws.backup#DeleteBackupPlan"
@@ -3263,6 +3690,9 @@
                 },
                 {
                     "target": "com.amazonaws.backup#DeleteTieringConfiguration"
+                },
+                {
+                    "target": "com.amazonaws.backup#DescribeBackupAccessPoint"
                 },
                 {
                     "target": "com.amazonaws.backup#DescribeBackupJob"
@@ -3334,6 +3764,9 @@
                     "target": "com.amazonaws.backup#GetLegalHold"
                 },
                 {
+                    "target": "com.amazonaws.backup#GetPITRMalwareScanResults"
+                },
+                {
                     "target": "com.amazonaws.backup#GetRecoveryPointIndexDetails"
                 },
                 {
@@ -3356,6 +3789,15 @@
                 },
                 {
                     "target": "com.amazonaws.backup#GetTieringConfiguration"
+                },
+                {
+                    "target": "com.amazonaws.backup#ListBackupAccessPoints"
+                },
+                {
+                    "target": "com.amazonaws.backup#ListBackupAccessPointsByRecoveryPoint"
+                },
+                {
+                    "target": "com.amazonaws.backup#ListBackupAccessPointsByResource"
                 },
                 {
                     "target": "com.amazonaws.backup#ListBackupJobs"
@@ -3528,6 +3970,194 @@
                 "aws.protocols#restJson1": {},
                 "smithy.api#documentation": "<fullname>Backup</fullname>\n         <p>Backup is a unified backup service designed to protect Amazon Web Services\n         services and their associated data. Backup simplifies the creation, migration,\n         restoration, and deletion of backups, while also providing reporting and\n         auditing.</p>",
                 "smithy.api#title": "AWS Backup",
+                "smithy.rules#endpointBdd": {
+                    "version": "1.1",
+                    "parameters": {
+                        "Region": {
+                            "builtIn": "AWS::Region",
+                            "required": false,
+                            "documentation": "The AWS region used to dispatch the request.",
+                            "type": "string"
+                        },
+                        "UseDualStack": {
+                            "builtIn": "AWS::UseDualStack",
+                            "required": true,
+                            "default": false,
+                            "documentation": "When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.",
+                            "type": "boolean"
+                        },
+                        "UseFIPS": {
+                            "builtIn": "AWS::UseFIPS",
+                            "required": true,
+                            "default": false,
+                            "documentation": "When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.",
+                            "type": "boolean"
+                        },
+                        "Endpoint": {
+                            "builtIn": "SDK::Endpoint",
+                            "required": false,
+                            "documentation": "Override the endpoint used to send this request",
+                            "type": "string"
+                        }
+                    },
+                    "conditions": [
+                        {
+                            "fn": "isSet",
+                            "argv": [
+                                {
+                                    "ref": "Endpoint"
+                                }
+                            ]
+                        },
+                        {
+                            "fn": "isSet",
+                            "argv": [
+                                {
+                                    "ref": "Region"
+                                }
+                            ]
+                        },
+                        {
+                            "fn": "aws.partition",
+                            "argv": [
+                                {
+                                    "ref": "Region"
+                                }
+                            ],
+                            "assign": "PartitionResult"
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "ref": "UseFIPS"
+                                },
+                                true
+                            ]
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "ref": "UseDualStack"
+                                },
+                                true
+                            ]
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "supportsDualStack"
+                                    ]
+                                },
+                                true
+                            ]
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "supportsFIPS"
+                                    ]
+                                },
+                                true
+                            ]
+                        }
+                    ],
+                    "results": [
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: FIPS and custom endpoint are not supported",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: Dualstack and custom endpoint are not supported",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": {
+                                    "ref": "Endpoint"
+                                },
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://backup-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "FIPS and DualStack are enabled, but this partition does not support one or both",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://backup-fips.{Region}.{PartitionResult#dnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "FIPS is enabled but this partition does not support FIPS",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://backup.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "DualStack is enabled but this partition does not support DualStack",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://backup.{Region}.{PartitionResult#dnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: Missing Region",
+                            "type": "error"
+                        }
+                    ],
+                    "root": 2,
+                    "nodeCount": 13,
+                    "nodes": "/////wAAAAH/////AAAAAAAAAAwAAAADAAAAAQAAAAQF9eELAAAAAgAAAAUF9eELAAAAAwAAAAgAAAAGAAAABAAAAAcF9eEKAAAABQX14QgF9eEJAAAABAAAAAoAAAAJAAAABgX14QYF9eEHAAAABQAAAAsF9eEFAAAABgX14QQF9eEFAAAAAwX14QEAAAANAAAABAX14QIF9eED"
+                },
                 "smithy.rules#endpointRuleSet": {
                     "version": "1.0",
                     "parameters": {
@@ -4435,6 +5065,57 @@
                 "smithy.api#documentation": "<p>This is a resource filter containing FromDate: DateTime \n         and ToDate: DateTime. Both values are required. Future DateTime \n         values are not permitted.</p>\n         <p>The date and time are in Unix format and Coordinated \n         Universal Time (UTC), and it is accurate to milliseconds \n         ((milliseconds are optional). \n         For example, the value 1516925490.087 represents Friday, January \n         26, 2018 12:11:30.087 AM.</p>"
             }
         },
+        "com.amazonaws.backup#DeleteBackupAccessPoint": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.backup#DeleteBackupAccessPointInput"
+            },
+            "output": {
+                "target": "smithy.api#Unit"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.backup#InvalidParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.backup#InvalidRequestException"
+                },
+                {
+                    "target": "com.amazonaws.backup#MissingParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.backup#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.backup#ServiceUnavailableException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Deletes a backup access point. This deletes the underlying Amazon S3 access point and, if no other\n         backup access points remain for the recovery point, resumes lifecycle transitions for that recovery point.</p>\n         <p>Always delete backup access points using this operation rather than deleting the underlying Amazon S3\n         access point directly.</p>",
+                "smithy.api#http": {
+                    "method": "DELETE",
+                    "uri": "/backup-access-point/delete/{AccessPointArn}",
+                    "code": 204
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.backup#DeleteBackupAccessPointInput": {
+            "type": "structure",
+            "members": {
+                "AccessPointArn": {
+                    "target": "com.amazonaws.backup#AccessPointArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the backup access point to delete.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
         "com.amazonaws.backup#DeleteBackupPlan": {
             "type": "operation",
             "input": {
@@ -4581,6 +5262,9 @@
                 "target": "smithy.api#Unit"
             },
             "errors": [
+                {
+                    "target": "com.amazonaws.backup#ConflictException"
+                },
                 {
                     "target": "com.amazonaws.backup#InvalidParameterValueException"
                 },
@@ -5107,6 +5791,139 @@
                 "smithy.api#error": "server"
             }
         },
+        "com.amazonaws.backup#DescribeBackupAccessPoint": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.backup#DescribeBackupAccessPointInput"
+            },
+            "output": {
+                "target": "com.amazonaws.backup#DescribeBackupAccessPointResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.backup#InvalidParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.backup#InvalidRequestException"
+                },
+                {
+                    "target": "com.amazonaws.backup#MissingParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.backup#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.backup#ServiceUnavailableException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns metadata about a backup access point, including its status and the details of the underlying\n         Amazon S3 access point.</p>\n         <p>After a backup access point reaches the <code>AVAILABLE</code> status, use this operation to retrieve the\n         Amazon S3 access point ARN and alias that you need to read the backup data.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/backup-access-point/{AccessPointArn}",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.backup#DescribeBackupAccessPointInput": {
+            "type": "structure",
+            "members": {
+                "AccessPointArn": {
+                    "target": "com.amazonaws.backup#AccessPointArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the backup access point to describe.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.backup#DescribeBackupAccessPointResponse": {
+            "type": "structure",
+            "members": {
+                "AccessPointArn": {
+                    "target": "com.amazonaws.backup#AccessPointArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) that uniquely identifies the backup access point.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "AccessPointMetadata": {
+                    "target": "com.amazonaws.backup#AccessPointMetadataMap",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Metadata for the backup access point. After the backup access point reaches the <code>AVAILABLE</code>\n         status, this map contains <code>S3AccessPointArn</code> and <code>S3AccessPointAlias</code>, which you use with\n         standard Amazon S3 read APIs to access the backup data. For continuous recovery points, this map also\n         contains <code>AccessPointInTime</code> (in format <code>2021-11-27T03:30:27Z</code>). The access point\n         provides access to the content present in the backup at that specific time.</p>"
+                    }
+                },
+                "BackupVaultArn": {
+                    "target": "com.amazonaws.backup#BackupVaultArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the backup vault that contains the recovery point.</p>"
+                    }
+                },
+                "BackupVaultName": {
+                    "target": "com.amazonaws.backup#BackupVaultName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the backup vault that contains the recovery point.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CreationTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time that the backup access point was created, in Unix format and Coordinated Universal Time\n         (UTC). The value of <code>CreationTime</code> is accurate to milliseconds. For example, the value\n         1516925490.087 represents Friday, January 26, 2018 12:11:30.087 AM.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Name": {
+                    "target": "com.amazonaws.backup#AccessPointName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the backup access point.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "RecoveryPointArn": {
+                    "target": "com.amazonaws.backup#RecoveryPointArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the recovery point that the backup access point provides access to.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ResourceArn": {
+                    "target": "com.amazonaws.backup#ResourceArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the resource that was backed up, such as an Amazon S3 bucket.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ResourceType": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of Amazon Web Services resource associated with the recovery point. For example, <code>S3</code> for\n        Amazon Simple Storage Service.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.backup#AccessPointStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current status of the backup access point.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "StatusMessage": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A message that provides additional detail about the status of the backup access point, such as the reason a\n         creation or deletion attempt failed.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.backup#DescribeBackupJob": {
             "type": "operation",
             "input": {
@@ -5191,7 +6008,7 @@
                 "VaultType": {
                     "target": "com.amazonaws.backup#string",
                     "traits": {
-                        "smithy.api#documentation": "<p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults and <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults.</p>"
+                        "smithy.api#documentation": "<p>The type of backup vault where the recovery point is stored. Valid values are\n         <code>BACKUP_VAULT</code> for standard backup vaults,\n         <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults, and\n         <code>LOCAL_BACKUP_VAULT</code> for local backup vaults on a backup appliance.</p>"
                     }
                 },
                 "VaultLockState": {
@@ -5350,6 +6167,12 @@
                     "target": "com.amazonaws.backup#string",
                     "traits": {
                         "smithy.api#documentation": "<p>The job count for the specified \n         message category.</p>\n         <p>Example strings may include <code>AccessDenied</code>, <code>SUCCESS</code>,\n            <code>AGGREGATE_ALL</code>, and <code>INVALIDPARAMETERS</code>. View <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/monitoring.html\">Monitoring</a>\n         for a list of accepted MessageCategory strings.</p>"
+                    }
+                },
+                "JobStatusCode": {
+                    "target": "com.amazonaws.backup#string",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A code that gives more detail about the progress of a running backup job. For\n         example, for log backups of resources that you register with a backup appliance, this\n         code shows the log capture status of the job.</p>"
                     }
                 }
             },
@@ -5516,6 +6339,12 @@
                     "target": "com.amazonaws.backup#EncryptionKeyType",
                     "traits": {
                         "smithy.api#documentation": "<p>The type of encryption key used for the backup vault. Valid values are CUSTOMER_MANAGED_KMS_KEY for customer-managed keys or Amazon Web Services_OWNED_KMS_KEY for Amazon Web Services-owned keys.</p>"
+                    }
+                },
+                "ApplianceArn": {
+                    "target": "com.amazonaws.backup#ARN",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the backup appliance that the local backup vault is\n         associated with. This value is returned only for local backup vaults.</p>"
                     }
                 }
             },
@@ -6140,6 +6969,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Returns whether Backup fully manages the backups for a resource type.</p>\n         <p>For the benefits of full Backup management, see <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html#full-management\">Full Backup \n         management</a>.</p>\n         <p>For a list of resource types and whether each supports full Backup management, \n         see the <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html#features-by-resource\">Feature availability by resource</a> table.</p>\n         <p>If <code>\"DynamoDB\":false</code>, you can enable full Backup management for\n         DynamoDB backup by enabling <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/advanced-ddb-backup.html#advanced-ddb-backup-enable-cli\">\n            Backup's advanced DynamoDB backup features</a>.</p>"
                     }
+                },
+                "ResourceTypeOptInIncremental": {
+                    "target": "com.amazonaws.backup#ResourceTypeOptInIncremental",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether you have opted in to incremental backups for each resource type in\n         the Region. When you opt in, each backup captures only the changes made since your\n         previous backup. Incremental backup opt-in is currently available for\n         Amazon DynamoDB.</p>\n         <p>Consider opting in if your resources are large and change infrequently, because\n         incremental backups can reduce your backup storage and backup time. To opt in, use the\n         <code>UpdateRegionSettings</code> API. For a list of the Backup features that\n         each resource type supports, see <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html#features-by-resource\">Feature availability by resource</a>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -6539,6 +7374,18 @@
                     "target": "smithy.api#Timestamp",
                     "traits": {
                         "smithy.api#documentation": "<p>The date and time that a backup index finished creation, in Unix format and Coordinated\n         Universal Time (UTC). The value of <code>CompletionDate</code> is accurate to milliseconds.\n         For example, the value 1516925490.087 represents Friday, January 26, 2018 12:11:30.087\n         AM.</p>"
+                    }
+                },
+                "ContinuousScanEndTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The point in time the scan job scanned up to for a continuous backup.</p>"
+                    }
+                },
+                "ContinuousScanStartTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The point in time the scan job started scan from for a continuous backup.</p>"
                     }
                 },
                 "CreatedBy": {
@@ -7513,6 +8360,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>An array of events that indicate the status of jobs to back up resources to the backup\n         vault.</p>"
                     }
+                },
+                "ReportsInS3": {
+                    "target": "com.amazonaws.backup#ReportsInS3Configuration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration that Backup uses to deliver file-level error reports for\n         jobs in this local backup vault to an Amazon S3 bucket. This value is returned\n         only for local backup vaults that have reports configured.</p>"
+                    }
                 }
             },
             "traits": {
@@ -7628,6 +8481,118 @@
                     "target": "com.amazonaws.backup#RecoveryPointSelection",
                     "traits": {
                         "smithy.api#documentation": "<p>The criteria to assign a set of resources, such as resource types or backup vaults.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.backup#GetPITRMalwareScanResults": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.backup#GetPITRMalwareScanResultsInput"
+            },
+            "output": {
+                "target": "com.amazonaws.backup#GetPITRMalwareScanResultsOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.backup#InvalidParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.backup#MissingParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.backup#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.backup#ServiceUnavailableException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns the malware scan results for a specified point in time within a continuous (point-in-time recovery) backup.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/scan/pitr-malware-scan-results",
+                    "code": 200
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.backup#GetPITRMalwareScanResultsInput": {
+            "type": "structure",
+            "members": {
+                "RecoveryPointArn": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An ARN that uniquely identifies the target recovery point for scanning; for example,\n         <code>arn:aws:backup:us-east-1:123456789012:recovery-point:1EB3B5E7-9EB0-435A-A80B-108B488B0D45</code>.</p>",
+                        "smithy.api#httpQuery": "RecoveryPointArn",
+                        "smithy.api#required": {}
+                    }
+                },
+                "BackupVaultName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of a logical container where backups are stored. Backup vaults are identified\n         by names that are unique to the account used to create them and the Amazon Web Services\n         Region where they are created.</p>",
+                        "smithy.api#httpQuery": "BackupVaultName",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ScanEndTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The point in time within the continuous backup to examine for malware scan results.</p>",
+                        "smithy.api#httpQuery": "ScanEndTime",
+                        "smithy.api#required": {}
+                    }
+                },
+                "MalwareScanner": {
+                    "target": "com.amazonaws.backup#MalwareScanner",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The scanning engine used for the corresponding scan job. Currently only <code>GUARDDUTY</code> is supported.</p>",
+                        "smithy.api#httpQuery": "MalwareScanner",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.backup#GetPITRMalwareScanResultsOutput": {
+            "type": "structure",
+            "members": {
+                "ScanEndTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The point in time that was queried. This echoes back the time specified in the request.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ScanResult": {
+                    "target": "com.amazonaws.backup#ScanResultInfo",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Contains the <code>ScanResultStatus</code> for the scan and returns <code>THREATS_FOUND</code>, <code>NO_THREATS_FOUND</code>, or <code>UNKNOWN</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "LastScanJobTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The completion time of the most recent scan job that covered the specified point in time.</p>"
+                    }
+                },
+                "ScanId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The scan ID generated by Amazon GuardDuty for the corresponding Scan Job ID request from Backup.</p>"
+                    }
+                },
+                "ScanMode": {
+                    "target": "com.amazonaws.backup#ScanMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the scan type used for the scan job.</p>"
                     }
                 }
             },
@@ -8665,7 +9630,7 @@
                 "DeleteAfterEvent": {
                     "target": "com.amazonaws.backup#LifecycleDeleteAfterEvent",
                     "traits": {
-                        "smithy.api#documentation": "<p>The event after which a recovery point is deleted. A recovery point with both\n            <code>DeleteAfterDays</code> and <code>DeleteAfterEvent</code> will delete after\n            whichever condition is satisfied first. Not valid as an input.</p>"
+                        "smithy.api#documentation": "<p>The event after which a recovery point is deleted. A recovery point with both\n            <code>DeleteAfterDays</code> and <code>DeleteAfterEvent</code> will delete after\n            whichever condition is satisfied first. Not valid as an input.</p>\n         <p>Valid values: <code>DELETE_AFTER_COPY</code> | <code>DELETE_AFTER_NEXT_BACKUP</code>.</p>"
                     }
                 }
             },
@@ -8680,6 +9645,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "DELETE_AFTER_COPY"
+                    }
+                },
+                "DELETE_AFTER_NEXT_BACKUP": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DELETE_AFTER_NEXT_BACKUP"
                     }
                 }
             }
@@ -8711,6 +9682,360 @@
                 "smithy.api#error": "client"
             }
         },
+        "com.amazonaws.backup#ListAccessPointsMember": {
+            "type": "structure",
+            "members": {
+                "AccessPointArn": {
+                    "target": "com.amazonaws.backup#AccessPointArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) that uniquely identifies the backup access point.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "AccessPointMetadata": {
+                    "target": "com.amazonaws.backup#AccessPointMetadataMap",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Metadata for the backup access point. After the backup access point reaches the <code>AVAILABLE</code>\n         status, this map contains <code>S3AccessPointArn</code> and <code>S3AccessPointAlias</code>, which you use with\n         standard Amazon S3 read APIs to access the backup data. For continuous recovery points, this map also\n         contains <code>AccessPointInTime</code> (in format <code>2021-11-27T03:30:27Z</code>). The access point\n         provides access to the content present in the backup at that specific time.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "BackupVaultArn": {
+                    "target": "com.amazonaws.backup#BackupVaultArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the backup vault that contains the recovery point.</p>"
+                    }
+                },
+                "BackupVaultName": {
+                    "target": "com.amazonaws.backup#BackupVaultName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the backup vault that contains the recovery point.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CreationTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time that the backup access point was created, in Unix format and Coordinated Universal Time\n         (UTC). The value of <code>CreationTime</code> is accurate to milliseconds. For example, the value\n         1516925490.087 represents Friday, January 26, 2018 12:11:30.087 AM.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Name": {
+                    "target": "com.amazonaws.backup#AccessPointName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the backup access point.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "RecoveryPointArn": {
+                    "target": "com.amazonaws.backup#RecoveryPointArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the recovery point that the backup access point provides access to.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ResourceArn": {
+                    "target": "com.amazonaws.backup#ResourceArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the resource that was backed up, such as an Amazon S3 bucket.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ResourceType": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of Amazon Web Services resource associated with the recovery point. For example, <code>S3</code> for\n        Amazon Simple Storage Service.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.backup#AccessPointStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current status of the backup access point.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "StatusMessage": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A message that provides additional detail about the status of the backup access point, such as the reason a\n         creation or deletion attempt failed.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains metadata about a backup access point.</p>"
+            }
+        },
+        "com.amazonaws.backup#ListBackupAccessPoints": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.backup#ListBackupAccessPointsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.backup#ListBackupAccessPointsResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.backup#InvalidParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.backup#ServiceUnavailableException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns a list of the backup access points in your account and Region.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/backup-access-point",
+                    "code": 200
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "BackupAccessPoints",
+                    "pageSize": "MaxResults"
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.backup#ListBackupAccessPointsByRecoveryPoint": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.backup#ListBackupAccessPointsByRecoveryPointRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.backup#ListBackupAccessPointsByRecoveryPointResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.backup#InvalidParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.backup#ServiceUnavailableException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns the backup access points associated with the specified recovery point.</p>\n         <p>If you own the recovery point and have shared it with other accounts, the response includes backup access\n         points created by those accounts.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/backup-access-point/recovery-point/{RecoveryPointArn}",
+                    "code": 200
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "BackupAccessPoints",
+                    "pageSize": "MaxResults"
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.backup#ListBackupAccessPointsByRecoveryPointRequest": {
+            "type": "structure",
+            "members": {
+                "MaxResults": {
+                    "target": "com.amazonaws.backup#ListBackupAccessPointsByRecoveryPointRequestMaxResultsInteger",
+                    "traits": {
+                        "smithy.api#default": 100,
+                        "smithy.api#documentation": "<p>The maximum number of items to be returned.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
+                    }
+                },
+                "NextToken": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The next item following a partial list of returned items. For example, if a request is made to return\n         <code>MaxResults</code> number of items, <code>NextToken</code> allows you to return more items in your list\n         starting at the location pointed to by the next token.</p>",
+                        "smithy.api#httpQuery": "NextToken"
+                    }
+                },
+                "RecoveryPointArn": {
+                    "target": "com.amazonaws.backup#RecoveryPointArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the recovery point whose backup access points you want to list.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.backup#ListBackupAccessPointsByRecoveryPointRequestMaxResultsInteger": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 1,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.backup#ListBackupAccessPointsByRecoveryPointResponse": {
+            "type": "structure",
+            "members": {
+                "BackupAccessPoints": {
+                    "target": "com.amazonaws.backup#BackupAccessPoints",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of backup access points, each containing metadata such as its name, ARN, status, and associated\n         recovery point.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "NextToken": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The next item following a partial list of returned items. For example, if a request is made to return\n         <code>MaxResults</code> number of items, <code>NextToken</code> allows you to return more items in your list\n         starting at the location pointed to by the next token.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.backup#ListBackupAccessPointsByResource": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.backup#ListBackupAccessPointsByResourceRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.backup#ListBackupAccessPointsByResourceResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.backup#InvalidParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.backup#ServiceUnavailableException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns the backup access points associated with the specified resource, such as an Amazon S3\n         bucket.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/backup-access-point/resource/{ResourceArn}",
+                    "code": 200
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "BackupAccessPoints",
+                    "pageSize": "MaxResults"
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.backup#ListBackupAccessPointsByResourceRequest": {
+            "type": "structure",
+            "members": {
+                "MaxResults": {
+                    "target": "com.amazonaws.backup#ListBackupAccessPointsByResourceRequestMaxResultsInteger",
+                    "traits": {
+                        "smithy.api#default": 100,
+                        "smithy.api#documentation": "<p>The maximum number of items to be returned.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
+                    }
+                },
+                "NextToken": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The next item following a partial list of returned items. For example, if a request is made to return\n         <code>MaxResults</code> number of items, <code>NextToken</code> allows you to return more items in your list\n         starting at the location pointed to by the next token.</p>",
+                        "smithy.api#httpQuery": "NextToken"
+                    }
+                },
+                "ResourceArn": {
+                    "target": "com.amazonaws.backup#ResourceArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the resource whose backup access points you want to list.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.backup#ListBackupAccessPointsByResourceRequestMaxResultsInteger": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 1,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.backup#ListBackupAccessPointsByResourceResponse": {
+            "type": "structure",
+            "members": {
+                "BackupAccessPoints": {
+                    "target": "com.amazonaws.backup#BackupAccessPoints",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of backup access points, each containing metadata such as its name, ARN, status, and associated\n         recovery point.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "NextToken": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The next item following a partial list of returned items. For example, if a request is made to return\n         <code>MaxResults</code> number of items, <code>NextToken</code> allows you to return more items in your list\n         starting at the location pointed to by the next token.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.backup#ListBackupAccessPointsRequest": {
+            "type": "structure",
+            "members": {
+                "MaxResults": {
+                    "target": "com.amazonaws.backup#ListBackupAccessPointsRequestMaxResultsInteger",
+                    "traits": {
+                        "smithy.api#default": 100,
+                        "smithy.api#documentation": "<p>The maximum number of items to be returned.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
+                    }
+                },
+                "NextToken": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The next item following a partial list of returned items. For example, if a request is made to return\n         <code>MaxResults</code> number of items, <code>NextToken</code> allows you to return more items in your list\n         starting at the location pointed to by the next token.</p>",
+                        "smithy.api#httpQuery": "NextToken"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.backup#ListBackupAccessPointsRequestMaxResultsInteger": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 1,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.backup#ListBackupAccessPointsResponse": {
+            "type": "structure",
+            "members": {
+                "BackupAccessPoints": {
+                    "target": "com.amazonaws.backup#BackupAccessPoints",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of backup access points, each containing metadata such as its name, ARN, status, and associated\n         recovery point.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "NextToken": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The next item following a partial list of returned items. For example, if a request is made to return\n         <code>MaxResults</code> number of items, <code>NextToken</code> allows you to return more items in your list\n         starting at the location pointed to by the next token.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.backup#ListBackupJobSummaries": {
             "type": "operation",
             "input": {
@@ -8728,7 +10053,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>This is a request for a summary of backup jobs created \n         or running within the most recent 30 days. You can \n         include parameters AccountID, State, ResourceType, MessageCategory, \n         AggregationPeriod, MaxResults, or NextToken to filter \n         results.</p>\n         <p>This request returns a summary that contains \n         Region, Account, State, ResourceType, MessageCategory, \n         StartTime, EndTime, and Count of included jobs.</p>",
+                "smithy.api#documentation": "<p>This is a request for a summary of backup jobs created \n         or running within the most recent 14 days. You can \n         include parameters AccountID, State, ResourceType, MessageCategory, \n         AggregationPeriod, MaxResults, or NextToken to filter \n         results.</p>\n         <p>This request returns a summary that contains \n         Region, Account, State, ResourceType, MessageCategory, \n         StartTime, EndTime, and Count of included jobs.</p>",
                 "smithy.api#http": {
                     "method": "GET",
                     "uri": "/audit/backup-job-summaries",
@@ -9429,7 +10754,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>This request obtains a list of copy jobs created \n         or running within the the most recent 30 days. You can \n         include parameters AccountID, State, ResourceType, MessageCategory, \n         AggregationPeriod, MaxResults, or NextToken to filter \n         results.</p>\n         <p>This request returns a summary that contains \n         Region, Account, State, RestourceType, MessageCategory, \n         StartTime, EndTime, and Count of included jobs.</p>",
+                "smithy.api#documentation": "<p>This request obtains a list of copy jobs created \n         or running within the the most recent 14 days. You can \n         include parameters AccountID, State, ResourceType, MessageCategory, \n         AggregationPeriod, MaxResults, or NextToken to filter \n         results.</p>\n         <p>This request returns a summary that contains \n         Region, Account, State, RestourceType, MessageCategory, \n         StartTime, EndTime, and Count of included jobs.</p>",
                 "smithy.api#http": {
                     "method": "GET",
                     "uri": "/audit/copy-job-summaries",
@@ -9963,7 +11288,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Returns an array of resources successfully backed up by Backup, including\n         the time the resource was saved, an Amazon Resource Name (ARN) of the resource, and a\n         resource type.</p>",
+                "smithy.api#documentation": "<p>Returns an array of resources with recovery points created by Backup\n         (regardless of the recovery point's <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/API_DescribeRecoveryPoint.html#Backup-DescribeRecoveryPoint-response-Status\">status</a>),\n         including the time the resource was saved, an Amazon Resource Name (ARN) of the resource,\n         and a resource type.</p>",
                 "smithy.api#http": {
                     "method": "GET",
                     "uri": "/resources",
@@ -10400,7 +11725,7 @@
                     "target": "com.amazonaws.backup#Boolean2",
                     "traits": {
                         "smithy.api#default": false,
-                        "smithy.api#documentation": "<p>This attribute filters recovery points based on ownership.</p>\n         <p>If this is \n         set to <code>TRUE</code>, the response will contain recovery points associated \n         with the selected resources that are managed by Backup.</p>\n         <p>If this is set to <code>FALSE</code>, the response will contain all \n         recovery points associated with the selected resource.</p>\n         <p>Type: Boolean</p>",
+                        "smithy.api#documentation": "<p>This attribute filters recovery points based on ownership.</p>\n         <p>If this is \n         set to <code>TRUE</code>, the response will contain recovery points associated \n         with the selected resources that are managed by Backup.</p>\n         <p>If this is set to <code>FALSE</code>, the response will contain all \n         recovery points associated with the selected resource, except for EBS\n         snapshots copied within the same Region and account.</p>\n         <p>Type: Boolean</p>",
                         "smithy.api#httpQuery": "managedByAWSBackupOnly"
                     }
                 }
@@ -10708,7 +12033,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>This request obtains a summary of restore jobs created \n         or running within the the most recent 30 days. You can \n         include parameters AccountID, State, ResourceType,  \n         AggregationPeriod, MaxResults, or NextToken to filter \n         results.</p>\n         <p>This request returns a summary that contains \n         Region, Account, State, RestourceType, MessageCategory, \n         StartTime, EndTime, and Count of included jobs.</p>",
+                "smithy.api#documentation": "<p>This request obtains a summary of restore jobs created \n         or running within the the most recent 14 days. You can \n         include parameters AccountID, State, ResourceType,  \n         AggregationPeriod, MaxResults, or NextToken to filter \n         results.</p>\n         <p>This request returns a summary that contains \n         Region, Account, State, RestourceType, MessageCategory, \n         StartTime, EndTime, and Count of included jobs.</p>",
                 "smithy.api#http": {
                     "method": "GET",
                     "uri": "/audit/restore-job-summaries",
@@ -11242,7 +12567,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>This is a request for a summary of scan jobs created or running within the most recent 30 days.</p>",
+                "smithy.api#documentation": "<p>This is a request for a summary of scan jobs created or running within the most recent 14 days.</p>",
                 "smithy.api#http": {
                     "method": "GET",
                     "uri": "/audit/scan-job-summaries",
@@ -11661,6 +12986,33 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.backup#LocalBackupConfiguration": {
+            "type": "structure",
+            "members": {
+                "BackupToLocalVaultOnly": {
+                    "target": "com.amazonaws.backup#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>If the value is true, Backup stores backups only in the local backup vault\n         of the appliance and doesn't copy them to the target backup vault of the backup rule.\n         The default is false.</p>"
+                    }
+                },
+                "DeleteAfterDays": {
+                    "target": "com.amazonaws.backup#Long",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of days after creation that a backup in the local backup vault is\n         deleted. This retention period applies only to the local backup, not to its copies in\n         other backup vaults.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeleteAfterNextBackup": {
+                    "target": "com.amazonaws.backup#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>If the value is true, Backup deletes a backup in the local backup vault\n         only when both of the following are true: a newer backup of the same resource exists\n         in the same local backup vault, and the scheduled copy of the backup to the target\n         backup vault has completed successfully. If <code>BackupToLocalVaultOnly</code> is\n         true, there is no copy, so only the first condition applies. The backup is also\n         deleted when the <code>DeleteAfterDays</code> retention period ends, whichever\n         happens first.</p>\n         <p>This setting applies only to snapshot backups. Log backups follow the\n         <code>DeleteAfterDays</code> retention period.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies how Backup handles backups of resources that you register with a\n         backup appliance. Backups of these resources are stored in the local backup vault of the\n         appliance. By default, Backup then copies each backup to the target backup\n         vault of the backup rule.</p>\n         <p>Retention that you set here applies only to the backup in the local backup vault. It\n         doesn't apply to copies in other vaults. Local backup vaults don't support cold\n         storage.</p>"
+            }
+        },
         "com.amazonaws.backup#Long": {
             "type": "long"
         },
@@ -12052,6 +13404,12 @@
                         "smithy.api#documentation": "<p>An array of events that indicate the status of jobs to back up resources to the backup\n         vault. For the list of supported events, common use cases, and code samples, see <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-notifications.html\">Notification options\n            with Backup</a>.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "ReportsInS3": {
+                    "target": "com.amazonaws.backup#ReportsInS3Configuration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for delivering file-level error reports to an Amazon S3\n         bucket. A file-level error report lists the individual files that Backup\n         could not back up or restore during a job.</p>\n         <p>This parameter is supported only for local backup vaults.</p>"
+                    }
                 }
             },
             "traits": {
@@ -12120,6 +13478,12 @@
             },
             "traits": {
                 "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.backup#RecoveryPointArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#pattern": "^(arn:aws[a-z-]*:[a-z-\\d]+:[a-z-\\d]+:).+$"
             }
         },
         "com.amazonaws.backup#RecoveryPointByBackupVault": {
@@ -12824,10 +14188,51 @@
                 "smithy.api#documentation": "<p>Contains detailed information about a report setting.</p>"
             }
         },
+        "com.amazonaws.backup#ReportsInS3Configuration": {
+            "type": "structure",
+            "members": {
+                "BucketName": {
+                    "target": "com.amazonaws.backup#S3BucketName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the Amazon S3 bucket that receives the reports.</p>\n         <p>The name must be between 3 and 63 characters and can contain only lowercase letters,\n         numbers, periods (.), and hyphens (-).</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "KeyPrefix": {
+                    "target": "com.amazonaws.backup#S3KeyPrefix",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The prefix that Backup adds to the object key of each report. If not\n         specified, there is no prefix.</p>\n         <p>The prefix can be up to 200 characters and can contain letters, numbers, and the\n         characters ! - _ . * ' ( ) /.</p>"
+                    }
+                },
+                "ExpectedBucketOwner": {
+                    "target": "com.amazonaws.backup#AccountId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The 12-digit account ID of the owner of the Amazon S3 bucket. The account\n         must be your own account or an account in the same organization in\n         Amazon Web Services Organizations. If the bucket is owned by a different account,\n         Backup doesn't deliver the report.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ResourceTypes": {
+                    "target": "com.amazonaws.backup#ResourceTypes",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The resource types to deliver file-level error reports for. Specify at least one\n         resource type, and specify each resource type only once. Each resource type must support\n         file-level error reports.</p>\n         <p>To get the resource types available in your account, use the\n         <code>GetSupportedResourceTypes</code> API.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains information about where Backup delivers file-level error reports\n         for jobs in a local backup vault, and which resource types the reports cover.</p>"
+            }
+        },
         "com.amazonaws.backup#RequesterComment": {
             "type": "string",
             "traits": {
                 "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.backup#ResourceArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#pattern": "^(arn:aws[a-z-]*:[a-z-\\d]+:).+$"
             }
         },
         "com.amazonaws.backup#ResourceArns": {
@@ -12917,6 +14322,15 @@
             }
         },
         "com.amazonaws.backup#ResourceTypeManagementPreference": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.backup#ResourceType"
+            },
+            "value": {
+                "target": "com.amazonaws.backup#IsEnabled"
+            }
+        },
+        "com.amazonaws.backup#ResourceTypeOptInIncremental": {
             "type": "map",
             "key": {
                 "target": "com.amazonaws.backup#ResourceType"
@@ -13160,7 +14574,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>This is a summary of restore jobs created \n         or running within the most recent 30 days.</p>\n         <p>The returned summary may contain the following:  \n         Region, Account, State, ResourceType, MessageCategory, \n         StartTime, EndTime, and Count of included jobs.</p>"
+                "smithy.api#documentation": "<p>This is a summary of restore jobs created \n         or running within the most recent 14 days.</p>\n         <p>The returned summary may contain the following:  \n         Region, Account, State, ResourceType, MessageCategory, \n         StartTime, EndTime, and Count of included jobs.</p>"
             }
         },
         "com.amazonaws.backup#RestoreJobSummaryList": {
@@ -13569,7 +14983,7 @@
                     "target": "com.amazonaws.backup#integer",
                     "traits": {
                         "smithy.api#default": 0,
-                        "smithy.api#documentation": "<p>Accepted values are integers from 1 to 365.</p>"
+                        "smithy.api#documentation": "<p>Accepted values are integers from 1 to 365. If not included, the value defaults to 30.\n         The selection window is calculated from the actual job execution time, not the plan's\n         scheduled start time.</p>"
                     }
                 }
             },
@@ -13957,6 +15371,25 @@
                 }
             }
         },
+        "com.amazonaws.backup#S3BucketName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 3,
+                    "max": 63
+                },
+                "smithy.api#pattern": "^[a-z0-9]+([.\\-][a-z0-9]+)*$"
+            }
+        },
+        "com.amazonaws.backup#S3KeyPrefix": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 200
+                }
+            }
+        },
         "com.amazonaws.backup#ScanAction": {
             "type": "structure",
             "members": {
@@ -14028,6 +15461,18 @@
                     "target": "smithy.api#Timestamp",
                     "traits": {
                         "smithy.api#documentation": "<p>The date and time that a scan job is completed, in Unix format and Coordinated\n         Universal Time (UTC). The value of <code>CompletionDate</code> is accurate to milliseconds.\n         For example, the value 1516925490.087 represents Friday, January 26, 2018 12:11:30.087\n         AM.</p>"
+                    }
+                },
+                "ContinuousScanEndTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The point in time the scan job scanned up to for a continuous backup.</p>"
+                    }
+                },
+                "ContinuousScanStartTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The point in time the scan job started scan from for a continuous backup.</p>"
                     }
                 },
                 "CreatedBy": {
@@ -14413,7 +15858,7 @@
                 "ScanResultStatus": {
                     "target": "com.amazonaws.backup#ScanResultStatus",
                     "traits": {
-                        "smithy.api#documentation": "<p>The status of the scan results.</p>\n         <p>Valid values: <code>THREATS_FOUND</code> | <code>NO_THREATS_FOUND</code>.</p>",
+                        "smithy.api#documentation": "<p>The status of the scan results.</p>\n         <p>Valid values: <code>THREATS_FOUND</code> | <code>NO_THREATS_FOUND</code> | <code>UNKNOWN</code>.</p>",
                         "smithy.api#required": {}
                     }
                 }
@@ -14435,6 +15880,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "THREATS_FOUND"
+                    }
+                },
+                "UNKNOWN": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "UNKNOWN"
                     }
                 }
             }
@@ -15069,6 +16520,12 @@
                         "smithy.api#required": {}
                     }
                 },
+                "ContinuousScanEndTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The point in time the scan job will scan up to for a continuous backup.</p>"
+                    }
+                },
                 "IamRoleArn": {
                     "target": "smithy.api#String",
                     "traits": {
@@ -15226,6 +16683,40 @@
             },
             "traits": {
                 "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.backup#TagMap": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.backup#TagMapKeyString"
+            },
+            "value": {
+                "target": "com.amazonaws.backup#TagMapValueString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 200
+                },
+                "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.backup#TagMapKeyString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 128
+                }
+            }
+        },
+        "com.amazonaws.backup#TagMapValueString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 256
+                }
             }
         },
         "com.amazonaws.backup#TagResource": {
@@ -16014,6 +17505,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Enables or disables full Backup management of backups for a resource type.\n         To enable full Backup management for DynamoDB along with <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/advanced-ddb-backup.html\">\n            Backup's advanced DynamoDB backup features</a>, follow the\n         procedure to <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/advanced-ddb-backup.html#advanced-ddb-backup-enable-cli\"> enable advanced DynamoDB backup programmatically</a>.</p>"
                     }
+                },
+                "ResourceTypeOptInIncremental": {
+                    "target": "com.amazonaws.backup#ResourceTypeOptInIncremental",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether you opt in to incremental backups for each resource type in the\n         Region. Opt in when you want to reduce backup storage and backup time for large resources\n         that change infrequently. Incremental backup opt-in is currently available for\n         Amazon DynamoDB.</p>\n         <p>To view your current incremental backup settings, use the\n         <code>DescribeRegionSettings</code> API. For the resource types that each\n         Backup feature supports, see the <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html#features-by-resource\">Feature availability by resource</a> table.</p>"
+                    }
                 }
             },
             "traits": {
@@ -16469,6 +17966,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "RESTORE_ACCESS_BACKUP_VAULT"
+                    }
+                },
+                "LOCAL_BACKUP_VAULT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LOCAL_BACKUP_VAULT"
                     }
                 }
             }

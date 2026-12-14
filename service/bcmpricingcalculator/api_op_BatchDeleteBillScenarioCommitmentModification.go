@@ -4,16 +4,15 @@ package bcmpricingcalculator
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/bcmpricingcalculator/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/bcmpricingcalculator/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 //	Delete commitment that you have created in a Bill Scenario. You can only
 //
-// delete a commitment that you had added and cannot model deletion (or removal) of
+// delete a commitment that you had added and can't model deletion (or removal) of
 // a existing commitment. If you want model deletion of an existing commitment, see
 // the negate [BillScenarioCommitmentModificationAction]of [BatchCreateBillScenarioCommitmentModification] operation.
 //
@@ -55,9 +54,24 @@ type BatchDeleteBillScenarioCommitmentModificationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchDeleteBillScenarioCommitmentModificationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchDeleteBillScenarioCommitmentModificationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchDeleteBillScenarioCommitmentModificationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BillScenarioId != nil {
+		s.WriteString(schemas.BatchDeleteBillScenarioCommitmentModificationRequest_billScenarioId, *v.BillScenarioId)
+	}
+	if v.Ids != nil {
+		serializeBatchDeleteBillScenarioCommitmentModificationEntries(s, schemas.BatchDeleteBillScenarioCommitmentModificationRequest_ids, v.Ids)
+	}
+}
+
 type BatchDeleteBillScenarioCommitmentModificationOutput struct {
 
-	//  Returns the list of errors reason and the commitment item keys that cannot be
+	//  Returns the list of errors reason and the commitment item keys that can't be
 	// deleted from the Bill Scenario.
 	Errors []types.BatchDeleteBillScenarioCommitmentModificationError
 
@@ -67,77 +81,47 @@ type BatchDeleteBillScenarioCommitmentModificationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchDeleteBillScenarioCommitmentModificationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchDeleteBillScenarioCommitmentModificationResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchDeleteBillScenarioCommitmentModificationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Errors != nil {
+		serializeBatchDeleteBillScenarioCommitmentModificationErrors(s, schemas.BatchDeleteBillScenarioCommitmentModificationResponse_errors, v.Errors)
+	}
+}
+func (v *BatchDeleteBillScenarioCommitmentModificationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchDeleteBillScenarioCommitmentModificationResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchDeleteBillScenarioCommitmentModificationResponse_errors:
+			return deserializeBatchDeleteBillScenarioCommitmentModificationErrors(d, schemas.BatchDeleteBillScenarioCommitmentModificationResponse_errors, &v.Errors)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationBatchDeleteBillScenarioCommitmentModificationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.BatchDeleteBillScenarioCommitmentModification, schemas.BatchDeleteBillScenarioCommitmentModificationRequest, schemas.BatchDeleteBillScenarioCommitmentModificationResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson10_serializeOpBatchDeleteBillScenarioCommitmentModification{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.BatchDeleteBillScenarioCommitmentModification, schemas.BatchDeleteBillScenarioCommitmentModificationRequest, schemas.BatchDeleteBillScenarioCommitmentModificationResponse), output: &BatchDeleteBillScenarioCommitmentModificationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson10_deserializeOpBatchDeleteBillScenarioCommitmentModification{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "BatchDeleteBillScenarioCommitmentModification"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpBatchDeleteBillScenarioCommitmentModificationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opBatchDeleteBillScenarioCommitmentModification(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -152,22 +136,8 @@ func (c *Client) addOperationBatchDeleteBillScenarioCommitmentModificationMiddle
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opBatchDeleteBillScenarioCommitmentModification(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "BatchDeleteBillScenarioCommitmentModification",
-	}
 }

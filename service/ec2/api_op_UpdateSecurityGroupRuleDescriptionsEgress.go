@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Updates the description of an egress (outbound) security group rule. You can
@@ -58,6 +57,30 @@ type UpdateSecurityGroupRuleDescriptionsEgressInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateSecurityGroupRuleDescriptionsEgressInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateSecurityGroupRuleDescriptionsEgressRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateSecurityGroupRuleDescriptionsEgressInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.UpdateSecurityGroupRuleDescriptionsEgressRequest_DryRun, *v.DryRun)
+	}
+	if v.GroupId != nil {
+		s.WriteString(schemas.UpdateSecurityGroupRuleDescriptionsEgressRequest_GroupId, *v.GroupId)
+	}
+	if v.GroupName != nil {
+		s.WriteString(schemas.UpdateSecurityGroupRuleDescriptionsEgressRequest_GroupName, *v.GroupName)
+	}
+	if v.IpPermissions != nil {
+		serializeIpPermissionList(s, schemas.UpdateSecurityGroupRuleDescriptionsEgressRequest_IpPermissions, v.IpPermissions)
+	}
+	if v.SecurityGroupRuleDescriptions != nil {
+		serializeSecurityGroupRuleDescriptionList(s, schemas.UpdateSecurityGroupRuleDescriptionsEgressRequest_SecurityGroupRuleDescriptions, v.SecurityGroupRuleDescriptions)
+	}
+}
+
 type UpdateSecurityGroupRuleDescriptionsEgressOutput struct {
 
 	// Returns true if the request succeeds; otherwise, returns an error.
@@ -69,74 +92,45 @@ type UpdateSecurityGroupRuleDescriptionsEgressOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateSecurityGroupRuleDescriptionsEgressOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateSecurityGroupRuleDescriptionsEgressResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateSecurityGroupRuleDescriptionsEgressOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Return != nil {
+		s.WriteBool(schemas.UpdateSecurityGroupRuleDescriptionsEgressResult_Return, *v.Return)
+	}
+}
+func (v *UpdateSecurityGroupRuleDescriptionsEgressOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateSecurityGroupRuleDescriptionsEgressResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateSecurityGroupRuleDescriptionsEgressResult_Return:
+			v.Return = new(bool)
+			return d.ReadBool(schemas.UpdateSecurityGroupRuleDescriptionsEgressResult_Return, v.Return)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateSecurityGroupRuleDescriptionsEgressMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateSecurityGroupRuleDescriptionsEgress, schemas.UpdateSecurityGroupRuleDescriptionsEgressRequest, schemas.UpdateSecurityGroupRuleDescriptionsEgressResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpUpdateSecurityGroupRuleDescriptionsEgress{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateSecurityGroupRuleDescriptionsEgress, schemas.UpdateSecurityGroupRuleDescriptionsEgressRequest, schemas.UpdateSecurityGroupRuleDescriptionsEgressResult), output: &UpdateSecurityGroupRuleDescriptionsEgressOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpUpdateSecurityGroupRuleDescriptionsEgress{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateSecurityGroupRuleDescriptionsEgress"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateSecurityGroupRuleDescriptionsEgress(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -151,22 +145,8 @@ func (c *Client) addOperationUpdateSecurityGroupRuleDescriptionsEgressMiddleware
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateSecurityGroupRuleDescriptionsEgress(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateSecurityGroupRuleDescriptionsEgress",
-	}
 }

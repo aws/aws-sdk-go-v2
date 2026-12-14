@@ -5,10 +5,10 @@ package servicecatalog
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/servicecatalog/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/servicecatalog/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns summary information about stack instances that are associated with the
@@ -54,6 +54,27 @@ type ListStackInstancesForProvisionedProductInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListStackInstancesForProvisionedProductInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListStackInstancesForProvisionedProductInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListStackInstancesForProvisionedProductInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceptLanguage != nil {
+		s.WriteString(schemas.ListStackInstancesForProvisionedProductInput_AcceptLanguage, *v.AcceptLanguage)
+	}
+	if v.PageSize != 0 {
+		s.WriteInt32(schemas.ListStackInstancesForProvisionedProductInput_PageSize, v.PageSize)
+	}
+	if v.PageToken != nil {
+		s.WriteString(schemas.ListStackInstancesForProvisionedProductInput_PageToken, *v.PageToken)
+	}
+	if v.ProvisionedProductId != nil {
+		s.WriteString(schemas.ListStackInstancesForProvisionedProductInput_ProvisionedProductId, *v.ProvisionedProductId)
+	}
+}
+
 type ListStackInstancesForProvisionedProductOutput struct {
 
 	// The page token to use to retrieve the next set of results. If there are no
@@ -69,77 +90,56 @@ type ListStackInstancesForProvisionedProductOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListStackInstancesForProvisionedProductOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListStackInstancesForProvisionedProductOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListStackInstancesForProvisionedProductOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextPageToken != nil {
+		s.WriteString(schemas.ListStackInstancesForProvisionedProductOutput_NextPageToken, *v.NextPageToken)
+	}
+	if v.StackInstances != nil {
+		serializeStackInstances(s, schemas.ListStackInstancesForProvisionedProductOutput_StackInstances, v.StackInstances)
+	}
+}
+func (v *ListStackInstancesForProvisionedProductOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListStackInstancesForProvisionedProductOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListStackInstancesForProvisionedProductOutput_NextPageToken:
+			v.NextPageToken = new(string)
+			return d.ReadString(schemas.ListStackInstancesForProvisionedProductOutput_NextPageToken, v.NextPageToken)
+		case schemas.ListStackInstancesForProvisionedProductOutput_StackInstances:
+			return deserializeStackInstances(d, schemas.ListStackInstancesForProvisionedProductOutput_StackInstances, &v.StackInstances)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListStackInstancesForProvisionedProductMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListStackInstancesForProvisionedProduct, schemas.ListStackInstancesForProvisionedProductInput, schemas.ListStackInstancesForProvisionedProductOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpListStackInstancesForProvisionedProduct{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListStackInstancesForProvisionedProduct, schemas.ListStackInstancesForProvisionedProductInput, schemas.ListStackInstancesForProvisionedProductOutput), output: &ListStackInstancesForProvisionedProductOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpListStackInstancesForProvisionedProduct{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListStackInstancesForProvisionedProduct"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpListStackInstancesForProvisionedProductValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListStackInstancesForProvisionedProduct(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -154,22 +154,100 @@ func (c *Client) addOperationListStackInstancesForProvisionedProductMiddlewares(
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
 }
 
-func newServiceMetadataMiddleware_opListStackInstancesForProvisionedProduct(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListStackInstancesForProvisionedProduct",
+// ListStackInstancesForProvisionedProductPaginatorOptions is the paginator
+// options for ListStackInstancesForProvisionedProduct
+type ListStackInstancesForProvisionedProductPaginatorOptions struct {
+	// The maximum number of items to return with this call.
+	Limit int32
+
+	// Set to true if pagination should stop if the service returns a pagination token
+	// that matches the most recent token provided to the service.
+	StopOnDuplicateToken bool
+}
+
+// ListStackInstancesForProvisionedProductPaginator is a paginator for
+// ListStackInstancesForProvisionedProduct
+type ListStackInstancesForProvisionedProductPaginator struct {
+	options   ListStackInstancesForProvisionedProductPaginatorOptions
+	client    ListStackInstancesForProvisionedProductAPIClient
+	params    *ListStackInstancesForProvisionedProductInput
+	nextToken *string
+	firstPage bool
+}
+
+// NewListStackInstancesForProvisionedProductPaginator returns a new
+// ListStackInstancesForProvisionedProductPaginator
+func NewListStackInstancesForProvisionedProductPaginator(client ListStackInstancesForProvisionedProductAPIClient, params *ListStackInstancesForProvisionedProductInput, optFns ...func(*ListStackInstancesForProvisionedProductPaginatorOptions)) *ListStackInstancesForProvisionedProductPaginator {
+	if params == nil {
+		params = &ListStackInstancesForProvisionedProductInput{}
+	}
+
+	options := ListStackInstancesForProvisionedProductPaginatorOptions{}
+	if params.PageSize != 0 {
+		options.Limit = params.PageSize
+	}
+
+	for _, fn := range optFns {
+		fn(&options)
+	}
+
+	return &ListStackInstancesForProvisionedProductPaginator{
+		options:   options,
+		client:    client,
+		params:    params,
+		firstPage: true,
+		nextToken: params.PageToken,
 	}
 }
+
+// HasMorePages returns a boolean indicating whether more pages are available
+func (p *ListStackInstancesForProvisionedProductPaginator) HasMorePages() bool {
+	return p.firstPage || (p.nextToken != nil && len(*p.nextToken) != 0)
+}
+
+// NextPage retrieves the next ListStackInstancesForProvisionedProduct page.
+func (p *ListStackInstancesForProvisionedProductPaginator) NextPage(ctx context.Context, optFns ...func(*Options)) (*ListStackInstancesForProvisionedProductOutput, error) {
+	if !p.HasMorePages() {
+		return nil, fmt.Errorf("no more pages available")
+	}
+
+	params := *p.params
+	params.PageToken = p.nextToken
+
+	params.PageSize = p.options.Limit
+
+	optFns = append([]func(*Options){
+		addIsPaginatorUserAgent,
+	}, optFns...)
+	result, err := p.client.ListStackInstancesForProvisionedProduct(ctx, &params, optFns...)
+	if err != nil {
+		return nil, err
+	}
+	p.firstPage = false
+
+	prevToken := p.nextToken
+	p.nextToken = result.NextPageToken
+
+	if p.options.StopOnDuplicateToken &&
+		prevToken != nil &&
+		p.nextToken != nil &&
+		*prevToken == *p.nextToken {
+		p.nextToken = nil
+	}
+
+	return result, nil
+}
+
+// ListStackInstancesForProvisionedProductAPIClient is a client that implements
+// the ListStackInstancesForProvisionedProduct operation.
+type ListStackInstancesForProvisionedProductAPIClient interface {
+	ListStackInstancesForProvisionedProduct(context.Context, *ListStackInstancesForProvisionedProductInput, ...func(*Options)) (*ListStackInstancesForProvisionedProductOutput, error)
+}
+
+var _ ListStackInstancesForProvisionedProductAPIClient = (*Client)(nil)

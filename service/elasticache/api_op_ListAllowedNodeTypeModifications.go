@@ -4,10 +4,9 @@ package elasticache
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elasticache/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Lists all available node types that you can scale with your cluster's
@@ -54,6 +53,21 @@ type ListAllowedNodeTypeModificationsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListAllowedNodeTypeModificationsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListAllowedNodeTypeModificationsMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListAllowedNodeTypeModificationsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CacheClusterId != nil {
+		s.WriteString(schemas.ListAllowedNodeTypeModificationsMessage_CacheClusterId, *v.CacheClusterId)
+	}
+	if v.ReplicationGroupId != nil {
+		s.WriteString(schemas.ListAllowedNodeTypeModificationsMessage_ReplicationGroupId, *v.ReplicationGroupId)
+	}
+}
+
 // Represents the allowed node types you can use to modify your cluster or
 // replication group.
 type ListAllowedNodeTypeModificationsOutput struct {
@@ -79,74 +93,49 @@ type ListAllowedNodeTypeModificationsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListAllowedNodeTypeModificationsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AllowedNodeTypeModificationsMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListAllowedNodeTypeModificationsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ScaleDownModifications != nil {
+		serializeNodeTypeList(s, schemas.AllowedNodeTypeModificationsMessage_ScaleDownModifications, v.ScaleDownModifications)
+	}
+	if v.ScaleUpModifications != nil {
+		serializeNodeTypeList(s, schemas.AllowedNodeTypeModificationsMessage_ScaleUpModifications, v.ScaleUpModifications)
+	}
+}
+func (v *ListAllowedNodeTypeModificationsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AllowedNodeTypeModificationsMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AllowedNodeTypeModificationsMessage_ScaleDownModifications:
+			return deserializeNodeTypeList(d, schemas.AllowedNodeTypeModificationsMessage_ScaleDownModifications, &v.ScaleDownModifications)
+		case schemas.AllowedNodeTypeModificationsMessage_ScaleUpModifications:
+			return deserializeNodeTypeList(d, schemas.AllowedNodeTypeModificationsMessage_ScaleUpModifications, &v.ScaleUpModifications)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListAllowedNodeTypeModificationsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListAllowedNodeTypeModifications, schemas.ListAllowedNodeTypeModificationsMessage, schemas.AllowedNodeTypeModificationsMessage)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpListAllowedNodeTypeModifications{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListAllowedNodeTypeModifications, schemas.ListAllowedNodeTypeModificationsMessage, schemas.AllowedNodeTypeModificationsMessage), output: &ListAllowedNodeTypeModificationsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpListAllowedNodeTypeModifications{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListAllowedNodeTypeModifications"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListAllowedNodeTypeModifications(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -161,22 +150,8 @@ func (c *Client) addOperationListAllowedNodeTypeModificationsMiddlewares(stack *
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opListAllowedNodeTypeModifications(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListAllowedNodeTypeModifications",
-	}
 }

@@ -4,10 +4,9 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Download an Amazon Web Services-provided sample configuration file to be used
@@ -58,6 +57,30 @@ type GetVpnConnectionDeviceSampleConfigurationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetVpnConnectionDeviceSampleConfigurationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetVpnConnectionDeviceSampleConfigurationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetVpnConnectionDeviceSampleConfigurationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.GetVpnConnectionDeviceSampleConfigurationRequest_DryRun, *v.DryRun)
+	}
+	if v.InternetKeyExchangeVersion != nil {
+		s.WriteString(schemas.GetVpnConnectionDeviceSampleConfigurationRequest_InternetKeyExchangeVersion, *v.InternetKeyExchangeVersion)
+	}
+	if v.SampleType != nil {
+		s.WriteString(schemas.GetVpnConnectionDeviceSampleConfigurationRequest_SampleType, *v.SampleType)
+	}
+	if v.VpnConnectionDeviceTypeId != nil {
+		s.WriteString(schemas.GetVpnConnectionDeviceSampleConfigurationRequest_VpnConnectionDeviceTypeId, *v.VpnConnectionDeviceTypeId)
+	}
+	if v.VpnConnectionId != nil {
+		s.WriteString(schemas.GetVpnConnectionDeviceSampleConfigurationRequest_VpnConnectionId, *v.VpnConnectionId)
+	}
+}
+
 type GetVpnConnectionDeviceSampleConfigurationOutput struct {
 
 	// Sample configuration file for the specified customer gateway device.
@@ -69,77 +92,48 @@ type GetVpnConnectionDeviceSampleConfigurationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetVpnConnectionDeviceSampleConfigurationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetVpnConnectionDeviceSampleConfigurationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetVpnConnectionDeviceSampleConfigurationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.VpnConnectionDeviceSampleConfiguration != nil {
+		s.WriteString(schemas.GetVpnConnectionDeviceSampleConfigurationResult_VpnConnectionDeviceSampleConfiguration, *v.VpnConnectionDeviceSampleConfiguration)
+	}
+}
+func (v *GetVpnConnectionDeviceSampleConfigurationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetVpnConnectionDeviceSampleConfigurationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetVpnConnectionDeviceSampleConfigurationResult_VpnConnectionDeviceSampleConfiguration:
+			v.VpnConnectionDeviceSampleConfiguration = new(string)
+			return d.ReadString(schemas.GetVpnConnectionDeviceSampleConfigurationResult_VpnConnectionDeviceSampleConfiguration, v.VpnConnectionDeviceSampleConfiguration)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetVpnConnectionDeviceSampleConfigurationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetVpnConnectionDeviceSampleConfiguration, schemas.GetVpnConnectionDeviceSampleConfigurationRequest, schemas.GetVpnConnectionDeviceSampleConfigurationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpGetVpnConnectionDeviceSampleConfiguration{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetVpnConnectionDeviceSampleConfiguration, schemas.GetVpnConnectionDeviceSampleConfigurationRequest, schemas.GetVpnConnectionDeviceSampleConfigurationResult), output: &GetVpnConnectionDeviceSampleConfigurationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpGetVpnConnectionDeviceSampleConfiguration{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetVpnConnectionDeviceSampleConfiguration"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetVpnConnectionDeviceSampleConfigurationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetVpnConnectionDeviceSampleConfiguration(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -154,22 +148,8 @@ func (c *Client) addOperationGetVpnConnectionDeviceSampleConfigurationMiddleware
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetVpnConnectionDeviceSampleConfiguration(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetVpnConnectionDeviceSampleConfiguration",
-	}
 }

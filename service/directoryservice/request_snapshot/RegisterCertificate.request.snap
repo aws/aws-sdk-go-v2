@@ -1,0 +1,7 @@
+POST /service/DirectoryService_20150416/operation/RegisterCertificate
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿oCertificateDatas__CertificateData__vClientCertAuthSettings¿gOCSPUrlk__OCSPUrl__ÿkDirectoryIdo__DirectoryId__dTypenClientCertAuthÿ

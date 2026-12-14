@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/DeleteClientBranding
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿iPlatformsŸqDeviceTypeWindowsqDeviceTypeWindowsÿjResourceIdn__ResourceId__ÿ

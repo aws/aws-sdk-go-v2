@@ -4,11 +4,10 @@ package ecs
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ecs/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ecs/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Starts a new task from the specified task definition on the specified container
@@ -153,6 +152,58 @@ type StartTaskInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartTaskInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartTaskRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartTaskInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Cluster != nil {
+		s.WriteString(schemas.StartTaskRequest_cluster, *v.Cluster)
+	}
+	if v.ContainerInstances != nil {
+		serializeStringList(s, schemas.StartTaskRequest_containerInstances, v.ContainerInstances)
+	}
+	if v.EnableECSManagedTags != false {
+		s.WriteBool(schemas.StartTaskRequest_enableECSManagedTags, v.EnableECSManagedTags)
+	}
+	if v.EnableExecuteCommand != false {
+		s.WriteBool(schemas.StartTaskRequest_enableExecuteCommand, v.EnableExecuteCommand)
+	}
+	if v.Group != nil {
+		s.WriteString(schemas.StartTaskRequest_group, *v.Group)
+	}
+	if v.NetworkConfiguration != nil {
+		s.WriteStruct(schemas.StartTaskRequest_networkConfiguration)
+		v.NetworkConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Overrides != nil {
+		s.WriteStruct(schemas.StartTaskRequest_overrides)
+		v.Overrides.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PropagateTags != "" {
+		s.WriteString(schemas.StartTaskRequest_propagateTags, string(v.PropagateTags))
+	}
+	if v.ReferenceId != nil {
+		s.WriteString(schemas.StartTaskRequest_referenceId, *v.ReferenceId)
+	}
+	if v.StartedBy != nil {
+		s.WriteString(schemas.StartTaskRequest_startedBy, *v.StartedBy)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.StartTaskRequest_tags, v.Tags)
+	}
+	if v.TaskDefinition != nil {
+		s.WriteString(schemas.StartTaskRequest_taskDefinition, *v.TaskDefinition)
+	}
+	if v.VolumeConfigurations != nil {
+		serializeTaskVolumeConfigurations(s, schemas.StartTaskRequest_volumeConfigurations, v.VolumeConfigurations)
+	}
+}
+
 type StartTaskOutput struct {
 
 	// Any failures associated with the call.
@@ -168,77 +219,52 @@ type StartTaskOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartTaskOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartTaskResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartTaskOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Failures != nil {
+		serializeFailures(s, schemas.StartTaskResponse_failures, v.Failures)
+	}
+	if v.Tasks != nil {
+		serializeTasks(s, schemas.StartTaskResponse_tasks, v.Tasks)
+	}
+}
+func (v *StartTaskOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StartTaskResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StartTaskResponse_failures:
+			return deserializeFailures(d, schemas.StartTaskResponse_failures, &v.Failures)
+		case schemas.StartTaskResponse_tasks:
+			return deserializeTasks(d, schemas.StartTaskResponse_tasks, &v.Tasks)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationStartTaskMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartTask, schemas.StartTaskRequest, schemas.StartTaskResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpStartTask{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartTask, schemas.StartTaskRequest, schemas.StartTaskResponse), output: &StartTaskOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpStartTask{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "StartTask"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpStartTaskValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opStartTask(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -253,22 +279,8 @@ func (c *Client) addOperationStartTaskMiddlewares(stack *middleware.Stack, optio
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opStartTask(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "StartTask",
-	}
 }

@@ -3,9 +3,105 @@
 package types
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/dsql/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
 	"time"
 )
+
+// Specifies where a new cluster's data comes from. To create a cluster from a
+// source cluster's data at a point in time, specify pointInTime . If you don't
+// specify a source, the cluster is created empty.
+//
+// The following types satisfy this interface:
+//
+//	ClusterSourceMemberPointInTime
+type ClusterSource interface {
+	isClusterSource()
+}
+
+// Creates the cluster from a source cluster's data at a point in time.
+type ClusterSourceMemberPointInTime struct {
+	Value PointInTimeSource
+
+	noSmithyDocumentSerde
+}
+
+func (*ClusterSourceMemberPointInTime) isClusterSource() {}
+func (v *ClusterSourceMemberPointInTime) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClusterSource_pointInTime)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ClusterSourceMemberPointInTime) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Contains information about the source that you created a cluster from,
+// including the source cluster's ARN.
+//
+// The following types satisfy this interface:
+//
+//	ClusterSourceDetailsMemberPointInTime
+type ClusterSourceDetails interface {
+	isClusterSourceDetails()
+}
+
+// The source cluster that the cluster was created from.
+type ClusterSourceDetailsMemberPointInTime struct {
+	Value PointInTimeSourceDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*ClusterSourceDetailsMemberPointInTime) isClusterSourceDetails() {}
+func (v *ClusterSourceDetailsMemberPointInTime) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClusterSourceDetails_pointInTime)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ClusterSourceDetailsMemberPointInTime) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Contains the reason that a cluster is in its current status. GetCluster returns
+// it when the status is FAILED , for example when a cluster that you create from a
+// source can't be restored.
+type ClusterStatusReason struct {
+
+	// The reason code.
+	//
+	// This member is required.
+	Error ClusterStatusReasonCode
+
+	noSmithyDocumentSerde
+}
+
+func (v *ClusterStatusReason) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClusterStatusReason)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClusterStatusReason) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Error != "" {
+		s.WriteString(schemas.ClusterStatusReason_error, string(v.Error))
+	}
+}
+func (v *ClusterStatusReason) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClusterStatusReason, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClusterStatusReason_error:
+			var ev string
+			if err := d.ReadString(schemas.ClusterStatusReason_error, &ev); err != nil {
+				return err
+			}
+			v.Error = ClusterStatusReasonCode(ev)
+			return nil
+		}
+		return nil
+	})
+}
 
 // A summary of the properties of a cluster.
 type ClusterSummary struct {
@@ -21,6 +117,34 @@ type ClusterSummary struct {
 	Identifier *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ClusterSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClusterSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClusterSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.ClusterSummary_arn, *v.Arn)
+	}
+	if v.Identifier != nil {
+		s.WriteString(schemas.ClusterSummary_identifier, *v.Identifier)
+	}
+}
+func (v *ClusterSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClusterSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClusterSummary_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ClusterSummary_arn, v.Arn)
+		case schemas.ClusterSummary_identifier:
+			v.Identifier = new(string)
+			return d.ReadString(schemas.ClusterSummary_identifier, v.Identifier)
+		}
+		return nil
+	})
 }
 
 // Configuration details about encryption for the cluster including the KMS key
@@ -43,6 +167,48 @@ type EncryptionDetails struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EncryptionDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EncryptionDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EncryptionDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionStatus != "" {
+		s.WriteString(schemas.EncryptionDetails_encryptionStatus, string(v.EncryptionStatus))
+	}
+	if v.EncryptionType != "" {
+		s.WriteString(schemas.EncryptionDetails_encryptionType, string(v.EncryptionType))
+	}
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.EncryptionDetails_kmsKeyArn, *v.KmsKeyArn)
+	}
+}
+func (v *EncryptionDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EncryptionDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EncryptionDetails_encryptionStatus:
+			var ev string
+			if err := d.ReadString(schemas.EncryptionDetails_encryptionStatus, &ev); err != nil {
+				return err
+			}
+			v.EncryptionStatus = EncryptionStatus(ev)
+			return nil
+		case schemas.EncryptionDetails_encryptionType:
+			var ev string
+			if err := d.ReadString(schemas.EncryptionDetails_encryptionType, &ev); err != nil {
+				return err
+			}
+			v.EncryptionType = EncryptionType(ev)
+			return nil
+		case schemas.EncryptionDetails_kmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.EncryptionDetails_kmsKeyArn, v.KmsKeyArn)
+		}
+		return nil
+	})
+}
+
 // Kinesis stream target configuration.
 type KinesisTargetDefinition struct {
 
@@ -62,19 +228,339 @@ type KinesisTargetDefinition struct {
 	noSmithyDocumentSerde
 }
 
+func (v *KinesisTargetDefinition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KinesisTargetDefinition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KinesisTargetDefinition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RoleArn != nil {
+		s.WriteString(schemas.KinesisTargetDefinition_roleArn, *v.RoleArn)
+	}
+	if v.StreamArn != nil {
+		s.WriteString(schemas.KinesisTargetDefinition_streamArn, *v.StreamArn)
+	}
+}
+func (v *KinesisTargetDefinition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KinesisTargetDefinition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KinesisTargetDefinition_roleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.KinesisTargetDefinition_roleArn, v.RoleArn)
+		case schemas.KinesisTargetDefinition_streamArn:
+			v.StreamArn = new(string)
+			return d.ReadString(schemas.KinesisTargetDefinition_streamArn, v.StreamArn)
+		}
+		return nil
+	})
+}
+
+// A metric group to enable for advanced monitoring.
+type MetricGroupRequest struct {
+
+	// The name of the metric group to enable.
+	//
+	// This member is required.
+	MetricGroup MetricGroup
+
+	noSmithyDocumentSerde
+}
+
+func (v *MetricGroupRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MetricGroupRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MetricGroupRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MetricGroup != "" {
+		s.WriteString(schemas.MetricGroupRequest_metricGroup, string(v.MetricGroup))
+	}
+}
+func (v *MetricGroupRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MetricGroupRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MetricGroupRequest_metricGroup:
+			var ev string
+			if err := d.ReadString(schemas.MetricGroupRequest_metricGroup, &ev); err != nil {
+				return err
+			}
+			v.MetricGroup = MetricGroup(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A metric group that you enabled for advanced monitoring on a cluster.
+type MetricGroupResponse struct {
+
+	// The name of the metric group that you enabled.
+	//
+	// This member is required.
+	MetricGroup MetricGroup
+
+	noSmithyDocumentSerde
+}
+
+func (v *MetricGroupResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MetricGroupResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MetricGroupResponse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MetricGroup != "" {
+		s.WriteString(schemas.MetricGroupResponse_metricGroup, string(v.MetricGroup))
+	}
+}
+func (v *MetricGroupResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MetricGroupResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MetricGroupResponse_metricGroup:
+			var ev string
+			if err := d.ReadString(schemas.MetricGroupResponse_metricGroup, &ev); err != nil {
+				return err
+			}
+			v.MetricGroup = MetricGroup(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Defines the structure for multi-Region cluster configurations, containing the
 // witness region and linked cluster settings.
 type MultiRegionProperties struct {
 
 	// The set of peered clusters that form the multi-Region cluster configuration.
-	// Each peered cluster represents a database instance in a different Region.
+	// Each peered cluster represents a database instance in a different Amazon Web
+	// Services Region.
 	Clusters []string
 
-	// The Region that serves as the witness region for a multi-Region cluster. The
-	// witness Region helps maintain cluster consistency and quorum.
+	// The Amazon Web Services Region that serves as the witness region for a
+	// multi-Region cluster. The witness Region helps maintain cluster consistency and
+	// quorum.
 	WitnessRegion *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *MultiRegionProperties) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MultiRegionProperties)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MultiRegionProperties) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Clusters != nil {
+		serializeClusterArnList(s, schemas.MultiRegionProperties_clusters, v.Clusters)
+	}
+	if v.WitnessRegion != nil {
+		s.WriteString(schemas.MultiRegionProperties_witnessRegion, *v.WitnessRegion)
+	}
+}
+func (v *MultiRegionProperties) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MultiRegionProperties, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MultiRegionProperties_clusters:
+			return deserializeClusterArnList(d, schemas.MultiRegionProperties_clusters, &v.Clusters)
+		case schemas.MultiRegionProperties_witnessRegion:
+			v.WitnessRegion = new(string)
+			return d.ReadString(schemas.MultiRegionProperties_witnessRegion, v.WitnessRegion)
+		}
+		return nil
+	})
+}
+
+// Specifies the source cluster and the point in its history to create a new
+// cluster from. The point in time must be within the source cluster's recovery
+// window. Creating a cluster from a source doesn't change the source cluster.
+type PointInTimeSource struct {
+
+	// The source cluster's ID or ARN. You can specify the source cluster as either of
+	// the following:
+	//
+	//   - The source cluster ID.
+	//
+	//   - The source cluster ARN.
+	//
+	// The source cluster must be in the same partition, Amazon Web Services Region,
+	// and account as the new cluster. You can specify a deleted cluster whose recovery
+	// window hasn't closed.
+	//
+	// This member is required.
+	SourceClusterIdentifier *string
+
+	// The point in the source cluster's history to create the cluster from.
+	//
+	// This member is required.
+	Target PointInTimeTarget
+
+	noSmithyDocumentSerde
+}
+
+func (v *PointInTimeSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PointInTimeSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PointInTimeSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SourceClusterIdentifier != nil {
+		s.WriteString(schemas.PointInTimeSource_sourceClusterIdentifier, *v.SourceClusterIdentifier)
+	}
+	if v.Target != nil {
+		serializePointInTimeTarget(s, schemas.PointInTimeSource_target, v.Target)
+	}
+}
+func (v *PointInTimeSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PointInTimeSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PointInTimeSource_sourceClusterIdentifier:
+			v.SourceClusterIdentifier = new(string)
+			return d.ReadString(schemas.PointInTimeSource_sourceClusterIdentifier, v.SourceClusterIdentifier)
+		case schemas.PointInTimeSource_target:
+			return deserializePointInTimeTarget(d, schemas.PointInTimeSource_target, &v.Target)
+		}
+		return nil
+	})
+}
+
+// Contains information about the source cluster that you created a cluster from.
+type PointInTimeSourceDetails struct {
+
+	// The ARN of the source cluster.
+	//
+	// This member is required.
+	SourceClusterArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PointInTimeSourceDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PointInTimeSourceDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PointInTimeSourceDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SourceClusterArn != nil {
+		s.WriteString(schemas.PointInTimeSourceDetails_sourceClusterArn, *v.SourceClusterArn)
+	}
+}
+func (v *PointInTimeSourceDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PointInTimeSourceDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PointInTimeSourceDetails_sourceClusterArn:
+			v.SourceClusterArn = new(string)
+			return d.ReadString(schemas.PointInTimeSourceDetails_sourceClusterArn, v.SourceClusterArn)
+		}
+		return nil
+	})
+}
+
+// Specifies a point in a source cluster's history, either as a timestamp to
+// millisecond precision or as a Timespec to nanosecond precision. Specify exactly
+// one.
+//
+// The following types satisfy this interface:
+//
+//	PointInTimeTargetMemberTimespec
+//	PointInTimeTargetMemberTimestamp
+type PointInTimeTarget interface {
+	isPointInTimeTarget()
+}
+
+// The point in time, to nanosecond precision.
+type PointInTimeTargetMemberTimespec struct {
+	Value Timespec
+
+	noSmithyDocumentSerde
+}
+
+func (*PointInTimeTargetMemberTimespec) isPointInTimeTarget() {}
+func (v *PointInTimeTargetMemberTimespec) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PointInTimeTarget_timespec)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PointInTimeTargetMemberTimespec) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The point in time, to millisecond precision.
+type PointInTimeTargetMemberTimestamp struct {
+	Value time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (*PointInTimeTargetMemberTimestamp) isPointInTimeTarget() {}
+func (v *PointInTimeTargetMemberTimestamp) Serialize(s smithy.ShapeSerializer) {
+	s.WriteTime(schemas.PointInTimeTarget_timestamp, v.Value)
+}
+func (v *PointInTimeTargetMemberTimestamp) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadTime(schemas.PointInTimeTarget_timestamp, &v.Value)
+}
+
+// Contains a cluster's point-in-time recovery settings and recovery window. You
+// can recover a cluster to any point from earliestRecoverableTime to the current
+// time. After you delete a cluster, you can recover it until recoverableUntil .
+type RecoveryDetails struct {
+
+	// The number of days that you can recover the cluster to an earlier point in
+	// time. A value of 0 means that the cluster is opted out of point-in-time
+	// recovery.
+	//
+	// This member is required.
+	RecoveryPeriodInDays *int32
+
+	// The earliest point in time that you can recover the cluster to. Absent when
+	// recoveryPeriodInDays is 0.
+	EarliestRecoverableTime *time.Time
+
+	// The time when the recovery window of a deleted cluster closes: its deletion
+	// time plus its recovery period. After this time, you can no longer recover the
+	// cluster. Present only when the status is DELETED .
+	RecoverableUntil *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *RecoveryDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecoveryDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecoveryDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EarliestRecoverableTime != nil {
+		s.WriteTime(schemas.RecoveryDetails_earliestRecoverableTime, *v.EarliestRecoverableTime)
+	}
+	if v.RecoverableUntil != nil {
+		s.WriteTime(schemas.RecoveryDetails_recoverableUntil, *v.RecoverableUntil)
+	}
+	if v.RecoveryPeriodInDays != nil {
+		s.WriteInt32(schemas.RecoveryDetails_recoveryPeriodInDays, *v.RecoveryPeriodInDays)
+	}
+}
+func (v *RecoveryDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RecoveryDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RecoveryDetails_earliestRecoverableTime:
+			v.EarliestRecoverableTime = new(time.Time)
+			return d.ReadTime(schemas.RecoveryDetails_earliestRecoverableTime, v.EarliestRecoverableTime)
+		case schemas.RecoveryDetails_recoverableUntil:
+			v.RecoverableUntil = new(time.Time)
+			return d.ReadTime(schemas.RecoveryDetails_recoverableUntil, v.RecoverableUntil)
+		case schemas.RecoveryDetails_recoveryPeriodInDays:
+			v.RecoveryPeriodInDays = new(int32)
+			return d.ReadInt32(schemas.RecoveryDetails_recoveryPeriodInDays, v.RecoveryPeriodInDays)
+		}
+		return nil
+	})
 }
 
 // Stream status reason with error and timestamp.
@@ -91,6 +577,38 @@ type StatusReason struct {
 	UpdatedAt *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *StatusReason) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StatusReason)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StatusReason) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Error != "" {
+		s.WriteString(schemas.StatusReason_error, string(v.Error))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.StatusReason_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *StatusReason) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StatusReason, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StatusReason_error:
+			var ev string
+			if err := d.ReadString(schemas.StatusReason_error, &ev); err != nil {
+				return err
+			}
+			v.Error = StreamFailureErrorCode(ev)
+			return nil
+		case schemas.StatusReason_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.StatusReason_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
 }
 
 // Summary information about a stream.
@@ -124,6 +642,56 @@ type StreamSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StreamSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StreamSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StreamSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.StreamSummary_arn, *v.Arn)
+	}
+	if v.ClusterIdentifier != nil {
+		s.WriteString(schemas.StreamSummary_clusterIdentifier, *v.ClusterIdentifier)
+	}
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.StreamSummary_creationTime, *v.CreationTime)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.StreamSummary_status, string(v.Status))
+	}
+	if v.StreamIdentifier != nil {
+		s.WriteString(schemas.StreamSummary_streamIdentifier, *v.StreamIdentifier)
+	}
+}
+func (v *StreamSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StreamSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StreamSummary_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.StreamSummary_arn, v.Arn)
+		case schemas.StreamSummary_clusterIdentifier:
+			v.ClusterIdentifier = new(string)
+			return d.ReadString(schemas.StreamSummary_clusterIdentifier, v.ClusterIdentifier)
+		case schemas.StreamSummary_creationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.StreamSummary_creationTime, v.CreationTime)
+		case schemas.StreamSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.StreamSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = StreamStatus(ev)
+			return nil
+		case schemas.StreamSummary_streamIdentifier:
+			v.StreamIdentifier = new(string)
+			return d.ReadString(schemas.StreamSummary_streamIdentifier, v.StreamIdentifier)
+		}
+		return nil
+	})
+}
+
 // Target definition for stream destination.
 //
 // The following types satisfy this interface:
@@ -141,6 +709,58 @@ type TargetDefinitionMemberKinesis struct {
 }
 
 func (*TargetDefinitionMemberKinesis) isTargetDefinition() {}
+func (v *TargetDefinitionMemberKinesis) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TargetDefinition_kinesis)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TargetDefinitionMemberKinesis) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Specifies a point in time to nanosecond precision, as a number of whole seconds
+// since the Unix epoch (1970-01-01T00:00:00Z) plus a number of nanoseconds within
+// that second. Use it when you need finer precision than a timestamp.
+type Timespec struct {
+
+	// The number of whole seconds since the Unix epoch (1970-01-01T00:00:00Z). The
+	// maximum value is 9999-12-31T23:59:59Z.
+	//
+	// This member is required.
+	Seconds *int64
+
+	// The number of nanoseconds after seconds . The default is 0.
+	Nanoseconds int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *Timespec) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Timespec)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Timespec) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Nanoseconds != 0 {
+		s.WriteInt32(schemas.Timespec_nanoseconds, v.Nanoseconds)
+	}
+	if v.Seconds != nil {
+		s.WriteInt64(schemas.Timespec_seconds, *v.Seconds)
+	}
+}
+func (v *Timespec) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Timespec, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Timespec_nanoseconds:
+			return d.ReadInt32(schemas.Timespec_nanoseconds, &v.Nanoseconds)
+		case schemas.Timespec_seconds:
+			v.Seconds = new(int64)
+			return d.ReadInt64(schemas.Timespec_seconds, v.Seconds)
+		}
+		return nil
+	})
+}
 
 // Stores information about a field passed inside a request that resulted in an
 // validation error.
@@ -159,6 +779,34 @@ type ValidationExceptionField struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ValidationExceptionField) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ValidationExceptionField)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ValidationExceptionField) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.ValidationExceptionField_message, *v.Message)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ValidationExceptionField_name, *v.Name)
+	}
+}
+func (v *ValidationExceptionField) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ValidationExceptionField, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ValidationExceptionField_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_message, v.Message)
+		case schemas.ValidationExceptionField_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_name, v.Name)
+		}
+		return nil
+	})
+}
+
 type noSmithyDocumentSerde = smithydocument.NoSerde
 
 // UnknownUnionMember is returned when a union member is returned over the wire,
@@ -170,4 +818,7 @@ type UnknownUnionMember struct {
 	noSmithyDocumentSerde
 }
 
-func (*UnknownUnionMember) isTargetDefinition() {}
+func (*UnknownUnionMember) isClusterSource()        {}
+func (*UnknownUnionMember) isClusterSourceDetails() {}
+func (*UnknownUnionMember) isPointInTimeTarget()    {}
+func (*UnknownUnionMember) isTargetDefinition()     {}

@@ -1,0 +1,7 @@
+POST /service/BaldrApiService/operation/RestoreBackup
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿hBackupIdl__BackupId__ÿ

@@ -1,0 +1,7 @@
+POST /service/ResourceGroupsTaggingAPI_20170126/operation/GetTagKeys
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿oPaginationTokens__PaginationToken__ÿ

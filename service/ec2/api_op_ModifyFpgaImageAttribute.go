@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies the specified attribute of the specified Amazon FPGA Image (AFI).
@@ -70,6 +69,47 @@ type ModifyFpgaImageAttributeInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyFpgaImageAttributeInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyFpgaImageAttributeRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyFpgaImageAttributeInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attribute != "" {
+		s.WriteString(schemas.ModifyFpgaImageAttributeRequest_Attribute, string(v.Attribute))
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ModifyFpgaImageAttributeRequest_Description, *v.Description)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyFpgaImageAttributeRequest_DryRun, *v.DryRun)
+	}
+	if v.FpgaImageId != nil {
+		s.WriteString(schemas.ModifyFpgaImageAttributeRequest_FpgaImageId, *v.FpgaImageId)
+	}
+	if v.LoadPermission != nil {
+		s.WriteStruct(schemas.ModifyFpgaImageAttributeRequest_LoadPermission)
+		v.LoadPermission.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ModifyFpgaImageAttributeRequest_Name, *v.Name)
+	}
+	if v.OperationType != "" {
+		s.WriteString(schemas.ModifyFpgaImageAttributeRequest_OperationType, string(v.OperationType))
+	}
+	if v.ProductCodes != nil {
+		serializeProductCodeStringList(s, schemas.ModifyFpgaImageAttributeRequest_ProductCodes, v.ProductCodes)
+	}
+	if v.UserGroups != nil {
+		serializeUserGroupStringList(s, schemas.ModifyFpgaImageAttributeRequest_UserGroups, v.UserGroups)
+	}
+	if v.UserIds != nil {
+		serializeUserIdStringList(s, schemas.ModifyFpgaImageAttributeRequest_UserIds, v.UserIds)
+	}
+}
+
 type ModifyFpgaImageAttributeOutput struct {
 
 	// Information about the attribute.
@@ -81,77 +121,50 @@ type ModifyFpgaImageAttributeOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyFpgaImageAttributeOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyFpgaImageAttributeResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyFpgaImageAttributeOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FpgaImageAttribute != nil {
+		s.WriteStruct(schemas.ModifyFpgaImageAttributeResult_FpgaImageAttribute)
+		v.FpgaImageAttribute.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ModifyFpgaImageAttributeOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyFpgaImageAttributeResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyFpgaImageAttributeResult_FpgaImageAttribute:
+			v.FpgaImageAttribute = &types.FpgaImageAttribute{}
+			return v.FpgaImageAttribute.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyFpgaImageAttributeMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyFpgaImageAttribute, schemas.ModifyFpgaImageAttributeRequest, schemas.ModifyFpgaImageAttributeResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyFpgaImageAttribute{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyFpgaImageAttribute, schemas.ModifyFpgaImageAttributeRequest, schemas.ModifyFpgaImageAttributeResult), output: &ModifyFpgaImageAttributeOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyFpgaImageAttribute{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyFpgaImageAttribute"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyFpgaImageAttributeValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyFpgaImageAttribute(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -166,22 +179,8 @@ func (c *Client) addOperationModifyFpgaImageAttributeMiddlewares(stack *middlewa
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyFpgaImageAttribute(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyFpgaImageAttribute",
-	}
 }

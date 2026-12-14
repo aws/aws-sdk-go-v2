@@ -5,10 +5,10 @@ package eks
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/eks/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/eks/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates an EKS Pod Identity association between a service account in an Amazon
@@ -170,7 +170,67 @@ type CreatePodIdentityAssociationInput struct {
 	// like S3 buckets in the target account.
 	TargetRoleArn *string
 
+	// The workload identity configuration for the association. Workload identity
+	// gives each workload a SPIFFE ID in addition to the permissions that the IAM role
+	// grants. By default, the SPIFFE ID is carried in the workload's Amazon Web
+	// Services credentials, with no additional configuration. It can also be delivered
+	// as an X.509 certificate or a JWT. Workload identity applies only to Pods that
+	// are created after it's enabled.
+	//
+	// To enable workload identity, set enabled to true and provide templateArn and
+	// providerArn . You can't enable workload identity on an association that also
+	// sets targetRoleArn .
+	//
+	// You create the workload identity template, its policy, and the IAM Workload
+	// Identity Provider before you create the association. EKS Pod Identity doesn't
+	// create them for you. The trust policy of the IAM role in roleArn must also
+	// allow the sts:SetContext action in addition to sts:AssumeRole . EKS Pod Identity
+	// can't add this permission. If it's missing, credential requests from workloads
+	// that use this association fail.
+	WorkloadIdentityConfig *types.WorkloadIdentityConfigRequest
+
 	noSmithyDocumentSerde
+}
+
+func (v *CreatePodIdentityAssociationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreatePodIdentityAssociationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreatePodIdentityAssociationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientRequestToken != nil {
+		s.WriteString(schemas.CreatePodIdentityAssociationRequest_clientRequestToken, *v.ClientRequestToken)
+	}
+	if v.ClusterName != nil {
+		s.WriteString(schemas.CreatePodIdentityAssociationRequest_clusterName, *v.ClusterName)
+	}
+	if v.DisableSessionTags != nil {
+		s.WriteBool(schemas.CreatePodIdentityAssociationRequest_disableSessionTags, *v.DisableSessionTags)
+	}
+	if v.Namespace != nil {
+		s.WriteString(schemas.CreatePodIdentityAssociationRequest_namespace, *v.Namespace)
+	}
+	if v.Policy != nil {
+		s.WriteString(schemas.CreatePodIdentityAssociationRequest_policy, *v.Policy)
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.CreatePodIdentityAssociationRequest_roleArn, *v.RoleArn)
+	}
+	if v.ServiceAccount != nil {
+		s.WriteString(schemas.CreatePodIdentityAssociationRequest_serviceAccount, *v.ServiceAccount)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreatePodIdentityAssociationRequest_tags, v.Tags)
+	}
+	if v.TargetRoleArn != nil {
+		s.WriteString(schemas.CreatePodIdentityAssociationRequest_targetRoleArn, *v.TargetRoleArn)
+	}
+	if v.WorkloadIdentityConfig != nil {
+		s.WriteStruct(schemas.CreatePodIdentityAssociationRequest_workloadIdentityConfig)
+		v.WorkloadIdentityConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 
 type CreatePodIdentityAssociationOutput struct {
@@ -187,65 +247,44 @@ type CreatePodIdentityAssociationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreatePodIdentityAssociationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreatePodIdentityAssociationResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreatePodIdentityAssociationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Association != nil {
+		s.WriteStruct(schemas.CreatePodIdentityAssociationResponse_association)
+		v.Association.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreatePodIdentityAssociationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreatePodIdentityAssociationResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreatePodIdentityAssociationResponse_association:
+			v.Association = &types.PodIdentityAssociation{}
+			return v.Association.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreatePodIdentityAssociationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreatePodIdentityAssociation, schemas.CreatePodIdentityAssociationRequest, schemas.CreatePodIdentityAssociationResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreatePodIdentityAssociation{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreatePodIdentityAssociation, schemas.CreatePodIdentityAssociationRequest, schemas.CreatePodIdentityAssociationResponse), output: &CreatePodIdentityAssociationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreatePodIdentityAssociation{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreatePodIdentityAssociation"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -255,12 +294,6 @@ func (c *Client) addOperationCreatePodIdentityAssociationMiddlewares(stack *midd
 		return err
 	}
 	if err = addOpCreatePodIdentityAssociationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreatePodIdentityAssociation(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -273,12 +306,6 @@ func (c *Client) addOperationCreatePodIdentityAssociationMiddlewares(stack *midd
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -318,12 +345,4 @@ func (m *idempotencyToken_initializeOpCreatePodIdentityAssociation) HandleInitia
 }
 func addIdempotencyToken_opCreatePodIdentityAssociationMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreatePodIdentityAssociation{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreatePodIdentityAssociation(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreatePodIdentityAssociation",
-	}
 }

@@ -1,0 +1,7 @@
+POST /service/AWSShield_20160616/operation/AssociateHealthCheck
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nHealthCheckArnr__HealthCheckArn__lProtectionIdp__ProtectionId__ÿ

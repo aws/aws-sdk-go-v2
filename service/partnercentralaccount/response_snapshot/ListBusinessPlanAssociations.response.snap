@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: PartnerCentralAccount.ListBusinessPlanAssociations
+
+{"Associations":[{"AssociatedAt":"2000-01-01T00:00:00Z","AssociationResourceArn":"__AssociationResourceArn__","Catalog":"__Catalog__","PlanId":"__PlanId__","PlanItemId":"__PlanItemId__"},{"AssociatedAt":"2000-01-01T00:00:00Z","AssociationResourceArn":"__AssociationResourceArn__","Catalog":"__Catalog__","PlanId":"__PlanId__","PlanItemId":"__PlanItemId__"}],"NextToken":"__NextToken__"}

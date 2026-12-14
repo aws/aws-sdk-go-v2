@@ -1,0 +1,7 @@
+POST /service/OvertureService/operation/DeleteBGPPeer
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿casngasnLongibgpPeerIdm__BgpPeerId__ocustomerAddresss__CustomerAddress__rvirtualInterfaceIdv__VirtualInterfaceId__ÿ

@@ -62,6 +62,30 @@ func testSnapshot(stack *middleware.Stack, operation string) error {
 	}
 	return snapshotOK{}
 }
+func TestCheckSnapshot_AssociateDatasetKmsKey(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateDatasetKmsKey(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AssociateDatasetKmsKey")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateResourceMetricsConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateResourceMetricsConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateResourceMetricsConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteAlarmMuteRule(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteAlarmMuteRule(context.Background(), nil, func(o *Options) {
@@ -122,11 +146,35 @@ func TestCheckSnapshot_DeleteInsightRules(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteMetricDataQueryDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteMetricDataQueryDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteMetricDataQueryDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteMetricStream(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteMetricStream(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteMetricStream")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteResourceMetricsConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteResourceMetricsConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteResourceMetricsConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -230,6 +278,18 @@ func TestCheckSnapshot_DisableInsightRules(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DisassociateDatasetKmsKey(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateDatasetKmsKey(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DisassociateDatasetKmsKey")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_EnableAlarmActions(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.EnableAlarmActions(context.Background(), nil, func(o *Options) {
@@ -278,6 +338,18 @@ func TestCheckSnapshot_GetDashboard(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetDataset(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDataset(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetDataset")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetInsightRuleReport(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetInsightRuleReport(context.Background(), nil, func(o *Options) {
@@ -295,6 +367,18 @@ func TestCheckSnapshot_GetMetricData(t *testing.T) {
 	_, err := svc.GetMetricData(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetMetricData")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetMetricDataQueryDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetMetricDataQueryDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetMetricDataQueryDefinition")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -350,6 +434,18 @@ func TestCheckSnapshot_GetOTelEnrichment(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetResourceMetricsConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetResourceMetricsConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetResourceMetricsConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListAlarmMuteRules(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListAlarmMuteRules(context.Background(), nil, func(o *Options) {
@@ -379,6 +475,18 @@ func TestCheckSnapshot_ListManagedInsightRules(t *testing.T) {
 	_, err := svc.ListManagedInsightRules(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListManagedInsightRules")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListMetricDataQueryDefinitions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListMetricDataQueryDefinitions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListMetricDataQueryDefinitions")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -482,6 +590,18 @@ func TestCheckSnapshot_PutInsightRule(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_PutLogAlarm(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutLogAlarm(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutLogAlarm")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_PutManagedInsightRules(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutManagedInsightRules(context.Background(), nil, func(o *Options) {
@@ -511,6 +631,18 @@ func TestCheckSnapshot_PutMetricData(t *testing.T) {
 	_, err := svc.PutMetricData(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "PutMetricData")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutMetricDataQueryDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutMetricDataQueryDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutMetricDataQueryDefinition")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -613,6 +745,54 @@ func TestCheckSnapshot_UntagResource(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestCheckSnapshot_UpdateOTelEnrichment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateOTelEnrichment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateOTelEnrichment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateResourceMetricsConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateResourceMetricsConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateResourceMetricsConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+func TestUpdateSnapshot_AssociateDatasetKmsKey(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateDatasetKmsKey(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AssociateDatasetKmsKey")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateResourceMetricsConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateResourceMetricsConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateResourceMetricsConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteAlarmMuteRule(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteAlarmMuteRule(context.Background(), nil, func(o *Options) {
@@ -673,11 +853,35 @@ func TestUpdateSnapshot_DeleteInsightRules(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteMetricDataQueryDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteMetricDataQueryDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteMetricDataQueryDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteMetricStream(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteMetricStream(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteMetricStream")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteResourceMetricsConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteResourceMetricsConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteResourceMetricsConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -781,6 +985,18 @@ func TestUpdateSnapshot_DisableInsightRules(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DisassociateDatasetKmsKey(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateDatasetKmsKey(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DisassociateDatasetKmsKey")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_EnableAlarmActions(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.EnableAlarmActions(context.Background(), nil, func(o *Options) {
@@ -829,6 +1045,18 @@ func TestUpdateSnapshot_GetDashboard(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetDataset(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDataset(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetDataset")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetInsightRuleReport(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetInsightRuleReport(context.Background(), nil, func(o *Options) {
@@ -846,6 +1074,18 @@ func TestUpdateSnapshot_GetMetricData(t *testing.T) {
 	_, err := svc.GetMetricData(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetMetricData")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetMetricDataQueryDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetMetricDataQueryDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetMetricDataQueryDefinition")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -901,6 +1141,18 @@ func TestUpdateSnapshot_GetOTelEnrichment(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetResourceMetricsConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetResourceMetricsConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetResourceMetricsConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListAlarmMuteRules(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListAlarmMuteRules(context.Background(), nil, func(o *Options) {
@@ -930,6 +1182,18 @@ func TestUpdateSnapshot_ListManagedInsightRules(t *testing.T) {
 	_, err := svc.ListManagedInsightRules(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListManagedInsightRules")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListMetricDataQueryDefinitions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListMetricDataQueryDefinitions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListMetricDataQueryDefinitions")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1033,6 +1297,18 @@ func TestUpdateSnapshot_PutInsightRule(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_PutLogAlarm(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutLogAlarm(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutLogAlarm")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_PutManagedInsightRules(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutManagedInsightRules(context.Background(), nil, func(o *Options) {
@@ -1062,6 +1338,18 @@ func TestUpdateSnapshot_PutMetricData(t *testing.T) {
 	_, err := svc.PutMetricData(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "PutMetricData")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutMetricDataQueryDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutMetricDataQueryDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutMetricDataQueryDefinition")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1158,6 +1446,30 @@ func TestUpdateSnapshot_UntagResource(t *testing.T) {
 	_, err := svc.UntagResource(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UntagResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateOTelEnrichment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateOTelEnrichment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateOTelEnrichment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateResourceMetricsConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateResourceMetricsConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateResourceMetricsConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

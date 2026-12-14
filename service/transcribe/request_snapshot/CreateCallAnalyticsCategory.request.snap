@@ -1,0 +1,7 @@
+POST /service/Transcribe/operation/CreateCallAnalyticsCategory
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿lCategoryNamep__CategoryName__iInputTypeiREAL_TIMEeRulesŸ¡qNonTalkTimeFilter¿qAbsoluteTimeRange¿gEndTimeeFirstdLastiStartTimeÿfNegateõqRelativeTimeRange¿mEndPercentageeFirstdLastoStartPercentageÿiThresholdÿ¡qNonTalkTimeFilter¿qAbsoluteTimeRange¿gEndTimeeFirstdLastiStartTimeÿfNegateõqRelativeTimeRange¿mEndPercentageeFirstdLastoStartPercentageÿiThresholdÿÿdTagsŸ¿cKeyg__Key__eValuei__Value__ÿ¿cKeyg__Key__eValuei__Value__ÿÿÿ

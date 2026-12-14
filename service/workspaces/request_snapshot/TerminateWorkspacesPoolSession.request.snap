@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/TerminateWorkspacesPoolSession
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿iSessionIdm__SessionId__ÿ

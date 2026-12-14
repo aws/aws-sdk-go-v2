@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeAddressesAttributeResponse><addressSet><item><allocationId>__AllocationId__</allocationId><ptrRecord>__PtrRecord__</ptrRecord><ptrRecordUpdate><reason>__Reason__</reason><status>__Status__</status><value>__Value__</value></ptrRecordUpdate><publicIp>__PublicIp__</publicIp></item><item><allocationId>__AllocationId__</allocationId><ptrRecord>__PtrRecord__</ptrRecord><ptrRecordUpdate><reason>__Reason__</reason><status>__Status__</status><value>__Value__</value></ptrRecordUpdate><publicIp>__PublicIp__</publicIp></item></addressSet><nextToken>__NextToken__</nextToken></DescribeAddressesAttributeResponse>

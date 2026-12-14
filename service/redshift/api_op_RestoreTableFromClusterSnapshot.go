@@ -4,11 +4,10 @@ package redshift
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/redshift/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/redshift/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a new table from a table in an Amazon Redshift cluster snapshot. You
@@ -90,6 +89,42 @@ type RestoreTableFromClusterSnapshotInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RestoreTableFromClusterSnapshotInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RestoreTableFromClusterSnapshotMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RestoreTableFromClusterSnapshotInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClusterIdentifier != nil {
+		s.WriteString(schemas.RestoreTableFromClusterSnapshotMessage_ClusterIdentifier, *v.ClusterIdentifier)
+	}
+	if v.EnableCaseSensitiveIdentifier != nil {
+		s.WriteBool(schemas.RestoreTableFromClusterSnapshotMessage_EnableCaseSensitiveIdentifier, *v.EnableCaseSensitiveIdentifier)
+	}
+	if v.NewTableName != nil {
+		s.WriteString(schemas.RestoreTableFromClusterSnapshotMessage_NewTableName, *v.NewTableName)
+	}
+	if v.SnapshotIdentifier != nil {
+		s.WriteString(schemas.RestoreTableFromClusterSnapshotMessage_SnapshotIdentifier, *v.SnapshotIdentifier)
+	}
+	if v.SourceDatabaseName != nil {
+		s.WriteString(schemas.RestoreTableFromClusterSnapshotMessage_SourceDatabaseName, *v.SourceDatabaseName)
+	}
+	if v.SourceSchemaName != nil {
+		s.WriteString(schemas.RestoreTableFromClusterSnapshotMessage_SourceSchemaName, *v.SourceSchemaName)
+	}
+	if v.SourceTableName != nil {
+		s.WriteString(schemas.RestoreTableFromClusterSnapshotMessage_SourceTableName, *v.SourceTableName)
+	}
+	if v.TargetDatabaseName != nil {
+		s.WriteString(schemas.RestoreTableFromClusterSnapshotMessage_TargetDatabaseName, *v.TargetDatabaseName)
+	}
+	if v.TargetSchemaName != nil {
+		s.WriteString(schemas.RestoreTableFromClusterSnapshotMessage_TargetSchemaName, *v.TargetSchemaName)
+	}
+}
+
 type RestoreTableFromClusterSnapshotOutput struct {
 
 	// Describes the status of a RestoreTableFromClusterSnapshot operation.
@@ -101,77 +136,50 @@ type RestoreTableFromClusterSnapshotOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RestoreTableFromClusterSnapshotOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RestoreTableFromClusterSnapshotResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RestoreTableFromClusterSnapshotOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TableRestoreStatus != nil {
+		s.WriteStruct(schemas.RestoreTableFromClusterSnapshotResult_TableRestoreStatus)
+		v.TableRestoreStatus.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RestoreTableFromClusterSnapshotOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RestoreTableFromClusterSnapshotResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RestoreTableFromClusterSnapshotResult_TableRestoreStatus:
+			v.TableRestoreStatus = &types.TableRestoreStatus{}
+			return v.TableRestoreStatus.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationRestoreTableFromClusterSnapshotMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RestoreTableFromClusterSnapshot, schemas.RestoreTableFromClusterSnapshotMessage, schemas.RestoreTableFromClusterSnapshotResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpRestoreTableFromClusterSnapshot{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RestoreTableFromClusterSnapshot, schemas.RestoreTableFromClusterSnapshotMessage, schemas.RestoreTableFromClusterSnapshotResult), output: &RestoreTableFromClusterSnapshotOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpRestoreTableFromClusterSnapshot{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "RestoreTableFromClusterSnapshot"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpRestoreTableFromClusterSnapshotValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opRestoreTableFromClusterSnapshot(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -186,22 +194,8 @@ func (c *Client) addOperationRestoreTableFromClusterSnapshotMiddlewares(stack *m
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opRestoreTableFromClusterSnapshot(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "RestoreTableFromClusterSnapshot",
-	}
 }

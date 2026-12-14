@@ -1,0 +1,7 @@
+POST /service/CodePipeline_20150709/operation/ListDeployActionExecutionTargets
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿qactionExecutionIdu__ActionExecutionId__gfiltersŸ¿dnamemTARGET_STATUSfvaluesŸj__Member__j__Member__ÿÿ¿dnamemTARGET_STATUSfvaluesŸj__Member__j__Member__ÿÿÿjmaxResultsinextTokenm__NextToken__lpipelineNamep__PipelineName__ÿ

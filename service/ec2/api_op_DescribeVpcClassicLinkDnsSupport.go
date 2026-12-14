@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // This action is deprecated.
@@ -52,6 +52,24 @@ type DescribeVpcClassicLinkDnsSupportInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeVpcClassicLinkDnsSupportInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeVpcClassicLinkDnsSupportRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeVpcClassicLinkDnsSupportInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeVpcClassicLinkDnsSupportRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeVpcClassicLinkDnsSupportRequest_NextToken, *v.NextToken)
+	}
+	if v.VpcIds != nil {
+		serializeVpcClassicLinkIdList(s, schemas.DescribeVpcClassicLinkDnsSupportRequest_VpcIds, v.VpcIds)
+	}
+}
+
 type DescribeVpcClassicLinkDnsSupportOutput struct {
 
 	// The token to include in another request to get the next page of items. This
@@ -67,74 +85,50 @@ type DescribeVpcClassicLinkDnsSupportOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeVpcClassicLinkDnsSupportOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeVpcClassicLinkDnsSupportResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeVpcClassicLinkDnsSupportOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeVpcClassicLinkDnsSupportResult_NextToken, *v.NextToken)
+	}
+	if v.Vpcs != nil {
+		serializeClassicLinkDnsSupportList(s, schemas.DescribeVpcClassicLinkDnsSupportResult_Vpcs, v.Vpcs)
+	}
+}
+func (v *DescribeVpcClassicLinkDnsSupportOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeVpcClassicLinkDnsSupportResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeVpcClassicLinkDnsSupportResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeVpcClassicLinkDnsSupportResult_NextToken, v.NextToken)
+		case schemas.DescribeVpcClassicLinkDnsSupportResult_Vpcs:
+			return deserializeClassicLinkDnsSupportList(d, schemas.DescribeVpcClassicLinkDnsSupportResult_Vpcs, &v.Vpcs)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeVpcClassicLinkDnsSupportMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeVpcClassicLinkDnsSupport, schemas.DescribeVpcClassicLinkDnsSupportRequest, schemas.DescribeVpcClassicLinkDnsSupportResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeVpcClassicLinkDnsSupport{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeVpcClassicLinkDnsSupport, schemas.DescribeVpcClassicLinkDnsSupportRequest, schemas.DescribeVpcClassicLinkDnsSupportResult), output: &DescribeVpcClassicLinkDnsSupportOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeVpcClassicLinkDnsSupport{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeVpcClassicLinkDnsSupport"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeVpcClassicLinkDnsSupport(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -147,12 +141,6 @@ func (c *Client) addOperationDescribeVpcClassicLinkDnsSupportMiddlewares(stack *
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -260,11 +248,3 @@ type DescribeVpcClassicLinkDnsSupportAPIClient interface {
 }
 
 var _ DescribeVpcClassicLinkDnsSupportAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeVpcClassicLinkDnsSupport(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeVpcClassicLinkDnsSupport",
-	}
-}

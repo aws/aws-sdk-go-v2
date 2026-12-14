@@ -1,0 +1,7 @@
+POST /service/OvertureService/operation/UpdateResiliencyGroup
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kclientTokeno__ClientToken__qresiliencyGroupIdu__ResiliencyGroupId__sresiliencyGroupNamew__ResiliencyGroupName__ÿ

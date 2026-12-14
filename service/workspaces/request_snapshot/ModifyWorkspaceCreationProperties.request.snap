@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/ModifyWorkspaceCreationProperties
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿jResourceIdn__ResourceId__xWorkspaceCreationProperties¿uCustomSecurityGroupIdx__CustomSecurityGroupId__iDefaultOum__DefaultOu__tEnableInternetAccessõuEnableMaintenanceModeõrInstanceIamRoleArnv__InstanceIamRoleArn__xUserEnabledAsLocalAdministratorõÿÿ

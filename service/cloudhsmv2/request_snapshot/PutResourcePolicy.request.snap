@@ -1,0 +1,7 @@
+POST /service/BaldrApiService/operation/PutResourcePolicy
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿fPolicyj__Policy__kResourceArno__ResourceArn__ÿ

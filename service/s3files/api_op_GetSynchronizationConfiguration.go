@@ -4,11 +4,10 @@ package s3files
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/s3files/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3files/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns the synchronization configuration for the specified S3 File System,
@@ -39,6 +38,18 @@ type GetSynchronizationConfigurationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetSynchronizationConfigurationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetSynchronizationConfigurationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetSynchronizationConfigurationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FileSystemId != nil {
+		s.WriteString(schemas.GetSynchronizationConfigurationRequest_fileSystemId, *v.FileSystemId)
+	}
+}
+
 type GetSynchronizationConfigurationOutput struct {
 
 	// An array of expiration data rules that control when cached data expires from
@@ -63,77 +74,58 @@ type GetSynchronizationConfigurationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetSynchronizationConfigurationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetSynchronizationConfigurationResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetSynchronizationConfigurationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExpirationDataRules != nil {
+		serializeExpirationDataRuleList(s, schemas.GetSynchronizationConfigurationResponse_expirationDataRules, v.ExpirationDataRules)
+	}
+	if v.ImportDataRules != nil {
+		serializeImportDataRuleList(s, schemas.GetSynchronizationConfigurationResponse_importDataRules, v.ImportDataRules)
+	}
+	if v.LatestVersionNumber != nil {
+		s.WriteInt32(schemas.GetSynchronizationConfigurationResponse_latestVersionNumber, *v.LatestVersionNumber)
+	}
+}
+func (v *GetSynchronizationConfigurationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetSynchronizationConfigurationResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetSynchronizationConfigurationResponse_expirationDataRules:
+			return deserializeExpirationDataRuleList(d, schemas.GetSynchronizationConfigurationResponse_expirationDataRules, &v.ExpirationDataRules)
+		case schemas.GetSynchronizationConfigurationResponse_importDataRules:
+			return deserializeImportDataRuleList(d, schemas.GetSynchronizationConfigurationResponse_importDataRules, &v.ImportDataRules)
+		case schemas.GetSynchronizationConfigurationResponse_latestVersionNumber:
+			v.LatestVersionNumber = new(int32)
+			return d.ReadInt32(schemas.GetSynchronizationConfigurationResponse_latestVersionNumber, v.LatestVersionNumber)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetSynchronizationConfigurationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetSynchronizationConfiguration, schemas.GetSynchronizationConfigurationRequest, schemas.GetSynchronizationConfigurationResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetSynchronizationConfiguration{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetSynchronizationConfiguration, schemas.GetSynchronizationConfigurationRequest, schemas.GetSynchronizationConfigurationResponse), output: &GetSynchronizationConfigurationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetSynchronizationConfiguration{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetSynchronizationConfiguration"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetSynchronizationConfigurationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetSynchronizationConfiguration(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -148,22 +140,8 @@ func (c *Client) addOperationGetSynchronizationConfigurationMiddlewares(stack *m
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetSynchronizationConfiguration(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetSynchronizationConfiguration",
-	}
 }

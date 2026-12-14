@@ -4,11 +4,10 @@ package elasticache
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elasticache/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elasticache/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies the settings for a cluster. You can use this operation to change one
@@ -59,7 +58,12 @@ type ModifyCacheClusterInput struct {
 	// the next failure reboot, whichever occurs first.
 	//
 	// If you perform a ModifyCacheCluster before a pending modification is applied,
-	// the pending modification is replaced by the newer modification.
+	// the pending modification is replaced by the newer modification. However, a
+	// pending node-count increase on Memcached clusters cannot be superseded by a
+	// request to add fewer nodes. To change a pending node addition, first cancel it
+	// by setting NumCacheNodes equal to the current number of nodes in the cluster,
+	// then submit the new request. See the NumCacheNodes parameter for details on
+	// node scaling behavior.
 	//
 	// Valid values: true | false
 	//
@@ -321,6 +325,86 @@ type ModifyCacheClusterInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyCacheClusterInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyCacheClusterMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyCacheClusterInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AZMode != "" {
+		s.WriteString(schemas.ModifyCacheClusterMessage_AZMode, string(v.AZMode))
+	}
+	if v.ApplyImmediately != nil {
+		s.WriteBool(schemas.ModifyCacheClusterMessage_ApplyImmediately, *v.ApplyImmediately)
+	}
+	if v.AuthToken != nil {
+		s.WriteString(schemas.ModifyCacheClusterMessage_AuthToken, *v.AuthToken)
+	}
+	if v.AuthTokenUpdateStrategy != "" {
+		s.WriteString(schemas.ModifyCacheClusterMessage_AuthTokenUpdateStrategy, string(v.AuthTokenUpdateStrategy))
+	}
+	if v.AutoMinorVersionUpgrade != nil {
+		s.WriteBool(schemas.ModifyCacheClusterMessage_AutoMinorVersionUpgrade, *v.AutoMinorVersionUpgrade)
+	}
+	if v.CacheClusterId != nil {
+		s.WriteString(schemas.ModifyCacheClusterMessage_CacheClusterId, *v.CacheClusterId)
+	}
+	if v.CacheNodeIdsToRemove != nil {
+		serializeCacheNodeIdsList(s, schemas.ModifyCacheClusterMessage_CacheNodeIdsToRemove, v.CacheNodeIdsToRemove)
+	}
+	if v.CacheNodeType != nil {
+		s.WriteString(schemas.ModifyCacheClusterMessage_CacheNodeType, *v.CacheNodeType)
+	}
+	if v.CacheParameterGroupName != nil {
+		s.WriteString(schemas.ModifyCacheClusterMessage_CacheParameterGroupName, *v.CacheParameterGroupName)
+	}
+	if v.CacheSecurityGroupNames != nil {
+		serializeCacheSecurityGroupNameList(s, schemas.ModifyCacheClusterMessage_CacheSecurityGroupNames, v.CacheSecurityGroupNames)
+	}
+	if v.Engine != nil {
+		s.WriteString(schemas.ModifyCacheClusterMessage_Engine, *v.Engine)
+	}
+	if v.EngineVersion != nil {
+		s.WriteString(schemas.ModifyCacheClusterMessage_EngineVersion, *v.EngineVersion)
+	}
+	if v.IpDiscovery != "" {
+		s.WriteString(schemas.ModifyCacheClusterMessage_IpDiscovery, string(v.IpDiscovery))
+	}
+	if v.LogDeliveryConfigurations != nil {
+		serializeLogDeliveryConfigurationRequestList(s, schemas.ModifyCacheClusterMessage_LogDeliveryConfigurations, v.LogDeliveryConfigurations)
+	}
+	if v.NewAvailabilityZones != nil {
+		serializePreferredAvailabilityZoneList(s, schemas.ModifyCacheClusterMessage_NewAvailabilityZones, v.NewAvailabilityZones)
+	}
+	if v.NotificationTopicArn != nil {
+		s.WriteString(schemas.ModifyCacheClusterMessage_NotificationTopicArn, *v.NotificationTopicArn)
+	}
+	if v.NotificationTopicStatus != nil {
+		s.WriteString(schemas.ModifyCacheClusterMessage_NotificationTopicStatus, *v.NotificationTopicStatus)
+	}
+	if v.NumCacheNodes != nil {
+		s.WriteInt32(schemas.ModifyCacheClusterMessage_NumCacheNodes, *v.NumCacheNodes)
+	}
+	if v.PreferredMaintenanceWindow != nil {
+		s.WriteString(schemas.ModifyCacheClusterMessage_PreferredMaintenanceWindow, *v.PreferredMaintenanceWindow)
+	}
+	if v.ScaleConfig != nil {
+		s.WriteStruct(schemas.ModifyCacheClusterMessage_ScaleConfig)
+		v.ScaleConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIdsList(s, schemas.ModifyCacheClusterMessage_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SnapshotRetentionLimit != nil {
+		s.WriteInt32(schemas.ModifyCacheClusterMessage_SnapshotRetentionLimit, *v.SnapshotRetentionLimit)
+	}
+	if v.SnapshotWindow != nil {
+		s.WriteString(schemas.ModifyCacheClusterMessage_SnapshotWindow, *v.SnapshotWindow)
+	}
+}
+
 type ModifyCacheClusterOutput struct {
 
 	// Contains all of the attributes of a specific cluster.
@@ -332,77 +416,50 @@ type ModifyCacheClusterOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyCacheClusterOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyCacheClusterResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyCacheClusterOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CacheCluster != nil {
+		s.WriteStruct(schemas.ModifyCacheClusterResult_CacheCluster)
+		v.CacheCluster.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ModifyCacheClusterOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyCacheClusterResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyCacheClusterResult_CacheCluster:
+			v.CacheCluster = &types.CacheCluster{}
+			return v.CacheCluster.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyCacheClusterMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyCacheCluster, schemas.ModifyCacheClusterMessage, schemas.ModifyCacheClusterResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpModifyCacheCluster{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyCacheCluster, schemas.ModifyCacheClusterMessage, schemas.ModifyCacheClusterResult), output: &ModifyCacheClusterOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpModifyCacheCluster{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyCacheCluster"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyCacheClusterValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyCacheCluster(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -417,22 +474,8 @@ func (c *Client) addOperationModifyCacheClusterMiddlewares(stack *middleware.Sta
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyCacheCluster(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyCacheCluster",
-	}
 }

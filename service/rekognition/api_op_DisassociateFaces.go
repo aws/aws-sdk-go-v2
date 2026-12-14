@@ -5,10 +5,10 @@ package rekognition
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rekognition/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rekognition/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Removes the association between a Face supplied in an array of FaceIds and the
@@ -60,6 +60,27 @@ type DisassociateFacesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisassociateFacesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisassociateFacesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisassociateFacesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientRequestToken != nil {
+		s.WriteString(schemas.DisassociateFacesRequest_ClientRequestToken, *v.ClientRequestToken)
+	}
+	if v.CollectionId != nil {
+		s.WriteString(schemas.DisassociateFacesRequest_CollectionId, *v.CollectionId)
+	}
+	if v.FaceIds != nil {
+		serializeUserFaceIdList(s, schemas.DisassociateFacesRequest_FaceIds, v.FaceIds)
+	}
+	if v.UserId != nil {
+		s.WriteString(schemas.DisassociateFacesRequest_UserId, *v.UserId)
+	}
+}
+
 type DisassociateFacesOutput struct {
 
 	// An array of DissociatedFace objects containing FaceIds that are successfully
@@ -82,65 +103,56 @@ type DisassociateFacesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisassociateFacesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisassociateFacesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisassociateFacesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DisassociatedFaces != nil {
+		serializeDisassociatedFacesList(s, schemas.DisassociateFacesResponse_DisassociatedFaces, v.DisassociatedFaces)
+	}
+	if v.UnsuccessfulFaceDisassociations != nil {
+		serializeUnsuccessfulFaceDisassociationList(s, schemas.DisassociateFacesResponse_UnsuccessfulFaceDisassociations, v.UnsuccessfulFaceDisassociations)
+	}
+	if v.UserStatus != "" {
+		s.WriteString(schemas.DisassociateFacesResponse_UserStatus, string(v.UserStatus))
+	}
+}
+func (v *DisassociateFacesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DisassociateFacesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DisassociateFacesResponse_DisassociatedFaces:
+			return deserializeDisassociatedFacesList(d, schemas.DisassociateFacesResponse_DisassociatedFaces, &v.DisassociatedFaces)
+		case schemas.DisassociateFacesResponse_UnsuccessfulFaceDisassociations:
+			return deserializeUnsuccessfulFaceDisassociationList(d, schemas.DisassociateFacesResponse_UnsuccessfulFaceDisassociations, &v.UnsuccessfulFaceDisassociations)
+		case schemas.DisassociateFacesResponse_UserStatus:
+			var ev string
+			if err := d.ReadString(schemas.DisassociateFacesResponse_UserStatus, &ev); err != nil {
+				return err
+			}
+			v.UserStatus = types.UserStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDisassociateFacesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisassociateFaces, schemas.DisassociateFacesRequest, schemas.DisassociateFacesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpDisassociateFaces{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisassociateFaces, schemas.DisassociateFacesRequest, schemas.DisassociateFacesResponse), output: &DisassociateFacesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpDisassociateFaces{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DisassociateFaces"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -150,12 +162,6 @@ func (c *Client) addOperationDisassociateFacesMiddlewares(stack *middleware.Stac
 		return err
 	}
 	if err = addOpDisassociateFacesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDisassociateFaces(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -168,12 +174,6 @@ func (c *Client) addOperationDisassociateFacesMiddlewares(stack *middleware.Stac
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -213,12 +213,4 @@ func (m *idempotencyToken_initializeOpDisassociateFaces) HandleInitialize(ctx co
 }
 func addIdempotencyToken_opDisassociateFacesMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpDisassociateFaces{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opDisassociateFaces(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DisassociateFaces",
-	}
 }

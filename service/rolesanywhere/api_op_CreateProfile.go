@@ -4,11 +4,10 @@ package rolesanywhere
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rolesanywhere/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rolesanywhere/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a profile, a list of the roles that Roles Anywhere service is trusted
@@ -47,6 +46,25 @@ type CreateProfileInput struct {
 	// credential request.
 	AcceptRoleSessionName *bool
 
+	// An alias for the profile. When you set an alias, the response includes the
+	// alias ARN of the profile in aliasArn .
+	//
+	// An alias name contains 1 to 256 characters. It must begin with a letter (A-Z or
+	// a-z). It can contain only letters (A-Z and a-z), numbers (0-9), underscores (_),
+	// hyphens (-), and forward slashes (/). A forward slash can appear only between
+	// two other characters, so an alias name can't end with a forward slash or contain
+	// two in a row. Alias names that begin with aws/ , in any combination of uppercase
+	// and lowercase letters, are reserved. Alias names are case sensitive.
+	//
+	// The alias name must be unique among resources of the same type in your account
+	// and Region. If another resource of the same type already has the alias, the
+	// request fails with a ValidationException . An invalid or reserved alias name
+	// also causes a ValidationException .
+	//
+	// If you omit this parameter or specify an empty string, the resource is created
+	// without an alias.
+	AliasName *string
+
 	//  Used to determine how long sessions vended using this profile are valid for.
 	// See the Expiration section of the [CreateSession API documentation] page for more details. In requests, if this
 	// value is not provided, the default value will be 3600.
@@ -71,7 +89,95 @@ type CreateProfileInput struct {
 	// The tags to attach to the profile.
 	Tags []types.Tag
 
+	// The trusted identity propagation (TIP) settings for the profile. When you
+	// enable TIP, sessions from the profile include the identity from the certificate
+	// in aws:OriginIdentity condition keys.
+	//
+	// If you omit this parameter, the profile doesn't use TIP.
+	TipConfiguration *types.TipConfiguration
+
 	noSmithyDocumentSerde
+}
+
+func (v *CreateProfileInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateProfileRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateProfileInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceptRoleSessionName != nil {
+		s.WriteBool(schemas.CreateProfileRequest_acceptRoleSessionName, *v.AcceptRoleSessionName)
+	}
+	if v.AliasName != nil {
+		s.WriteString(schemas.CreateProfileRequest_aliasName, *v.AliasName)
+	}
+	if v.DurationSeconds != nil {
+		s.WriteInt32(schemas.CreateProfileRequest_durationSeconds, *v.DurationSeconds)
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.CreateProfileRequest_enabled, *v.Enabled)
+	}
+	if v.ManagedPolicyArns != nil {
+		serializeManagedPolicyList(s, schemas.CreateProfileRequest_managedPolicyArns, v.ManagedPolicyArns)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateProfileRequest_name, *v.Name)
+	}
+	if v.RequireInstanceProperties != nil {
+		s.WriteBool(schemas.CreateProfileRequest_requireInstanceProperties, *v.RequireInstanceProperties)
+	}
+	if v.RoleArns != nil {
+		serializeRoleArnList(s, schemas.CreateProfileRequest_roleArns, v.RoleArns)
+	}
+	if v.SessionPolicy != nil {
+		s.WriteString(schemas.CreateProfileRequest_sessionPolicy, *v.SessionPolicy)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateProfileRequest_tags, v.Tags)
+	}
+	if v.TipConfiguration != nil {
+		s.WriteStruct(schemas.CreateProfileRequest_tipConfiguration)
+		v.TipConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateProfileInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateProfileRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateProfileRequest_acceptRoleSessionName:
+			v.AcceptRoleSessionName = new(bool)
+			return d.ReadBool(schemas.CreateProfileRequest_acceptRoleSessionName, v.AcceptRoleSessionName)
+		case schemas.CreateProfileRequest_aliasName:
+			v.AliasName = new(string)
+			return d.ReadString(schemas.CreateProfileRequest_aliasName, v.AliasName)
+		case schemas.CreateProfileRequest_durationSeconds:
+			v.DurationSeconds = new(int32)
+			return d.ReadInt32(schemas.CreateProfileRequest_durationSeconds, v.DurationSeconds)
+		case schemas.CreateProfileRequest_enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.CreateProfileRequest_enabled, v.Enabled)
+		case schemas.CreateProfileRequest_managedPolicyArns:
+			return deserializeManagedPolicyList(d, schemas.CreateProfileRequest_managedPolicyArns, &v.ManagedPolicyArns)
+		case schemas.CreateProfileRequest_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CreateProfileRequest_name, v.Name)
+		case schemas.CreateProfileRequest_requireInstanceProperties:
+			v.RequireInstanceProperties = new(bool)
+			return d.ReadBool(schemas.CreateProfileRequest_requireInstanceProperties, v.RequireInstanceProperties)
+		case schemas.CreateProfileRequest_roleArns:
+			return deserializeRoleArnList(d, schemas.CreateProfileRequest_roleArns, &v.RoleArns)
+		case schemas.CreateProfileRequest_sessionPolicy:
+			v.SessionPolicy = new(string)
+			return d.ReadString(schemas.CreateProfileRequest_sessionPolicy, v.SessionPolicy)
+		case schemas.CreateProfileRequest_tags:
+			return deserializeTagList(d, schemas.CreateProfileRequest_tags, &v.Tags)
+		case schemas.CreateProfileRequest_tipConfiguration:
+			v.TipConfiguration = &types.TipConfiguration{}
+			return v.TipConfiguration.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 type CreateProfileOutput struct {
@@ -85,77 +191,50 @@ type CreateProfileOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateProfileOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProfileDetailResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateProfileOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Profile != nil {
+		s.WriteStruct(schemas.ProfileDetailResponse_profile)
+		v.Profile.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateProfileOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProfileDetailResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProfileDetailResponse_profile:
+			v.Profile = &types.ProfileDetail{}
+			return v.Profile.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateProfileMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateProfile, schemas.CreateProfileRequest, schemas.ProfileDetailResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateProfile{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateProfile, schemas.CreateProfileRequest, schemas.ProfileDetailResponse), output: &CreateProfileOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateProfile{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateProfile"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateProfileValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateProfile(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -170,22 +249,8 @@ func (c *Client) addOperationCreateProfileMiddlewares(stack *middleware.Stack, o
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateProfile(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateProfile",
-	}
 }

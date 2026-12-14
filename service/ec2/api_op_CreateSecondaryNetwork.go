@@ -5,16 +5,13 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a secondary network.
-//
-// The allowed size for a secondary network CIDR block is between /28 netmask (16
-// IP addresses) and /12 netmask (1,048,576 IP addresses).
 func (c *Client) CreateSecondaryNetwork(ctx context.Context, params *CreateSecondaryNetworkInput, optFns ...func(*Options)) (*CreateSecondaryNetworkOutput, error) {
 	if params == nil {
 		params = &CreateSecondaryNetworkInput{}
@@ -32,16 +29,23 @@ func (c *Client) CreateSecondaryNetwork(ctx context.Context, params *CreateSecon
 
 type CreateSecondaryNetworkInput struct {
 
-	// The IPv4 CIDR block for the secondary network. The CIDR block size must be
-	// between /12 and /28.
-	//
-	// This member is required.
-	Ipv4CidrBlock *string
-
-	// The type of secondary network.
+	// The type of secondary network. To create a virtual edge network, specify
+	// virtual-edge .
 	//
 	// This member is required.
 	NetworkType types.SecondaryNetworkType
+
+	// The Availability Zone or Local Zone where you run the secondary network. You
+	// must specify either AvailabilityZone or AvailabilityZoneId , but not both.
+	// Supported only for virtual-edge secondary networks.
+	AvailabilityZone *string
+
+	// The ID of the Availability Zone or Local Zone where you run the secondary
+	// network. You must specify either AvailabilityZone or AvailabilityZoneId , but
+	// not both. This option is preferred over AvailabilityZone because it provides a
+	// consistent identifier across Amazon Web Services accounts. Supported only for
+	// virtual-edge secondary networks.
+	AvailabilityZoneId *string
 
 	// Unique, case-sensitive identifier that you provide to ensure the idempotency of
 	// the request. For more information, see [Ensure Idempotency].
@@ -49,16 +53,67 @@ type CreateSecondaryNetworkInput struct {
 	// [Ensure Idempotency]: https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html
 	ClientToken *string
 
+	// The default native VLAN ID for the secondary network. Secondary subnets that
+	// you create in the secondary network use this VLAN. Valid values are from 1 to
+	// 4094. The default is 1. Supported only for virtual-edge secondary networks.
+	DefaultNativeVlan *int32
+
 	// Checks whether you have the required permissions for the action, without
 	// actually making the request, and provides an error response. If you have the
 	// required permissions, the error response is DryRunOperation . Otherwise, it is
 	// UnauthorizedOperation .
 	DryRun *bool
 
+	// The IPv4 CIDR block for the secondary network. The allowed size for the CIDR
+	// block is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP
+	// addresses). Required for rdma secondary networks, and not supported for
+	// virtual-edge secondary networks.
+	Ipv4CidrBlock *string
+
 	// The tags to assign to the secondary network.
 	TagSpecifications []types.TagSpecification
 
+	// The VLAN mode of the secondary network. Required for virtual-edge secondary
+	// networks, and not supported for rdma secondary networks.
+	VlanMode types.SecondaryNetworkVlanMode
+
 	noSmithyDocumentSerde
+}
+
+func (v *CreateSecondaryNetworkInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateSecondaryNetworkRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateSecondaryNetworkInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.CreateSecondaryNetworkRequest_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.CreateSecondaryNetworkRequest_AvailabilityZoneId, *v.AvailabilityZoneId)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateSecondaryNetworkRequest_ClientToken, *v.ClientToken)
+	}
+	if v.DefaultNativeVlan != nil {
+		s.WriteInt32(schemas.CreateSecondaryNetworkRequest_DefaultNativeVlan, *v.DefaultNativeVlan)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateSecondaryNetworkRequest_DryRun, *v.DryRun)
+	}
+	if v.Ipv4CidrBlock != nil {
+		s.WriteString(schemas.CreateSecondaryNetworkRequest_Ipv4CidrBlock, *v.Ipv4CidrBlock)
+	}
+	if v.NetworkType != "" {
+		s.WriteString(schemas.CreateSecondaryNetworkRequest_NetworkType, string(v.NetworkType))
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateSecondaryNetworkRequest_TagSpecifications, v.TagSpecifications)
+	}
+	if v.VlanMode != "" {
+		s.WriteString(schemas.CreateSecondaryNetworkRequest_VlanMode, string(v.VlanMode))
+	}
 }
 
 type CreateSecondaryNetworkOutput struct {
@@ -76,65 +131,50 @@ type CreateSecondaryNetworkOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateSecondaryNetworkOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateSecondaryNetworkResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateSecondaryNetworkOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateSecondaryNetworkResult_ClientToken, *v.ClientToken)
+	}
+	if v.SecondaryNetwork != nil {
+		s.WriteStruct(schemas.CreateSecondaryNetworkResult_SecondaryNetwork)
+		v.SecondaryNetwork.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateSecondaryNetworkOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateSecondaryNetworkResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateSecondaryNetworkResult_ClientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.CreateSecondaryNetworkResult_ClientToken, v.ClientToken)
+		case schemas.CreateSecondaryNetworkResult_SecondaryNetwork:
+			v.SecondaryNetwork = &types.SecondaryNetwork{}
+			return v.SecondaryNetwork.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateSecondaryNetworkMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateSecondaryNetwork, schemas.CreateSecondaryNetworkRequest, schemas.CreateSecondaryNetworkResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateSecondaryNetwork{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateSecondaryNetwork, schemas.CreateSecondaryNetworkRequest, schemas.CreateSecondaryNetworkResult), output: &CreateSecondaryNetworkOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateSecondaryNetwork{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateSecondaryNetwork"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -144,12 +184,6 @@ func (c *Client) addOperationCreateSecondaryNetworkMiddlewares(stack *middleware
 		return err
 	}
 	if err = addOpCreateSecondaryNetworkValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateSecondaryNetwork(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -162,12 +196,6 @@ func (c *Client) addOperationCreateSecondaryNetworkMiddlewares(stack *middleware
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -207,12 +235,4 @@ func (m *idempotencyToken_initializeOpCreateSecondaryNetwork) HandleInitialize(c
 }
 func addIdempotencyToken_opCreateSecondaryNetworkMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateSecondaryNetwork{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateSecondaryNetwork(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateSecondaryNetwork",
-	}
 }

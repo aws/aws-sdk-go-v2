@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeIpv6PoolsResponse><ipv6PoolSet><item><description>__Description__</description><poolCidrBlockSet><item><poolCidrBlock>__Cidr__</poolCidrBlock></item><item><poolCidrBlock>__Cidr__</poolCidrBlock></item></poolCidrBlockSet><poolId>__PoolId__</poolId><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></item><item><description>__Description__</description><poolCidrBlockSet><item><poolCidrBlock>__Cidr__</poolCidrBlock></item><item><poolCidrBlock>__Cidr__</poolCidrBlock></item></poolCidrBlockSet><poolId>__PoolId__</poolId><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></item></ipv6PoolSet><nextToken>__NextToken__</nextToken></DescribeIpv6PoolsResponse>

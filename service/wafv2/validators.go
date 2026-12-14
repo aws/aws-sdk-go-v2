@@ -430,6 +430,46 @@ func (m *validateOpGetDecryptedAPIKey) HandleInitialize(ctx context.Context, in 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetEventActor struct {
+}
+
+func (*validateOpGetEventActor) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetEventActor) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetEventActorInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetEventActorInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetEvent struct {
+}
+
+func (*validateOpGetEvent) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetEvent) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetEventInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetEventInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetIPSet struct {
 }
 
@@ -570,6 +610,66 @@ func (m *validateOpGetRegexPatternSet) HandleInitialize(ctx context.Context, in 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetRevenueStatistics struct {
+}
+
+func (*validateOpGetRevenueStatistics) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetRevenueStatistics) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetRevenueStatisticsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetRevenueStatisticsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetRevenueStatisticsSummary struct {
+}
+
+func (*validateOpGetRevenueStatisticsSummary) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetRevenueStatisticsSummary) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetRevenueStatisticsSummaryInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetRevenueStatisticsSummaryInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetRevenueStatisticsTimeSeries struct {
+}
+
+func (*validateOpGetRevenueStatisticsTimeSeries) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetRevenueStatisticsTimeSeries) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetRevenueStatisticsTimeSeriesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetRevenueStatisticsTimeSeriesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetSampledRequests struct {
 }
 
@@ -685,6 +785,66 @@ func (m *validateOpListAvailableManagedRuleGroupVersions) HandleInitialize(ctx c
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListAvailableManagedRuleGroupVersionsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListEventActors struct {
+}
+
+func (*validateOpListEventActors) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListEventActors) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListEventActorsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListEventActorsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListEventsByWebACL struct {
+}
+
+func (*validateOpListEventsByWebACL) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListEventsByWebACL) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListEventsByWebACLInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListEventsByWebACLInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListEvents struct {
+}
+
+func (*validateOpListEvents) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListEvents) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListEventsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListEventsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -825,6 +985,26 @@ func (m *validateOpListRuleGroups) HandleInitialize(ctx context.Context, in midd
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListRuleGroupsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListSettlementRecords struct {
+}
+
+func (*validateOpListSettlementRecords) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListSettlementRecords) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListSettlementRecordsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListSettlementRecordsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1154,6 +1334,14 @@ func addOpGetDecryptedAPIKeyValidationMiddleware(stack *middleware.Stack) error 
 	return stack.Initialize.Add(&validateOpGetDecryptedAPIKey{}, middleware.After)
 }
 
+func addOpGetEventActorValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetEventActor{}, middleware.After)
+}
+
+func addOpGetEventValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetEvent{}, middleware.After)
+}
+
 func addOpGetIPSetValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetIPSet{}, middleware.After)
 }
@@ -1182,6 +1370,18 @@ func addOpGetRegexPatternSetValidationMiddleware(stack *middleware.Stack) error 
 	return stack.Initialize.Add(&validateOpGetRegexPatternSet{}, middleware.After)
 }
 
+func addOpGetRevenueStatisticsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetRevenueStatistics{}, middleware.After)
+}
+
+func addOpGetRevenueStatisticsSummaryValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetRevenueStatisticsSummary{}, middleware.After)
+}
+
+func addOpGetRevenueStatisticsTimeSeriesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetRevenueStatisticsTimeSeries{}, middleware.After)
+}
+
 func addOpGetSampledRequestsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetSampledRequests{}, middleware.After)
 }
@@ -1204,6 +1404,18 @@ func addOpListAvailableManagedRuleGroupsValidationMiddleware(stack *middleware.S
 
 func addOpListAvailableManagedRuleGroupVersionsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListAvailableManagedRuleGroupVersions{}, middleware.After)
+}
+
+func addOpListEventActorsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListEventActors{}, middleware.After)
+}
+
+func addOpListEventsByWebACLValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListEventsByWebACL{}, middleware.After)
+}
+
+func addOpListEventsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListEvents{}, middleware.After)
 }
 
 func addOpListIPSetsValidationMiddleware(stack *middleware.Stack) error {
@@ -1232,6 +1444,10 @@ func addOpListResourcesForWebACLValidationMiddleware(stack *middleware.Stack) er
 
 func addOpListRuleGroupsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListRuleGroups{}, middleware.After)
+}
+
+func addOpListSettlementRecordsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListSettlementRecords{}, middleware.After)
 }
 
 func addOpListTagsForResourceValidationMiddleware(stack *middleware.Stack) error {
@@ -1346,6 +1562,21 @@ func validateAllowAction(v *types.AllowAction) error {
 	}
 }
 
+func validateAnalyticsConfig(v *types.AnalyticsConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsConfig"}
+	if len(v.Mode) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Mode"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateAndStatement(v *types.AndStatement) error {
 	if v == nil {
 		return nil
@@ -1432,6 +1663,25 @@ func validateAWSManagedRulesACFPRuleSet(v *types.AWSManagedRulesACFPRuleSet) err
 	}
 }
 
+func validateAWSManagedRulesAISecurityRuleSet(v *types.AWSManagedRulesAISecurityRuleSet) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AWSManagedRulesAISecurityRuleSet"}
+	if v.BedrockGuardrails == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("BedrockGuardrails"))
+	} else if v.BedrockGuardrails != nil {
+		if err := validateBedrockGuardrails(v.BedrockGuardrails); err != nil {
+			invalidParams.AddNested("BedrockGuardrails", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateAWSManagedRulesAntiDDoSRuleSet(v *types.AWSManagedRulesAntiDDoSRuleSet) error {
 	if v == nil {
 		return nil
@@ -1491,6 +1741,58 @@ func validateAWSManagedRulesBotControlRuleSet(v *types.AWSManagedRulesBotControl
 	}
 }
 
+func validateBedrockGuardrails(v *types.BedrockGuardrails) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BedrockGuardrails"}
+	if v.ProtectRequestOnly != nil {
+		if err := validateBedrockGuardrailsRequestOnly(v.ProtectRequestOnly); err != nil {
+			invalidParams.AddNested("ProtectRequestOnly", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.ProtectRequestAndResponse != nil {
+		if err := validateBedrockGuardrailsRequestAndResponse(v.ProtectRequestAndResponse); err != nil {
+			invalidParams.AddNested("ProtectRequestAndResponse", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateBedrockGuardrailsRequestAndResponse(v *types.BedrockGuardrailsRequestAndResponse) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BedrockGuardrailsRequestAndResponse"}
+	if v.RoleArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RoleArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateBedrockGuardrailsRequestOnly(v *types.BedrockGuardrailsRequestOnly) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BedrockGuardrailsRequestOnly"}
+	if v.RoleArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RoleArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateBlockAction(v *types.BlockAction) error {
 	if v == nil {
 		return nil
@@ -1528,6 +1830,11 @@ func validateByteMatchStatement(v *types.ByteMatchStatement) error {
 	} else if v.TextTransformations != nil {
 		if err := validateTextTransformations(v.TextTransformations); err != nil {
 			invalidParams.AddNested("TextTransformations", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.PreParseTextTransformations != nil {
+		if err := validatePreParseTextTransformations(v.PreParseTextTransformations); err != nil {
+			invalidParams.AddNested("PreParseTextTransformations", err.(smithy.InvalidParamsError))
 		}
 	}
 	if len(v.PositionalConstraint) == 0 {
@@ -1681,6 +1988,119 @@ func validateConditions(v []types.Condition) error {
 	}
 }
 
+func validateConnectedAccountChainConfig(v *types.ConnectedAccountChainConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ConnectedAccountChainConfig"}
+	if len(v.Chain) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Chain"))
+	}
+	if v.Prices == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Prices"))
+	} else if v.Prices != nil {
+		if err := validateConnectedAccountPrices(v.Prices); err != nil {
+			invalidParams.AddNested("Prices", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateConnectedAccountConfig(v *types.ConnectedAccountConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ConnectedAccountConfig"}
+	if v.ConnectedAccountArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ConnectedAccountArn"))
+	}
+	if v.PaymentNetworks == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentNetworks"))
+	} else if v.PaymentNetworks != nil {
+		if err := validateConnectedAccountPaymentNetworks(v.PaymentNetworks); err != nil {
+			invalidParams.AddNested("PaymentNetworks", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateConnectedAccountConfigs(v []types.ConnectedAccountConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ConnectedAccountConfigs"}
+	for i := range v {
+		if err := validateConnectedAccountConfig(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateConnectedAccountPaymentNetworks(v []types.ConnectedAccountChainConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ConnectedAccountPaymentNetworks"}
+	for i := range v {
+		if err := validateConnectedAccountChainConfig(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateConnectedAccountPrice(v *types.ConnectedAccountPrice) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ConnectedAccountPrice"}
+	if v.Amount == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Amount"))
+	}
+	if len(v.Currency) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Currency"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateConnectedAccountPrices(v []types.ConnectedAccountPrice) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ConnectedAccountPrices"}
+	for i := range v {
+		if err := validateConnectedAccountPrice(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateCookies(v *types.Cookies) error {
 	if v == nil {
 		return nil
@@ -1710,6 +2130,25 @@ func validateCountAction(v *types.CountAction) error {
 	if v.CustomRequestHandling != nil {
 		if err := validateCustomRequestHandling(v.CustomRequestHandling); err != nil {
 			invalidParams.AddNested("CustomRequestHandling", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateCryptoConfig(v *types.CryptoConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CryptoConfig"}
+	if v.PaymentNetworks == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentNetworks"))
+	} else if v.PaymentNetworks != nil {
+		if err := validatePaymentNetworks(v.PaymentNetworks); err != nil {
+			invalidParams.AddNested("PaymentNetworks", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -1916,6 +2355,41 @@ func validateEmailField(v *types.EmailField) error {
 	invalidParams := smithy.InvalidParamsError{Context: "EmailField"}
 	if v.Identifier == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateEventFilter(v *types.EventFilter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EventFilter"}
+	if len(v.Name) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Values == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Values"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateEventFilterList(v []types.EventFilter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EventFilterList"}
+	for i := range v {
+		if err := validateEventFilter(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2390,6 +2864,11 @@ func validateManagedRuleGroupConfig(v *types.ManagedRuleGroupConfig) error {
 			invalidParams.AddNested("AWSManagedRulesAntiDDoSRuleSet", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.AWSManagedRulesAISecurityRuleSet != nil {
+		if err := validateAWSManagedRulesAISecurityRuleSet(v.AWSManagedRulesAISecurityRuleSet); err != nil {
+			invalidParams.AddNested("AWSManagedRulesAISecurityRuleSet", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -2443,6 +2922,63 @@ func validateManagedRuleGroupStatement(v *types.ManagedRuleGroupStatement) error
 	if v.RuleActionOverrides != nil {
 		if err := validateRuleActionOverrides(v.RuleActionOverrides); err != nil {
 			invalidParams.AddNested("RuleActionOverrides", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMonetizationConfig(v *types.MonetizationConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MonetizationConfig"}
+	if v.CryptoConfig != nil {
+		if err := validateCryptoConfig(v.CryptoConfig); err != nil {
+			invalidParams.AddNested("CryptoConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.ConnectedAccountConfigs != nil {
+		if err := validateConnectedAccountConfigs(v.ConnectedAccountConfigs); err != nil {
+			invalidParams.AddNested("ConnectedAccountConfigs", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMonetizationFilter(v *types.MonetizationFilter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MonetizationFilter"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Values == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Values"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMonetizationFilterList(v []types.MonetizationFilter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MonetizationFilterList"}
+	for i := range v {
+		if err := validateMonetizationFilter(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -2537,6 +3073,48 @@ func validatePasswordField(v *types.PasswordField) error {
 	}
 }
 
+func validatePaymentNetwork(v *types.PaymentNetwork) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PaymentNetwork"}
+	if len(v.Chain) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Chain"))
+	}
+	if v.WalletAddress == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WalletAddress"))
+	}
+	if v.Prices == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Prices"))
+	} else if v.Prices != nil {
+		if err := validatePrices(v.Prices); err != nil {
+			invalidParams.AddNested("Prices", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePaymentNetworks(v []types.PaymentNetwork) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PaymentNetworks"}
+	for i := range v {
+		if err := validatePaymentNetwork(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validatePhoneNumberField(v *types.PhoneNumberField) error {
 	if v == nil {
 		return nil
@@ -2559,6 +3137,73 @@ func validatePhoneNumberFields(v []types.PhoneNumberField) error {
 	invalidParams := smithy.InvalidParamsError{Context: "PhoneNumberFields"}
 	for i := range v {
 		if err := validatePhoneNumberField(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePreParseTextTransformation(v *types.PreParseTextTransformation) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PreParseTextTransformation"}
+	if len(v.Type) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Type"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePreParseTextTransformations(v []types.PreParseTextTransformation) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PreParseTextTransformations"}
+	for i := range v {
+		if err := validatePreParseTextTransformation(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePrice(v *types.Price) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Price"}
+	if v.Amount == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Amount"))
+	}
+	if len(v.Currency) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Currency"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePrices(v []types.Price) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Prices"}
+	for i := range v {
+		if err := validatePrice(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
 	}
@@ -2859,6 +3504,11 @@ func validateRegexMatchStatement(v *types.RegexMatchStatement) error {
 			invalidParams.AddNested("TextTransformations", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.PreParseTextTransformations != nil {
+		if err := validatePreParseTextTransformations(v.PreParseTextTransformations); err != nil {
+			invalidParams.AddNested("PreParseTextTransformations", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -2886,6 +3536,11 @@ func validateRegexPatternSetReferenceStatement(v *types.RegexPatternSetReference
 	} else if v.TextTransformations != nil {
 		if err := validateTextTransformations(v.TextTransformations); err != nil {
 			invalidParams.AddNested("TextTransformations", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.PreParseTextTransformations != nil {
+		if err := validatePreParseTextTransformations(v.PreParseTextTransformations); err != nil {
+			invalidParams.AddNested("PreParseTextTransformations", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -3331,6 +3986,11 @@ func validateSizeConstraintStatement(v *types.SizeConstraintStatement) error {
 			invalidParams.AddNested("TextTransformations", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.PreParseTextTransformations != nil {
+		if err := validatePreParseTextTransformations(v.PreParseTextTransformations); err != nil {
+			invalidParams.AddNested("PreParseTextTransformations", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -3355,6 +4015,11 @@ func validateSqliMatchStatement(v *types.SqliMatchStatement) error {
 	} else if v.TextTransformations != nil {
 		if err := validateTextTransformations(v.TextTransformations); err != nil {
 			invalidParams.AddNested("TextTransformations", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.PreParseTextTransformations != nil {
+		if err := validatePreParseTextTransformations(v.PreParseTextTransformations); err != nil {
+			invalidParams.AddNested("PreParseTextTransformations", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -3607,6 +4272,11 @@ func validateXssMatchStatement(v *types.XssMatchStatement) error {
 			invalidParams.AddNested("TextTransformations", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.PreParseTextTransformations != nil {
+		if err := validatePreParseTextTransformations(v.PreParseTextTransformations); err != nil {
+			invalidParams.AddNested("PreParseTextTransformations", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -3763,6 +4433,11 @@ func validateOpCreateRuleGroupInput(v *CreateRuleGroupInput) error {
 			invalidParams.AddNested("CustomResponseBodies", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.MonetizationConfig != nil {
+		if err := validateMonetizationConfig(v.MonetizationConfig); err != nil {
+			invalidParams.AddNested("MonetizationConfig", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -3833,6 +4508,16 @@ func validateOpCreateWebACLInput(v *CreateWebACLInput) error {
 	if v.OnSourceDDoSProtectionConfig != nil {
 		if err := validateOnSourceDDoSProtectionConfig(v.OnSourceDDoSProtectionConfig); err != nil {
 			invalidParams.AddNested("OnSourceDDoSProtectionConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.MonetizationConfig != nil {
+		if err := validateMonetizationConfig(v.MonetizationConfig); err != nil {
+			invalidParams.AddNested("MonetizationConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.AnalyticsConfig != nil {
+		if err := validateAnalyticsConfig(v.AnalyticsConfig); err != nil {
+			invalidParams.AddNested("AnalyticsConfig", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -4109,6 +4794,45 @@ func validateOpGetDecryptedAPIKeyInput(v *GetDecryptedAPIKeyInput) error {
 	}
 }
 
+func validateOpGetEventActorInput(v *GetEventActorInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetEventActorInput"}
+	if len(v.Scope) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Scope"))
+	}
+	if v.EventActorId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EventActorId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetEventInput(v *GetEventInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetEventInput"}
+	if len(v.Scope) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Scope"))
+	}
+	if v.EventId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EventId"))
+	}
+	if v.WebAclArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WebAclArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetIPSetInput(v *GetIPSetInput) error {
 	if v == nil {
 		return nil
@@ -4236,6 +4960,105 @@ func validateOpGetRegexPatternSetInput(v *GetRegexPatternSetInput) error {
 	}
 	if v.Id == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Id"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetRevenueStatisticsInput(v *GetRevenueStatisticsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetRevenueStatisticsInput"}
+	if len(v.StatisticType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("StatisticType"))
+	}
+	if v.TimeWindow == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TimeWindow"))
+	} else if v.TimeWindow != nil {
+		if err := validateTimeWindow(v.TimeWindow); err != nil {
+			invalidParams.AddNested("TimeWindow", err.(smithy.InvalidParamsError))
+		}
+	}
+	if len(v.Scope) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Scope"))
+	}
+	if len(v.Currency) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Currency"))
+	}
+	if v.Filters != nil {
+		if err := validateMonetizationFilterList(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetRevenueStatisticsSummaryInput(v *GetRevenueStatisticsSummaryInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetRevenueStatisticsSummaryInput"}
+	if v.TimeWindow == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TimeWindow"))
+	} else if v.TimeWindow != nil {
+		if err := validateTimeWindow(v.TimeWindow); err != nil {
+			invalidParams.AddNested("TimeWindow", err.(smithy.InvalidParamsError))
+		}
+	}
+	if len(v.Scope) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Scope"))
+	}
+	if len(v.Currency) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Currency"))
+	}
+	if v.Filters != nil {
+		if err := validateMonetizationFilterList(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetRevenueStatisticsTimeSeriesInput(v *GetRevenueStatisticsTimeSeriesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetRevenueStatisticsTimeSeriesInput"}
+	if len(v.StatisticType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("StatisticType"))
+	}
+	if v.TimeWindow == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TimeWindow"))
+	} else if v.TimeWindow != nil {
+		if err := validateTimeWindow(v.TimeWindow); err != nil {
+			invalidParams.AddNested("TimeWindow", err.(smithy.InvalidParamsError))
+		}
+	}
+	if len(v.Scope) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Scope"))
+	}
+	if len(v.Interval) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Interval"))
+	}
+	if len(v.Currency) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Currency"))
+	}
+	if v.Filters != nil {
+		if err := validateMonetizationFilterList(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4372,6 +5195,81 @@ func validateOpListAvailableManagedRuleGroupVersionsInput(v *ListAvailableManage
 	}
 }
 
+func validateOpListEventActorsInput(v *ListEventActorsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListEventActorsInput"}
+	if len(v.Scope) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Scope"))
+	}
+	if v.TimeWindow == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TimeWindow"))
+	} else if v.TimeWindow != nil {
+		if err := validateTimeWindow(v.TimeWindow); err != nil {
+			invalidParams.AddNested("TimeWindow", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListEventsByWebACLInput(v *ListEventsByWebACLInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListEventsByWebACLInput"}
+	if len(v.Scope) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Scope"))
+	}
+	if v.WebAclArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WebAclArn"))
+	}
+	if v.TimeWindow != nil {
+		if err := validateTimeWindow(v.TimeWindow); err != nil {
+			invalidParams.AddNested("TimeWindow", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Filters != nil {
+		if err := validateEventFilterList(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListEventsInput(v *ListEventsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListEventsInput"}
+	if len(v.Scope) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Scope"))
+	}
+	if v.TimeWindow != nil {
+		if err := validateTimeWindow(v.TimeWindow); err != nil {
+			invalidParams.AddNested("TimeWindow", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Filters != nil {
+		if err := validateEventFilterList(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListIPSetsInput(v *ListIPSetsInput) error {
 	if v == nil {
 		return nil
@@ -4469,6 +5367,36 @@ func validateOpListRuleGroupsInput(v *ListRuleGroupsInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "ListRuleGroupsInput"}
 	if len(v.Scope) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("Scope"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListSettlementRecordsInput(v *ListSettlementRecordsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListSettlementRecordsInput"}
+	if v.TimeWindow == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TimeWindow"))
+	} else if v.TimeWindow != nil {
+		if err := validateTimeWindow(v.TimeWindow); err != nil {
+			invalidParams.AddNested("TimeWindow", err.(smithy.InvalidParamsError))
+		}
+	}
+	if len(v.Scope) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Scope"))
+	}
+	if len(v.Currency) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Currency"))
+	}
+	if v.Filters != nil {
+		if err := validateMonetizationFilterList(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4726,6 +5654,11 @@ func validateOpUpdateRuleGroupInput(v *UpdateRuleGroupInput) error {
 			invalidParams.AddNested("CustomResponseBodies", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.MonetizationConfig != nil {
+		if err := validateMonetizationConfig(v.MonetizationConfig); err != nil {
+			invalidParams.AddNested("MonetizationConfig", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -4797,6 +5730,16 @@ func validateOpUpdateWebACLInput(v *UpdateWebACLInput) error {
 	if v.OnSourceDDoSProtectionConfig != nil {
 		if err := validateOnSourceDDoSProtectionConfig(v.OnSourceDDoSProtectionConfig); err != nil {
 			invalidParams.AddNested("OnSourceDDoSProtectionConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.MonetizationConfig != nil {
+		if err := validateMonetizationConfig(v.MonetizationConfig); err != nil {
+			invalidParams.AddNested("MonetizationConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.AnalyticsConfig != nil {
+		if err := validateAnalyticsConfig(v.AnalyticsConfig); err != nil {
+			invalidParams.AddNested("AnalyticsConfig", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

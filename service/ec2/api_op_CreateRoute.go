@@ -4,10 +4,9 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a route in a route table within a VPC.
@@ -114,6 +113,66 @@ type CreateRouteInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateRouteInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateRouteRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateRouteInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CarrierGatewayId != nil {
+		s.WriteString(schemas.CreateRouteRequest_CarrierGatewayId, *v.CarrierGatewayId)
+	}
+	if v.CoreNetworkArn != nil {
+		s.WriteString(schemas.CreateRouteRequest_CoreNetworkArn, *v.CoreNetworkArn)
+	}
+	if v.DestinationCidrBlock != nil {
+		s.WriteString(schemas.CreateRouteRequest_DestinationCidrBlock, *v.DestinationCidrBlock)
+	}
+	if v.DestinationIpv6CidrBlock != nil {
+		s.WriteString(schemas.CreateRouteRequest_DestinationIpv6CidrBlock, *v.DestinationIpv6CidrBlock)
+	}
+	if v.DestinationPrefixListId != nil {
+		s.WriteString(schemas.CreateRouteRequest_DestinationPrefixListId, *v.DestinationPrefixListId)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateRouteRequest_DryRun, *v.DryRun)
+	}
+	if v.EgressOnlyInternetGatewayId != nil {
+		s.WriteString(schemas.CreateRouteRequest_EgressOnlyInternetGatewayId, *v.EgressOnlyInternetGatewayId)
+	}
+	if v.GatewayId != nil {
+		s.WriteString(schemas.CreateRouteRequest_GatewayId, *v.GatewayId)
+	}
+	if v.InstanceId != nil {
+		s.WriteString(schemas.CreateRouteRequest_InstanceId, *v.InstanceId)
+	}
+	if v.LocalGatewayId != nil {
+		s.WriteString(schemas.CreateRouteRequest_LocalGatewayId, *v.LocalGatewayId)
+	}
+	if v.NatGatewayId != nil {
+		s.WriteString(schemas.CreateRouteRequest_NatGatewayId, *v.NatGatewayId)
+	}
+	if v.NetworkInterfaceId != nil {
+		s.WriteString(schemas.CreateRouteRequest_NetworkInterfaceId, *v.NetworkInterfaceId)
+	}
+	if v.OdbNetworkArn != nil {
+		s.WriteString(schemas.CreateRouteRequest_OdbNetworkArn, *v.OdbNetworkArn)
+	}
+	if v.RouteTableId != nil {
+		s.WriteString(schemas.CreateRouteRequest_RouteTableId, *v.RouteTableId)
+	}
+	if v.TransitGatewayId != nil {
+		s.WriteString(schemas.CreateRouteRequest_TransitGatewayId, *v.TransitGatewayId)
+	}
+	if v.VpcEndpointId != nil {
+		s.WriteString(schemas.CreateRouteRequest_VpcEndpointId, *v.VpcEndpointId)
+	}
+	if v.VpcPeeringConnectionId != nil {
+		s.WriteString(schemas.CreateRouteRequest_VpcPeeringConnectionId, *v.VpcPeeringConnectionId)
+	}
+}
+
 type CreateRouteOutput struct {
 
 	// Returns true if the request succeeds; otherwise, it returns an error.
@@ -125,77 +184,48 @@ type CreateRouteOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateRouteOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateRouteResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateRouteOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Return != nil {
+		s.WriteBool(schemas.CreateRouteResult_Return, *v.Return)
+	}
+}
+func (v *CreateRouteOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateRouteResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateRouteResult_Return:
+			v.Return = new(bool)
+			return d.ReadBool(schemas.CreateRouteResult_Return, v.Return)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateRouteMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateRoute, schemas.CreateRouteRequest, schemas.CreateRouteResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateRoute{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateRoute, schemas.CreateRouteRequest, schemas.CreateRouteResult), output: &CreateRouteOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateRoute{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateRoute"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateRouteValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateRoute(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -210,22 +240,8 @@ func (c *Client) addOperationCreateRouteMiddlewares(stack *middleware.Stack, opt
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateRoute(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateRoute",
-	}
 }

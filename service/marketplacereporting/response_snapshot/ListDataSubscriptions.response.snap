@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"dataSubscriptions":[{"dataSubscriptionIdentifier":"__DataSubscriptionIdentifier__","datasetIdentifier":"__DatasetIdentifier__"},{"dataSubscriptionIdentifier":"__DataSubscriptionIdentifier__","datasetIdentifier":"__DatasetIdentifier__"}],"nextToken":"__NextToken__"}

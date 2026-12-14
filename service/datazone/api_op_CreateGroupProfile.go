@@ -5,10 +5,10 @@ package datazone
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/datazone/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/datazone/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a group profile in Amazon DataZone.
@@ -50,6 +50,27 @@ type CreateGroupProfileInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateGroupProfileInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateGroupProfileInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateGroupProfileInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateGroupProfileInput_clientToken, *v.ClientToken)
+	}
+	if v.DomainIdentifier != nil {
+		s.WriteString(schemas.CreateGroupProfileInput_domainIdentifier, *v.DomainIdentifier)
+	}
+	if v.GroupIdentifier != nil {
+		s.WriteString(schemas.CreateGroupProfileInput_groupIdentifier, *v.GroupIdentifier)
+	}
+	if v.RolePrincipalArn != nil {
+		s.WriteString(schemas.CreateGroupProfileInput_rolePrincipalArn, *v.RolePrincipalArn)
+	}
+}
+
 type CreateGroupProfileOutput struct {
 
 	// The identifier of the Amazon DataZone domain in which the group profile is
@@ -79,65 +100,76 @@ type CreateGroupProfileOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateGroupProfileOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateGroupProfileOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateGroupProfileOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainId != nil {
+		s.WriteString(schemas.CreateGroupProfileOutput_domainId, *v.DomainId)
+	}
+	if v.GroupName != nil {
+		s.WriteString(schemas.CreateGroupProfileOutput_groupName, *v.GroupName)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.CreateGroupProfileOutput_id, *v.Id)
+	}
+	if v.RolePrincipalArn != nil {
+		s.WriteString(schemas.CreateGroupProfileOutput_rolePrincipalArn, *v.RolePrincipalArn)
+	}
+	if v.RolePrincipalId != nil {
+		s.WriteString(schemas.CreateGroupProfileOutput_rolePrincipalId, *v.RolePrincipalId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CreateGroupProfileOutput_status, string(v.Status))
+	}
+}
+func (v *CreateGroupProfileOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateGroupProfileOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateGroupProfileOutput_domainId:
+			v.DomainId = new(string)
+			return d.ReadString(schemas.CreateGroupProfileOutput_domainId, v.DomainId)
+		case schemas.CreateGroupProfileOutput_groupName:
+			v.GroupName = new(string)
+			return d.ReadString(schemas.CreateGroupProfileOutput_groupName, v.GroupName)
+		case schemas.CreateGroupProfileOutput_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CreateGroupProfileOutput_id, v.Id)
+		case schemas.CreateGroupProfileOutput_rolePrincipalArn:
+			v.RolePrincipalArn = new(string)
+			return d.ReadString(schemas.CreateGroupProfileOutput_rolePrincipalArn, v.RolePrincipalArn)
+		case schemas.CreateGroupProfileOutput_rolePrincipalId:
+			v.RolePrincipalId = new(string)
+			return d.ReadString(schemas.CreateGroupProfileOutput_rolePrincipalId, v.RolePrincipalId)
+		case schemas.CreateGroupProfileOutput_status:
+			var ev string
+			if err := d.ReadString(schemas.CreateGroupProfileOutput_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.GroupProfileStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateGroupProfileMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateGroupProfile, schemas.CreateGroupProfileInput, schemas.CreateGroupProfileOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateGroupProfile{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateGroupProfile, schemas.CreateGroupProfileInput, schemas.CreateGroupProfileOutput), output: &CreateGroupProfileOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateGroupProfile{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateGroupProfile"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -147,12 +179,6 @@ func (c *Client) addOperationCreateGroupProfileMiddlewares(stack *middleware.Sta
 		return err
 	}
 	if err = addOpCreateGroupProfileValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateGroupProfile(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -165,12 +191,6 @@ func (c *Client) addOperationCreateGroupProfileMiddlewares(stack *middleware.Sta
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -210,12 +230,4 @@ func (m *idempotencyToken_initializeOpCreateGroupProfile) HandleInitialize(ctx c
 }
 func addIdempotencyToken_opCreateGroupProfileMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateGroupProfile{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateGroupProfile(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateGroupProfile",
-	}
 }

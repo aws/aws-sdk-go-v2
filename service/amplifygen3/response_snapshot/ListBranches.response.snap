@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"Branches":[{"BranchArn":"__BranchArn__","BranchName":"__BranchName__","CreatedAt":946684800,"GitBranchName":"__GitBranchName__","SourceBranch":{"BranchArn":"__BranchArn__","BranchName":"__BranchName__","RestoreToTime":946684800}},{"BranchArn":"__BranchArn__","BranchName":"__BranchName__","CreatedAt":946684800,"GitBranchName":"__GitBranchName__","SourceBranch":{"BranchArn":"__BranchArn__","BranchName":"__BranchName__","RestoreToTime":946684800}}],"NextToken":"__NextToken__"}

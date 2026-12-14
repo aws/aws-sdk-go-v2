@@ -1,0 +1,5 @@
+POST /appliances/sizing-recommendation
+
+Content-Type: application/json
+
+{"NodeFaultTolerance":1,"NodeType":"EC2","ProjectionYears":1,"Workloads":[{"AnnualGrowthRatePercent":1,"BackupConfiguration":{"VmwareVm":{"BackupRules":[{"DeleteAfterDays":1,"EnableContinuousBackup":true,"Frequency":1,"FrequencyUnit":"HOURS","LogBackupFrequencyInMinutes":1},{"DeleteAfterDays":1,"EnableContinuousBackup":true,"Frequency":1,"FrequencyUnit":"HOURS","LogBackupFrequencyInMinutes":1}]}},"ChangeRatePercent":1,"CompletionWindowMinutes":1,"EnableCopyToCloud":true,"InitialSizeTiB":1},{"AnnualGrowthRatePercent":1,"BackupConfiguration":{"VmwareVm":{"BackupRules":[{"DeleteAfterDays":1,"EnableContinuousBackup":true,"Frequency":1,"FrequencyUnit":"HOURS","LogBackupFrequencyInMinutes":1},{"DeleteAfterDays":1,"EnableContinuousBackup":true,"Frequency":1,"FrequencyUnit":"HOURS","LogBackupFrequencyInMinutes":1}]}},"ChangeRatePercent":1,"CompletionWindowMinutes":1,"EnableCopyToCloud":true,"InitialSizeTiB":1}]}

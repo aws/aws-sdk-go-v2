@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateCoipCidrResponse><coipCidr><cidr>__Cidr__</cidr><coipPoolId>__CoipPoolId__</coipPoolId><localGatewayRouteTableId>__LocalGatewayRouteTableId__</localGatewayRouteTableId></coipCidr></CreateCoipCidrResponse>

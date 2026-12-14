@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"ApplicationDPUSizes":[{"ApplicationRuntimeId":"__ApplicationRuntimeId__","SupportedDPUSizes":[1,1]},{"ApplicationRuntimeId":"__ApplicationRuntimeId__","SupportedDPUSizes":[1,1]}],"NextToken":"__NextToken__"}

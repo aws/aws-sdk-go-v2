@@ -3,6 +3,8 @@
 package types
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/pcs/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
 	"time"
 )
@@ -33,6 +35,38 @@ type Accounting struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Accounting) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Accounting)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Accounting) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DefaultPurgeTimeInDays != nil {
+		s.WriteInt32(schemas.Accounting_defaultPurgeTimeInDays, *v.DefaultPurgeTimeInDays)
+	}
+	if v.Mode != "" {
+		s.WriteString(schemas.Accounting_mode, string(v.Mode))
+	}
+}
+func (v *Accounting) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Accounting, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Accounting_defaultPurgeTimeInDays:
+			v.DefaultPurgeTimeInDays = new(int32)
+			return d.ReadInt32(schemas.Accounting_defaultPurgeTimeInDays, v.DefaultPurgeTimeInDays)
+		case schemas.Accounting_mode:
+			var ev string
+			if err := d.ReadString(schemas.Accounting_mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = AccountingMode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The accounting configuration includes configurable settings for Slurm
 // accounting. It's a property of the ClusterSlurmConfiguration object.
 type AccountingRequest struct {
@@ -59,6 +93,38 @@ type AccountingRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AccountingRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccountingRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccountingRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DefaultPurgeTimeInDays != nil {
+		s.WriteInt32(schemas.AccountingRequest_defaultPurgeTimeInDays, *v.DefaultPurgeTimeInDays)
+	}
+	if v.Mode != "" {
+		s.WriteString(schemas.AccountingRequest_mode, string(v.Mode))
+	}
+}
+func (v *AccountingRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccountingRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccountingRequest_defaultPurgeTimeInDays:
+			v.DefaultPurgeTimeInDays = new(int32)
+			return d.ReadInt32(schemas.AccountingRequest_defaultPurgeTimeInDays, v.DefaultPurgeTimeInDays)
+		case schemas.AccountingRequest_mode:
+			var ev string
+			if err := d.ReadString(schemas.AccountingRequest_mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = AccountingMode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Additional settings that directly map to Cgroup settings.
 //
 // PCS supports a subset of Cgroup settings. For more information, see [Configuring custom Cgroup settings in PCS] in the PCS
@@ -81,6 +147,34 @@ type CgroupCustomSetting struct {
 	ParameterValue *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CgroupCustomSetting) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CgroupCustomSetting)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CgroupCustomSetting) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ParameterName != nil {
+		s.WriteString(schemas.CgroupCustomSetting_parameterName, *v.ParameterName)
+	}
+	if v.ParameterValue != nil {
+		s.WriteString(schemas.CgroupCustomSetting_parameterValue, *v.ParameterValue)
+	}
+}
+func (v *CgroupCustomSetting) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CgroupCustomSetting, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CgroupCustomSetting_parameterName:
+			v.ParameterName = new(string)
+			return d.ReadString(schemas.CgroupCustomSetting_parameterName, v.ParameterName)
+		case schemas.CgroupCustomSetting_parameterValue:
+			v.ParameterValue = new(string)
+			return d.ReadString(schemas.CgroupCustomSetting_parameterValue, v.ParameterValue)
+		}
+		return nil
+	})
 }
 
 // The cluster resource and configuration.
@@ -160,6 +254,106 @@ type Cluster struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Cluster) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Cluster)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Cluster) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.Cluster_arn, *v.Arn)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.Cluster_createdAt, *v.CreatedAt)
+	}
+	if v.Endpoints != nil {
+		serializeEndpoints(s, schemas.Cluster_endpoints, v.Endpoints)
+	}
+	if v.ErrorInfo != nil {
+		serializeErrorInfoList(s, schemas.Cluster_errorInfo, v.ErrorInfo)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.Cluster_id, *v.Id)
+	}
+	if v.ModifiedAt != nil {
+		s.WriteTime(schemas.Cluster_modifiedAt, *v.ModifiedAt)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.Cluster_name, *v.Name)
+	}
+	if v.Networking != nil {
+		s.WriteStruct(schemas.Cluster_networking)
+		v.Networking.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Scheduler != nil {
+		s.WriteStruct(schemas.Cluster_scheduler)
+		v.Scheduler.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Size != "" {
+		s.WriteString(schemas.Cluster_size, string(v.Size))
+	}
+	if v.SlurmConfiguration != nil {
+		s.WriteStruct(schemas.Cluster_slurmConfiguration)
+		v.SlurmConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.Cluster_status, string(v.Status))
+	}
+}
+func (v *Cluster) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Cluster, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Cluster_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.Cluster_arn, v.Arn)
+		case schemas.Cluster_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.Cluster_createdAt, v.CreatedAt)
+		case schemas.Cluster_endpoints:
+			return deserializeEndpoints(d, schemas.Cluster_endpoints, &v.Endpoints)
+		case schemas.Cluster_errorInfo:
+			return deserializeErrorInfoList(d, schemas.Cluster_errorInfo, &v.ErrorInfo)
+		case schemas.Cluster_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.Cluster_id, v.Id)
+		case schemas.Cluster_modifiedAt:
+			v.ModifiedAt = new(time.Time)
+			return d.ReadTime(schemas.Cluster_modifiedAt, v.ModifiedAt)
+		case schemas.Cluster_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Cluster_name, v.Name)
+		case schemas.Cluster_networking:
+			v.Networking = &Networking{}
+			return v.Networking.Deserialize(d)
+		case schemas.Cluster_scheduler:
+			v.Scheduler = &Scheduler{}
+			return v.Scheduler.Deserialize(d)
+		case schemas.Cluster_size:
+			var ev string
+			if err := d.ReadString(schemas.Cluster_size, &ev); err != nil {
+				return err
+			}
+			v.Size = Size(ev)
+			return nil
+		case schemas.Cluster_slurmConfiguration:
+			v.SlurmConfiguration = &ClusterSlurmConfiguration{}
+			return v.SlurmConfiguration.Deserialize(d)
+		case schemas.Cluster_status:
+			var ev string
+			if err := d.ReadString(schemas.Cluster_status, &ev); err != nil {
+				return err
+			}
+			v.Status = ClusterStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Additional options related to the Slurm scheduler.
 type ClusterSlurmConfiguration struct {
 
@@ -172,6 +366,12 @@ type ClusterSlurmConfiguration struct {
 
 	// Additional Cgroup-specific configuration that directly maps to Cgroup settings.
 	CgroupCustomSettings []CgroupCustomSetting
+
+	// The job submit plugins to run on the cluster controller. Use job submit plugins
+	// to execute custom scripts during job submission and job modification to validate
+	// or modify the job's configuration. Custom scripts can accept or reject jobs
+	// based on their configuration or modify the configuration before job execution.
+	JobSubmitPlugins []JobSubmitPlugin
 
 	// The JWT authentication configuration for Slurm REST API access.
 	JwtAuth *JwtAuth
@@ -194,6 +394,80 @@ type ClusterSlurmConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ClusterSlurmConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClusterSlurmConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClusterSlurmConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Accounting != nil {
+		s.WriteStruct(schemas.ClusterSlurmConfiguration_accounting)
+		v.Accounting.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AuthKey != nil {
+		s.WriteStruct(schemas.ClusterSlurmConfiguration_authKey)
+		v.AuthKey.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CgroupCustomSettings != nil {
+		serializeCgroupCustomSettings(s, schemas.ClusterSlurmConfiguration_cgroupCustomSettings, v.CgroupCustomSettings)
+	}
+	if v.JobSubmitPlugins != nil {
+		serializeJobSubmitPluginList(s, schemas.ClusterSlurmConfiguration_jobSubmitPlugins, v.JobSubmitPlugins)
+	}
+	if v.JwtAuth != nil {
+		s.WriteStruct(schemas.ClusterSlurmConfiguration_jwtAuth)
+		v.JwtAuth.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ScaleDownIdleTimeInSeconds != nil {
+		s.WriteInt32(schemas.ClusterSlurmConfiguration_scaleDownIdleTimeInSeconds, *v.ScaleDownIdleTimeInSeconds)
+	}
+	if v.SlurmCustomSettings != nil {
+		serializeSlurmCustomSettings(s, schemas.ClusterSlurmConfiguration_slurmCustomSettings, v.SlurmCustomSettings)
+	}
+	if v.SlurmRest != nil {
+		s.WriteStruct(schemas.ClusterSlurmConfiguration_slurmRest)
+		v.SlurmRest.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SlurmdbdCustomSettings != nil {
+		serializeSlurmdbdCustomSettings(s, schemas.ClusterSlurmConfiguration_slurmdbdCustomSettings, v.SlurmdbdCustomSettings)
+	}
+}
+func (v *ClusterSlurmConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClusterSlurmConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClusterSlurmConfiguration_accounting:
+			v.Accounting = &Accounting{}
+			return v.Accounting.Deserialize(d)
+		case schemas.ClusterSlurmConfiguration_authKey:
+			v.AuthKey = &SlurmAuthKey{}
+			return v.AuthKey.Deserialize(d)
+		case schemas.ClusterSlurmConfiguration_cgroupCustomSettings:
+			return deserializeCgroupCustomSettings(d, schemas.ClusterSlurmConfiguration_cgroupCustomSettings, &v.CgroupCustomSettings)
+		case schemas.ClusterSlurmConfiguration_jobSubmitPlugins:
+			return deserializeJobSubmitPluginList(d, schemas.ClusterSlurmConfiguration_jobSubmitPlugins, &v.JobSubmitPlugins)
+		case schemas.ClusterSlurmConfiguration_jwtAuth:
+			v.JwtAuth = &JwtAuth{}
+			return v.JwtAuth.Deserialize(d)
+		case schemas.ClusterSlurmConfiguration_scaleDownIdleTimeInSeconds:
+			v.ScaleDownIdleTimeInSeconds = new(int32)
+			return d.ReadInt32(schemas.ClusterSlurmConfiguration_scaleDownIdleTimeInSeconds, v.ScaleDownIdleTimeInSeconds)
+		case schemas.ClusterSlurmConfiguration_slurmCustomSettings:
+			return deserializeSlurmCustomSettings(d, schemas.ClusterSlurmConfiguration_slurmCustomSettings, &v.SlurmCustomSettings)
+		case schemas.ClusterSlurmConfiguration_slurmRest:
+			v.SlurmRest = &SlurmRest{}
+			return v.SlurmRest.Deserialize(d)
+		case schemas.ClusterSlurmConfiguration_slurmdbdCustomSettings:
+			return deserializeSlurmdbdCustomSettings(d, schemas.ClusterSlurmConfiguration_slurmdbdCustomSettings, &v.SlurmdbdCustomSettings)
+		}
+		return nil
+	})
+}
+
 // Additional options related to the Slurm scheduler.
 type ClusterSlurmConfigurationRequest struct {
 
@@ -203,6 +477,12 @@ type ClusterSlurmConfigurationRequest struct {
 
 	// Additional Cgroup-specific configuration that directly maps to Cgroup settings.
 	CgroupCustomSettings []CgroupCustomSetting
+
+	// The job submit plugins to run on the cluster controller. Use job submit plugins
+	// to execute custom scripts during job submission and job modification to validate
+	// or modify the job's configuration. Custom scripts can accept or reject jobs
+	// based on their configuration or modify the configuration before job execution.
+	JobSubmitPlugins []JobSubmitPlugin
 
 	// The time (in seconds) before an idle node is scaled down.
 	//
@@ -220,6 +500,64 @@ type ClusterSlurmConfigurationRequest struct {
 	SlurmdbdCustomSettings []SlurmdbdCustomSetting
 
 	noSmithyDocumentSerde
+}
+
+func (v *ClusterSlurmConfigurationRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClusterSlurmConfigurationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClusterSlurmConfigurationRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Accounting != nil {
+		s.WriteStruct(schemas.ClusterSlurmConfigurationRequest_accounting)
+		v.Accounting.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CgroupCustomSettings != nil {
+		serializeCgroupCustomSettings(s, schemas.ClusterSlurmConfigurationRequest_cgroupCustomSettings, v.CgroupCustomSettings)
+	}
+	if v.JobSubmitPlugins != nil {
+		serializeJobSubmitPluginList(s, schemas.ClusterSlurmConfigurationRequest_jobSubmitPlugins, v.JobSubmitPlugins)
+	}
+	if v.ScaleDownIdleTimeInSeconds != nil {
+		s.WriteInt32(schemas.ClusterSlurmConfigurationRequest_scaleDownIdleTimeInSeconds, *v.ScaleDownIdleTimeInSeconds)
+	}
+	if v.SlurmCustomSettings != nil {
+		serializeSlurmCustomSettings(s, schemas.ClusterSlurmConfigurationRequest_slurmCustomSettings, v.SlurmCustomSettings)
+	}
+	if v.SlurmRest != nil {
+		s.WriteStruct(schemas.ClusterSlurmConfigurationRequest_slurmRest)
+		v.SlurmRest.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SlurmdbdCustomSettings != nil {
+		serializeSlurmdbdCustomSettings(s, schemas.ClusterSlurmConfigurationRequest_slurmdbdCustomSettings, v.SlurmdbdCustomSettings)
+	}
+}
+func (v *ClusterSlurmConfigurationRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClusterSlurmConfigurationRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClusterSlurmConfigurationRequest_accounting:
+			v.Accounting = &AccountingRequest{}
+			return v.Accounting.Deserialize(d)
+		case schemas.ClusterSlurmConfigurationRequest_cgroupCustomSettings:
+			return deserializeCgroupCustomSettings(d, schemas.ClusterSlurmConfigurationRequest_cgroupCustomSettings, &v.CgroupCustomSettings)
+		case schemas.ClusterSlurmConfigurationRequest_jobSubmitPlugins:
+			return deserializeJobSubmitPluginList(d, schemas.ClusterSlurmConfigurationRequest_jobSubmitPlugins, &v.JobSubmitPlugins)
+		case schemas.ClusterSlurmConfigurationRequest_scaleDownIdleTimeInSeconds:
+			v.ScaleDownIdleTimeInSeconds = new(int32)
+			return d.ReadInt32(schemas.ClusterSlurmConfigurationRequest_scaleDownIdleTimeInSeconds, v.ScaleDownIdleTimeInSeconds)
+		case schemas.ClusterSlurmConfigurationRequest_slurmCustomSettings:
+			return deserializeSlurmCustomSettings(d, schemas.ClusterSlurmConfigurationRequest_slurmCustomSettings, &v.SlurmCustomSettings)
+		case schemas.ClusterSlurmConfigurationRequest_slurmRest:
+			v.SlurmRest = &SlurmRestRequest{}
+			return v.SlurmRest.Deserialize(d)
+		case schemas.ClusterSlurmConfigurationRequest_slurmdbdCustomSettings:
+			return deserializeSlurmdbdCustomSettings(d, schemas.ClusterSlurmConfigurationRequest_slurmdbdCustomSettings, &v.SlurmdbdCustomSettings)
+		}
+		return nil
+	})
 }
 
 // The object returned by the ListClusters API action.
@@ -269,6 +607,62 @@ type ClusterSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ClusterSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClusterSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClusterSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.ClusterSummary_arn, *v.Arn)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ClusterSummary_createdAt, *v.CreatedAt)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ClusterSummary_id, *v.Id)
+	}
+	if v.ModifiedAt != nil {
+		s.WriteTime(schemas.ClusterSummary_modifiedAt, *v.ModifiedAt)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ClusterSummary_name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ClusterSummary_status, string(v.Status))
+	}
+}
+func (v *ClusterSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClusterSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClusterSummary_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ClusterSummary_arn, v.Arn)
+		case schemas.ClusterSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ClusterSummary_createdAt, v.CreatedAt)
+		case schemas.ClusterSummary_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ClusterSummary_id, v.Id)
+		case schemas.ClusterSummary_modifiedAt:
+			v.ModifiedAt = new(time.Time)
+			return d.ReadTime(schemas.ClusterSummary_modifiedAt, v.ModifiedAt)
+		case schemas.ClusterSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ClusterSummary_name, v.Name)
+		case schemas.ClusterSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.ClusterSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = ClusterStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A compute node group associated with a cluster.
 type ComputeNodeGroup struct {
 
@@ -286,11 +680,6 @@ type ComputeNodeGroup struct {
 	//
 	// This member is required.
 	CreatedAt *time.Time
-
-	// An Amazon EC2 launch template PCS uses to launch compute nodes.
-	//
-	// This member is required.
-	CustomLaunchTemplate *CustomLaunchTemplate
 
 	// The Amazon Resource Name (ARN) of the IAM instance profile used to pass an IAM
 	// role when launching EC2 instances. The role contained in your instance profile
@@ -353,11 +742,38 @@ type ComputeNodeGroup struct {
 	SubnetIds []string
 
 	// The ID of the Amazon Machine Image (AMI) that PCS uses to launch instances. If
-	// not provided, PCS uses the AMI ID specified in the custom launch template.
+	// not present, PCS uses the AMI ID specified in the custom launch template.
 	AmiId *string
+
+	// The custom Amazon EC2 launch template associated with the compute node group.
+	// This value is present when launchTemplateMode is CUSTOM and isn't present when
+	// launchTemplateMode is MANAGED .
+	CustomLaunchTemplate *CustomLaunchTemplate
 
 	// The list of errors that occurred during compute node group provisioning.
 	ErrorInfo []ErrorInfo
+
+	// The instance health check settings of the compute node group. Instance health
+	// checks detect faults on instances in the compute node group and respond with the
+	// repair action that you choose.
+	InstanceHealthChecks *InstanceHealthChecks
+
+	// Indicates whether the compute node group uses a custom launch template or a
+	// launch template that PCS manages. The default value is CUSTOM .
+	//
+	// Valid values:
+	//
+	//   - CUSTOM – The compute node group uses the launch template in
+	//   customLaunchTemplate .
+	//
+	//   - MANAGED – PCS creates and manages the launch template.
+	LaunchTemplateMode LaunchTemplateMode
+
+	// The lifecycle actions to run on compute nodes in the compute node group. Use
+	// lifecycle actions to run custom scripts at defined stages of a compute node's
+	// lifecycle, such as when a compute node finishes bootstrapping or becomes ready
+	// to accept jobs.
+	NodeLifecycleActions *NodeLifecycleActions
 
 	// Specifies how EC2 instances are purchased on your behalf. PCS supports
 	// On-Demand Instances, Spot Instances, Interruptible Capacity Reservations,
@@ -375,6 +791,13 @@ type ComputeNodeGroup struct {
 	// [Amazon EC2 billing and purchasing options]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html
 	PurchaseOption PurchaseOption
 
+	// The IDs of the EC2 security groups configured directly on the compute node
+	// group. PCS uses these security groups instead of the security groups in the
+	// custom launch template. This value isn't present if security groups aren't
+	// configured directly on the compute node group. In that case, PCS uses the
+	// security groups in the custom launch template.
+	SecurityGroupIds []string
+
 	// Additional options related to the Slurm scheduler.
 	SlurmConfiguration *ComputeNodeGroupSlurmConfiguration
 
@@ -382,7 +805,182 @@ type ComputeNodeGroup struct {
 	// CreateComputeNodeGroup API action.
 	SpotOptions *SpotOptions
 
+	// The name of the EC2 key pair configured directly on the compute node group. PCS
+	// uses this key pair instead of the key pair in the custom launch template. This
+	// value isn't present if a key pair isn't configured directly on the compute node
+	// group. In that case, PCS uses the key pair in the custom launch template, if one
+	// is specified.
+	SshKeyName *string
+
 	noSmithyDocumentSerde
+}
+
+func (v *ComputeNodeGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ComputeNodeGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ComputeNodeGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AmiId != nil {
+		s.WriteString(schemas.ComputeNodeGroup_amiId, *v.AmiId)
+	}
+	if v.Arn != nil {
+		s.WriteString(schemas.ComputeNodeGroup_arn, *v.Arn)
+	}
+	if v.ClusterId != nil {
+		s.WriteString(schemas.ComputeNodeGroup_clusterId, *v.ClusterId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ComputeNodeGroup_createdAt, *v.CreatedAt)
+	}
+	if v.CustomLaunchTemplate != nil {
+		s.WriteStruct(schemas.ComputeNodeGroup_customLaunchTemplate)
+		v.CustomLaunchTemplate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ErrorInfo != nil {
+		serializeErrorInfoList(s, schemas.ComputeNodeGroup_errorInfo, v.ErrorInfo)
+	}
+	if v.IamInstanceProfileArn != nil {
+		s.WriteString(schemas.ComputeNodeGroup_iamInstanceProfileArn, *v.IamInstanceProfileArn)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ComputeNodeGroup_id, *v.Id)
+	}
+	if v.InstanceConfigs != nil {
+		serializeInstanceList(s, schemas.ComputeNodeGroup_instanceConfigs, v.InstanceConfigs)
+	}
+	if v.InstanceHealthChecks != nil {
+		s.WriteStruct(schemas.ComputeNodeGroup_instanceHealthChecks)
+		v.InstanceHealthChecks.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LaunchTemplateMode != "" {
+		s.WriteString(schemas.ComputeNodeGroup_launchTemplateMode, string(v.LaunchTemplateMode))
+	}
+	if v.ModifiedAt != nil {
+		s.WriteTime(schemas.ComputeNodeGroup_modifiedAt, *v.ModifiedAt)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ComputeNodeGroup_name, *v.Name)
+	}
+	if v.NodeLifecycleActions != nil {
+		s.WriteStruct(schemas.ComputeNodeGroup_nodeLifecycleActions)
+		v.NodeLifecycleActions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PurchaseOption != "" {
+		s.WriteString(schemas.ComputeNodeGroup_purchaseOption, string(v.PurchaseOption))
+	}
+	if v.ScalingConfiguration != nil {
+		s.WriteStruct(schemas.ComputeNodeGroup_scalingConfiguration)
+		v.ScalingConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIdList(s, schemas.ComputeNodeGroup_securityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SlurmConfiguration != nil {
+		s.WriteStruct(schemas.ComputeNodeGroup_slurmConfiguration)
+		v.SlurmConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SpotOptions != nil {
+		s.WriteStruct(schemas.ComputeNodeGroup_spotOptions)
+		v.SpotOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SshKeyName != nil {
+		s.WriteString(schemas.ComputeNodeGroup_sshKeyName, *v.SshKeyName)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ComputeNodeGroup_status, string(v.Status))
+	}
+	if v.SubnetIds != nil {
+		serializeSubnetIdList(s, schemas.ComputeNodeGroup_subnetIds, v.SubnetIds)
+	}
+}
+func (v *ComputeNodeGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ComputeNodeGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ComputeNodeGroup_amiId:
+			v.AmiId = new(string)
+			return d.ReadString(schemas.ComputeNodeGroup_amiId, v.AmiId)
+		case schemas.ComputeNodeGroup_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ComputeNodeGroup_arn, v.Arn)
+		case schemas.ComputeNodeGroup_clusterId:
+			v.ClusterId = new(string)
+			return d.ReadString(schemas.ComputeNodeGroup_clusterId, v.ClusterId)
+		case schemas.ComputeNodeGroup_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ComputeNodeGroup_createdAt, v.CreatedAt)
+		case schemas.ComputeNodeGroup_customLaunchTemplate:
+			v.CustomLaunchTemplate = &CustomLaunchTemplate{}
+			return v.CustomLaunchTemplate.Deserialize(d)
+		case schemas.ComputeNodeGroup_errorInfo:
+			return deserializeErrorInfoList(d, schemas.ComputeNodeGroup_errorInfo, &v.ErrorInfo)
+		case schemas.ComputeNodeGroup_iamInstanceProfileArn:
+			v.IamInstanceProfileArn = new(string)
+			return d.ReadString(schemas.ComputeNodeGroup_iamInstanceProfileArn, v.IamInstanceProfileArn)
+		case schemas.ComputeNodeGroup_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ComputeNodeGroup_id, v.Id)
+		case schemas.ComputeNodeGroup_instanceConfigs:
+			return deserializeInstanceList(d, schemas.ComputeNodeGroup_instanceConfigs, &v.InstanceConfigs)
+		case schemas.ComputeNodeGroup_instanceHealthChecks:
+			v.InstanceHealthChecks = &InstanceHealthChecks{}
+			return v.InstanceHealthChecks.Deserialize(d)
+		case schemas.ComputeNodeGroup_launchTemplateMode:
+			var ev string
+			if err := d.ReadString(schemas.ComputeNodeGroup_launchTemplateMode, &ev); err != nil {
+				return err
+			}
+			v.LaunchTemplateMode = LaunchTemplateMode(ev)
+			return nil
+		case schemas.ComputeNodeGroup_modifiedAt:
+			v.ModifiedAt = new(time.Time)
+			return d.ReadTime(schemas.ComputeNodeGroup_modifiedAt, v.ModifiedAt)
+		case schemas.ComputeNodeGroup_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ComputeNodeGroup_name, v.Name)
+		case schemas.ComputeNodeGroup_nodeLifecycleActions:
+			v.NodeLifecycleActions = &NodeLifecycleActions{}
+			return v.NodeLifecycleActions.Deserialize(d)
+		case schemas.ComputeNodeGroup_purchaseOption:
+			var ev string
+			if err := d.ReadString(schemas.ComputeNodeGroup_purchaseOption, &ev); err != nil {
+				return err
+			}
+			v.PurchaseOption = PurchaseOption(ev)
+			return nil
+		case schemas.ComputeNodeGroup_scalingConfiguration:
+			v.ScalingConfiguration = &ScalingConfiguration{}
+			return v.ScalingConfiguration.Deserialize(d)
+		case schemas.ComputeNodeGroup_securityGroupIds:
+			return deserializeSecurityGroupIdList(d, schemas.ComputeNodeGroup_securityGroupIds, &v.SecurityGroupIds)
+		case schemas.ComputeNodeGroup_slurmConfiguration:
+			v.SlurmConfiguration = &ComputeNodeGroupSlurmConfiguration{}
+			return v.SlurmConfiguration.Deserialize(d)
+		case schemas.ComputeNodeGroup_spotOptions:
+			v.SpotOptions = &SpotOptions{}
+			return v.SpotOptions.Deserialize(d)
+		case schemas.ComputeNodeGroup_sshKeyName:
+			v.SshKeyName = new(string)
+			return d.ReadString(schemas.ComputeNodeGroup_sshKeyName, v.SshKeyName)
+		case schemas.ComputeNodeGroup_status:
+			var ev string
+			if err := d.ReadString(schemas.ComputeNodeGroup_status, &ev); err != nil {
+				return err
+			}
+			v.Status = ComputeNodeGroupStatus(ev)
+			return nil
+		case schemas.ComputeNodeGroup_subnetIds:
+			return deserializeSubnetIdList(d, schemas.ComputeNodeGroup_subnetIds, &v.SubnetIds)
+		}
+		return nil
+	})
 }
 
 // The compute node group configuration for a queue.
@@ -394,8 +992,44 @@ type ComputeNodeGroupConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ComputeNodeGroupConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ComputeNodeGroupConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ComputeNodeGroupConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ComputeNodeGroupId != nil {
+		s.WriteString(schemas.ComputeNodeGroupConfiguration_computeNodeGroupId, *v.ComputeNodeGroupId)
+	}
+}
+func (v *ComputeNodeGroupConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ComputeNodeGroupConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ComputeNodeGroupConfiguration_computeNodeGroupId:
+			v.ComputeNodeGroupId = new(string)
+			return d.ReadString(schemas.ComputeNodeGroupConfiguration_computeNodeGroupId, v.ComputeNodeGroupId)
+		}
+		return nil
+	})
+}
+
 // Additional options related to the Slurm scheduler.
 type ComputeNodeGroupSlurmConfiguration struct {
+
+	// The additional Slurm gres.conf records for the compute node group. Each item is
+	// a map of gres.conf attribute names to values that describes one gres.conf
+	// record, such as a GPU topology, MIG, MPS, or custom GRES entry. PCS adds the
+	// NodeName= prefix and merges these records with the GPU record it derives from
+	// the instance type.
+	GresCustomSettings []map[string]string
+
+	// The time (in seconds) before an idle node is scaled down. If not specified, the
+	// cluster-level setting applies. This overrides the cluster-level
+	// scaleDownIdleTimeInSeconds setting. A value of -1 removes the override and
+	// applies the cluster-level setting to this compute node group. Requires Slurm
+	// version 25.11 or later.
+	ScaleDownIdleTimeInSeconds *int32
 
 	// Additional Slurm-specific configuration that directly maps to Slurm settings.
 	SlurmCustomSettings []SlurmCustomSetting
@@ -403,13 +1037,91 @@ type ComputeNodeGroupSlurmConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ComputeNodeGroupSlurmConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ComputeNodeGroupSlurmConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ComputeNodeGroupSlurmConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GresCustomSettings != nil {
+		serializeGresCustomSettings(s, schemas.ComputeNodeGroupSlurmConfiguration_gresCustomSettings, v.GresCustomSettings)
+	}
+	if v.ScaleDownIdleTimeInSeconds != nil {
+		s.WriteInt32(schemas.ComputeNodeGroupSlurmConfiguration_scaleDownIdleTimeInSeconds, *v.ScaleDownIdleTimeInSeconds)
+	}
+	if v.SlurmCustomSettings != nil {
+		serializeSlurmCustomSettings(s, schemas.ComputeNodeGroupSlurmConfiguration_slurmCustomSettings, v.SlurmCustomSettings)
+	}
+}
+func (v *ComputeNodeGroupSlurmConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ComputeNodeGroupSlurmConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ComputeNodeGroupSlurmConfiguration_gresCustomSettings:
+			return deserializeGresCustomSettings(d, schemas.ComputeNodeGroupSlurmConfiguration_gresCustomSettings, &v.GresCustomSettings)
+		case schemas.ComputeNodeGroupSlurmConfiguration_scaleDownIdleTimeInSeconds:
+			v.ScaleDownIdleTimeInSeconds = new(int32)
+			return d.ReadInt32(schemas.ComputeNodeGroupSlurmConfiguration_scaleDownIdleTimeInSeconds, v.ScaleDownIdleTimeInSeconds)
+		case schemas.ComputeNodeGroupSlurmConfiguration_slurmCustomSettings:
+			return deserializeSlurmCustomSettings(d, schemas.ComputeNodeGroupSlurmConfiguration_slurmCustomSettings, &v.SlurmCustomSettings)
+		}
+		return nil
+	})
+}
+
 // Additional options related to the Slurm scheduler.
 type ComputeNodeGroupSlurmConfigurationRequest struct {
+
+	// The additional Slurm gres.conf records for the compute node group. Each item is
+	// a map of gres.conf attribute names to values that describes one gres.conf
+	// record, such as a GPU topology, MIG, MPS, or custom GRES entry. PCS adds the
+	// NodeName= prefix and merges these records with the GPU record it derives from
+	// the instance type.
+	GresCustomSettings []map[string]string
+
+	// The time (in seconds) before an idle node is scaled down. If not specified, the
+	// cluster-level setting applies. This overrides the cluster-level
+	// scaleDownIdleTimeInSeconds setting. A value of -1 removes the override and
+	// applies the cluster-level setting to this compute node group. Requires Slurm
+	// version 25.11 or later.
+	ScaleDownIdleTimeInSeconds *int32
 
 	// Additional Slurm-specific configuration that directly maps to Slurm settings.
 	SlurmCustomSettings []SlurmCustomSetting
 
 	noSmithyDocumentSerde
+}
+
+func (v *ComputeNodeGroupSlurmConfigurationRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ComputeNodeGroupSlurmConfigurationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ComputeNodeGroupSlurmConfigurationRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GresCustomSettings != nil {
+		serializeGresCustomSettings(s, schemas.ComputeNodeGroupSlurmConfigurationRequest_gresCustomSettings, v.GresCustomSettings)
+	}
+	if v.ScaleDownIdleTimeInSeconds != nil {
+		s.WriteInt32(schemas.ComputeNodeGroupSlurmConfigurationRequest_scaleDownIdleTimeInSeconds, *v.ScaleDownIdleTimeInSeconds)
+	}
+	if v.SlurmCustomSettings != nil {
+		serializeSlurmCustomSettings(s, schemas.ComputeNodeGroupSlurmConfigurationRequest_slurmCustomSettings, v.SlurmCustomSettings)
+	}
+}
+func (v *ComputeNodeGroupSlurmConfigurationRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ComputeNodeGroupSlurmConfigurationRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ComputeNodeGroupSlurmConfigurationRequest_gresCustomSettings:
+			return deserializeGresCustomSettings(d, schemas.ComputeNodeGroupSlurmConfigurationRequest_gresCustomSettings, &v.GresCustomSettings)
+		case schemas.ComputeNodeGroupSlurmConfigurationRequest_scaleDownIdleTimeInSeconds:
+			v.ScaleDownIdleTimeInSeconds = new(int32)
+			return d.ReadInt32(schemas.ComputeNodeGroupSlurmConfigurationRequest_scaleDownIdleTimeInSeconds, v.ScaleDownIdleTimeInSeconds)
+		case schemas.ComputeNodeGroupSlurmConfigurationRequest_slurmCustomSettings:
+			return deserializeSlurmCustomSettings(d, schemas.ComputeNodeGroupSlurmConfigurationRequest_slurmCustomSettings, &v.SlurmCustomSettings)
+		}
+		return nil
+	})
 }
 
 // The object returned by the ListComputeNodeGroups API action.
@@ -465,22 +1177,234 @@ type ComputeNodeGroupSummary struct {
 	noSmithyDocumentSerde
 }
 
-// An Amazon EC2 launch template PCS uses to launch compute nodes.
+func (v *ComputeNodeGroupSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ComputeNodeGroupSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ComputeNodeGroupSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.ComputeNodeGroupSummary_arn, *v.Arn)
+	}
+	if v.ClusterId != nil {
+		s.WriteString(schemas.ComputeNodeGroupSummary_clusterId, *v.ClusterId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ComputeNodeGroupSummary_createdAt, *v.CreatedAt)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ComputeNodeGroupSummary_id, *v.Id)
+	}
+	if v.ModifiedAt != nil {
+		s.WriteTime(schemas.ComputeNodeGroupSummary_modifiedAt, *v.ModifiedAt)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ComputeNodeGroupSummary_name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ComputeNodeGroupSummary_status, string(v.Status))
+	}
+}
+func (v *ComputeNodeGroupSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ComputeNodeGroupSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ComputeNodeGroupSummary_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ComputeNodeGroupSummary_arn, v.Arn)
+		case schemas.ComputeNodeGroupSummary_clusterId:
+			v.ClusterId = new(string)
+			return d.ReadString(schemas.ComputeNodeGroupSummary_clusterId, v.ClusterId)
+		case schemas.ComputeNodeGroupSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ComputeNodeGroupSummary_createdAt, v.CreatedAt)
+		case schemas.ComputeNodeGroupSummary_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ComputeNodeGroupSummary_id, v.Id)
+		case schemas.ComputeNodeGroupSummary_modifiedAt:
+			v.ModifiedAt = new(time.Time)
+			return d.ReadTime(schemas.ComputeNodeGroupSummary_modifiedAt, v.ModifiedAt)
+		case schemas.ComputeNodeGroupSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ComputeNodeGroupSummary_name, v.Name)
+		case schemas.ComputeNodeGroupSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.ComputeNodeGroupSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = ComputeNodeGroupStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// An Amazon EC2 launch template PCS uses to launch compute nodes. The structure
+// contains the launch template ID and version.
 type CustomLaunchTemplate struct {
 
-	// The ID of the EC2 launch template to use to provision instances.
+	// The ID of the EC2 launch template to use to provision instances. Specify this
+	// value together with version .
 	//
 	// Example: lt-xxxx
 	//
 	// This member is required.
 	Id *string
 
-	// The version of the EC2 launch template to use to provision instances.
+	// The version of the EC2 launch template to use to provision instances. Specify
+	// this value together with id .
 	//
 	// This member is required.
 	Version *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CustomLaunchTemplate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CustomLaunchTemplate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CustomLaunchTemplate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.CustomLaunchTemplate_id, *v.Id)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.CustomLaunchTemplate_version, *v.Version)
+	}
+}
+func (v *CustomLaunchTemplate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CustomLaunchTemplate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CustomLaunchTemplate_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CustomLaunchTemplate_id, v.Id)
+		case schemas.CustomLaunchTemplate_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.CustomLaunchTemplate_version, v.Version)
+		}
+		return nil
+	})
+}
+
+// The deep health check that runs each time an instance starts, including after a
+// reboot, before the compute node accepts jobs.
+type DeepHealthCheckOnStart struct {
+
+	// The deep health check profile to run. Each profile other than NONE runs NVIDIA
+	// Data Center GPU Manager (DCGM) diagnostics. More thorough profiles run more
+	// tests and add more time to instance launch. A profile other than NONE requires
+	// instance types with NVIDIA GPUs. This value is required when you specify onStart
+	// . There is no default value. Valid values:
+	//
+	//   - NONE – Turns off the deep health check. You can't specify repairAction with
+	//   this profile.
+	//
+	//   - QUICK – Runs basic GPU tests (DCGM diagnostics level 1). This profile adds
+	//   the least time to instance launch.
+	//
+	//   - MEDIUM – Runs extended GPU tests (DCGM diagnostics level 2).
+	//
+	//   - LONG – Runs GPU stress and diagnostic tests (DCGM diagnostics level 3). This
+	//   profile adds the most time to instance launch.
+	Profile DeepHealthCheckOnStartProfile
+
+	// The action that PCS takes when an instance fails the deep health check. You
+	// can't specify this value when profile is NONE . If you don't specify this value
+	// and profile isn't NONE , PCS uses AUTO . GetComputeNodeGroup doesn't return a
+	// repairAction that you didn't specify. Valid values:
+	//
+	//   - AUTO – PCS chooses the repair action based on the fault.
+	//
+	//   - REPLACE – Replaces the instance before it accepts jobs.
+	//
+	//   - ISOLATE – Stops new jobs on the instance and keeps the instance running
+	//   until you investigate.
+	//
+	//   - NONE – Records the fault in Slurm and leaves the instance available for jobs.
+	RepairAction DeepHealthCheckOnStartRepairAction
+
+	noSmithyDocumentSerde
+}
+
+func (v *DeepHealthCheckOnStart) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeepHealthCheckOnStart)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeepHealthCheckOnStart) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Profile != "" {
+		s.WriteString(schemas.DeepHealthCheckOnStart_profile, string(v.Profile))
+	}
+	if v.RepairAction != "" {
+		s.WriteString(schemas.DeepHealthCheckOnStart_repairAction, string(v.RepairAction))
+	}
+}
+func (v *DeepHealthCheckOnStart) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeepHealthCheckOnStart, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeepHealthCheckOnStart_profile:
+			var ev string
+			if err := d.ReadString(schemas.DeepHealthCheckOnStart_profile, &ev); err != nil {
+				return err
+			}
+			v.Profile = DeepHealthCheckOnStartProfile(ev)
+			return nil
+		case schemas.DeepHealthCheckOnStart_repairAction:
+			var ev string
+			if err := d.ReadString(schemas.DeepHealthCheckOnStart_repairAction, &ev); err != nil {
+				return err
+			}
+			v.RepairAction = DeepHealthCheckOnStartRepairAction(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The deep health check settings of a compute node group. Deep health checks test
+// the graphics processing units (GPUs) of an instance each time it starts,
+// including after a reboot, before it accepts jobs. Deep health checks with a
+// profile other than NONE require instance types with NVIDIA GPUs.
+type DeepHealthChecks struct {
+
+	// The deep health check to run each time an instance starts, including after a
+	// reboot, before the compute node accepts jobs. If the check fails after a reboot,
+	// PCS takes the same repairAction as at launch. For example, with REPLACE , PCS
+	// replaces the instance instead of returning it to service. If the compute node
+	// group has scripts in the nodeBootstrapped stage of nodeLifecycleActions , the
+	// deep health check runs after those scripts. If a script fails and its onError
+	// setting terminates the compute node, the deep health check doesn't run. This
+	// value is required when you specify deepHealthChecks .
+	OnStart *DeepHealthCheckOnStart
+
+	noSmithyDocumentSerde
+}
+
+func (v *DeepHealthChecks) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeepHealthChecks)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeepHealthChecks) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OnStart != nil {
+		s.WriteStruct(schemas.DeepHealthChecks_onStart)
+		v.OnStart.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DeepHealthChecks) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeepHealthChecks, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeepHealthChecks_onStart:
+			v.OnStart = &DeepHealthCheckOnStart{}
+			return v.OnStart.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // An endpoint available for interaction with the scheduler.
@@ -520,6 +1444,56 @@ type Endpoint struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Endpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Endpoint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Endpoint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Ipv6Address != nil {
+		s.WriteString(schemas.Endpoint_ipv6Address, *v.Ipv6Address)
+	}
+	if v.Port != nil {
+		s.WriteString(schemas.Endpoint_port, *v.Port)
+	}
+	if v.PrivateIpAddress != nil {
+		s.WriteString(schemas.Endpoint_privateIpAddress, *v.PrivateIpAddress)
+	}
+	if v.PublicIpAddress != nil {
+		s.WriteString(schemas.Endpoint_publicIpAddress, *v.PublicIpAddress)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.Endpoint_type, string(v.Type))
+	}
+}
+func (v *Endpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Endpoint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Endpoint_ipv6Address:
+			v.Ipv6Address = new(string)
+			return d.ReadString(schemas.Endpoint_ipv6Address, v.Ipv6Address)
+		case schemas.Endpoint_port:
+			v.Port = new(string)
+			return d.ReadString(schemas.Endpoint_port, v.Port)
+		case schemas.Endpoint_privateIpAddress:
+			v.PrivateIpAddress = new(string)
+			return d.ReadString(schemas.Endpoint_privateIpAddress, v.PrivateIpAddress)
+		case schemas.Endpoint_publicIpAddress:
+			v.PublicIpAddress = new(string)
+			return d.ReadString(schemas.Endpoint_publicIpAddress, v.PublicIpAddress)
+		case schemas.Endpoint_type:
+			var ev string
+			if err := d.ReadString(schemas.Endpoint_type, &ev); err != nil {
+				return err
+			}
+			v.Type = EndpointType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // An error that occurred during resource creation.
 type ErrorInfo struct {
 
@@ -530,6 +1504,102 @@ type ErrorInfo struct {
 	Message *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ErrorInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ErrorInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ErrorInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != nil {
+		s.WriteString(schemas.ErrorInfo_code, *v.Code)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.ErrorInfo_message, *v.Message)
+	}
+}
+func (v *ErrorInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ErrorInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ErrorInfo_code:
+			v.Code = new(string)
+			return d.ReadString(schemas.ErrorInfo_code, v.Code)
+		case schemas.ErrorInfo_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ErrorInfo_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The health monitoring settings of a compute node group. Health monitoring
+// continuously checks running instances for hardware and software faults.
+type HealthMonitoring struct {
+
+	// The health monitoring mode. This value is required when you specify
+	// healthMonitoring . There is no default value. Valid values:
+	//
+	//   - NONE – Turns off health monitoring. You can't specify repairAction with this
+	//   mode.
+	//
+	//   - STANDARD – Continuously checks running instances for hardware and software
+	//   faults.
+	Mode HealthMonitoringMode
+
+	// The action that PCS takes when health monitoring finds a fault on an instance.
+	// You can't specify this value when mode is NONE . If you don't specify this value
+	// and mode isn't NONE , PCS uses AUTO . GetComputeNodeGroup doesn't return a
+	// repairAction that you didn't specify. Valid values:
+	//
+	//   - AUTO – PCS chooses the repair action based on the fault.
+	//
+	//   - REPLACE – Replaces the instance after running jobs finish.
+	//
+	//   - ISOLATE – Stops new jobs on the instance and keeps the instance running
+	//   until you investigate.
+	//
+	//   - NONE – Records the fault in Slurm and leaves the instance available for jobs.
+	RepairAction HealthMonitoringRepairAction
+
+	noSmithyDocumentSerde
+}
+
+func (v *HealthMonitoring) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HealthMonitoring)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HealthMonitoring) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Mode != "" {
+		s.WriteString(schemas.HealthMonitoring_mode, string(v.Mode))
+	}
+	if v.RepairAction != "" {
+		s.WriteString(schemas.HealthMonitoring_repairAction, string(v.RepairAction))
+	}
+}
+func (v *HealthMonitoring) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HealthMonitoring, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HealthMonitoring_mode:
+			var ev string
+			if err := d.ReadString(schemas.HealthMonitoring_mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = HealthMonitoringMode(ev)
+			return nil
+		case schemas.HealthMonitoring_repairAction:
+			var ev string
+			if err := d.ReadString(schemas.HealthMonitoring_repairAction, &ev); err != nil {
+				return err
+			}
+			v.RepairAction = HealthMonitoringRepairAction(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // An EC2 instance configuration PCS uses to launch compute nodes.
@@ -543,6 +1613,248 @@ type InstanceConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *InstanceConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InstanceConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InstanceConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InstanceType != nil {
+		s.WriteString(schemas.InstanceConfig_instanceType, *v.InstanceType)
+	}
+}
+func (v *InstanceConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InstanceConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InstanceConfig_instanceType:
+			v.InstanceType = new(string)
+			return d.ReadString(schemas.InstanceConfig_instanceType, v.InstanceType)
+		}
+		return nil
+	})
+}
+
+// The instance health check settings of a compute node group. Instance health
+// checks detect faults on instances in the compute node group and respond with the
+// repair action that you choose.
+type InstanceHealthChecks struct {
+
+	// The deep health check settings. Deep health checks test the graphics processing
+	// units (GPUs) of an instance each time it starts, including after a reboot,
+	// before it accepts jobs.
+	DeepHealthChecks *DeepHealthChecks
+
+	// The health monitoring settings. Health monitoring continuously checks running
+	// instances for hardware and software faults.
+	HealthMonitoring *HealthMonitoring
+
+	noSmithyDocumentSerde
+}
+
+func (v *InstanceHealthChecks) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InstanceHealthChecks)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InstanceHealthChecks) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeepHealthChecks != nil {
+		s.WriteStruct(schemas.InstanceHealthChecks_deepHealthChecks)
+		v.DeepHealthChecks.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HealthMonitoring != nil {
+		s.WriteStruct(schemas.InstanceHealthChecks_healthMonitoring)
+		v.HealthMonitoring.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *InstanceHealthChecks) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InstanceHealthChecks, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InstanceHealthChecks_deepHealthChecks:
+			v.DeepHealthChecks = &DeepHealthChecks{}
+			return v.DeepHealthChecks.Deserialize(d)
+		case schemas.InstanceHealthChecks_healthMonitoring:
+			v.HealthMonitoring = &HealthMonitoring{}
+			return v.HealthMonitoring.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The instance health check settings to configure on a compute node group when
+// you create it. Specify healthMonitoring , deepHealthChecks , or both. You can't
+// specify an empty object ( {} ).
+type InstanceHealthChecksRequest struct {
+
+	// The deep health check settings. Deep health checks test the graphics processing
+	// units (GPUs) of an instance each time it starts, including after a reboot,
+	// before it accepts jobs. If you specify this object, it can't be empty.
+	DeepHealthChecks *DeepHealthChecks
+
+	// The health monitoring settings. Health monitoring continuously checks running
+	// instances for hardware and software faults. If you specify this object, it can't
+	// be empty.
+	HealthMonitoring *HealthMonitoring
+
+	noSmithyDocumentSerde
+}
+
+func (v *InstanceHealthChecksRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InstanceHealthChecksRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InstanceHealthChecksRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeepHealthChecks != nil {
+		s.WriteStruct(schemas.InstanceHealthChecksRequest_deepHealthChecks)
+		v.DeepHealthChecks.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HealthMonitoring != nil {
+		s.WriteStruct(schemas.InstanceHealthChecksRequest_healthMonitoring)
+		v.HealthMonitoring.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *InstanceHealthChecksRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InstanceHealthChecksRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InstanceHealthChecksRequest_deepHealthChecks:
+			v.DeepHealthChecks = &DeepHealthChecks{}
+			return v.DeepHealthChecks.Deserialize(d)
+		case schemas.InstanceHealthChecksRequest_healthMonitoring:
+			v.HealthMonitoring = &HealthMonitoring{}
+			return v.HealthMonitoring.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A job submit plugin configuration, including its name, runtime language, and
+// script source.
+type JobSubmitPlugin struct {
+
+	// A unique name for the plugin. The name can be up to 64 characters long. Valid
+	// characters are letters, numbers, underscores ( _ ), and hyphens ( - ). The first
+	// character must be a letter or a number.
+	//
+	// This member is required.
+	Name *string
+
+	// The source location and integrity information for the script.
+	//
+	// This member is required.
+	ScriptSource *JobSubmitScriptSource
+
+	// The runtime language used to execute the custom script. Valid values:
+	//
+	//   - STARLARK – The script uses Starlark syntax.
+	//
+	// This member is required.
+	Type JobSubmitPluginType
+
+	noSmithyDocumentSerde
+}
+
+func (v *JobSubmitPlugin) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.JobSubmitPlugin)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *JobSubmitPlugin) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.JobSubmitPlugin_name, *v.Name)
+	}
+	if v.ScriptSource != nil {
+		s.WriteStruct(schemas.JobSubmitPlugin_scriptSource)
+		v.ScriptSource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.JobSubmitPlugin_type, string(v.Type))
+	}
+}
+func (v *JobSubmitPlugin) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.JobSubmitPlugin, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.JobSubmitPlugin_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.JobSubmitPlugin_name, v.Name)
+		case schemas.JobSubmitPlugin_scriptSource:
+			v.ScriptSource = &JobSubmitScriptSource{}
+			return v.ScriptSource.Deserialize(d)
+		case schemas.JobSubmitPlugin_type:
+			var ev string
+			if err := d.ReadString(schemas.JobSubmitPlugin_type, &ev); err != nil {
+				return err
+			}
+			v.Type = JobSubmitPluginType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The source location and integrity information for the script.
+type JobSubmitScriptSource struct {
+
+	// The location of the script. Specify an Amazon S3 URI in the format
+	// s3://bucket-name/key .
+	//
+	// This member is required.
+	ScriptLocation *string
+
+	// The SHA-256 checksum of the script content, as a 64-character hexadecimal
+	// string. This value is optional. When specified, PCS uses this value to verify
+	// the integrity of the downloaded script.
+	Checksum *string
+
+	// The Amazon S3 version ID of the script. Use this value to pin the script to a
+	// specific version in a versioned Amazon S3 bucket.
+	S3VersionId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *JobSubmitScriptSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.JobSubmitScriptSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *JobSubmitScriptSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Checksum != nil {
+		s.WriteString(schemas.JobSubmitScriptSource_checksum, *v.Checksum)
+	}
+	if v.S3VersionId != nil {
+		s.WriteString(schemas.JobSubmitScriptSource_s3VersionId, *v.S3VersionId)
+	}
+	if v.ScriptLocation != nil {
+		s.WriteString(schemas.JobSubmitScriptSource_scriptLocation, *v.ScriptLocation)
+	}
+}
+func (v *JobSubmitScriptSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.JobSubmitScriptSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.JobSubmitScriptSource_checksum:
+			v.Checksum = new(string)
+			return d.ReadString(schemas.JobSubmitScriptSource_checksum, v.Checksum)
+		case schemas.JobSubmitScriptSource_s3VersionId:
+			v.S3VersionId = new(string)
+			return d.ReadString(schemas.JobSubmitScriptSource_s3VersionId, v.S3VersionId)
+		case schemas.JobSubmitScriptSource_scriptLocation:
+			v.ScriptLocation = new(string)
+			return d.ReadString(schemas.JobSubmitScriptSource_scriptLocation, v.ScriptLocation)
+		}
+		return nil
+	})
+}
+
 // The JWT authentication configuration for Slurm REST API access.
 type JwtAuth struct {
 
@@ -550,6 +1862,30 @@ type JwtAuth struct {
 	JwtKey *JwtKey
 
 	noSmithyDocumentSerde
+}
+
+func (v *JwtAuth) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.JwtAuth)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *JwtAuth) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.JwtKey != nil {
+		s.WriteStruct(schemas.JwtAuth_jwtKey)
+		v.JwtKey.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *JwtAuth) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.JwtAuth, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.JwtAuth_jwtKey:
+			v.JwtKey = &JwtKey{}
+			return v.JwtKey.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // The JWT key stored in Amazon Web Services Secrets Manager for Slurm REST API
@@ -569,6 +1905,34 @@ type JwtKey struct {
 	SecretVersion *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *JwtKey) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.JwtKey)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *JwtKey) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SecretArn != nil {
+		s.WriteString(schemas.JwtKey_secretArn, *v.SecretArn)
+	}
+	if v.SecretVersion != nil {
+		s.WriteString(schemas.JwtKey_secretVersion, *v.SecretVersion)
+	}
+}
+func (v *JwtKey) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.JwtKey, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.JwtKey_secretArn:
+			v.SecretArn = new(string)
+			return d.ReadString(schemas.JwtKey_secretArn, v.SecretArn)
+		case schemas.JwtKey_secretVersion:
+			v.SecretVersion = new(string)
+			return d.ReadString(schemas.JwtKey_secretVersion, v.SecretVersion)
+		}
+		return nil
+	})
 }
 
 // The networking configuration for the cluster's control plane.
@@ -618,6 +1982,42 @@ type Networking struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Networking) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Networking)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Networking) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NetworkType != "" {
+		s.WriteString(schemas.Networking_networkType, string(v.NetworkType))
+	}
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIdList(s, schemas.Networking_securityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetIds != nil {
+		serializeSubnetIdList(s, schemas.Networking_subnetIds, v.SubnetIds)
+	}
+}
+func (v *Networking) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Networking, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Networking_networkType:
+			var ev string
+			if err := d.ReadString(schemas.Networking_networkType, &ev); err != nil {
+				return err
+			}
+			v.NetworkType = NetworkType(ev)
+			return nil
+		case schemas.Networking_securityGroupIds:
+			return deserializeSecurityGroupIdList(d, schemas.Networking_securityGroupIds, &v.SecurityGroupIds)
+		case schemas.Networking_subnetIds:
+			return deserializeSubnetIdList(d, schemas.Networking_subnetIds, &v.SubnetIds)
+		}
+		return nil
+	})
+}
+
 // The networking configuration for the cluster's control plane.
 type NetworkingRequest struct {
 
@@ -638,6 +2038,292 @@ type NetworkingRequest struct {
 	SubnetIds []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *NetworkingRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkingRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkingRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NetworkType != "" {
+		s.WriteString(schemas.NetworkingRequest_networkType, string(v.NetworkType))
+	}
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIdList(s, schemas.NetworkingRequest_securityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetIds != nil {
+		serializeSubnetIdList(s, schemas.NetworkingRequest_subnetIds, v.SubnetIds)
+	}
+}
+func (v *NetworkingRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkingRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkingRequest_networkType:
+			var ev string
+			if err := d.ReadString(schemas.NetworkingRequest_networkType, &ev); err != nil {
+				return err
+			}
+			v.NetworkType = NetworkType(ev)
+			return nil
+		case schemas.NetworkingRequest_securityGroupIds:
+			return deserializeSecurityGroupIdList(d, schemas.NetworkingRequest_securityGroupIds, &v.SecurityGroupIds)
+		case schemas.NetworkingRequest_subnetIds:
+			return deserializeSubnetIdList(d, schemas.NetworkingRequest_subnetIds, &v.SubnetIds)
+		}
+		return nil
+	})
+}
+
+// The lifecycle actions configured on a compute node group. Lifecycle actions
+// define scripts that PCS runs on compute nodes at specific stages of their
+// lifecycle.
+type NodeLifecycleActions struct {
+
+	// The lifecycle stages where you configure scripts to run.
+	//
+	// This member is required.
+	Stages *NodeLifecycleStages
+
+	// The caching policy for node lifecycle scripts. The default value is CACHE_ONCE .
+	// Valid values:
+	//
+	//   - CACHE_ONCE – Downloads each script once and reuses it on subsequent boots.
+	//
+	//   - REFRESH_ON_REBOOT – Downloads each script on every boot.
+	ScriptCachingPolicy ScriptCachingPolicy
+
+	noSmithyDocumentSerde
+}
+
+func (v *NodeLifecycleActions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NodeLifecycleActions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NodeLifecycleActions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ScriptCachingPolicy != "" {
+		s.WriteString(schemas.NodeLifecycleActions_scriptCachingPolicy, string(v.ScriptCachingPolicy))
+	}
+	if v.Stages != nil {
+		s.WriteStruct(schemas.NodeLifecycleActions_stages)
+		v.Stages.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *NodeLifecycleActions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NodeLifecycleActions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NodeLifecycleActions_scriptCachingPolicy:
+			var ev string
+			if err := d.ReadString(schemas.NodeLifecycleActions_scriptCachingPolicy, &ev); err != nil {
+				return err
+			}
+			v.ScriptCachingPolicy = ScriptCachingPolicy(ev)
+			return nil
+		case schemas.NodeLifecycleActions_stages:
+			v.Stages = &NodeLifecycleStages{}
+			return v.Stages.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The lifecycle actions to configure on a compute node group when you create it.
+// Lifecycle actions define scripts that PCS runs on compute nodes at specific
+// stages of their lifecycle.
+type NodeLifecycleActionsRequest struct {
+
+	// The lifecycle stages where you configure scripts to run.
+	//
+	// This member is required.
+	Stages *NodeLifecycleStages
+
+	// The caching policy for node lifecycle scripts. The default value is CACHE_ONCE .
+	// Valid values:
+	//
+	//   - CACHE_ONCE – Downloads each script once and reuses it on subsequent boots.
+	//
+	//   - REFRESH_ON_REBOOT – Downloads each script on every boot.
+	ScriptCachingPolicy ScriptCachingPolicy
+
+	noSmithyDocumentSerde
+}
+
+func (v *NodeLifecycleActionsRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NodeLifecycleActionsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NodeLifecycleActionsRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ScriptCachingPolicy != "" {
+		s.WriteString(schemas.NodeLifecycleActionsRequest_scriptCachingPolicy, string(v.ScriptCachingPolicy))
+	}
+	if v.Stages != nil {
+		s.WriteStruct(schemas.NodeLifecycleActionsRequest_stages)
+		v.Stages.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *NodeLifecycleActionsRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NodeLifecycleActionsRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NodeLifecycleActionsRequest_scriptCachingPolicy:
+			var ev string
+			if err := d.ReadString(schemas.NodeLifecycleActionsRequest_scriptCachingPolicy, &ev); err != nil {
+				return err
+			}
+			v.ScriptCachingPolicy = ScriptCachingPolicy(ev)
+			return nil
+		case schemas.NodeLifecycleActionsRequest_stages:
+			v.Stages = &NodeLifecycleStages{}
+			return v.Stages.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A script to run during a compute node lifecycle stage.
+type NodeLifecycleScript struct {
+
+	// A unique name for the script. The name can be up to 64 characters long. Valid
+	// characters are letters, numbers, spaces, underscores ( _ ), and hyphens ( - ).
+	// The first character must be a letter or a number.
+	//
+	// This member is required.
+	Name *string
+
+	// The source location and integrity information for the script.
+	//
+	// This member is required.
+	ScriptSource *ScriptSource
+
+	// The command-line arguments to pass to the script. You can specify up to 20
+	// arguments, and each argument can be up to 256 characters long.
+	Arguments []string
+
+	// The policy that determines when the script runs. The default value is
+	// FIRST_BOOT_ONLY . Valid values:
+	//
+	//   - FIRST_BOOT_ONLY – Runs the script only the first time the compute node boots.
+	//
+	//   - EVERY_BOOT – Runs the script every time the compute node boots, including
+	//   reboots.
+	ExecutionPolicy ExecutionPolicy
+
+	// The behavior when the script fails. The default value is TERMINATE . Valid
+	// values:
+	//
+	//   - TERMINATE – Terminates the compute node.
+	//
+	//   - STOP_SEQUENCE – Stops running subsequent scripts in the sequence but doesn't
+	//   terminate the compute node.
+	//
+	//   - CONTINUE – Ignores the error and continues running the next script.
+	OnError OnError
+
+	noSmithyDocumentSerde
+}
+
+func (v *NodeLifecycleScript) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NodeLifecycleScript)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NodeLifecycleScript) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arguments != nil {
+		serializeNodeLifecycleScriptArguments(s, schemas.NodeLifecycleScript_arguments, v.Arguments)
+	}
+	if v.ExecutionPolicy != "" {
+		s.WriteString(schemas.NodeLifecycleScript_executionPolicy, string(v.ExecutionPolicy))
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.NodeLifecycleScript_name, *v.Name)
+	}
+	if v.OnError != "" {
+		s.WriteString(schemas.NodeLifecycleScript_onError, string(v.OnError))
+	}
+	if v.ScriptSource != nil {
+		s.WriteStruct(schemas.NodeLifecycleScript_scriptSource)
+		v.ScriptSource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *NodeLifecycleScript) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NodeLifecycleScript, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NodeLifecycleScript_arguments:
+			return deserializeNodeLifecycleScriptArguments(d, schemas.NodeLifecycleScript_arguments, &v.Arguments)
+		case schemas.NodeLifecycleScript_executionPolicy:
+			var ev string
+			if err := d.ReadString(schemas.NodeLifecycleScript_executionPolicy, &ev); err != nil {
+				return err
+			}
+			v.ExecutionPolicy = ExecutionPolicy(ev)
+			return nil
+		case schemas.NodeLifecycleScript_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.NodeLifecycleScript_name, v.Name)
+		case schemas.NodeLifecycleScript_onError:
+			var ev string
+			if err := d.ReadString(schemas.NodeLifecycleScript_onError, &ev); err != nil {
+				return err
+			}
+			v.OnError = OnError(ev)
+			return nil
+		case schemas.NodeLifecycleScript_scriptSource:
+			v.ScriptSource = &ScriptSource{}
+			return v.ScriptSource.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The stages of a compute node's lifecycle where you can configure scripts to run.
+type NodeLifecycleStages struct {
+
+	// The scripts to run after PCS finishes setting up the compute node and before
+	// the Slurm daemon ( slurmd ) starts. Use this stage for tasks that must complete
+	// before the node accepts jobs, such as mounting shared storage, configuring
+	// networking, or installing software packages.
+	NodeBootstrapped []NodeLifecycleScript
+
+	// The scripts to run after the Slurm daemon ( slurmd ) starts and the compute node
+	// registers with the Slurm controller. Use this stage for tasks that require Slurm
+	// to be running, such as running Slurm commands.
+	NodeReady []NodeLifecycleScript
+
+	noSmithyDocumentSerde
+}
+
+func (v *NodeLifecycleStages) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NodeLifecycleStages)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NodeLifecycleStages) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NodeBootstrapped != nil {
+		serializeNodeLifecycleScriptList(s, schemas.NodeLifecycleStages_nodeBootstrapped, v.NodeBootstrapped)
+	}
+	if v.NodeReady != nil {
+		serializeNodeLifecycleScriptList(s, schemas.NodeLifecycleStages_nodeReady, v.NodeReady)
+	}
+}
+func (v *NodeLifecycleStages) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NodeLifecycleStages, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NodeLifecycleStages_nodeBootstrapped:
+			return deserializeNodeLifecycleScriptList(d, schemas.NodeLifecycleStages_nodeBootstrapped, &v.NodeBootstrapped)
+		case schemas.NodeLifecycleStages_nodeReady:
+			return deserializeNodeLifecycleScriptList(d, schemas.NodeLifecycleStages_nodeReady, &v.NodeReady)
+		}
+		return nil
+	})
 }
 
 // A queue resource.
@@ -704,6 +2390,86 @@ type Queue struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Queue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Queue)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Queue) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.Queue_arn, *v.Arn)
+	}
+	if v.ClusterId != nil {
+		s.WriteString(schemas.Queue_clusterId, *v.ClusterId)
+	}
+	if v.ComputeNodeGroupConfigurations != nil {
+		serializeComputeNodeGroupConfigurationList(s, schemas.Queue_computeNodeGroupConfigurations, v.ComputeNodeGroupConfigurations)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.Queue_createdAt, *v.CreatedAt)
+	}
+	if v.ErrorInfo != nil {
+		serializeErrorInfoList(s, schemas.Queue_errorInfo, v.ErrorInfo)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.Queue_id, *v.Id)
+	}
+	if v.ModifiedAt != nil {
+		s.WriteTime(schemas.Queue_modifiedAt, *v.ModifiedAt)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.Queue_name, *v.Name)
+	}
+	if v.SlurmConfiguration != nil {
+		s.WriteStruct(schemas.Queue_slurmConfiguration)
+		v.SlurmConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.Queue_status, string(v.Status))
+	}
+}
+func (v *Queue) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Queue, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Queue_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.Queue_arn, v.Arn)
+		case schemas.Queue_clusterId:
+			v.ClusterId = new(string)
+			return d.ReadString(schemas.Queue_clusterId, v.ClusterId)
+		case schemas.Queue_computeNodeGroupConfigurations:
+			return deserializeComputeNodeGroupConfigurationList(d, schemas.Queue_computeNodeGroupConfigurations, &v.ComputeNodeGroupConfigurations)
+		case schemas.Queue_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.Queue_createdAt, v.CreatedAt)
+		case schemas.Queue_errorInfo:
+			return deserializeErrorInfoList(d, schemas.Queue_errorInfo, &v.ErrorInfo)
+		case schemas.Queue_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.Queue_id, v.Id)
+		case schemas.Queue_modifiedAt:
+			v.ModifiedAt = new(time.Time)
+			return d.ReadTime(schemas.Queue_modifiedAt, v.ModifiedAt)
+		case schemas.Queue_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Queue_name, v.Name)
+		case schemas.Queue_slurmConfiguration:
+			v.SlurmConfiguration = &QueueSlurmConfiguration{}
+			return v.SlurmConfiguration.Deserialize(d)
+		case schemas.Queue_status:
+			var ev string
+			if err := d.ReadString(schemas.Queue_status, &ev); err != nil {
+				return err
+			}
+			v.Status = QueueStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Additional options related to the Slurm scheduler.
 type QueueSlurmConfiguration struct {
 
@@ -713,6 +2479,27 @@ type QueueSlurmConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *QueueSlurmConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueueSlurmConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueueSlurmConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SlurmCustomSettings != nil {
+		serializeSlurmCustomSettings(s, schemas.QueueSlurmConfiguration_slurmCustomSettings, v.SlurmCustomSettings)
+	}
+}
+func (v *QueueSlurmConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueueSlurmConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueueSlurmConfiguration_slurmCustomSettings:
+			return deserializeSlurmCustomSettings(d, schemas.QueueSlurmConfiguration_slurmCustomSettings, &v.SlurmCustomSettings)
+		}
+		return nil
+	})
+}
+
 // Additional options related to the Slurm scheduler.
 type QueueSlurmConfigurationRequest struct {
 
@@ -720,6 +2507,27 @@ type QueueSlurmConfigurationRequest struct {
 	SlurmCustomSettings []SlurmCustomSetting
 
 	noSmithyDocumentSerde
+}
+
+func (v *QueueSlurmConfigurationRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueueSlurmConfigurationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueueSlurmConfigurationRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SlurmCustomSettings != nil {
+		serializeSlurmCustomSettings(s, schemas.QueueSlurmConfigurationRequest_slurmCustomSettings, v.SlurmCustomSettings)
+	}
+}
+func (v *QueueSlurmConfigurationRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueueSlurmConfigurationRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueueSlurmConfigurationRequest_slurmCustomSettings:
+			return deserializeSlurmCustomSettings(d, schemas.QueueSlurmConfigurationRequest_slurmCustomSettings, &v.SlurmCustomSettings)
+		}
+		return nil
+	})
 }
 
 // The object returned by the ListQueues API action.
@@ -774,6 +2582,68 @@ type QueueSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *QueueSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueueSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueueSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.QueueSummary_arn, *v.Arn)
+	}
+	if v.ClusterId != nil {
+		s.WriteString(schemas.QueueSummary_clusterId, *v.ClusterId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.QueueSummary_createdAt, *v.CreatedAt)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.QueueSummary_id, *v.Id)
+	}
+	if v.ModifiedAt != nil {
+		s.WriteTime(schemas.QueueSummary_modifiedAt, *v.ModifiedAt)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.QueueSummary_name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.QueueSummary_status, string(v.Status))
+	}
+}
+func (v *QueueSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueueSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueueSummary_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.QueueSummary_arn, v.Arn)
+		case schemas.QueueSummary_clusterId:
+			v.ClusterId = new(string)
+			return d.ReadString(schemas.QueueSummary_clusterId, v.ClusterId)
+		case schemas.QueueSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.QueueSummary_createdAt, v.CreatedAt)
+		case schemas.QueueSummary_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.QueueSummary_id, v.Id)
+		case schemas.QueueSummary_modifiedAt:
+			v.ModifiedAt = new(time.Time)
+			return d.ReadTime(schemas.QueueSummary_modifiedAt, v.ModifiedAt)
+		case schemas.QueueSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.QueueSummary_name, v.Name)
+		case schemas.QueueSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.QueueSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = QueueStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Specifies the boundaries of the compute node group auto scaling.
 type ScalingConfiguration struct {
 
@@ -788,6 +2658,28 @@ type ScalingConfiguration struct {
 	MinInstanceCount int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *ScalingConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScalingConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScalingConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	s.WriteInt32(schemas.ScalingConfiguration_maxInstanceCount, v.MaxInstanceCount)
+	s.WriteInt32(schemas.ScalingConfiguration_minInstanceCount, v.MinInstanceCount)
+}
+func (v *ScalingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScalingConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScalingConfiguration_maxInstanceCount:
+			return d.ReadInt32(schemas.ScalingConfiguration_maxInstanceCount, &v.MaxInstanceCount)
+		case schemas.ScalingConfiguration_minInstanceCount:
+			return d.ReadInt32(schemas.ScalingConfiguration_minInstanceCount, &v.MinInstanceCount)
+		}
+		return nil
+	})
 }
 
 // Specifies the boundaries of the compute node group auto scaling.
@@ -806,6 +2698,28 @@ type ScalingConfigurationRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ScalingConfigurationRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScalingConfigurationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScalingConfigurationRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	s.WriteInt32(schemas.ScalingConfigurationRequest_maxInstanceCount, v.MaxInstanceCount)
+	s.WriteInt32(schemas.ScalingConfigurationRequest_minInstanceCount, v.MinInstanceCount)
+}
+func (v *ScalingConfigurationRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScalingConfigurationRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScalingConfigurationRequest_maxInstanceCount:
+			return d.ReadInt32(schemas.ScalingConfigurationRequest_maxInstanceCount, &v.MaxInstanceCount)
+		case schemas.ScalingConfigurationRequest_minInstanceCount:
+			return d.ReadInt32(schemas.ScalingConfigurationRequest_minInstanceCount, &v.MinInstanceCount)
+		}
+		return nil
+	})
+}
+
 // The cluster management and job scheduling software associated with the cluster.
 type Scheduler struct {
 
@@ -815,17 +2729,50 @@ type Scheduler struct {
 	Type SchedulerType
 
 	// The version of the specified scheduling software that PCS uses to manage
-	// cluster scaling and job scheduling. For more information, see [Slurm versions in PCS]in the PCS User
-	// Guide.
+	// cluster scaling and job scheduling. You can update this version using the
+	// UpdateCluster API action. For more information, see [Updating the scheduler version on a cluster] and [Slurm versions in PCS] in the PCS User Guide.
 	//
-	// Valid Values: 23.11 | 24.05 | 24.11 | 25.05 | 25.11
+	// Valid Values: 23.11 | 24.05 | 24.11 | 25.05 | 25.11 | 26.05
 	//
 	// [Slurm versions in PCS]: https://docs.aws.amazon.com/pcs/latest/userguide/slurm-versions.html
+	// [Updating the scheduler version on a cluster]: https://docs.aws.amazon.com/pcs/latest/userguide/working-with_clusters_version_update.html
 	//
 	// This member is required.
 	Version *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Scheduler) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Scheduler)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Scheduler) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Type != "" {
+		s.WriteString(schemas.Scheduler_type, string(v.Type))
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.Scheduler_version, *v.Version)
+	}
+}
+func (v *Scheduler) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Scheduler, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Scheduler_type:
+			var ev string
+			if err := d.ReadString(schemas.Scheduler_type, &ev); err != nil {
+				return err
+			}
+			v.Type = SchedulerType(ev)
+			return nil
+		case schemas.Scheduler_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.Scheduler_version, v.Version)
+		}
+		return nil
+	})
 }
 
 // The cluster management and job scheduling software associated with the cluster.
@@ -840,7 +2787,7 @@ type SchedulerRequest struct {
 	// cluster scaling and job scheduling. For more information, see [Slurm versions in PCS]in the PCS User
 	// Guide.
 	//
-	// Valid Values: 24.11 | 25.05 | 25.11
+	// Valid Values: 24.11 | 25.05 | 25.11 | 26.05
 	//
 	// [Slurm versions in PCS]: https://docs.aws.amazon.com/pcs/latest/userguide/slurm-versions.html
 	//
@@ -848,6 +2795,94 @@ type SchedulerRequest struct {
 	Version *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *SchedulerRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SchedulerRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SchedulerRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Type != "" {
+		s.WriteString(schemas.SchedulerRequest_type, string(v.Type))
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.SchedulerRequest_version, *v.Version)
+	}
+}
+func (v *SchedulerRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SchedulerRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SchedulerRequest_type:
+			var ev string
+			if err := d.ReadString(schemas.SchedulerRequest_type, &ev); err != nil {
+				return err
+			}
+			v.Type = SchedulerType(ev)
+			return nil
+		case schemas.SchedulerRequest_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.SchedulerRequest_version, v.Version)
+		}
+		return nil
+	})
+}
+
+// The source location and integrity information for a node lifecycle script.
+type ScriptSource struct {
+
+	// The location of the script. Specify either an Amazon S3 URI in the format
+	// s3://bucket-name/key or an HTTPS URL.
+	//
+	// This member is required.
+	ScriptLocation *string
+
+	// The SHA-256 checksum of the script content, as a 64-character hexadecimal
+	// string. This value is optional. When specified, PCS uses this value to verify
+	// the integrity of the downloaded script.
+	Checksum *string
+
+	// The Amazon S3 version ID of the script. Use this value to pin the script to a
+	// specific version in a versioned Amazon S3 bucket. This value is only valid when
+	// scriptLocation is an Amazon S3 URI.
+	S3VersionId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ScriptSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScriptSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScriptSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Checksum != nil {
+		s.WriteString(schemas.ScriptSource_checksum, *v.Checksum)
+	}
+	if v.S3VersionId != nil {
+		s.WriteString(schemas.ScriptSource_s3VersionId, *v.S3VersionId)
+	}
+	if v.ScriptLocation != nil {
+		s.WriteString(schemas.ScriptSource_scriptLocation, *v.ScriptLocation)
+	}
+}
+func (v *ScriptSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScriptSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScriptSource_checksum:
+			v.Checksum = new(string)
+			return d.ReadString(schemas.ScriptSource_checksum, v.Checksum)
+		case schemas.ScriptSource_s3VersionId:
+			v.S3VersionId = new(string)
+			return d.ReadString(schemas.ScriptSource_s3VersionId, v.S3VersionId)
+		case schemas.ScriptSource_scriptLocation:
+			v.ScriptLocation = new(string)
+			return d.ReadString(schemas.ScriptSource_scriptLocation, v.ScriptLocation)
+		}
+		return nil
+	})
 }
 
 // The shared Slurm key for authentication, also known as the cluster secret.
@@ -864,6 +2899,34 @@ type SlurmAuthKey struct {
 	SecretVersion *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *SlurmAuthKey) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SlurmAuthKey)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SlurmAuthKey) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SecretArn != nil {
+		s.WriteString(schemas.SlurmAuthKey_secretArn, *v.SecretArn)
+	}
+	if v.SecretVersion != nil {
+		s.WriteString(schemas.SlurmAuthKey_secretVersion, *v.SecretVersion)
+	}
+}
+func (v *SlurmAuthKey) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SlurmAuthKey, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SlurmAuthKey_secretArn:
+			v.SecretArn = new(string)
+			return d.ReadString(schemas.SlurmAuthKey_secretArn, v.SecretArn)
+		case schemas.SlurmAuthKey_secretVersion:
+			v.SecretVersion = new(string)
+			return d.ReadString(schemas.SlurmAuthKey_secretVersion, v.SecretVersion)
+		}
+		return nil
+	})
 }
 
 // Additional settings that directly map to Slurm settings.
@@ -890,6 +2953,34 @@ type SlurmCustomSetting struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SlurmCustomSetting) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SlurmCustomSetting)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SlurmCustomSetting) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ParameterName != nil {
+		s.WriteString(schemas.SlurmCustomSetting_parameterName, *v.ParameterName)
+	}
+	if v.ParameterValue != nil {
+		s.WriteString(schemas.SlurmCustomSetting_parameterValue, *v.ParameterValue)
+	}
+}
+func (v *SlurmCustomSetting) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SlurmCustomSetting, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SlurmCustomSetting_parameterName:
+			v.ParameterName = new(string)
+			return d.ReadString(schemas.SlurmCustomSetting_parameterName, v.ParameterName)
+		case schemas.SlurmCustomSetting_parameterValue:
+			v.ParameterValue = new(string)
+			return d.ReadString(schemas.SlurmCustomSetting_parameterValue, v.ParameterValue)
+		}
+		return nil
+	})
+}
+
 // Additional settings that directly map to SlurmDBD settings.
 //
 // PCS supports a subset of SlurmDBD settings. For more information, see [Configuring custom SlurmDBD settings in PCS] in the
@@ -914,6 +3005,34 @@ type SlurmdbdCustomSetting struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SlurmdbdCustomSetting) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SlurmdbdCustomSetting)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SlurmdbdCustomSetting) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ParameterName != nil {
+		s.WriteString(schemas.SlurmdbdCustomSetting_parameterName, *v.ParameterName)
+	}
+	if v.ParameterValue != nil {
+		s.WriteString(schemas.SlurmdbdCustomSetting_parameterValue, *v.ParameterValue)
+	}
+}
+func (v *SlurmdbdCustomSetting) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SlurmdbdCustomSetting, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SlurmdbdCustomSetting_parameterName:
+			v.ParameterName = new(string)
+			return d.ReadString(schemas.SlurmdbdCustomSetting_parameterName, v.ParameterName)
+		case schemas.SlurmdbdCustomSetting_parameterValue:
+			v.ParameterValue = new(string)
+			return d.ReadString(schemas.SlurmdbdCustomSetting_parameterValue, v.ParameterValue)
+		}
+		return nil
+	})
+}
+
 // The Slurm REST API configuration includes settings for enabling and configuring
 // the Slurm REST API. It's a property of the ClusterSlurmConfiguration object.
 type SlurmRest struct {
@@ -925,6 +3044,32 @@ type SlurmRest struct {
 	Mode SlurmRestMode
 
 	noSmithyDocumentSerde
+}
+
+func (v *SlurmRest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SlurmRest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SlurmRest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Mode != "" {
+		s.WriteString(schemas.SlurmRest_mode, string(v.Mode))
+	}
+}
+func (v *SlurmRest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SlurmRest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SlurmRest_mode:
+			var ev string
+			if err := d.ReadString(schemas.SlurmRest_mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = SlurmRestMode(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // The Slurm REST API configuration includes settings for enabling and configuring
@@ -940,6 +3085,32 @@ type SlurmRestRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SlurmRestRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SlurmRestRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SlurmRestRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Mode != "" {
+		s.WriteString(schemas.SlurmRestRequest_mode, string(v.Mode))
+	}
+}
+func (v *SlurmRestRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SlurmRestRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SlurmRestRequest_mode:
+			var ev string
+			if err := d.ReadString(schemas.SlurmRestRequest_mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = SlurmRestMode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Additional configuration when you specify SPOT as the purchaseOption for the
 // CreateComputeNodeGroup API action.
 type SpotOptions struct {
@@ -953,6 +3124,32 @@ type SpotOptions struct {
 	AllocationStrategy SpotAllocationStrategy
 
 	noSmithyDocumentSerde
+}
+
+func (v *SpotOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SpotOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SpotOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllocationStrategy != "" {
+		s.WriteString(schemas.SpotOptions_allocationStrategy, string(v.AllocationStrategy))
+	}
+}
+func (v *SpotOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SpotOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SpotOptions_allocationStrategy:
+			var ev string
+			if err := d.ReadString(schemas.SpotOptions_allocationStrategy, &ev); err != nil {
+				return err
+			}
+			v.AllocationStrategy = SpotAllocationStrategy(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // The accounting configuration includes configurable settings for Slurm
@@ -979,6 +3176,38 @@ type UpdateAccountingRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateAccountingRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateAccountingRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateAccountingRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DefaultPurgeTimeInDays != nil {
+		s.WriteInt32(schemas.UpdateAccountingRequest_defaultPurgeTimeInDays, *v.DefaultPurgeTimeInDays)
+	}
+	if v.Mode != "" {
+		s.WriteString(schemas.UpdateAccountingRequest_mode, string(v.Mode))
+	}
+}
+func (v *UpdateAccountingRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateAccountingRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateAccountingRequest_defaultPurgeTimeInDays:
+			v.DefaultPurgeTimeInDays = new(int32)
+			return d.ReadInt32(schemas.UpdateAccountingRequest_defaultPurgeTimeInDays, v.DefaultPurgeTimeInDays)
+		case schemas.UpdateAccountingRequest_mode:
+			var ev string
+			if err := d.ReadString(schemas.UpdateAccountingRequest_mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = AccountingMode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Additional options related to the Slurm scheduler.
 type UpdateClusterSlurmConfigurationRequest struct {
 
@@ -988,6 +3217,12 @@ type UpdateClusterSlurmConfigurationRequest struct {
 
 	// Additional Cgroup-specific configuration that directly maps to Cgroup settings.
 	CgroupCustomSettings []CgroupCustomSetting
+
+	// The job submit plugins to run on the cluster controller. Use job submit plugins
+	// to execute custom scripts during job submission and job modification to validate
+	// or modify the job's configuration. Custom scripts can accept or reject jobs
+	// based on their configuration or modify the configuration before job execution.
+	JobSubmitPlugins []JobSubmitPlugin
 
 	// The time (in seconds) before an idle node is scaled down.
 	//
@@ -1007,13 +3242,224 @@ type UpdateClusterSlurmConfigurationRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateClusterSlurmConfigurationRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateClusterSlurmConfigurationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateClusterSlurmConfigurationRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Accounting != nil {
+		s.WriteStruct(schemas.UpdateClusterSlurmConfigurationRequest_accounting)
+		v.Accounting.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CgroupCustomSettings != nil {
+		serializeCgroupCustomSettings(s, schemas.UpdateClusterSlurmConfigurationRequest_cgroupCustomSettings, v.CgroupCustomSettings)
+	}
+	if v.JobSubmitPlugins != nil {
+		serializeJobSubmitPluginList(s, schemas.UpdateClusterSlurmConfigurationRequest_jobSubmitPlugins, v.JobSubmitPlugins)
+	}
+	if v.ScaleDownIdleTimeInSeconds != nil {
+		s.WriteInt32(schemas.UpdateClusterSlurmConfigurationRequest_scaleDownIdleTimeInSeconds, *v.ScaleDownIdleTimeInSeconds)
+	}
+	if v.SlurmCustomSettings != nil {
+		serializeSlurmCustomSettings(s, schemas.UpdateClusterSlurmConfigurationRequest_slurmCustomSettings, v.SlurmCustomSettings)
+	}
+	if v.SlurmRest != nil {
+		s.WriteStruct(schemas.UpdateClusterSlurmConfigurationRequest_slurmRest)
+		v.SlurmRest.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SlurmdbdCustomSettings != nil {
+		serializeSlurmdbdCustomSettings(s, schemas.UpdateClusterSlurmConfigurationRequest_slurmdbdCustomSettings, v.SlurmdbdCustomSettings)
+	}
+}
+func (v *UpdateClusterSlurmConfigurationRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateClusterSlurmConfigurationRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateClusterSlurmConfigurationRequest_accounting:
+			v.Accounting = &UpdateAccountingRequest{}
+			return v.Accounting.Deserialize(d)
+		case schemas.UpdateClusterSlurmConfigurationRequest_cgroupCustomSettings:
+			return deserializeCgroupCustomSettings(d, schemas.UpdateClusterSlurmConfigurationRequest_cgroupCustomSettings, &v.CgroupCustomSettings)
+		case schemas.UpdateClusterSlurmConfigurationRequest_jobSubmitPlugins:
+			return deserializeJobSubmitPluginList(d, schemas.UpdateClusterSlurmConfigurationRequest_jobSubmitPlugins, &v.JobSubmitPlugins)
+		case schemas.UpdateClusterSlurmConfigurationRequest_scaleDownIdleTimeInSeconds:
+			v.ScaleDownIdleTimeInSeconds = new(int32)
+			return d.ReadInt32(schemas.UpdateClusterSlurmConfigurationRequest_scaleDownIdleTimeInSeconds, v.ScaleDownIdleTimeInSeconds)
+		case schemas.UpdateClusterSlurmConfigurationRequest_slurmCustomSettings:
+			return deserializeSlurmCustomSettings(d, schemas.UpdateClusterSlurmConfigurationRequest_slurmCustomSettings, &v.SlurmCustomSettings)
+		case schemas.UpdateClusterSlurmConfigurationRequest_slurmRest:
+			v.SlurmRest = &UpdateSlurmRestRequest{}
+			return v.SlurmRest.Deserialize(d)
+		case schemas.UpdateClusterSlurmConfigurationRequest_slurmdbdCustomSettings:
+			return deserializeSlurmdbdCustomSettings(d, schemas.UpdateClusterSlurmConfigurationRequest_slurmdbdCustomSettings, &v.SlurmdbdCustomSettings)
+		}
+		return nil
+	})
+}
+
 // Additional options related to the Slurm scheduler.
 type UpdateComputeNodeGroupSlurmConfigurationRequest struct {
+
+	// The additional Slurm gres.conf records for the compute node group. Each item is
+	// a map of gres.conf attribute names to values that describes one gres.conf
+	// record, such as a GPU topology, MIG, MPS, or custom GRES entry. PCS adds the
+	// NodeName= prefix and merges these records with the GPU record it derives from
+	// the instance type.
+	GresCustomSettings []map[string]string
+
+	// The time (in seconds) before an idle node is scaled down. If not specified, the
+	// cluster-level setting applies. This overrides the cluster-level
+	// scaleDownIdleTimeInSeconds setting. A value of -1 removes the override and
+	// applies the cluster-level setting to this compute node group. Requires Slurm
+	// version 25.11 or later.
+	ScaleDownIdleTimeInSeconds *int32
 
 	// Additional Slurm-specific configuration that directly maps to Slurm settings.
 	SlurmCustomSettings []SlurmCustomSetting
 
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateComputeNodeGroupSlurmConfigurationRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateComputeNodeGroupSlurmConfigurationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateComputeNodeGroupSlurmConfigurationRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GresCustomSettings != nil {
+		serializeGresCustomSettings(s, schemas.UpdateComputeNodeGroupSlurmConfigurationRequest_gresCustomSettings, v.GresCustomSettings)
+	}
+	if v.ScaleDownIdleTimeInSeconds != nil {
+		s.WriteInt32(schemas.UpdateComputeNodeGroupSlurmConfigurationRequest_scaleDownIdleTimeInSeconds, *v.ScaleDownIdleTimeInSeconds)
+	}
+	if v.SlurmCustomSettings != nil {
+		serializeSlurmCustomSettings(s, schemas.UpdateComputeNodeGroupSlurmConfigurationRequest_slurmCustomSettings, v.SlurmCustomSettings)
+	}
+}
+func (v *UpdateComputeNodeGroupSlurmConfigurationRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateComputeNodeGroupSlurmConfigurationRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateComputeNodeGroupSlurmConfigurationRequest_gresCustomSettings:
+			return deserializeGresCustomSettings(d, schemas.UpdateComputeNodeGroupSlurmConfigurationRequest_gresCustomSettings, &v.GresCustomSettings)
+		case schemas.UpdateComputeNodeGroupSlurmConfigurationRequest_scaleDownIdleTimeInSeconds:
+			v.ScaleDownIdleTimeInSeconds = new(int32)
+			return d.ReadInt32(schemas.UpdateComputeNodeGroupSlurmConfigurationRequest_scaleDownIdleTimeInSeconds, v.ScaleDownIdleTimeInSeconds)
+		case schemas.UpdateComputeNodeGroupSlurmConfigurationRequest_slurmCustomSettings:
+			return deserializeSlurmCustomSettings(d, schemas.UpdateComputeNodeGroupSlurmConfigurationRequest_slurmCustomSettings, &v.SlurmCustomSettings)
+		}
+		return nil
+	})
+}
+
+// The instance health check settings to configure on a compute node group when
+// you update it. These settings replace all of the current instance health check
+// settings of the compute node group. Specify healthMonitoring , deepHealthChecks
+// , or both. You can't specify an empty object ( {} ).
+type UpdateInstanceHealthChecksRequest struct {
+
+	// The deep health check settings. Deep health checks test the graphics processing
+	// units (GPUs) of an instance each time it starts, including after a reboot,
+	// before it accepts jobs. If you specify this object, it can't be empty. If you
+	// omit this object, deep health checks are turned off.
+	DeepHealthChecks *DeepHealthChecks
+
+	// The health monitoring settings. Health monitoring continuously checks running
+	// instances for hardware and software faults. If you specify this object, it can't
+	// be empty. If you omit this object, health monitoring is turned off.
+	HealthMonitoring *HealthMonitoring
+
+	noSmithyDocumentSerde
+}
+
+func (v *UpdateInstanceHealthChecksRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateInstanceHealthChecksRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateInstanceHealthChecksRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeepHealthChecks != nil {
+		s.WriteStruct(schemas.UpdateInstanceHealthChecksRequest_deepHealthChecks)
+		v.DeepHealthChecks.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HealthMonitoring != nil {
+		s.WriteStruct(schemas.UpdateInstanceHealthChecksRequest_healthMonitoring)
+		v.HealthMonitoring.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateInstanceHealthChecksRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateInstanceHealthChecksRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateInstanceHealthChecksRequest_deepHealthChecks:
+			v.DeepHealthChecks = &DeepHealthChecks{}
+			return v.DeepHealthChecks.Deserialize(d)
+		case schemas.UpdateInstanceHealthChecksRequest_healthMonitoring:
+			v.HealthMonitoring = &HealthMonitoring{}
+			return v.HealthMonitoring.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The lifecycle actions to configure on a compute node group when you update it.
+// Lifecycle actions define scripts that PCS runs on compute nodes at specific
+// stages of their lifecycle.
+type UpdateNodeLifecycleActionsRequest struct {
+
+	// The lifecycle stages where you configure scripts to run.
+	//
+	// This member is required.
+	Stages *NodeLifecycleStages
+
+	// The caching policy for node lifecycle scripts. The default value is CACHE_ONCE .
+	// Valid values:
+	//
+	//   - CACHE_ONCE – Downloads each script once and reuses it on subsequent boots.
+	//
+	//   - REFRESH_ON_REBOOT – Downloads each script on every boot.
+	ScriptCachingPolicy ScriptCachingPolicy
+
+	noSmithyDocumentSerde
+}
+
+func (v *UpdateNodeLifecycleActionsRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateNodeLifecycleActionsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateNodeLifecycleActionsRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ScriptCachingPolicy != "" {
+		s.WriteString(schemas.UpdateNodeLifecycleActionsRequest_scriptCachingPolicy, string(v.ScriptCachingPolicy))
+	}
+	if v.Stages != nil {
+		s.WriteStruct(schemas.UpdateNodeLifecycleActionsRequest_stages)
+		v.Stages.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateNodeLifecycleActionsRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateNodeLifecycleActionsRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateNodeLifecycleActionsRequest_scriptCachingPolicy:
+			var ev string
+			if err := d.ReadString(schemas.UpdateNodeLifecycleActionsRequest_scriptCachingPolicy, &ev); err != nil {
+				return err
+			}
+			v.ScriptCachingPolicy = ScriptCachingPolicy(ev)
+			return nil
+		case schemas.UpdateNodeLifecycleActionsRequest_stages:
+			v.Stages = &NodeLifecycleStages{}
+			return v.Stages.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Additional options related to the Slurm scheduler.
@@ -1025,6 +3471,67 @@ type UpdateQueueSlurmConfigurationRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateQueueSlurmConfigurationRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateQueueSlurmConfigurationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateQueueSlurmConfigurationRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SlurmCustomSettings != nil {
+		serializeSlurmCustomSettings(s, schemas.UpdateQueueSlurmConfigurationRequest_slurmCustomSettings, v.SlurmCustomSettings)
+	}
+}
+func (v *UpdateQueueSlurmConfigurationRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateQueueSlurmConfigurationRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateQueueSlurmConfigurationRequest_slurmCustomSettings:
+			return deserializeSlurmCustomSettings(d, schemas.UpdateQueueSlurmConfigurationRequest_slurmCustomSettings, &v.SlurmCustomSettings)
+		}
+		return nil
+	})
+}
+
+// The scheduler configuration for updating a cluster. Use this to specify the
+// scheduler version to update to.
+type UpdateSchedulerRequest struct {
+
+	// The scheduler version to update the cluster to. You can only update to a newer
+	// version. For more information about supported versions and update paths, see [Updating the scheduler version on a cluster]in
+	// the PCS User Guide.
+	//
+	// Valid Values: 24.05 | 24.11 | 25.05 | 25.11 | 26.05
+	//
+	// [Updating the scheduler version on a cluster]: https://docs.aws.amazon.com/pcs/latest/userguide/working-with_clusters_version_update.html
+	//
+	// This member is required.
+	Version *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *UpdateSchedulerRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateSchedulerRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateSchedulerRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Version != nil {
+		s.WriteString(schemas.UpdateSchedulerRequest_version, *v.Version)
+	}
+}
+func (v *UpdateSchedulerRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateSchedulerRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateSchedulerRequest_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.UpdateSchedulerRequest_version, v.Version)
+		}
+		return nil
+	})
+}
+
 // The Slurm REST API configuration includes settings for enabling and configuring
 // the Slurm REST API.
 type UpdateSlurmRestRequest struct {
@@ -1034,6 +3541,32 @@ type UpdateSlurmRestRequest struct {
 	Mode SlurmRestMode
 
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateSlurmRestRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateSlurmRestRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateSlurmRestRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Mode != "" {
+		s.WriteString(schemas.UpdateSlurmRestRequest_mode, string(v.Mode))
+	}
+}
+func (v *UpdateSlurmRestRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateSlurmRestRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateSlurmRestRequest_mode:
+			var ev string
+			if err := d.ReadString(schemas.UpdateSlurmRestRequest_mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = SlurmRestMode(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Stores information about a field in a request that caused an exception.
@@ -1050,6 +3583,34 @@ type ValidationExceptionField struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ValidationExceptionField) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ValidationExceptionField)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ValidationExceptionField) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.ValidationExceptionField_message, *v.Message)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ValidationExceptionField_name, *v.Name)
+	}
+}
+func (v *ValidationExceptionField) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ValidationExceptionField, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ValidationExceptionField_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_message, v.Message)
+		case schemas.ValidationExceptionField_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_name, v.Name)
+		}
+		return nil
+	})
 }
 
 type noSmithyDocumentSerde = smithydocument.NoSerde

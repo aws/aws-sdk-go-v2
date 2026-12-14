@@ -4,10 +4,9 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Associates an Identity and Access Management (IAM) role with an Certificate
@@ -66,6 +65,24 @@ type AssociateEnclaveCertificateIamRoleInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateEnclaveCertificateIamRoleInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociateEnclaveCertificateIamRoleRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateEnclaveCertificateIamRoleInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CertificateArn != nil {
+		s.WriteString(schemas.AssociateEnclaveCertificateIamRoleRequest_CertificateArn, *v.CertificateArn)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.AssociateEnclaveCertificateIamRoleRequest_DryRun, *v.DryRun)
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.AssociateEnclaveCertificateIamRoleRequest_RoleArn, *v.RoleArn)
+	}
+}
+
 type AssociateEnclaveCertificateIamRoleOutput struct {
 
 	// The name of the Amazon S3 bucket to which the certificate was uploaded.
@@ -85,77 +102,60 @@ type AssociateEnclaveCertificateIamRoleOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateEnclaveCertificateIamRoleOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociateEnclaveCertificateIamRoleResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateEnclaveCertificateIamRoleOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CertificateS3BucketName != nil {
+		s.WriteString(schemas.AssociateEnclaveCertificateIamRoleResult_CertificateS3BucketName, *v.CertificateS3BucketName)
+	}
+	if v.CertificateS3ObjectKey != nil {
+		s.WriteString(schemas.AssociateEnclaveCertificateIamRoleResult_CertificateS3ObjectKey, *v.CertificateS3ObjectKey)
+	}
+	if v.EncryptionKmsKeyId != nil {
+		s.WriteString(schemas.AssociateEnclaveCertificateIamRoleResult_EncryptionKmsKeyId, *v.EncryptionKmsKeyId)
+	}
+}
+func (v *AssociateEnclaveCertificateIamRoleOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AssociateEnclaveCertificateIamRoleResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AssociateEnclaveCertificateIamRoleResult_CertificateS3BucketName:
+			v.CertificateS3BucketName = new(string)
+			return d.ReadString(schemas.AssociateEnclaveCertificateIamRoleResult_CertificateS3BucketName, v.CertificateS3BucketName)
+		case schemas.AssociateEnclaveCertificateIamRoleResult_CertificateS3ObjectKey:
+			v.CertificateS3ObjectKey = new(string)
+			return d.ReadString(schemas.AssociateEnclaveCertificateIamRoleResult_CertificateS3ObjectKey, v.CertificateS3ObjectKey)
+		case schemas.AssociateEnclaveCertificateIamRoleResult_EncryptionKmsKeyId:
+			v.EncryptionKmsKeyId = new(string)
+			return d.ReadString(schemas.AssociateEnclaveCertificateIamRoleResult_EncryptionKmsKeyId, v.EncryptionKmsKeyId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationAssociateEnclaveCertificateIamRoleMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateEnclaveCertificateIamRole, schemas.AssociateEnclaveCertificateIamRoleRequest, schemas.AssociateEnclaveCertificateIamRoleResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpAssociateEnclaveCertificateIamRole{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateEnclaveCertificateIamRole, schemas.AssociateEnclaveCertificateIamRoleRequest, schemas.AssociateEnclaveCertificateIamRoleResult), output: &AssociateEnclaveCertificateIamRoleOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpAssociateEnclaveCertificateIamRole{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "AssociateEnclaveCertificateIamRole"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpAssociateEnclaveCertificateIamRoleValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opAssociateEnclaveCertificateIamRole(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -170,22 +170,8 @@ func (c *Client) addOperationAssociateEnclaveCertificateIamRoleMiddlewares(stack
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opAssociateEnclaveCertificateIamRole(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "AssociateEnclaveCertificateIamRole",
-	}
 }

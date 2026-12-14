@@ -5,8 +5,9 @@ package iotsitewise
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/iotsitewise/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/iotsitewise/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
@@ -38,7 +39,25 @@ type DescribeBulkImportJobInput struct {
 	// This member is required.
 	JobId *string
 
+	// The name of the workspace.
+	WorkspaceName *string
+
 	noSmithyDocumentSerde
+}
+
+func (v *DescribeBulkImportJobInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeBulkImportJobRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeBulkImportJobInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.JobId != nil {
+		s.WriteString(schemas.DescribeBulkImportJobRequest_jobId, *v.JobId)
+	}
+	if v.WorkspaceName != nil {
+		s.WriteString(schemas.DescribeBulkImportJobRequest_workspaceName, *v.WorkspaceName)
+	}
 }
 
 type DescribeBulkImportJobOutput struct {
@@ -49,16 +68,16 @@ type DescribeBulkImportJobOutput struct {
 	// This member is required.
 	ErrorReportLocation *types.ErrorReportLocation
 
-	// The files in the specified Amazon S3 bucket that contain your data.
+	// The files in the specified Amazon S3 bucket that contain your data. You can
+	// specify up to 100 files for each bulk import job. Each file supports the
+	// following size limits:
+	//
+	//   - Parquet files – Up to 256 MiB.
+	//
+	//   - Other file formats – Up to 5 GiB.
 	//
 	// This member is required.
 	Files []types.File
-
-	// Contains the configuration information of a job, such as the file format used
-	// to save data in Amazon S3.
-	//
-	// This member is required.
-	JobConfiguration *types.JobConfiguration
 
 	// The date the job was created, in Unix epoch TIME.
 	//
@@ -115,9 +134,19 @@ type DescribeBulkImportJobOutput struct {
 	// data is ingested into IoT SiteWise as is.
 	AdaptiveIngestion *bool
 
+	// The ID of the dataset.
+	DatasetId *string
+
 	// If set to true, your data files is deleted from S3, after ingestion into IoT
 	// SiteWise storage.
 	DeleteFilesAfterImport *bool
+
+	// Contains the configuration information of a job, such as the file format used
+	// to save data in Amazon S3.
+	JobConfiguration *types.JobConfiguration
+
+	// The name of the workspace.
+	WorkspaceName *string
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -125,65 +154,121 @@ type DescribeBulkImportJobOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeBulkImportJobOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeBulkImportJobResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeBulkImportJobOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdaptiveIngestion != nil {
+		s.WriteBool(schemas.DescribeBulkImportJobResponse_adaptiveIngestion, *v.AdaptiveIngestion)
+	}
+	if v.DatasetId != nil {
+		s.WriteString(schemas.DescribeBulkImportJobResponse_datasetId, *v.DatasetId)
+	}
+	if v.DeleteFilesAfterImport != nil {
+		s.WriteBool(schemas.DescribeBulkImportJobResponse_deleteFilesAfterImport, *v.DeleteFilesAfterImport)
+	}
+	if v.ErrorReportLocation != nil {
+		s.WriteStruct(schemas.DescribeBulkImportJobResponse_errorReportLocation)
+		v.ErrorReportLocation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Files != nil {
+		serializeFiles(s, schemas.DescribeBulkImportJobResponse_files, v.Files)
+	}
+	if v.JobConfiguration != nil {
+		s.WriteStruct(schemas.DescribeBulkImportJobResponse_jobConfiguration)
+		v.JobConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.JobCreationDate != nil {
+		s.WriteTime(schemas.DescribeBulkImportJobResponse_jobCreationDate, *v.JobCreationDate)
+	}
+	if v.JobId != nil {
+		s.WriteString(schemas.DescribeBulkImportJobResponse_jobId, *v.JobId)
+	}
+	if v.JobLastUpdateDate != nil {
+		s.WriteTime(schemas.DescribeBulkImportJobResponse_jobLastUpdateDate, *v.JobLastUpdateDate)
+	}
+	if v.JobName != nil {
+		s.WriteString(schemas.DescribeBulkImportJobResponse_jobName, *v.JobName)
+	}
+	if v.JobRoleArn != nil {
+		s.WriteString(schemas.DescribeBulkImportJobResponse_jobRoleArn, *v.JobRoleArn)
+	}
+	if v.JobStatus != "" {
+		s.WriteString(schemas.DescribeBulkImportJobResponse_jobStatus, string(v.JobStatus))
+	}
+	if v.WorkspaceName != nil {
+		s.WriteString(schemas.DescribeBulkImportJobResponse_workspaceName, *v.WorkspaceName)
+	}
+}
+func (v *DescribeBulkImportJobOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeBulkImportJobResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeBulkImportJobResponse_adaptiveIngestion:
+			v.AdaptiveIngestion = new(bool)
+			return d.ReadBool(schemas.DescribeBulkImportJobResponse_adaptiveIngestion, v.AdaptiveIngestion)
+		case schemas.DescribeBulkImportJobResponse_datasetId:
+			v.DatasetId = new(string)
+			return d.ReadString(schemas.DescribeBulkImportJobResponse_datasetId, v.DatasetId)
+		case schemas.DescribeBulkImportJobResponse_deleteFilesAfterImport:
+			v.DeleteFilesAfterImport = new(bool)
+			return d.ReadBool(schemas.DescribeBulkImportJobResponse_deleteFilesAfterImport, v.DeleteFilesAfterImport)
+		case schemas.DescribeBulkImportJobResponse_errorReportLocation:
+			v.ErrorReportLocation = &types.ErrorReportLocation{}
+			return v.ErrorReportLocation.Deserialize(d)
+		case schemas.DescribeBulkImportJobResponse_files:
+			return deserializeFiles(d, schemas.DescribeBulkImportJobResponse_files, &v.Files)
+		case schemas.DescribeBulkImportJobResponse_jobConfiguration:
+			v.JobConfiguration = &types.JobConfiguration{}
+			return v.JobConfiguration.Deserialize(d)
+		case schemas.DescribeBulkImportJobResponse_jobCreationDate:
+			v.JobCreationDate = new(time.Time)
+			return d.ReadTime(schemas.DescribeBulkImportJobResponse_jobCreationDate, v.JobCreationDate)
+		case schemas.DescribeBulkImportJobResponse_jobId:
+			v.JobId = new(string)
+			return d.ReadString(schemas.DescribeBulkImportJobResponse_jobId, v.JobId)
+		case schemas.DescribeBulkImportJobResponse_jobLastUpdateDate:
+			v.JobLastUpdateDate = new(time.Time)
+			return d.ReadTime(schemas.DescribeBulkImportJobResponse_jobLastUpdateDate, v.JobLastUpdateDate)
+		case schemas.DescribeBulkImportJobResponse_jobName:
+			v.JobName = new(string)
+			return d.ReadString(schemas.DescribeBulkImportJobResponse_jobName, v.JobName)
+		case schemas.DescribeBulkImportJobResponse_jobRoleArn:
+			v.JobRoleArn = new(string)
+			return d.ReadString(schemas.DescribeBulkImportJobResponse_jobRoleArn, v.JobRoleArn)
+		case schemas.DescribeBulkImportJobResponse_jobStatus:
+			var ev string
+			if err := d.ReadString(schemas.DescribeBulkImportJobResponse_jobStatus, &ev); err != nil {
+				return err
+			}
+			v.JobStatus = types.JobStatus(ev)
+			return nil
+		case schemas.DescribeBulkImportJobResponse_workspaceName:
+			v.WorkspaceName = new(string)
+			return d.ReadString(schemas.DescribeBulkImportJobResponse_workspaceName, v.WorkspaceName)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeBulkImportJobMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeBulkImportJob, schemas.DescribeBulkImportJobRequest, schemas.DescribeBulkImportJobResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpDescribeBulkImportJob{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeBulkImportJob, schemas.DescribeBulkImportJobRequest, schemas.DescribeBulkImportJobResponse), output: &DescribeBulkImportJobOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpDescribeBulkImportJob{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeBulkImportJob"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -193,12 +278,6 @@ func (c *Client) addOperationDescribeBulkImportJobMiddlewares(stack *middleware.
 		return err
 	}
 	if err = addOpDescribeBulkImportJobValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeBulkImportJob(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -211,12 +290,6 @@ func (c *Client) addOperationDescribeBulkImportJobMiddlewares(stack *middleware.
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -250,12 +323,4 @@ func (m *endpointPrefix_opDescribeBulkImportJobMiddleware) HandleFinalize(ctx co
 }
 func addEndpointPrefix_opDescribeBulkImportJobMiddleware(stack *middleware.Stack) error {
 	return stack.Finalize.Insert(&endpointPrefix_opDescribeBulkImportJobMiddleware{}, "ResolveEndpointV2", middleware.After)
-}
-
-func newServiceMetadataMiddleware_opDescribeBulkImportJob(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeBulkImportJob",
-	}
 }

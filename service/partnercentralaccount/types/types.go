@@ -3,6 +3,10 @@
 package types
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/partnercentralaccount/document"
+	internaldocument "github.com/aws/aws-sdk-go-v2/service/partnercentralaccount/internal/document"
+	"github.com/aws/aws-sdk-go-v2/service/partnercentralaccount/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
 	"time"
 )
@@ -16,6 +20,28 @@ type AccountSummary struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *AccountSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccountSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccountSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.AccountSummary_Name, *v.Name)
+	}
+}
+func (v *AccountSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccountSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccountSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AccountSummary_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 // Contains contact information for the primary alliance lead responsible for
@@ -45,6 +71,1221 @@ type AllianceLeadContact struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AllianceLeadContact) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AllianceLeadContact)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AllianceLeadContact) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BusinessTitle != nil {
+		s.WriteString(schemas.AllianceLeadContact_BusinessTitle, *v.BusinessTitle)
+	}
+	if v.Email != nil {
+		s.WriteString(schemas.AllianceLeadContact_Email, *v.Email)
+	}
+	if v.FirstName != nil {
+		s.WriteString(schemas.AllianceLeadContact_FirstName, *v.FirstName)
+	}
+	if v.LastName != nil {
+		s.WriteString(schemas.AllianceLeadContact_LastName, *v.LastName)
+	}
+}
+func (v *AllianceLeadContact) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AllianceLeadContact, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AllianceLeadContact_BusinessTitle:
+			v.BusinessTitle = new(string)
+			return d.ReadString(schemas.AllianceLeadContact_BusinessTitle, v.BusinessTitle)
+		case schemas.AllianceLeadContact_Email:
+			v.Email = new(string)
+			return d.ReadString(schemas.AllianceLeadContact_Email, v.Email)
+		case schemas.AllianceLeadContact_FirstName:
+			v.FirstName = new(string)
+			return d.ReadString(schemas.AllianceLeadContact_FirstName, v.FirstName)
+		case schemas.AllianceLeadContact_LastName:
+			v.LastName = new(string)
+			return d.ReadString(schemas.AllianceLeadContact_LastName, v.LastName)
+		}
+		return nil
+	})
+}
+
+// Contains information about an association between a business plan item and an
+// opportunity or a campaign.
+type AssociationSummary struct {
+
+	// The date and time of the first association between the item and the resource,
+	// in ISO 8601 format (UTC). Associating them again doesn't change this value.
+	//
+	// This member is required.
+	AssociatedAt *time.Time
+
+	// The Amazon Resource Name (ARN) of the associated opportunity or campaign.
+	//
+	// This member is required.
+	AssociationResourceArn *string
+
+	// The catalog of the business plan: AWS for production or Sandbox for testing.
+	//
+	// This member is required.
+	Catalog *string
+
+	// The ID of the business plan that contains the item.
+	//
+	// This member is required.
+	PlanId *string
+
+	// The ID of the business plan item that the association links.
+	//
+	// This member is required.
+	PlanItemId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AssociationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociatedAt != nil {
+		s.WriteTime(schemas.AssociationSummary_AssociatedAt, *v.AssociatedAt)
+	}
+	if v.AssociationResourceArn != nil {
+		s.WriteString(schemas.AssociationSummary_AssociationResourceArn, *v.AssociationResourceArn)
+	}
+	if v.Catalog != nil {
+		s.WriteString(schemas.AssociationSummary_Catalog, *v.Catalog)
+	}
+	if v.PlanId != nil {
+		s.WriteString(schemas.AssociationSummary_PlanId, *v.PlanId)
+	}
+	if v.PlanItemId != nil {
+		s.WriteString(schemas.AssociationSummary_PlanItemId, *v.PlanItemId)
+	}
+}
+func (v *AssociationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AssociationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AssociationSummary_AssociatedAt:
+			v.AssociatedAt = new(time.Time)
+			return d.ReadTime(schemas.AssociationSummary_AssociatedAt, v.AssociatedAt)
+		case schemas.AssociationSummary_AssociationResourceArn:
+			v.AssociationResourceArn = new(string)
+			return d.ReadString(schemas.AssociationSummary_AssociationResourceArn, v.AssociationResourceArn)
+		case schemas.AssociationSummary_Catalog:
+			v.Catalog = new(string)
+			return d.ReadString(schemas.AssociationSummary_Catalog, v.Catalog)
+		case schemas.AssociationSummary_PlanId:
+			v.PlanId = new(string)
+			return d.ReadString(schemas.AssociationSummary_PlanId, v.PlanId)
+		case schemas.AssociationSummary_PlanItemId:
+			v.PlanItemId = new(string)
+			return d.ReadString(schemas.AssociationSummary_PlanItemId, v.PlanItemId)
+		}
+		return nil
+	})
+}
+
+// Contains information about an attachment in a business plan.
+type AttachmentDetail struct {
+
+	// The date and time when the attachment was added or last replaced, in ISO 8601
+	// format (UTC).
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The file name of the attachment, which identifies it in the plan.
+	//
+	// This member is required.
+	FileName *string
+
+	// Indicates who added the attachment: you ( PARTNER ) or AWS ( AWS ).
+	//
+	// This member is required.
+	Source AttachmentSource
+
+	// The media type of the file, detected when the file was scanned.
+	ContentType *string
+
+	// The ID of the business plan item that the attachment relates to. The response
+	// doesn't include this field if the attachment relates to the whole plan.
+	PlanItemId *string
+
+	// The size of the file, in bytes.
+	SizeBytes *int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *AttachmentDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AttachmentDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AttachmentDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContentType != nil {
+		s.WriteString(schemas.AttachmentDetail_ContentType, *v.ContentType)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.AttachmentDetail_CreatedAt, *v.CreatedAt)
+	}
+	if v.FileName != nil {
+		s.WriteString(schemas.AttachmentDetail_FileName, *v.FileName)
+	}
+	if v.PlanItemId != nil {
+		s.WriteString(schemas.AttachmentDetail_PlanItemId, *v.PlanItemId)
+	}
+	if v.SizeBytes != nil {
+		s.WriteInt64(schemas.AttachmentDetail_SizeBytes, *v.SizeBytes)
+	}
+	if v.Source != "" {
+		s.WriteString(schemas.AttachmentDetail_Source, string(v.Source))
+	}
+}
+func (v *AttachmentDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AttachmentDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AttachmentDetail_ContentType:
+			v.ContentType = new(string)
+			return d.ReadString(schemas.AttachmentDetail_ContentType, v.ContentType)
+		case schemas.AttachmentDetail_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.AttachmentDetail_CreatedAt, v.CreatedAt)
+		case schemas.AttachmentDetail_FileName:
+			v.FileName = new(string)
+			return d.ReadString(schemas.AttachmentDetail_FileName, v.FileName)
+		case schemas.AttachmentDetail_PlanItemId:
+			v.PlanItemId = new(string)
+			return d.ReadString(schemas.AttachmentDetail_PlanItemId, v.PlanItemId)
+		case schemas.AttachmentDetail_SizeBytes:
+			v.SizeBytes = new(int64)
+			return d.ReadInt64(schemas.AttachmentDetail_SizeBytes, v.SizeBytes)
+		case schemas.AttachmentDetail_Source:
+			var ev string
+			if err := d.ReadString(schemas.AttachmentDetail_Source, &ev); err != nil {
+				return err
+			}
+			v.Source = AttachmentSource(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Contains summary information about an attachment in a business plan. When you
+// list attachments, each summary includes the ID, ARN, and catalog of the business
+// plan. When you delete an attachment, the summary omits them.
+type AttachmentSummary struct {
+
+	// The date and time when the attachment was added or last replaced, in ISO 8601
+	// format (UTC).
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The file name of the attachment, which identifies it in the plan.
+	//
+	// This member is required.
+	FileName *string
+
+	// Indicates who added the attachment: you ( PARTNER ) or AWS ( AWS ).
+	//
+	// This member is required.
+	Source AttachmentSource
+
+	// The catalog of the business plan: AWS for production or Sandbox for testing.
+	Catalog *string
+
+	// The media type of the file, detected when the file was scanned.
+	ContentType *string
+
+	// The Amazon Resource Name (ARN) of the business plan that contains the
+	// attachment.
+	PlanArn *string
+
+	// The ID of the business plan that contains the attachment.
+	PlanId *string
+
+	// The ID of the business plan item that the attachment relates to. The response
+	// doesn't include this field if the attachment relates to the whole plan.
+	PlanItemId *string
+
+	// The size of the file, in bytes.
+	SizeBytes *int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *AttachmentSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AttachmentSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AttachmentSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Catalog != nil {
+		s.WriteString(schemas.AttachmentSummary_Catalog, *v.Catalog)
+	}
+	if v.ContentType != nil {
+		s.WriteString(schemas.AttachmentSummary_ContentType, *v.ContentType)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.AttachmentSummary_CreatedAt, *v.CreatedAt)
+	}
+	if v.FileName != nil {
+		s.WriteString(schemas.AttachmentSummary_FileName, *v.FileName)
+	}
+	if v.PlanArn != nil {
+		s.WriteString(schemas.AttachmentSummary_PlanArn, *v.PlanArn)
+	}
+	if v.PlanId != nil {
+		s.WriteString(schemas.AttachmentSummary_PlanId, *v.PlanId)
+	}
+	if v.PlanItemId != nil {
+		s.WriteString(schemas.AttachmentSummary_PlanItemId, *v.PlanItemId)
+	}
+	if v.SizeBytes != nil {
+		s.WriteInt64(schemas.AttachmentSummary_SizeBytes, *v.SizeBytes)
+	}
+	if v.Source != "" {
+		s.WriteString(schemas.AttachmentSummary_Source, string(v.Source))
+	}
+}
+func (v *AttachmentSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AttachmentSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AttachmentSummary_Catalog:
+			v.Catalog = new(string)
+			return d.ReadString(schemas.AttachmentSummary_Catalog, v.Catalog)
+		case schemas.AttachmentSummary_ContentType:
+			v.ContentType = new(string)
+			return d.ReadString(schemas.AttachmentSummary_ContentType, v.ContentType)
+		case schemas.AttachmentSummary_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.AttachmentSummary_CreatedAt, v.CreatedAt)
+		case schemas.AttachmentSummary_FileName:
+			v.FileName = new(string)
+			return d.ReadString(schemas.AttachmentSummary_FileName, v.FileName)
+		case schemas.AttachmentSummary_PlanArn:
+			v.PlanArn = new(string)
+			return d.ReadString(schemas.AttachmentSummary_PlanArn, v.PlanArn)
+		case schemas.AttachmentSummary_PlanId:
+			v.PlanId = new(string)
+			return d.ReadString(schemas.AttachmentSummary_PlanId, v.PlanId)
+		case schemas.AttachmentSummary_PlanItemId:
+			v.PlanItemId = new(string)
+			return d.ReadString(schemas.AttachmentSummary_PlanItemId, v.PlanItemId)
+		case schemas.AttachmentSummary_SizeBytes:
+			v.SizeBytes = new(int64)
+			return d.ReadInt64(schemas.AttachmentSummary_SizeBytes, v.SizeBytes)
+		case schemas.AttachmentSummary_Source:
+			var ev string
+			if err := d.ReadString(schemas.AttachmentSummary_Source, &ev); err != nil {
+				return err
+			}
+			v.Source = AttachmentSource(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Contains information about an attachment import task.
+type BusinessPlanAttachmentImportTask struct {
+
+	// The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.
+	//
+	// This member is required.
+	Arn *string
+
+	// The catalog of the business plan: AWS for production or Sandbox for testing.
+	//
+	// This member is required.
+	Catalog *string
+
+	// The file name of the attachment, taken from the last segment of the FileUrl
+	// path.
+	//
+	// This member is required.
+	FileName *string
+
+	// The ID of the business plan to attach the file to. The task's own ID is TaskId .
+	//
+	// This member is required.
+	Id *string
+
+	// The date and time when the task started, in ISO 8601 format (UTC).
+	//
+	// This member is required.
+	StartedAt *time.Time
+
+	// The status of the attachment import task. An import task has one of the
+	// following statuses:
+	//
+	//   - IN_PROGRESS - The file isn't attached yet.
+	//
+	//   - SUCCEEDED - The file passed the malware and file type checks and is attached.
+	//
+	//   - FAILED - AWS Partner Central rejected the file, couldn't read it, or
+	//   couldn't finish checking it in time. ErrorDetailList gives each reason. To try
+	//   again, start a new attachment import task.
+	//
+	//   - CANCELED - Attachment import tasks don't use this status.
+	//
+	// This member is required.
+	Status BusinessPlanAttachmentImportTaskStatus
+
+	// The ID of the attachment import task.
+	//
+	// This member is required.
+	TaskId *string
+
+	// The date and time when the task finished, in ISO 8601 format (UTC). The
+	// response doesn't include this field while the task is IN_PROGRESS .
+	EndedAt *time.Time
+
+	// The reasons that the task failed. The response includes this field only when
+	// Status is FAILED .
+	ErrorDetailList []BusinessPlanErrorDetail
+
+	// The ID of the business plan item that the attachment relates to. The response
+	// includes this field only if you provided one when you started the task.
+	PlanItemId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *BusinessPlanAttachmentImportTask) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BusinessPlanAttachmentImportTask)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BusinessPlanAttachmentImportTask) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.BusinessPlanAttachmentImportTask_Arn, *v.Arn)
+	}
+	if v.Catalog != nil {
+		s.WriteString(schemas.BusinessPlanAttachmentImportTask_Catalog, *v.Catalog)
+	}
+	if v.EndedAt != nil {
+		s.WriteTime(schemas.BusinessPlanAttachmentImportTask_EndedAt, *v.EndedAt)
+	}
+	if v.ErrorDetailList != nil {
+		serializeBusinessPlanErrorDetailList(s, schemas.BusinessPlanAttachmentImportTask_ErrorDetailList, v.ErrorDetailList)
+	}
+	if v.FileName != nil {
+		s.WriteString(schemas.BusinessPlanAttachmentImportTask_FileName, *v.FileName)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.BusinessPlanAttachmentImportTask_Id, *v.Id)
+	}
+	if v.PlanItemId != nil {
+		s.WriteString(schemas.BusinessPlanAttachmentImportTask_PlanItemId, *v.PlanItemId)
+	}
+	if v.StartedAt != nil {
+		s.WriteTime(schemas.BusinessPlanAttachmentImportTask_StartedAt, *v.StartedAt)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.BusinessPlanAttachmentImportTask_Status, string(v.Status))
+	}
+	if v.TaskId != nil {
+		s.WriteString(schemas.BusinessPlanAttachmentImportTask_TaskId, *v.TaskId)
+	}
+}
+func (v *BusinessPlanAttachmentImportTask) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BusinessPlanAttachmentImportTask, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BusinessPlanAttachmentImportTask_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.BusinessPlanAttachmentImportTask_Arn, v.Arn)
+		case schemas.BusinessPlanAttachmentImportTask_Catalog:
+			v.Catalog = new(string)
+			return d.ReadString(schemas.BusinessPlanAttachmentImportTask_Catalog, v.Catalog)
+		case schemas.BusinessPlanAttachmentImportTask_EndedAt:
+			v.EndedAt = new(time.Time)
+			return d.ReadTime(schemas.BusinessPlanAttachmentImportTask_EndedAt, v.EndedAt)
+		case schemas.BusinessPlanAttachmentImportTask_ErrorDetailList:
+			return deserializeBusinessPlanErrorDetailList(d, schemas.BusinessPlanAttachmentImportTask_ErrorDetailList, &v.ErrorDetailList)
+		case schemas.BusinessPlanAttachmentImportTask_FileName:
+			v.FileName = new(string)
+			return d.ReadString(schemas.BusinessPlanAttachmentImportTask_FileName, v.FileName)
+		case schemas.BusinessPlanAttachmentImportTask_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.BusinessPlanAttachmentImportTask_Id, v.Id)
+		case schemas.BusinessPlanAttachmentImportTask_PlanItemId:
+			v.PlanItemId = new(string)
+			return d.ReadString(schemas.BusinessPlanAttachmentImportTask_PlanItemId, v.PlanItemId)
+		case schemas.BusinessPlanAttachmentImportTask_StartedAt:
+			v.StartedAt = new(time.Time)
+			return d.ReadTime(schemas.BusinessPlanAttachmentImportTask_StartedAt, v.StartedAt)
+		case schemas.BusinessPlanAttachmentImportTask_Status:
+			var ev string
+			if err := d.ReadString(schemas.BusinessPlanAttachmentImportTask_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = BusinessPlanAttachmentImportTaskStatus(ev)
+			return nil
+		case schemas.BusinessPlanAttachmentImportTask_TaskId:
+			v.TaskId = new(string)
+			return d.ReadString(schemas.BusinessPlanAttachmentImportTask_TaskId, v.TaskId)
+		}
+		return nil
+	})
+}
+
+// Contains information about why a task failed.
+type BusinessPlanErrorDetail struct {
+
+	// A description of the failure.
+	//
+	// This member is required.
+	Message *string
+
+	// The reason code for the failure.
+	//
+	// This member is required.
+	Reason BusinessValidationCode
+
+	// The name of the request field that caused the failure, such as FileUrl . The
+	// response doesn't include this field if the failure isn't about one field.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *BusinessPlanErrorDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BusinessPlanErrorDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BusinessPlanErrorDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.BusinessPlanErrorDetail_Message, *v.Message)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.BusinessPlanErrorDetail_Name, *v.Name)
+	}
+	if v.Reason != "" {
+		s.WriteString(schemas.BusinessPlanErrorDetail_Reason, string(v.Reason))
+	}
+}
+func (v *BusinessPlanErrorDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BusinessPlanErrorDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BusinessPlanErrorDetail_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.BusinessPlanErrorDetail_Message, v.Message)
+		case schemas.BusinessPlanErrorDetail_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.BusinessPlanErrorDetail_Name, v.Name)
+		case schemas.BusinessPlanErrorDetail_Reason:
+			var ev string
+			if err := d.ReadString(schemas.BusinessPlanErrorDetail_Reason, &ev); err != nil {
+				return err
+			}
+			v.Reason = BusinessValidationCode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Contains information about a change to one attribute, recorded in the change
+// history of a business plan.
+type BusinessPlanHistoryAttributeChange struct {
+
+	// The name of the attribute that changed. Fields in an item's Detail start with
+	// Detail. , for example Detail.Priority .
+	//
+	// This member is required.
+	AttributeName *string
+
+	// The value after the change. The response doesn't include this field if the
+	// change removed the value.
+	NewValue document.Interface
+
+	// The value before the change. The response doesn't include this field if the
+	// entry records a creation, or if the attribute had no value.
+	OldValue document.Interface
+
+	noSmithyDocumentSerde
+}
+
+func (v *BusinessPlanHistoryAttributeChange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BusinessPlanHistoryAttributeChange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BusinessPlanHistoryAttributeChange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributeName != nil {
+		s.WriteString(schemas.BusinessPlanHistoryAttributeChange_AttributeName, *v.AttributeName)
+	}
+	if v.NewValue != nil {
+		s.WriteDocument(schemas.BusinessPlanHistoryAttributeChange_NewValue, &smithydocument.Opaque{Value: v.NewValue})
+	}
+	if v.OldValue != nil {
+		s.WriteDocument(schemas.BusinessPlanHistoryAttributeChange_OldValue, &smithydocument.Opaque{Value: v.OldValue})
+	}
+}
+func (v *BusinessPlanHistoryAttributeChange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BusinessPlanHistoryAttributeChange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BusinessPlanHistoryAttributeChange_AttributeName:
+			v.AttributeName = new(string)
+			return d.ReadString(schemas.BusinessPlanHistoryAttributeChange_AttributeName, v.AttributeName)
+		case schemas.BusinessPlanHistoryAttributeChange_NewValue:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.BusinessPlanHistoryAttributeChange_NewValue, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.NewValue = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		case schemas.BusinessPlanHistoryAttributeChange_OldValue:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.BusinessPlanHistoryAttributeChange_OldValue, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.OldValue = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		}
+		return nil
+	})
+}
+
+// Contains information about one change to a business plan or to one of its
+// items. The entry lists the attributes that the change modified.
+type BusinessPlanHistoryEntry struct {
+
+	// The kind of change: CREATE , UPDATE , or DELETE .
+	//
+	// This member is required.
+	Action BusinessPlanHistoryAction
+
+	// The catalog of the business plan: AWS for production or Sandbox for testing.
+	//
+	// This member is required.
+	Catalog *string
+
+	// The date and time when the change was made, in ISO 8601 format (UTC).
+	//
+	// This member is required.
+	ChangedAt *time.Time
+
+	// Indicates who made the change: you ( PARTNER ) or AWS ( AWS ).
+	//
+	// This member is required.
+	ChangedBy BusinessPlanHistoryChangeActor
+
+	// The attributes that the change modified. An UPDATE entry lists only the
+	// attributes whose values changed.
+	//
+	// This member is required.
+	Changes []BusinessPlanHistoryAttributeChange
+
+	// The ID of the history entry.
+	//
+	// This member is required.
+	Id *string
+
+	// The Amazon Resource Name (ARN) of the business plan.
+	//
+	// This member is required.
+	PlanArn *string
+
+	// The ID of the business plan.
+	//
+	// This member is required.
+	PlanId *string
+
+	// Indicates whether the entry records a change to the plan ( PLAN ) or to one of
+	// its items ( ITEM ).
+	//
+	// This member is required.
+	Scope BusinessPlanHistoryScope
+
+	// The ID of the item that changed. The response includes this field only when
+	// Scope is ITEM .
+	PlanItemId *string
+
+	// The type of the item that changed. The response includes this field only when
+	// Scope is ITEM .
+	Type BusinessPlanItemType
+
+	noSmithyDocumentSerde
+}
+
+func (v *BusinessPlanHistoryEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BusinessPlanHistoryEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BusinessPlanHistoryEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.BusinessPlanHistoryEntry_Action, string(v.Action))
+	}
+	if v.Catalog != nil {
+		s.WriteString(schemas.BusinessPlanHistoryEntry_Catalog, *v.Catalog)
+	}
+	if v.ChangedAt != nil {
+		s.WriteTime(schemas.BusinessPlanHistoryEntry_ChangedAt, *v.ChangedAt)
+	}
+	if v.ChangedBy != "" {
+		s.WriteString(schemas.BusinessPlanHistoryEntry_ChangedBy, string(v.ChangedBy))
+	}
+	if v.Changes != nil {
+		serializeBusinessPlanHistoryAttributeChangeList(s, schemas.BusinessPlanHistoryEntry_Changes, v.Changes)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.BusinessPlanHistoryEntry_Id, *v.Id)
+	}
+	if v.PlanArn != nil {
+		s.WriteString(schemas.BusinessPlanHistoryEntry_PlanArn, *v.PlanArn)
+	}
+	if v.PlanId != nil {
+		s.WriteString(schemas.BusinessPlanHistoryEntry_PlanId, *v.PlanId)
+	}
+	if v.PlanItemId != nil {
+		s.WriteString(schemas.BusinessPlanHistoryEntry_PlanItemId, *v.PlanItemId)
+	}
+	if v.Scope != "" {
+		s.WriteString(schemas.BusinessPlanHistoryEntry_Scope, string(v.Scope))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.BusinessPlanHistoryEntry_Type, string(v.Type))
+	}
+}
+func (v *BusinessPlanHistoryEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BusinessPlanHistoryEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BusinessPlanHistoryEntry_Action:
+			var ev string
+			if err := d.ReadString(schemas.BusinessPlanHistoryEntry_Action, &ev); err != nil {
+				return err
+			}
+			v.Action = BusinessPlanHistoryAction(ev)
+			return nil
+		case schemas.BusinessPlanHistoryEntry_Catalog:
+			v.Catalog = new(string)
+			return d.ReadString(schemas.BusinessPlanHistoryEntry_Catalog, v.Catalog)
+		case schemas.BusinessPlanHistoryEntry_ChangedAt:
+			v.ChangedAt = new(time.Time)
+			return d.ReadTime(schemas.BusinessPlanHistoryEntry_ChangedAt, v.ChangedAt)
+		case schemas.BusinessPlanHistoryEntry_ChangedBy:
+			var ev string
+			if err := d.ReadString(schemas.BusinessPlanHistoryEntry_ChangedBy, &ev); err != nil {
+				return err
+			}
+			v.ChangedBy = BusinessPlanHistoryChangeActor(ev)
+			return nil
+		case schemas.BusinessPlanHistoryEntry_Changes:
+			return deserializeBusinessPlanHistoryAttributeChangeList(d, schemas.BusinessPlanHistoryEntry_Changes, &v.Changes)
+		case schemas.BusinessPlanHistoryEntry_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.BusinessPlanHistoryEntry_Id, v.Id)
+		case schemas.BusinessPlanHistoryEntry_PlanArn:
+			v.PlanArn = new(string)
+			return d.ReadString(schemas.BusinessPlanHistoryEntry_PlanArn, v.PlanArn)
+		case schemas.BusinessPlanHistoryEntry_PlanId:
+			v.PlanId = new(string)
+			return d.ReadString(schemas.BusinessPlanHistoryEntry_PlanId, v.PlanId)
+		case schemas.BusinessPlanHistoryEntry_PlanItemId:
+			v.PlanItemId = new(string)
+			return d.ReadString(schemas.BusinessPlanHistoryEntry_PlanItemId, v.PlanItemId)
+		case schemas.BusinessPlanHistoryEntry_Scope:
+			var ev string
+			if err := d.ReadString(schemas.BusinessPlanHistoryEntry_Scope, &ev); err != nil {
+				return err
+			}
+			v.Scope = BusinessPlanHistoryScope(ev)
+			return nil
+		case schemas.BusinessPlanHistoryEntry_Type:
+			var ev string
+			if err := d.ReadString(schemas.BusinessPlanHistoryEntry_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = BusinessPlanItemType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Contains summary information about a business plan item.
+type BusinessPlanItemSummary struct {
+
+	// The catalog of the business plan: AWS for production or Sandbox for testing.
+	//
+	// This member is required.
+	Catalog *string
+
+	// The Amazon Resource Name (ARN) of the business plan that contains the item.
+	//
+	// This member is required.
+	PlanArn *string
+
+	// The ID of the business plan that contains the item.
+	//
+	// This member is required.
+	PlanId *string
+
+	// The ID of the item.
+	//
+	// This member is required.
+	PlanItemId *string
+
+	// The progress status of the item. An item has one of the following statuses:
+	//
+	//   - NOT_STARTED - Work on the item hasn't started.
+	//
+	//   - ON_TRACK - The item is on track.
+	//
+	//   - AT_RISK - The item is at risk.
+	//
+	//   - DROPPED - You stopped working on the item. You can change the status again
+	//   later.
+	//
+	//   - COMPLETED - The item is complete.
+	//
+	//   - MISSED - The item didn't meet its target. Applies only to GOAL , KPI ,
+	//   PARTNERSHIP_GOAL , and STRATEGIC_GOAL items.
+	//
+	//   - NOT_COMPLETE - The item wasn't completed. Applies only to INITIATIVE and
+	//   ACTIVITY items.
+	//
+	// You set Status . For goals and key performance indicators (KPIs), AWS Partner
+	// Central also reports whether the item met its target in CompletionStatus .
+	//
+	// This member is required.
+	Status BusinessPlanItemStatus
+
+	// The type of the item. An item has one of the following types:
+	//
+	//   - GOAL - A revenue objective for the plan year, with a target.
+	//
+	//   - KPI - A key performance indicator (KPI) that measures one of the predefined
+	//   business plan metrics.
+	//
+	//   - INITIATIVE - A program that you run during the plan year.
+	//
+	//   - ACTIVITY - A task in an initiative.
+	//
+	//   - PARTNERSHIP_GOAL - A partnership goal from a business plan that AWS migrated
+	//   to AWS Partner Central. You can't create items of this type.
+	//
+	//   - STRATEGIC_GOAL - A strategic goal from a business plan that AWS migrated to
+	//   AWS Partner Central. You can't create items of this type.
+	//
+	// This member is required.
+	Type BusinessPlanItemType
+
+	// The date and time when the item was last updated, in ISO 8601 format (UTC).
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The name of the item, taken from its Detail : the metric name of a goal or key
+	// performance indicator (KPI), or the name of an initiative or activity. The
+	// response doesn't include this field if the Detail doesn't include one.
+	DisplayName *string
+
+	// The location of the item. The response doesn't include this field if the item
+	// has the plan's location.
+	Location BusinessPlanLocation
+
+	// The name that you give a business plan item.
+	Name *string
+
+	// The person in your organization who owns the item. The response doesn't include
+	// this field if the item has no owner.
+	Owner *string
+
+	// For an activity, the ID of the initiative that contains it. The response
+	// doesn't include this field for other item types.
+	ParentItemId *string
+
+	// The stage that the item belongs to: BUILD , MARKET , SELL , or ONBOARD .
+	Stage BusinessPlanItemStage
+
+	noSmithyDocumentSerde
+}
+
+func (v *BusinessPlanItemSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BusinessPlanItemSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BusinessPlanItemSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Catalog != nil {
+		s.WriteString(schemas.BusinessPlanItemSummary_Catalog, *v.Catalog)
+	}
+	if v.DisplayName != nil {
+		s.WriteString(schemas.BusinessPlanItemSummary_DisplayName, *v.DisplayName)
+	}
+	if v.Location != "" {
+		s.WriteString(schemas.BusinessPlanItemSummary_Location, string(v.Location))
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.BusinessPlanItemSummary_Name, *v.Name)
+	}
+	if v.Owner != nil {
+		s.WriteString(schemas.BusinessPlanItemSummary_Owner, *v.Owner)
+	}
+	if v.ParentItemId != nil {
+		s.WriteString(schemas.BusinessPlanItemSummary_ParentItemId, *v.ParentItemId)
+	}
+	if v.PlanArn != nil {
+		s.WriteString(schemas.BusinessPlanItemSummary_PlanArn, *v.PlanArn)
+	}
+	if v.PlanId != nil {
+		s.WriteString(schemas.BusinessPlanItemSummary_PlanId, *v.PlanId)
+	}
+	if v.PlanItemId != nil {
+		s.WriteString(schemas.BusinessPlanItemSummary_PlanItemId, *v.PlanItemId)
+	}
+	if v.Stage != "" {
+		s.WriteString(schemas.BusinessPlanItemSummary_Stage, string(v.Stage))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.BusinessPlanItemSummary_Status, string(v.Status))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.BusinessPlanItemSummary_Type, string(v.Type))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.BusinessPlanItemSummary_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *BusinessPlanItemSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BusinessPlanItemSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BusinessPlanItemSummary_Catalog:
+			v.Catalog = new(string)
+			return d.ReadString(schemas.BusinessPlanItemSummary_Catalog, v.Catalog)
+		case schemas.BusinessPlanItemSummary_DisplayName:
+			v.DisplayName = new(string)
+			return d.ReadString(schemas.BusinessPlanItemSummary_DisplayName, v.DisplayName)
+		case schemas.BusinessPlanItemSummary_Location:
+			var ev string
+			if err := d.ReadString(schemas.BusinessPlanItemSummary_Location, &ev); err != nil {
+				return err
+			}
+			v.Location = BusinessPlanLocation(ev)
+			return nil
+		case schemas.BusinessPlanItemSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.BusinessPlanItemSummary_Name, v.Name)
+		case schemas.BusinessPlanItemSummary_Owner:
+			v.Owner = new(string)
+			return d.ReadString(schemas.BusinessPlanItemSummary_Owner, v.Owner)
+		case schemas.BusinessPlanItemSummary_ParentItemId:
+			v.ParentItemId = new(string)
+			return d.ReadString(schemas.BusinessPlanItemSummary_ParentItemId, v.ParentItemId)
+		case schemas.BusinessPlanItemSummary_PlanArn:
+			v.PlanArn = new(string)
+			return d.ReadString(schemas.BusinessPlanItemSummary_PlanArn, v.PlanArn)
+		case schemas.BusinessPlanItemSummary_PlanId:
+			v.PlanId = new(string)
+			return d.ReadString(schemas.BusinessPlanItemSummary_PlanId, v.PlanId)
+		case schemas.BusinessPlanItemSummary_PlanItemId:
+			v.PlanItemId = new(string)
+			return d.ReadString(schemas.BusinessPlanItemSummary_PlanItemId, v.PlanItemId)
+		case schemas.BusinessPlanItemSummary_Stage:
+			var ev string
+			if err := d.ReadString(schemas.BusinessPlanItemSummary_Stage, &ev); err != nil {
+				return err
+			}
+			v.Stage = BusinessPlanItemStage(ev)
+			return nil
+		case schemas.BusinessPlanItemSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.BusinessPlanItemSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = BusinessPlanItemStatus(ev)
+			return nil
+		case schemas.BusinessPlanItemSummary_Type:
+			var ev string
+			if err := d.ReadString(schemas.BusinessPlanItemSummary_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = BusinessPlanItemType(ev)
+			return nil
+		case schemas.BusinessPlanItemSummary_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.BusinessPlanItemSummary_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Contains information about a submission task.
+type BusinessPlanSubmissionTask struct {
+
+	// The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.
+	//
+	// This member is required.
+	Arn *string
+
+	// The catalog of the business plan: AWS for production or Sandbox for testing.
+	//
+	// This member is required.
+	Catalog *string
+
+	// The ID of the business plan that the task submitted. The task's own ID is TaskId
+	// .
+	//
+	// This member is required.
+	Id *string
+
+	// The date and time when the plan was submitted, in ISO 8601 format (UTC).
+	//
+	// This member is required.
+	StartedAt *time.Time
+
+	// The status of the submission task, which is separate from the plan's status. A
+	// submission task has one of the following statuses:
+	//
+	//   - IN_PROGRESS - AWS is reviewing the plan.
+	//
+	//   - SUCCEEDED - AWS approved the plan, and the plan is ACTIVE .
+	//
+	//   - FAILED - AWS asked for changes, or AWS Partner Central couldn't process the
+	//   submission. The plan is back in DRAFT status.
+	//
+	//   - CANCELED - CancelBusinessPlanSubmissionTask or CancelBusinessPlan canceled
+	//   the submission.
+	//
+	// This member is required.
+	Status BusinessPlanSubmissionTaskStatus
+
+	// The ID of the submission task.
+	//
+	// This member is required.
+	TaskId *string
+
+	// The date and time when the task finished, in ISO 8601 format (UTC). The
+	// response doesn't include this field while the task is IN_PROGRESS .
+	EndedAt *time.Time
+
+	// The reason that the task failed. The response includes this field only when
+	// Status is FAILED . If the reason is REWORK_NEEDED , AWS asked for changes:
+	// update the plan and submit it again. If the reason is INTERNAL_PROCESSING_ERROR
+	// , AWS Partner Central couldn't process the submission: submit the plan again.
+	ErrorDetailList []BusinessPlanErrorDetail
+
+	noSmithyDocumentSerde
+}
+
+func (v *BusinessPlanSubmissionTask) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BusinessPlanSubmissionTask)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BusinessPlanSubmissionTask) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.BusinessPlanSubmissionTask_Arn, *v.Arn)
+	}
+	if v.Catalog != nil {
+		s.WriteString(schemas.BusinessPlanSubmissionTask_Catalog, *v.Catalog)
+	}
+	if v.EndedAt != nil {
+		s.WriteTime(schemas.BusinessPlanSubmissionTask_EndedAt, *v.EndedAt)
+	}
+	if v.ErrorDetailList != nil {
+		serializeBusinessPlanErrorDetailList(s, schemas.BusinessPlanSubmissionTask_ErrorDetailList, v.ErrorDetailList)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.BusinessPlanSubmissionTask_Id, *v.Id)
+	}
+	if v.StartedAt != nil {
+		s.WriteTime(schemas.BusinessPlanSubmissionTask_StartedAt, *v.StartedAt)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.BusinessPlanSubmissionTask_Status, string(v.Status))
+	}
+	if v.TaskId != nil {
+		s.WriteString(schemas.BusinessPlanSubmissionTask_TaskId, *v.TaskId)
+	}
+}
+func (v *BusinessPlanSubmissionTask) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BusinessPlanSubmissionTask, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BusinessPlanSubmissionTask_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.BusinessPlanSubmissionTask_Arn, v.Arn)
+		case schemas.BusinessPlanSubmissionTask_Catalog:
+			v.Catalog = new(string)
+			return d.ReadString(schemas.BusinessPlanSubmissionTask_Catalog, v.Catalog)
+		case schemas.BusinessPlanSubmissionTask_EndedAt:
+			v.EndedAt = new(time.Time)
+			return d.ReadTime(schemas.BusinessPlanSubmissionTask_EndedAt, v.EndedAt)
+		case schemas.BusinessPlanSubmissionTask_ErrorDetailList:
+			return deserializeBusinessPlanErrorDetailList(d, schemas.BusinessPlanSubmissionTask_ErrorDetailList, &v.ErrorDetailList)
+		case schemas.BusinessPlanSubmissionTask_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.BusinessPlanSubmissionTask_Id, v.Id)
+		case schemas.BusinessPlanSubmissionTask_StartedAt:
+			v.StartedAt = new(time.Time)
+			return d.ReadTime(schemas.BusinessPlanSubmissionTask_StartedAt, v.StartedAt)
+		case schemas.BusinessPlanSubmissionTask_Status:
+			var ev string
+			if err := d.ReadString(schemas.BusinessPlanSubmissionTask_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = BusinessPlanSubmissionTaskStatus(ev)
+			return nil
+		case schemas.BusinessPlanSubmissionTask_TaskId:
+			v.TaskId = new(string)
+			return d.ReadString(schemas.BusinessPlanSubmissionTask_TaskId, v.TaskId)
+		}
+		return nil
+	})
+}
+
+// Contains summary information about a business plan.
+type BusinessPlanSummary struct {
+
+	// The Amazon Resource Name (ARN) of the business plan.
+	//
+	// This member is required.
+	Arn *string
+
+	// The catalog of the business plan: AWS for production or Sandbox for testing.
+	//
+	// This member is required.
+	Catalog *string
+
+	// The date and time when the business plan was created, in ISO 8601 format (UTC).
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The ID of the business plan.
+	//
+	// This member is required.
+	Id *string
+
+	// The location that the business plan covers.
+	//
+	// This member is required.
+	Location BusinessPlanLocation
+
+	// The name of the business plan.
+	//
+	// This member is required.
+	Name *string
+
+	// The status of the business plan.
+	//
+	// This member is required.
+	Status BusinessPlanStatus
+
+	// The date and time when the business plan was last updated, in ISO 8601 format
+	// (UTC).
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The end date of the business plan. Its UTC calendar year is the plan year.
+	EndedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *BusinessPlanSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BusinessPlanSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BusinessPlanSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.BusinessPlanSummary_Arn, *v.Arn)
+	}
+	if v.Catalog != nil {
+		s.WriteString(schemas.BusinessPlanSummary_Catalog, *v.Catalog)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.BusinessPlanSummary_CreatedAt, *v.CreatedAt)
+	}
+	if v.EndedAt != nil {
+		s.WriteTime(schemas.BusinessPlanSummary_EndedAt, *v.EndedAt)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.BusinessPlanSummary_Id, *v.Id)
+	}
+	if v.Location != "" {
+		s.WriteString(schemas.BusinessPlanSummary_Location, string(v.Location))
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.BusinessPlanSummary_Name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.BusinessPlanSummary_Status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.BusinessPlanSummary_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *BusinessPlanSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BusinessPlanSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BusinessPlanSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.BusinessPlanSummary_Arn, v.Arn)
+		case schemas.BusinessPlanSummary_Catalog:
+			v.Catalog = new(string)
+			return d.ReadString(schemas.BusinessPlanSummary_Catalog, v.Catalog)
+		case schemas.BusinessPlanSummary_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.BusinessPlanSummary_CreatedAt, v.CreatedAt)
+		case schemas.BusinessPlanSummary_EndedAt:
+			v.EndedAt = new(time.Time)
+			return d.ReadTime(schemas.BusinessPlanSummary_EndedAt, v.EndedAt)
+		case schemas.BusinessPlanSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.BusinessPlanSummary_Id, v.Id)
+		case schemas.BusinessPlanSummary_Location:
+			var ev string
+			if err := d.ReadString(schemas.BusinessPlanSummary_Location, &ev); err != nil {
+				return err
+			}
+			v.Location = BusinessPlanLocation(ev)
+			return nil
+		case schemas.BusinessPlanSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.BusinessPlanSummary_Name, v.Name)
+		case schemas.BusinessPlanSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.BusinessPlanSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = BusinessPlanStatus(ev)
+			return nil
+		case schemas.BusinessPlanSummary_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.BusinessPlanSummary_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // Contains information about a business rule validation error that occurred
 // during an operation.
 type BusinessValidationError struct {
@@ -60,6 +1301,38 @@ type BusinessValidationError struct {
 	Message *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *BusinessValidationError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BusinessValidationError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BusinessValidationError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.BusinessValidationError_Code, string(v.Code))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.BusinessValidationError_Message, *v.Message)
+	}
+}
+func (v *BusinessValidationError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BusinessValidationError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BusinessValidationError_Code:
+			var ev string
+			if err := d.ReadString(schemas.BusinessValidationError_Code, &ev); err != nil {
+				return err
+			}
+			v.Code = BusinessValidationCode(ev)
+			return nil
+		case schemas.BusinessValidationError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.BusinessValidationError_Message, v.Message)
+		}
+		return nil
+	})
 }
 
 // Contains the business information required for verifying a company's legal
@@ -92,6 +1365,46 @@ type BusinessVerificationDetails struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BusinessVerificationDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BusinessVerificationDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BusinessVerificationDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CountryCode != nil {
+		s.WriteString(schemas.BusinessVerificationDetails_CountryCode, *v.CountryCode)
+	}
+	if v.JurisdictionOfIncorporation != nil {
+		s.WriteString(schemas.BusinessVerificationDetails_JurisdictionOfIncorporation, *v.JurisdictionOfIncorporation)
+	}
+	if v.LegalName != nil {
+		s.WriteString(schemas.BusinessVerificationDetails_LegalName, *v.LegalName)
+	}
+	if v.RegistrationId != nil {
+		s.WriteString(schemas.BusinessVerificationDetails_RegistrationId, *v.RegistrationId)
+	}
+}
+func (v *BusinessVerificationDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BusinessVerificationDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BusinessVerificationDetails_CountryCode:
+			v.CountryCode = new(string)
+			return d.ReadString(schemas.BusinessVerificationDetails_CountryCode, v.CountryCode)
+		case schemas.BusinessVerificationDetails_JurisdictionOfIncorporation:
+			v.JurisdictionOfIncorporation = new(string)
+			return d.ReadString(schemas.BusinessVerificationDetails_JurisdictionOfIncorporation, v.JurisdictionOfIncorporation)
+		case schemas.BusinessVerificationDetails_LegalName:
+			v.LegalName = new(string)
+			return d.ReadString(schemas.BusinessVerificationDetails_LegalName, v.LegalName)
+		case schemas.BusinessVerificationDetails_RegistrationId:
+			v.RegistrationId = new(string)
+			return d.ReadString(schemas.BusinessVerificationDetails_RegistrationId, v.RegistrationId)
+		}
+		return nil
+	})
+}
+
 // Contains the response information and results from a business verification
 // process, including any verification-specific data returned by the verification
 // service.
@@ -113,6 +1426,42 @@ type BusinessVerificationResponse struct {
 	CompletionUrlExpiresAt *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *BusinessVerificationResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BusinessVerificationResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BusinessVerificationResponse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BusinessVerificationDetails != nil {
+		s.WriteStruct(schemas.BusinessVerificationResponse_BusinessVerificationDetails)
+		v.BusinessVerificationDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CompletionUrl != nil {
+		s.WriteString(schemas.BusinessVerificationResponse_CompletionUrl, *v.CompletionUrl)
+	}
+	if v.CompletionUrlExpiresAt != nil {
+		s.WriteTime(schemas.BusinessVerificationResponse_CompletionUrlExpiresAt, *v.CompletionUrlExpiresAt)
+	}
+}
+func (v *BusinessVerificationResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BusinessVerificationResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BusinessVerificationResponse_BusinessVerificationDetails:
+			v.BusinessVerificationDetails = &BusinessVerificationDetails{}
+			return v.BusinessVerificationDetails.Deserialize(d)
+		case schemas.BusinessVerificationResponse_CompletionUrl:
+			v.CompletionUrl = new(string)
+			return d.ReadString(schemas.BusinessVerificationResponse_CompletionUrl, v.CompletionUrl)
+		case schemas.BusinessVerificationResponse_CompletionUrlExpiresAt:
+			v.CompletionUrlExpiresAt = new(time.Time)
+			return d.ReadTime(schemas.BusinessVerificationResponse_CompletionUrlExpiresAt, v.CompletionUrlExpiresAt)
+		}
+		return nil
+	})
 }
 
 // Base structure containing common connection properties.
@@ -149,6 +1498,57 @@ type Connection struct {
 	UpdatedAt *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *Connection) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Connection)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Connection) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.Connection_Arn, *v.Arn)
+	}
+	if v.Catalog != nil {
+		s.WriteString(schemas.Connection_Catalog, *v.Catalog)
+	}
+	if v.ConnectionTypes != nil {
+		serializeConnectionTypeDetailMap(s, schemas.Connection_ConnectionTypes, v.ConnectionTypes)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.Connection_Id, *v.Id)
+	}
+	if v.OtherParticipantAccountId != nil {
+		s.WriteString(schemas.Connection_OtherParticipantAccountId, *v.OtherParticipantAccountId)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.Connection_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *Connection) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Connection, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Connection_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.Connection_Arn, v.Arn)
+		case schemas.Connection_Catalog:
+			v.Catalog = new(string)
+			return d.ReadString(schemas.Connection_Catalog, v.Catalog)
+		case schemas.Connection_ConnectionTypes:
+			return deserializeConnectionTypeDetailMap(d, schemas.Connection_ConnectionTypes, &v.ConnectionTypes)
+		case schemas.Connection_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.Connection_Id, v.Id)
+		case schemas.Connection_OtherParticipantAccountId:
+			v.OtherParticipantAccountId = new(string)
+			return d.ReadString(schemas.Connection_OtherParticipantAccountId, v.OtherParticipantAccountId)
+		case schemas.Connection_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.Connection_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
 }
 
 // A summary view of a connection invitation containing key information without
@@ -209,6 +1609,100 @@ type ConnectionInvitationSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ConnectionInvitationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectionInvitationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectionInvitationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.ConnectionInvitationSummary_Arn, *v.Arn)
+	}
+	if v.Catalog != nil {
+		s.WriteString(schemas.ConnectionInvitationSummary_Catalog, *v.Catalog)
+	}
+	if v.ConnectionId != nil {
+		s.WriteString(schemas.ConnectionInvitationSummary_ConnectionId, *v.ConnectionId)
+	}
+	if v.ConnectionType != "" {
+		s.WriteString(schemas.ConnectionInvitationSummary_ConnectionType, string(v.ConnectionType))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ConnectionInvitationSummary_CreatedAt, *v.CreatedAt)
+	}
+	if v.ExpiresAt != nil {
+		s.WriteTime(schemas.ConnectionInvitationSummary_ExpiresAt, *v.ExpiresAt)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ConnectionInvitationSummary_Id, *v.Id)
+	}
+	if v.OtherParticipantIdentifier != nil {
+		s.WriteString(schemas.ConnectionInvitationSummary_OtherParticipantIdentifier, *v.OtherParticipantIdentifier)
+	}
+	if v.ParticipantType != "" {
+		s.WriteString(schemas.ConnectionInvitationSummary_ParticipantType, string(v.ParticipantType))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ConnectionInvitationSummary_Status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.ConnectionInvitationSummary_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *ConnectionInvitationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectionInvitationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectionInvitationSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ConnectionInvitationSummary_Arn, v.Arn)
+		case schemas.ConnectionInvitationSummary_Catalog:
+			v.Catalog = new(string)
+			return d.ReadString(schemas.ConnectionInvitationSummary_Catalog, v.Catalog)
+		case schemas.ConnectionInvitationSummary_ConnectionId:
+			v.ConnectionId = new(string)
+			return d.ReadString(schemas.ConnectionInvitationSummary_ConnectionId, v.ConnectionId)
+		case schemas.ConnectionInvitationSummary_ConnectionType:
+			var ev string
+			if err := d.ReadString(schemas.ConnectionInvitationSummary_ConnectionType, &ev); err != nil {
+				return err
+			}
+			v.ConnectionType = ConnectionType(ev)
+			return nil
+		case schemas.ConnectionInvitationSummary_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ConnectionInvitationSummary_CreatedAt, v.CreatedAt)
+		case schemas.ConnectionInvitationSummary_ExpiresAt:
+			v.ExpiresAt = new(time.Time)
+			return d.ReadTime(schemas.ConnectionInvitationSummary_ExpiresAt, v.ExpiresAt)
+		case schemas.ConnectionInvitationSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ConnectionInvitationSummary_Id, v.Id)
+		case schemas.ConnectionInvitationSummary_OtherParticipantIdentifier:
+			v.OtherParticipantIdentifier = new(string)
+			return d.ReadString(schemas.ConnectionInvitationSummary_OtherParticipantIdentifier, v.OtherParticipantIdentifier)
+		case schemas.ConnectionInvitationSummary_ParticipantType:
+			var ev string
+			if err := d.ReadString(schemas.ConnectionInvitationSummary_ParticipantType, &ev); err != nil {
+				return err
+			}
+			v.ParticipantType = ParticipantType(ev)
+			return nil
+		case schemas.ConnectionInvitationSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.ConnectionInvitationSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = InvitationStatus(ev)
+			return nil
+		case schemas.ConnectionInvitationSummary_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.ConnectionInvitationSummary_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // A summary view of an active connection between partners containing key
 // information.
 type ConnectionSummary struct {
@@ -244,6 +1738,57 @@ type ConnectionSummary struct {
 	UpdatedAt *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *ConnectionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.ConnectionSummary_Arn, *v.Arn)
+	}
+	if v.Catalog != nil {
+		s.WriteString(schemas.ConnectionSummary_Catalog, *v.Catalog)
+	}
+	if v.ConnectionTypes != nil {
+		serializeConnectionTypeSummaryMap(s, schemas.ConnectionSummary_ConnectionTypes, v.ConnectionTypes)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ConnectionSummary_Id, *v.Id)
+	}
+	if v.OtherParticipantAccountId != nil {
+		s.WriteString(schemas.ConnectionSummary_OtherParticipantAccountId, *v.OtherParticipantAccountId)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.ConnectionSummary_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *ConnectionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectionSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ConnectionSummary_Arn, v.Arn)
+		case schemas.ConnectionSummary_Catalog:
+			v.Catalog = new(string)
+			return d.ReadString(schemas.ConnectionSummary_Catalog, v.Catalog)
+		case schemas.ConnectionSummary_ConnectionTypes:
+			return deserializeConnectionTypeSummaryMap(d, schemas.ConnectionSummary_ConnectionTypes, &v.ConnectionTypes)
+		case schemas.ConnectionSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ConnectionSummary_Id, v.Id)
+		case schemas.ConnectionSummary_OtherParticipantAccountId:
+			v.OtherParticipantAccountId = new(string)
+			return d.ReadString(schemas.ConnectionSummary_OtherParticipantAccountId, v.OtherParticipantAccountId)
+		case schemas.ConnectionSummary_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.ConnectionSummary_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
 }
 
 // Detailed information about a specific connection type within a connection.
@@ -283,6 +1828,67 @@ type ConnectionTypeDetail struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ConnectionTypeDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectionTypeDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectionTypeDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CanceledAt != nil {
+		s.WriteTime(schemas.ConnectionTypeDetail_CanceledAt, *v.CanceledAt)
+	}
+	if v.CanceledBy != nil {
+		s.WriteString(schemas.ConnectionTypeDetail_CanceledBy, *v.CanceledBy)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ConnectionTypeDetail_CreatedAt, *v.CreatedAt)
+	}
+	if v.InviterEmail != nil {
+		s.WriteString(schemas.ConnectionTypeDetail_InviterEmail, *v.InviterEmail)
+	}
+	if v.InviterName != nil {
+		s.WriteString(schemas.ConnectionTypeDetail_InviterName, *v.InviterName)
+	}
+	if v.OtherParticipant != nil {
+		serializeParticipant(s, schemas.ConnectionTypeDetail_OtherParticipant, v.OtherParticipant)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ConnectionTypeDetail_Status, string(v.Status))
+	}
+}
+func (v *ConnectionTypeDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectionTypeDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectionTypeDetail_CanceledAt:
+			v.CanceledAt = new(time.Time)
+			return d.ReadTime(schemas.ConnectionTypeDetail_CanceledAt, v.CanceledAt)
+		case schemas.ConnectionTypeDetail_CanceledBy:
+			v.CanceledBy = new(string)
+			return d.ReadString(schemas.ConnectionTypeDetail_CanceledBy, v.CanceledBy)
+		case schemas.ConnectionTypeDetail_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ConnectionTypeDetail_CreatedAt, v.CreatedAt)
+		case schemas.ConnectionTypeDetail_InviterEmail:
+			v.InviterEmail = new(string)
+			return d.ReadString(schemas.ConnectionTypeDetail_InviterEmail, v.InviterEmail)
+		case schemas.ConnectionTypeDetail_InviterName:
+			v.InviterName = new(string)
+			return d.ReadString(schemas.ConnectionTypeDetail_InviterName, v.InviterName)
+		case schemas.ConnectionTypeDetail_OtherParticipant:
+			return deserializeParticipant(d, schemas.ConnectionTypeDetail_OtherParticipant, &v.OtherParticipant)
+		case schemas.ConnectionTypeDetail_Status:
+			var ev string
+			if err := d.ReadString(schemas.ConnectionTypeDetail_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ConnectionTypeStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Summary information about a specific connection type between partners.
 type ConnectionTypeSummary struct {
 
@@ -297,6 +1903,37 @@ type ConnectionTypeSummary struct {
 	Status ConnectionTypeStatus
 
 	noSmithyDocumentSerde
+}
+
+func (v *ConnectionTypeSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectionTypeSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectionTypeSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OtherParticipant != nil {
+		serializeParticipant(s, schemas.ConnectionTypeSummary_OtherParticipant, v.OtherParticipant)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ConnectionTypeSummary_Status, string(v.Status))
+	}
+}
+func (v *ConnectionTypeSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectionTypeSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectionTypeSummary_OtherParticipant:
+			return deserializeParticipant(d, schemas.ConnectionTypeSummary_OtherParticipant, &v.OtherParticipant)
+		case schemas.ConnectionTypeSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.ConnectionTypeSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ConnectionTypeStatus(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Contains detailed information about an error that occurred during an operation.
@@ -320,6 +1957,44 @@ type ErrorDetail struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ErrorDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ErrorDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ErrorDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Locale != nil {
+		s.WriteString(schemas.ErrorDetail_Locale, *v.Locale)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.ErrorDetail_Message, *v.Message)
+	}
+	if v.Reason != "" {
+		s.WriteString(schemas.ErrorDetail_Reason, string(v.Reason))
+	}
+}
+func (v *ErrorDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ErrorDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ErrorDetail_Locale:
+			v.Locale = new(string)
+			return d.ReadString(schemas.ErrorDetail_Locale, v.Locale)
+		case schemas.ErrorDetail_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ErrorDetail_Message, v.Message)
+		case schemas.ErrorDetail_Reason:
+			var ev string
+			if err := d.ReadString(schemas.ErrorDetail_Reason, &ev); err != nil {
+				return err
+			}
+			v.Reason = ProfileValidationErrorReason(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Contains information about a field-level validation error that occurred during
 // an operation.
 type FieldValidationError struct {
@@ -340,6 +2015,91 @@ type FieldValidationError struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *FieldValidationError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FieldValidationError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FieldValidationError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.FieldValidationError_Code, string(v.Code))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.FieldValidationError_Message, *v.Message)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.FieldValidationError_Name, *v.Name)
+	}
+}
+func (v *FieldValidationError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FieldValidationError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FieldValidationError_Code:
+			var ev string
+			if err := d.ReadString(schemas.FieldValidationError_Code, &ev); err != nil {
+				return err
+			}
+			v.Code = FieldValidationCode(ev)
+			return nil
+		case schemas.FieldValidationError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.FieldValidationError_Message, v.Message)
+		case schemas.FieldValidationError_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.FieldValidationError_Name, v.Name)
+		}
+		return nil
+	})
+}
+
+// Contains the partner's headquarters location using International Organization
+// for Standardization (ISO) 3166 country and subdivision codes.
+type Headquarters struct {
+
+	// The ISO 3166-1 alpha-2 country code of the partner's headquarters. For example,
+	// US , BR , or DE .
+	//
+	// This member is required.
+	CountryCode *string
+
+	// The subdivision portion of the ISO 3166-2 code for the partner's headquarters
+	// (for example, SP from BR-SP , NSW from AU-NSW , or 13 from JP-13 ).
+	//
+	// This member is required.
+	SubdivisionCode *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *Headquarters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Headquarters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Headquarters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CountryCode != nil {
+		s.WriteString(schemas.Headquarters_CountryCode, *v.CountryCode)
+	}
+	if v.SubdivisionCode != nil {
+		s.WriteString(schemas.Headquarters_SubdivisionCode, *v.SubdivisionCode)
+	}
+}
+func (v *Headquarters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Headquarters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Headquarters_CountryCode:
+			v.CountryCode = new(string)
+			return d.ReadString(schemas.Headquarters_CountryCode, v.CountryCode)
+		case schemas.Headquarters_SubdivisionCode:
+			v.SubdivisionCode = new(string)
+			return d.ReadString(schemas.Headquarters_SubdivisionCode, v.SubdivisionCode)
+		}
+		return nil
+	})
 }
 
 // Contains localized content for a partner profile in a specific language or
@@ -374,6 +2134,52 @@ type LocalizedContent struct {
 	noSmithyDocumentSerde
 }
 
+func (v *LocalizedContent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LocalizedContent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LocalizedContent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.LocalizedContent_Description, *v.Description)
+	}
+	if v.DisplayName != nil {
+		s.WriteString(schemas.LocalizedContent_DisplayName, *v.DisplayName)
+	}
+	if v.Locale != nil {
+		s.WriteString(schemas.LocalizedContent_Locale, *v.Locale)
+	}
+	if v.LogoUrl != nil {
+		s.WriteString(schemas.LocalizedContent_LogoUrl, *v.LogoUrl)
+	}
+	if v.WebsiteUrl != nil {
+		s.WriteString(schemas.LocalizedContent_WebsiteUrl, *v.WebsiteUrl)
+	}
+}
+func (v *LocalizedContent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LocalizedContent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LocalizedContent_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.LocalizedContent_Description, v.Description)
+		case schemas.LocalizedContent_DisplayName:
+			v.DisplayName = new(string)
+			return d.ReadString(schemas.LocalizedContent_DisplayName, v.DisplayName)
+		case schemas.LocalizedContent_Locale:
+			v.Locale = new(string)
+			return d.ReadString(schemas.LocalizedContent_Locale, v.Locale)
+		case schemas.LocalizedContent_LogoUrl:
+			v.LogoUrl = new(string)
+			return d.ReadString(schemas.LocalizedContent_LogoUrl, v.LogoUrl)
+		case schemas.LocalizedContent_WebsiteUrl:
+			v.WebsiteUrl = new(string)
+			return d.ReadString(schemas.LocalizedContent_WebsiteUrl, v.WebsiteUrl)
+		}
+		return nil
+	})
+}
+
 // Represents a participant in a partner connection, containing their profile and
 // account information.
 //
@@ -394,6 +2200,14 @@ type ParticipantMemberAccount struct {
 }
 
 func (*ParticipantMemberAccount) isParticipant() {}
+func (v *ParticipantMemberAccount) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Participant_Account)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ParticipantMemberAccount) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The partner profile information for the participant.
 type ParticipantMemberPartnerProfile struct {
@@ -403,6 +2217,14 @@ type ParticipantMemberPartnerProfile struct {
 }
 
 func (*ParticipantMemberPartnerProfile) isParticipant() {}
+func (v *ParticipantMemberPartnerProfile) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Participant_PartnerProfile)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ParticipantMemberPartnerProfile) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The seller profile information for the participant.
 type ParticipantMemberSellerProfile struct {
@@ -412,6 +2234,14 @@ type ParticipantMemberSellerProfile struct {
 }
 
 func (*ParticipantMemberSellerProfile) isParticipant() {}
+func (v *ParticipantMemberSellerProfile) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Participant_SellerProfile)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ParticipantMemberSellerProfile) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Represents a verified domain associated with a partner account.
 type PartnerDomain struct {
@@ -428,6 +2258,34 @@ type PartnerDomain struct {
 	RegisteredAt *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *PartnerDomain) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PartnerDomain)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PartnerDomain) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainName != nil {
+		s.WriteString(schemas.PartnerDomain_DomainName, *v.DomainName)
+	}
+	if v.RegisteredAt != nil {
+		s.WriteTime(schemas.PartnerDomain_RegisteredAt, *v.RegisteredAt)
+	}
+}
+func (v *PartnerDomain) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PartnerDomain, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PartnerDomain_DomainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.PartnerDomain_DomainName, v.DomainName)
+		case schemas.PartnerDomain_RegisteredAt:
+			v.RegisteredAt = new(time.Time)
+			return d.ReadTime(schemas.PartnerDomain_RegisteredAt, v.RegisteredAt)
+		}
+		return nil
+	})
 }
 
 // Contains comprehensive profile information for a partner including
@@ -469,6 +2327,11 @@ type PartnerProfile struct {
 	// This member is required.
 	WebsiteUrl *string
 
+	// The ISO 3166 country and subdivision codes for the partner's headquarters
+	// location. If no headquarters location is set, this field is not included in the
+	// response.
+	Headquarters *Headquarters
+
 	// A list of localized content versions for different languages and regions.
 	LocalizedContents []LocalizedContent
 
@@ -476,6 +2339,86 @@ type PartnerProfile struct {
 	ProfileId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *PartnerProfile) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PartnerProfile)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PartnerProfile) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.PartnerProfile_Description, *v.Description)
+	}
+	if v.DisplayName != nil {
+		s.WriteString(schemas.PartnerProfile_DisplayName, *v.DisplayName)
+	}
+	if v.Headquarters != nil {
+		s.WriteStruct(schemas.PartnerProfile_Headquarters)
+		v.Headquarters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IndustrySegments != nil {
+		serializeIndustrySegmentList(s, schemas.PartnerProfile_IndustrySegments, v.IndustrySegments)
+	}
+	if v.LocalizedContents != nil {
+		serializeLocalizedContentList(s, schemas.PartnerProfile_LocalizedContents, v.LocalizedContents)
+	}
+	if v.LogoUrl != nil {
+		s.WriteString(schemas.PartnerProfile_LogoUrl, *v.LogoUrl)
+	}
+	if v.PrimarySolutionType != "" {
+		s.WriteString(schemas.PartnerProfile_PrimarySolutionType, string(v.PrimarySolutionType))
+	}
+	if v.ProfileId != nil {
+		s.WriteString(schemas.PartnerProfile_ProfileId, *v.ProfileId)
+	}
+	if v.TranslationSourceLocale != nil {
+		s.WriteString(schemas.PartnerProfile_TranslationSourceLocale, *v.TranslationSourceLocale)
+	}
+	if v.WebsiteUrl != nil {
+		s.WriteString(schemas.PartnerProfile_WebsiteUrl, *v.WebsiteUrl)
+	}
+}
+func (v *PartnerProfile) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PartnerProfile, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PartnerProfile_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.PartnerProfile_Description, v.Description)
+		case schemas.PartnerProfile_DisplayName:
+			v.DisplayName = new(string)
+			return d.ReadString(schemas.PartnerProfile_DisplayName, v.DisplayName)
+		case schemas.PartnerProfile_Headquarters:
+			v.Headquarters = &Headquarters{}
+			return v.Headquarters.Deserialize(d)
+		case schemas.PartnerProfile_IndustrySegments:
+			return deserializeIndustrySegmentList(d, schemas.PartnerProfile_IndustrySegments, &v.IndustrySegments)
+		case schemas.PartnerProfile_LocalizedContents:
+			return deserializeLocalizedContentList(d, schemas.PartnerProfile_LocalizedContents, &v.LocalizedContents)
+		case schemas.PartnerProfile_LogoUrl:
+			v.LogoUrl = new(string)
+			return d.ReadString(schemas.PartnerProfile_LogoUrl, v.LogoUrl)
+		case schemas.PartnerProfile_PrimarySolutionType:
+			var ev string
+			if err := d.ReadString(schemas.PartnerProfile_PrimarySolutionType, &ev); err != nil {
+				return err
+			}
+			v.PrimarySolutionType = PrimarySolutionType(ev)
+			return nil
+		case schemas.PartnerProfile_ProfileId:
+			v.ProfileId = new(string)
+			return d.ReadString(schemas.PartnerProfile_ProfileId, v.ProfileId)
+		case schemas.PartnerProfile_TranslationSourceLocale:
+			v.TranslationSourceLocale = new(string)
+			return d.ReadString(schemas.PartnerProfile_TranslationSourceLocale, v.TranslationSourceLocale)
+		case schemas.PartnerProfile_WebsiteUrl:
+			v.WebsiteUrl = new(string)
+			return d.ReadString(schemas.PartnerProfile_WebsiteUrl, v.WebsiteUrl)
+		}
+		return nil
+	})
 }
 
 // A summary view of a partner profile containing basic identifying information.
@@ -492,6 +2435,34 @@ type PartnerProfileSummary struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *PartnerProfileSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PartnerProfileSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PartnerProfileSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.PartnerProfileSummary_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.PartnerProfileSummary_Name, *v.Name)
+	}
+}
+func (v *PartnerProfileSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PartnerProfileSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PartnerProfileSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.PartnerProfileSummary_Id, v.Id)
+		case schemas.PartnerProfileSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.PartnerProfileSummary_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 // A summary view of a partner account containing basic information for listing
@@ -526,10 +2497,116 @@ type PartnerSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PartnerSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PartnerSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PartnerSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.PartnerSummary_Arn, *v.Arn)
+	}
+	if v.Catalog != nil {
+		s.WriteString(schemas.PartnerSummary_Catalog, *v.Catalog)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PartnerSummary_CreatedAt, *v.CreatedAt)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.PartnerSummary_Id, *v.Id)
+	}
+	if v.LegalName != nil {
+		s.WriteString(schemas.PartnerSummary_LegalName, *v.LegalName)
+	}
+}
+func (v *PartnerSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PartnerSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PartnerSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.PartnerSummary_Arn, v.Arn)
+		case schemas.PartnerSummary_Catalog:
+			v.Catalog = new(string)
+			return d.ReadString(schemas.PartnerSummary_Catalog, v.Catalog)
+		case schemas.PartnerSummary_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PartnerSummary_CreatedAt, v.CreatedAt)
+		case schemas.PartnerSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.PartnerSummary_Id, v.Id)
+		case schemas.PartnerSummary_LegalName:
+			v.LegalName = new(string)
+			return d.ReadString(schemas.PartnerSummary_LegalName, v.LegalName)
+		}
+		return nil
+	})
+}
+
+// Identifies a partner in a qualifications association group. Contains the
+// partner's profile identifier and AWS account identifier. In requests, provide at
+// least one of ProfileId or AccountId . In responses, both fields are populated.
+type QualificationsAssociationPartner struct {
+
+	// The 12-digit AWS account ID linked to the partner profile. Required in requests
+	// if ProfileId is not provided.
+	AccountId *string
+
+	// The unique identifier for the partner profile, in the format pprofile-* .
+	// Required in requests if AccountId is not provided.
+	ProfileId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *QualificationsAssociationPartner) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QualificationsAssociationPartner)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QualificationsAssociationPartner) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.QualificationsAssociationPartner_AccountId, *v.AccountId)
+	}
+	if v.ProfileId != nil {
+		s.WriteString(schemas.QualificationsAssociationPartner_ProfileId, *v.ProfileId)
+	}
+}
+func (v *QualificationsAssociationPartner) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QualificationsAssociationPartner, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QualificationsAssociationPartner_AccountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.QualificationsAssociationPartner_AccountId, v.AccountId)
+		case schemas.QualificationsAssociationPartner_ProfileId:
+			v.ProfileId = new(string)
+			return d.ReadString(schemas.QualificationsAssociationPartner_ProfileId, v.ProfileId)
+		}
+		return nil
+	})
+}
+
 // Contains the personal information required for verifying an individual's
 // identity as part of the partner registration process in AWS Partner Central.
 type RegistrantVerificationDetails struct {
 	noSmithyDocumentSerde
+}
+
+func (v *RegistrantVerificationDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegistrantVerificationDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegistrantVerificationDetails) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *RegistrantVerificationDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegistrantVerificationDetails, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
 }
 
 // Contains the response information from a registrant verification process,
@@ -553,6 +2630,34 @@ type RegistrantVerificationResponse struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RegistrantVerificationResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegistrantVerificationResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegistrantVerificationResponse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CompletionUrl != nil {
+		s.WriteString(schemas.RegistrantVerificationResponse_CompletionUrl, *v.CompletionUrl)
+	}
+	if v.CompletionUrlExpiresAt != nil {
+		s.WriteTime(schemas.RegistrantVerificationResponse_CompletionUrlExpiresAt, *v.CompletionUrlExpiresAt)
+	}
+}
+func (v *RegistrantVerificationResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegistrantVerificationResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RegistrantVerificationResponse_CompletionUrl:
+			v.CompletionUrl = new(string)
+			return d.ReadString(schemas.RegistrantVerificationResponse_CompletionUrl, v.CompletionUrl)
+		case schemas.RegistrantVerificationResponse_CompletionUrlExpiresAt:
+			v.CompletionUrlExpiresAt = new(time.Time)
+			return d.ReadTime(schemas.RegistrantVerificationResponse_CompletionUrlExpiresAt, v.CompletionUrlExpiresAt)
+		}
+		return nil
+	})
+}
+
 // A summary view of a seller profile containing basic identifying information.
 type SellerProfileSummary struct {
 
@@ -567,6 +2672,34 @@ type SellerProfileSummary struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *SellerProfileSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SellerProfileSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SellerProfileSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.SellerProfileSummary_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.SellerProfileSummary_Name, *v.Name)
+	}
+}
+func (v *SellerProfileSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SellerProfileSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SellerProfileSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.SellerProfileSummary_Id, v.Id)
+		case schemas.SellerProfileSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.SellerProfileSummary_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 // A key-value pair used to associate metadata with AWS Partner Central Account
@@ -584,6 +2717,34 @@ type Tag struct {
 	Value *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Tag) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Tag)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Tag) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.Tag_Key, *v.Key)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.Tag_Value, *v.Value)
+	}
+}
+func (v *Tag) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Tag, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Tag_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.Tag_Key, v.Key)
+		case schemas.Tag_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.Tag_Value, v.Value)
+		}
+		return nil
+	})
 }
 
 // Contains detailed information about a profile update task including the changes
@@ -625,10 +2786,89 @@ type TaskDetails struct {
 	// This member is required.
 	WebsiteUrl *string
 
+	// The ISO 3166 country and subdivision codes for the partner's headquarters
+	// location. If you omit this field, the service retains the existing headquarters
+	// value.
+	Headquarters *Headquarters
+
 	// The updated localized content for the partner profile.
 	LocalizedContents []LocalizedContent
 
 	noSmithyDocumentSerde
+}
+
+func (v *TaskDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TaskDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TaskDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.TaskDetails_Description, *v.Description)
+	}
+	if v.DisplayName != nil {
+		s.WriteString(schemas.TaskDetails_DisplayName, *v.DisplayName)
+	}
+	if v.Headquarters != nil {
+		s.WriteStruct(schemas.TaskDetails_Headquarters)
+		v.Headquarters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IndustrySegments != nil {
+		serializeIndustrySegmentList(s, schemas.TaskDetails_IndustrySegments, v.IndustrySegments)
+	}
+	if v.LocalizedContents != nil {
+		serializeLocalizedContentList(s, schemas.TaskDetails_LocalizedContents, v.LocalizedContents)
+	}
+	if v.LogoUrl != nil {
+		s.WriteString(schemas.TaskDetails_LogoUrl, *v.LogoUrl)
+	}
+	if v.PrimarySolutionType != "" {
+		s.WriteString(schemas.TaskDetails_PrimarySolutionType, string(v.PrimarySolutionType))
+	}
+	if v.TranslationSourceLocale != nil {
+		s.WriteString(schemas.TaskDetails_TranslationSourceLocale, *v.TranslationSourceLocale)
+	}
+	if v.WebsiteUrl != nil {
+		s.WriteString(schemas.TaskDetails_WebsiteUrl, *v.WebsiteUrl)
+	}
+}
+func (v *TaskDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TaskDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TaskDetails_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.TaskDetails_Description, v.Description)
+		case schemas.TaskDetails_DisplayName:
+			v.DisplayName = new(string)
+			return d.ReadString(schemas.TaskDetails_DisplayName, v.DisplayName)
+		case schemas.TaskDetails_Headquarters:
+			v.Headquarters = &Headquarters{}
+			return v.Headquarters.Deserialize(d)
+		case schemas.TaskDetails_IndustrySegments:
+			return deserializeIndustrySegmentList(d, schemas.TaskDetails_IndustrySegments, &v.IndustrySegments)
+		case schemas.TaskDetails_LocalizedContents:
+			return deserializeLocalizedContentList(d, schemas.TaskDetails_LocalizedContents, &v.LocalizedContents)
+		case schemas.TaskDetails_LogoUrl:
+			v.LogoUrl = new(string)
+			return d.ReadString(schemas.TaskDetails_LogoUrl, v.LogoUrl)
+		case schemas.TaskDetails_PrimarySolutionType:
+			var ev string
+			if err := d.ReadString(schemas.TaskDetails_PrimarySolutionType, &ev); err != nil {
+				return err
+			}
+			v.PrimarySolutionType = PrimarySolutionType(ev)
+			return nil
+		case schemas.TaskDetails_TranslationSourceLocale:
+			v.TranslationSourceLocale = new(string)
+			return d.ReadString(schemas.TaskDetails_TranslationSourceLocale, v.TranslationSourceLocale)
+		case schemas.TaskDetails_WebsiteUrl:
+			v.WebsiteUrl = new(string)
+			return d.ReadString(schemas.TaskDetails_WebsiteUrl, v.WebsiteUrl)
+		}
+		return nil
+	})
 }
 
 // Contains information about a validation error, which can be either a
@@ -650,6 +2890,14 @@ type ValidationErrorMemberBusinessValidationError struct {
 }
 
 func (*ValidationErrorMemberBusinessValidationError) isValidationError() {}
+func (v *ValidationErrorMemberBusinessValidationError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ValidationError_BusinessValidationError)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ValidationErrorMemberBusinessValidationError) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Details about a field-level validation error, if applicable.
 type ValidationErrorMemberFieldValidationError struct {
@@ -659,6 +2907,14 @@ type ValidationErrorMemberFieldValidationError struct {
 }
 
 func (*ValidationErrorMemberFieldValidationError) isValidationError() {}
+func (v *ValidationErrorMemberFieldValidationError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ValidationError_FieldValidationError)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ValidationErrorMemberFieldValidationError) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A union structure containing the specific details required for different types
 // of verification processes supported by AWS Partner Central.
@@ -680,6 +2936,14 @@ type VerificationDetailsMemberBusinessVerificationDetails struct {
 }
 
 func (*VerificationDetailsMemberBusinessVerificationDetails) isVerificationDetails() {}
+func (v *VerificationDetailsMemberBusinessVerificationDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VerificationDetails_BusinessVerificationDetails)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *VerificationDetailsMemberBusinessVerificationDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The registrant verification details to be used when starting an individual
 // identity verification process.
@@ -690,6 +2954,14 @@ type VerificationDetailsMemberRegistrantVerificationDetails struct {
 }
 
 func (*VerificationDetailsMemberRegistrantVerificationDetails) isVerificationDetails() {}
+func (v *VerificationDetailsMemberRegistrantVerificationDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VerificationDetails_RegistrantVerificationDetails)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *VerificationDetailsMemberRegistrantVerificationDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A union structure containing the response details specific to different types
 // of verification processes, providing type-specific information and results.
@@ -712,6 +2984,14 @@ type VerificationResponseDetailsMemberBusinessVerificationResponse struct {
 
 func (*VerificationResponseDetailsMemberBusinessVerificationResponse) isVerificationResponseDetails() {
 }
+func (v *VerificationResponseDetailsMemberBusinessVerificationResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VerificationResponseDetails_BusinessVerificationResponse)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *VerificationResponseDetailsMemberBusinessVerificationResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The response details from a registrant verification process, including
 // verification results and any additional steps required for identity
@@ -723,6 +3003,14 @@ type VerificationResponseDetailsMemberRegistrantVerificationResponse struct {
 }
 
 func (*VerificationResponseDetailsMemberRegistrantVerificationResponse) isVerificationResponseDetails() {
+}
+func (v *VerificationResponseDetailsMemberRegistrantVerificationResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VerificationResponseDetails_RegistrantVerificationResponse)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *VerificationResponseDetailsMemberRegistrantVerificationResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 type noSmithyDocumentSerde = smithydocument.NoSerde

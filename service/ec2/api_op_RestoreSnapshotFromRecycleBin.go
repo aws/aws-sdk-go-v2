@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -45,6 +44,21 @@ type RestoreSnapshotFromRecycleBinInput struct {
 	DryRun *bool
 
 	noSmithyDocumentSerde
+}
+
+func (v *RestoreSnapshotFromRecycleBinInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RestoreSnapshotFromRecycleBinRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RestoreSnapshotFromRecycleBinInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.RestoreSnapshotFromRecycleBinRequest_DryRun, *v.DryRun)
+	}
+	if v.SnapshotId != nil {
+		s.WriteString(schemas.RestoreSnapshotFromRecycleBinRequest_SnapshotId, *v.SnapshotId)
+	}
 }
 
 type RestoreSnapshotFromRecycleBinOutput struct {
@@ -91,77 +105,116 @@ type RestoreSnapshotFromRecycleBinOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RestoreSnapshotFromRecycleBinOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RestoreSnapshotFromRecycleBinResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RestoreSnapshotFromRecycleBinOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.RestoreSnapshotFromRecycleBinResult_Description, *v.Description)
+	}
+	if v.Encrypted != nil {
+		s.WriteBool(schemas.RestoreSnapshotFromRecycleBinResult_Encrypted, *v.Encrypted)
+	}
+	if v.OutpostArn != nil {
+		s.WriteString(schemas.RestoreSnapshotFromRecycleBinResult_OutpostArn, *v.OutpostArn)
+	}
+	if v.OwnerId != nil {
+		s.WriteString(schemas.RestoreSnapshotFromRecycleBinResult_OwnerId, *v.OwnerId)
+	}
+	if v.Progress != nil {
+		s.WriteString(schemas.RestoreSnapshotFromRecycleBinResult_Progress, *v.Progress)
+	}
+	if v.SnapshotId != nil {
+		s.WriteString(schemas.RestoreSnapshotFromRecycleBinResult_SnapshotId, *v.SnapshotId)
+	}
+	if v.SseType != "" {
+		s.WriteString(schemas.RestoreSnapshotFromRecycleBinResult_SseType, string(v.SseType))
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.RestoreSnapshotFromRecycleBinResult_StartTime, *v.StartTime)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.RestoreSnapshotFromRecycleBinResult_State, string(v.State))
+	}
+	if v.VolumeId != nil {
+		s.WriteString(schemas.RestoreSnapshotFromRecycleBinResult_VolumeId, *v.VolumeId)
+	}
+	if v.VolumeSize != nil {
+		s.WriteInt32(schemas.RestoreSnapshotFromRecycleBinResult_VolumeSize, *v.VolumeSize)
+	}
+}
+func (v *RestoreSnapshotFromRecycleBinOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RestoreSnapshotFromRecycleBinResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RestoreSnapshotFromRecycleBinResult_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.RestoreSnapshotFromRecycleBinResult_Description, v.Description)
+		case schemas.RestoreSnapshotFromRecycleBinResult_Encrypted:
+			v.Encrypted = new(bool)
+			return d.ReadBool(schemas.RestoreSnapshotFromRecycleBinResult_Encrypted, v.Encrypted)
+		case schemas.RestoreSnapshotFromRecycleBinResult_OutpostArn:
+			v.OutpostArn = new(string)
+			return d.ReadString(schemas.RestoreSnapshotFromRecycleBinResult_OutpostArn, v.OutpostArn)
+		case schemas.RestoreSnapshotFromRecycleBinResult_OwnerId:
+			v.OwnerId = new(string)
+			return d.ReadString(schemas.RestoreSnapshotFromRecycleBinResult_OwnerId, v.OwnerId)
+		case schemas.RestoreSnapshotFromRecycleBinResult_Progress:
+			v.Progress = new(string)
+			return d.ReadString(schemas.RestoreSnapshotFromRecycleBinResult_Progress, v.Progress)
+		case schemas.RestoreSnapshotFromRecycleBinResult_SnapshotId:
+			v.SnapshotId = new(string)
+			return d.ReadString(schemas.RestoreSnapshotFromRecycleBinResult_SnapshotId, v.SnapshotId)
+		case schemas.RestoreSnapshotFromRecycleBinResult_SseType:
+			var ev string
+			if err := d.ReadString(schemas.RestoreSnapshotFromRecycleBinResult_SseType, &ev); err != nil {
+				return err
+			}
+			v.SseType = types.SSEType(ev)
+			return nil
+		case schemas.RestoreSnapshotFromRecycleBinResult_StartTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.RestoreSnapshotFromRecycleBinResult_StartTime, v.StartTime)
+		case schemas.RestoreSnapshotFromRecycleBinResult_State:
+			var ev string
+			if err := d.ReadString(schemas.RestoreSnapshotFromRecycleBinResult_State, &ev); err != nil {
+				return err
+			}
+			v.State = types.SnapshotState(ev)
+			return nil
+		case schemas.RestoreSnapshotFromRecycleBinResult_VolumeId:
+			v.VolumeId = new(string)
+			return d.ReadString(schemas.RestoreSnapshotFromRecycleBinResult_VolumeId, v.VolumeId)
+		case schemas.RestoreSnapshotFromRecycleBinResult_VolumeSize:
+			v.VolumeSize = new(int32)
+			return d.ReadInt32(schemas.RestoreSnapshotFromRecycleBinResult_VolumeSize, v.VolumeSize)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationRestoreSnapshotFromRecycleBinMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RestoreSnapshotFromRecycleBin, schemas.RestoreSnapshotFromRecycleBinRequest, schemas.RestoreSnapshotFromRecycleBinResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpRestoreSnapshotFromRecycleBin{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RestoreSnapshotFromRecycleBin, schemas.RestoreSnapshotFromRecycleBinRequest, schemas.RestoreSnapshotFromRecycleBinResult), output: &RestoreSnapshotFromRecycleBinOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpRestoreSnapshotFromRecycleBin{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "RestoreSnapshotFromRecycleBin"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpRestoreSnapshotFromRecycleBinValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opRestoreSnapshotFromRecycleBin(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -176,22 +229,8 @@ func (c *Client) addOperationRestoreSnapshotFromRecycleBinMiddlewares(stack *mid
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opRestoreSnapshotFromRecycleBin(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "RestoreSnapshotFromRecycleBin",
-	}
 }

@@ -1,0 +1,7 @@
+POST /service/AmazonMemoryDB/operation/UpdateACL
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿gACLNamek__ACLName__nUserNamesToAddŸj__Member__j__Member__ÿqUserNamesToRemoveŸj__Member__j__Member__ÿÿ

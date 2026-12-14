@@ -83,6 +83,57 @@ func TestMarshalMashaler(t *testing.T) {
 	}
 }
 
+func TestMarshalNilPointerMarshaler(t *testing.T) {
+	var nilMarshaler *marshalMarshaler
+	nilNull := &types.AttributeValueMemberNULL{Value: true}
+
+	type anyField struct {
+		Value any
+	}
+	type doublePointerField struct {
+		Value **marshalMarshaler
+	}
+
+	cases := map[string]struct {
+		input    any
+		expected types.AttributeValue
+	}{
+		"nil pointer": {
+			input:    nilMarshaler,
+			expected: nilNull,
+		},
+		"nil pointer in interface map value": {
+			input:    map[string]any{"Value": nilMarshaler},
+			expected: &types.AttributeValueMemberM{Value: map[string]types.AttributeValue{"Value": nilNull}},
+		},
+		"nil pointer in interface struct field": {
+			input:    anyField{Value: nilMarshaler},
+			expected: &types.AttributeValueMemberM{Value: map[string]types.AttributeValue{"Value": nilNull}},
+		},
+		"nil pointer in interface slice element": {
+			input:    []any{nilMarshaler},
+			expected: &types.AttributeValueMemberL{Value: []types.AttributeValue{nilNull}},
+		},
+		"nil inner pointer of double pointer": {
+			input:    doublePointerField{Value: &nilMarshaler},
+			expected: &types.AttributeValueMemberM{Value: map[string]types.AttributeValue{"Value": nilNull}},
+		},
+	}
+
+	for name, c := range cases {
+		t.Run(name, func(t *testing.T) {
+			actual, err := Marshal(c.input)
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+
+			if diff := cmpDiff(c.expected, actual); diff != "" {
+				t.Errorf("unexpected diff: %v", diff)
+			}
+		})
+	}
+}
+
 type customBoolStringMarshaler string
 
 func (m customBoolStringMarshaler) MarshalDynamoDBStreamsAttributeValue() (types.AttributeValue, error) {
@@ -325,6 +376,61 @@ func TestMarshalMapOmitEmptyElem(t *testing.T) {
 	}
 	if diff := cmpDiff(expect, actual); len(diff) != 0 {
 		t.Errorf("expect match\n%s", diff)
+	}
+}
+
+func TestMarshalOmitEmptyElemDoublePointer(t *testing.T) {
+	var inner *int
+	doublePointer := &inner
+
+	cases := map[string]struct {
+		input    interface{}
+		expected types.AttributeValue
+	}{
+		"list": {
+			input: struct {
+				Values []**int `dynamodbav:",omitemptyelem"`
+			}{
+				Values: []**int{
+					doublePointer,
+				},
+			},
+			expected: &types.AttributeValueMemberM{
+				Value: map[string]types.AttributeValue{
+					"Values": &types.AttributeValueMemberL{
+						Value: []types.AttributeValue{},
+					},
+				},
+			},
+		},
+		"map": {
+			input: struct {
+				Values map[string]**int `dynamodbav:",omitemptyelem"`
+			}{
+				Values: map[string]**int{
+					"value": doublePointer,
+				},
+			},
+			expected: &types.AttributeValueMemberM{
+				Value: map[string]types.AttributeValue{
+					"Values": &types.AttributeValueMemberM{
+						Value: map[string]types.AttributeValue{},
+					},
+				},
+			},
+		},
+	}
+
+	for name, testCase := range cases {
+		t.Run(name, func(t *testing.T) {
+			actual, err := Marshal(testCase.input)
+			if err != nil {
+				t.Fatalf("expect nil, got %v", err)
+			}
+			if diff := cmpDiff(testCase.expected, actual); len(diff) != 0 {
+				t.Errorf("expect match\n%s", diff)
+			}
+		})
 	}
 }
 
@@ -864,5 +970,147 @@ func TestEncodeEmptyTime(t *testing.T) {
 
 	if e, a := expect2, actual2; !reflect.DeepEqual(e, a) {
 		t.Errorf("expect %v, got %v", e, a)
+	}
+}
+
+func TestEncodeDoublePointerOmitEmpty(t *testing.T) {
+	type input struct {
+		Foo **int `dynamodbav:"Foo,omitempty"`
+	}
+	var nilDouble **int
+	var nilSingle *int
+	number := 42
+	nonNil := &number
+
+	cases := []struct {
+		input    input
+		expected types.AttributeValue
+	}{
+		{
+			input: input{
+				Foo: nil,
+			},
+			expected: &types.AttributeValueMemberM{
+				Value: map[string]types.AttributeValue{},
+			},
+		},
+		{
+			input: input{
+				Foo: nilDouble,
+			},
+			expected: &types.AttributeValueMemberM{
+				Value: map[string]types.AttributeValue{},
+			},
+		},
+		{
+			input: input{
+				Foo: &nilSingle,
+			},
+			expected: &types.AttributeValueMemberM{
+				Value: map[string]types.AttributeValue{
+					"Foo": &types.AttributeValueMemberNULL{
+						Value: true,
+					},
+				},
+			},
+		},
+		{
+			input: input{
+				Foo: &nonNil,
+			},
+			expected: &types.AttributeValueMemberM{
+				Value: map[string]types.AttributeValue{
+					"Foo": &types.AttributeValueMemberN{
+						Value: "42",
+					},
+				},
+			},
+		},
+	}
+
+	for i, c := range cases {
+		t.Run(strconv.Itoa(i), func(t *testing.T) {
+			actual, err := Marshal(c.input)
+			if err != nil {
+				t.Errorf("unexpected error: %v", err)
+				t.Fail()
+			}
+
+			if diff := cmpDiff(c.expected, actual); diff != "" {
+				t.Errorf("unexpected diff: %v", diff)
+			}
+		})
+	}
+}
+
+func TestEncodeDoublePointer(t *testing.T) {
+	type input struct {
+		Foo **int `dynamodbav:"Foo"`
+	}
+	var nilDouble **int
+	var nilSingle *int
+	number := 42
+	nonNil := &number
+
+	cases := []struct {
+		input    input
+		expected types.AttributeValue
+	}{
+		{
+			input: input{
+				Foo: nil,
+			},
+			expected: &types.AttributeValueMemberM{
+				Value: map[string]types.AttributeValue{
+					"Foo": &types.AttributeValueMemberNULL{Value: true},
+				},
+			},
+		},
+		{
+			input: input{
+				Foo: nilDouble,
+			},
+			expected: &types.AttributeValueMemberM{
+				Value: map[string]types.AttributeValue{
+					"Foo": &types.AttributeValueMemberNULL{Value: true},
+				},
+			},
+		},
+		{
+			input: input{
+				Foo: &nilSingle,
+			},
+			expected: &types.AttributeValueMemberM{
+				Value: map[string]types.AttributeValue{
+					"Foo": &types.AttributeValueMemberNULL{Value: true},
+				},
+			},
+		},
+		{
+			input: input{
+				Foo: &nonNil,
+			},
+			expected: &types.AttributeValueMemberM{
+				Value: map[string]types.AttributeValue{
+					"Foo": &types.AttributeValueMemberN{
+						Value: "42",
+					},
+				},
+			},
+		},
+	}
+
+	for i, c := range cases {
+		t.Run(strconv.Itoa(i), func(t *testing.T) {
+			actual, err := Marshal(c.input)
+			if err != nil {
+				t.Errorf("unexpected error: %v", err)
+				t.Fail()
+			}
+
+			if diff := cmpDiff(c.expected, actual); diff != "" {
+				t.Errorf("unexpected diff: %v", diff)
+			}
+		})
 	}
 }

@@ -4,11 +4,10 @@ package rekognition
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rekognition/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rekognition/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Gets the name and additional information about a celebrity based on their
@@ -47,6 +46,18 @@ type GetCelebrityInfoInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetCelebrityInfoInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetCelebrityInfoRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetCelebrityInfoInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.GetCelebrityInfoRequest_Id, *v.Id)
+	}
+}
+
 type GetCelebrityInfoOutput struct {
 
 	// Retrieves the known gender for the celebrity.
@@ -64,77 +75,61 @@ type GetCelebrityInfoOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetCelebrityInfoOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetCelebrityInfoResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetCelebrityInfoOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KnownGender != nil {
+		s.WriteStruct(schemas.GetCelebrityInfoResponse_KnownGender)
+		v.KnownGender.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GetCelebrityInfoResponse_Name, *v.Name)
+	}
+	if v.Urls != nil {
+		serializeUrls(s, schemas.GetCelebrityInfoResponse_Urls, v.Urls)
+	}
+}
+func (v *GetCelebrityInfoOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetCelebrityInfoResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetCelebrityInfoResponse_KnownGender:
+			v.KnownGender = &types.KnownGender{}
+			return v.KnownGender.Deserialize(d)
+		case schemas.GetCelebrityInfoResponse_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GetCelebrityInfoResponse_Name, v.Name)
+		case schemas.GetCelebrityInfoResponse_Urls:
+			return deserializeUrls(d, schemas.GetCelebrityInfoResponse_Urls, &v.Urls)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetCelebrityInfoMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetCelebrityInfo, schemas.GetCelebrityInfoRequest, schemas.GetCelebrityInfoResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpGetCelebrityInfo{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetCelebrityInfo, schemas.GetCelebrityInfoRequest, schemas.GetCelebrityInfoResponse), output: &GetCelebrityInfoOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpGetCelebrityInfo{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetCelebrityInfo"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetCelebrityInfoValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetCelebrityInfo(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -149,22 +144,8 @@ func (c *Client) addOperationGetCelebrityInfoMiddlewares(stack *middleware.Stack
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetCelebrityInfo(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetCelebrityInfo",
-	}
 }

@@ -1,0 +1,7 @@
+POST /service/BaldrApiService/operation/DeleteHsm
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿iClusterIdm__ClusterId__eEniIdi__EniId__eEniIpi__EniIp__eHsmIdi__HsmId__ÿ

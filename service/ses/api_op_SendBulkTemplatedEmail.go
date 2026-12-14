@@ -4,11 +4,10 @@ package ses
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ses/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ses/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Composes an email message to multiple destinations. The message body is created
@@ -170,6 +169,48 @@ type SendBulkTemplatedEmailInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SendBulkTemplatedEmailInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SendBulkTemplatedEmailRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SendBulkTemplatedEmailInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConfigurationSetName != nil {
+		s.WriteString(schemas.SendBulkTemplatedEmailRequest_ConfigurationSetName, *v.ConfigurationSetName)
+	}
+	if v.DefaultTags != nil {
+		serializeMessageTagList(s, schemas.SendBulkTemplatedEmailRequest_DefaultTags, v.DefaultTags)
+	}
+	if v.DefaultTemplateData != nil {
+		s.WriteString(schemas.SendBulkTemplatedEmailRequest_DefaultTemplateData, *v.DefaultTemplateData)
+	}
+	if v.Destinations != nil {
+		serializeBulkEmailDestinationList(s, schemas.SendBulkTemplatedEmailRequest_Destinations, v.Destinations)
+	}
+	if v.ReplyToAddresses != nil {
+		serializeAddressList(s, schemas.SendBulkTemplatedEmailRequest_ReplyToAddresses, v.ReplyToAddresses)
+	}
+	if v.ReturnPath != nil {
+		s.WriteString(schemas.SendBulkTemplatedEmailRequest_ReturnPath, *v.ReturnPath)
+	}
+	if v.ReturnPathArn != nil {
+		s.WriteString(schemas.SendBulkTemplatedEmailRequest_ReturnPathArn, *v.ReturnPathArn)
+	}
+	if v.Source != nil {
+		s.WriteString(schemas.SendBulkTemplatedEmailRequest_Source, *v.Source)
+	}
+	if v.SourceArn != nil {
+		s.WriteString(schemas.SendBulkTemplatedEmailRequest_SourceArn, *v.SourceArn)
+	}
+	if v.Template != nil {
+		s.WriteString(schemas.SendBulkTemplatedEmailRequest_Template, *v.Template)
+	}
+	if v.TemplateArn != nil {
+		s.WriteString(schemas.SendBulkTemplatedEmailRequest_TemplateArn, *v.TemplateArn)
+	}
+}
+
 type SendBulkTemplatedEmailOutput struct {
 
 	// One object per intended recipient. Check each response object and retry any
@@ -186,77 +227,47 @@ type SendBulkTemplatedEmailOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SendBulkTemplatedEmailOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SendBulkTemplatedEmailResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SendBulkTemplatedEmailOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != nil {
+		serializeBulkEmailDestinationStatusList(s, schemas.SendBulkTemplatedEmailResponse_Status, v.Status)
+	}
+}
+func (v *SendBulkTemplatedEmailOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SendBulkTemplatedEmailResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SendBulkTemplatedEmailResponse_Status:
+			return deserializeBulkEmailDestinationStatusList(d, schemas.SendBulkTemplatedEmailResponse_Status, &v.Status)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationSendBulkTemplatedEmailMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SendBulkTemplatedEmail, schemas.SendBulkTemplatedEmailRequest, schemas.SendBulkTemplatedEmailResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpSendBulkTemplatedEmail{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SendBulkTemplatedEmail, schemas.SendBulkTemplatedEmailRequest, schemas.SendBulkTemplatedEmailResponse), output: &SendBulkTemplatedEmailOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpSendBulkTemplatedEmail{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "SendBulkTemplatedEmail"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpSendBulkTemplatedEmailValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opSendBulkTemplatedEmail(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -271,22 +282,8 @@ func (c *Client) addOperationSendBulkTemplatedEmailMiddlewares(stack *middleware
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opSendBulkTemplatedEmail(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "SendBulkTemplatedEmail",
-	}
 }

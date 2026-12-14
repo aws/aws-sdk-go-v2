@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Describes the Dedicated Host reservations that are available to purchase.
@@ -75,6 +75,33 @@ type DescribeHostReservationOfferingsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeHostReservationOfferingsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeHostReservationOfferingsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeHostReservationOfferingsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filter != nil {
+		serializeFilterList(s, schemas.DescribeHostReservationOfferingsRequest_Filter, v.Filter)
+	}
+	if v.MaxDuration != nil {
+		s.WriteInt32(schemas.DescribeHostReservationOfferingsRequest_MaxDuration, *v.MaxDuration)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeHostReservationOfferingsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.MinDuration != nil {
+		s.WriteInt32(schemas.DescribeHostReservationOfferingsRequest_MinDuration, *v.MinDuration)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeHostReservationOfferingsRequest_NextToken, *v.NextToken)
+	}
+	if v.OfferingId != nil {
+		s.WriteString(schemas.DescribeHostReservationOfferingsRequest_OfferingId, *v.OfferingId)
+	}
+}
+
 type DescribeHostReservationOfferingsOutput struct {
 
 	// The token to use to retrieve the next page of results. This value is null when
@@ -90,74 +117,50 @@ type DescribeHostReservationOfferingsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeHostReservationOfferingsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeHostReservationOfferingsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeHostReservationOfferingsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeHostReservationOfferingsResult_NextToken, *v.NextToken)
+	}
+	if v.OfferingSet != nil {
+		serializeHostOfferingSet(s, schemas.DescribeHostReservationOfferingsResult_OfferingSet, v.OfferingSet)
+	}
+}
+func (v *DescribeHostReservationOfferingsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeHostReservationOfferingsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeHostReservationOfferingsResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeHostReservationOfferingsResult_NextToken, v.NextToken)
+		case schemas.DescribeHostReservationOfferingsResult_OfferingSet:
+			return deserializeHostOfferingSet(d, schemas.DescribeHostReservationOfferingsResult_OfferingSet, &v.OfferingSet)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeHostReservationOfferingsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeHostReservationOfferings, schemas.DescribeHostReservationOfferingsRequest, schemas.DescribeHostReservationOfferingsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeHostReservationOfferings{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeHostReservationOfferings, schemas.DescribeHostReservationOfferingsRequest, schemas.DescribeHostReservationOfferingsResult), output: &DescribeHostReservationOfferingsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeHostReservationOfferings{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeHostReservationOfferings"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeHostReservationOfferings(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -170,12 +173,6 @@ func (c *Client) addOperationDescribeHostReservationOfferingsMiddlewares(stack *
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -282,11 +279,3 @@ type DescribeHostReservationOfferingsAPIClient interface {
 }
 
 var _ DescribeHostReservationOfferingsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeHostReservationOfferings(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeHostReservationOfferings",
-	}
-}

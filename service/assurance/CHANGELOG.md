@@ -1,0 +1,15 @@
+# v1.1.0 (2026-12-09)
+
+* **Feature**: Build the legacy endpoint partition tables and region regular expressions lazily on first use instead of at package initialization, which reduces startup allocations and binary size.
+* **Feature**: Reduce the size of generated schema code. This does not change client behavior or the exported API.
+
+# v1.0.1 (2026-12-08)
+
+* **Dependency Update**: Update to smithy-go v1.29.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.0.0 (2026-12-01.2)
+
+* **Release**: New AWS service client module
+* **Feature**: Released on December 1, 2026, this SDK introduces AWS Assurance, a new continuous compliance and audit readiness service
+

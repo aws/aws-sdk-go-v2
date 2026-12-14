@@ -4,11 +4,10 @@ package route53globalresolver
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/route53globalresolver/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53globalresolver/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -44,17 +43,24 @@ type DeleteAccessSourceInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteAccessSourceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteAccessSourceInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteAccessSourceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessSourceId != nil {
+		s.WriteString(schemas.DeleteAccessSourceInput_accessSourceId, *v.AccessSourceId)
+	}
+}
+
 type DeleteAccessSourceOutput struct {
 
 	// The Amazon Resource Name (ARN) of the deleted access source.
 	//
 	// This member is required.
 	Arn *string
-
-	// The IP address or CIDR range of the deleted access source.
-	//
-	// This member is required.
-	Cidr *string
 
 	// The date and time when the access source was originally created.
 	//
@@ -71,11 +77,6 @@ type DeleteAccessSourceOutput struct {
 	// This member is required.
 	Id *string
 
-	// The IP address type of the deleted access source (IPv4 or IPv6).
-	//
-	// This member is required.
-	IpAddressType types.IpAddressType
-
 	// The DNS protocol that was permitted for the deleted access source.
 	//
 	// This member is required.
@@ -91,8 +92,21 @@ type DeleteAccessSourceOutput struct {
 	// This member is required.
 	UpdatedAt *time.Time
 
+	// The IP address or CIDR range of the deleted access source.
+	Cidr *string
+
+	// The ID of the core network endpoint associated with this access source.
+	CoreNetworkEndpointId *string
+
+	// The IP address type of the deleted access source. Valid values are IPV4, IPV6,
+	// and NONE.
+	IpAddressType types.IpAddressType
+
 	// The name of the deleted access source.
 	Name *string
+
+	// The name of the segment associated with this access source.
+	Segment *string
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -100,77 +114,126 @@ type DeleteAccessSourceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteAccessSourceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteAccessSourceOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteAccessSourceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.DeleteAccessSourceOutput_arn, *v.Arn)
+	}
+	if v.Cidr != nil {
+		s.WriteString(schemas.DeleteAccessSourceOutput_cidr, *v.Cidr)
+	}
+	if v.CoreNetworkEndpointId != nil {
+		s.WriteString(schemas.DeleteAccessSourceOutput_coreNetworkEndpointId, *v.CoreNetworkEndpointId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.DeleteAccessSourceOutput_createdAt, *v.CreatedAt)
+	}
+	if v.DnsViewId != nil {
+		s.WriteString(schemas.DeleteAccessSourceOutput_dnsViewId, *v.DnsViewId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.DeleteAccessSourceOutput_id, *v.Id)
+	}
+	if v.IpAddressType != "" {
+		s.WriteString(schemas.DeleteAccessSourceOutput_ipAddressType, string(v.IpAddressType))
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.DeleteAccessSourceOutput_name, *v.Name)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.DeleteAccessSourceOutput_protocol, string(v.Protocol))
+	}
+	if v.Segment != nil {
+		s.WriteString(schemas.DeleteAccessSourceOutput_segment, *v.Segment)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.DeleteAccessSourceOutput_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.DeleteAccessSourceOutput_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *DeleteAccessSourceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeleteAccessSourceOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeleteAccessSourceOutput_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.DeleteAccessSourceOutput_arn, v.Arn)
+		case schemas.DeleteAccessSourceOutput_cidr:
+			v.Cidr = new(string)
+			return d.ReadString(schemas.DeleteAccessSourceOutput_cidr, v.Cidr)
+		case schemas.DeleteAccessSourceOutput_coreNetworkEndpointId:
+			v.CoreNetworkEndpointId = new(string)
+			return d.ReadString(schemas.DeleteAccessSourceOutput_coreNetworkEndpointId, v.CoreNetworkEndpointId)
+		case schemas.DeleteAccessSourceOutput_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.DeleteAccessSourceOutput_createdAt, v.CreatedAt)
+		case schemas.DeleteAccessSourceOutput_dnsViewId:
+			v.DnsViewId = new(string)
+			return d.ReadString(schemas.DeleteAccessSourceOutput_dnsViewId, v.DnsViewId)
+		case schemas.DeleteAccessSourceOutput_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.DeleteAccessSourceOutput_id, v.Id)
+		case schemas.DeleteAccessSourceOutput_ipAddressType:
+			var ev string
+			if err := d.ReadString(schemas.DeleteAccessSourceOutput_ipAddressType, &ev); err != nil {
+				return err
+			}
+			v.IpAddressType = types.IpAddressType(ev)
+			return nil
+		case schemas.DeleteAccessSourceOutput_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.DeleteAccessSourceOutput_name, v.Name)
+		case schemas.DeleteAccessSourceOutput_protocol:
+			var ev string
+			if err := d.ReadString(schemas.DeleteAccessSourceOutput_protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = types.DnsProtocol(ev)
+			return nil
+		case schemas.DeleteAccessSourceOutput_segment:
+			v.Segment = new(string)
+			return d.ReadString(schemas.DeleteAccessSourceOutput_segment, v.Segment)
+		case schemas.DeleteAccessSourceOutput_status:
+			var ev string
+			if err := d.ReadString(schemas.DeleteAccessSourceOutput_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.CRResourceStatus(ev)
+			return nil
+		case schemas.DeleteAccessSourceOutput_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.DeleteAccessSourceOutput_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteAccessSourceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteAccessSource, schemas.DeleteAccessSourceInput, schemas.DeleteAccessSourceOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpDeleteAccessSource{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteAccessSource, schemas.DeleteAccessSourceInput, schemas.DeleteAccessSourceOutput), output: &DeleteAccessSourceOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpDeleteAccessSource{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DeleteAccessSource"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDeleteAccessSourceValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDeleteAccessSource(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -185,22 +248,8 @@ func (c *Client) addOperationDeleteAccessSourceMiddlewares(stack *middleware.Sta
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDeleteAccessSource(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DeleteAccessSource",
-	}
 }

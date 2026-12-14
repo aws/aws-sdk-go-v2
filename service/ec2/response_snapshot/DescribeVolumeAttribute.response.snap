@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeVolumeAttributeResponse><autoEnableIO><value>true</value></autoEnableIO><productCodes><item><productCode>__ProductCodeId__</productCode><type>devpay</type></item><item><productCode>__ProductCodeId__</productCode><type>devpay</type></item></productCodes><volumeId>__VolumeId__</volumeId></DescribeVolumeAttributeResponse>

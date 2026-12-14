@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Provides information to Amazon Web Services about your customer gateway device.
@@ -98,6 +97,42 @@ type CreateCustomerGatewayInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateCustomerGatewayInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateCustomerGatewayRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateCustomerGatewayInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BgpAsn != nil {
+		s.WriteInt32(schemas.CreateCustomerGatewayRequest_BgpAsn, *v.BgpAsn)
+	}
+	if v.BgpAsnExtended != nil {
+		s.WriteInt64(schemas.CreateCustomerGatewayRequest_BgpAsnExtended, *v.BgpAsnExtended)
+	}
+	if v.CertificateArn != nil {
+		s.WriteString(schemas.CreateCustomerGatewayRequest_CertificateArn, *v.CertificateArn)
+	}
+	if v.DeviceName != nil {
+		s.WriteString(schemas.CreateCustomerGatewayRequest_DeviceName, *v.DeviceName)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateCustomerGatewayRequest_DryRun, *v.DryRun)
+	}
+	if v.IpAddress != nil {
+		s.WriteString(schemas.CreateCustomerGatewayRequest_IpAddress, *v.IpAddress)
+	}
+	if v.PublicIp != nil {
+		s.WriteString(schemas.CreateCustomerGatewayRequest_PublicIp, *v.PublicIp)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateCustomerGatewayRequest_TagSpecifications, v.TagSpecifications)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.CreateCustomerGatewayRequest_Type, string(v.Type))
+	}
+}
+
 // Contains the output of CreateCustomerGateway.
 type CreateCustomerGatewayOutput struct {
 
@@ -110,77 +145,50 @@ type CreateCustomerGatewayOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateCustomerGatewayOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateCustomerGatewayResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateCustomerGatewayOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomerGateway != nil {
+		s.WriteStruct(schemas.CreateCustomerGatewayResult_CustomerGateway)
+		v.CustomerGateway.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateCustomerGatewayOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateCustomerGatewayResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateCustomerGatewayResult_CustomerGateway:
+			v.CustomerGateway = &types.CustomerGateway{}
+			return v.CustomerGateway.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateCustomerGatewayMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateCustomerGateway, schemas.CreateCustomerGatewayRequest, schemas.CreateCustomerGatewayResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateCustomerGateway{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateCustomerGateway, schemas.CreateCustomerGatewayRequest, schemas.CreateCustomerGatewayResult), output: &CreateCustomerGatewayOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateCustomerGateway{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateCustomerGateway"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateCustomerGatewayValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateCustomerGateway(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -195,22 +203,8 @@ func (c *Client) addOperationCreateCustomerGatewayMiddlewares(stack *middleware.
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateCustomerGateway(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateCustomerGateway",
-	}
 }

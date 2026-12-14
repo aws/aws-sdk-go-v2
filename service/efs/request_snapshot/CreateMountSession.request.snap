@@ -1,0 +1,5 @@
+POST /2015-02-01/file-systems/__FileSystemId__/mount-sessions
+
+Content-Type: application/json
+
+{"NetworkOrigin":"AWS_NETWORK","PreferredAvailabilityZoneId":"__PreferredAvailabilityZoneId__"}

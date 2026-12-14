@@ -1,0 +1,7 @@
+POST /service/NetworkFirewall_20201112/operation/UpdateSubnetChangeProtection
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kFirewallArno__FirewallArn__lFirewallNamep__FirewallName__vSubnetChangeProtectionõkUpdateTokeno__UpdateToken__ÿ

@@ -4,11 +4,10 @@ package codestarnotifications
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/codestarnotifications/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/codestarnotifications/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -36,6 +35,18 @@ type DescribeNotificationRuleInput struct {
 	Arn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DescribeNotificationRuleInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeNotificationRuleRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeNotificationRuleInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.DescribeNotificationRuleRequest_Arn, *v.Arn)
+	}
 }
 
 type DescribeNotificationRuleOutput struct {
@@ -89,77 +100,113 @@ type DescribeNotificationRuleOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeNotificationRuleOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeNotificationRuleResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeNotificationRuleOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.DescribeNotificationRuleResult_Arn, *v.Arn)
+	}
+	if v.CreatedBy != nil {
+		s.WriteString(schemas.DescribeNotificationRuleResult_CreatedBy, *v.CreatedBy)
+	}
+	if v.CreatedTimestamp != nil {
+		s.WriteTime(schemas.DescribeNotificationRuleResult_CreatedTimestamp, *v.CreatedTimestamp)
+	}
+	if v.DetailType != "" {
+		s.WriteString(schemas.DescribeNotificationRuleResult_DetailType, string(v.DetailType))
+	}
+	if v.EventTypes != nil {
+		serializeEventTypeBatch(s, schemas.DescribeNotificationRuleResult_EventTypes, v.EventTypes)
+	}
+	if v.LastModifiedTimestamp != nil {
+		s.WriteTime(schemas.DescribeNotificationRuleResult_LastModifiedTimestamp, *v.LastModifiedTimestamp)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.DescribeNotificationRuleResult_Name, *v.Name)
+	}
+	if v.Resource != nil {
+		s.WriteString(schemas.DescribeNotificationRuleResult_Resource, *v.Resource)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.DescribeNotificationRuleResult_Status, string(v.Status))
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.DescribeNotificationRuleResult_Tags, v.Tags)
+	}
+	if v.Targets != nil {
+		serializeTargetsBatch(s, schemas.DescribeNotificationRuleResult_Targets, v.Targets)
+	}
+}
+func (v *DescribeNotificationRuleOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeNotificationRuleResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeNotificationRuleResult_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.DescribeNotificationRuleResult_Arn, v.Arn)
+		case schemas.DescribeNotificationRuleResult_CreatedBy:
+			v.CreatedBy = new(string)
+			return d.ReadString(schemas.DescribeNotificationRuleResult_CreatedBy, v.CreatedBy)
+		case schemas.DescribeNotificationRuleResult_CreatedTimestamp:
+			v.CreatedTimestamp = new(time.Time)
+			return d.ReadTime(schemas.DescribeNotificationRuleResult_CreatedTimestamp, v.CreatedTimestamp)
+		case schemas.DescribeNotificationRuleResult_DetailType:
+			var ev string
+			if err := d.ReadString(schemas.DescribeNotificationRuleResult_DetailType, &ev); err != nil {
+				return err
+			}
+			v.DetailType = types.DetailType(ev)
+			return nil
+		case schemas.DescribeNotificationRuleResult_EventTypes:
+			return deserializeEventTypeBatch(d, schemas.DescribeNotificationRuleResult_EventTypes, &v.EventTypes)
+		case schemas.DescribeNotificationRuleResult_LastModifiedTimestamp:
+			v.LastModifiedTimestamp = new(time.Time)
+			return d.ReadTime(schemas.DescribeNotificationRuleResult_LastModifiedTimestamp, v.LastModifiedTimestamp)
+		case schemas.DescribeNotificationRuleResult_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.DescribeNotificationRuleResult_Name, v.Name)
+		case schemas.DescribeNotificationRuleResult_Resource:
+			v.Resource = new(string)
+			return d.ReadString(schemas.DescribeNotificationRuleResult_Resource, v.Resource)
+		case schemas.DescribeNotificationRuleResult_Status:
+			var ev string
+			if err := d.ReadString(schemas.DescribeNotificationRuleResult_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.NotificationRuleStatus(ev)
+			return nil
+		case schemas.DescribeNotificationRuleResult_Tags:
+			return deserializeTags(d, schemas.DescribeNotificationRuleResult_Tags, &v.Tags)
+		case schemas.DescribeNotificationRuleResult_Targets:
+			return deserializeTargetsBatch(d, schemas.DescribeNotificationRuleResult_Targets, &v.Targets)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeNotificationRuleMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeNotificationRule, schemas.DescribeNotificationRuleRequest, schemas.DescribeNotificationRuleResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpDescribeNotificationRule{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeNotificationRule, schemas.DescribeNotificationRuleRequest, schemas.DescribeNotificationRuleResult), output: &DescribeNotificationRuleOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpDescribeNotificationRule{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeNotificationRule"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeNotificationRuleValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeNotificationRule(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -174,22 +221,8 @@ func (c *Client) addOperationDescribeNotificationRuleMiddlewares(stack *middlewa
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDescribeNotificationRule(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeNotificationRule",
-	}
 }

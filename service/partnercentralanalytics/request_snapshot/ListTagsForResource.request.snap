@@ -1,0 +1,5 @@
+POST /ListTagsForResource
+
+Content-Type: application/json
+
+{"catalog":"__Catalog__","resourceArn":"__ResourceArn__"}

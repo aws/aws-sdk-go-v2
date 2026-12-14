@@ -4,11 +4,10 @@ package rekognition
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rekognition/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rekognition/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns an array of celebrities recognized in the input image. For more
@@ -73,6 +72,20 @@ type RecognizeCelebritiesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RecognizeCelebritiesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecognizeCelebritiesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecognizeCelebritiesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Image != nil {
+		s.WriteStruct(schemas.RecognizeCelebritiesRequest_Image)
+		v.Image.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type RecognizeCelebritiesOutput struct {
 
 	// Details about each celebrity found in the image. Amazon Rekognition can detect
@@ -109,77 +122,62 @@ type RecognizeCelebritiesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RecognizeCelebritiesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecognizeCelebritiesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecognizeCelebritiesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CelebrityFaces != nil {
+		serializeCelebrityList(s, schemas.RecognizeCelebritiesResponse_CelebrityFaces, v.CelebrityFaces)
+	}
+	if v.OrientationCorrection != "" {
+		s.WriteString(schemas.RecognizeCelebritiesResponse_OrientationCorrection, string(v.OrientationCorrection))
+	}
+	if v.UnrecognizedFaces != nil {
+		serializeComparedFaceList(s, schemas.RecognizeCelebritiesResponse_UnrecognizedFaces, v.UnrecognizedFaces)
+	}
+}
+func (v *RecognizeCelebritiesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RecognizeCelebritiesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RecognizeCelebritiesResponse_CelebrityFaces:
+			return deserializeCelebrityList(d, schemas.RecognizeCelebritiesResponse_CelebrityFaces, &v.CelebrityFaces)
+		case schemas.RecognizeCelebritiesResponse_OrientationCorrection:
+			var ev string
+			if err := d.ReadString(schemas.RecognizeCelebritiesResponse_OrientationCorrection, &ev); err != nil {
+				return err
+			}
+			v.OrientationCorrection = types.OrientationCorrection(ev)
+			return nil
+		case schemas.RecognizeCelebritiesResponse_UnrecognizedFaces:
+			return deserializeComparedFaceList(d, schemas.RecognizeCelebritiesResponse_UnrecognizedFaces, &v.UnrecognizedFaces)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationRecognizeCelebritiesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RecognizeCelebrities, schemas.RecognizeCelebritiesRequest, schemas.RecognizeCelebritiesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpRecognizeCelebrities{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RecognizeCelebrities, schemas.RecognizeCelebritiesRequest, schemas.RecognizeCelebritiesResponse), output: &RecognizeCelebritiesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpRecognizeCelebrities{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "RecognizeCelebrities"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpRecognizeCelebritiesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opRecognizeCelebrities(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -194,22 +192,8 @@ func (c *Client) addOperationRecognizeCelebritiesMiddlewares(stack *middleware.S
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opRecognizeCelebrities(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "RecognizeCelebrities",
-	}
 }

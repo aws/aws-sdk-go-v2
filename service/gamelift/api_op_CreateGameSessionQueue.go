@@ -4,19 +4,17 @@ package gamelift
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/gamelift/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/gamelift/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 //	This API works with the following fleet types: EC2, Anywhere, Container
 //
 // Creates a placement queue that processes requests for new game sessions. A
-// queue uses FleetIQ algorithms to locate the best available placement locations
-// for a new game session, and then prompts the game server process to start a new
-// game session.
+// queue finds the best available game server, then prompts it to start a new game
+// session.
 //
 // A game session queue is configured with a set of destinations (Amazon GameLift
 // Servers fleets or aliases) that determine where the queue can place new game
@@ -62,6 +60,13 @@ import (
 //   - Required parameters Name and Destinations
 //
 //   - PlayerLatencyPolicies
+//
+//   - Create a queue that delivers game session placement insight logs to one or
+//     more log destinations.
+//
+//   - Required parameters Name and Destinations
+//
+//   - LogConfiguration
 //
 // # Results
 //
@@ -126,6 +131,13 @@ type CreateGameSessionQueueInput struct {
 	// queue location.
 	FilterConfiguration *types.FilterConfiguration
 
+	// An optional configuration that delivers game session placement insight logs to
+	// one or more destinations of your choice. Use these logs to diagnose why a game
+	// session placement is FULFILLED , CANCELLED , TIMED_OUT , or FAILED , which
+	// locations were evaluated, and the latency and cost factors that influenced each
+	// decision.
+	LogConfiguration *types.GameSessionQueueLogConfiguration
+
 	// An SNS topic ARN that is set up to receive game session placement
 	// notifications. See [Setting up notifications for game session placement].
 	//
@@ -139,13 +151,13 @@ type CreateGameSessionQueueInput struct {
 	PlayerLatencyPolicies []types.PlayerLatencyPolicy
 
 	// Custom settings to use when prioritizing destinations and locations for game
-	// session placements. This configuration replaces the FleetIQ default
-	// prioritization process. Priority types that are not explicitly named will be
-	// automatically applied at the end of the prioritization process.
+	// session placements. This configuration replaces the default prioritization
+	// process. Priority types that are not explicitly named will be automatically
+	// applied at the end of the prioritization process.
 	PriorityConfiguration *types.PriorityConfiguration
 
 	// A list of labels to assign to the new game session queue resource. Tags are
-	// developer-defined key-value pairs. Tagging Amazon Web Services resources are
+	// developer-defined key-value pairs. Tagging Amazon Web Services resources is
 	// useful for resource management, access management and cost allocation. For more
 	// information, see [Tagging Amazon Web Services Resources]in the Amazon Web Services General Reference.
 	//
@@ -163,6 +175,51 @@ type CreateGameSessionQueueInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateGameSessionQueueInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateGameSessionQueueInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateGameSessionQueueInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomEventData != nil {
+		s.WriteString(schemas.CreateGameSessionQueueInput_CustomEventData, *v.CustomEventData)
+	}
+	if v.Destinations != nil {
+		serializeGameSessionQueueDestinationList(s, schemas.CreateGameSessionQueueInput_Destinations, v.Destinations)
+	}
+	if v.FilterConfiguration != nil {
+		s.WriteStruct(schemas.CreateGameSessionQueueInput_FilterConfiguration)
+		v.FilterConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LogConfiguration != nil {
+		s.WriteStruct(schemas.CreateGameSessionQueueInput_LogConfiguration)
+		v.LogConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateGameSessionQueueInput_Name, *v.Name)
+	}
+	if v.NotificationTarget != nil {
+		s.WriteString(schemas.CreateGameSessionQueueInput_NotificationTarget, *v.NotificationTarget)
+	}
+	if v.PlayerLatencyPolicies != nil {
+		serializePlayerLatencyPolicyList(s, schemas.CreateGameSessionQueueInput_PlayerLatencyPolicies, v.PlayerLatencyPolicies)
+	}
+	if v.PriorityConfiguration != nil {
+		s.WriteStruct(schemas.CreateGameSessionQueueInput_PriorityConfiguration)
+		v.PriorityConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateGameSessionQueueInput_Tags, v.Tags)
+	}
+	if v.TimeoutInSeconds != nil {
+		s.WriteInt32(schemas.CreateGameSessionQueueInput_TimeoutInSeconds, *v.TimeoutInSeconds)
+	}
+}
+
 type CreateGameSessionQueueOutput struct {
 
 	// An object that describes the newly created game session queue.
@@ -174,65 +231,44 @@ type CreateGameSessionQueueOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateGameSessionQueueOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateGameSessionQueueOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateGameSessionQueueOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GameSessionQueue != nil {
+		s.WriteStruct(schemas.CreateGameSessionQueueOutput_GameSessionQueue)
+		v.GameSessionQueue.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateGameSessionQueueOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateGameSessionQueueOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateGameSessionQueueOutput_GameSessionQueue:
+			v.GameSessionQueue = &types.GameSessionQueue{}
+			return v.GameSessionQueue.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateGameSessionQueueMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateGameSessionQueue, schemas.CreateGameSessionQueueInput, schemas.CreateGameSessionQueueOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&smithyRpcv2cbor_serializeOpCreateGameSessionQueue{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateGameSessionQueue, schemas.CreateGameSessionQueueInput, schemas.CreateGameSessionQueueOutput), output: &CreateGameSessionQueueOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&smithyRpcv2cbor_deserializeOpCreateGameSessionQueue{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateGameSessionQueue"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
@@ -242,12 +278,6 @@ func (c *Client) addOperationCreateGameSessionQueueMiddlewares(stack *middleware
 		return err
 	}
 	if err = addOpCreateGameSessionQueueValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateGameSessionQueue(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -262,22 +292,8 @@ func (c *Client) addOperationCreateGameSessionQueueMiddlewares(stack *middleware
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateGameSessionQueue(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateGameSessionQueue",
-	}
 }

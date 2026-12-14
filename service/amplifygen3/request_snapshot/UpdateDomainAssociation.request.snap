@@ -1,0 +1,5 @@
+PATCH /apps/__AppName__/domains/__DomainName__
+
+Content-Type: application/json
+
+{"Routing":{"alias":{"AliasArn":"__AliasArn__"}}}

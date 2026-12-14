@@ -4,11 +4,10 @@ package servicecatalog
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/servicecatalog/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/servicecatalog/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Gets information about the specified product.
@@ -48,6 +47,24 @@ type DescribeProductInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeProductInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeProductInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeProductInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceptLanguage != nil {
+		s.WriteString(schemas.DescribeProductInput_AcceptLanguage, *v.AcceptLanguage)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.DescribeProductInput_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.DescribeProductInput_Name, *v.Name)
+	}
+}
+
 type DescribeProductOutput struct {
 
 	// Information about the associated budgets.
@@ -68,74 +85,65 @@ type DescribeProductOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeProductOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeProductOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeProductOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Budgets != nil {
+		serializeBudgets(s, schemas.DescribeProductOutput_Budgets, v.Budgets)
+	}
+	if v.LaunchPaths != nil {
+		serializeLaunchPaths(s, schemas.DescribeProductOutput_LaunchPaths, v.LaunchPaths)
+	}
+	if v.ProductViewSummary != nil {
+		s.WriteStruct(schemas.DescribeProductOutput_ProductViewSummary)
+		v.ProductViewSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProvisioningArtifacts != nil {
+		serializeProvisioningArtifacts(s, schemas.DescribeProductOutput_ProvisioningArtifacts, v.ProvisioningArtifacts)
+	}
+}
+func (v *DescribeProductOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeProductOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeProductOutput_Budgets:
+			return deserializeBudgets(d, schemas.DescribeProductOutput_Budgets, &v.Budgets)
+		case schemas.DescribeProductOutput_LaunchPaths:
+			return deserializeLaunchPaths(d, schemas.DescribeProductOutput_LaunchPaths, &v.LaunchPaths)
+		case schemas.DescribeProductOutput_ProductViewSummary:
+			v.ProductViewSummary = &types.ProductViewSummary{}
+			return v.ProductViewSummary.Deserialize(d)
+		case schemas.DescribeProductOutput_ProvisioningArtifacts:
+			return deserializeProvisioningArtifacts(d, schemas.DescribeProductOutput_ProvisioningArtifacts, &v.ProvisioningArtifacts)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeProductMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeProduct, schemas.DescribeProductInput, schemas.DescribeProductOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpDescribeProduct{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeProduct, schemas.DescribeProductInput, schemas.DescribeProductOutput), output: &DescribeProductOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpDescribeProduct{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeProduct"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeProduct(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -150,22 +158,8 @@ func (c *Client) addOperationDescribeProductMiddlewares(stack *middleware.Stack,
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDescribeProduct(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeProduct",
-	}
 }

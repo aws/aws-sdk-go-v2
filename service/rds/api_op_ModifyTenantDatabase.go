@@ -4,11 +4,10 @@ package rds
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies an existing tenant database in a DB instance. You can change the
@@ -160,6 +159,36 @@ type ModifyTenantDatabaseInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyTenantDatabaseInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyTenantDatabaseMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyTenantDatabaseInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DBInstanceIdentifier != nil {
+		s.WriteString(schemas.ModifyTenantDatabaseMessage_DBInstanceIdentifier, *v.DBInstanceIdentifier)
+	}
+	if v.ManageMasterUserPassword != nil {
+		s.WriteBool(schemas.ModifyTenantDatabaseMessage_ManageMasterUserPassword, *v.ManageMasterUserPassword)
+	}
+	if v.MasterUserPassword != nil {
+		s.WriteString(schemas.ModifyTenantDatabaseMessage_MasterUserPassword, *v.MasterUserPassword)
+	}
+	if v.MasterUserSecretKmsKeyId != nil {
+		s.WriteString(schemas.ModifyTenantDatabaseMessage_MasterUserSecretKmsKeyId, *v.MasterUserSecretKmsKeyId)
+	}
+	if v.NewTenantDBName != nil {
+		s.WriteString(schemas.ModifyTenantDatabaseMessage_NewTenantDBName, *v.NewTenantDBName)
+	}
+	if v.RotateMasterUserPassword != nil {
+		s.WriteBool(schemas.ModifyTenantDatabaseMessage_RotateMasterUserPassword, *v.RotateMasterUserPassword)
+	}
+	if v.TenantDBName != nil {
+		s.WriteString(schemas.ModifyTenantDatabaseMessage_TenantDBName, *v.TenantDBName)
+	}
+}
+
 type ModifyTenantDatabaseOutput struct {
 
 	// A tenant database in the DB instance. This data type is an element in the
@@ -172,77 +201,50 @@ type ModifyTenantDatabaseOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyTenantDatabaseOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyTenantDatabaseResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyTenantDatabaseOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TenantDatabase != nil {
+		s.WriteStruct(schemas.ModifyTenantDatabaseResult_TenantDatabase)
+		v.TenantDatabase.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ModifyTenantDatabaseOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyTenantDatabaseResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyTenantDatabaseResult_TenantDatabase:
+			v.TenantDatabase = &types.TenantDatabase{}
+			return v.TenantDatabase.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyTenantDatabaseMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyTenantDatabase, schemas.ModifyTenantDatabaseMessage, schemas.ModifyTenantDatabaseResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpModifyTenantDatabase{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyTenantDatabase, schemas.ModifyTenantDatabaseMessage, schemas.ModifyTenantDatabaseResult), output: &ModifyTenantDatabaseOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpModifyTenantDatabase{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyTenantDatabase"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyTenantDatabaseValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyTenantDatabase(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -257,22 +259,8 @@ func (c *Client) addOperationModifyTenantDatabaseMiddlewares(stack *middleware.S
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyTenantDatabase(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyTenantDatabase",
-	}
 }

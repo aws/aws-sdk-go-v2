@@ -1,0 +1,5 @@
+POST /
+
+Content-Type: application/x-www-form-urlencoded
+
+Action=CreateSecondaryNetworkAclEntries&DryRun=true&Entry.1.Action=allow&Entry.1.Direction=ingress&Entry.1.IcmpTypeCode.Code=1&Entry.1.IcmpTypeCode.Type=1&Entry.1.Ipv4CidrBlock=__Ipv4CidrBlock__&Entry.1.Ipv6CidrBlock=__Ipv6CidrBlock__&Entry.1.PortRange.From=1&Entry.1.PortRange.To=1&Entry.1.Protocol=1&Entry.1.RuleNumber=1&Entry.2.Action=allow&Entry.2.Direction=ingress&Entry.2.IcmpTypeCode.Code=1&Entry.2.IcmpTypeCode.Type=1&Entry.2.Ipv4CidrBlock=__Ipv4CidrBlock__&Entry.2.Ipv6CidrBlock=__Ipv6CidrBlock__&Entry.2.PortRange.From=1&Entry.2.PortRange.To=1&Entry.2.Protocol=1&Entry.2.RuleNumber=1&SecondaryNetworkAclId=__SecondaryNetworkAclId__&Version=2016-11-15

@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/UpdateWorkspaceImagePermission
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nAllowCopyImageõgImageIdk__ImageId__oSharedAccountIds__SharedAccountId__ÿ

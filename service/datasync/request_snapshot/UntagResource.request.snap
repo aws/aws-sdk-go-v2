@@ -1,0 +1,7 @@
+POST /service/FmrsService/operation/UntagResource
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿dKeysŸj__Member__j__Member__ÿkResourceArno__ResourceArn__ÿ

@@ -5,11 +5,11 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithytime "github.com/aws/smithy-go/time"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	smithywaiter "github.com/aws/smithy-go/waiter"
 	"time"
 )
@@ -87,6 +87,30 @@ type DescribeStoreImageTasksInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeStoreImageTasksInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeStoreImageTasksRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeStoreImageTasksInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeStoreImageTasksRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeStoreImageTasksRequest_Filters, v.Filters)
+	}
+	if v.ImageIds != nil {
+		serializeImageIdList(s, schemas.DescribeStoreImageTasksRequest_ImageIds, v.ImageIds)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeStoreImageTasksRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeStoreImageTasksRequest_NextToken, *v.NextToken)
+	}
+}
+
 type DescribeStoreImageTasksOutput struct {
 
 	// The token to include in another request to get the next page of items. This
@@ -102,74 +126,50 @@ type DescribeStoreImageTasksOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeStoreImageTasksOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeStoreImageTasksResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeStoreImageTasksOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeStoreImageTasksResult_NextToken, *v.NextToken)
+	}
+	if v.StoreImageTaskResults != nil {
+		serializeStoreImageTaskResultSet(s, schemas.DescribeStoreImageTasksResult_StoreImageTaskResults, v.StoreImageTaskResults)
+	}
+}
+func (v *DescribeStoreImageTasksOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeStoreImageTasksResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeStoreImageTasksResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeStoreImageTasksResult_NextToken, v.NextToken)
+		case schemas.DescribeStoreImageTasksResult_StoreImageTaskResults:
+			return deserializeStoreImageTaskResultSet(d, schemas.DescribeStoreImageTasksResult_StoreImageTaskResults, &v.StoreImageTaskResults)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeStoreImageTasksMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeStoreImageTasks, schemas.DescribeStoreImageTasksRequest, schemas.DescribeStoreImageTasksResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeStoreImageTasks{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeStoreImageTasks, schemas.DescribeStoreImageTasksRequest, schemas.DescribeStoreImageTasksResult), output: &DescribeStoreImageTasksOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeStoreImageTasks{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeStoreImageTasks"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeStoreImageTasks(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -182,12 +182,6 @@ func (c *Client) addOperationDescribeStoreImageTasksMiddlewares(stack *middlewar
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -532,11 +526,3 @@ type DescribeStoreImageTasksAPIClient interface {
 }
 
 var _ DescribeStoreImageTasksAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeStoreImageTasks(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeStoreImageTasks",
-	}
-}

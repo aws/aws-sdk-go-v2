@@ -1,0 +1,7 @@
+POST /service/AmazonMemoryDB/operation/BatchUpdateCluster
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿lClusterNamesŸj__Member__j__Member__ÿmServiceUpdate¿xServiceUpdateNameToApplyx__ServiceUpdateNameToApply__ÿÿ

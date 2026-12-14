@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Allocate a CIDR from an IPAM pool. The Region you use should be the IPAM pool
@@ -109,6 +109,45 @@ type AllocateIpamPoolCidrInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AllocateIpamPoolCidrInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AllocateIpamPoolCidrRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AllocateIpamPoolCidrInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllowedCidrs != nil {
+		serializeIpamPoolAllocationAllowedCidrs(s, schemas.AllocateIpamPoolCidrRequest_AllowedCidrs, v.AllowedCidrs)
+	}
+	if v.Cidr != nil {
+		s.WriteString(schemas.AllocateIpamPoolCidrRequest_Cidr, *v.Cidr)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.AllocateIpamPoolCidrRequest_ClientToken, *v.ClientToken)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.AllocateIpamPoolCidrRequest_Description, *v.Description)
+	}
+	if v.DisallowedCidrs != nil {
+		serializeIpamPoolAllocationDisallowedCidrs(s, schemas.AllocateIpamPoolCidrRequest_DisallowedCidrs, v.DisallowedCidrs)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.AllocateIpamPoolCidrRequest_DryRun, *v.DryRun)
+	}
+	if v.IpamPoolId != nil {
+		s.WriteString(schemas.AllocateIpamPoolCidrRequest_IpamPoolId, *v.IpamPoolId)
+	}
+	if v.NetmaskLength != nil {
+		s.WriteInt32(schemas.AllocateIpamPoolCidrRequest_NetmaskLength, *v.NetmaskLength)
+	}
+	if v.PreviewNextCidr != nil {
+		s.WriteBool(schemas.AllocateIpamPoolCidrRequest_PreviewNextCidr, *v.PreviewNextCidr)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.AllocateIpamPoolCidrRequest_TagSpecifications, v.TagSpecifications)
+	}
+}
+
 type AllocateIpamPoolCidrOutput struct {
 
 	// Information about the allocation created.
@@ -120,65 +159,44 @@ type AllocateIpamPoolCidrOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AllocateIpamPoolCidrOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AllocateIpamPoolCidrResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AllocateIpamPoolCidrOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IpamPoolAllocation != nil {
+		s.WriteStruct(schemas.AllocateIpamPoolCidrResult_IpamPoolAllocation)
+		v.IpamPoolAllocation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AllocateIpamPoolCidrOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AllocateIpamPoolCidrResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AllocateIpamPoolCidrResult_IpamPoolAllocation:
+			v.IpamPoolAllocation = &types.IpamPoolAllocation{}
+			return v.IpamPoolAllocation.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationAllocateIpamPoolCidrMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AllocateIpamPoolCidr, schemas.AllocateIpamPoolCidrRequest, schemas.AllocateIpamPoolCidrResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpAllocateIpamPoolCidr{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AllocateIpamPoolCidr, schemas.AllocateIpamPoolCidrRequest, schemas.AllocateIpamPoolCidrResult), output: &AllocateIpamPoolCidrOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpAllocateIpamPoolCidr{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "AllocateIpamPoolCidr"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -188,12 +206,6 @@ func (c *Client) addOperationAllocateIpamPoolCidrMiddlewares(stack *middleware.S
 		return err
 	}
 	if err = addOpAllocateIpamPoolCidrValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opAllocateIpamPoolCidr(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -206,12 +218,6 @@ func (c *Client) addOperationAllocateIpamPoolCidrMiddlewares(stack *middleware.S
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -251,12 +257,4 @@ func (m *idempotencyToken_initializeOpAllocateIpamPoolCidr) HandleInitialize(ctx
 }
 func addIdempotencyToken_opAllocateIpamPoolCidrMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpAllocateIpamPoolCidr{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opAllocateIpamPoolCidr(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "AllocateIpamPoolCidr",
-	}
 }

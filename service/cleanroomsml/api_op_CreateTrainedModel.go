@@ -4,11 +4,10 @@ package cleanroomsml
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cleanroomsml/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cleanroomsml/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a trained model from an associated configured model algorithm using
@@ -82,6 +81,10 @@ type CreateTrainedModelInput struct {
 	// decrypt customer-owned data in the trained ML model and the associated data.
 	KmsKeyArn *string
 
+	// The account ID of the member that is responsible for paying for model training
+	// costs.
+	MlModelTrainingPayerAccountId *string
+
 	// The criteria that is used to stop model training.
 	StoppingCondition *types.StoppingCondition
 
@@ -131,6 +134,61 @@ type CreateTrainedModelInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateTrainedModelInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTrainedModelRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTrainedModelInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConfiguredModelAlgorithmAssociationArn != nil {
+		s.WriteString(schemas.CreateTrainedModelRequest_configuredModelAlgorithmAssociationArn, *v.ConfiguredModelAlgorithmAssociationArn)
+	}
+	if v.DataChannels != nil {
+		serializeModelTrainingDataChannels(s, schemas.CreateTrainedModelRequest_dataChannels, v.DataChannels)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateTrainedModelRequest_description, *v.Description)
+	}
+	if v.Environment != nil {
+		serializeEnvironment(s, schemas.CreateTrainedModelRequest_environment, v.Environment)
+	}
+	if v.Hyperparameters != nil {
+		serializeHyperParameters(s, schemas.CreateTrainedModelRequest_hyperparameters, v.Hyperparameters)
+	}
+	if v.IncrementalTrainingDataChannels != nil {
+		serializeIncrementalTrainingDataChannels(s, schemas.CreateTrainedModelRequest_incrementalTrainingDataChannels, v.IncrementalTrainingDataChannels)
+	}
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.CreateTrainedModelRequest_kmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.MembershipIdentifier != nil {
+		s.WriteString(schemas.CreateTrainedModelRequest_membershipIdentifier, *v.MembershipIdentifier)
+	}
+	if v.MlModelTrainingPayerAccountId != nil {
+		s.WriteString(schemas.CreateTrainedModelRequest_mlModelTrainingPayerAccountId, *v.MlModelTrainingPayerAccountId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateTrainedModelRequest_name, *v.Name)
+	}
+	if v.ResourceConfig != nil {
+		s.WriteStruct(schemas.CreateTrainedModelRequest_resourceConfig)
+		v.ResourceConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StoppingCondition != nil {
+		s.WriteStruct(schemas.CreateTrainedModelRequest_stoppingCondition)
+		v.StoppingCondition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateTrainedModelRequest_tags, v.Tags)
+	}
+	if v.TrainingInputMode != "" {
+		s.WriteString(schemas.CreateTrainedModelRequest_trainingInputMode, string(v.TrainingInputMode))
+	}
+}
+
 type CreateTrainedModelOutput struct {
 
 	// The Amazon Resource Name (ARN) of the trained model.
@@ -152,77 +210,54 @@ type CreateTrainedModelOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateTrainedModelOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTrainedModelResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTrainedModelOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TrainedModelArn != nil {
+		s.WriteString(schemas.CreateTrainedModelResponse_trainedModelArn, *v.TrainedModelArn)
+	}
+	if v.VersionIdentifier != nil {
+		s.WriteString(schemas.CreateTrainedModelResponse_versionIdentifier, *v.VersionIdentifier)
+	}
+}
+func (v *CreateTrainedModelOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateTrainedModelResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateTrainedModelResponse_trainedModelArn:
+			v.TrainedModelArn = new(string)
+			return d.ReadString(schemas.CreateTrainedModelResponse_trainedModelArn, v.TrainedModelArn)
+		case schemas.CreateTrainedModelResponse_versionIdentifier:
+			v.VersionIdentifier = new(string)
+			return d.ReadString(schemas.CreateTrainedModelResponse_versionIdentifier, v.VersionIdentifier)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateTrainedModelMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTrainedModel, schemas.CreateTrainedModelRequest, schemas.CreateTrainedModelResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateTrainedModel{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTrainedModel, schemas.CreateTrainedModelRequest, schemas.CreateTrainedModelResponse), output: &CreateTrainedModelOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateTrainedModel{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateTrainedModel"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateTrainedModelValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateTrainedModel(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -237,22 +272,8 @@ func (c *Client) addOperationCreateTrainedModelMiddlewares(stack *middleware.Sta
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateTrainedModel(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateTrainedModel",
-	}
 }

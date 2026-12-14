@@ -1,0 +1,5 @@
+POST /workgroups/__WorkGroup__/prepared-statements
+
+Content-Type: application/json
+
+{"Description":"__Description__","QueryStatement":"__QueryStatement__","StatementName":"__StatementName__"}

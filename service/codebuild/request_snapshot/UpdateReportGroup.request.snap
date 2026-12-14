@@ -1,0 +1,7 @@
+POST /service/CodeBuild_20161006/operation/UpdateReportGroup
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿carng__Arn__lexportConfig¿pexportConfigTypebS3ms3Destination¿fbucketj__Bucket__kbucketOwnero__BucketOwner__rencryptionDisabledõmencryptionKeyq__EncryptionKey__ipackagingcZIPdpathh__Path__ÿÿdtagsŸ¿ckeyg__Key__evaluei__Value__ÿ¿ckeyg__Key__evaluei__Value__ÿÿÿ

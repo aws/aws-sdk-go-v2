@@ -15,6 +15,7 @@ import (
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/aws/middleware"
+	internalio "github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager/internal/io"
 	"github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager/types"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
 	s3types "github.com/aws/aws-sdk-go-v2/service/s3/types"
@@ -99,6 +100,9 @@ type DownloadObjectInput struct {
 	//
 	// [RFC 7232]: https://tools.ietf.org/html/rfc7232
 	IfUnmodifiedSince *time.Time
+
+	// Downloads the specified byte range of an object. This field only applies when GetObjectType is GetObjectRanges
+	Range *string
 
 	// Confirms that the requester knows that they will be charged for the request.
 	// Bucket owners need not specify this parameter in their requests. If either the
@@ -558,18 +562,23 @@ type downloader struct {
 	err error
 
 	emitter *singleObjectProgressEmitter
+
+	writer *internalio.AsyncWriterAt
+
+	directIO bool
 }
 
 func (d *downloader) download(ctx context.Context) (*DownloadObjectOutput, error) {
 	if err := d.init(); err != nil {
 		return nil, fmt.Errorf("unable to initialize download: %w", err)
 	}
+	defer d.writer.Stop()
 
 	clientOptions := []func(*s3.Options){
 		func(o *s3.Options) {
 			o.APIOptions = append(o.APIOptions,
-				middleware.AddSDKAgentKey(middleware.FeatureMetadata, userAgentKey),
-				addFeatureUserAgent,
+				middleware.AddSDKAgentKeyValue(middleware.FeatureMetadata, userAgentKey, goModuleVersion),
+				addFeatureUserAgent(d.userAgentFeatures()...),
 			)
 		}}
 
@@ -577,7 +586,9 @@ func (d *downloader) download(ctx context.Context) (*DownloadObjectOutput, error
 	if d.options.GetObjectType == types.GetObjectParts {
 		output = d.getChunk(ctx, 1, "", clientOptions...)
 		if d.err != nil {
-			d.emitter.Failed(ctx, d.err)
+			freshCtx, cancel := d.freshContext(ctx)
+			defer cancel()
+			d.emitter.Failed(freshCtx, d.err)
 			return output, d.err
 		}
 
@@ -594,7 +605,7 @@ func (d *downloader) download(ctx context.Context) (*DownloadObjectOutput, error
 					break
 				}
 
-				ch <- dlChunk{w: d.in.WriterAt, start: d.pos - d.offset, part: i}
+				ch <- dlChunk{start: d.pos - d.offset, part: i, sink: d.writer}
 				d.pos += partSize
 			}
 
@@ -602,15 +613,39 @@ func (d *downloader) download(ctx context.Context) (*DownloadObjectOutput, error
 			d.wg.Wait()
 		}
 	} else {
+		if rng := aws.ToString(d.in.Range); rng != "" {
+			rangeStart, rangeEnd, err := getReqRange(rng)
+			if err != nil {
+				freshCtx, cancel := d.freshContext(ctx)
+				defer cancel()
+				d.emitter.Failed(freshCtx, d.err)
+				return nil, err
+			}
+			d.offset = rangeStart
+			d.totalBytes = rangeEnd + 1
+			d.pos = rangeStart
+		}
 		d.getChunk(ctx, 0, d.byteRange(), clientOptions...)
 		if d.err != nil {
 			// early check to see if error is caused by range download a zero object
 			// which will always return an invalid range error from s3 side
+			//
+			// a caller-supplied range can also be unsatisfiable against a
+			// non-empty object, that is a real error and must not produce an
+			// empty result
 			var responseError interface {
 				HTTPStatusCode() int
 			}
-			if errors.As(d.err, &responseError) {
+			if errors.As(d.err, &responseError) && aws.ToString(d.in.Range) == "" {
 				if responseError.HTTPStatusCode() == http.StatusRequestedRangeNotSatisfiable {
+					if f, ok := d.in.WriterAt.(internalio.File); ok {
+						if err := f.Init(0, d.options.PartSizeBytes, getWriteSize(d.options.PartSizeBytes), false); err != nil {
+							freshCtx, cancel := d.freshContext(ctx)
+							defer cancel()
+							d.emitter.Failed(freshCtx, err)
+							return nil, err
+						}
+					}
 					out := &DownloadObjectOutput{
 						ContentLength: aws.Int64(0),
 					}
@@ -618,7 +653,9 @@ func (d *downloader) download(ctx context.Context) (*DownloadObjectOutput, error
 					return out, nil
 				}
 			}
-			d.emitter.Failed(ctx, d.err)
+			freshCtx, cancel := d.freshContext(ctx)
+			defer cancel()
+			d.emitter.Failed(freshCtx, d.err)
 			return nil, d.err
 		}
 		total := d.totalBytes
@@ -636,7 +673,7 @@ func (d *downloader) download(ctx context.Context) (*DownloadObjectOutput, error
 			}
 
 			// Queue the next range of bytes to read.
-			ch <- dlChunk{w: d.in.WriterAt, start: d.pos - d.offset, withRange: d.byteRange()}
+			ch <- dlChunk{start: d.pos - d.offset, withRange: d.byteRange(), sink: d.writer}
 			d.pos += d.options.PartSizeBytes
 		}
 
@@ -645,8 +682,27 @@ func (d *downloader) download(ctx context.Context) (*DownloadObjectOutput, error
 		d.wg.Wait()
 	}
 
+	// we've already Wait()ed on d.wg so we know that all of the downloaders
+	// are finished, now wait for the writers unless we've already failed, in
+	// which case Stop discards whatever is still queued
+	if d.err == nil {
+		d.writer.Wait()
+	}
+	d.writer.Stop()
+	if err := d.writer.Error(); err != nil {
+		d.err = err
+	}
+	if d.err == nil {
+		d.err = d.checkWritten()
+	}
+	if d.err == nil {
+		d.err = d.checkContiguous()
+	}
+
 	if d.err != nil {
-		d.emitter.Failed(ctx, d.err)
+		freshCtx, cancel := d.freshContext(ctx)
+		defer cancel()
+		d.emitter.Failed(freshCtx, d.err)
 		return nil, d.err
 	}
 
@@ -673,6 +729,7 @@ func (d *downloader) init() error {
 	d.emitter = &singleObjectProgressEmitter{
 		Listeners: d.options.ObjectProgressListeners,
 	}
+	d.writer = internalio.NewAsyncWriterAt(d.in.WriterAt, internalio.Pools.Pool(int(getWriteSize(d.options.PartSizeBytes))))
 
 	return nil
 }
@@ -699,7 +756,7 @@ func (d *downloader) downloadPart(ctx context.Context, ch chan dlChunk, clientOp
 // getChunk grabs a chunk of data from the body.
 // Not thread safe. Should only be used when grabbing data on a single thread.
 func (d *downloader) getChunk(ctx context.Context, part int32, rng string, clientOptions ...func(*s3.Options)) *DownloadObjectOutput {
-	chunk := dlChunk{w: d.in.WriterAt, start: d.pos - d.offset, part: part, withRange: rng}
+	chunk := dlChunk{start: d.pos - d.offset, part: part, withRange: rng, sink: d.writer}
 
 	output, err := d.downloadChunk(ctx, chunk, clientOptions...)
 	if err != nil {
@@ -721,13 +778,19 @@ func (d *downloader) downloadChunk(ctx context.Context, chunk dlChunk, clientOpt
 	if chunk.withRange != "" {
 		params.Range = aws.String(chunk.withRange)
 	}
-	if params.VersionId == nil && d.etag != "" {
-		params.IfMatch = aws.String(d.etag)
-	}
-
 	var out *s3.GetObjectOutput
 	var err error
 	for retry := 0; retry < d.options.PartBodyMaxRetries; retry++ {
+		select {
+		case <-d.writer.Done():
+			return nil, d.writer.Error()
+		default:
+		}
+
+		if params.VersionId == nil && d.etag != "" {
+			params.IfMatch = aws.String(d.etag)
+		}
+
 		out, err = d.tryDownloadChunk(ctx, params, &chunk, clientOptions...)
 		if err == nil {
 			break
@@ -742,19 +805,38 @@ func (d *downloader) downloadChunk(ctx context.Context, chunk dlChunk, clientOpt
 		} else {
 			return nil, err
 		}
-
-		chunk.cur = 0
 	}
 
 	var output *DownloadObjectOutput
 	if out != nil {
 		output = &DownloadObjectOutput{}
 		output.mapFromGetObjectOutput(out, params.ChecksumMode)
-		d.etagOnce.Do(func() {
-			d.etag = aws.ToString(out.ETag)
-		})
 	}
 	return output, err
+}
+
+const maxWriteSize = 8 * 1024 * 1024
+
+func getWriteSize(partSize int64) int64 {
+	if partSize <= 0 || partSize > maxWriteSize {
+		return maxWriteSize
+	}
+	return partSize
+}
+
+func (d *downloader) useDirectIO() bool {
+	return d.directIO && d.options.GetObjectType == types.GetObjectRanges
+}
+
+func (d *downloader) userAgentFeatures() []middleware.UserAgentFeature {
+	features := customPartSizeFeatures(d.options)
+	if _, ok := d.in.WriterAt.(internalio.File); ok {
+		features = append(features, middleware.UserAgentFeatureS3FilePath)
+	}
+	if d.useDirectIO() {
+		features = append(features, middleware.UserAgentFeatureS3TransferDirectIO)
+	}
+	return features
 }
 
 func (d *downloader) tryDownloadChunk(ctx context.Context, params *s3.GetObjectInput, chunk *dlChunk, clientOptions ...func(*s3.Options)) (*s3.GetObjectOutput, error) {
@@ -778,14 +860,43 @@ func (d *downloader) tryDownloadChunk(ctx context.Context, params *s3.GetObjectI
 		}
 	}
 
+	if params.PartNumber != nil && out.ContentRange != nil {
+		// The parts of a multipart object may have unequal sizes, so the
+		// queue-time chunk start — computed by advancing part 1's size once
+		// per part — can point at the wrong offset. The part's absolute
+		// offset in the assembled object is authoritative in the response
+		// Content-Range; correct the write offset from it.
+		respStart, _, err := getRespRange(aws.ToString(out.ContentRange))
+		if err != nil {
+			return nil, err
+		}
+		chunk.start = respStart
+	}
+
+	d.etagOnce.Do(func() {
+		d.etag = aws.ToString(out.ETag)
+	})
+
+	var initErr error
 	d.totalBytesOnce.Do(func() {
 		d.setTotalBytes(out)
-		d.emitter.Start(ctx, d.in, d.totalBytes)
-	}) // Set total in first GET
+		d.emitter.Start(ctx, d.in, d.totalBytes-d.offset)
+
+		if i, ok := d.in.WriterAt.(internalio.File); ok {
+			if err := i.Init(d.totalBytes-d.offset, d.options.PartSizeBytes, getWriteSize(d.options.PartSizeBytes), d.useDirectIO()); err != nil {
+				initErr = err
+				return
+			}
+		}
+		d.writer.Start()
+	})
+	if initErr != nil {
+		return nil, initErr
+	}
 
 	var n int64
 	defer out.Body.Close()
-	n, err = io.Copy(chunk, out.Body)
+	n, err = chunk.ReadFrom(out.Body)
 	if err != nil {
 		return nil, &errReadingBody{err: err}
 	}
@@ -822,6 +933,34 @@ func (d *downloader) setTotalBytes(resp *s3.GetObjectOutput) {
 	}
 }
 
+// checkWritten reports an error if the bytes delivered to the writer don't
+// exactly cover the requested span. Every chunk is range-checked on its own,
+// this catches gaps or overlaps in how the chunks were planned.
+func (d *downloader) checkWritten() error {
+	want := d.totalBytes - d.offset
+	if got := d.written.Load(); got != want {
+		return fmt.Errorf("downloaded %d bytes, expected %d", got, want)
+	}
+	return nil
+}
+
+// checkContiguous reports an error if the writes that reached the writer don't
+// tile the requested span with no gaps or overlaps. checkWritten only compares
+// totals, which can agree even when the bytes landed at the wrong offsets.
+func (d *downloader) checkContiguous() error {
+	if err := d.writer.CheckContiguous(d.totalBytes - d.offset); err != nil {
+		return fmt.Errorf("writes not contiguous: %w", err)
+	}
+	return nil
+}
+
+func (d *downloader) freshContext(ctx context.Context) (context.Context, context.CancelFunc) {
+	if d.options.FailTimeout <= 0 {
+		return ctx, func() {}
+	}
+	return context.WithTimeout(context.Background(), d.options.FailTimeout)
+}
+
 func (d *downloader) setOutput(resp *DownloadObjectOutput) {
 	d.m.Lock()
 	defer d.m.Unlock()
@@ -843,14 +982,22 @@ func (d *downloader) byteRange() string {
 
 func getReqRange(rng string) (int64, int64, error) {
 	// rng fmt "bytes=start-end"
-	ranges := strings.Split(strings.Split(rng, "=")[1], "-")
-	start, err := strconv.ParseInt(ranges[0], 10, 64)
-	if err != nil {
-		return 0, 0, fmt.Errorf("error when parsing request start: %v", err)
+	rangeFmt := strings.Split(rng, "=")
+	if len(rangeFmt) != 2 {
+		return -1, -1, fmt.Errorf("invalid range format %s, should be bytes=start-end format", rng)
 	}
-	end, err := strconv.ParseInt(ranges[1], 10, 64)
+	startEnd := strings.Split(rangeFmt[1], "-")
+	if len(startEnd) != 2 {
+		return -1, -1, fmt.Errorf("invalid range format %s, should be bytes=start-end format", rng)
+	}
+
+	start, err := strconv.ParseInt(startEnd[0], 10, 64)
 	if err != nil {
-		return 0, 0, fmt.Errorf("error when parsing request end: %v", err)
+		return -1, -1, fmt.Errorf("invalid range start %v", err)
+	}
+	end, err := strconv.ParseInt(startEnd[1], 10, 64)
+	if err != nil {
+		return -1, -1, fmt.Errorf("invalid range end %v", err)
 	}
 	return start, end, nil
 }
@@ -860,11 +1007,11 @@ func getRespRange(rng string) (int64, int64, error) {
 	ranges := strings.Split(strings.Split(strings.Split(rng, " ")[1], "/")[0], "-")
 	start, err := strconv.ParseInt(ranges[0], 10, 64)
 	if err != nil {
-		return 0, 0, fmt.Errorf("error when parsing response start: %v", err)
+		return -1, -1, fmt.Errorf("error when parsing response start: %v", err)
 	}
 	end, err := strconv.ParseInt(ranges[1], 10, 64)
 	if err != nil {
-		return 0, 0, fmt.Errorf("error when parsing response end: %v", err)
+		return -1, -1, fmt.Errorf("error when parsing response end: %v", err)
 	}
 	return start, end, nil
 }
@@ -881,21 +1028,4 @@ func (d *downloader) setErr(e error) {
 	defer d.m.Unlock()
 
 	d.err = e
-}
-
-type dlChunk struct {
-	w io.WriterAt
-
-	start int64
-	cur   int64
-
-	part      int32
-	withRange string
-}
-
-func (c *dlChunk) Write(p []byte) (int, error) {
-	n, err := c.w.WriteAt(p, c.start+c.cur)
-	c.cur += int64(n)
-
-	return n, err
 }

@@ -1,0 +1,5 @@
+POST /GetApiKey
+
+Content-Type: application/json
+
+{"credentialProviderArn":"__CredentialProviderArn__"}

@@ -324,6 +324,9 @@
                     "target": "com.amazonaws.neptune#DescribePendingMaintenanceActions"
                 },
                 {
+                    "target": "com.amazonaws.neptune#DescribeServerlessV2PlatformVersions"
+                },
+                {
                     "target": "com.amazonaws.neptune#DescribeValidDBInstanceModifications"
                 },
                 {
@@ -418,6 +421,218 @@
                 "smithy.api#title": "Amazon Neptune",
                 "smithy.api#xmlNamespace": {
                     "uri": "http://rds.amazonaws.com/doc/2014-10-31/"
+                },
+                "smithy.rules#endpointBdd": {
+                    "version": "1.1",
+                    "parameters": {
+                        "Region": {
+                            "builtIn": "AWS::Region",
+                            "required": false,
+                            "documentation": "The AWS region used to dispatch the request.",
+                            "type": "string"
+                        },
+                        "UseDualStack": {
+                            "builtIn": "AWS::UseDualStack",
+                            "required": true,
+                            "default": false,
+                            "documentation": "When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.",
+                            "type": "boolean"
+                        },
+                        "UseFIPS": {
+                            "builtIn": "AWS::UseFIPS",
+                            "required": true,
+                            "default": false,
+                            "documentation": "When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.",
+                            "type": "boolean"
+                        },
+                        "Endpoint": {
+                            "builtIn": "SDK::Endpoint",
+                            "required": false,
+                            "documentation": "Override the endpoint used to send this request",
+                            "type": "string"
+                        }
+                    },
+                    "conditions": [
+                        {
+                            "fn": "isSet",
+                            "argv": [
+                                {
+                                    "ref": "Endpoint"
+                                }
+                            ]
+                        },
+                        {
+                            "fn": "isSet",
+                            "argv": [
+                                {
+                                    "ref": "Region"
+                                }
+                            ]
+                        },
+                        {
+                            "fn": "aws.partition",
+                            "argv": [
+                                {
+                                    "ref": "Region"
+                                }
+                            ],
+                            "assign": "PartitionResult"
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "ref": "UseFIPS"
+                                },
+                                true
+                            ]
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "ref": "UseDualStack"
+                                },
+                                true
+                            ]
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "supportsDualStack"
+                                    ]
+                                },
+                                true
+                            ]
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "supportsFIPS"
+                                    ]
+                                },
+                                true
+                            ]
+                        },
+                        {
+                            "fn": "stringEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "name"
+                                    ]
+                                },
+                                "aws-us-gov"
+                            ]
+                        }
+                    ],
+                    "results": [
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: FIPS and custom endpoint are not supported",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: Dualstack and custom endpoint are not supported",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": {
+                                    "ref": "Endpoint"
+                                },
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://rds-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "FIPS and DualStack are enabled, but this partition does not support one or both",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://rds.{Region}.amazonaws.com",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://rds-fips.{Region}.{PartitionResult#dnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "FIPS is enabled but this partition does not support FIPS",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://rds.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "DualStack is enabled but this partition does not support DualStack",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://rds.{Region}.{PartitionResult#dnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: Missing Region",
+                            "type": "error"
+                        }
+                    ],
+                    "root": 2,
+                    "nodeCount": 14,
+                    "nodes": "/////wAAAAH/////AAAAAAAAAA0AAAADAAAAAQAAAAQF9eEMAAAAAgAAAAUF9eEMAAAAAwAAAAgAAAAGAAAABAAAAAcF9eELAAAABQX14QkF9eEKAAAABAAAAAsAAAAJAAAABgAAAAoF9eEIAAAABwX14QYF9eEHAAAABQAAAAwF9eEFAAAABgX14QQF9eEFAAAAAwX14QEAAAAOAAAABAX14QIF9eED"
                 },
                 "smithy.rules#endpointRuleSet": {
                     "version": "1.0",
@@ -1661,6 +1876,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The Provisioned IOPS (I/O operations per second) value. This setting is only for Multi-AZ DB clusters.</p>"
                     }
+                },
+                "NetworkType": {
+                    "target": "com.amazonaws.neptune#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The pending change in network type for the DB cluster.</p>\n         <p>Valid Values: <code>IPV4</code>, <code>DUAL</code>\n         </p>"
+                    }
                 }
             },
             "traits": {
@@ -1697,7 +1918,7 @@
                     "target": "com.amazonaws.neptune#String",
                     "traits": {
                         "smithy.api#clientOptional": {},
-                        "smithy.api#documentation": "<p>The identifier or Amazon Resource Name (ARN) for the source DB cluster parameter group.\n      For information about creating an ARN, see <a href=\"https://docs.aws.amazon.com/neptune/latest/UserGuide/tagging.ARN.html#tagging.ARN.Constructing\"> Constructing an\n      Amazon Resource Name (ARN)</a>.</p>\n         <p>Constraints:</p>\n         <ul>\n            <li>\n               <p>Must specify a valid DB cluster parameter group.</p>\n            </li>\n            <li>\n               <p>If the source DB cluster parameter group is in the same Amazon Region as the copy,\n          specify a valid DB parameter group identifier, for example\n          <code>my-db-cluster-param-group</code>, or a valid ARN.</p>\n            </li>\n            <li>\n               <p>If the source DB parameter group is in a different Amazon Region than the copy, specify a\n          valid DB cluster parameter group ARN, for example\n          <code>arn:aws:rds:us-east-1:123456789012:cluster-pg:custom-cluster-group1</code>.</p>\n            </li>\n         </ul>",
+                        "smithy.api#documentation": "<p>The identifier or Amazon Resource Name (ARN) for the source DB cluster parameter group.\n      For information about creating an ARN, see <a href=\"https://docs.aws.amazon.com/neptune/latest/UserGuide/tagging.ARN.html#tagging.ARN.Constructing\"> Constructing an\n      Amazon Resource Name (ARN)</a>.</p>\n         <p>Constraints:</p>\n         <ul>\n            <li>\n               <p>Must specify a valid DB cluster parameter group.</p>\n            </li>\n            <li>\n               <p>Must specify a valid DB cluster parameter group identifier, for example\n          <code>my-db-cluster-param-group</code>, or a valid ARN.</p>\n            </li>\n            <li>\n               <p>The source DB cluster parameter group must be in the same Amazon Region as the\n          copy. Neptune does not support cross-Region copying of parameter\n          groups.</p>\n            </li>\n         </ul>",
                         "smithy.api#required": {}
                     }
                 },
@@ -1860,7 +2081,7 @@
                     "target": "com.amazonaws.neptune#String",
                     "traits": {
                         "smithy.api#clientOptional": {},
-                        "smithy.api#documentation": "<p>The identifier or ARN for the source DB parameter group. For information about creating\n      an ARN, see <a href=\"https://docs.aws.amazon.com/neptune/latest/UserGuide/tagging.ARN.html#tagging.ARN.Constructing\"> Constructing an\n      Amazon Resource Name (ARN)</a>.</p>\n         <p>Constraints:</p>\n         <ul>\n            <li>\n               <p>Must specify a valid DB parameter group.</p>\n            </li>\n            <li>\n               <p>Must specify a valid DB parameter group identifier, for example\n        <code>my-db-param-group</code>, or a valid ARN.</p>\n            </li>\n         </ul>",
+                        "smithy.api#documentation": "<p>The identifier or ARN for the source DB parameter group. For information about creating\n      an ARN, see <a href=\"https://docs.aws.amazon.com/neptune/latest/UserGuide/tagging.ARN.html#tagging.ARN.Constructing\"> Constructing an\n      Amazon Resource Name (ARN)</a>.</p>\n         <p>Constraints:</p>\n         <ul>\n            <li>\n               <p>Must specify a valid DB parameter group.</p>\n            </li>\n            <li>\n               <p>Must specify a valid DB parameter group identifier, for example\n        <code>my-db-param-group</code>, or a valid ARN.</p>\n            </li>\n            <li>\n               <p>The source DB parameter group must be in the same Amazon Region as the\n        copy. Neptune does not support cross-Region copying of parameter\n        groups.</p>\n            </li>\n         </ul>",
                         "smithy.api#required": {}
                     }
                 },
@@ -1958,6 +2179,9 @@
                 },
                 {
                     "target": "com.amazonaws.neptune#KMSKeyNotAccessibleFault"
+                },
+                {
+                    "target": "com.amazonaws.neptune#NetworkTypeNotSupportedFault"
                 },
                 {
                     "target": "com.amazonaws.neptune#StorageQuotaExceededFault"
@@ -2148,7 +2372,7 @@
                 "DatabaseName": {
                     "target": "com.amazonaws.neptune#String",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name for your database of up to 64 alpha-numeric characters. If you do not provide a\n      name, Amazon Neptune will not create a database in the DB cluster you are creating.</p>"
+                        "smithy.api#documentation": "<p>Not supported by Neptune.</p>"
                     }
                 },
                 "DBClusterIdentifier": {
@@ -2292,6 +2516,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The storage type for the new DB cluster.</p>\n         <p>Valid Values:</p>\n         <ul>\n            <li>\n               <p>\n                  <b>\n                     <code>standard</code>\n                  </b>   –  \n        ( <i>the default</i> ) Configures cost-effective database storage for applications\n        with moderate to small I/O usage. When set to <code>standard</code>, the storage type\n        is not returned in the response.</p>\n            </li>\n            <li>\n               <p>\n                  <b>\n                     <code>iopt1</code>\n                  </b>   –  \n          Enables <a href=\"https://docs.aws.amazon.com/neptune/latest/userguide/storage-types.html#provisioned-iops-storage\">I/O-Optimized storage</a>\n          that's designed to meet the needs of I/O-intensive graph workloads that\n          require predictable pricing with low I/O latency and consistent I/O throughput.</p>\n               <p>Neptune I/O-Optimized storage is only available starting with engine release 1.3.0.0.</p>\n            </li>\n         </ul>"
                     }
+                },
+                "NetworkType": {
+                    "target": "com.amazonaws.neptune#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The network type of the DB cluster.</p>\n         <p>Valid Values:</p>\n         <ul>\n            <li>\n               <p>\n                  <b>\n                     <code>IPV4</code>\n                  </b>   –  \n        ( <i>the default</i> ) The DB cluster uses only IPv4 addresses for communication.</p>\n            </li>\n            <li>\n               <p>\n                  <b>\n                     <code>DUAL</code>\n                  </b>   –  \n          The DB cluster uses both IPv4 and IPv6 addresses for communication. The DB subnet group\n          associated with the cluster must support IPv6.</p>\n            </li>\n         </ul>"
+                    }
                 }
             },
             "traits": {
@@ -2315,7 +2545,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Creates a new DB cluster parameter group.</p>\n         <p>Parameters in a DB cluster parameter group apply to all of the instances in a DB\n      cluster.</p>\n         <p> A DB cluster parameter group is initially created with the default\n      parameters for the database engine used by instances in the DB cluster.\n      To provide custom values for any of the parameters, you must modify the\n      group after creating it using <a>ModifyDBClusterParameterGroup</a>.\n      Once you've created a DB cluster parameter group, you need to associate it\n      with your DB cluster using <a>ModifyDBCluster</a>.\n      When you associate a new DB cluster parameter group with a running DB cluster,\n      you need to reboot the DB instances in the DB cluster without failover for the\n      new DB cluster parameter group and associated settings to take effect.</p>\n         <important>\n            <p>After you create a DB cluster parameter group, you should wait at least\n        5 minutes before creating your first DB cluster that uses that DB cluster\n        parameter group as the default parameter group. This allows Amazon Neptune\n        to fully complete the create action before the DB cluster parameter group\n        is used as the default for a new DB cluster. This is especially important for\n        parameters that are critical when creating the default database for a DB\n        cluster, such as the character set for the default database defined by the\n        <code>character_set_database</code> parameter. You can use the <i>Parameter\n        Groups</i> option of the <a href=\"https://console.aws.amazon.com/rds/\">Amazon Neptune\n        console</a> or the <a>DescribeDBClusterParameters</a>\n        command to verify that your DB cluster parameter group has been created or modified.</p>\n         </important>"
+                "smithy.api#documentation": "<p>Creates a new DB cluster parameter group.</p>\n         <p>Parameters in a DB cluster parameter group apply to all of the instances in a DB\n      cluster.</p>\n         <p> A DB cluster parameter group is initially created with the default\n      parameters for the database engine used by instances in the DB cluster.\n      To provide custom values for any of the parameters, you must modify the\n      group after creating it using <a>ModifyDBClusterParameterGroup</a>.\n      Once you've created a DB cluster parameter group, you need to associate it\n      with your DB cluster using <a>ModifyDBCluster</a>.\n      When you associate a new DB cluster parameter group with a running DB cluster,\n      you need to reboot the DB instances in the DB cluster without failover for the\n      new DB cluster parameter group and associated settings to take effect.</p>"
             }
         },
         "com.amazonaws.neptune#CreateDBClusterParameterGroupMessage": {
@@ -3398,6 +3628,12 @@
                         "smithy.api#documentation": "<p>Shows the scaling configuration for a Neptune Serverless DB cluster.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-using.html\">Using Amazon Neptune Serverless</a> in the\n      <i>Amazon Neptune User Guide</i>.</p>"
                     }
                 },
+                "ServerlessV2PlatformVersion": {
+                    "target": "com.amazonaws.neptune#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The serverless platform version used by the Neptune Serverless DB cluster.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-using.html\">Using Amazon Neptune Serverless</a> in the\n      <i>Amazon Neptune User Guide</i>.</p>"
+                    }
+                },
                 "GlobalClusterIdentifier": {
                     "target": "com.amazonaws.neptune#GlobalClusterIdentifier",
                     "traits": {
@@ -3414,6 +3650,12 @@
                     "target": "com.amazonaws.neptune#String",
                     "traits": {
                         "smithy.api#documentation": "<p>The storage type used by the DB cluster.</p>\n         <p>Valid Values:</p>\n         <ul>\n            <li>\n               <p>\n                  <b>\n                     <code>standard</code>\n                  </b>   –  \n        ( <i>the default</i> ) Provides cost-effective database storage for applications\n        with moderate to small I/O usage.</p>\n            </li>\n            <li>\n               <p>\n                  <b>\n                     <code>iopt1</code>\n                  </b>   –  \n          Enables <a href=\"https://docs.aws.amazon.com/neptune/latest/userguide/storage-types.html#provisioned-iops-storage\">I/O-Optimized storage</a>\n          that's designed to meet the needs of I/O-intensive graph workloads that\n          require predictable pricing with low I/O latency and consistent I/O throughput.</p>\n               <p>Neptune I/O-Optimized storage is only available starting with engine release 1.3.0.0.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "NetworkType": {
+                    "target": "com.amazonaws.neptune#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The network type of the DB cluster.</p>\n         <p>Valid Values:</p>\n         <ul>\n            <li>\n               <p>\n                  <b>\n                     <code>IPV4</code>\n                  </b>   –  \n        The DB cluster uses only IPv4 addresses for communication.</p>\n            </li>\n            <li>\n               <p>\n                  <b>\n                     <code>DUAL</code>\n                  </b>   –  \n          The DB cluster uses both IPv4 and IPv6 addresses for communication.</p>\n            </li>\n         </ul>"
                     }
                 }
             },
@@ -4628,6 +4870,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Indicates whether or not the DB instance has deletion protection enabled.\n      The instance can't be deleted when deletion protection is enabled. See <a href=\"https://docs.aws.amazon.com/neptune/latest/userguide/manage-console-instances-delete.html\">Deleting\n      a DB Instance</a>.</p>"
                     }
+                },
+                "NetworkType": {
+                    "target": "com.amazonaws.neptune#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The network type of the DB instance. Inherited from the DB cluster.</p>\n         <p>Valid Values: <code>IPV4</code>, <code>DUAL</code>\n         </p>"
+                    }
                 }
             },
             "traits": {
@@ -5057,6 +5305,12 @@
                     "target": "com.amazonaws.neptune#String",
                     "traits": {
                         "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) for the DB subnet group.</p>"
+                    }
+                },
+                "SupportedNetworkTypes": {
+                    "target": "com.amazonaws.neptune#StringList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The network types supported by the DB subnet group.</p>\n         <p>Valid network types include <code>IPV4</code> and <code>DUAL</code>. A DB subnet group\n      supports <code>DUAL</code> if all subnets in the group have both IPv4 and IPv6 CIDRs.</p>"
                     }
                 }
             },
@@ -7000,6 +7254,74 @@
                 "smithy.api#input": {}
             }
         },
+        "com.amazonaws.neptune#DescribeServerlessV2PlatformVersions": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.neptune#DescribeServerlessV2PlatformVersionsMessage"
+            },
+            "output": {
+                "target": "com.amazonaws.neptune#ServerlessV2PlatformVersionsMessage"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes the properties of specific platform versions for Neptune Serverless.</p>",
+                "smithy.api#paginated": {
+                    "inputToken": "Marker",
+                    "outputToken": "Marker",
+                    "items": "ServerlessV2PlatformVersions",
+                    "pageSize": "MaxRecords"
+                }
+            }
+        },
+        "com.amazonaws.neptune#DescribeServerlessV2PlatformVersionsMessage": {
+            "type": "structure",
+            "members": {
+                "ServerlessV2PlatformVersion": {
+                    "target": "com.amazonaws.neptune#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A specific platform version to return details for.</p>\n         <p>Example: <code>3</code>\n         </p>"
+                    }
+                },
+                "Engine": {
+                    "target": "com.amazonaws.neptune#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The database engine to return platform version details for.</p>"
+                    }
+                },
+                "Filters": {
+                    "target": "com.amazonaws.neptune#FilterList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>This parameter isn't currently supported.</p>"
+                    }
+                },
+                "DefaultOnly": {
+                    "target": "com.amazonaws.neptune#BooleanOptional",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether to return only the default platform versions for each engine. The default platform\n      version is the version used for new DB clusters.</p>"
+                    }
+                },
+                "IncludeAll": {
+                    "target": "com.amazonaws.neptune#BooleanOptional",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether to also include platform versions which are no longer in use.</p>"
+                    }
+                },
+                "MaxRecords": {
+                    "target": "com.amazonaws.neptune#IntegerOptional",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of records to include in the response.\n      If more than the <code>MaxRecords</code> value is available, a pagination token called a marker is\n      included in the response so you can retrieve the remaining results.</p>\n         <p>Default: 20</p>\n         <p>Constraints: Minimum 1, maximum 200.</p>"
+                    }
+                },
+                "Marker": {
+                    "target": "com.amazonaws.neptune#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An optional pagination token provided by a previous request.\n      If this parameter is specified, the response includes\n      only records beyond the marker,\n      up to the value specified by <code>MaxRecords</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
         "com.amazonaws.neptune#DescribeValidDBInstanceModifications": {
             "type": "operation",
             "input": {
@@ -8361,6 +8683,9 @@
                     "target": "com.amazonaws.neptune#InvalidVPCNetworkStateFault"
                 },
                 {
+                    "target": "com.amazonaws.neptune#NetworkTypeNotSupportedFault"
+                },
+                {
                     "target": "com.amazonaws.neptune#StorageQuotaExceededFault"
                 },
                 {
@@ -8626,6 +8951,12 @@
                     "target": "com.amazonaws.neptune#String",
                     "traits": {
                         "smithy.api#documentation": "<p>The storage type to associate with the DB cluster.</p>\n         <p>Valid Values:</p>\n         <ul>\n            <li>\n               <p>\n                  <b>\n                     <code>standard</code>\n                  </b>   –  \n        ( <i>the default</i> ) Configures cost-effective database storage for applications\n        with moderate to small I/O usage.</p>\n            </li>\n            <li>\n               <p>\n                  <b>\n                     <code>iopt1</code>\n                  </b>   –  \n          Enables <a href=\"https://docs.aws.amazon.com/neptune/latest/userguide/storage-types.html#provisioned-iops-storage\">I/O-Optimized storage</a>\n          that's designed to meet the needs of I/O-intensive graph workloads that\n          require predictable pricing with low I/O latency and consistent I/O throughput.</p>\n               <p>Neptune I/O-Optimized storage is only available starting with engine release 1.3.0.0.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "NetworkType": {
+                    "target": "com.amazonaws.neptune#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The network type of the DB cluster.</p>\n         <p>Valid Values:</p>\n         <ul>\n            <li>\n               <p>\n                  <b>\n                     <code>IPV4</code>\n                  </b>   –  \n        The DB cluster uses only IPv4 addresses for communication.</p>\n            </li>\n            <li>\n               <p>\n                  <b>\n                     <code>DUAL</code>\n                  </b>   –  \n          The DB cluster uses both IPv4 and IPv6 addresses for communication. The DB subnet group\n          associated with the cluster must support IPv6.</p>\n            </li>\n         </ul>"
                     }
                 }
             },
@@ -9340,6 +9671,26 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.neptune#NetworkTypeNotSupportedFault": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "com.amazonaws.neptune#ExceptionMessage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A message describing the details of the problem.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "aws.protocols#awsQueryError": {
+                    "code": "NetworkTypeNotSupported",
+                    "httpResponseCode": 400
+                },
+                "smithy.api#documentation": "<p>The specified <i>NetworkType</i> is not supported for the DB cluster, DB subnet group, or orderable DB instance option.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 400
+            }
+        },
         "com.amazonaws.neptune#OptionGroupMembership": {
             "type": "structure",
             "members": {
@@ -9516,6 +9867,12 @@
                     "target": "com.amazonaws.neptune#Boolean",
                     "traits": {
                         "smithy.api#documentation": "<p>A value that indicates whether you can use Neptune global databases with a specific combination of other DB engine attributes.</p>"
+                    }
+                },
+                "SupportedNetworkTypes": {
+                    "target": "com.amazonaws.neptune#StringList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The network types supported by the orderable DB instance option.</p>"
                     }
                 }
             },
@@ -10412,6 +10769,9 @@
                     "target": "com.amazonaws.neptune#KMSKeyNotAccessibleFault"
                 },
                 {
+                    "target": "com.amazonaws.neptune#NetworkTypeNotSupportedFault"
+                },
+                {
                     "target": "com.amazonaws.neptune#OptionGroupNotFoundFault"
                 },
                 {
@@ -10544,6 +10904,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Specifies the storage type to be associated with the DB cluster.</p>\n         <p>Valid values: <code>standard</code>, <code>iopt1</code>\n         </p>\n         <p>Default: <code>standard</code>\n         </p>"
                     }
+                },
+                "NetworkType": {
+                    "target": "com.amazonaws.neptune#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The network type of the DB cluster.</p>\n         <p>Valid Values:</p>\n         <ul>\n            <li>\n               <p>\n                  <b>\n                     <code>IPV4</code>\n                  </b>   –  \n        ( <i>the default</i> ) The DB cluster uses only IPv4 addresses for communication.</p>\n            </li>\n            <li>\n               <p>\n                  <b>\n                     <code>DUAL</code>\n                  </b>   –  \n          The DB cluster uses both IPv4 and IPv6 addresses for communication. The DB subnet group\n          associated with the cluster must support IPv6.</p>\n            </li>\n         </ul>"
+                    }
                 }
             },
             "traits": {
@@ -10614,6 +10980,9 @@
                 },
                 {
                     "target": "com.amazonaws.neptune#KMSKeyNotAccessibleFault"
+                },
+                {
+                    "target": "com.amazonaws.neptune#NetworkTypeNotSupportedFault"
                 },
                 {
                     "target": "com.amazonaws.neptune#OptionGroupNotFoundFault"
@@ -10734,6 +11103,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Specifies the storage type to be associated with the DB cluster.</p>\n         <p>Valid values: <code>standard</code>, <code>iopt1</code>\n         </p>\n         <p>Default: <code>standard</code>\n         </p>"
                     }
+                },
+                "NetworkType": {
+                    "target": "com.amazonaws.neptune#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The network type of the DB cluster.</p>\n         <p>Valid Values:</p>\n         <ul>\n            <li>\n               <p>\n                  <b>\n                     <code>IPV4</code>\n                  </b>   –  \n        ( <i>the default</i> ) The DB cluster uses only IPv4 addresses for communication.</p>\n            </li>\n            <li>\n               <p>\n                  <b>\n                     <code>DUAL</code>\n                  </b>   –  \n          The DB cluster uses both IPv4 and IPv6 addresses for communication. The DB subnet group\n          associated with the cluster must support IPv6.</p>\n            </li>\n         </ul>"
+                    }
                 }
             },
             "traits": {
@@ -10815,6 +11190,97 @@
             "type": "string",
             "traits": {
                 "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.neptune#ServerlessV2FeaturesSupport": {
+            "type": "structure",
+            "members": {
+                "MinCapacity": {
+                    "target": "com.amazonaws.neptune#DoubleOptional",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the lower Neptune capacity unit (NCU) limit that a serverless platform version supports.</p>"
+                    }
+                },
+                "MaxCapacity": {
+                    "target": "com.amazonaws.neptune#DoubleOptional",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the upper Neptune capacity unit (NCU) limit that a serverless platform version supports.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies any Neptune Serverless properties or limits that differ between serverless platform versions.</p>"
+            }
+        },
+        "com.amazonaws.neptune#ServerlessV2PlatformVersionInfo": {
+            "type": "structure",
+            "members": {
+                "ServerlessV2PlatformVersion": {
+                    "target": "com.amazonaws.neptune#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version number of the serverless platform.</p>"
+                    }
+                },
+                "ServerlessV2PlatformVersionDescription": {
+                    "target": "com.amazonaws.neptune#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The description of the serverless platform.</p>"
+                    }
+                },
+                "Engine": {
+                    "target": "com.amazonaws.neptune#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the database engine.</p>"
+                    }
+                },
+                "ServerlessV2FeaturesSupport": {
+                    "target": "com.amazonaws.neptune#ServerlessV2FeaturesSupport",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies any Neptune Serverless properties or limits that differ between serverless platform versions.\n      You can retrieve the platform version of an existing DB cluster and check whether that version\n      supports certain serverless features before you attempt to use those features.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.neptune#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the serverless platform version. Valid statuses are the following:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>enabled</code> - The platform version is in use.</p>\n            </li>\n            <li>\n               <p>\n                  <code>disabled</code> - The platform version is not in use.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "IsDefault": {
+                    "target": "com.amazonaws.neptune#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Indicates whether this platform version is the default version for the engine. The default platform\n      version is the version used for new DB clusters.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>This data type is used as a response element in the <code>DescribeServerlessV2PlatformVersions</code> action.\n      It describes the properties of a specific Neptune Serverless platform version.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-using.html\">Using Amazon Neptune Serverless</a> in the\n      <i>Amazon Neptune User Guide</i>.</p>"
+            }
+        },
+        "com.amazonaws.neptune#ServerlessV2PlatformVersionList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.neptune#ServerlessV2PlatformVersionInfo"
+            }
+        },
+        "com.amazonaws.neptune#ServerlessV2PlatformVersionsMessage": {
+            "type": "structure",
+            "members": {
+                "Marker": {
+                    "target": "com.amazonaws.neptune#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An optional pagination token provided by a previous request.\n      If this parameter is specified, the response includes\n      only records beyond the marker,\n      up to the value specified by <code>MaxRecords</code>.</p>"
+                    }
+                },
+                "ServerlessV2PlatformVersions": {
+                    "target": "com.amazonaws.neptune#ServerlessV2PlatformVersionList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of <a>ServerlessV2PlatformVersionInfo</a> elements.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the result of a successful invocation of the <code>DescribeServerlessV2PlatformVersions</code> action.</p>",
+                "smithy.api#output": {}
             }
         },
         "com.amazonaws.neptune#ServerlessV2ScalingConfiguration": {

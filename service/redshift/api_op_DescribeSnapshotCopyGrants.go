@@ -5,10 +5,10 @@ package redshift
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/redshift/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/redshift/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns a list of snapshot copy grants owned by the Amazon Web Services account
@@ -77,6 +77,30 @@ type DescribeSnapshotCopyGrantsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeSnapshotCopyGrantsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeSnapshotCopyGrantsMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeSnapshotCopyGrantsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.DescribeSnapshotCopyGrantsMessage_Marker, *v.Marker)
+	}
+	if v.MaxRecords != nil {
+		s.WriteInt32(schemas.DescribeSnapshotCopyGrantsMessage_MaxRecords, *v.MaxRecords)
+	}
+	if v.SnapshotCopyGrantName != nil {
+		s.WriteString(schemas.DescribeSnapshotCopyGrantsMessage_SnapshotCopyGrantName, *v.SnapshotCopyGrantName)
+	}
+	if v.TagKeys != nil {
+		serializeTagKeyList(s, schemas.DescribeSnapshotCopyGrantsMessage_TagKeys, v.TagKeys)
+	}
+	if v.TagValues != nil {
+		serializeTagValueList(s, schemas.DescribeSnapshotCopyGrantsMessage_TagValues, v.TagValues)
+	}
+}
+
 type DescribeSnapshotCopyGrantsOutput struct {
 
 	// An optional parameter that specifies the starting point to return a set of
@@ -99,74 +123,50 @@ type DescribeSnapshotCopyGrantsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeSnapshotCopyGrantsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SnapshotCopyGrantMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeSnapshotCopyGrantsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.SnapshotCopyGrantMessage_Marker, *v.Marker)
+	}
+	if v.SnapshotCopyGrants != nil {
+		serializeSnapshotCopyGrantList(s, schemas.SnapshotCopyGrantMessage_SnapshotCopyGrants, v.SnapshotCopyGrants)
+	}
+}
+func (v *DescribeSnapshotCopyGrantsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SnapshotCopyGrantMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SnapshotCopyGrantMessage_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.SnapshotCopyGrantMessage_Marker, v.Marker)
+		case schemas.SnapshotCopyGrantMessage_SnapshotCopyGrants:
+			return deserializeSnapshotCopyGrantList(d, schemas.SnapshotCopyGrantMessage_SnapshotCopyGrants, &v.SnapshotCopyGrants)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeSnapshotCopyGrantsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeSnapshotCopyGrants, schemas.DescribeSnapshotCopyGrantsMessage, schemas.SnapshotCopyGrantMessage)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeSnapshotCopyGrants{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeSnapshotCopyGrants, schemas.DescribeSnapshotCopyGrantsMessage, schemas.SnapshotCopyGrantMessage), output: &DescribeSnapshotCopyGrantsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeSnapshotCopyGrants{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeSnapshotCopyGrants"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeSnapshotCopyGrants(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -179,12 +179,6 @@ func (c *Client) addOperationDescribeSnapshotCopyGrantsMiddlewares(stack *middle
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -295,11 +289,3 @@ type DescribeSnapshotCopyGrantsAPIClient interface {
 }
 
 var _ DescribeSnapshotCopyGrantsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeSnapshotCopyGrants(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeSnapshotCopyGrants",
-	}
-}

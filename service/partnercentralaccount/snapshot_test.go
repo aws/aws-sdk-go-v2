@@ -86,6 +86,42 @@ func TestCheckSnapshot_AssociateAwsTrainingCertificationEmailDomain(t *testing.T
 	}
 }
 
+func TestCheckSnapshot_AssociateBusinessPlan(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateBusinessPlan(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AssociateBusinessPlan")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CancelBusinessPlan(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CancelBusinessPlan(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CancelBusinessPlan")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CancelBusinessPlanSubmissionTask(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CancelBusinessPlanSubmissionTask(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CancelBusinessPlanSubmissionTask")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CancelConnection(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CancelConnection(context.Background(), nil, func(o *Options) {
@@ -122,6 +158,30 @@ func TestCheckSnapshot_CancelProfileUpdateTask(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateBusinessPlan(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateBusinessPlan(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateBusinessPlan")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateBusinessPlanItem(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateBusinessPlanItem(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateBusinessPlanItem")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateConnectionInvitation(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateConnectionInvitation(context.Background(), nil, func(o *Options) {
@@ -146,6 +206,30 @@ func TestCheckSnapshot_CreatePartner(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteBusinessPlanAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteBusinessPlanAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteBusinessPlanAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteBusinessPlanItem(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteBusinessPlanItem(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteBusinessPlanItem")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DisassociateAwsTrainingCertificationEmailDomain(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DisassociateAwsTrainingCertificationEmailDomain(context.Background(), nil, func(o *Options) {
@@ -158,11 +242,107 @@ func TestCheckSnapshot_DisassociateAwsTrainingCertificationEmailDomain(t *testin
 	}
 }
 
+func TestCheckSnapshot_DisassociateBusinessPlan(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateBusinessPlan(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DisassociateBusinessPlan")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetAllianceLeadContact(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetAllianceLeadContact(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetAllianceLeadContact")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetBusinessPlan(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetBusinessPlan(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetBusinessPlan")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetBusinessPlanAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetBusinessPlanAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetBusinessPlanAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetBusinessPlanAttachmentImportTask(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetBusinessPlanAttachmentImportTask(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetBusinessPlanAttachmentImportTask")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetBusinessPlanItem(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetBusinessPlanItem(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetBusinessPlanItem")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetBusinessPlanItemSchema(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetBusinessPlanItemSchema(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetBusinessPlanItemSchema")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetBusinessPlanSettings(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetBusinessPlanSettings(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetBusinessPlanSettings")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetBusinessPlanSubmissionTask(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetBusinessPlanSubmissionTask(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetBusinessPlanSubmissionTask")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -242,11 +422,131 @@ func TestCheckSnapshot_GetProfileVisibility(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetQualificationsAssociationDetails(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetQualificationsAssociationDetails(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetQualificationsAssociationDetails")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetQualificationsAssociationTask(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetQualificationsAssociationTask(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetQualificationsAssociationTask")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetQualificationsDisassociationTask(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetQualificationsDisassociationTask(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetQualificationsDisassociationTask")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetVerification(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetVerification(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetVerification")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListBusinessPlanAssociations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListBusinessPlanAssociations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListBusinessPlanAssociations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListBusinessPlanAttachmentImportTasks(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListBusinessPlanAttachmentImportTasks(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListBusinessPlanAttachmentImportTasks")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListBusinessPlanAttachments(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListBusinessPlanAttachments(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListBusinessPlanAttachments")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListBusinessPlanHistory(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListBusinessPlanHistory(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListBusinessPlanHistory")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListBusinessPlanItems(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListBusinessPlanItems(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListBusinessPlanItems")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListBusinessPlans(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListBusinessPlans(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListBusinessPlans")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListBusinessPlanSubmissionTasks(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListBusinessPlanSubmissionTasks(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListBusinessPlanSubmissionTasks")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -314,6 +614,18 @@ func TestCheckSnapshot_PutAllianceLeadContact(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_PutBusinessPlanSettings(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutBusinessPlanSettings(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutBusinessPlanSettings")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_PutProfileVisibility(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutProfileVisibility(context.Background(), nil, func(o *Options) {
@@ -350,11 +662,59 @@ func TestCheckSnapshot_SendEmailVerificationCode(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_StartBusinessPlanAttachmentImportTask(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartBusinessPlanAttachmentImportTask(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StartBusinessPlanAttachmentImportTask")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_StartBusinessPlanSubmissionTask(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartBusinessPlanSubmissionTask(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StartBusinessPlanSubmissionTask")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_StartProfileUpdateTask(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StartProfileUpdateTask(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "StartProfileUpdateTask")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_StartQualificationsAssociationTask(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartQualificationsAssociationTask(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StartQualificationsAssociationTask")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_StartQualificationsDisassociationTask(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartQualificationsDisassociationTask(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StartQualificationsDisassociationTask")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -398,6 +758,30 @@ func TestCheckSnapshot_UntagResource(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateBusinessPlan(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateBusinessPlan(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateBusinessPlan")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateBusinessPlanItem(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateBusinessPlanItem(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateBusinessPlanItem")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateConnectionPreferences(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateConnectionPreferences(context.Background(), nil, func(o *Options) {
@@ -426,6 +810,42 @@ func TestUpdateSnapshot_AssociateAwsTrainingCertificationEmailDomain(t *testing.
 	_, err := svc.AssociateAwsTrainingCertificationEmailDomain(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "AssociateAwsTrainingCertificationEmailDomain")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_AssociateBusinessPlan(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateBusinessPlan(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AssociateBusinessPlan")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CancelBusinessPlan(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CancelBusinessPlan(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CancelBusinessPlan")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CancelBusinessPlanSubmissionTask(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CancelBusinessPlanSubmissionTask(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CancelBusinessPlanSubmissionTask")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -469,6 +889,30 @@ func TestUpdateSnapshot_CancelProfileUpdateTask(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreateBusinessPlan(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateBusinessPlan(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateBusinessPlan")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateBusinessPlanItem(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateBusinessPlanItem(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateBusinessPlanItem")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateConnectionInvitation(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateConnectionInvitation(context.Background(), nil, func(o *Options) {
@@ -493,6 +937,30 @@ func TestUpdateSnapshot_CreatePartner(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteBusinessPlanAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteBusinessPlanAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteBusinessPlanAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteBusinessPlanItem(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteBusinessPlanItem(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteBusinessPlanItem")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DisassociateAwsTrainingCertificationEmailDomain(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DisassociateAwsTrainingCertificationEmailDomain(context.Background(), nil, func(o *Options) {
@@ -505,11 +973,107 @@ func TestUpdateSnapshot_DisassociateAwsTrainingCertificationEmailDomain(t *testi
 	}
 }
 
+func TestUpdateSnapshot_DisassociateBusinessPlan(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateBusinessPlan(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DisassociateBusinessPlan")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetAllianceLeadContact(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetAllianceLeadContact(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetAllianceLeadContact")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetBusinessPlan(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetBusinessPlan(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetBusinessPlan")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetBusinessPlanAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetBusinessPlanAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetBusinessPlanAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetBusinessPlanAttachmentImportTask(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetBusinessPlanAttachmentImportTask(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetBusinessPlanAttachmentImportTask")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetBusinessPlanItem(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetBusinessPlanItem(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetBusinessPlanItem")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetBusinessPlanItemSchema(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetBusinessPlanItemSchema(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetBusinessPlanItemSchema")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetBusinessPlanSettings(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetBusinessPlanSettings(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetBusinessPlanSettings")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetBusinessPlanSubmissionTask(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetBusinessPlanSubmissionTask(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetBusinessPlanSubmissionTask")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -589,11 +1153,131 @@ func TestUpdateSnapshot_GetProfileVisibility(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetQualificationsAssociationDetails(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetQualificationsAssociationDetails(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetQualificationsAssociationDetails")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetQualificationsAssociationTask(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetQualificationsAssociationTask(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetQualificationsAssociationTask")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetQualificationsDisassociationTask(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetQualificationsDisassociationTask(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetQualificationsDisassociationTask")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetVerification(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetVerification(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetVerification")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListBusinessPlanAssociations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListBusinessPlanAssociations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListBusinessPlanAssociations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListBusinessPlanAttachmentImportTasks(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListBusinessPlanAttachmentImportTasks(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListBusinessPlanAttachmentImportTasks")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListBusinessPlanAttachments(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListBusinessPlanAttachments(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListBusinessPlanAttachments")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListBusinessPlanHistory(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListBusinessPlanHistory(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListBusinessPlanHistory")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListBusinessPlanItems(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListBusinessPlanItems(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListBusinessPlanItems")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListBusinessPlans(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListBusinessPlans(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListBusinessPlans")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListBusinessPlanSubmissionTasks(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListBusinessPlanSubmissionTasks(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListBusinessPlanSubmissionTasks")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -661,6 +1345,18 @@ func TestUpdateSnapshot_PutAllianceLeadContact(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_PutBusinessPlanSettings(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutBusinessPlanSettings(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutBusinessPlanSettings")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_PutProfileVisibility(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutProfileVisibility(context.Background(), nil, func(o *Options) {
@@ -697,11 +1393,59 @@ func TestUpdateSnapshot_SendEmailVerificationCode(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_StartBusinessPlanAttachmentImportTask(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartBusinessPlanAttachmentImportTask(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StartBusinessPlanAttachmentImportTask")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_StartBusinessPlanSubmissionTask(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartBusinessPlanSubmissionTask(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StartBusinessPlanSubmissionTask")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_StartProfileUpdateTask(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StartProfileUpdateTask(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "StartProfileUpdateTask")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_StartQualificationsAssociationTask(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartQualificationsAssociationTask(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StartQualificationsAssociationTask")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_StartQualificationsDisassociationTask(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartQualificationsDisassociationTask(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StartQualificationsDisassociationTask")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -738,6 +1482,30 @@ func TestUpdateSnapshot_UntagResource(t *testing.T) {
 	_, err := svc.UntagResource(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UntagResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateBusinessPlan(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateBusinessPlan(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateBusinessPlan")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateBusinessPlanItem(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateBusinessPlanItem(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateBusinessPlanItem")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

@@ -4,11 +4,10 @@ package rds
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Stops a database activity stream that was started using the Amazon Web Services
@@ -50,6 +49,21 @@ type StopActivityStreamInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StopActivityStreamInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StopActivityStreamRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StopActivityStreamInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplyImmediately != nil {
+		s.WriteBool(schemas.StopActivityStreamRequest_ApplyImmediately, *v.ApplyImmediately)
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.StopActivityStreamRequest_ResourceArn, *v.ResourceArn)
+	}
+}
+
 type StopActivityStreamOutput struct {
 
 	// The name of the Amazon Kinesis data stream used for the database activity
@@ -72,77 +86,64 @@ type StopActivityStreamOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StopActivityStreamOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StopActivityStreamResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StopActivityStreamOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KinesisStreamName != nil {
+		s.WriteString(schemas.StopActivityStreamResponse_KinesisStreamName, *v.KinesisStreamName)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.StopActivityStreamResponse_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.StopActivityStreamResponse_Status, string(v.Status))
+	}
+}
+func (v *StopActivityStreamOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StopActivityStreamResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StopActivityStreamResponse_KinesisStreamName:
+			v.KinesisStreamName = new(string)
+			return d.ReadString(schemas.StopActivityStreamResponse_KinesisStreamName, v.KinesisStreamName)
+		case schemas.StopActivityStreamResponse_KmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.StopActivityStreamResponse_KmsKeyId, v.KmsKeyId)
+		case schemas.StopActivityStreamResponse_Status:
+			var ev string
+			if err := d.ReadString(schemas.StopActivityStreamResponse_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.ActivityStreamStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationStopActivityStreamMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StopActivityStream, schemas.StopActivityStreamRequest, schemas.StopActivityStreamResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpStopActivityStream{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StopActivityStream, schemas.StopActivityStreamRequest, schemas.StopActivityStreamResponse), output: &StopActivityStreamOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpStopActivityStream{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "StopActivityStream"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpStopActivityStreamValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opStopActivityStream(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -157,22 +158,8 @@ func (c *Client) addOperationStopActivityStreamMiddlewares(stack *middleware.Sta
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opStopActivityStream(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "StopActivityStream",
-	}
 }

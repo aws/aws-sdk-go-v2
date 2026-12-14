@@ -4,11 +4,10 @@ package rekognition
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rekognition/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rekognition/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // This operation applies only to Amazon Rekognition Custom Labels.
@@ -112,6 +111,38 @@ type CopyProjectVersionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CopyProjectVersionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CopyProjectVersionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CopyProjectVersionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationProjectArn != nil {
+		s.WriteString(schemas.CopyProjectVersionRequest_DestinationProjectArn, *v.DestinationProjectArn)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.CopyProjectVersionRequest_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.OutputConfig != nil {
+		s.WriteStruct(schemas.CopyProjectVersionRequest_OutputConfig)
+		v.OutputConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourceProjectArn != nil {
+		s.WriteString(schemas.CopyProjectVersionRequest_SourceProjectArn, *v.SourceProjectArn)
+	}
+	if v.SourceProjectVersionArn != nil {
+		s.WriteString(schemas.CopyProjectVersionRequest_SourceProjectVersionArn, *v.SourceProjectVersionArn)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CopyProjectVersionRequest_Tags, v.Tags)
+	}
+	if v.VersionName != nil {
+		s.WriteString(schemas.CopyProjectVersionRequest_VersionName, *v.VersionName)
+	}
+}
+
 type CopyProjectVersionOutput struct {
 
 	// The ARN of the copied model version in the destination project.
@@ -123,77 +154,48 @@ type CopyProjectVersionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CopyProjectVersionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CopyProjectVersionResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CopyProjectVersionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ProjectVersionArn != nil {
+		s.WriteString(schemas.CopyProjectVersionResponse_ProjectVersionArn, *v.ProjectVersionArn)
+	}
+}
+func (v *CopyProjectVersionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CopyProjectVersionResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CopyProjectVersionResponse_ProjectVersionArn:
+			v.ProjectVersionArn = new(string)
+			return d.ReadString(schemas.CopyProjectVersionResponse_ProjectVersionArn, v.ProjectVersionArn)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCopyProjectVersionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CopyProjectVersion, schemas.CopyProjectVersionRequest, schemas.CopyProjectVersionResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpCopyProjectVersion{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CopyProjectVersion, schemas.CopyProjectVersionRequest, schemas.CopyProjectVersionResponse), output: &CopyProjectVersionOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpCopyProjectVersion{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CopyProjectVersion"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCopyProjectVersionValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCopyProjectVersion(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -208,22 +210,8 @@ func (c *Client) addOperationCopyProjectVersionMiddlewares(stack *middleware.Sta
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCopyProjectVersion(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CopyProjectVersion",
-	}
 }

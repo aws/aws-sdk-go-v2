@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: PartnerCentralAccount.UpdateBusinessPlan
+
+{"AnalysisDocument":"__AnalysisDocument__","Catalog":"__Catalog__","EndedAt":"2000-01-01T00:00:00Z","Identifier":"__Identifier__","Location":"GLOBAL","Name":"__Name__"}

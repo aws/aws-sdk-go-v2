@@ -1,0 +1,7 @@
+POST /service/OvertureService/operation/UpdateLag
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nencryptionModer__EncryptionMode__elagIdi__LagId__glagNamek__LagName__lminimumLinksÿ

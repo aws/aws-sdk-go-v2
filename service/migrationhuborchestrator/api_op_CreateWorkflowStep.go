@@ -4,11 +4,10 @@ package migrationhuborchestrator
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/migrationhuborchestrator/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/migrationhuborchestrator/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Create a step in the migration workflow.
@@ -71,6 +70,84 @@ type CreateWorkflowStepInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateWorkflowStepInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateWorkflowStepRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateWorkflowStepInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.CreateWorkflowStepRequest_description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateWorkflowStepRequest_name, *v.Name)
+	}
+	if v.Next != nil {
+		serializeStringList(s, schemas.CreateWorkflowStepRequest_next, v.Next)
+	}
+	if v.Outputs != nil {
+		serializeWorkflowStepOutputList(s, schemas.CreateWorkflowStepRequest_outputs, v.Outputs)
+	}
+	if v.Previous != nil {
+		serializeStringList(s, schemas.CreateWorkflowStepRequest_previous, v.Previous)
+	}
+	if v.StepActionType != "" {
+		s.WriteString(schemas.CreateWorkflowStepRequest_stepActionType, string(v.StepActionType))
+	}
+	if v.StepGroupId != nil {
+		s.WriteString(schemas.CreateWorkflowStepRequest_stepGroupId, *v.StepGroupId)
+	}
+	if v.StepTarget != nil {
+		serializeStringList(s, schemas.CreateWorkflowStepRequest_stepTarget, v.StepTarget)
+	}
+	if v.WorkflowId != nil {
+		s.WriteString(schemas.CreateWorkflowStepRequest_workflowId, *v.WorkflowId)
+	}
+	if v.WorkflowStepAutomationConfiguration != nil {
+		s.WriteStruct(schemas.CreateWorkflowStepRequest_workflowStepAutomationConfiguration)
+		v.WorkflowStepAutomationConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateWorkflowStepInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateWorkflowStepRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateWorkflowStepRequest_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.CreateWorkflowStepRequest_description, v.Description)
+		case schemas.CreateWorkflowStepRequest_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CreateWorkflowStepRequest_name, v.Name)
+		case schemas.CreateWorkflowStepRequest_next:
+			return deserializeStringList(d, schemas.CreateWorkflowStepRequest_next, &v.Next)
+		case schemas.CreateWorkflowStepRequest_outputs:
+			return deserializeWorkflowStepOutputList(d, schemas.CreateWorkflowStepRequest_outputs, &v.Outputs)
+		case schemas.CreateWorkflowStepRequest_previous:
+			return deserializeStringList(d, schemas.CreateWorkflowStepRequest_previous, &v.Previous)
+		case schemas.CreateWorkflowStepRequest_stepActionType:
+			var ev string
+			if err := d.ReadString(schemas.CreateWorkflowStepRequest_stepActionType, &ev); err != nil {
+				return err
+			}
+			v.StepActionType = types.StepActionType(ev)
+			return nil
+		case schemas.CreateWorkflowStepRequest_stepGroupId:
+			v.StepGroupId = new(string)
+			return d.ReadString(schemas.CreateWorkflowStepRequest_stepGroupId, v.StepGroupId)
+		case schemas.CreateWorkflowStepRequest_stepTarget:
+			return deserializeStringList(d, schemas.CreateWorkflowStepRequest_stepTarget, &v.StepTarget)
+		case schemas.CreateWorkflowStepRequest_workflowId:
+			v.WorkflowId = new(string)
+			return d.ReadString(schemas.CreateWorkflowStepRequest_workflowId, v.WorkflowId)
+		case schemas.CreateWorkflowStepRequest_workflowStepAutomationConfiguration:
+			v.WorkflowStepAutomationConfiguration = &types.WorkflowStepAutomationConfiguration{}
+			return v.WorkflowStepAutomationConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 type CreateWorkflowStepOutput struct {
 
 	// The ID of the step.
@@ -91,77 +168,66 @@ type CreateWorkflowStepOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateWorkflowStepOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateWorkflowStepResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateWorkflowStepOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.CreateWorkflowStepResponse_id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateWorkflowStepResponse_name, *v.Name)
+	}
+	if v.StepGroupId != nil {
+		s.WriteString(schemas.CreateWorkflowStepResponse_stepGroupId, *v.StepGroupId)
+	}
+	if v.WorkflowId != nil {
+		s.WriteString(schemas.CreateWorkflowStepResponse_workflowId, *v.WorkflowId)
+	}
+}
+func (v *CreateWorkflowStepOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateWorkflowStepResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateWorkflowStepResponse_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CreateWorkflowStepResponse_id, v.Id)
+		case schemas.CreateWorkflowStepResponse_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CreateWorkflowStepResponse_name, v.Name)
+		case schemas.CreateWorkflowStepResponse_stepGroupId:
+			v.StepGroupId = new(string)
+			return d.ReadString(schemas.CreateWorkflowStepResponse_stepGroupId, v.StepGroupId)
+		case schemas.CreateWorkflowStepResponse_workflowId:
+			v.WorkflowId = new(string)
+			return d.ReadString(schemas.CreateWorkflowStepResponse_workflowId, v.WorkflowId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateWorkflowStepMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateWorkflowStep, schemas.CreateWorkflowStepRequest, schemas.CreateWorkflowStepResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateWorkflowStep{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateWorkflowStep, schemas.CreateWorkflowStepRequest, schemas.CreateWorkflowStepResponse), output: &CreateWorkflowStepOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateWorkflowStep{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateWorkflowStep"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateWorkflowStepValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateWorkflowStep(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -176,22 +242,8 @@ func (c *Client) addOperationCreateWorkflowStepMiddlewares(stack *middleware.Sta
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateWorkflowStep(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateWorkflowStep",
-	}
 }

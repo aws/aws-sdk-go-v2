@@ -2,6 +2,120 @@
 
 package types
 
+type AutomatedInteractionSummaryFailureCode string
+
+// Enum values for AutomatedInteractionSummaryFailureCode
+const (
+	AutomatedInteractionSummaryFailureCodeQuotaExceeded                   AutomatedInteractionSummaryFailureCode = "QUOTA_EXCEEDED"
+	AutomatedInteractionSummaryFailureCodeInsufficientConversationContent AutomatedInteractionSummaryFailureCode = "INSUFFICIENT_CONVERSATION_CONTENT"
+	AutomatedInteractionSummaryFailureCodeFailedSafetyGuidelines          AutomatedInteractionSummaryFailureCode = "FAILED_SAFETY_GUIDELINES"
+	AutomatedInteractionSummaryFailureCodeInvalidAnalysisConfiguration    AutomatedInteractionSummaryFailureCode = "INVALID_ANALYSIS_CONFIGURATION"
+	AutomatedInteractionSummaryFailureCodeInternalError                   AutomatedInteractionSummaryFailureCode = "INTERNAL_ERROR"
+	AutomatedInteractionSummaryFailureCodeCrisOnlyFeature                 AutomatedInteractionSummaryFailureCode = "CRIS_ONLY_FEATURE"
+)
+
+// Values returns all known values for AutomatedInteractionSummaryFailureCode.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AutomatedInteractionSummaryFailureCode) Values() []AutomatedInteractionSummaryFailureCode {
+	return []AutomatedInteractionSummaryFailureCode{
+		"QUOTA_EXCEEDED",
+		"INSUFFICIENT_CONVERSATION_CONTENT",
+		"FAILED_SAFETY_GUIDELINES",
+		"INVALID_ANALYSIS_CONFIGURATION",
+		"INTERNAL_ERROR",
+		"CRIS_ONLY_FEATURE",
+	}
+}
+
+type AutomatedInteractionSummaryStatus string
+
+// Enum values for AutomatedInteractionSummaryStatus
+const (
+	AutomatedInteractionSummaryStatusFailed    AutomatedInteractionSummaryStatus = "FAILED"
+	AutomatedInteractionSummaryStatusCompleted AutomatedInteractionSummaryStatus = "COMPLETED"
+)
+
+// Values returns all known values for AutomatedInteractionSummaryStatus. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AutomatedInteractionSummaryStatus) Values() []AutomatedInteractionSummaryStatus {
+	return []AutomatedInteractionSummaryStatus{
+		"FAILED",
+		"COMPLETED",
+	}
+}
+
+type ExtractedInformationFailureCode string
+
+// Enum values for ExtractedInformationFailureCode
+const (
+	ExtractedInformationFailureCodeQuotaExceeded                   ExtractedInformationFailureCode = "QUOTA_EXCEEDED"
+	ExtractedInformationFailureCodeInsufficientConversationContent ExtractedInformationFailureCode = "INSUFFICIENT_CONVERSATION_CONTENT"
+	ExtractedInformationFailureCodeFailedSafetyGuidelines          ExtractedInformationFailureCode = "FAILED_SAFETY_GUIDELINES"
+	ExtractedInformationFailureCodeInternalError                   ExtractedInformationFailureCode = "INTERNAL_ERROR"
+	ExtractedInformationFailureCodeMaxPackageFeatureOnly           ExtractedInformationFailureCode = "MAX_PACKAGE_FEATURE_ONLY"
+)
+
+// Values returns all known values for ExtractedInformationFailureCode. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ExtractedInformationFailureCode) Values() []ExtractedInformationFailureCode {
+	return []ExtractedInformationFailureCode{
+		"QUOTA_EXCEEDED",
+		"INSUFFICIENT_CONVERSATION_CONTENT",
+		"FAILED_SAFETY_GUIDELINES",
+		"INTERNAL_ERROR",
+		"MAX_PACKAGE_FEATURE_ONLY",
+	}
+}
+
+type InputType string
+
+// Enum values for InputType
+const (
+	InputTypeDtmf  InputType = "DTMF"
+	InputTypeVoice InputType = "VOICE"
+)
+
+// Values returns all known values for InputType. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InputType) Values() []InputType {
+	return []InputType{
+		"DTMF",
+		"VOICE",
+	}
+}
+
+type InteractionStage string
+
+// Enum values for InteractionStage
+const (
+	InteractionStageAutomatedInteraction InteractionStage = "AUTOMATED_INTERACTION"
+	InteractionStageAgentInteraction     InteractionStage = "AGENT_INTERACTION"
+	InteractionStageAfterContactWork     InteractionStage = "AFTER_CONTACT_WORK"
+)
+
+// Values returns all known values for InteractionStage. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InteractionStage) Values() []InteractionStage {
+	return []InteractionStage{
+		"AUTOMATED_INTERACTION",
+		"AGENT_INTERACTION",
+		"AFTER_CONTACT_WORK",
+	}
+}
+
 type PostContactSummaryFailureCode string
 
 // Enum values for PostContactSummaryFailureCode
@@ -11,6 +125,7 @@ const (
 	PostContactSummaryFailureCodeFailedSafetyGuidelines          PostContactSummaryFailureCode = "FAILED_SAFETY_GUIDELINES"
 	PostContactSummaryFailureCodeInvalidAnalysisConfiguration    PostContactSummaryFailureCode = "INVALID_ANALYSIS_CONFIGURATION"
 	PostContactSummaryFailureCodeInternalError                   PostContactSummaryFailureCode = "INTERNAL_ERROR"
+	PostContactSummaryFailureCodeCrisOnlyFeature                 PostContactSummaryFailureCode = "CRIS_ONLY_FEATURE"
 )
 
 // Values returns all known values for PostContactSummaryFailureCode. Note that
@@ -25,6 +140,7 @@ func (PostContactSummaryFailureCode) Values() []PostContactSummaryFailureCode {
 		"FAILED_SAFETY_GUIDELINES",
 		"INVALID_ANALYSIS_CONFIGURATION",
 		"INTERNAL_ERROR",
+		"CRIS_ONLY_FEATURE",
 	}
 }
 
@@ -65,5 +181,24 @@ func (SentimentValue) Values() []SentimentValue {
 		"POSITIVE",
 		"NEUTRAL",
 		"NEGATIVE",
+	}
+}
+
+type TagComparisonType string
+
+// Enum values for TagComparisonType
+const (
+	TagComparisonTypeEquals    TagComparisonType = "EQUALS"
+	TagComparisonTypeNotEquals TagComparisonType = "NOT_EQUALS"
+)
+
+// Values returns all known values for TagComparisonType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TagComparisonType) Values() []TagComparisonType {
+	return []TagComparisonType{
+		"EQUALS",
+		"NOT_EQUALS",
 	}
 }

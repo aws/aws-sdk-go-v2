@@ -5,10 +5,10 @@ package invoicing
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/invoicing/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/invoicing/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 //	This feature API is subject to changing at any time. For more information, see
@@ -36,12 +36,6 @@ func (c *Client) PutProcurementPortalPreference(ctx context.Context, params *Put
 
 type PutProcurementPortalPreferenceInput struct {
 
-	// Updated list of contact information for portal administrators and technical
-	// contacts.
-	//
-	// This member is required.
-	Contacts []types.Contact
-
 	// Updated flag indicating whether e-invoice delivery is enabled for this
 	// procurement portal preference.
 	//
@@ -54,21 +48,40 @@ type PutProcurementPortalPreferenceInput struct {
 	ProcurementPortalPreferenceArn *string
 
 	// Updated flag indicating whether purchase order retrieval is enabled for this
-	// procurement portal preference.
+	// procurement portal preference. Must be false for a CUSTOM preference.
 	//
 	// This member is required.
 	PurchaseOrderRetrievalEnabled *bool
+
+	// A unique, case-sensitive identifier that you provide to ensure idempotency of
+	// the request.
+	ClientToken *string
+
+	// Updated list of contact information for portal administrators and technical
+	// contacts. Specify exactly one contact when EinvoiceDeliveryEnabled or
+	// PurchaseOrderRetrievalEnabled is true , for every procurement portal except
+	// CUSTOM . For a CUSTOM preference, omit this member.
+	Contacts []types.Contact
 
 	// Updated e-invoice delivery configuration including document types, attachment
 	// types, and customization settings for the portal.
 	EinvoiceDeliveryPreference *types.EinvoiceDeliveryPreference
 
+	// Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this
+	// connection. The default value is false.
+	MarketplacePunchOutEnabled *bool
+
+	// The configuration for Amazon Web Services Marketplace PunchOut. This member is
+	// required for Coupa when MarketplacePunchOutEnabled is true .
+	MarketplacePunchOutPreference *types.MarketplacePunchOutPreference
+
 	// The updated endpoint URL where e-invoices will be delivered to the procurement
-	// portal. Must be a valid HTTPS URL.
+	// portal. Must be a valid HTTPS URL. Not supported for a CUSTOM preference.
 	ProcurementPortalInstanceEndpoint *string
 
 	// The updated shared secret or authentication credential for the procurement
-	// portal. This value must be encrypted at rest.
+	// portal. This value must be encrypted at rest. Not supported for a CUSTOM
+	// preference.
 	ProcurementPortalSharedSecret *string
 
 	// Specifies criteria for selecting which invoices should be processed using a
@@ -76,10 +89,63 @@ type PutProcurementPortalPreferenceInput struct {
 	Selector *types.ProcurementPortalPreferenceSelector
 
 	// Updated configuration settings for the test environment of the procurement
-	// portal.
+	// portal. Not supported for a CUSTOM preference.
 	TestEnvPreference *types.TestEnvPreferenceInput
 
 	noSmithyDocumentSerde
+}
+
+func (v *PutProcurementPortalPreferenceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PutProcurementPortalPreferenceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutProcurementPortalPreferenceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.PutProcurementPortalPreferenceRequest_ClientToken, *v.ClientToken)
+	}
+	if v.Contacts != nil {
+		serializeContacts(s, schemas.PutProcurementPortalPreferenceRequest_Contacts, v.Contacts)
+	}
+	if v.EinvoiceDeliveryEnabled != nil {
+		s.WriteBool(schemas.PutProcurementPortalPreferenceRequest_EinvoiceDeliveryEnabled, *v.EinvoiceDeliveryEnabled)
+	}
+	if v.EinvoiceDeliveryPreference != nil {
+		s.WriteStruct(schemas.PutProcurementPortalPreferenceRequest_EinvoiceDeliveryPreference)
+		v.EinvoiceDeliveryPreference.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MarketplacePunchOutEnabled != nil {
+		s.WriteBool(schemas.PutProcurementPortalPreferenceRequest_MarketplacePunchOutEnabled, *v.MarketplacePunchOutEnabled)
+	}
+	if v.MarketplacePunchOutPreference != nil {
+		s.WriteStruct(schemas.PutProcurementPortalPreferenceRequest_MarketplacePunchOutPreference)
+		v.MarketplacePunchOutPreference.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProcurementPortalInstanceEndpoint != nil {
+		s.WriteString(schemas.PutProcurementPortalPreferenceRequest_ProcurementPortalInstanceEndpoint, *v.ProcurementPortalInstanceEndpoint)
+	}
+	if v.ProcurementPortalPreferenceArn != nil {
+		s.WriteString(schemas.PutProcurementPortalPreferenceRequest_ProcurementPortalPreferenceArn, *v.ProcurementPortalPreferenceArn)
+	}
+	if v.ProcurementPortalSharedSecret != nil {
+		s.WriteString(schemas.PutProcurementPortalPreferenceRequest_ProcurementPortalSharedSecret, *v.ProcurementPortalSharedSecret)
+	}
+	if v.PurchaseOrderRetrievalEnabled != nil {
+		s.WriteBool(schemas.PutProcurementPortalPreferenceRequest_PurchaseOrderRetrievalEnabled, *v.PurchaseOrderRetrievalEnabled)
+	}
+	if v.Selector != nil {
+		s.WriteStruct(schemas.PutProcurementPortalPreferenceRequest_Selector)
+		v.Selector.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TestEnvPreference != nil {
+		s.WriteStruct(schemas.PutProcurementPortalPreferenceRequest_TestEnvPreference)
+		v.TestEnvPreference.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 
 type PutProcurementPortalPreferenceOutput struct {
@@ -95,77 +161,51 @@ type PutProcurementPortalPreferenceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PutProcurementPortalPreferenceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PutProcurementPortalPreferenceResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutProcurementPortalPreferenceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ProcurementPortalPreferenceArn != nil {
+		s.WriteString(schemas.PutProcurementPortalPreferenceResponse_ProcurementPortalPreferenceArn, *v.ProcurementPortalPreferenceArn)
+	}
+}
+func (v *PutProcurementPortalPreferenceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PutProcurementPortalPreferenceResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PutProcurementPortalPreferenceResponse_ProcurementPortalPreferenceArn:
+			v.ProcurementPortalPreferenceArn = new(string)
+			return d.ReadString(schemas.PutProcurementPortalPreferenceResponse_ProcurementPortalPreferenceArn, v.ProcurementPortalPreferenceArn)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationPutProcurementPortalPreferenceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PutProcurementPortalPreference, schemas.PutProcurementPortalPreferenceRequest, schemas.PutProcurementPortalPreferenceResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson10_serializeOpPutProcurementPortalPreference{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PutProcurementPortalPreference, schemas.PutProcurementPortalPreferenceRequest, schemas.PutProcurementPortalPreferenceResponse), output: &PutProcurementPortalPreferenceOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson10_deserializeOpPutProcurementPortalPreference{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "PutProcurementPortalPreference"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
+	if err = addIdempotencyToken_opPutProcurementPortalPreferenceMiddleware(stack, options); err != nil {
+		return err
+	}
 	if err = addOpPutProcurementPortalPreferenceValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opPutProcurementPortalPreference(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -180,22 +220,41 @@ func (c *Client) addOperationPutProcurementPortalPreferenceMiddlewares(stack *mi
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
 }
 
-func newServiceMetadataMiddleware_opPutProcurementPortalPreference(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "PutProcurementPortalPreference",
+type idempotencyToken_initializeOpPutProcurementPortalPreference struct {
+	tokenProvider IdempotencyTokenProvider
+}
+
+func (*idempotencyToken_initializeOpPutProcurementPortalPreference) ID() string {
+	return "OperationIdempotencyTokenAutoFill"
+}
+
+func (m *idempotencyToken_initializeOpPutProcurementPortalPreference) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	if m.tokenProvider == nil {
+		return next.HandleInitialize(ctx, in)
 	}
+
+	input, ok := in.Parameters.(*PutProcurementPortalPreferenceInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("expected middleware input to be of type *PutProcurementPortalPreferenceInput ")
+	}
+
+	if input.ClientToken == nil {
+		t, err := m.tokenProvider.GetIdempotencyToken()
+		if err != nil {
+			return out, metadata, err
+		}
+		input.ClientToken = &t
+	}
+	return next.HandleInitialize(ctx, in)
+}
+func addIdempotencyToken_opPutProcurementPortalPreferenceMiddleware(stack *middleware.Stack, cfg Options) error {
+	return stack.Initialize.Add(&idempotencyToken_initializeOpPutProcurementPortalPreference{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
 }

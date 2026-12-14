@@ -5,8 +5,9 @@ package omics
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/omics/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/omics/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithytime "github.com/aws/smithy-go/time"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
@@ -44,6 +45,18 @@ type GetAnnotationImportJobInput struct {
 	JobId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetAnnotationImportJobInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetAnnotationImportRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetAnnotationImportJobInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.JobId != nil {
+		s.WriteString(schemas.GetAnnotationImportRequest_jobId, *v.JobId)
+	}
 }
 
 type GetAnnotationImportJobOutput struct {
@@ -117,65 +130,112 @@ type GetAnnotationImportJobOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetAnnotationImportJobOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetAnnotationImportResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetAnnotationImportJobOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnnotationFields != nil {
+		serializeAnnotationFieldMap(s, schemas.GetAnnotationImportResponse_annotationFields, v.AnnotationFields)
+	}
+	if v.CompletionTime != nil {
+		s.WriteTime(schemas.GetAnnotationImportResponse_completionTime, *v.CompletionTime)
+	}
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.GetAnnotationImportResponse_creationTime, *v.CreationTime)
+	}
+	if v.DestinationName != nil {
+		s.WriteString(schemas.GetAnnotationImportResponse_destinationName, *v.DestinationName)
+	}
+	if v.FormatOptions != nil {
+		serializeFormatOptions(s, schemas.GetAnnotationImportResponse_formatOptions, v.FormatOptions)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.GetAnnotationImportResponse_id, *v.Id)
+	}
+	if v.Items != nil {
+		serializeAnnotationImportItemDetails(s, schemas.GetAnnotationImportResponse_items, v.Items)
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.GetAnnotationImportResponse_roleArn, *v.RoleArn)
+	}
+	s.WriteBool(schemas.GetAnnotationImportResponse_runLeftNormalization, v.RunLeftNormalization)
+	if v.Status != "" {
+		s.WriteString(schemas.GetAnnotationImportResponse_status, string(v.Status))
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.GetAnnotationImportResponse_statusMessage, *v.StatusMessage)
+	}
+	if v.UpdateTime != nil {
+		s.WriteTime(schemas.GetAnnotationImportResponse_updateTime, *v.UpdateTime)
+	}
+	if v.VersionName != nil {
+		s.WriteString(schemas.GetAnnotationImportResponse_versionName, *v.VersionName)
+	}
+}
+func (v *GetAnnotationImportJobOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetAnnotationImportResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetAnnotationImportResponse_annotationFields:
+			return deserializeAnnotationFieldMap(d, schemas.GetAnnotationImportResponse_annotationFields, &v.AnnotationFields)
+		case schemas.GetAnnotationImportResponse_completionTime:
+			v.CompletionTime = new(time.Time)
+			return d.ReadTime(schemas.GetAnnotationImportResponse_completionTime, v.CompletionTime)
+		case schemas.GetAnnotationImportResponse_creationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.GetAnnotationImportResponse_creationTime, v.CreationTime)
+		case schemas.GetAnnotationImportResponse_destinationName:
+			v.DestinationName = new(string)
+			return d.ReadString(schemas.GetAnnotationImportResponse_destinationName, v.DestinationName)
+		case schemas.GetAnnotationImportResponse_formatOptions:
+			return deserializeFormatOptions(d, schemas.GetAnnotationImportResponse_formatOptions, &v.FormatOptions)
+		case schemas.GetAnnotationImportResponse_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.GetAnnotationImportResponse_id, v.Id)
+		case schemas.GetAnnotationImportResponse_items:
+			return deserializeAnnotationImportItemDetails(d, schemas.GetAnnotationImportResponse_items, &v.Items)
+		case schemas.GetAnnotationImportResponse_roleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.GetAnnotationImportResponse_roleArn, v.RoleArn)
+		case schemas.GetAnnotationImportResponse_runLeftNormalization:
+			return d.ReadBool(schemas.GetAnnotationImportResponse_runLeftNormalization, &v.RunLeftNormalization)
+		case schemas.GetAnnotationImportResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.GetAnnotationImportResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.JobStatus(ev)
+			return nil
+		case schemas.GetAnnotationImportResponse_statusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.GetAnnotationImportResponse_statusMessage, v.StatusMessage)
+		case schemas.GetAnnotationImportResponse_updateTime:
+			v.UpdateTime = new(time.Time)
+			return d.ReadTime(schemas.GetAnnotationImportResponse_updateTime, v.UpdateTime)
+		case schemas.GetAnnotationImportResponse_versionName:
+			v.VersionName = new(string)
+			return d.ReadString(schemas.GetAnnotationImportResponse_versionName, v.VersionName)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetAnnotationImportJobMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetAnnotationImportJob, schemas.GetAnnotationImportRequest, schemas.GetAnnotationImportResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetAnnotationImportJob{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetAnnotationImportJob, schemas.GetAnnotationImportRequest, schemas.GetAnnotationImportResponse), output: &GetAnnotationImportJobOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetAnnotationImportJob{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetAnnotationImportJob"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -185,12 +245,6 @@ func (c *Client) addOperationGetAnnotationImportJobMiddlewares(stack *middleware
 		return err
 	}
 	if err = addOpGetAnnotationImportJobValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetAnnotationImportJob(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -203,12 +257,6 @@ func (c *Client) addOperationGetAnnotationImportJobMiddlewares(stack *middleware
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -470,11 +518,3 @@ type GetAnnotationImportJobAPIClient interface {
 }
 
 var _ GetAnnotationImportJobAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opGetAnnotationImportJob(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetAnnotationImportJob",
-	}
-}

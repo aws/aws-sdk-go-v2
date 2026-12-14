@@ -5,14 +5,15 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
-// Deletes a secondary network. You must delete all secondary subnets in the
-// secondary network before you can delete the secondary network.
+// Deletes a secondary network. You must delete all secondary subnets, virtual
+// edge network gateways, and secondary network ACLs in the secondary network
+// before you can delete the secondary network.
 func (c *Client) DeleteSecondaryNetwork(ctx context.Context, params *DeleteSecondaryNetworkInput, optFns ...func(*Options)) (*DeleteSecondaryNetworkOutput, error) {
 	if params == nil {
 		params = &DeleteSecondaryNetworkInput{}
@@ -50,6 +51,24 @@ type DeleteSecondaryNetworkInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteSecondaryNetworkInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteSecondaryNetworkRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteSecondaryNetworkInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.DeleteSecondaryNetworkRequest_ClientToken, *v.ClientToken)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DeleteSecondaryNetworkRequest_DryRun, *v.DryRun)
+	}
+	if v.SecondaryNetworkId != nil {
+		s.WriteString(schemas.DeleteSecondaryNetworkRequest_SecondaryNetworkId, *v.SecondaryNetworkId)
+	}
+}
+
 type DeleteSecondaryNetworkOutput struct {
 
 	// Unique, case-sensitive identifier to ensure the idempotency of the request.
@@ -65,65 +84,50 @@ type DeleteSecondaryNetworkOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteSecondaryNetworkOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteSecondaryNetworkResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteSecondaryNetworkOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.DeleteSecondaryNetworkResult_ClientToken, *v.ClientToken)
+	}
+	if v.SecondaryNetwork != nil {
+		s.WriteStruct(schemas.DeleteSecondaryNetworkResult_SecondaryNetwork)
+		v.SecondaryNetwork.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DeleteSecondaryNetworkOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeleteSecondaryNetworkResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeleteSecondaryNetworkResult_ClientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.DeleteSecondaryNetworkResult_ClientToken, v.ClientToken)
+		case schemas.DeleteSecondaryNetworkResult_SecondaryNetwork:
+			v.SecondaryNetwork = &types.SecondaryNetwork{}
+			return v.SecondaryNetwork.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteSecondaryNetworkMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteSecondaryNetwork, schemas.DeleteSecondaryNetworkRequest, schemas.DeleteSecondaryNetworkResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDeleteSecondaryNetwork{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteSecondaryNetwork, schemas.DeleteSecondaryNetworkRequest, schemas.DeleteSecondaryNetworkResult), output: &DeleteSecondaryNetworkOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDeleteSecondaryNetwork{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DeleteSecondaryNetwork"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -133,12 +137,6 @@ func (c *Client) addOperationDeleteSecondaryNetworkMiddlewares(stack *middleware
 		return err
 	}
 	if err = addOpDeleteSecondaryNetworkValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDeleteSecondaryNetwork(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -151,12 +149,6 @@ func (c *Client) addOperationDeleteSecondaryNetworkMiddlewares(stack *middleware
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -196,12 +188,4 @@ func (m *idempotencyToken_initializeOpDeleteSecondaryNetwork) HandleInitialize(c
 }
 func addIdempotencyToken_opDeleteSecondaryNetworkMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpDeleteSecondaryNetwork{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opDeleteSecondaryNetwork(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DeleteSecondaryNetwork",
-	}
 }

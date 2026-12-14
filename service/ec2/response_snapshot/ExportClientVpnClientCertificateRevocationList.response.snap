@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ExportClientVpnClientCertificateRevocationListResponse><certificateRevocationList>__CertificateRevocationList__</certificateRevocationList><status><code>pending</code><message>__Message__</message></status></ExportClientVpnClientCertificateRevocationListResponse>

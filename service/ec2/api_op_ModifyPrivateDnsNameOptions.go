@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies the options for instance hostnames for the specified instance.
@@ -57,6 +56,30 @@ type ModifyPrivateDnsNameOptionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyPrivateDnsNameOptionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyPrivateDnsNameOptionsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyPrivateDnsNameOptionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyPrivateDnsNameOptionsRequest_DryRun, *v.DryRun)
+	}
+	if v.EnableResourceNameDnsAAAARecord != nil {
+		s.WriteBool(schemas.ModifyPrivateDnsNameOptionsRequest_EnableResourceNameDnsAAAARecord, *v.EnableResourceNameDnsAAAARecord)
+	}
+	if v.EnableResourceNameDnsARecord != nil {
+		s.WriteBool(schemas.ModifyPrivateDnsNameOptionsRequest_EnableResourceNameDnsARecord, *v.EnableResourceNameDnsARecord)
+	}
+	if v.InstanceId != nil {
+		s.WriteString(schemas.ModifyPrivateDnsNameOptionsRequest_InstanceId, *v.InstanceId)
+	}
+	if v.PrivateDnsHostnameType != "" {
+		s.WriteString(schemas.ModifyPrivateDnsNameOptionsRequest_PrivateDnsHostnameType, string(v.PrivateDnsHostnameType))
+	}
+}
+
 type ModifyPrivateDnsNameOptionsOutput struct {
 
 	// Returns true if the request succeeds; otherwise, it returns an error.
@@ -68,77 +91,48 @@ type ModifyPrivateDnsNameOptionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyPrivateDnsNameOptionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyPrivateDnsNameOptionsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyPrivateDnsNameOptionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Return != nil {
+		s.WriteBool(schemas.ModifyPrivateDnsNameOptionsResult_Return, *v.Return)
+	}
+}
+func (v *ModifyPrivateDnsNameOptionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyPrivateDnsNameOptionsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyPrivateDnsNameOptionsResult_Return:
+			v.Return = new(bool)
+			return d.ReadBool(schemas.ModifyPrivateDnsNameOptionsResult_Return, v.Return)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyPrivateDnsNameOptionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyPrivateDnsNameOptions, schemas.ModifyPrivateDnsNameOptionsRequest, schemas.ModifyPrivateDnsNameOptionsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyPrivateDnsNameOptions{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyPrivateDnsNameOptions, schemas.ModifyPrivateDnsNameOptionsRequest, schemas.ModifyPrivateDnsNameOptionsResult), output: &ModifyPrivateDnsNameOptionsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyPrivateDnsNameOptions{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyPrivateDnsNameOptions"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyPrivateDnsNameOptionsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyPrivateDnsNameOptions(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -153,22 +147,8 @@ func (c *Client) addOperationModifyPrivateDnsNameOptionsMiddlewares(stack *middl
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyPrivateDnsNameOptions(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyPrivateDnsNameOptions",
-	}
 }

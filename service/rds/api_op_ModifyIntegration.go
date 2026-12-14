@@ -4,11 +4,10 @@ package rds
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -41,6 +40,10 @@ type ModifyIntegrationInput struct {
 	// [Data filtering for Amazon RDS zero-ETL integrations with Amazon Redshift]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/zero-etl.filtering.html
 	DataFilter *string
 
+	// New data rules for the integration, provided as a JSON string. Data rules
+	// define how data is processed for the integration.
+	DataRules *string
+
 	// A new description for the integration.
 	Description *string
 
@@ -48,6 +51,30 @@ type ModifyIntegrationInput struct {
 	IntegrationName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ModifyIntegrationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyIntegrationMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyIntegrationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataFilter != nil {
+		s.WriteString(schemas.ModifyIntegrationMessage_DataFilter, *v.DataFilter)
+	}
+	if v.DataRules != nil {
+		s.WriteString(schemas.ModifyIntegrationMessage_DataRules, *v.DataRules)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ModifyIntegrationMessage_Description, *v.Description)
+	}
+	if v.IntegrationIdentifier != nil {
+		s.WriteString(schemas.ModifyIntegrationMessage_IntegrationIdentifier, *v.IntegrationIdentifier)
+	}
+	if v.IntegrationName != nil {
+		s.WriteString(schemas.ModifyIntegrationMessage_IntegrationName, *v.IntegrationName)
+	}
 }
 
 // A zero-ETL integration with Amazon Redshift.
@@ -66,14 +93,23 @@ type ModifyIntegrationOutput struct {
 	// source database are sent to the target Amazon Redshift data warehouse.
 	DataFilter *string
 
+	// Data rules for the integration, provided as a JSON string.
+	DataRules *string
+
 	// A description of the integration.
 	Description *string
+
+	// A message describing any error that occurred for the integration.
+	ErrorMessage *string
 
 	// Any errors associated with the integration.
 	Errors []types.IntegrationError
 
 	// The ARN of the integration.
 	IntegrationArn *string
+
+	// The time when the integration was created, in Universal Coordinated Time (UTC).
+	IntegrationCreateTime *time.Time
 
 	// The name of the integration.
 	IntegrationName *string
@@ -85,6 +121,11 @@ type ModifyIntegrationOutput struct {
 	// The Amazon Resource Name (ARN) of the database used as the source for
 	// replication.
 	SourceArn *string
+
+	// Replication statistics for the integration. The service returns this field only
+	// for integrations with an Amazon S3 Tables target, and only when you describe a
+	// single integration.
+	Statistics *types.IntegrationStatistics
 
 	// The current status of the integration.
 	Status types.IntegrationStatus
@@ -107,77 +148,141 @@ type ModifyIntegrationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyIntegrationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Integration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyIntegrationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdditionalEncryptionContext != nil {
+		serializeEncryptionContextMap(s, schemas.Integration_AdditionalEncryptionContext, v.AdditionalEncryptionContext)
+	}
+	if v.CreateTime != nil {
+		s.WriteTime(schemas.Integration_CreateTime, *v.CreateTime)
+	}
+	if v.DataFilter != nil {
+		s.WriteString(schemas.Integration_DataFilter, *v.DataFilter)
+	}
+	if v.DataRules != nil {
+		s.WriteString(schemas.Integration_DataRules, *v.DataRules)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.Integration_Description, *v.Description)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.Integration_ErrorMessage, *v.ErrorMessage)
+	}
+	if v.Errors != nil {
+		serializeIntegrationErrorList(s, schemas.Integration_Errors, v.Errors)
+	}
+	if v.IntegrationArn != nil {
+		s.WriteString(schemas.Integration_IntegrationArn, *v.IntegrationArn)
+	}
+	if v.IntegrationCreateTime != nil {
+		s.WriteTime(schemas.Integration_IntegrationCreateTime, *v.IntegrationCreateTime)
+	}
+	if v.IntegrationName != nil {
+		s.WriteString(schemas.Integration_IntegrationName, *v.IntegrationName)
+	}
+	if v.KMSKeyId != nil {
+		s.WriteString(schemas.Integration_KMSKeyId, *v.KMSKeyId)
+	}
+	if v.SourceArn != nil {
+		s.WriteString(schemas.Integration_SourceArn, *v.SourceArn)
+	}
+	if v.Statistics != nil {
+		s.WriteStruct(schemas.Integration_Statistics)
+		v.Statistics.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.Integration_Status, string(v.Status))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.Integration_Tags, v.Tags)
+	}
+	if v.TargetArn != nil {
+		s.WriteString(schemas.Integration_TargetArn, *v.TargetArn)
+	}
+}
+func (v *ModifyIntegrationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Integration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Integration_AdditionalEncryptionContext:
+			return deserializeEncryptionContextMap(d, schemas.Integration_AdditionalEncryptionContext, &v.AdditionalEncryptionContext)
+		case schemas.Integration_CreateTime:
+			v.CreateTime = new(time.Time)
+			return d.ReadTime(schemas.Integration_CreateTime, v.CreateTime)
+		case schemas.Integration_DataFilter:
+			v.DataFilter = new(string)
+			return d.ReadString(schemas.Integration_DataFilter, v.DataFilter)
+		case schemas.Integration_DataRules:
+			v.DataRules = new(string)
+			return d.ReadString(schemas.Integration_DataRules, v.DataRules)
+		case schemas.Integration_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.Integration_Description, v.Description)
+		case schemas.Integration_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.Integration_ErrorMessage, v.ErrorMessage)
+		case schemas.Integration_Errors:
+			return deserializeIntegrationErrorList(d, schemas.Integration_Errors, &v.Errors)
+		case schemas.Integration_IntegrationArn:
+			v.IntegrationArn = new(string)
+			return d.ReadString(schemas.Integration_IntegrationArn, v.IntegrationArn)
+		case schemas.Integration_IntegrationCreateTime:
+			v.IntegrationCreateTime = new(time.Time)
+			return d.ReadTime(schemas.Integration_IntegrationCreateTime, v.IntegrationCreateTime)
+		case schemas.Integration_IntegrationName:
+			v.IntegrationName = new(string)
+			return d.ReadString(schemas.Integration_IntegrationName, v.IntegrationName)
+		case schemas.Integration_KMSKeyId:
+			v.KMSKeyId = new(string)
+			return d.ReadString(schemas.Integration_KMSKeyId, v.KMSKeyId)
+		case schemas.Integration_SourceArn:
+			v.SourceArn = new(string)
+			return d.ReadString(schemas.Integration_SourceArn, v.SourceArn)
+		case schemas.Integration_Statistics:
+			v.Statistics = &types.IntegrationStatistics{}
+			return v.Statistics.Deserialize(d)
+		case schemas.Integration_Status:
+			var ev string
+			if err := d.ReadString(schemas.Integration_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.IntegrationStatus(ev)
+			return nil
+		case schemas.Integration_Tags:
+			return deserializeTagList(d, schemas.Integration_Tags, &v.Tags)
+		case schemas.Integration_TargetArn:
+			v.TargetArn = new(string)
+			return d.ReadString(schemas.Integration_TargetArn, v.TargetArn)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyIntegrationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyIntegration, schemas.ModifyIntegrationMessage, schemas.Integration)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpModifyIntegration{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyIntegration, schemas.ModifyIntegrationMessage, schemas.Integration), output: &ModifyIntegrationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpModifyIntegration{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyIntegration"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyIntegrationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyIntegration(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -192,22 +297,8 @@ func (c *Client) addOperationModifyIntegrationMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyIntegration(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyIntegration",
-	}
 }

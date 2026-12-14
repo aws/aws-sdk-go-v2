@@ -1,0 +1,7 @@
+POST /service/ACMPrivateCA/operation/DescribeCertificateAuthorityAuditReport
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿mAuditReportIdq__AuditReportId__wCertificateAuthorityArnx__CertificateAuthorityArn__ÿ

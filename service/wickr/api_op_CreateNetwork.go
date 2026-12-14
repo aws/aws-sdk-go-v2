@@ -5,10 +5,10 @@ package wickr
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/wickr/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/wickr/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a new Wickr network with specified access level and configuration. This
@@ -41,6 +41,11 @@ type CreateNetworkInput struct {
 	// This member is required.
 	NetworkName *string
 
+	// A unique token used to make CreateNetwork idempotent. Requests using the same
+	// token and identical parameters return the original result for eight hours;
+	// reusing the token with different parameters returns a validation error.
+	ClientToken *string
+
 	// Specifies whether to enable a premium free trial for the network. It is
 	// optional and has a default value as false. When set to true, the network starts
 	// with premium features for a limited trial period.
@@ -50,7 +55,38 @@ type CreateNetworkInput struct {
 	// encrypting sensitive data in the network.
 	EncryptionKeyArn *string
 
+	// The tag key-value pairs to apply to the network when it is created. If you
+	// don't specify tags, the network is created without any.
+	Tags map[string]string
+
 	noSmithyDocumentSerde
+}
+
+func (v *CreateNetworkInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateNetworkRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateNetworkInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessLevel != "" {
+		s.WriteString(schemas.CreateNetworkRequest_accessLevel, string(v.AccessLevel))
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateNetworkRequest_clientToken, *v.ClientToken)
+	}
+	if v.EnablePremiumFreeTrial != nil {
+		s.WriteBool(schemas.CreateNetworkRequest_enablePremiumFreeTrial, *v.EnablePremiumFreeTrial)
+	}
+	if v.EncryptionKeyArn != nil {
+		s.WriteString(schemas.CreateNetworkRequest_encryptionKeyArn, *v.EncryptionKeyArn)
+	}
+	if v.NetworkName != nil {
+		s.WriteString(schemas.CreateNetworkRequest_networkName, *v.NetworkName)
+	}
+	if v.Tags != nil {
+		serializeNetworkTags(s, schemas.CreateNetworkRequest_tags, v.Tags)
+	}
 }
 
 type CreateNetworkOutput struct {
@@ -70,77 +106,63 @@ type CreateNetworkOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateNetworkOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateNetworkResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateNetworkOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionKeyArn != nil {
+		s.WriteString(schemas.CreateNetworkResponse_encryptionKeyArn, *v.EncryptionKeyArn)
+	}
+	if v.NetworkId != nil {
+		s.WriteString(schemas.CreateNetworkResponse_networkId, *v.NetworkId)
+	}
+	if v.NetworkName != nil {
+		s.WriteString(schemas.CreateNetworkResponse_networkName, *v.NetworkName)
+	}
+}
+func (v *CreateNetworkOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateNetworkResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateNetworkResponse_encryptionKeyArn:
+			v.EncryptionKeyArn = new(string)
+			return d.ReadString(schemas.CreateNetworkResponse_encryptionKeyArn, v.EncryptionKeyArn)
+		case schemas.CreateNetworkResponse_networkId:
+			v.NetworkId = new(string)
+			return d.ReadString(schemas.CreateNetworkResponse_networkId, v.NetworkId)
+		case schemas.CreateNetworkResponse_networkName:
+			v.NetworkName = new(string)
+			return d.ReadString(schemas.CreateNetworkResponse_networkName, v.NetworkName)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateNetworkMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateNetwork, schemas.CreateNetworkRequest, schemas.CreateNetworkResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateNetwork{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateNetwork, schemas.CreateNetworkRequest, schemas.CreateNetworkResponse), output: &CreateNetworkOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateNetwork{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateNetwork"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
+	if err = addIdempotencyToken_opCreateNetworkMiddleware(stack, options); err != nil {
+		return err
+	}
 	if err = addOpCreateNetworkValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateNetwork(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -155,22 +177,41 @@ func (c *Client) addOperationCreateNetworkMiddlewares(stack *middleware.Stack, o
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
 }
 
-func newServiceMetadataMiddleware_opCreateNetwork(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateNetwork",
+type idempotencyToken_initializeOpCreateNetwork struct {
+	tokenProvider IdempotencyTokenProvider
+}
+
+func (*idempotencyToken_initializeOpCreateNetwork) ID() string {
+	return "OperationIdempotencyTokenAutoFill"
+}
+
+func (m *idempotencyToken_initializeOpCreateNetwork) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	if m.tokenProvider == nil {
+		return next.HandleInitialize(ctx, in)
 	}
+
+	input, ok := in.Parameters.(*CreateNetworkInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("expected middleware input to be of type *CreateNetworkInput ")
+	}
+
+	if input.ClientToken == nil {
+		t, err := m.tokenProvider.GetIdempotencyToken()
+		if err != nil {
+			return out, metadata, err
+		}
+		input.ClientToken = &t
+	}
+	return next.HandleInitialize(ctx, in)
+}
+func addIdempotencyToken_opCreateNetworkMiddleware(stack *middleware.Stack, cfg Options) error {
+	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateNetwork{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
 }

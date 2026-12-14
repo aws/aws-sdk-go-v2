@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"NotebookMetadata":{"CreationTime":946684800,"LastModifiedTime":946684800,"Name":"__Name__","NotebookId":"__NotebookId__","Type":"IPYNB","WorkGroup":"__WorkGroup__"}}

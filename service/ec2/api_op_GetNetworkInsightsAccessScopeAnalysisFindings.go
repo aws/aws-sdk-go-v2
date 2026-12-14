@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Gets the findings for the specified Network Access Scope analysis.
@@ -50,6 +50,27 @@ type GetNetworkInsightsAccessScopeAnalysisFindingsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetNetworkInsightsAccessScopeAnalysisFindingsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetNetworkInsightsAccessScopeAnalysisFindingsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetNetworkInsightsAccessScopeAnalysisFindingsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.GetNetworkInsightsAccessScopeAnalysisFindingsRequest_DryRun, *v.DryRun)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.GetNetworkInsightsAccessScopeAnalysisFindingsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NetworkInsightsAccessScopeAnalysisId != nil {
+		s.WriteString(schemas.GetNetworkInsightsAccessScopeAnalysisFindingsRequest_NetworkInsightsAccessScopeAnalysisId, *v.NetworkInsightsAccessScopeAnalysisId)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetNetworkInsightsAccessScopeAnalysisFindingsRequest_NextToken, *v.NextToken)
+	}
+}
+
 type GetNetworkInsightsAccessScopeAnalysisFindingsOutput struct {
 
 	// The findings associated with Network Access Scope Analysis.
@@ -71,77 +92,69 @@ type GetNetworkInsightsAccessScopeAnalysisFindingsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetNetworkInsightsAccessScopeAnalysisFindingsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetNetworkInsightsAccessScopeAnalysisFindingsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetNetworkInsightsAccessScopeAnalysisFindingsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnalysisFindings != nil {
+		serializeAccessScopeAnalysisFindingList(s, schemas.GetNetworkInsightsAccessScopeAnalysisFindingsResult_AnalysisFindings, v.AnalysisFindings)
+	}
+	if v.AnalysisStatus != "" {
+		s.WriteString(schemas.GetNetworkInsightsAccessScopeAnalysisFindingsResult_AnalysisStatus, string(v.AnalysisStatus))
+	}
+	if v.NetworkInsightsAccessScopeAnalysisId != nil {
+		s.WriteString(schemas.GetNetworkInsightsAccessScopeAnalysisFindingsResult_NetworkInsightsAccessScopeAnalysisId, *v.NetworkInsightsAccessScopeAnalysisId)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetNetworkInsightsAccessScopeAnalysisFindingsResult_NextToken, *v.NextToken)
+	}
+}
+func (v *GetNetworkInsightsAccessScopeAnalysisFindingsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetNetworkInsightsAccessScopeAnalysisFindingsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetNetworkInsightsAccessScopeAnalysisFindingsResult_AnalysisFindings:
+			return deserializeAccessScopeAnalysisFindingList(d, schemas.GetNetworkInsightsAccessScopeAnalysisFindingsResult_AnalysisFindings, &v.AnalysisFindings)
+		case schemas.GetNetworkInsightsAccessScopeAnalysisFindingsResult_AnalysisStatus:
+			var ev string
+			if err := d.ReadString(schemas.GetNetworkInsightsAccessScopeAnalysisFindingsResult_AnalysisStatus, &ev); err != nil {
+				return err
+			}
+			v.AnalysisStatus = types.AnalysisStatus(ev)
+			return nil
+		case schemas.GetNetworkInsightsAccessScopeAnalysisFindingsResult_NetworkInsightsAccessScopeAnalysisId:
+			v.NetworkInsightsAccessScopeAnalysisId = new(string)
+			return d.ReadString(schemas.GetNetworkInsightsAccessScopeAnalysisFindingsResult_NetworkInsightsAccessScopeAnalysisId, v.NetworkInsightsAccessScopeAnalysisId)
+		case schemas.GetNetworkInsightsAccessScopeAnalysisFindingsResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.GetNetworkInsightsAccessScopeAnalysisFindingsResult_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetNetworkInsightsAccessScopeAnalysisFindingsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetNetworkInsightsAccessScopeAnalysisFindings, schemas.GetNetworkInsightsAccessScopeAnalysisFindingsRequest, schemas.GetNetworkInsightsAccessScopeAnalysisFindingsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpGetNetworkInsightsAccessScopeAnalysisFindings{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetNetworkInsightsAccessScopeAnalysisFindings, schemas.GetNetworkInsightsAccessScopeAnalysisFindingsRequest, schemas.GetNetworkInsightsAccessScopeAnalysisFindingsResult), output: &GetNetworkInsightsAccessScopeAnalysisFindingsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpGetNetworkInsightsAccessScopeAnalysisFindings{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetNetworkInsightsAccessScopeAnalysisFindings"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetNetworkInsightsAccessScopeAnalysisFindingsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetNetworkInsightsAccessScopeAnalysisFindings(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -154,12 +167,6 @@ func (c *Client) addOperationGetNetworkInsightsAccessScopeAnalysisFindingsMiddle
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -264,11 +271,3 @@ type GetNetworkInsightsAccessScopeAnalysisFindingsAPIClient interface {
 }
 
 var _ GetNetworkInsightsAccessScopeAnalysisFindingsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opGetNetworkInsightsAccessScopeAnalysisFindings(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetNetworkInsightsAccessScopeAnalysisFindings",
-	}
-}

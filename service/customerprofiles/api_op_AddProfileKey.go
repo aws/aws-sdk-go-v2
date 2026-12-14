@@ -4,10 +4,9 @@ package customerprofiles
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Associates a new key value with a specific profile, such as a Contact Record
@@ -60,6 +59,27 @@ type AddProfileKeyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AddProfileKeyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AddProfileKeyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AddProfileKeyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainName != nil {
+		s.WriteString(schemas.AddProfileKeyRequest_DomainName, *v.DomainName)
+	}
+	if v.KeyName != nil {
+		s.WriteString(schemas.AddProfileKeyRequest_KeyName, *v.KeyName)
+	}
+	if v.ProfileId != nil {
+		s.WriteString(schemas.AddProfileKeyRequest_ProfileId, *v.ProfileId)
+	}
+	if v.Values != nil {
+		serializerequestValueList(s, schemas.AddProfileKeyRequest_Values, v.Values)
+	}
+}
+
 type AddProfileKeyOutput struct {
 
 	// A searchable identifier of a customer profile.
@@ -74,77 +94,53 @@ type AddProfileKeyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AddProfileKeyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AddProfileKeyResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AddProfileKeyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KeyName != nil {
+		s.WriteString(schemas.AddProfileKeyResponse_KeyName, *v.KeyName)
+	}
+	if v.Values != nil {
+		serializerequestValueList(s, schemas.AddProfileKeyResponse_Values, v.Values)
+	}
+}
+func (v *AddProfileKeyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AddProfileKeyResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AddProfileKeyResponse_KeyName:
+			v.KeyName = new(string)
+			return d.ReadString(schemas.AddProfileKeyResponse_KeyName, v.KeyName)
+		case schemas.AddProfileKeyResponse_Values:
+			return deserializerequestValueList(d, schemas.AddProfileKeyResponse_Values, &v.Values)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationAddProfileKeyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AddProfileKey, schemas.AddProfileKeyRequest, schemas.AddProfileKeyResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpAddProfileKey{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AddProfileKey, schemas.AddProfileKeyRequest, schemas.AddProfileKeyResponse), output: &AddProfileKeyOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpAddProfileKey{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "AddProfileKey"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpAddProfileKeyValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opAddProfileKey(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -159,22 +155,8 @@ func (c *Client) addOperationAddProfileKeyMiddlewares(stack *middleware.Stack, o
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opAddProfileKey(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "AddProfileKey",
-	}
 }

@@ -4,11 +4,10 @@ package bedrockagentcorecontrol
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -41,7 +40,42 @@ type UpdatePolicyEngineInput struct {
 	// The new description for the policy engine.
 	Description *types.UpdatedDescription
 
+	// Specifies the changes to make to the third-party guardrail providers registered
+	// on the policy engine, keyed by provider ID. Only the providers and fields that
+	// you include change. For each provider ID, do one of the following:
+	//
+	//   - To register the provider or change its configuration, set the
+	//   providerConfiguration field of the entry.
+	//
+	//   - To remove the provider from the policy engine, send an empty object as the
+	//   entry. You can't remove a provider while a policy in the policy engine depends
+	//   on it.
+	//
+	// Valid provider IDs are CheckPoint , Netskope , PromptSecurity , Rubrik , and
+	// Zscaler . You can't include the built-in BedrockGuardrails provider in this map.
+	PolicyInformationProviderConfiguration map[string]types.UpdatedPolicyInformationProviderConfiguration
+
 	noSmithyDocumentSerde
+}
+
+func (v *UpdatePolicyEngineInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdatePolicyEngineRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdatePolicyEngineInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteStruct(schemas.UpdatePolicyEngineRequest_description)
+		v.Description.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PolicyEngineId != nil {
+		s.WriteString(schemas.UpdatePolicyEngineRequest_policyEngineId, *v.PolicyEngineId)
+	}
+	if v.PolicyInformationProviderConfiguration != nil {
+		serializeUpdatePolicyInformationProviderConfigurations(s, schemas.UpdatePolicyEngineRequest_policyInformationProviderConfiguration, v.PolicyInformationProviderConfiguration)
+	}
 }
 
 type UpdatePolicyEngineOutput struct {
@@ -88,83 +122,114 @@ type UpdatePolicyEngineOutput struct {
 	// data.
 	EncryptionKeyArn *string
 
+	// The guardrail providers registered on the policy engine after the update, keyed
+	// by provider ID, including the built-in BedrockGuardrails provider.
+	PolicyInformationProviderConfiguration map[string]types.PolicyInformationProviderConfiguration
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
 	noSmithyDocumentSerde
 }
 
+func (v *UpdatePolicyEngineOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdatePolicyEngineResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdatePolicyEngineOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.UpdatePolicyEngineResponse_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.UpdatePolicyEngineResponse_description, *v.Description)
+	}
+	if v.EncryptionKeyArn != nil {
+		s.WriteString(schemas.UpdatePolicyEngineResponse_encryptionKeyArn, *v.EncryptionKeyArn)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.UpdatePolicyEngineResponse_name, *v.Name)
+	}
+	if v.PolicyEngineArn != nil {
+		s.WriteString(schemas.UpdatePolicyEngineResponse_policyEngineArn, *v.PolicyEngineArn)
+	}
+	if v.PolicyEngineId != nil {
+		s.WriteString(schemas.UpdatePolicyEngineResponse_policyEngineId, *v.PolicyEngineId)
+	}
+	if v.PolicyInformationProviderConfiguration != nil {
+		serializePolicyInformationProviderConfigurations(s, schemas.UpdatePolicyEngineResponse_policyInformationProviderConfiguration, v.PolicyInformationProviderConfiguration)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.UpdatePolicyEngineResponse_status, string(v.Status))
+	}
+	if v.StatusReasons != nil {
+		serializePolicyStatusReasons(s, schemas.UpdatePolicyEngineResponse_statusReasons, v.StatusReasons)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.UpdatePolicyEngineResponse_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *UpdatePolicyEngineOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdatePolicyEngineResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdatePolicyEngineResponse_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.UpdatePolicyEngineResponse_createdAt, v.CreatedAt)
+		case schemas.UpdatePolicyEngineResponse_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.UpdatePolicyEngineResponse_description, v.Description)
+		case schemas.UpdatePolicyEngineResponse_encryptionKeyArn:
+			v.EncryptionKeyArn = new(string)
+			return d.ReadString(schemas.UpdatePolicyEngineResponse_encryptionKeyArn, v.EncryptionKeyArn)
+		case schemas.UpdatePolicyEngineResponse_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.UpdatePolicyEngineResponse_name, v.Name)
+		case schemas.UpdatePolicyEngineResponse_policyEngineArn:
+			v.PolicyEngineArn = new(string)
+			return d.ReadString(schemas.UpdatePolicyEngineResponse_policyEngineArn, v.PolicyEngineArn)
+		case schemas.UpdatePolicyEngineResponse_policyEngineId:
+			v.PolicyEngineId = new(string)
+			return d.ReadString(schemas.UpdatePolicyEngineResponse_policyEngineId, v.PolicyEngineId)
+		case schemas.UpdatePolicyEngineResponse_policyInformationProviderConfiguration:
+			return deserializePolicyInformationProviderConfigurations(d, schemas.UpdatePolicyEngineResponse_policyInformationProviderConfiguration, &v.PolicyInformationProviderConfiguration)
+		case schemas.UpdatePolicyEngineResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.UpdatePolicyEngineResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.PolicyEngineStatus(ev)
+			return nil
+		case schemas.UpdatePolicyEngineResponse_statusReasons:
+			return deserializePolicyStatusReasons(d, schemas.UpdatePolicyEngineResponse_statusReasons, &v.StatusReasons)
+		case schemas.UpdatePolicyEngineResponse_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.UpdatePolicyEngineResponse_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdatePolicyEngineMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdatePolicyEngine, schemas.UpdatePolicyEngineRequest, schemas.UpdatePolicyEngineResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpUpdatePolicyEngine{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdatePolicyEngine, schemas.UpdatePolicyEngineRequest, schemas.UpdatePolicyEngineResponse), output: &UpdatePolicyEngineOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpUpdatePolicyEngine{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdatePolicyEngine"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdatePolicyEngineValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdatePolicyEngine(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -179,22 +244,8 @@ func (c *Client) addOperationUpdatePolicyEngineMiddlewares(stack *middleware.Sta
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdatePolicyEngine(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdatePolicyEngine",
-	}
 }

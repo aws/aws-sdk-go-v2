@@ -5,13 +5,17 @@ package iotsitewise
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/iotsitewise/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/iotsitewise/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
-// Creates a dataset to connect an external datasource.
+// Creates a dataset. Session and curated datasets are created in a workspace. A
+// session dataset contains data segments of time series data, and a curated
+// dataset curates data segments selected from source session datasets. A dataset
+// that connects to an external datasource is created outside of a workspace.
 func (c *Client) CreateDataset(ctx context.Context, params *CreateDatasetInput, optFns ...func(*Options)) (*CreateDatasetOutput, error) {
 	if params == nil {
 		params = &CreateDatasetInput{}
@@ -44,11 +48,21 @@ type CreateDatasetInput struct {
 	// request is required.
 	ClientToken *string
 
+	// The configuration for the dataset.
+	DatasetConfig *types.DatasetConfig
+
 	// A description about the dataset, and its functionality.
 	DatasetDescription *string
 
 	// The ID of the dataset.
 	DatasetId *string
+
+	// The type of dataset: a session dataset, a curated dataset, or a connection to
+	// an external datasource.
+	DatasetType types.DatasetTypeEnum
+
+	// The metadata for the dataset, provided as key-value pairs.
+	Metadata map[string]string
 
 	// A list of key-value pairs that contain metadata for the access policy. For more
 	// information, see [Tagging your IoT SiteWise resources]in the IoT SiteWise User Guide.
@@ -56,7 +70,55 @@ type CreateDatasetInput struct {
 	// [Tagging your IoT SiteWise resources]: https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html
 	Tags map[string]string
 
+	// The name of the workspace that contains the dataset. Required for session and
+	// curated datasets. Omit this field for datasets that connect to an external
+	// datasource.
+	WorkspaceName *string
+
 	noSmithyDocumentSerde
+}
+
+func (v *CreateDatasetInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateDatasetRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateDatasetInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateDatasetRequest_clientToken, *v.ClientToken)
+	}
+	if v.DatasetConfig != nil {
+		s.WriteStruct(schemas.CreateDatasetRequest_datasetConfig)
+		v.DatasetConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DatasetDescription != nil {
+		s.WriteString(schemas.CreateDatasetRequest_datasetDescription, *v.DatasetDescription)
+	}
+	if v.DatasetId != nil {
+		s.WriteString(schemas.CreateDatasetRequest_datasetId, *v.DatasetId)
+	}
+	if v.DatasetName != nil {
+		s.WriteString(schemas.CreateDatasetRequest_datasetName, *v.DatasetName)
+	}
+	if v.DatasetSource != nil {
+		s.WriteStruct(schemas.CreateDatasetRequest_datasetSource)
+		v.DatasetSource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DatasetType != "" {
+		s.WriteString(schemas.CreateDatasetRequest_datasetType, string(v.DatasetType))
+	}
+	if v.Metadata != nil {
+		serializeMetadata(s, schemas.CreateDatasetRequest_metadata, v.Metadata)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateDatasetRequest_tags, v.Tags)
+	}
+	if v.WorkspaceName != nil {
+		s.WriteString(schemas.CreateDatasetRequest_workspaceName, *v.WorkspaceName)
+	}
 }
 
 type CreateDatasetOutput struct {
@@ -87,65 +149,56 @@ type CreateDatasetOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateDatasetOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateDatasetResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateDatasetOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DatasetArn != nil {
+		s.WriteString(schemas.CreateDatasetResponse_datasetArn, *v.DatasetArn)
+	}
+	if v.DatasetId != nil {
+		s.WriteString(schemas.CreateDatasetResponse_datasetId, *v.DatasetId)
+	}
+	if v.DatasetStatus != nil {
+		s.WriteStruct(schemas.CreateDatasetResponse_datasetStatus)
+		v.DatasetStatus.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateDatasetOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateDatasetResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateDatasetResponse_datasetArn:
+			v.DatasetArn = new(string)
+			return d.ReadString(schemas.CreateDatasetResponse_datasetArn, v.DatasetArn)
+		case schemas.CreateDatasetResponse_datasetId:
+			v.DatasetId = new(string)
+			return d.ReadString(schemas.CreateDatasetResponse_datasetId, v.DatasetId)
+		case schemas.CreateDatasetResponse_datasetStatus:
+			v.DatasetStatus = &types.DatasetStatus{}
+			return v.DatasetStatus.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateDatasetMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateDataset, schemas.CreateDatasetRequest, schemas.CreateDatasetResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateDataset{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateDataset, schemas.CreateDatasetRequest, schemas.CreateDatasetResponse), output: &CreateDatasetOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateDataset{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateDataset"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -160,12 +213,6 @@ func (c *Client) addOperationCreateDatasetMiddlewares(stack *middleware.Stack, o
 	if err = addOpCreateDatasetValidationMiddleware(stack); err != nil {
 		return err
 	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateDataset(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
-		return err
-	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
 		return err
 	}
@@ -176,12 +223,6 @@ func (c *Client) addOperationCreateDatasetMiddlewares(stack *middleware.Stack, o
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -248,12 +289,4 @@ func (m *idempotencyToken_initializeOpCreateDataset) HandleInitialize(ctx contex
 }
 func addIdempotencyToken_opCreateDatasetMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateDataset{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateDataset(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateDataset",
-	}
 }

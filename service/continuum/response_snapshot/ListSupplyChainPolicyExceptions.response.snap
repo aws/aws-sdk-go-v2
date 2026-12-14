@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"exceptions":[{"arn":"__Arn__","createdAt":"2000-01-01T00:00:00Z","expiresAt":"2000-01-01T00:00:00Z","id":"__Id__","name":"__Name__","policyArn":"__PolicyArn__","ruleIds":["__Member__","__Member__"],"status":"ACTIVE","updatedAt":"2000-01-01T00:00:00Z"},{"arn":"__Arn__","createdAt":"2000-01-01T00:00:00Z","expiresAt":"2000-01-01T00:00:00Z","id":"__Id__","name":"__Name__","policyArn":"__PolicyArn__","ruleIds":["__Member__","__Member__"],"status":"ACTIVE","updatedAt":"2000-01-01T00:00:00Z"}],"nextToken":"__NextToken__"}

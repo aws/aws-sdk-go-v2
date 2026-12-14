@@ -4,10 +4,9 @@ package redshift
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/redshift/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -62,6 +61,27 @@ type GetClusterCredentialsWithIAMInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetClusterCredentialsWithIAMInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetClusterCredentialsWithIAMMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetClusterCredentialsWithIAMInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClusterIdentifier != nil {
+		s.WriteString(schemas.GetClusterCredentialsWithIAMMessage_ClusterIdentifier, *v.ClusterIdentifier)
+	}
+	if v.CustomDomainName != nil {
+		s.WriteString(schemas.GetClusterCredentialsWithIAMMessage_CustomDomainName, *v.CustomDomainName)
+	}
+	if v.DbName != nil {
+		s.WriteString(schemas.GetClusterCredentialsWithIAMMessage_DbName, *v.DbName)
+	}
+	if v.DurationSeconds != nil {
+		s.WriteInt32(schemas.GetClusterCredentialsWithIAMMessage_DurationSeconds, *v.DurationSeconds)
+	}
+}
+
 type GetClusterCredentialsWithIAMOutput struct {
 
 	// A temporary password that you provide when you connect to a database.
@@ -84,74 +104,63 @@ type GetClusterCredentialsWithIAMOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetClusterCredentialsWithIAMOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClusterExtendedCredentials)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetClusterCredentialsWithIAMOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DbPassword != nil {
+		s.WriteString(schemas.ClusterExtendedCredentials_DbPassword, *v.DbPassword)
+	}
+	if v.DbUser != nil {
+		s.WriteString(schemas.ClusterExtendedCredentials_DbUser, *v.DbUser)
+	}
+	if v.Expiration != nil {
+		s.WriteTime(schemas.ClusterExtendedCredentials_Expiration, *v.Expiration)
+	}
+	if v.NextRefreshTime != nil {
+		s.WriteTime(schemas.ClusterExtendedCredentials_NextRefreshTime, *v.NextRefreshTime)
+	}
+}
+func (v *GetClusterCredentialsWithIAMOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClusterExtendedCredentials, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClusterExtendedCredentials_DbPassword:
+			v.DbPassword = new(string)
+			return d.ReadString(schemas.ClusterExtendedCredentials_DbPassword, v.DbPassword)
+		case schemas.ClusterExtendedCredentials_DbUser:
+			v.DbUser = new(string)
+			return d.ReadString(schemas.ClusterExtendedCredentials_DbUser, v.DbUser)
+		case schemas.ClusterExtendedCredentials_Expiration:
+			v.Expiration = new(time.Time)
+			return d.ReadTime(schemas.ClusterExtendedCredentials_Expiration, v.Expiration)
+		case schemas.ClusterExtendedCredentials_NextRefreshTime:
+			v.NextRefreshTime = new(time.Time)
+			return d.ReadTime(schemas.ClusterExtendedCredentials_NextRefreshTime, v.NextRefreshTime)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetClusterCredentialsWithIAMMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetClusterCredentialsWithIAM, schemas.GetClusterCredentialsWithIAMMessage, schemas.ClusterExtendedCredentials)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpGetClusterCredentialsWithIAM{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetClusterCredentialsWithIAM, schemas.GetClusterCredentialsWithIAMMessage, schemas.ClusterExtendedCredentials), output: &GetClusterCredentialsWithIAMOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpGetClusterCredentialsWithIAM{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetClusterCredentialsWithIAM"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetClusterCredentialsWithIAM(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -166,22 +175,8 @@ func (c *Client) addOperationGetClusterCredentialsWithIAMMiddlewares(stack *midd
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetClusterCredentialsWithIAM(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetClusterCredentialsWithIAM",
-	}
 }

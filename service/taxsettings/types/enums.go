@@ -23,6 +23,44 @@ func (AddressRoleType) Values() []AddressRoleType {
 	}
 }
 
+type ChileDocumentType string
+
+// Enum values for ChileDocumentType
+const (
+	ChileDocumentTypeInvoice ChileDocumentType = "Invoice"
+	ChileDocumentTypeReceipt ChileDocumentType = "Receipt"
+)
+
+// Values returns all known values for ChileDocumentType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ChileDocumentType) Values() []ChileDocumentType {
+	return []ChileDocumentType{
+		"Invoice",
+		"Receipt",
+	}
+}
+
+type CustomerType string
+
+// Enum values for CustomerType
+const (
+	CustomerTypeBusiness   CustomerType = "Business"
+	CustomerTypeIndividual CustomerType = "Individual"
+)
+
+// Values returns all known values for CustomerType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CustomerType) Values() []CustomerType {
+	return []CustomerType{
+		"Business",
+		"Individual",
+	}
+}
+
 type EntityExemptionAccountStatus string
 
 // Enum values for EntityExemptionAccountStatus
@@ -178,6 +216,28 @@ func (MalaysiaServiceTaxCode) Values() []MalaysiaServiceTaxCode {
 	}
 }
 
+type NorwayTaxRegistrationNumberType string
+
+// Enum values for NorwayTaxRegistrationNumberType
+const (
+	// VAT registration number (MVA).
+	NorwayTaxRegistrationNumberTypeTaxRegistrationNumber NorwayTaxRegistrationNumberType = "TaxRegistrationNumber"
+	// Norwegian Organisation Number of a non-VAT registered business.
+	NorwayTaxRegistrationNumberTypeLocalRegistrationNumber NorwayTaxRegistrationNumberType = "LocalRegistrationNumber"
+)
+
+// Values returns all known values for NorwayTaxRegistrationNumberType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NorwayTaxRegistrationNumberType) Values() []NorwayTaxRegistrationNumberType {
+	return []NorwayTaxRegistrationNumberType{
+		"TaxRegistrationNumber",
+		"LocalRegistrationNumber",
+	}
+}
+
 type PersonType string
 
 // Enum values for PersonType
@@ -196,6 +256,28 @@ func (PersonType) Values() []PersonType {
 		"Legal Person",
 		"Physical Person",
 		"Business",
+	}
+}
+
+type PolandTaxRegistrationNumberType string
+
+// Enum values for PolandTaxRegistrationNumberType
+const (
+	PolandTaxRegistrationNumberTypeEuTaxRegistrationNumber    PolandTaxRegistrationNumberType = "EUTaxRegistrationNumber"
+	PolandTaxRegistrationNumberTypeLocalTaxRegistrationNumber PolandTaxRegistrationNumberType = "LocalTaxRegistrationNumber"
+	PolandTaxRegistrationNumberTypeLocalRegistrationNumber    PolandTaxRegistrationNumberType = "LocalRegistrationNumber"
+)
+
+// Values returns all known values for PolandTaxRegistrationNumberType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PolandTaxRegistrationNumberType) Values() []PolandTaxRegistrationNumberType {
+	return []PolandTaxRegistrationNumberType{
+		"EUTaxRegistrationNumber",
+		"LocalTaxRegistrationNumber",
+		"LocalRegistrationNumber",
 	}
 }
 
@@ -332,6 +414,13 @@ const (
 	TaxRegistrationTypeSst  TaxRegistrationType = "SST"
 	TaxRegistrationTypeTin  TaxRegistrationType = "TIN"
 	TaxRegistrationTypeNric TaxRegistrationType = "NRIC"
+	TaxRegistrationTypePan  TaxRegistrationType = "PAN"
+	TaxRegistrationTypeNip  TaxRegistrationType = "NIP"
+	TaxRegistrationTypeCuit TaxRegistrationType = "CUIT"
+	TaxRegistrationTypeCdi  TaxRegistrationType = "CDI"
+	TaxRegistrationTypeRut  TaxRegistrationType = "RUT"
+	TaxRegistrationTypeNie  TaxRegistrationType = "NIE"
+	TaxRegistrationTypeCi   TaxRegistrationType = "CI"
 )
 
 // Values returns all known values for TaxRegistrationType. Note that this can be
@@ -347,6 +436,34 @@ func (TaxRegistrationType) Values() []TaxRegistrationType {
 		"SST",
 		"TIN",
 		"NRIC",
+		"PAN",
+		"NIP",
+		"CUIT",
+		"CDI",
+		"RUT",
+		"NIE",
+		"CI",
+	}
+}
+
+type UaeTaxRegistrationNumberType string
+
+// Enum values for UaeTaxRegistrationNumberType
+const (
+	UaeTaxRegistrationNumberTypeVatTaxRegistrationNumber UaeTaxRegistrationNumberType = "VATTaxRegistrationNumber"
+	// Corporate Income Tax (CIT).
+	UaeTaxRegistrationNumberTypeLocalTaxRegistrationNumber UaeTaxRegistrationNumberType = "LocalTaxRegistrationNumber"
+)
+
+// Values returns all known values for UaeTaxRegistrationNumberType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (UaeTaxRegistrationNumberType) Values() []UaeTaxRegistrationNumberType {
+	return []UaeTaxRegistrationNumberType{
+		"VATTaxRegistrationNumber",
+		"LocalTaxRegistrationNumber",
 	}
 }
 
@@ -393,11 +510,13 @@ type ValidationExceptionErrorCode string
 
 // Enum values for ValidationExceptionErrorCode
 const (
-	ValidationExceptionErrorCodeMalformedToken        ValidationExceptionErrorCode = "MalformedToken"
-	ValidationExceptionErrorCodeExpiredToken          ValidationExceptionErrorCode = "ExpiredToken"
-	ValidationExceptionErrorCodeInvalidToken          ValidationExceptionErrorCode = "InvalidToken"
-	ValidationExceptionErrorCodeFieldValidationFailed ValidationExceptionErrorCode = "FieldValidationFailed"
-	ValidationExceptionErrorCodeMissingInput          ValidationExceptionErrorCode = "MissingInput"
+	ValidationExceptionErrorCodeMalformedToken               ValidationExceptionErrorCode = "MalformedToken"
+	ValidationExceptionErrorCodeExpiredToken                 ValidationExceptionErrorCode = "ExpiredToken"
+	ValidationExceptionErrorCodeInvalidToken                 ValidationExceptionErrorCode = "InvalidToken"
+	ValidationExceptionErrorCodeFieldValidationFailed        ValidationExceptionErrorCode = "FieldValidationFailed"
+	ValidationExceptionErrorCodeMissingInput                 ValidationExceptionErrorCode = "MissingInput"
+	ValidationExceptionErrorCodeNonIndiaCustomerCanNotSetPan ValidationExceptionErrorCode = "NonIndiaCustomerCanNotSetPAN"
+	ValidationExceptionErrorCodeGstExistenceBlockSetPan      ValidationExceptionErrorCode = "GSTExistenceBlockSetPAN"
 )
 
 // Values returns all known values for ValidationExceptionErrorCode. Note that
@@ -412,5 +531,7 @@ func (ValidationExceptionErrorCode) Values() []ValidationExceptionErrorCode {
 		"InvalidToken",
 		"FieldValidationFailed",
 		"MissingInput",
+		"NonIndiaCustomerCanNotSetPAN",
+		"GSTExistenceBlockSetPAN",
 	}
 }

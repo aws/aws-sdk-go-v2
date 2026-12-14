@@ -6,12 +6,11 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithytime "github.com/aws/smithy-go/time"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	smithywaiter "github.com/aws/smithy-go/waiter"
 	"time"
 )
@@ -19,8 +18,9 @@ import (
 // Describes the specified network interfaces or all your network interfaces.
 //
 // If you have a large number of network interfaces, the operation fails unless
-// you use pagination or one of the following filters: group-id , mac-address ,
-// private-dns-name , private-ip-address , subnet-id , or vpc-id .
+// you use pagination or one of the following filters: attachment.instance-id ,
+// group-id , mac-address , private-dns-name , private-ip-address , subnet-id , or
+// vpc-id .
 //
 // We strongly recommend using only paginated requests. Unpaginated requests are
 // susceptible to throttling and timeouts.
@@ -187,6 +187,33 @@ type DescribeNetworkInterfacesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeNetworkInterfacesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeNetworkInterfacesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeNetworkInterfacesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeNetworkInterfacesRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeNetworkInterfacesRequest_Filters, v.Filters)
+	}
+	if v.IncludeManagedResources != nil {
+		s.WriteBool(schemas.DescribeNetworkInterfacesRequest_IncludeManagedResources, *v.IncludeManagedResources)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeNetworkInterfacesRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NetworkInterfaceIds != nil {
+		serializeNetworkInterfaceIdList(s, schemas.DescribeNetworkInterfacesRequest_NetworkInterfaceIds, v.NetworkInterfaceIds)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeNetworkInterfacesRequest_NextToken, *v.NextToken)
+	}
+}
+
 type DescribeNetworkInterfacesOutput struct {
 
 	// Information about the network interfaces.
@@ -202,74 +229,50 @@ type DescribeNetworkInterfacesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeNetworkInterfacesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeNetworkInterfacesResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeNetworkInterfacesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NetworkInterfaces != nil {
+		serializeNetworkInterfaceList(s, schemas.DescribeNetworkInterfacesResult_NetworkInterfaces, v.NetworkInterfaces)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeNetworkInterfacesResult_NextToken, *v.NextToken)
+	}
+}
+func (v *DescribeNetworkInterfacesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeNetworkInterfacesResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeNetworkInterfacesResult_NetworkInterfaces:
+			return deserializeNetworkInterfaceList(d, schemas.DescribeNetworkInterfacesResult_NetworkInterfaces, &v.NetworkInterfaces)
+		case schemas.DescribeNetworkInterfacesResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeNetworkInterfacesResult_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeNetworkInterfacesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeNetworkInterfaces, schemas.DescribeNetworkInterfacesRequest, schemas.DescribeNetworkInterfacesResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeNetworkInterfaces{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeNetworkInterfaces, schemas.DescribeNetworkInterfacesRequest, schemas.DescribeNetworkInterfacesResult), output: &DescribeNetworkInterfacesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeNetworkInterfaces{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeNetworkInterfaces"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeNetworkInterfaces(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -282,12 +285,6 @@ func (c *Client) addOperationDescribeNetworkInterfacesMiddlewares(stack *middlew
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -596,11 +593,3 @@ type DescribeNetworkInterfacesAPIClient interface {
 }
 
 var _ DescribeNetworkInterfacesAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeNetworkInterfaces(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeNetworkInterfaces",
-	}
-}

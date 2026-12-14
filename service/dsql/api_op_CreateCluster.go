@@ -5,10 +5,10 @@ package dsql
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/dsql/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/dsql/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -44,6 +44,23 @@ import (
 //   - Local cluster: arn:aws:dsql:region:account-id:cluster/*
 //
 //   - Each peer cluster: exact ARN of each specified peer cluster
+//
+// dsql:UpdateClusterRecoveryConfiguration With this permission, you can set the
+// cluster's recovery period. You need this permission in the following cases:
+//
+//   - You create an empty cluster and specify recoveryPeriodInDays .
+//
+//   - You create a cluster from a source and the new cluster's recovery period
+//     isn't 0 (the default). The new cluster's recovery period is the value that you
+//     specify. If you don't specify recoveryPeriodInDays , the new cluster copies
+//     the source cluster's recovery period.
+//
+// Resources: arn:aws:dsql:region:account-id:cluster/*
+//
+// dsql:CreateClusterFromSource With this permission, you can create a cluster
+// from a source cluster's data. You need this permission when you specify source .
+//
+// Resources: exact ARN of the source cluster
 //
 // dsql:PutWitnessRegion When specifying multiRegionProperties.witnessRegion ,
 // permission to set a witness Region. This permission is checked both in the
@@ -96,6 +113,12 @@ type CreateClusterInput struct {
 	// create a default key for you.
 	KmsEncryptionKey *string
 
+	// The metric groups to enable for advanced monitoring on the cluster. Advanced
+	// monitoring collects detailed database metrics and logs to help you analyze and
+	// resolve performance issues. If you omit this parameter, no metric groups are
+	// enabled.
+	MetricGroups []types.MetricGroupRequest
+
 	// The configuration settings when creating a multi-Region cluster, including the
 	// witness region and linked cluster properties.
 	MultiRegionProperties *types.MultiRegionProperties
@@ -104,10 +127,73 @@ type CreateClusterInput struct {
 	// permissions for the cluster.
 	Policy *string
 
+	// The number of days that you can recover the cluster to an earlier point in
+	// time. To opt the cluster out of point-in-time recovery, specify 0.
+	//
+	// If you don't specify recoveryPeriodInDays and you create a new cluster, it
+	// defaults to 0. If you create a cluster from a source and don't specify it, the
+	// new cluster copies the source cluster's recovery period.
+	RecoveryPeriodInDays *int32
+
+	// The data to create the cluster from. To create a cluster from a source
+	// cluster's data at a point in time, specify pointInTime . If you omit this
+	// parameter, the cluster is created empty.
+	//
+	// Creating a cluster from a source doesn't change the source cluster. The new
+	// cluster is CREATING until its data is restored. While it is, GetCluster returns
+	// its progress in creationProgressPercent .
+	//
+	// To create a multi-Region cluster from a multi-Region source, call CreateCluster
+	// in each Region with that Region's source cluster and the same point in time,
+	// then peer the new clusters. If the Regions don't agree on the source, the
+	// clusters fail when they peer, and GetCluster returns the reason in statusReason .
+	Source types.ClusterSource
+
 	// A map of key and value pairs to use to tag your cluster.
 	Tags map[string]string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateClusterInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateClusterInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateClusterInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BypassPolicyLockoutSafetyCheck != false {
+		s.WriteBool(schemas.CreateClusterInput_bypassPolicyLockoutSafetyCheck, v.BypassPolicyLockoutSafetyCheck)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateClusterInput_clientToken, *v.ClientToken)
+	}
+	if v.DeletionProtectionEnabled != nil {
+		s.WriteBool(schemas.CreateClusterInput_deletionProtectionEnabled, *v.DeletionProtectionEnabled)
+	}
+	if v.KmsEncryptionKey != nil {
+		s.WriteString(schemas.CreateClusterInput_kmsEncryptionKey, *v.KmsEncryptionKey)
+	}
+	if v.MetricGroups != nil {
+		serializeMetricGroupRequestList(s, schemas.CreateClusterInput_metricGroups, v.MetricGroups)
+	}
+	if v.MultiRegionProperties != nil {
+		s.WriteStruct(schemas.CreateClusterInput_multiRegionProperties)
+		v.MultiRegionProperties.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Policy != nil {
+		s.WriteString(schemas.CreateClusterInput_policy, *v.Policy)
+	}
+	if v.RecoveryPeriodInDays != nil {
+		s.WriteInt32(schemas.CreateClusterInput_recoveryPeriodInDays, *v.RecoveryPeriodInDays)
+	}
+	if v.Source != nil {
+		serializeClusterSource(s, schemas.CreateClusterInput_source, v.Source)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateClusterInput_tags, v.Tags)
+	}
 }
 
 // The output of a created cluster.
@@ -118,7 +204,7 @@ type CreateClusterOutput struct {
 	// This member is required.
 	Arn *string
 
-	// The time of when created the cluster.
+	// The time when Aurora DSQL created the cluster.
 	//
 	// This member is required.
 	CreationTime *time.Time
@@ -145,9 +231,20 @@ type CreateClusterOutput struct {
 	// The connection endpoint for the created cluster.
 	Endpoint *string
 
+	// The metric groups that you enabled for advanced monitoring on the created
+	// cluster.
+	MetricGroups []types.MetricGroupResponse
+
 	// The multi-Region cluster configuration details that were set during cluster
 	// creation
 	MultiRegionProperties *types.MultiRegionProperties
+
+	// The point-in-time recovery settings of the created cluster.
+	RecoveryDetails *types.RecoveryDetails
+
+	// The source cluster that you created the cluster from. Absent if you created an
+	// empty cluster.
+	Source types.ClusterSourceDetails
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -155,65 +252,110 @@ type CreateClusterOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateClusterOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateClusterOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateClusterOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.CreateClusterOutput_arn, *v.Arn)
+	}
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.CreateClusterOutput_creationTime, *v.CreationTime)
+	}
+	if v.DeletionProtectionEnabled != nil {
+		s.WriteBool(schemas.CreateClusterOutput_deletionProtectionEnabled, *v.DeletionProtectionEnabled)
+	}
+	if v.EncryptionDetails != nil {
+		s.WriteStruct(schemas.CreateClusterOutput_encryptionDetails)
+		v.EncryptionDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Endpoint != nil {
+		s.WriteString(schemas.CreateClusterOutput_endpoint, *v.Endpoint)
+	}
+	if v.Identifier != nil {
+		s.WriteString(schemas.CreateClusterOutput_identifier, *v.Identifier)
+	}
+	if v.MetricGroups != nil {
+		serializeMetricGroupResponseList(s, schemas.CreateClusterOutput_metricGroups, v.MetricGroups)
+	}
+	if v.MultiRegionProperties != nil {
+		s.WriteStruct(schemas.CreateClusterOutput_multiRegionProperties)
+		v.MultiRegionProperties.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RecoveryDetails != nil {
+		s.WriteStruct(schemas.CreateClusterOutput_recoveryDetails)
+		v.RecoveryDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Source != nil {
+		serializeClusterSourceDetails(s, schemas.CreateClusterOutput_source, v.Source)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CreateClusterOutput_status, string(v.Status))
+	}
+}
+func (v *CreateClusterOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateClusterOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateClusterOutput_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.CreateClusterOutput_arn, v.Arn)
+		case schemas.CreateClusterOutput_creationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.CreateClusterOutput_creationTime, v.CreationTime)
+		case schemas.CreateClusterOutput_deletionProtectionEnabled:
+			v.DeletionProtectionEnabled = new(bool)
+			return d.ReadBool(schemas.CreateClusterOutput_deletionProtectionEnabled, v.DeletionProtectionEnabled)
+		case schemas.CreateClusterOutput_encryptionDetails:
+			v.EncryptionDetails = &types.EncryptionDetails{}
+			return v.EncryptionDetails.Deserialize(d)
+		case schemas.CreateClusterOutput_endpoint:
+			v.Endpoint = new(string)
+			return d.ReadString(schemas.CreateClusterOutput_endpoint, v.Endpoint)
+		case schemas.CreateClusterOutput_identifier:
+			v.Identifier = new(string)
+			return d.ReadString(schemas.CreateClusterOutput_identifier, v.Identifier)
+		case schemas.CreateClusterOutput_metricGroups:
+			return deserializeMetricGroupResponseList(d, schemas.CreateClusterOutput_metricGroups, &v.MetricGroups)
+		case schemas.CreateClusterOutput_multiRegionProperties:
+			v.MultiRegionProperties = &types.MultiRegionProperties{}
+			return v.MultiRegionProperties.Deserialize(d)
+		case schemas.CreateClusterOutput_recoveryDetails:
+			v.RecoveryDetails = &types.RecoveryDetails{}
+			return v.RecoveryDetails.Deserialize(d)
+		case schemas.CreateClusterOutput_source:
+			return deserializeClusterSourceDetails(d, schemas.CreateClusterOutput_source, &v.Source)
+		case schemas.CreateClusterOutput_status:
+			var ev string
+			if err := d.ReadString(schemas.CreateClusterOutput_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.ClusterStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateClusterMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateCluster, schemas.CreateClusterInput, schemas.CreateClusterOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateCluster{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateCluster, schemas.CreateClusterInput, schemas.CreateClusterOutput), output: &CreateClusterOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateCluster{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateCluster"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -222,10 +364,7 @@ func (c *Client) addOperationCreateClusterMiddlewares(stack *middleware.Stack, o
 	if err = addIdempotencyToken_opCreateClusterMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateCluster(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
+	if err = addOpCreateClusterValidationMiddleware(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -238,12 +377,6 @@ func (c *Client) addOperationCreateClusterMiddlewares(stack *middleware.Stack, o
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -283,12 +416,4 @@ func (m *idempotencyToken_initializeOpCreateCluster) HandleInitialize(ctx contex
 }
 func addIdempotencyToken_opCreateClusterMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateCluster{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateCluster(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateCluster",
-	}
 }

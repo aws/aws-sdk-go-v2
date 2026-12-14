@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Assigns the specified secondary private IP addresses to the specified network
@@ -88,6 +87,33 @@ type AssignPrivateIpAddressesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssignPrivateIpAddressesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssignPrivateIpAddressesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssignPrivateIpAddressesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllowReassignment != nil {
+		s.WriteBool(schemas.AssignPrivateIpAddressesRequest_AllowReassignment, *v.AllowReassignment)
+	}
+	if v.Ipv4PrefixCount != nil {
+		s.WriteInt32(schemas.AssignPrivateIpAddressesRequest_Ipv4PrefixCount, *v.Ipv4PrefixCount)
+	}
+	if v.Ipv4Prefixes != nil {
+		serializeIpPrefixList(s, schemas.AssignPrivateIpAddressesRequest_Ipv4Prefixes, v.Ipv4Prefixes)
+	}
+	if v.NetworkInterfaceId != nil {
+		s.WriteString(schemas.AssignPrivateIpAddressesRequest_NetworkInterfaceId, *v.NetworkInterfaceId)
+	}
+	if v.PrivateIpAddresses != nil {
+		serializePrivateIpAddressStringList(s, schemas.AssignPrivateIpAddressesRequest_PrivateIpAddresses, v.PrivateIpAddresses)
+	}
+	if v.SecondaryPrivateIpAddressCount != nil {
+		s.WriteInt32(schemas.AssignPrivateIpAddressesRequest_SecondaryPrivateIpAddressCount, *v.SecondaryPrivateIpAddressCount)
+	}
+}
+
 type AssignPrivateIpAddressesOutput struct {
 
 	// The IPv4 prefixes that are assigned to the network interface.
@@ -105,77 +131,58 @@ type AssignPrivateIpAddressesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssignPrivateIpAddressesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssignPrivateIpAddressesResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssignPrivateIpAddressesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssignedIpv4Prefixes != nil {
+		serializeIpv4PrefixesList(s, schemas.AssignPrivateIpAddressesResult_AssignedIpv4Prefixes, v.AssignedIpv4Prefixes)
+	}
+	if v.AssignedPrivateIpAddresses != nil {
+		serializeAssignedPrivateIpAddressList(s, schemas.AssignPrivateIpAddressesResult_AssignedPrivateIpAddresses, v.AssignedPrivateIpAddresses)
+	}
+	if v.NetworkInterfaceId != nil {
+		s.WriteString(schemas.AssignPrivateIpAddressesResult_NetworkInterfaceId, *v.NetworkInterfaceId)
+	}
+}
+func (v *AssignPrivateIpAddressesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AssignPrivateIpAddressesResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AssignPrivateIpAddressesResult_AssignedIpv4Prefixes:
+			return deserializeIpv4PrefixesList(d, schemas.AssignPrivateIpAddressesResult_AssignedIpv4Prefixes, &v.AssignedIpv4Prefixes)
+		case schemas.AssignPrivateIpAddressesResult_AssignedPrivateIpAddresses:
+			return deserializeAssignedPrivateIpAddressList(d, schemas.AssignPrivateIpAddressesResult_AssignedPrivateIpAddresses, &v.AssignedPrivateIpAddresses)
+		case schemas.AssignPrivateIpAddressesResult_NetworkInterfaceId:
+			v.NetworkInterfaceId = new(string)
+			return d.ReadString(schemas.AssignPrivateIpAddressesResult_NetworkInterfaceId, v.NetworkInterfaceId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationAssignPrivateIpAddressesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssignPrivateIpAddresses, schemas.AssignPrivateIpAddressesRequest, schemas.AssignPrivateIpAddressesResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpAssignPrivateIpAddresses{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssignPrivateIpAddresses, schemas.AssignPrivateIpAddressesRequest, schemas.AssignPrivateIpAddressesResult), output: &AssignPrivateIpAddressesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpAssignPrivateIpAddresses{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "AssignPrivateIpAddresses"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpAssignPrivateIpAddressesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opAssignPrivateIpAddresses(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -190,22 +197,8 @@ func (c *Client) addOperationAssignPrivateIpAddressesMiddlewares(stack *middlewa
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opAssignPrivateIpAddresses(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "AssignPrivateIpAddresses",
-	}
 }

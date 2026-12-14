@@ -4,10 +4,10 @@ package networkfirewall
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/networkfirewall/schemas"
+	"github.com/aws/aws-sdk-go-v2/service/networkfirewall/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies the flag, ChangeProtection , which indicates whether it is possible to
@@ -50,6 +50,19 @@ type UpdateFirewallPolicyChangeProtectionInput struct {
 	// You must specify the ARN or the name, and you can specify both.
 	FirewallName *string
 
+	// The type of firewall that the request targets. Network Firewall supports the
+	// following firewall types:
+	//
+	//   - IGW_FIREWALL - An internet gateway firewall, which Amazon Web Services
+	//   Network Security Manager creates and manages for a VPC.
+	//
+	//   - FIREWALL - A standard Network Firewall firewall.
+	//
+	// If you specify the firewall ARN, the type must match the resource type in the
+	// ARN. If you specify only the firewall name, Network Firewall uses this value to
+	// identify the firewall. If you don't specify a type, the default is FIREWALL .
+	FirewallType types.FirewallType
+
 	// An optional token that you can use for optimistic locking. Network Firewall
 	// returns a token to your requests that access the firewall. The token marks the
 	// state of the firewall resource at the time of the request.
@@ -67,6 +80,28 @@ type UpdateFirewallPolicyChangeProtectionInput struct {
 	UpdateToken *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateFirewallPolicyChangeProtectionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateFirewallPolicyChangeProtectionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateFirewallPolicyChangeProtectionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FirewallArn != nil {
+		s.WriteString(schemas.UpdateFirewallPolicyChangeProtectionRequest_FirewallArn, *v.FirewallArn)
+	}
+	if v.FirewallName != nil {
+		s.WriteString(schemas.UpdateFirewallPolicyChangeProtectionRequest_FirewallName, *v.FirewallName)
+	}
+	s.WriteBool(schemas.UpdateFirewallPolicyChangeProtectionRequest_FirewallPolicyChangeProtection, v.FirewallPolicyChangeProtection)
+	if v.FirewallType != "" {
+		s.WriteString(schemas.UpdateFirewallPolicyChangeProtectionRequest_FirewallType, string(v.FirewallType))
+	}
+	if v.UpdateToken != nil {
+		s.WriteString(schemas.UpdateFirewallPolicyChangeProtectionRequest_UpdateToken, *v.UpdateToken)
+	}
 }
 
 type UpdateFirewallPolicyChangeProtectionOutput struct {
@@ -106,77 +141,68 @@ type UpdateFirewallPolicyChangeProtectionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateFirewallPolicyChangeProtectionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateFirewallPolicyChangeProtectionResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateFirewallPolicyChangeProtectionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FirewallArn != nil {
+		s.WriteString(schemas.UpdateFirewallPolicyChangeProtectionResponse_FirewallArn, *v.FirewallArn)
+	}
+	if v.FirewallName != nil {
+		s.WriteString(schemas.UpdateFirewallPolicyChangeProtectionResponse_FirewallName, *v.FirewallName)
+	}
+	if v.FirewallPolicyChangeProtection != false {
+		s.WriteBool(schemas.UpdateFirewallPolicyChangeProtectionResponse_FirewallPolicyChangeProtection, v.FirewallPolicyChangeProtection)
+	}
+	if v.UpdateToken != nil {
+		s.WriteString(schemas.UpdateFirewallPolicyChangeProtectionResponse_UpdateToken, *v.UpdateToken)
+	}
+}
+func (v *UpdateFirewallPolicyChangeProtectionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateFirewallPolicyChangeProtectionResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateFirewallPolicyChangeProtectionResponse_FirewallArn:
+			v.FirewallArn = new(string)
+			return d.ReadString(schemas.UpdateFirewallPolicyChangeProtectionResponse_FirewallArn, v.FirewallArn)
+		case schemas.UpdateFirewallPolicyChangeProtectionResponse_FirewallName:
+			v.FirewallName = new(string)
+			return d.ReadString(schemas.UpdateFirewallPolicyChangeProtectionResponse_FirewallName, v.FirewallName)
+		case schemas.UpdateFirewallPolicyChangeProtectionResponse_FirewallPolicyChangeProtection:
+			return d.ReadBool(schemas.UpdateFirewallPolicyChangeProtectionResponse_FirewallPolicyChangeProtection, &v.FirewallPolicyChangeProtection)
+		case schemas.UpdateFirewallPolicyChangeProtectionResponse_UpdateToken:
+			v.UpdateToken = new(string)
+			return d.ReadString(schemas.UpdateFirewallPolicyChangeProtectionResponse_UpdateToken, v.UpdateToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateFirewallPolicyChangeProtectionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateFirewallPolicyChangeProtection, schemas.UpdateFirewallPolicyChangeProtectionRequest, schemas.UpdateFirewallPolicyChangeProtectionResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson10_serializeOpUpdateFirewallPolicyChangeProtection{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateFirewallPolicyChangeProtection, schemas.UpdateFirewallPolicyChangeProtectionRequest, schemas.UpdateFirewallPolicyChangeProtectionResponse), output: &UpdateFirewallPolicyChangeProtectionOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson10_deserializeOpUpdateFirewallPolicyChangeProtection{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateFirewallPolicyChangeProtection"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateFirewallPolicyChangeProtectionValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateFirewallPolicyChangeProtection(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -191,22 +217,8 @@ func (c *Client) addOperationUpdateFirewallPolicyChangeProtectionMiddlewares(sta
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateFirewallPolicyChangeProtection(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateFirewallPolicyChangeProtection",
-	}
 }

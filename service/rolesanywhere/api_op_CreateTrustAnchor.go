@@ -4,11 +4,10 @@ package rolesanywhere
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rolesanywhere/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rolesanywhere/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a trust anchor to establish trust between IAM Roles Anywhere and your
@@ -46,6 +45,29 @@ type CreateTrustAnchorInput struct {
 	// This member is required.
 	Source *types.Source
 
+	// An alias for the trust anchor. When you set an alias, the response includes the
+	// alias ARN of the trust anchor in aliasArn .
+	//
+	// An alias name contains 1 to 256 characters. It must begin with a letter (A-Z or
+	// a-z). It can contain only letters (A-Z and a-z), numbers (0-9), underscores (_),
+	// hyphens (-), and forward slashes (/). A forward slash can appear only between
+	// two other characters, so an alias name can't end with a forward slash or contain
+	// two in a row. Alias names that begin with aws/ , in any combination of uppercase
+	// and lowercase letters, are reserved. Alias names are case sensitive.
+	//
+	// The alias name must be unique among resources of the same type in your account
+	// and Region. If another resource of the same type already has the alias, the
+	// request fails with a ValidationException . An invalid or reserved alias name
+	// also causes a ValidationException .
+	//
+	// If you omit this parameter or specify an empty string, the resource is created
+	// without an alias.
+	AliasName *string
+
+	// Specifies whether the trust anchor checks certificate revocation status against
+	// CRL distribution points.
+	CrlDpRevocationEnabled *bool
+
 	// Specifies whether the trust anchor is enabled.
 	Enabled *bool
 
@@ -56,6 +78,64 @@ type CreateTrustAnchorInput struct {
 	Tags []types.Tag
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateTrustAnchorInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTrustAnchorRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTrustAnchorInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AliasName != nil {
+		s.WriteString(schemas.CreateTrustAnchorRequest_aliasName, *v.AliasName)
+	}
+	if v.CrlDpRevocationEnabled != nil {
+		s.WriteBool(schemas.CreateTrustAnchorRequest_crlDpRevocationEnabled, *v.CrlDpRevocationEnabled)
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.CreateTrustAnchorRequest_enabled, *v.Enabled)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateTrustAnchorRequest_name, *v.Name)
+	}
+	if v.NotificationSettings != nil {
+		serializeNotificationSettings(s, schemas.CreateTrustAnchorRequest_notificationSettings, v.NotificationSettings)
+	}
+	if v.Source != nil {
+		s.WriteStruct(schemas.CreateTrustAnchorRequest_source)
+		v.Source.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateTrustAnchorRequest_tags, v.Tags)
+	}
+}
+func (v *CreateTrustAnchorInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateTrustAnchorRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateTrustAnchorRequest_aliasName:
+			v.AliasName = new(string)
+			return d.ReadString(schemas.CreateTrustAnchorRequest_aliasName, v.AliasName)
+		case schemas.CreateTrustAnchorRequest_crlDpRevocationEnabled:
+			v.CrlDpRevocationEnabled = new(bool)
+			return d.ReadBool(schemas.CreateTrustAnchorRequest_crlDpRevocationEnabled, v.CrlDpRevocationEnabled)
+		case schemas.CreateTrustAnchorRequest_enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.CreateTrustAnchorRequest_enabled, v.Enabled)
+		case schemas.CreateTrustAnchorRequest_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CreateTrustAnchorRequest_name, v.Name)
+		case schemas.CreateTrustAnchorRequest_notificationSettings:
+			return deserializeNotificationSettings(d, schemas.CreateTrustAnchorRequest_notificationSettings, &v.NotificationSettings)
+		case schemas.CreateTrustAnchorRequest_source:
+			v.Source = &types.Source{}
+			return v.Source.Deserialize(d)
+		case schemas.CreateTrustAnchorRequest_tags:
+			return deserializeTagList(d, schemas.CreateTrustAnchorRequest_tags, &v.Tags)
+		}
+		return nil
+	})
 }
 
 type CreateTrustAnchorOutput struct {
@@ -71,77 +151,50 @@ type CreateTrustAnchorOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateTrustAnchorOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrustAnchorDetailResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTrustAnchorOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TrustAnchor != nil {
+		s.WriteStruct(schemas.TrustAnchorDetailResponse_trustAnchor)
+		v.TrustAnchor.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateTrustAnchorOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrustAnchorDetailResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrustAnchorDetailResponse_trustAnchor:
+			v.TrustAnchor = &types.TrustAnchorDetail{}
+			return v.TrustAnchor.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateTrustAnchorMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTrustAnchor, schemas.CreateTrustAnchorRequest, schemas.TrustAnchorDetailResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateTrustAnchor{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTrustAnchor, schemas.CreateTrustAnchorRequest, schemas.TrustAnchorDetailResponse), output: &CreateTrustAnchorOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateTrustAnchor{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateTrustAnchor"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateTrustAnchorValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateTrustAnchor(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -156,22 +209,8 @@ func (c *Client) addOperationCreateTrustAnchorMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateTrustAnchor(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateTrustAnchor",
-	}
 }

@@ -5,10 +5,10 @@ package rds
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Displays backups for both current and deleted DB clusters. For example, use
@@ -78,6 +78,30 @@ type DescribeDBClusterAutomatedBackupsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeDBClusterAutomatedBackupsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeDBClusterAutomatedBackupsMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeDBClusterAutomatedBackupsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DBClusterIdentifier != nil {
+		s.WriteString(schemas.DescribeDBClusterAutomatedBackupsMessage_DBClusterIdentifier, *v.DBClusterIdentifier)
+	}
+	if v.DbClusterResourceId != nil {
+		s.WriteString(schemas.DescribeDBClusterAutomatedBackupsMessage_DbClusterResourceId, *v.DbClusterResourceId)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeDBClusterAutomatedBackupsMessage_Filters, v.Filters)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.DescribeDBClusterAutomatedBackupsMessage_Marker, *v.Marker)
+	}
+	if v.MaxRecords != nil {
+		s.WriteInt32(schemas.DescribeDBClusterAutomatedBackupsMessage_MaxRecords, *v.MaxRecords)
+	}
+}
+
 type DescribeDBClusterAutomatedBackupsOutput struct {
 
 	// A list of DBClusterAutomatedBackup backups.
@@ -94,77 +118,53 @@ type DescribeDBClusterAutomatedBackupsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeDBClusterAutomatedBackupsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterAutomatedBackupMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeDBClusterAutomatedBackupsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DBClusterAutomatedBackups != nil {
+		serializeDBClusterAutomatedBackupList(s, schemas.DBClusterAutomatedBackupMessage_DBClusterAutomatedBackups, v.DBClusterAutomatedBackups)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.DBClusterAutomatedBackupMessage_Marker, *v.Marker)
+	}
+}
+func (v *DescribeDBClusterAutomatedBackupsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterAutomatedBackupMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterAutomatedBackupMessage_DBClusterAutomatedBackups:
+			return deserializeDBClusterAutomatedBackupList(d, schemas.DBClusterAutomatedBackupMessage_DBClusterAutomatedBackups, &v.DBClusterAutomatedBackups)
+		case schemas.DBClusterAutomatedBackupMessage_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.DBClusterAutomatedBackupMessage_Marker, v.Marker)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeDBClusterAutomatedBackupsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeDBClusterAutomatedBackups, schemas.DescribeDBClusterAutomatedBackupsMessage, schemas.DBClusterAutomatedBackupMessage)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeDBClusterAutomatedBackups{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeDBClusterAutomatedBackups, schemas.DescribeDBClusterAutomatedBackupsMessage, schemas.DBClusterAutomatedBackupMessage), output: &DescribeDBClusterAutomatedBackupsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeDBClusterAutomatedBackups{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeDBClusterAutomatedBackups"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeDBClusterAutomatedBackupsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeDBClusterAutomatedBackups(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -177,12 +177,6 @@ func (c *Client) addOperationDescribeDBClusterAutomatedBackupsMiddlewares(stack 
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -288,11 +282,3 @@ type DescribeDBClusterAutomatedBackupsAPIClient interface {
 }
 
 var _ DescribeDBClusterAutomatedBackupsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeDBClusterAutomatedBackups(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeDBClusterAutomatedBackups",
-	}
-}

@@ -1,0 +1,7 @@
+POST /service/AmazonMemoryDB/operation/DescribeServiceUpdates
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿lClusterNamesŸj__Member__j__Member__ÿjMaxResultsiNextTokenm__NextToken__qServiceUpdateNameu__ServiceUpdateName__fStatusŸiavailableiavailableÿÿ

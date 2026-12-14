@@ -4,10 +4,9 @@ package elasticbeanstalk
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elasticbeanstalk/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Swaps the CNAMEs of two environments.
@@ -60,6 +59,27 @@ type SwapEnvironmentCNAMEsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SwapEnvironmentCNAMEsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SwapEnvironmentCNAMEsMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SwapEnvironmentCNAMEsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationEnvironmentId != nil {
+		s.WriteString(schemas.SwapEnvironmentCNAMEsMessage_DestinationEnvironmentId, *v.DestinationEnvironmentId)
+	}
+	if v.DestinationEnvironmentName != nil {
+		s.WriteString(schemas.SwapEnvironmentCNAMEsMessage_DestinationEnvironmentName, *v.DestinationEnvironmentName)
+	}
+	if v.SourceEnvironmentId != nil {
+		s.WriteString(schemas.SwapEnvironmentCNAMEsMessage_SourceEnvironmentId, *v.SourceEnvironmentId)
+	}
+	if v.SourceEnvironmentName != nil {
+		s.WriteString(schemas.SwapEnvironmentCNAMEsMessage_SourceEnvironmentName, *v.SourceEnvironmentName)
+	}
+}
+
 type SwapEnvironmentCNAMEsOutput struct {
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -67,74 +87,39 @@ type SwapEnvironmentCNAMEsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SwapEnvironmentCNAMEsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SwapEnvironmentCNAMEsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *SwapEnvironmentCNAMEsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationSwapEnvironmentCNAMEsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SwapEnvironmentCNAMEs, schemas.SwapEnvironmentCNAMEsMessage, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpSwapEnvironmentCNAMEs{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SwapEnvironmentCNAMEs, schemas.SwapEnvironmentCNAMEsMessage, nil), output: &SwapEnvironmentCNAMEsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpSwapEnvironmentCNAMEs{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "SwapEnvironmentCNAMEs"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opSwapEnvironmentCNAMEs(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -149,22 +134,8 @@ func (c *Client) addOperationSwapEnvironmentCNAMEsMiddlewares(stack *middleware.
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opSwapEnvironmentCNAMEs(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "SwapEnvironmentCNAMEs",
-	}
 }

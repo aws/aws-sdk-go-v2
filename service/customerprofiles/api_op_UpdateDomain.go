@@ -4,11 +4,10 @@ package customerprofiles
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -84,7 +83,7 @@ type UpdateDomainInput struct {
 	Matching *types.MatchingRequest
 
 	// The process of matching duplicate profiles using the rule-Based matching. If
-	// RuleBasedMatching = true, Amazon Connect Customer Profiles will start to match
+	// RuleBasedMatching = true, Connect Customer Customer Profiles will start to match
 	// and merge your profiles according to your configuration in the
 	// RuleBasedMatchingRequest . You can use the ListRuleBasedMatches and
 	// GetSimilarProfiles API to return and review the results. Also, if you have
@@ -96,6 +95,45 @@ type UpdateDomainInput struct {
 	Tags map[string]string
 
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateDomainInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateDomainRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateDomainInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataStore != nil {
+		s.WriteStruct(schemas.UpdateDomainRequest_DataStore)
+		v.DataStore.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DeadLetterQueueUrl != nil {
+		s.WriteString(schemas.UpdateDomainRequest_DeadLetterQueueUrl, *v.DeadLetterQueueUrl)
+	}
+	if v.DefaultEncryptionKey != nil {
+		s.WriteString(schemas.UpdateDomainRequest_DefaultEncryptionKey, *v.DefaultEncryptionKey)
+	}
+	if v.DefaultExpirationDays != nil {
+		s.WriteInt32(schemas.UpdateDomainRequest_DefaultExpirationDays, *v.DefaultExpirationDays)
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.UpdateDomainRequest_DomainName, *v.DomainName)
+	}
+	if v.Matching != nil {
+		s.WriteStruct(schemas.UpdateDomainRequest_Matching)
+		v.Matching.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RuleBasedMatching != nil {
+		s.WriteStruct(schemas.UpdateDomainRequest_RuleBasedMatching)
+		v.RuleBasedMatching.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.UpdateDomainRequest_Tags, v.Tags)
+	}
 }
 
 type UpdateDomainOutput struct {
@@ -144,7 +182,7 @@ type UpdateDomainOutput struct {
 	Matching *types.MatchingResponse
 
 	// The process of matching duplicate profiles using the rule-Based matching. If
-	// RuleBasedMatching = true, Amazon Connect Customer Profiles will start to match
+	// RuleBasedMatching = true, Connect Customer Customer Profiles will start to match
 	// and merge your profiles according to your configuration in the
 	// RuleBasedMatchingRequest . You can use the ListRuleBasedMatches and
 	// GetSimilarProfiles API to return and review the results. Also, if you have
@@ -161,77 +199,107 @@ type UpdateDomainOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateDomainOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateDomainResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateDomainOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.UpdateDomainResponse_CreatedAt, *v.CreatedAt)
+	}
+	if v.DataStore != nil {
+		s.WriteStruct(schemas.UpdateDomainResponse_DataStore)
+		v.DataStore.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DeadLetterQueueUrl != nil {
+		s.WriteString(schemas.UpdateDomainResponse_DeadLetterQueueUrl, *v.DeadLetterQueueUrl)
+	}
+	if v.DefaultEncryptionKey != nil {
+		s.WriteString(schemas.UpdateDomainResponse_DefaultEncryptionKey, *v.DefaultEncryptionKey)
+	}
+	if v.DefaultExpirationDays != nil {
+		s.WriteInt32(schemas.UpdateDomainResponse_DefaultExpirationDays, *v.DefaultExpirationDays)
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.UpdateDomainResponse_DomainName, *v.DomainName)
+	}
+	if v.LastUpdatedAt != nil {
+		s.WriteTime(schemas.UpdateDomainResponse_LastUpdatedAt, *v.LastUpdatedAt)
+	}
+	if v.Matching != nil {
+		s.WriteStruct(schemas.UpdateDomainResponse_Matching)
+		v.Matching.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RuleBasedMatching != nil {
+		s.WriteStruct(schemas.UpdateDomainResponse_RuleBasedMatching)
+		v.RuleBasedMatching.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.UpdateDomainResponse_Tags, v.Tags)
+	}
+}
+func (v *UpdateDomainOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateDomainResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateDomainResponse_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.UpdateDomainResponse_CreatedAt, v.CreatedAt)
+		case schemas.UpdateDomainResponse_DataStore:
+			v.DataStore = &types.DataStoreResponse{}
+			return v.DataStore.Deserialize(d)
+		case schemas.UpdateDomainResponse_DeadLetterQueueUrl:
+			v.DeadLetterQueueUrl = new(string)
+			return d.ReadString(schemas.UpdateDomainResponse_DeadLetterQueueUrl, v.DeadLetterQueueUrl)
+		case schemas.UpdateDomainResponse_DefaultEncryptionKey:
+			v.DefaultEncryptionKey = new(string)
+			return d.ReadString(schemas.UpdateDomainResponse_DefaultEncryptionKey, v.DefaultEncryptionKey)
+		case schemas.UpdateDomainResponse_DefaultExpirationDays:
+			v.DefaultExpirationDays = new(int32)
+			return d.ReadInt32(schemas.UpdateDomainResponse_DefaultExpirationDays, v.DefaultExpirationDays)
+		case schemas.UpdateDomainResponse_DomainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.UpdateDomainResponse_DomainName, v.DomainName)
+		case schemas.UpdateDomainResponse_LastUpdatedAt:
+			v.LastUpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.UpdateDomainResponse_LastUpdatedAt, v.LastUpdatedAt)
+		case schemas.UpdateDomainResponse_Matching:
+			v.Matching = &types.MatchingResponse{}
+			return v.Matching.Deserialize(d)
+		case schemas.UpdateDomainResponse_RuleBasedMatching:
+			v.RuleBasedMatching = &types.RuleBasedMatchingResponse{}
+			return v.RuleBasedMatching.Deserialize(d)
+		case schemas.UpdateDomainResponse_Tags:
+			return deserializeTagMap(d, schemas.UpdateDomainResponse_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateDomainMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateDomain, schemas.UpdateDomainRequest, schemas.UpdateDomainResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpUpdateDomain{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateDomain, schemas.UpdateDomainRequest, schemas.UpdateDomainResponse), output: &UpdateDomainOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpUpdateDomain{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateDomain"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateDomainValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateDomain(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -246,22 +314,8 @@ func (c *Client) addOperationUpdateDomainMiddlewares(stack *middleware.Stack, op
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateDomain(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateDomain",
-	}
 }

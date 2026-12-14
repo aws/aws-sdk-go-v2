@@ -280,7 +280,8 @@
                 "smithy.api#length": {
                     "min": 1,
                     "max": 100
-                }
+                },
+                "smithy.api#pattern": "^[A-Za-z0-9+=,.@_-]*$"
             }
         },
         "com.amazonaws.codedeploy#ApplicationNameRequiredException": {
@@ -449,6 +450,54 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.codedeploy#AutoScalingGroupName"
+            }
+        },
+        "com.amazonaws.codedeploy#AutoScalingGroupProcess": {
+            "type": "enum",
+            "members": {
+                "TERMINATE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Terminate"
+                    }
+                },
+                "AZ_REBALANCE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AZRebalance"
+                    }
+                },
+                "INSTANCE_REFRESH": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "InstanceRefresh"
+                    }
+                },
+                "SCHEDULED_ACTIONS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ScheduledActions"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An Amazon EC2 Auto Scaling process that CodeDeploy can suspend during an\n            in-place deployment. Valid values are <code>Terminate</code>, <code>AZRebalance</code>,\n            <code>InstanceRefresh</code>, and <code>ScheduledActions</code>.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                }
+            }
+        },
+        "com.amazonaws.codedeploy#AutoScalingGroupProcessesToSuspendList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.codedeploy#AutoScalingGroupProcess"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 4
+                }
             }
         },
         "com.amazonaws.codedeploy#BatchGetApplicationRevisions": {
@@ -1270,6 +1319,195 @@
                 "smithy.api#title": "AWS CodeDeploy",
                 "smithy.api#xmlNamespace": {
                     "uri": "http://codedeploy.amazonaws.com/doc/2014-10-06/"
+                },
+                "smithy.protocols#rpcv2Cbor": {},
+                "smithy.rules#endpointBdd": {
+                    "version": "1.1",
+                    "parameters": {
+                        "Region": {
+                            "builtIn": "AWS::Region",
+                            "required": false,
+                            "documentation": "The AWS region used to dispatch the request.",
+                            "type": "string"
+                        },
+                        "UseDualStack": {
+                            "builtIn": "AWS::UseDualStack",
+                            "required": true,
+                            "default": false,
+                            "documentation": "When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.",
+                            "type": "boolean"
+                        },
+                        "UseFIPS": {
+                            "builtIn": "AWS::UseFIPS",
+                            "required": true,
+                            "default": false,
+                            "documentation": "When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.",
+                            "type": "boolean"
+                        },
+                        "Endpoint": {
+                            "builtIn": "SDK::Endpoint",
+                            "required": false,
+                            "documentation": "Override the endpoint used to send this request",
+                            "type": "string"
+                        }
+                    },
+                    "conditions": [
+                        {
+                            "fn": "isSet",
+                            "argv": [
+                                {
+                                    "ref": "Endpoint"
+                                }
+                            ]
+                        },
+                        {
+                            "fn": "isSet",
+                            "argv": [
+                                {
+                                    "ref": "Region"
+                                }
+                            ]
+                        },
+                        {
+                            "fn": "aws.partition",
+                            "argv": [
+                                {
+                                    "ref": "Region"
+                                }
+                            ],
+                            "assign": "PartitionResult"
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "ref": "UseFIPS"
+                                },
+                                true
+                            ]
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "ref": "UseDualStack"
+                                },
+                                true
+                            ]
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "supportsDualStack"
+                                    ]
+                                },
+                                true
+                            ]
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "supportsFIPS"
+                                    ]
+                                },
+                                true
+                            ]
+                        }
+                    ],
+                    "results": [
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: FIPS and custom endpoint are not supported",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: Dualstack and custom endpoint are not supported",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": {
+                                    "ref": "Endpoint"
+                                },
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://codedeploy-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "FIPS and DualStack are enabled, but this partition does not support one or both",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://codedeploy-fips.{Region}.{PartitionResult#dnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "FIPS is enabled but this partition does not support FIPS",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://codedeploy.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "DualStack is enabled but this partition does not support DualStack",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://codedeploy.{Region}.{PartitionResult#dnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: Missing Region",
+                            "type": "error"
+                        }
+                    ],
+                    "root": 2,
+                    "nodeCount": 13,
+                    "nodes": "/////wAAAAH/////AAAAAAAAAAwAAAADAAAAAQAAAAQF9eELAAAAAgAAAAUF9eELAAAAAwAAAAgAAAAGAAAABAAAAAcF9eEKAAAABQX14QgF9eEJAAAABAAAAAoAAAAJAAAABgX14QYF9eEHAAAABQAAAAsF9eEFAAAABgX14QQF9eEFAAAAAwX14QEAAAANAAAABAX14QIF9eED"
                 },
                 "smithy.rules#endpointRuleSet": {
                     "version": "1.0",
@@ -2331,6 +2569,9 @@
                 },
                 {
                     "target": "com.amazonaws.codedeploy#InvalidTagsToAddException"
+                },
+                {
+                    "target": "com.amazonaws.codedeploy#ThrottlingException"
                 }
             ],
             "traits": {
@@ -2426,10 +2667,19 @@
                     "target": "com.amazonaws.codedeploy#InvalidAutoScalingGroupException"
                 },
                 {
+                    "target": "com.amazonaws.codedeploy#InvalidAutoScalingGroupProcessToSuspendException"
+                },
+                {
+                    "target": "com.amazonaws.codedeploy#InvalidComputePlatformException"
+                },
+                {
                     "target": "com.amazonaws.codedeploy#InvalidDeploymentConfigNameException"
                 },
                 {
                     "target": "com.amazonaws.codedeploy#InvalidDeploymentGroupNameException"
+                },
+                {
+                    "target": "com.amazonaws.codedeploy#InvalidECSServiceException"
                 },
                 {
                     "target": "com.amazonaws.codedeploy#InvalidFileExistsBehaviorException"
@@ -2439,6 +2689,9 @@
                 },
                 {
                     "target": "com.amazonaws.codedeploy#InvalidIgnoreApplicationStopFailuresValueException"
+                },
+                {
+                    "target": "com.amazonaws.codedeploy#InvalidInputException"
                 },
                 {
                     "target": "com.amazonaws.codedeploy#InvalidLoadBalancerInfoException"
@@ -2609,6 +2862,9 @@
                 },
                 {
                     "target": "com.amazonaws.codedeploy#InvalidAutoScalingGroupException"
+                },
+                {
+                    "target": "com.amazonaws.codedeploy#InvalidAutoScalingGroupProcessToSuspendException"
                 },
                 {
                     "target": "com.amazonaws.codedeploy#InvalidBlueGreenDeploymentConfigurationException"
@@ -2792,6 +3048,9 @@
                         "smithy.api#documentation": "<p> The metadata that you apply to CodeDeploy deployment groups to help you organize and\n            categorize them. Each tag consists of a key and an optional value, both of which you\n            define. </p>"
                     }
                 },
+                "ec2DeploymentOptions": {
+                    "target": "com.amazonaws.codedeploy#EC2DeploymentOptions"
+                },
                 "terminationHookEnabled": {
                     "target": "com.amazonaws.codedeploy#NullableBoolean",
                     "traits": {
@@ -2885,11 +3144,20 @@
                         "smithy.api#documentation": "<p>Information about how CodeDeploy handles files that already exist in a\n            deployment target location but weren't part of the previous successful\n            deployment.</p>\n         <p>The <code>fileExistsBehavior</code> parameter takes any of the following\n            values:</p>\n         <ul>\n            <li>\n               <p>DISALLOW: The deployment fails. This is also the default behavior if no option\n                    is specified.</p>\n            </li>\n            <li>\n               <p>OVERWRITE: The version of the file from the application revision currently\n                    being deployed replaces the version already on the instance.</p>\n            </li>\n            <li>\n               <p>RETAIN: The version of the file already on the instance is kept and used as\n                    part of the new deployment.</p>\n            </li>\n         </ul>"
                     }
                 },
+                "deploymentMode": {
+                    "target": "com.amazonaws.codedeploy#DeploymentMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of deployment to create. Valid values are:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>STANDARD</code>: Deploys the specified revision. This is the default\n                    behavior if <code>deploymentMode</code> is not specified.</p>\n            </li>\n            <li>\n               <p>\n                  <code>RESTART</code>: Restarts the application on the target instances using\n                    the revision from the deployment group's last successful deployment, without\n                    downloading a new revision. <code>RESTART</code> is supported only for\n                    EC2/On-premises in-place deployments.</p>\n               <p>When <code>deploymentMode</code> is <code>RESTART</code>, the following\n                    apply:</p>\n               <ul>\n                  <li>\n                     <p>The call is rejected for Amazon ECS and Lambda\n                            deployments.</p>\n                  </li>\n                  <li>\n                     <p>The <code>revision</code> parameter (including its\n                                <code>s3Location</code> and <code>gitHubLocation</code>) must not be\n                            specified, and is rejected if provided. The revision is resolved by the\n                            service from the deployment group's last successful deployment.</p>\n                  </li>\n                  <li>\n                     <p>The <code>updateOutdatedInstancesOnly</code> parameter must not be\n                            set to <code>true</code>, and is rejected if provided.</p>\n                  </li>\n               </ul>\n            </li>\n         </ul>"
+                    }
+                },
                 "overrideAlarmConfiguration": {
                     "target": "com.amazonaws.codedeploy#AlarmConfiguration",
                     "traits": {
                         "smithy.api#documentation": "<p>Allows you to specify information about alarms associated with a deployment. The alarm\n            configuration that you specify here will override the alarm configuration at the\n            deployment group level. Consider overriding the alarm configuration if you have set up\n            alarms at the deployment group level that are causing deployment failures. In this case,\n            you would call <code>CreateDeployment</code> to create a new deployment that uses a\n            previous application revision that is known to work, and set its alarm configuration to\n            turn off alarm polling. Turning off alarm polling ensures that the new deployment\n            proceeds without being blocked by the alarm that was generated by the previous, failed,\n            deployment.</p>\n         <note>\n            <p>If you specify an <code>overrideAlarmConfiguration</code>, you need the\n                    <code>UpdateDeploymentGroup</code>\n                IAM permission when calling <code>CreateDeployment</code>.</p>\n         </note>"
                     }
+                },
+                "ec2DeploymentOptions": {
+                    "target": "com.amazonaws.codedeploy#EC2DeploymentOptions"
                 }
             },
             "traits": {
@@ -3286,7 +3554,8 @@
                 "smithy.api#length": {
                     "min": 1,
                     "max": 100
-                }
+                },
+                "smithy.api#pattern": "^[A-Za-z0-9+=,.@_-]*$"
             }
         },
         "com.amazonaws.codedeploy#DeploymentConfigNameRequiredException": {
@@ -3546,6 +3815,9 @@
                         "smithy.api#documentation": "<p> The target Amazon ECS services in the deployment group. This applies only to\n            deployment groups that use the Amazon ECS compute platform. A target Amazon ECS service is specified as an Amazon ECS cluster and service name\n            pair using the format <code><clustername>:<servicename></code>. </p>"
                     }
                 },
+                "ec2DeploymentOptions": {
+                    "target": "com.amazonaws.codedeploy#EC2DeploymentOptions"
+                },
                 "terminationHookEnabled": {
                     "target": "com.amazonaws.codedeploy#Boolean",
                     "traits": {
@@ -3585,7 +3857,8 @@
                 "smithy.api#length": {
                     "min": 1,
                     "max": 100
-                }
+                },
+                "smithy.api#pattern": "^[A-Za-z0-9+=,.@_-]*$"
             }
         },
         "com.amazonaws.codedeploy#DeploymentGroupNameRequiredException": {
@@ -3783,6 +4056,12 @@
                         "smithy.api#documentation": "<p>Information about how CodeDeploy handles files that already exist in a\n            deployment target location but weren't part of the previous successful\n            deployment.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>DISALLOW</code>: The deployment fails. This is also the default behavior\n                    if no option is specified.</p>\n            </li>\n            <li>\n               <p>\n                  <code>OVERWRITE</code>: The version of the file from the application revision\n                    currently being deployed replaces the version already on the instance.</p>\n            </li>\n            <li>\n               <p>\n                  <code>RETAIN</code>: The version of the file already on the instance is kept\n                    and used as part of the new deployment.</p>\n            </li>\n         </ul>"
                     }
                 },
+                "deploymentMode": {
+                    "target": "com.amazonaws.codedeploy#DeploymentMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The deployment's type. Valid values are:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>STANDARD</code>: The deployment installed the specified revision.</p>\n            </li>\n            <li>\n               <p>\n                  <code>RESTART</code>: The deployment restarted the application on the target\n                    instances using the revision from the deployment group's last successful\n                    deployment, without downloading a new revision.</p>\n            </li>\n         </ul>\n         <p>This field is absent for deployments created before <code>deploymentMode</code>\n            existed, and for <code>STANDARD</code> deployments. An absent value must not be\n            interpreted as <code>STANDARD</code>; it simply means no value was recorded either\n            way.</p>"
+                    }
+                },
                 "deploymentStatusMessages": {
                     "target": "com.amazonaws.codedeploy#DeploymentStatusMessageList",
                     "traits": {
@@ -3806,6 +4085,9 @@
                 },
                 "overrideAlarmConfiguration": {
                     "target": "com.amazonaws.codedeploy#AlarmConfiguration"
+                },
+                "ec2DeploymentOptions": {
+                    "target": "com.amazonaws.codedeploy#EC2DeploymentOptions"
                 }
             },
             "traits": {
@@ -3840,6 +4122,23 @@
             "traits": {
                 "smithy.api#documentation": "<p>The number of allowed deployments was exceeded.</p>",
                 "smithy.api#error": "client"
+            }
+        },
+        "com.amazonaws.codedeploy#DeploymentMode": {
+            "type": "enum",
+            "members": {
+                "STANDARD": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "STANDARD"
+                    }
+                },
+                "RESTART": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "RESTART"
+                    }
+                }
             }
         },
         "com.amazonaws.codedeploy#DeploymentNotStartedException": {
@@ -4298,6 +4597,20 @@
             "type": "integer",
             "traits": {
                 "smithy.api#default": 0
+            }
+        },
+        "com.amazonaws.codedeploy#EC2DeploymentOptions": {
+            "type": "structure",
+            "members": {
+                "autoScalingGroupProcessesToSuspend": {
+                    "target": "com.amazonaws.codedeploy#AutoScalingGroupProcessesToSuspendList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon EC2 Auto Scaling processes to suspend during the deployment.\n            CodeDeploy suspends these processes before it deploys to instances in an\n            Auto Scaling group, and resumes them when the deployment succeeds, fails, or is\n            stopped. Valid values are <code>Terminate</code>, <code>AZRebalance</code>,\n            <code>InstanceRefresh</code>, and <code>ScheduledActions</code>.</p>\n         <p>This parameter applies only to in-place deployments on the EC2/On-premises compute\n            platform. If the list is empty, or if the deployment does not target instances in an\n            Auto Scaling group, no processes are suspended.</p>\n         <p>The service role for the deployment group must have permission to call\n            <code>autoscaling:SuspendProcesses</code> and <code>autoscaling:ResumeProcesses</code>\n            on the target Auto Scaling groups. If the processes cannot be suspended, the\n            deployment fails before any instance is updated.</p>\n         <p>If you suspend <code>ScheduledActions</code>, scheduled actions with a start time\n            during the deployment are skipped and do not run after the process resumes.</p>\n         <note>\n            <p>If CodeDeploy cannot resume the processes, the deployment fails and the\n                processes stay suspended until you resume them with the Auto Scaling\n                <code>ResumeProcesses</code> action. While <code>Terminate</code> is suspended,\n                Auto Scaling does not replace unhealthy instances. If you suspend\n                <code>Terminate</code>, configure a trigger that notifies you when a deployment\n                fails.</p>\n         </note>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Options that control how CodeDeploy manages Amazon EC2 Auto Scaling groups\n            during a deployment.</p>"
             }
         },
         "com.amazonaws.codedeploy#EC2TagFilter": {
@@ -6053,6 +6366,21 @@
                 "smithy.api#error": "client"
             }
         },
+        "com.amazonaws.codedeploy#InvalidAutoScalingGroupProcessToSuspendException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "com.amazonaws.codedeploy#Message",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The message that corresponds to the exception thrown by CodeDeploy.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The <code>autoScalingGroupProcessesToSuspend</code> list in\n            <code>ec2DeploymentOptions</code> contains a process that is not valid. Valid values\n            are <code>Terminate</code>, <code>AZRebalance</code>, <code>InstanceRefresh</code>,\n            and <code>ScheduledActions</code>. Process names are case sensitive.</p>",
+                "smithy.api#error": "client"
+            }
+        },
         "com.amazonaws.codedeploy#InvalidBlueGreenDeploymentConfigurationException": {
             "type": "structure",
             "members": {
@@ -7439,7 +7767,13 @@
             },
             "errors": [
                 {
+                    "target": "com.amazonaws.codedeploy#ApplicationDoesNotExistException"
+                },
+                {
                     "target": "com.amazonaws.codedeploy#DeploymentDoesNotExistException"
+                },
+                {
+                    "target": "com.amazonaws.codedeploy#DeploymentGroupDoesNotExistException"
                 },
                 {
                     "target": "com.amazonaws.codedeploy#DeploymentIdRequiredException"
@@ -7546,7 +7880,13 @@
             },
             "errors": [
                 {
+                    "target": "com.amazonaws.codedeploy#ApplicationDoesNotExistException"
+                },
+                {
                     "target": "com.amazonaws.codedeploy#DeploymentDoesNotExistException"
+                },
+                {
+                    "target": "com.amazonaws.codedeploy#DeploymentGroupDoesNotExistException"
                 },
                 {
                     "target": "com.amazonaws.codedeploy#DeploymentIdRequiredException"
@@ -9745,6 +10085,9 @@
                     "target": "com.amazonaws.codedeploy#InvalidAutoScalingGroupException"
                 },
                 {
+                    "target": "com.amazonaws.codedeploy#InvalidAutoScalingGroupProcessToSuspendException"
+                },
+                {
                     "target": "com.amazonaws.codedeploy#InvalidBlueGreenDeploymentConfigurationException"
                 },
                 {
@@ -9918,6 +10261,9 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Information about an on-premises instance tag set. The deployment group includes only\n            on-premises instances identified by all the tag groups.</p>"
                     }
+                },
+                "ec2DeploymentOptions": {
+                    "target": "com.amazonaws.codedeploy#EC2DeploymentOptions"
                 },
                 "terminationHookEnabled": {
                     "target": "com.amazonaws.codedeploy#NullableBoolean",

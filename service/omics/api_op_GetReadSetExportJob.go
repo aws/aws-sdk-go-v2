@@ -5,8 +5,9 @@ package omics
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/omics/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/omics/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithytime "github.com/aws/smithy-go/time"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
@@ -45,6 +46,21 @@ type GetReadSetExportJobInput struct {
 	SequenceStoreId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetReadSetExportJobInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetReadSetExportJobRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetReadSetExportJobInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.GetReadSetExportJobRequest_id, *v.Id)
+	}
+	if v.SequenceStoreId != nil {
+		s.WriteString(schemas.GetReadSetExportJobRequest_sequenceStoreId, *v.SequenceStoreId)
+	}
 }
 
 type GetReadSetExportJobOutput struct {
@@ -89,65 +105,87 @@ type GetReadSetExportJobOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetReadSetExportJobOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetReadSetExportJobResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetReadSetExportJobOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CompletionTime != nil {
+		s.WriteTime(schemas.GetReadSetExportJobResponse_completionTime, *v.CompletionTime)
+	}
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.GetReadSetExportJobResponse_creationTime, *v.CreationTime)
+	}
+	if v.Destination != nil {
+		s.WriteString(schemas.GetReadSetExportJobResponse_destination, *v.Destination)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.GetReadSetExportJobResponse_id, *v.Id)
+	}
+	if v.ReadSets != nil {
+		serializeExportReadSetDetailList(s, schemas.GetReadSetExportJobResponse_readSets, v.ReadSets)
+	}
+	if v.SequenceStoreId != nil {
+		s.WriteString(schemas.GetReadSetExportJobResponse_sequenceStoreId, *v.SequenceStoreId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GetReadSetExportJobResponse_status, string(v.Status))
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.GetReadSetExportJobResponse_statusMessage, *v.StatusMessage)
+	}
+}
+func (v *GetReadSetExportJobOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetReadSetExportJobResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetReadSetExportJobResponse_completionTime:
+			v.CompletionTime = new(time.Time)
+			return d.ReadTime(schemas.GetReadSetExportJobResponse_completionTime, v.CompletionTime)
+		case schemas.GetReadSetExportJobResponse_creationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.GetReadSetExportJobResponse_creationTime, v.CreationTime)
+		case schemas.GetReadSetExportJobResponse_destination:
+			v.Destination = new(string)
+			return d.ReadString(schemas.GetReadSetExportJobResponse_destination, v.Destination)
+		case schemas.GetReadSetExportJobResponse_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.GetReadSetExportJobResponse_id, v.Id)
+		case schemas.GetReadSetExportJobResponse_readSets:
+			return deserializeExportReadSetDetailList(d, schemas.GetReadSetExportJobResponse_readSets, &v.ReadSets)
+		case schemas.GetReadSetExportJobResponse_sequenceStoreId:
+			v.SequenceStoreId = new(string)
+			return d.ReadString(schemas.GetReadSetExportJobResponse_sequenceStoreId, v.SequenceStoreId)
+		case schemas.GetReadSetExportJobResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.GetReadSetExportJobResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.ReadSetExportJobStatus(ev)
+			return nil
+		case schemas.GetReadSetExportJobResponse_statusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.GetReadSetExportJobResponse_statusMessage, v.StatusMessage)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetReadSetExportJobMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetReadSetExportJob, schemas.GetReadSetExportJobRequest, schemas.GetReadSetExportJobResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetReadSetExportJob{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetReadSetExportJob, schemas.GetReadSetExportJobRequest, schemas.GetReadSetExportJobResponse), output: &GetReadSetExportJobOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetReadSetExportJob{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetReadSetExportJob"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -157,12 +195,6 @@ func (c *Client) addOperationGetReadSetExportJobMiddlewares(stack *middleware.St
 		return err
 	}
 	if err = addOpGetReadSetExportJobValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetReadSetExportJob(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -175,12 +207,6 @@ func (c *Client) addOperationGetReadSetExportJobMiddlewares(stack *middleware.St
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -461,11 +487,3 @@ type GetReadSetExportJobAPIClient interface {
 }
 
 var _ GetReadSetExportJobAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opGetReadSetExportJob(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetReadSetExportJob",
-	}
-}

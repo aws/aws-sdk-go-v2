@@ -1,0 +1,7 @@
+POST /service/OvertureService/operation/CreateBGPPeer
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿jnewBGPPeer¿maddressFamilydipv4mamazonAddressq__AmazonAddress__casngasnLonggauthKeyk__AuthKey__ocustomerAddresss__CustomerAddress__ÿrvirtualInterfaceIdv__VirtualInterfaceId__ÿ

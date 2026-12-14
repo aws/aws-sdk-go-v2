@@ -5,10 +5,10 @@ package iotmanagedintegrations
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/iotmanagedintegrations/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/iotmanagedintegrations/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Create an over-the-air (OTA) task to target a device.
@@ -74,6 +74,55 @@ type CreateOtaTaskInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateOtaTaskInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateOtaTaskRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateOtaTaskInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateOtaTaskRequest_ClientToken, *v.ClientToken)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateOtaTaskRequest_Description, *v.Description)
+	}
+	if v.OtaMechanism != "" {
+		s.WriteString(schemas.CreateOtaTaskRequest_OtaMechanism, string(v.OtaMechanism))
+	}
+	if v.OtaSchedulingConfig != nil {
+		s.WriteStruct(schemas.CreateOtaTaskRequest_OtaSchedulingConfig)
+		v.OtaSchedulingConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OtaTargetQueryString != nil {
+		s.WriteString(schemas.CreateOtaTaskRequest_OtaTargetQueryString, *v.OtaTargetQueryString)
+	}
+	if v.OtaTaskExecutionRetryConfig != nil {
+		s.WriteStruct(schemas.CreateOtaTaskRequest_OtaTaskExecutionRetryConfig)
+		v.OtaTaskExecutionRetryConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OtaType != "" {
+		s.WriteString(schemas.CreateOtaTaskRequest_OtaType, string(v.OtaType))
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.CreateOtaTaskRequest_Protocol, string(v.Protocol))
+	}
+	if v.S3Url != nil {
+		s.WriteString(schemas.CreateOtaTaskRequest_S3Url, *v.S3Url)
+	}
+	if v.Tags != nil {
+		serializeTagsMap(s, schemas.CreateOtaTaskRequest_Tags, v.Tags)
+	}
+	if v.Target != nil {
+		serializeTarget(s, schemas.CreateOtaTaskRequest_Target, v.Target)
+	}
+	if v.TaskConfigurationId != nil {
+		s.WriteString(schemas.CreateOtaTaskRequest_TaskConfigurationId, *v.TaskConfigurationId)
+	}
+}
+
 type CreateOtaTaskOutput struct {
 
 	// A description of the over-the-air (OTA) task.
@@ -91,65 +140,54 @@ type CreateOtaTaskOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateOtaTaskOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateOtaTaskResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateOtaTaskOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.CreateOtaTaskResponse_Description, *v.Description)
+	}
+	if v.TaskArn != nil {
+		s.WriteString(schemas.CreateOtaTaskResponse_TaskArn, *v.TaskArn)
+	}
+	if v.TaskId != nil {
+		s.WriteString(schemas.CreateOtaTaskResponse_TaskId, *v.TaskId)
+	}
+}
+func (v *CreateOtaTaskOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateOtaTaskResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateOtaTaskResponse_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.CreateOtaTaskResponse_Description, v.Description)
+		case schemas.CreateOtaTaskResponse_TaskArn:
+			v.TaskArn = new(string)
+			return d.ReadString(schemas.CreateOtaTaskResponse_TaskArn, v.TaskArn)
+		case schemas.CreateOtaTaskResponse_TaskId:
+			v.TaskId = new(string)
+			return d.ReadString(schemas.CreateOtaTaskResponse_TaskId, v.TaskId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateOtaTaskMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateOtaTask, schemas.CreateOtaTaskRequest, schemas.CreateOtaTaskResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateOtaTask{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateOtaTask, schemas.CreateOtaTaskRequest, schemas.CreateOtaTaskResponse), output: &CreateOtaTaskOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateOtaTask{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateOtaTask"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -159,12 +197,6 @@ func (c *Client) addOperationCreateOtaTaskMiddlewares(stack *middleware.Stack, o
 		return err
 	}
 	if err = addOpCreateOtaTaskValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateOtaTask(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -177,12 +209,6 @@ func (c *Client) addOperationCreateOtaTaskMiddlewares(stack *middleware.Stack, o
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -222,12 +248,4 @@ func (m *idempotencyToken_initializeOpCreateOtaTask) HandleInitialize(ctx contex
 }
 func addIdempotencyToken_opCreateOtaTaskMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateOtaTask{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateOtaTask(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateOtaTask",
-	}
 }

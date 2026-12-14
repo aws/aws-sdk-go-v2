@@ -1,0 +1,7 @@
+POST /service/CodeBuild_20161006/operation/ListBuildBatches
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿ffilter¿fstatusiSUCCEEDEDÿjmaxResultsinextTokenm__NextToken__isortOrderiASCENDINGÿ

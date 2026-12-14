@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -55,6 +54,21 @@ type GetDeclarativePoliciesReportSummaryInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetDeclarativePoliciesReportSummaryInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetDeclarativePoliciesReportSummaryRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetDeclarativePoliciesReportSummaryInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.GetDeclarativePoliciesReportSummaryRequest_DryRun, *v.DryRun)
+	}
+	if v.ReportId != nil {
+		s.WriteString(schemas.GetDeclarativePoliciesReportSummaryRequest_ReportId, *v.ReportId)
+	}
+}
+
 type GetDeclarativePoliciesReportSummaryOutput struct {
 
 	// The attributes described in the report.
@@ -98,77 +112,95 @@ type GetDeclarativePoliciesReportSummaryOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetDeclarativePoliciesReportSummaryOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetDeclarativePoliciesReportSummaryResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetDeclarativePoliciesReportSummaryOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributeSummaries != nil {
+		serializeAttributeSummaryList(s, schemas.GetDeclarativePoliciesReportSummaryResult_AttributeSummaries, v.AttributeSummaries)
+	}
+	if v.EndTime != nil {
+		s.WriteTime(schemas.GetDeclarativePoliciesReportSummaryResult_EndTime, *v.EndTime)
+	}
+	if v.NumberOfAccounts != nil {
+		s.WriteInt32(schemas.GetDeclarativePoliciesReportSummaryResult_NumberOfAccounts, *v.NumberOfAccounts)
+	}
+	if v.NumberOfFailedAccounts != nil {
+		s.WriteInt32(schemas.GetDeclarativePoliciesReportSummaryResult_NumberOfFailedAccounts, *v.NumberOfFailedAccounts)
+	}
+	if v.ReportId != nil {
+		s.WriteString(schemas.GetDeclarativePoliciesReportSummaryResult_ReportId, *v.ReportId)
+	}
+	if v.S3Bucket != nil {
+		s.WriteString(schemas.GetDeclarativePoliciesReportSummaryResult_S3Bucket, *v.S3Bucket)
+	}
+	if v.S3Prefix != nil {
+		s.WriteString(schemas.GetDeclarativePoliciesReportSummaryResult_S3Prefix, *v.S3Prefix)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.GetDeclarativePoliciesReportSummaryResult_StartTime, *v.StartTime)
+	}
+	if v.TargetId != nil {
+		s.WriteString(schemas.GetDeclarativePoliciesReportSummaryResult_TargetId, *v.TargetId)
+	}
+}
+func (v *GetDeclarativePoliciesReportSummaryOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetDeclarativePoliciesReportSummaryResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetDeclarativePoliciesReportSummaryResult_AttributeSummaries:
+			return deserializeAttributeSummaryList(d, schemas.GetDeclarativePoliciesReportSummaryResult_AttributeSummaries, &v.AttributeSummaries)
+		case schemas.GetDeclarativePoliciesReportSummaryResult_EndTime:
+			v.EndTime = new(time.Time)
+			return d.ReadTime(schemas.GetDeclarativePoliciesReportSummaryResult_EndTime, v.EndTime)
+		case schemas.GetDeclarativePoliciesReportSummaryResult_NumberOfAccounts:
+			v.NumberOfAccounts = new(int32)
+			return d.ReadInt32(schemas.GetDeclarativePoliciesReportSummaryResult_NumberOfAccounts, v.NumberOfAccounts)
+		case schemas.GetDeclarativePoliciesReportSummaryResult_NumberOfFailedAccounts:
+			v.NumberOfFailedAccounts = new(int32)
+			return d.ReadInt32(schemas.GetDeclarativePoliciesReportSummaryResult_NumberOfFailedAccounts, v.NumberOfFailedAccounts)
+		case schemas.GetDeclarativePoliciesReportSummaryResult_ReportId:
+			v.ReportId = new(string)
+			return d.ReadString(schemas.GetDeclarativePoliciesReportSummaryResult_ReportId, v.ReportId)
+		case schemas.GetDeclarativePoliciesReportSummaryResult_S3Bucket:
+			v.S3Bucket = new(string)
+			return d.ReadString(schemas.GetDeclarativePoliciesReportSummaryResult_S3Bucket, v.S3Bucket)
+		case schemas.GetDeclarativePoliciesReportSummaryResult_S3Prefix:
+			v.S3Prefix = new(string)
+			return d.ReadString(schemas.GetDeclarativePoliciesReportSummaryResult_S3Prefix, v.S3Prefix)
+		case schemas.GetDeclarativePoliciesReportSummaryResult_StartTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.GetDeclarativePoliciesReportSummaryResult_StartTime, v.StartTime)
+		case schemas.GetDeclarativePoliciesReportSummaryResult_TargetId:
+			v.TargetId = new(string)
+			return d.ReadString(schemas.GetDeclarativePoliciesReportSummaryResult_TargetId, v.TargetId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetDeclarativePoliciesReportSummaryMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetDeclarativePoliciesReportSummary, schemas.GetDeclarativePoliciesReportSummaryRequest, schemas.GetDeclarativePoliciesReportSummaryResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpGetDeclarativePoliciesReportSummary{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetDeclarativePoliciesReportSummary, schemas.GetDeclarativePoliciesReportSummaryRequest, schemas.GetDeclarativePoliciesReportSummaryResult), output: &GetDeclarativePoliciesReportSummaryOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpGetDeclarativePoliciesReportSummary{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetDeclarativePoliciesReportSummary"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetDeclarativePoliciesReportSummaryValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetDeclarativePoliciesReportSummary(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -183,22 +215,8 @@ func (c *Client) addOperationGetDeclarativePoliciesReportSummaryMiddlewares(stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetDeclarativePoliciesReportSummary(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetDeclarativePoliciesReportSummary",
-	}
 }

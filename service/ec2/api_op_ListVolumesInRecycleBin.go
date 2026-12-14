@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Lists one or more volumes that are currently in the Recycle Bin.
@@ -55,6 +54,27 @@ type ListVolumesInRecycleBinInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListVolumesInRecycleBinInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListVolumesInRecycleBinRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListVolumesInRecycleBinInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ListVolumesInRecycleBinRequest_DryRun, *v.DryRun)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListVolumesInRecycleBinRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListVolumesInRecycleBinRequest_NextToken, *v.NextToken)
+	}
+	if v.VolumeIds != nil {
+		serializeVolumeIdStringList(s, schemas.ListVolumesInRecycleBinRequest_VolumeIds, v.VolumeIds)
+	}
+}
+
 type ListVolumesInRecycleBinOutput struct {
 
 	// The token to include in another request to get the next page of items. This
@@ -70,74 +90,50 @@ type ListVolumesInRecycleBinOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListVolumesInRecycleBinOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListVolumesInRecycleBinResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListVolumesInRecycleBinOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListVolumesInRecycleBinResult_NextToken, *v.NextToken)
+	}
+	if v.Volumes != nil {
+		serializeVolumeRecycleBinInfoList(s, schemas.ListVolumesInRecycleBinResult_Volumes, v.Volumes)
+	}
+}
+func (v *ListVolumesInRecycleBinOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListVolumesInRecycleBinResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListVolumesInRecycleBinResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListVolumesInRecycleBinResult_NextToken, v.NextToken)
+		case schemas.ListVolumesInRecycleBinResult_Volumes:
+			return deserializeVolumeRecycleBinInfoList(d, schemas.ListVolumesInRecycleBinResult_Volumes, &v.Volumes)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListVolumesInRecycleBinMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListVolumesInRecycleBin, schemas.ListVolumesInRecycleBinRequest, schemas.ListVolumesInRecycleBinResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpListVolumesInRecycleBin{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListVolumesInRecycleBin, schemas.ListVolumesInRecycleBinRequest, schemas.ListVolumesInRecycleBinResult), output: &ListVolumesInRecycleBinOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpListVolumesInRecycleBin{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListVolumesInRecycleBin"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListVolumesInRecycleBin(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -152,22 +148,8 @@ func (c *Client) addOperationListVolumesInRecycleBinMiddlewares(stack *middlewar
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opListVolumesInRecycleBin(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListVolumesInRecycleBin",
-	}
 }

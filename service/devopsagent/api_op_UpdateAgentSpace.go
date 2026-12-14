@@ -5,8 +5,9 @@ package devopsagent
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/devopsagent/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/devopsagent/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
@@ -36,6 +37,12 @@ type UpdateAgentSpaceInput struct {
 	// This member is required.
 	AgentSpaceId *string
 
+	// Specifies whether the AgentSpace's Amazon Web Services source configuration
+	// targets an individual Amazon Web Services account or an Amazon Web Services
+	// Organization. Use this parameter to switch an existing AgentSpace between source
+	// modes.
+	AwsSourceMode types.AwsSourceMode
+
 	// The updated description of the AgentSpace.
 	Description *string
 
@@ -46,7 +53,39 @@ type UpdateAgentSpaceInput struct {
 	// The updated name of the AgentSpace.
 	Name *string
 
+	// The preferences to configure on the agent space. When provided, this replaces
+	// the full set of configured preferences; preferences not included revert to their
+	// default values. When omitted, the current preferences are left unchanged.
+	Preferences map[string]bool
+
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateAgentSpaceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateAgentSpaceInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateAgentSpaceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentSpaceId != nil {
+		s.WriteString(schemas.UpdateAgentSpaceInput_agentSpaceId, *v.AgentSpaceId)
+	}
+	if v.AwsSourceMode != "" {
+		s.WriteString(schemas.UpdateAgentSpaceInput_awsSourceMode, string(v.AwsSourceMode))
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.UpdateAgentSpaceInput_description, *v.Description)
+	}
+	if v.Locale != nil {
+		s.WriteString(schemas.UpdateAgentSpaceInput_locale, *v.Locale)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.UpdateAgentSpaceInput_name, *v.Name)
+	}
+	if v.Preferences != nil {
+		serializeAgentSpacePreferences(s, schemas.UpdateAgentSpaceInput_preferences, v.Preferences)
+	}
 }
 
 // Output containing the updated AgentSpace.
@@ -64,65 +103,44 @@ type UpdateAgentSpaceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateAgentSpaceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateAgentSpaceOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateAgentSpaceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentSpace != nil {
+		s.WriteStruct(schemas.UpdateAgentSpaceOutput_agentSpace)
+		v.AgentSpace.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateAgentSpaceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateAgentSpaceOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateAgentSpaceOutput_agentSpace:
+			v.AgentSpace = &types.AgentSpace{}
+			return v.AgentSpace.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateAgentSpaceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateAgentSpace, schemas.UpdateAgentSpaceInput, schemas.UpdateAgentSpaceOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpUpdateAgentSpace{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateAgentSpace, schemas.UpdateAgentSpaceInput, schemas.UpdateAgentSpaceOutput), output: &UpdateAgentSpaceOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpUpdateAgentSpace{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateAgentSpace"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -132,12 +150,6 @@ func (c *Client) addOperationUpdateAgentSpaceMiddlewares(stack *middleware.Stack
 		return err
 	}
 	if err = addOpUpdateAgentSpaceValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateAgentSpace(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -150,12 +162,6 @@ func (c *Client) addOperationUpdateAgentSpaceMiddlewares(stack *middleware.Stack
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -189,12 +195,4 @@ func (m *endpointPrefix_opUpdateAgentSpaceMiddleware) HandleFinalize(ctx context
 }
 func addEndpointPrefix_opUpdateAgentSpaceMiddleware(stack *middleware.Stack) error {
 	return stack.Finalize.Insert(&endpointPrefix_opUpdateAgentSpaceMiddleware{}, "ResolveEndpointV2", middleware.After)
-}
-
-func newServiceMetadataMiddleware_opUpdateAgentSpace(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateAgentSpace",
-	}
 }

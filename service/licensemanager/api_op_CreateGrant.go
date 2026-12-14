@@ -4,17 +4,32 @@ package licensemanager
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/licensemanager/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/licensemanager/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a grant for the specified license. A grant shares the use of license
 // entitlements with a specific Amazon Web Services account, an organization, or an
 // organizational unit (OU). For more information, see [Granted licenses in License Manager]in the License Manager User
 // Guide.
+//
+// Set the type of grant with the GrantType field:
+//
+//   - BuyerGrant - The default grant type, created by the seller when a customer
+//     subscribes to a product. The seller creates a license for the subscription and a
+//     buyer grant for the customer. With a buyer grant, the customer can use, consume,
+//     and distribute the license, according to the permissions the seller sets in the
+//     product contract.
+//
+//   - DelegateGrant - A delegate grant gives the grantee read-only visibility into
+//     the licenses and grants that you have distributed to buyers for a product. The
+//     grantee can monitor that activity on your behalf, and can also listen for the
+//     related Amazon EventBridge events. A delegate grant conveys no entitlement to
+//     use the licenses, and its only allowed operation is ListReceivedLicenses . You
+//     must create the delegate grant, and its license, from the same Amazon Web
+//     Services account that you used to create those buyer licenses and grants.
 //
 // [Granted licenses in License Manager]: https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html
 func (c *Client) CreateGrant(ctx context.Context, params *CreateGrantInput, optFns ...func(*Options)) (*CreateGrantOutput, error) {
@@ -72,6 +87,20 @@ type CreateGrantInput struct {
 	// This member is required.
 	Principals []string
 
+	// The type of grant to create. For more information about each type, see the
+	// preceding description of this operation. Valid values:
+	//
+	//   - BuyerGrant - The default grant type if you don't specify a value. Conveys
+	//   the entitlement to use the license.
+	//
+	//   - DelegateGrant - Gives the grantee read-only visibility into the licenses and
+	//   grants that you have distributed to buyers, with no entitlement to use them.
+	GrantType types.GrantType
+
+	// The options for the grant: the status to set after creation, and how activating
+	// the grant affects other active grants for the same product.
+	Options *types.Options
+
 	// Tags to add to the grant. For more information about tagging support in License
 	// Manager, see the [TagResource]operation.
 	//
@@ -79,6 +108,44 @@ type CreateGrantInput struct {
 	Tags []types.Tag
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateGrantInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateGrantRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateGrantInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllowedOperations != nil {
+		serializeAllowedOperationList(s, schemas.CreateGrantRequest_AllowedOperations, v.AllowedOperations)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateGrantRequest_ClientToken, *v.ClientToken)
+	}
+	if v.GrantName != nil {
+		s.WriteString(schemas.CreateGrantRequest_GrantName, *v.GrantName)
+	}
+	if v.GrantType != "" {
+		s.WriteString(schemas.CreateGrantRequest_GrantType, string(v.GrantType))
+	}
+	if v.HomeRegion != nil {
+		s.WriteString(schemas.CreateGrantRequest_HomeRegion, *v.HomeRegion)
+	}
+	if v.LicenseArn != nil {
+		s.WriteString(schemas.CreateGrantRequest_LicenseArn, *v.LicenseArn)
+	}
+	if v.Options != nil {
+		s.WriteStruct(schemas.CreateGrantRequest_Options)
+		v.Options.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Principals != nil {
+		serializePrincipalArnList(s, schemas.CreateGrantRequest_Principals, v.Principals)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateGrantRequest_Tags, v.Tags)
+	}
 }
 
 type CreateGrantOutput struct {
@@ -98,77 +165,64 @@ type CreateGrantOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateGrantOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateGrantResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateGrantOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GrantArn != nil {
+		s.WriteString(schemas.CreateGrantResponse_GrantArn, *v.GrantArn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CreateGrantResponse_Status, string(v.Status))
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.CreateGrantResponse_Version, *v.Version)
+	}
+}
+func (v *CreateGrantOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateGrantResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateGrantResponse_GrantArn:
+			v.GrantArn = new(string)
+			return d.ReadString(schemas.CreateGrantResponse_GrantArn, v.GrantArn)
+		case schemas.CreateGrantResponse_Status:
+			var ev string
+			if err := d.ReadString(schemas.CreateGrantResponse_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.GrantStatus(ev)
+			return nil
+		case schemas.CreateGrantResponse_Version:
+			v.Version = new(string)
+			return d.ReadString(schemas.CreateGrantResponse_Version, v.Version)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateGrantMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateGrant, schemas.CreateGrantRequest, schemas.CreateGrantResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpCreateGrant{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateGrant, schemas.CreateGrantRequest, schemas.CreateGrantResponse), output: &CreateGrantOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpCreateGrant{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateGrant"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateGrantValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateGrant(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -183,22 +237,8 @@ func (c *Client) addOperationCreateGrantMiddlewares(stack *middleware.Stack, opt
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateGrant(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateGrant",
-	}
 }

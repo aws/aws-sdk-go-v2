@@ -4,11 +4,10 @@ package networkfirewall
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/networkfirewall/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/networkfirewall/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Associates the specified subnets in the Amazon VPC to the firewall. You can
@@ -18,6 +17,16 @@ import (
 // subnets. To enable the firewall's protections, you must also modify the VPC's
 // route tables for each subnet's Availability Zone, to redirect the traffic that's
 // coming into and going out of the zone through the firewall endpoint.
+//
+// For a proxy mode firewall, use this operation to add Availability Zones to the
+// firewall. For each subnet, specify a NAT gateway in NatGatewayCreateMappings in
+// the same Availability Zone. You can't add an Availability Zone that the firewall
+// already uses. The firewall keeps working in its other Availability Zones while
+// Network Firewall sets up the new one. If Network Firewall can't set up the new
+// Availability Zone, it removes the Availability Zone from the firewall. It also
+// deletes the NAT gateway that it created there. The Availability Zone's
+// Attachment status shows the reason. You can then add the Availability Zone
+// again.
 func (c *Client) AssociateSubnets(ctx context.Context, params *AssociateSubnetsInput, optFns ...func(*Options)) (*AssociateSubnetsOutput, error) {
 	if params == nil {
 		params = &AssociateSubnetsInput{}
@@ -51,6 +60,15 @@ type AssociateSubnetsInput struct {
 	// You must specify the ARN or the name, and you can specify both.
 	FirewallName *string
 
+	// The NAT gateways that Network Firewall creates for the Availability Zones that
+	// you add to a proxy mode firewall. For a proxy mode firewall, you must specify
+	// one mapping for each Availability Zone in SubnetMappings , and no other
+	// Availability Zones. Each NAT gateway subnet must be in the firewall's VPC and
+	// can't be one of the firewall endpoint subnets.
+	//
+	// You can't specify this for a firewall that isn't a proxy mode firewall.
+	NatGatewayCreateMappings []types.NatGatewayCreateMapping
+
 	// An optional token that you can use for optimistic locking. Network Firewall
 	// returns a token to your requests that access the firewall. The token marks the
 	// state of the firewall resource at the time of the request.
@@ -68,6 +86,30 @@ type AssociateSubnetsInput struct {
 	UpdateToken *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *AssociateSubnetsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociateSubnetsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateSubnetsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FirewallArn != nil {
+		s.WriteString(schemas.AssociateSubnetsRequest_FirewallArn, *v.FirewallArn)
+	}
+	if v.FirewallName != nil {
+		s.WriteString(schemas.AssociateSubnetsRequest_FirewallName, *v.FirewallName)
+	}
+	if v.NatGatewayCreateMappings != nil {
+		serializeNatGatewayCreateMappingsList(s, schemas.AssociateSubnetsRequest_NatGatewayCreateMappings, v.NatGatewayCreateMappings)
+	}
+	if v.SubnetMappings != nil {
+		serializeSubnetMappings(s, schemas.AssociateSubnetsRequest_SubnetMappings, v.SubnetMappings)
+	}
+	if v.UpdateToken != nil {
+		s.WriteString(schemas.AssociateSubnetsRequest_UpdateToken, *v.UpdateToken)
+	}
 }
 
 type AssociateSubnetsOutput struct {
@@ -104,77 +146,68 @@ type AssociateSubnetsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateSubnetsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociateSubnetsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateSubnetsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FirewallArn != nil {
+		s.WriteString(schemas.AssociateSubnetsResponse_FirewallArn, *v.FirewallArn)
+	}
+	if v.FirewallName != nil {
+		s.WriteString(schemas.AssociateSubnetsResponse_FirewallName, *v.FirewallName)
+	}
+	if v.SubnetMappings != nil {
+		serializeSubnetMappings(s, schemas.AssociateSubnetsResponse_SubnetMappings, v.SubnetMappings)
+	}
+	if v.UpdateToken != nil {
+		s.WriteString(schemas.AssociateSubnetsResponse_UpdateToken, *v.UpdateToken)
+	}
+}
+func (v *AssociateSubnetsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AssociateSubnetsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AssociateSubnetsResponse_FirewallArn:
+			v.FirewallArn = new(string)
+			return d.ReadString(schemas.AssociateSubnetsResponse_FirewallArn, v.FirewallArn)
+		case schemas.AssociateSubnetsResponse_FirewallName:
+			v.FirewallName = new(string)
+			return d.ReadString(schemas.AssociateSubnetsResponse_FirewallName, v.FirewallName)
+		case schemas.AssociateSubnetsResponse_SubnetMappings:
+			return deserializeSubnetMappings(d, schemas.AssociateSubnetsResponse_SubnetMappings, &v.SubnetMappings)
+		case schemas.AssociateSubnetsResponse_UpdateToken:
+			v.UpdateToken = new(string)
+			return d.ReadString(schemas.AssociateSubnetsResponse_UpdateToken, v.UpdateToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationAssociateSubnetsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateSubnets, schemas.AssociateSubnetsRequest, schemas.AssociateSubnetsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson10_serializeOpAssociateSubnets{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateSubnets, schemas.AssociateSubnetsRequest, schemas.AssociateSubnetsResponse), output: &AssociateSubnetsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson10_deserializeOpAssociateSubnets{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "AssociateSubnets"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpAssociateSubnetsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opAssociateSubnets(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -189,22 +222,8 @@ func (c *Client) addOperationAssociateSubnetsMiddlewares(stack *middleware.Stack
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opAssociateSubnets(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "AssociateSubnets",
-	}
 }

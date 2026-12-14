@@ -1,0 +1,5 @@
+POST /apps
+
+Content-Type: application/json
+
+{"clientToken":"__ClientToken__","costTracking":{"roleArn":"__RoleArn__"},"description":"__Description__","name":"__Name__","tags":{"key0":"__Value__"}}

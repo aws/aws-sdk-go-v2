@@ -4,15 +4,20 @@ package bedrockagentcorecontrol
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
 // Updates an existing gateway.
+//
+// Replaces the entire gateway configuration. Any optional field that you omit,
+// including fields in protocolConfiguration , is reset. For information about
+// retrieving the current configuration, see [GetGateway].
+//
+// [GetGateway]: https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_GetGateway.html
 func (c *Client) UpdateGateway(ctx context.Context, params *UpdateGatewayInput, optFns ...func(*Options)) (*UpdateGatewayOutput, error) {
 	if params == nil {
 		params = &UpdateGatewayInput{}
@@ -54,8 +59,17 @@ type UpdateGatewayInput struct {
 	// The updated authorizer configuration for the gateway.
 	AuthorizerConfiguration types.AuthorizerConfiguration
 
+	// The updated custom transformation configuration for the gateway. This
+	// configuration defines how the gateway transforms requests and responses.
+	CustomTransformConfiguration *types.CustomTransformConfiguration
+
 	// The updated description for the gateway.
 	Description *string
+
+	// The updated public domain names that the gateway advertises in its OAuth
+	// discovery URLs instead of the inbound Host header. Specify this when clients
+	// reach the gateway through your own proxy or custom domain.
+	DomainOverride *types.DomainOverride
 
 	// The level of detail in error messages returned when invoking the gateway.
 	//
@@ -85,7 +99,80 @@ type UpdateGatewayInput struct {
 	// The updated protocol type for the gateway.
 	ProtocolType types.GatewayProtocolType
 
+	// The updated Amazon Web Services WAF configuration for the gateway.
+	WafConfiguration *types.WafConfiguration
+
+	// The updated Amazon Resource Name (ARN) of the IAM workload identity template
+	// for the gateway. The template defines the workload identity format of the
+	// gateway and grants permission for the gateway to render the workload identity.
+	WorkloadIdentityTemplateArn *string
+
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateGatewayInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateGatewayRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateGatewayInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AuthorizerConfiguration != nil {
+		serializeAuthorizerConfiguration(s, schemas.UpdateGatewayRequest_authorizerConfiguration, v.AuthorizerConfiguration)
+	}
+	if v.AuthorizerType != "" {
+		s.WriteString(schemas.UpdateGatewayRequest_authorizerType, string(v.AuthorizerType))
+	}
+	if v.CustomTransformConfiguration != nil {
+		s.WriteStruct(schemas.UpdateGatewayRequest_customTransformConfiguration)
+		v.CustomTransformConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.UpdateGatewayRequest_description, *v.Description)
+	}
+	if v.DomainOverride != nil {
+		s.WriteStruct(schemas.UpdateGatewayRequest_domainOverride)
+		v.DomainOverride.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ExceptionLevel != "" {
+		s.WriteString(schemas.UpdateGatewayRequest_exceptionLevel, string(v.ExceptionLevel))
+	}
+	if v.GatewayIdentifier != nil {
+		s.WriteString(schemas.UpdateGatewayRequest_gatewayIdentifier, *v.GatewayIdentifier)
+	}
+	if v.InterceptorConfigurations != nil {
+		serializeGatewayInterceptorConfigurations(s, schemas.UpdateGatewayRequest_interceptorConfigurations, v.InterceptorConfigurations)
+	}
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.UpdateGatewayRequest_kmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.UpdateGatewayRequest_name, *v.Name)
+	}
+	if v.PolicyEngineConfiguration != nil {
+		s.WriteStruct(schemas.UpdateGatewayRequest_policyEngineConfiguration)
+		v.PolicyEngineConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProtocolConfiguration != nil {
+		serializeGatewayProtocolConfiguration(s, schemas.UpdateGatewayRequest_protocolConfiguration, v.ProtocolConfiguration)
+	}
+	if v.ProtocolType != "" {
+		s.WriteString(schemas.UpdateGatewayRequest_protocolType, string(v.ProtocolType))
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.UpdateGatewayRequest_roleArn, *v.RoleArn)
+	}
+	if v.WafConfiguration != nil {
+		s.WriteStruct(schemas.UpdateGatewayRequest_wafConfiguration)
+		v.WafConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.WorkloadIdentityTemplateArn != nil {
+		s.WriteString(schemas.UpdateGatewayRequest_workloadIdentityTemplateArn, *v.WorkloadIdentityTemplateArn)
+	}
 }
 
 type UpdateGatewayOutput struct {
@@ -128,8 +215,16 @@ type UpdateGatewayOutput struct {
 	// The updated authorizer configuration for the gateway.
 	AuthorizerConfiguration types.AuthorizerConfiguration
 
+	// The custom transformation configuration for the gateway. This configuration
+	// defines how the gateway transforms requests and responses.
+	CustomTransformConfiguration *types.CustomTransformConfiguration
+
 	// The updated description of the gateway.
 	Description *string
+
+	// The public domain names that the gateway advertises in its OAuth discovery URLs
+	// instead of the inbound Host header.
+	DomainOverride *types.DomainOverride
 
 	// The level of detail in error messages returned when invoking the gateway.
 	//
@@ -165,8 +260,20 @@ type UpdateGatewayOutput struct {
 	// The reasons for the current status of the updated gateway.
 	StatusReasons []string
 
+	// The Amazon Web Services WAF configuration for the gateway.
+	WafConfiguration *types.WafConfiguration
+
+	// The Amazon Resource Name (ARN) of the Amazon Web Services WAF web ACL
+	// associated with the gateway.
+	WebAclArn *string
+
 	// The workload identity details for the updated gateway.
 	WorkloadIdentityDetails *types.WorkloadIdentityDetails
+
+	// The Amazon Resource Name (ARN) of the IAM workload identity template for the
+	// gateway. The template defines the workload identity format of the gateway and
+	// grants permission for the gateway to render the workload identity.
+	WorkloadIdentityTemplateArn *string
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -174,77 +281,208 @@ type UpdateGatewayOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateGatewayOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateGatewayResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateGatewayOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AuthorizerConfiguration != nil {
+		serializeAuthorizerConfiguration(s, schemas.UpdateGatewayResponse_authorizerConfiguration, v.AuthorizerConfiguration)
+	}
+	if v.AuthorizerType != "" {
+		s.WriteString(schemas.UpdateGatewayResponse_authorizerType, string(v.AuthorizerType))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.UpdateGatewayResponse_createdAt, *v.CreatedAt)
+	}
+	if v.CustomTransformConfiguration != nil {
+		s.WriteStruct(schemas.UpdateGatewayResponse_customTransformConfiguration)
+		v.CustomTransformConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.UpdateGatewayResponse_description, *v.Description)
+	}
+	if v.DomainOverride != nil {
+		s.WriteStruct(schemas.UpdateGatewayResponse_domainOverride)
+		v.DomainOverride.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ExceptionLevel != "" {
+		s.WriteString(schemas.UpdateGatewayResponse_exceptionLevel, string(v.ExceptionLevel))
+	}
+	if v.GatewayArn != nil {
+		s.WriteString(schemas.UpdateGatewayResponse_gatewayArn, *v.GatewayArn)
+	}
+	if v.GatewayId != nil {
+		s.WriteString(schemas.UpdateGatewayResponse_gatewayId, *v.GatewayId)
+	}
+	if v.GatewayUrl != nil {
+		s.WriteString(schemas.UpdateGatewayResponse_gatewayUrl, *v.GatewayUrl)
+	}
+	if v.InterceptorConfigurations != nil {
+		serializeGatewayInterceptorConfigurations(s, schemas.UpdateGatewayResponse_interceptorConfigurations, v.InterceptorConfigurations)
+	}
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.UpdateGatewayResponse_kmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.UpdateGatewayResponse_name, *v.Name)
+	}
+	if v.PolicyEngineConfiguration != nil {
+		s.WriteStruct(schemas.UpdateGatewayResponse_policyEngineConfiguration)
+		v.PolicyEngineConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProtocolConfiguration != nil {
+		serializeGatewayProtocolConfiguration(s, schemas.UpdateGatewayResponse_protocolConfiguration, v.ProtocolConfiguration)
+	}
+	if v.ProtocolType != "" {
+		s.WriteString(schemas.UpdateGatewayResponse_protocolType, string(v.ProtocolType))
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.UpdateGatewayResponse_roleArn, *v.RoleArn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.UpdateGatewayResponse_status, string(v.Status))
+	}
+	if v.StatusReasons != nil {
+		serializeStatusReasons(s, schemas.UpdateGatewayResponse_statusReasons, v.StatusReasons)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.UpdateGatewayResponse_updatedAt, *v.UpdatedAt)
+	}
+	if v.WafConfiguration != nil {
+		s.WriteStruct(schemas.UpdateGatewayResponse_wafConfiguration)
+		v.WafConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.WebAclArn != nil {
+		s.WriteString(schemas.UpdateGatewayResponse_webAclArn, *v.WebAclArn)
+	}
+	if v.WorkloadIdentityDetails != nil {
+		s.WriteStruct(schemas.UpdateGatewayResponse_workloadIdentityDetails)
+		v.WorkloadIdentityDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.WorkloadIdentityTemplateArn != nil {
+		s.WriteString(schemas.UpdateGatewayResponse_workloadIdentityTemplateArn, *v.WorkloadIdentityTemplateArn)
+	}
+}
+func (v *UpdateGatewayOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateGatewayResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateGatewayResponse_authorizerConfiguration:
+			return deserializeAuthorizerConfiguration(d, schemas.UpdateGatewayResponse_authorizerConfiguration, &v.AuthorizerConfiguration)
+		case schemas.UpdateGatewayResponse_authorizerType:
+			var ev string
+			if err := d.ReadString(schemas.UpdateGatewayResponse_authorizerType, &ev); err != nil {
+				return err
+			}
+			v.AuthorizerType = types.AuthorizerType(ev)
+			return nil
+		case schemas.UpdateGatewayResponse_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.UpdateGatewayResponse_createdAt, v.CreatedAt)
+		case schemas.UpdateGatewayResponse_customTransformConfiguration:
+			v.CustomTransformConfiguration = &types.CustomTransformConfiguration{}
+			return v.CustomTransformConfiguration.Deserialize(d)
+		case schemas.UpdateGatewayResponse_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.UpdateGatewayResponse_description, v.Description)
+		case schemas.UpdateGatewayResponse_domainOverride:
+			v.DomainOverride = &types.DomainOverride{}
+			return v.DomainOverride.Deserialize(d)
+		case schemas.UpdateGatewayResponse_exceptionLevel:
+			var ev string
+			if err := d.ReadString(schemas.UpdateGatewayResponse_exceptionLevel, &ev); err != nil {
+				return err
+			}
+			v.ExceptionLevel = types.ExceptionLevel(ev)
+			return nil
+		case schemas.UpdateGatewayResponse_gatewayArn:
+			v.GatewayArn = new(string)
+			return d.ReadString(schemas.UpdateGatewayResponse_gatewayArn, v.GatewayArn)
+		case schemas.UpdateGatewayResponse_gatewayId:
+			v.GatewayId = new(string)
+			return d.ReadString(schemas.UpdateGatewayResponse_gatewayId, v.GatewayId)
+		case schemas.UpdateGatewayResponse_gatewayUrl:
+			v.GatewayUrl = new(string)
+			return d.ReadString(schemas.UpdateGatewayResponse_gatewayUrl, v.GatewayUrl)
+		case schemas.UpdateGatewayResponse_interceptorConfigurations:
+			return deserializeGatewayInterceptorConfigurations(d, schemas.UpdateGatewayResponse_interceptorConfigurations, &v.InterceptorConfigurations)
+		case schemas.UpdateGatewayResponse_kmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.UpdateGatewayResponse_kmsKeyArn, v.KmsKeyArn)
+		case schemas.UpdateGatewayResponse_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.UpdateGatewayResponse_name, v.Name)
+		case schemas.UpdateGatewayResponse_policyEngineConfiguration:
+			v.PolicyEngineConfiguration = &types.GatewayPolicyEngineConfiguration{}
+			return v.PolicyEngineConfiguration.Deserialize(d)
+		case schemas.UpdateGatewayResponse_protocolConfiguration:
+			return deserializeGatewayProtocolConfiguration(d, schemas.UpdateGatewayResponse_protocolConfiguration, &v.ProtocolConfiguration)
+		case schemas.UpdateGatewayResponse_protocolType:
+			var ev string
+			if err := d.ReadString(schemas.UpdateGatewayResponse_protocolType, &ev); err != nil {
+				return err
+			}
+			v.ProtocolType = types.GatewayProtocolType(ev)
+			return nil
+		case schemas.UpdateGatewayResponse_roleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.UpdateGatewayResponse_roleArn, v.RoleArn)
+		case schemas.UpdateGatewayResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.UpdateGatewayResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.GatewayStatus(ev)
+			return nil
+		case schemas.UpdateGatewayResponse_statusReasons:
+			return deserializeStatusReasons(d, schemas.UpdateGatewayResponse_statusReasons, &v.StatusReasons)
+		case schemas.UpdateGatewayResponse_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.UpdateGatewayResponse_updatedAt, v.UpdatedAt)
+		case schemas.UpdateGatewayResponse_wafConfiguration:
+			v.WafConfiguration = &types.WafConfiguration{}
+			return v.WafConfiguration.Deserialize(d)
+		case schemas.UpdateGatewayResponse_webAclArn:
+			v.WebAclArn = new(string)
+			return d.ReadString(schemas.UpdateGatewayResponse_webAclArn, v.WebAclArn)
+		case schemas.UpdateGatewayResponse_workloadIdentityDetails:
+			v.WorkloadIdentityDetails = &types.WorkloadIdentityDetails{}
+			return v.WorkloadIdentityDetails.Deserialize(d)
+		case schemas.UpdateGatewayResponse_workloadIdentityTemplateArn:
+			v.WorkloadIdentityTemplateArn = new(string)
+			return d.ReadString(schemas.UpdateGatewayResponse_workloadIdentityTemplateArn, v.WorkloadIdentityTemplateArn)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateGatewayMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateGateway, schemas.UpdateGatewayRequest, schemas.UpdateGatewayResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpUpdateGateway{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateGateway, schemas.UpdateGatewayRequest, schemas.UpdateGatewayResponse), output: &UpdateGatewayOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpUpdateGateway{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateGateway"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateGatewayValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateGateway(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -259,22 +497,8 @@ func (c *Client) addOperationUpdateGatewayMiddlewares(stack *middleware.Stack, o
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateGateway(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateGateway",
-	}
 }

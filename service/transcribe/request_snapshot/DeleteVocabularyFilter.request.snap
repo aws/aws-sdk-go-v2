@@ -1,0 +1,7 @@
+POST /service/Transcribe/operation/DeleteVocabularyFilter
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿tVocabularyFilterNamex__VocabularyFilterName__ÿ

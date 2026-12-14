@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns the IAM roles that are associated with the specified ACM (ACM)
@@ -48,6 +47,21 @@ type GetAssociatedEnclaveCertificateIamRolesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetAssociatedEnclaveCertificateIamRolesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetAssociatedEnclaveCertificateIamRolesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetAssociatedEnclaveCertificateIamRolesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CertificateArn != nil {
+		s.WriteString(schemas.GetAssociatedEnclaveCertificateIamRolesRequest_CertificateArn, *v.CertificateArn)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.GetAssociatedEnclaveCertificateIamRolesRequest_DryRun, *v.DryRun)
+	}
+}
+
 type GetAssociatedEnclaveCertificateIamRolesOutput struct {
 
 	// Information about the associated IAM roles.
@@ -59,77 +73,47 @@ type GetAssociatedEnclaveCertificateIamRolesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetAssociatedEnclaveCertificateIamRolesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetAssociatedEnclaveCertificateIamRolesResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetAssociatedEnclaveCertificateIamRolesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociatedRoles != nil {
+		serializeAssociatedRolesList(s, schemas.GetAssociatedEnclaveCertificateIamRolesResult_AssociatedRoles, v.AssociatedRoles)
+	}
+}
+func (v *GetAssociatedEnclaveCertificateIamRolesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetAssociatedEnclaveCertificateIamRolesResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetAssociatedEnclaveCertificateIamRolesResult_AssociatedRoles:
+			return deserializeAssociatedRolesList(d, schemas.GetAssociatedEnclaveCertificateIamRolesResult_AssociatedRoles, &v.AssociatedRoles)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetAssociatedEnclaveCertificateIamRolesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetAssociatedEnclaveCertificateIamRoles, schemas.GetAssociatedEnclaveCertificateIamRolesRequest, schemas.GetAssociatedEnclaveCertificateIamRolesResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpGetAssociatedEnclaveCertificateIamRoles{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetAssociatedEnclaveCertificateIamRoles, schemas.GetAssociatedEnclaveCertificateIamRolesRequest, schemas.GetAssociatedEnclaveCertificateIamRolesResult), output: &GetAssociatedEnclaveCertificateIamRolesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpGetAssociatedEnclaveCertificateIamRoles{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetAssociatedEnclaveCertificateIamRoles"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetAssociatedEnclaveCertificateIamRolesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetAssociatedEnclaveCertificateIamRoles(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -144,22 +128,8 @@ func (c *Client) addOperationGetAssociatedEnclaveCertificateIamRolesMiddlewares(
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetAssociatedEnclaveCertificateIamRoles(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetAssociatedEnclaveCertificateIamRoles",
-	}
 }

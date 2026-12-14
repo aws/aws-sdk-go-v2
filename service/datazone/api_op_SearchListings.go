@@ -5,10 +5,10 @@ package datazone
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/datazone/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/datazone/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Searches listings in Amazon DataZone.
@@ -111,6 +111,44 @@ type SearchListingsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SearchListingsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SearchListingsInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SearchListingsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdditionalAttributes != nil {
+		serializeSearchOutputAdditionalAttributes(s, schemas.SearchListingsInput_additionalAttributes, v.AdditionalAttributes)
+	}
+	if v.Aggregations != nil {
+		serializeAggregationList(s, schemas.SearchListingsInput_aggregations, v.Aggregations)
+	}
+	if v.DomainIdentifier != nil {
+		s.WriteString(schemas.SearchListingsInput_domainIdentifier, *v.DomainIdentifier)
+	}
+	if v.Filters != nil {
+		serializeFilterClause(s, schemas.SearchListingsInput_filters, v.Filters)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.SearchListingsInput_maxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.SearchListingsInput_nextToken, *v.NextToken)
+	}
+	if v.SearchIn != nil {
+		serializeSearchInList(s, schemas.SearchListingsInput_searchIn, v.SearchIn)
+	}
+	if v.SearchText != nil {
+		s.WriteString(schemas.SearchListingsInput_searchText, *v.SearchText)
+	}
+	if v.Sort != nil {
+		s.WriteStruct(schemas.SearchListingsInput_sort)
+		v.Sort.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type SearchListingsOutput struct {
 
 	// Contains computed counts grouped by field values based on the requested
@@ -136,77 +174,64 @@ type SearchListingsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SearchListingsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SearchListingsOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SearchListingsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Aggregates != nil {
+		serializeAggregationOutputList(s, schemas.SearchListingsOutput_aggregates, v.Aggregates)
+	}
+	if v.Items != nil {
+		serializeSearchResultItems(s, schemas.SearchListingsOutput_items, v.Items)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.SearchListingsOutput_nextToken, *v.NextToken)
+	}
+	if v.TotalMatchCount != nil {
+		s.WriteInt32(schemas.SearchListingsOutput_totalMatchCount, *v.TotalMatchCount)
+	}
+}
+func (v *SearchListingsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SearchListingsOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SearchListingsOutput_aggregates:
+			return deserializeAggregationOutputList(d, schemas.SearchListingsOutput_aggregates, &v.Aggregates)
+		case schemas.SearchListingsOutput_items:
+			return deserializeSearchResultItems(d, schemas.SearchListingsOutput_items, &v.Items)
+		case schemas.SearchListingsOutput_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.SearchListingsOutput_nextToken, v.NextToken)
+		case schemas.SearchListingsOutput_totalMatchCount:
+			v.TotalMatchCount = new(int32)
+			return d.ReadInt32(schemas.SearchListingsOutput_totalMatchCount, v.TotalMatchCount)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationSearchListingsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SearchListings, schemas.SearchListingsInput, schemas.SearchListingsOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpSearchListings{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SearchListings, schemas.SearchListingsInput, schemas.SearchListingsOutput), output: &SearchListingsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpSearchListings{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "SearchListings"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpSearchListingsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opSearchListings(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -219,12 +244,6 @@ func (c *Client) addOperationSearchListingsMiddlewares(stack *middleware.Stack, 
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -328,11 +347,3 @@ type SearchListingsAPIClient interface {
 }
 
 var _ SearchListingsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opSearchListings(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "SearchListings",
-	}
-}

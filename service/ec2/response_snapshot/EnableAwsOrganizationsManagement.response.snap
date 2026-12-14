@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<EnableAwsOrganizationsManagementResponse><return>true</return></EnableAwsOrganizationsManagementResponse>

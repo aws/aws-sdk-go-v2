@@ -4,11 +4,10 @@ package cloudformation
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudformation/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns information about a CloudFormation extension publisher.
@@ -53,6 +52,18 @@ type DescribePublisherInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribePublisherInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribePublisherInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribePublisherInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PublisherId != nil {
+		s.WriteString(schemas.DescribePublisherInput_PublisherId, *v.PublisherId)
+	}
+}
+
 type DescribePublisherOutput struct {
 
 	// The type of account used as the identity provider when registering this
@@ -75,74 +86,71 @@ type DescribePublisherOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribePublisherOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribePublisherOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribePublisherOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IdentityProvider != "" {
+		s.WriteString(schemas.DescribePublisherOutput_IdentityProvider, string(v.IdentityProvider))
+	}
+	if v.PublisherId != nil {
+		s.WriteString(schemas.DescribePublisherOutput_PublisherId, *v.PublisherId)
+	}
+	if v.PublisherProfile != nil {
+		s.WriteString(schemas.DescribePublisherOutput_PublisherProfile, *v.PublisherProfile)
+	}
+	if v.PublisherStatus != "" {
+		s.WriteString(schemas.DescribePublisherOutput_PublisherStatus, string(v.PublisherStatus))
+	}
+}
+func (v *DescribePublisherOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribePublisherOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribePublisherOutput_IdentityProvider:
+			var ev string
+			if err := d.ReadString(schemas.DescribePublisherOutput_IdentityProvider, &ev); err != nil {
+				return err
+			}
+			v.IdentityProvider = types.IdentityProvider(ev)
+			return nil
+		case schemas.DescribePublisherOutput_PublisherId:
+			v.PublisherId = new(string)
+			return d.ReadString(schemas.DescribePublisherOutput_PublisherId, v.PublisherId)
+		case schemas.DescribePublisherOutput_PublisherProfile:
+			v.PublisherProfile = new(string)
+			return d.ReadString(schemas.DescribePublisherOutput_PublisherProfile, v.PublisherProfile)
+		case schemas.DescribePublisherOutput_PublisherStatus:
+			var ev string
+			if err := d.ReadString(schemas.DescribePublisherOutput_PublisherStatus, &ev); err != nil {
+				return err
+			}
+			v.PublisherStatus = types.PublisherStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribePublisherMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribePublisher, schemas.DescribePublisherInput, schemas.DescribePublisherOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribePublisher{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribePublisher, schemas.DescribePublisherInput, schemas.DescribePublisherOutput), output: &DescribePublisherOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribePublisher{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribePublisher"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribePublisher(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -157,22 +165,8 @@ func (c *Client) addOperationDescribePublisherMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDescribePublisher(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribePublisher",
-	}
 }

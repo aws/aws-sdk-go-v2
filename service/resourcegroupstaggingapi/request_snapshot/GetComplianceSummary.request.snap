@@ -1,0 +1,7 @@
+POST /service/ResourceGroupsTaggingAPI_20170126/operation/GetComplianceSummary
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿gGroupByŸiTARGET_IDiTARGET_IDÿjMaxResultsoPaginationTokens__PaginationToken__mRegionFiltersŸj__Member__j__Member__ÿsResourceTypeFiltersŸj__Member__j__Member__ÿmTagKeyFiltersŸj__Member__j__Member__ÿoTargetIdFiltersŸj__Member__j__Member__ÿÿ

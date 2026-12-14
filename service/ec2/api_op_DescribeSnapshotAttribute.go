@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Describes the specified attribute of the specified snapshot. You can specify
@@ -53,6 +52,24 @@ type DescribeSnapshotAttributeInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeSnapshotAttributeInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeSnapshotAttributeRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeSnapshotAttributeInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attribute != "" {
+		s.WriteString(schemas.DescribeSnapshotAttributeRequest_Attribute, string(v.Attribute))
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeSnapshotAttributeRequest_DryRun, *v.DryRun)
+	}
+	if v.SnapshotId != nil {
+		s.WriteString(schemas.DescribeSnapshotAttributeRequest_SnapshotId, *v.SnapshotId)
+	}
+}
+
 type DescribeSnapshotAttributeOutput struct {
 
 	// The users and groups that have the permissions for creating volumes from the
@@ -71,77 +88,58 @@ type DescribeSnapshotAttributeOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeSnapshotAttributeOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeSnapshotAttributeResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeSnapshotAttributeOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreateVolumePermissions != nil {
+		serializeCreateVolumePermissionList(s, schemas.DescribeSnapshotAttributeResult_CreateVolumePermissions, v.CreateVolumePermissions)
+	}
+	if v.ProductCodes != nil {
+		serializeProductCodeList(s, schemas.DescribeSnapshotAttributeResult_ProductCodes, v.ProductCodes)
+	}
+	if v.SnapshotId != nil {
+		s.WriteString(schemas.DescribeSnapshotAttributeResult_SnapshotId, *v.SnapshotId)
+	}
+}
+func (v *DescribeSnapshotAttributeOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeSnapshotAttributeResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeSnapshotAttributeResult_CreateVolumePermissions:
+			return deserializeCreateVolumePermissionList(d, schemas.DescribeSnapshotAttributeResult_CreateVolumePermissions, &v.CreateVolumePermissions)
+		case schemas.DescribeSnapshotAttributeResult_ProductCodes:
+			return deserializeProductCodeList(d, schemas.DescribeSnapshotAttributeResult_ProductCodes, &v.ProductCodes)
+		case schemas.DescribeSnapshotAttributeResult_SnapshotId:
+			v.SnapshotId = new(string)
+			return d.ReadString(schemas.DescribeSnapshotAttributeResult_SnapshotId, v.SnapshotId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeSnapshotAttributeMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeSnapshotAttribute, schemas.DescribeSnapshotAttributeRequest, schemas.DescribeSnapshotAttributeResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeSnapshotAttribute{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeSnapshotAttribute, schemas.DescribeSnapshotAttributeRequest, schemas.DescribeSnapshotAttributeResult), output: &DescribeSnapshotAttributeOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeSnapshotAttribute{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeSnapshotAttribute"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeSnapshotAttributeValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeSnapshotAttribute(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -156,22 +154,8 @@ func (c *Client) addOperationDescribeSnapshotAttributeMiddlewares(stack *middlew
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDescribeSnapshotAttribute(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeSnapshotAttribute",
-	}
 }

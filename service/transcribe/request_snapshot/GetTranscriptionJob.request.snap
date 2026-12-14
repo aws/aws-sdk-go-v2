@@ -1,0 +1,7 @@
+POST /service/Transcribe/operation/GetTranscriptionJob
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿tTranscriptionJobNamex__TranscriptionJobName__ÿ

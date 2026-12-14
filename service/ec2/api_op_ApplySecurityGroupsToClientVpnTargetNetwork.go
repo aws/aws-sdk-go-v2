@@ -4,10 +4,9 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Applies a security group to the association between the target network and the
@@ -55,6 +54,27 @@ type ApplySecurityGroupsToClientVpnTargetNetworkInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ApplySecurityGroupsToClientVpnTargetNetworkInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ApplySecurityGroupsToClientVpnTargetNetworkRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ApplySecurityGroupsToClientVpnTargetNetworkInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientVpnEndpointId != nil {
+		s.WriteString(schemas.ApplySecurityGroupsToClientVpnTargetNetworkRequest_ClientVpnEndpointId, *v.ClientVpnEndpointId)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ApplySecurityGroupsToClientVpnTargetNetworkRequest_DryRun, *v.DryRun)
+	}
+	if v.SecurityGroupIds != nil {
+		serializeClientVpnSecurityGroupIdSet(s, schemas.ApplySecurityGroupsToClientVpnTargetNetworkRequest_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.VpcId != nil {
+		s.WriteString(schemas.ApplySecurityGroupsToClientVpnTargetNetworkRequest_VpcId, *v.VpcId)
+	}
+}
+
 type ApplySecurityGroupsToClientVpnTargetNetworkOutput struct {
 
 	// The IDs of the applied security groups.
@@ -66,77 +86,47 @@ type ApplySecurityGroupsToClientVpnTargetNetworkOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ApplySecurityGroupsToClientVpnTargetNetworkOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ApplySecurityGroupsToClientVpnTargetNetworkResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ApplySecurityGroupsToClientVpnTargetNetworkOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SecurityGroupIds != nil {
+		serializeClientVpnSecurityGroupIdSet(s, schemas.ApplySecurityGroupsToClientVpnTargetNetworkResult_SecurityGroupIds, v.SecurityGroupIds)
+	}
+}
+func (v *ApplySecurityGroupsToClientVpnTargetNetworkOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ApplySecurityGroupsToClientVpnTargetNetworkResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ApplySecurityGroupsToClientVpnTargetNetworkResult_SecurityGroupIds:
+			return deserializeClientVpnSecurityGroupIdSet(d, schemas.ApplySecurityGroupsToClientVpnTargetNetworkResult_SecurityGroupIds, &v.SecurityGroupIds)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationApplySecurityGroupsToClientVpnTargetNetworkMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ApplySecurityGroupsToClientVpnTargetNetwork, schemas.ApplySecurityGroupsToClientVpnTargetNetworkRequest, schemas.ApplySecurityGroupsToClientVpnTargetNetworkResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpApplySecurityGroupsToClientVpnTargetNetwork{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ApplySecurityGroupsToClientVpnTargetNetwork, schemas.ApplySecurityGroupsToClientVpnTargetNetworkRequest, schemas.ApplySecurityGroupsToClientVpnTargetNetworkResult), output: &ApplySecurityGroupsToClientVpnTargetNetworkOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpApplySecurityGroupsToClientVpnTargetNetwork{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ApplySecurityGroupsToClientVpnTargetNetwork"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpApplySecurityGroupsToClientVpnTargetNetworkValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opApplySecurityGroupsToClientVpnTargetNetwork(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -151,22 +141,8 @@ func (c *Client) addOperationApplySecurityGroupsToClientVpnTargetNetworkMiddlewa
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opApplySecurityGroupsToClientVpnTargetNetwork(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ApplySecurityGroupsToClientVpnTargetNetwork",
-	}
 }

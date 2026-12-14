@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/GetAccountLink
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿fLinkIdj__LinkId__oLinkedAccountIds__LinkedAccountId__ÿ

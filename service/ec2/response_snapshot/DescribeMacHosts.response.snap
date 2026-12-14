@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeMacHostsResponse><macHostSet><item><hostId>__HostId__</hostId><macOSLatestSupportedVersionSet><item>__Member__</item><item>__Member__</item></macOSLatestSupportedVersionSet></item><item><hostId>__HostId__</hostId><macOSLatestSupportedVersionSet><item>__Member__</item><item>__Member__</item></macOSLatestSupportedVersionSet></item></macHostSet><nextToken>__NextToken__</nextToken></DescribeMacHostsResponse>

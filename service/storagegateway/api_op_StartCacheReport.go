@@ -4,11 +4,10 @@ package storagegateway
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/storagegateway/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/storagegateway/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Starts generating a report of the file metadata currently cached by an S3 File
@@ -86,6 +85,16 @@ type StartCacheReportInput struct {
 
 	// The ARN of the IAM role used when saving the cache report to Amazon S3.
 	//
+	// The IAM role you specify must have the following permissions to write objects
+	// and stop multipart uploads to the report bucket:
+	//
+	//   - s3:PutObject
+	//
+	//   - s3:AbortMultipartUpload
+	//
+	// The role must also allow the storagegateway.amazonaws.com service to assume the
+	// role using the sts:AssumeRole action.
+	//
 	// This member is required.
 	Role *string
 
@@ -104,11 +113,52 @@ type StartCacheReportInput struct {
 	// search results.
 	Tags []types.Tag
 
-	// The DNS name of the VPC endpoint associated with the Amazon S3 where you want
-	// to save the cache report. Optional.
+	// The DNS name of the VPC endpoint associated with the Amazon S3 bucket where you
+	// want to save the cache report. Optional.
+	//
+	// If your file share uses a VPC endpoint to connect to Amazon S3 for normal
+	// operations, we recommend using the same VPC in your StartCacheReport request.
+	// Cache report creation will fail if the gateway can't connect to the Amazon S3
+	// bucket for any reason, including invalid VPC configuration.
 	VPCEndpointDNSName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *StartCacheReportInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartCacheReportInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartCacheReportInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BucketRegion != nil {
+		s.WriteString(schemas.StartCacheReportInput_BucketRegion, *v.BucketRegion)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.StartCacheReportInput_ClientToken, *v.ClientToken)
+	}
+	if v.ExclusionFilters != nil {
+		serializeCacheReportFilterList(s, schemas.StartCacheReportInput_ExclusionFilters, v.ExclusionFilters)
+	}
+	if v.FileShareARN != nil {
+		s.WriteString(schemas.StartCacheReportInput_FileShareARN, *v.FileShareARN)
+	}
+	if v.InclusionFilters != nil {
+		serializeCacheReportFilterList(s, schemas.StartCacheReportInput_InclusionFilters, v.InclusionFilters)
+	}
+	if v.LocationARN != nil {
+		s.WriteString(schemas.StartCacheReportInput_LocationARN, *v.LocationARN)
+	}
+	if v.Role != nil {
+		s.WriteString(schemas.StartCacheReportInput_Role, *v.Role)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.StartCacheReportInput_Tags, v.Tags)
+	}
+	if v.VPCEndpointDNSName != nil {
+		s.WriteString(schemas.StartCacheReportInput_VPCEndpointDNSName, *v.VPCEndpointDNSName)
+	}
 }
 
 type StartCacheReportOutput struct {
@@ -123,77 +173,48 @@ type StartCacheReportOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartCacheReportOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartCacheReportOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartCacheReportOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CacheReportARN != nil {
+		s.WriteString(schemas.StartCacheReportOutput_CacheReportARN, *v.CacheReportARN)
+	}
+}
+func (v *StartCacheReportOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StartCacheReportOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StartCacheReportOutput_CacheReportARN:
+			v.CacheReportARN = new(string)
+			return d.ReadString(schemas.StartCacheReportOutput_CacheReportARN, v.CacheReportARN)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationStartCacheReportMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartCacheReport, schemas.StartCacheReportInput, schemas.StartCacheReportOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpStartCacheReport{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartCacheReport, schemas.StartCacheReportInput, schemas.StartCacheReportOutput), output: &StartCacheReportOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpStartCacheReport{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "StartCacheReport"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpStartCacheReportValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opStartCacheReport(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -208,22 +229,8 @@ func (c *Client) addOperationStartCacheReportMiddlewares(stack *middleware.Stack
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opStartCacheReport(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "StartCacheReport",
-	}
 }

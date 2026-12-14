@@ -4,8 +4,110 @@ package types
 
 import (
 	"github.com/aws/aws-sdk-go-v2/service/marketplacecatalog/document"
+	internaldocument "github.com/aws/aws-sdk-go-v2/service/marketplacecatalog/internal/document"
+	"github.com/aws/aws-sdk-go-v2/service/marketplacecatalog/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
 )
+
+// An additional resource for a listing, with its type, display text, and URL.
+type AdditionalResource struct {
+
+	// The text to display for the resource.
+	//
+	// This member is required.
+	Text *string
+
+	// The type of the resource. Currently, the only value that the service returns is
+	// Link .
+	//
+	// This member is required.
+	Type *string
+
+	// The URL of the resource.
+	//
+	// This member is required.
+	Url *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AdditionalResource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AdditionalResource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AdditionalResource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Text != nil {
+		s.WriteString(schemas.AdditionalResource_Text, *v.Text)
+	}
+	if v.Type != nil {
+		s.WriteString(schemas.AdditionalResource_Type, *v.Type)
+	}
+	if v.Url != nil {
+		s.WriteString(schemas.AdditionalResource_Url, *v.Url)
+	}
+}
+func (v *AdditionalResource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AdditionalResource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AdditionalResource_Text:
+			v.Text = new(string)
+			return d.ReadString(schemas.AdditionalResource_Text, v.Text)
+		case schemas.AdditionalResource_Type:
+			v.Type = new(string)
+			return d.ReadString(schemas.AdditionalResource_Type, v.Type)
+		case schemas.AdditionalResource_Url:
+			v.Url = new(string)
+			return d.ReadString(schemas.AdditionalResource_Url, v.Url)
+		}
+		return nil
+	})
+}
+
+// A proposed set of additional resources for a listing.
+type AdditionalResourcesAlternative struct {
+
+	// Why this alternative is recommended.
+	//
+	// This member is required.
+	Rationale *string
+
+	// The proposed additional resources.
+	//
+	// This member is required.
+	Value []AdditionalResource
+
+	noSmithyDocumentSerde
+}
+
+func (v *AdditionalResourcesAlternative) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AdditionalResourcesAlternative)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AdditionalResourcesAlternative) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Rationale != nil {
+		s.WriteString(schemas.AdditionalResourcesAlternative_Rationale, *v.Rationale)
+	}
+	if v.Value != nil {
+		serializeAdditionalResourceList(s, schemas.AdditionalResourcesAlternative_Value, v.Value)
+	}
+}
+func (v *AdditionalResourcesAlternative) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AdditionalResourcesAlternative, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AdditionalResourcesAlternative_Rationale:
+			v.Rationale = new(string)
+			return d.ReadString(schemas.AdditionalResourcesAlternative_Rationale, v.Rationale)
+		case schemas.AdditionalResourcesAlternative_Value:
+			return deserializeAdditionalResourceList(d, schemas.AdditionalResourcesAlternative_Value, &v.Value)
+		}
+		return nil
+	})
+}
 
 // Object that allows filtering on entity id of an AMI product.
 type AmiProductEntityIdFilter struct {
@@ -14,6 +116,27 @@ type AmiProductEntityIdFilter struct {
 	ValueList []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *AmiProductEntityIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AmiProductEntityIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AmiProductEntityIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeAmiProductEntityIdFilterValueList(s, schemas.AmiProductEntityIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *AmiProductEntityIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AmiProductEntityIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AmiProductEntityIdFilter_ValueList:
+			return deserializeAmiProductEntityIdFilterValueList(d, schemas.AmiProductEntityIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
 }
 
 // Object containing all the filter fields for AMI products. Client can add only
@@ -35,6 +158,54 @@ type AmiProductFilters struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AmiProductFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AmiProductFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AmiProductFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EntityId != nil {
+		s.WriteStruct(schemas.AmiProductFilters_EntityId)
+		v.EntityId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastModifiedDate != nil {
+		s.WriteStruct(schemas.AmiProductFilters_LastModifiedDate)
+		v.LastModifiedDate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProductTitle != nil {
+		s.WriteStruct(schemas.AmiProductFilters_ProductTitle)
+		v.ProductTitle.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Visibility != nil {
+		s.WriteStruct(schemas.AmiProductFilters_Visibility)
+		v.Visibility.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AmiProductFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AmiProductFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AmiProductFilters_EntityId:
+			v.EntityId = &AmiProductEntityIdFilter{}
+			return v.EntityId.Deserialize(d)
+		case schemas.AmiProductFilters_LastModifiedDate:
+			v.LastModifiedDate = &AmiProductLastModifiedDateFilter{}
+			return v.LastModifiedDate.Deserialize(d)
+		case schemas.AmiProductFilters_ProductTitle:
+			v.ProductTitle = &AmiProductTitleFilter{}
+			return v.ProductTitle.Deserialize(d)
+		case schemas.AmiProductFilters_Visibility:
+			v.Visibility = &AmiProductVisibilityFilter{}
+			return v.Visibility.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Object that allows filtering based on the last modified date of AMI products.
 type AmiProductLastModifiedDateFilter struct {
 
@@ -42,6 +213,30 @@ type AmiProductLastModifiedDateFilter struct {
 	DateRange *AmiProductLastModifiedDateFilterDateRange
 
 	noSmithyDocumentSerde
+}
+
+func (v *AmiProductLastModifiedDateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AmiProductLastModifiedDateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AmiProductLastModifiedDateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DateRange != nil {
+		s.WriteStruct(schemas.AmiProductLastModifiedDateFilter_DateRange)
+		v.DateRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AmiProductLastModifiedDateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AmiProductLastModifiedDateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AmiProductLastModifiedDateFilter_DateRange:
+			v.DateRange = &AmiProductLastModifiedDateFilterDateRange{}
+			return v.DateRange.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Object that contains date range of the last modified date to be filtered on.
@@ -55,6 +250,34 @@ type AmiProductLastModifiedDateFilterDateRange struct {
 	BeforeValue *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *AmiProductLastModifiedDateFilterDateRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AmiProductLastModifiedDateFilterDateRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AmiProductLastModifiedDateFilterDateRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AfterValue != nil {
+		s.WriteString(schemas.AmiProductLastModifiedDateFilterDateRange_AfterValue, *v.AfterValue)
+	}
+	if v.BeforeValue != nil {
+		s.WriteString(schemas.AmiProductLastModifiedDateFilterDateRange_BeforeValue, *v.BeforeValue)
+	}
+}
+func (v *AmiProductLastModifiedDateFilterDateRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AmiProductLastModifiedDateFilterDateRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AmiProductLastModifiedDateFilterDateRange_AfterValue:
+			v.AfterValue = new(string)
+			return d.ReadString(schemas.AmiProductLastModifiedDateFilterDateRange_AfterValue, v.AfterValue)
+		case schemas.AmiProductLastModifiedDateFilterDateRange_BeforeValue:
+			v.BeforeValue = new(string)
+			return d.ReadString(schemas.AmiProductLastModifiedDateFilterDateRange_BeforeValue, v.BeforeValue)
+		}
+		return nil
+	})
 }
 
 // Objects that allows sorting on AMI products based on certain fields and sorting
@@ -71,6 +294,42 @@ type AmiProductSort struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AmiProductSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AmiProductSort)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AmiProductSort) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SortBy != "" {
+		s.WriteString(schemas.AmiProductSort_SortBy, string(v.SortBy))
+	}
+	if v.SortOrder != "" {
+		s.WriteString(schemas.AmiProductSort_SortOrder, string(v.SortOrder))
+	}
+}
+func (v *AmiProductSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AmiProductSort, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AmiProductSort_SortBy:
+			var ev string
+			if err := d.ReadString(schemas.AmiProductSort_SortBy, &ev); err != nil {
+				return err
+			}
+			v.SortBy = AmiProductSortBy(ev)
+			return nil
+		case schemas.AmiProductSort_SortOrder:
+			var ev string
+			if err := d.ReadString(schemas.AmiProductSort_SortOrder, &ev); err != nil {
+				return err
+			}
+			v.SortOrder = SortOrder(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Object that contains summarized information about an AMI product.
 type AmiProductSummary struct {
 
@@ -81,6 +340,38 @@ type AmiProductSummary struct {
 	Visibility AmiProductVisibilityString
 
 	noSmithyDocumentSerde
+}
+
+func (v *AmiProductSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AmiProductSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AmiProductSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ProductTitle != nil {
+		s.WriteString(schemas.AmiProductSummary_ProductTitle, *v.ProductTitle)
+	}
+	if v.Visibility != "" {
+		s.WriteString(schemas.AmiProductSummary_Visibility, string(v.Visibility))
+	}
+}
+func (v *AmiProductSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AmiProductSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AmiProductSummary_ProductTitle:
+			v.ProductTitle = new(string)
+			return d.ReadString(schemas.AmiProductSummary_ProductTitle, v.ProductTitle)
+		case schemas.AmiProductSummary_Visibility:
+			var ev string
+			if err := d.ReadString(schemas.AmiProductSummary_Visibility, &ev); err != nil {
+				return err
+			}
+			v.Visibility = AmiProductVisibilityString(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Object that allows filtering on product title.
@@ -96,6 +387,33 @@ type AmiProductTitleFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AmiProductTitleFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AmiProductTitleFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AmiProductTitleFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeAmiProductTitleFilterValueList(s, schemas.AmiProductTitleFilter_ValueList, v.ValueList)
+	}
+	if v.WildCardValue != nil {
+		s.WriteString(schemas.AmiProductTitleFilter_WildCardValue, *v.WildCardValue)
+	}
+}
+func (v *AmiProductTitleFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AmiProductTitleFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AmiProductTitleFilter_ValueList:
+			return deserializeAmiProductTitleFilterValueList(d, schemas.AmiProductTitleFilter_ValueList, &v.ValueList)
+		case schemas.AmiProductTitleFilter_WildCardValue:
+			v.WildCardValue = new(string)
+			return d.ReadString(schemas.AmiProductTitleFilter_WildCardValue, v.WildCardValue)
+		}
+		return nil
+	})
+}
+
 // Object that allows filtering on the visibility of the product in the AWS
 // Marketplace.
 type AmiProductVisibilityFilter struct {
@@ -104,6 +422,285 @@ type AmiProductVisibilityFilter struct {
 	ValueList []AmiProductVisibilityString
 
 	noSmithyDocumentSerde
+}
+
+func (v *AmiProductVisibilityFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AmiProductVisibilityFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AmiProductVisibilityFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeAmiProductVisibilityFilterValueList(s, schemas.AmiProductVisibilityFilter_ValueList, v.ValueList)
+	}
+}
+func (v *AmiProductVisibilityFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AmiProductVisibilityFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AmiProductVisibilityFilter_ValueList:
+			return deserializeAmiProductVisibilityFilterValueList(d, schemas.AmiProductVisibilityFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
+// Filters that apply to assessments performed against the AMI Security framework.
+type AMISecurityFilters struct {
+
+	// The unique ID of the delivery option whose AMI Security assessments you want to
+	// list.
+	DeliveryOptionId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AMISecurityFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AMISecurityFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AMISecurityFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeliveryOptionId != nil {
+		s.WriteString(schemas.AMISecurityFilters_DeliveryOptionId, *v.DeliveryOptionId)
+	}
+}
+func (v *AMISecurityFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AMISecurityFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AMISecurityFilters_DeliveryOptionId:
+			v.DeliveryOptionId = new(string)
+			return d.ReadString(schemas.AMISecurityFilters_DeliveryOptionId, v.DeliveryOptionId)
+		}
+		return nil
+	})
+}
+
+// The details of the resource assessed under the AMI Security framework.
+type AMISecuritySummary struct {
+
+	// The unique ID of the delivery option that was evaluated.
+	DeliveryOptionId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AMISecuritySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AMISecuritySummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AMISecuritySummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeliveryOptionId != nil {
+		s.WriteString(schemas.AMISecuritySummary_DeliveryOptionId, *v.DeliveryOptionId)
+	}
+}
+func (v *AMISecuritySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AMISecuritySummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AMISecuritySummary_DeliveryOptionId:
+			v.DeliveryOptionId = new(string)
+			return d.ReadString(schemas.AMISecuritySummary_DeliveryOptionId, v.DeliveryOptionId)
+		}
+		return nil
+	})
+}
+
+// Summarized information about an assessment.
+type AssessmentSummary struct {
+
+	// The ARN associated with the assessment.
+	AssessmentArn *string
+
+	// The unique ID of the assessment.
+	AssessmentId *string
+
+	// The overall result of the assessment.
+	AssessmentResult AssessmentResult
+
+	// Identifies the entity or change set that was assessed.
+	AssessmentTargetSummary *AssessmentTargetSummary
+
+	// The date and time the assessment was created, in ISO 8601 format (
+	// 2018-02-27T13:45:22Z ).
+	CreatedAt *string
+
+	// The date and time the assessment expires, in ISO 8601 format (
+	// 2018-02-27T13:45:22Z ).
+	ExpiresAt *string
+
+	// The identifier of the framework that was evaluated by this assessment, in the
+	// format frameworkId@version (for example, AMISecurity@1.0 ).
+	FrameworkId *string
+
+	// The framework-specific details of the assessed resource. The set member
+	// corresponds to the framework identified by FrameworkId .
+	FrameworkSummary FrameworkSummary
+
+	noSmithyDocumentSerde
+}
+
+func (v *AssessmentSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssessmentSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssessmentSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssessmentArn != nil {
+		s.WriteString(schemas.AssessmentSummary_AssessmentArn, *v.AssessmentArn)
+	}
+	if v.AssessmentId != nil {
+		s.WriteString(schemas.AssessmentSummary_AssessmentId, *v.AssessmentId)
+	}
+	if v.AssessmentResult != "" {
+		s.WriteString(schemas.AssessmentSummary_AssessmentResult, string(v.AssessmentResult))
+	}
+	if v.AssessmentTargetSummary != nil {
+		s.WriteStruct(schemas.AssessmentSummary_AssessmentTargetSummary)
+		v.AssessmentTargetSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CreatedAt != nil {
+		s.WriteString(schemas.AssessmentSummary_CreatedAt, *v.CreatedAt)
+	}
+	if v.ExpiresAt != nil {
+		s.WriteString(schemas.AssessmentSummary_ExpiresAt, *v.ExpiresAt)
+	}
+	if v.FrameworkId != nil {
+		s.WriteString(schemas.AssessmentSummary_FrameworkId, *v.FrameworkId)
+	}
+	if v.FrameworkSummary != nil {
+		serializeFrameworkSummary(s, schemas.AssessmentSummary_FrameworkSummary, v.FrameworkSummary)
+	}
+}
+func (v *AssessmentSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AssessmentSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AssessmentSummary_AssessmentArn:
+			v.AssessmentArn = new(string)
+			return d.ReadString(schemas.AssessmentSummary_AssessmentArn, v.AssessmentArn)
+		case schemas.AssessmentSummary_AssessmentId:
+			v.AssessmentId = new(string)
+			return d.ReadString(schemas.AssessmentSummary_AssessmentId, v.AssessmentId)
+		case schemas.AssessmentSummary_AssessmentResult:
+			var ev string
+			if err := d.ReadString(schemas.AssessmentSummary_AssessmentResult, &ev); err != nil {
+				return err
+			}
+			v.AssessmentResult = AssessmentResult(ev)
+			return nil
+		case schemas.AssessmentSummary_AssessmentTargetSummary:
+			v.AssessmentTargetSummary = &AssessmentTargetSummary{}
+			return v.AssessmentTargetSummary.Deserialize(d)
+		case schemas.AssessmentSummary_CreatedAt:
+			v.CreatedAt = new(string)
+			return d.ReadString(schemas.AssessmentSummary_CreatedAt, v.CreatedAt)
+		case schemas.AssessmentSummary_ExpiresAt:
+			v.ExpiresAt = new(string)
+			return d.ReadString(schemas.AssessmentSummary_ExpiresAt, v.ExpiresAt)
+		case schemas.AssessmentSummary_FrameworkId:
+			v.FrameworkId = new(string)
+			return d.ReadString(schemas.AssessmentSummary_FrameworkId, v.FrameworkId)
+		case schemas.AssessmentSummary_FrameworkSummary:
+			return deserializeFrameworkSummary(d, schemas.AssessmentSummary_FrameworkSummary, &v.FrameworkSummary)
+		}
+		return nil
+	})
+}
+
+// Filters assessment list results by the resource that was assessed. Provide an
+// entity identifier, a change set identifier, or both.
+type AssessmentTargetFilter struct {
+
+	// The unique ID of the change set that triggered the assessments you want to list.
+	ChangeSetId *string
+
+	// The unique ID of the entity whose assessments you want to list.
+	EntityId *string
+
+	// A list of up to 50 entity IDs whose assessments you want to list. The response
+	// includes only the latest published assessment of each entity. You must also
+	// specify FrameworkId in the request, and you can't combine EntityIds with
+	// EntityId or ChangeSetId .
+	EntityIds []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AssessmentTargetFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssessmentTargetFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssessmentTargetFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeSetId != nil {
+		s.WriteString(schemas.AssessmentTargetFilter_ChangeSetId, *v.ChangeSetId)
+	}
+	if v.EntityId != nil {
+		s.WriteString(schemas.AssessmentTargetFilter_EntityId, *v.EntityId)
+	}
+	if v.EntityIds != nil {
+		serializeEntityIdList(s, schemas.AssessmentTargetFilter_EntityIds, v.EntityIds)
+	}
+}
+func (v *AssessmentTargetFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AssessmentTargetFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AssessmentTargetFilter_ChangeSetId:
+			v.ChangeSetId = new(string)
+			return d.ReadString(schemas.AssessmentTargetFilter_ChangeSetId, v.ChangeSetId)
+		case schemas.AssessmentTargetFilter_EntityId:
+			v.EntityId = new(string)
+			return d.ReadString(schemas.AssessmentTargetFilter_EntityId, v.EntityId)
+		case schemas.AssessmentTargetFilter_EntityIds:
+			return deserializeEntityIdList(d, schemas.AssessmentTargetFilter_EntityIds, &v.EntityIds)
+		}
+		return nil
+	})
+}
+
+// Identifies the entity or change set that was assessed.
+type AssessmentTargetSummary struct {
+
+	// The unique ID of the change set that was assessed.
+	ChangeSetId *string
+
+	// The unique ID of the entity that was assessed.
+	EntityId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AssessmentTargetSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssessmentTargetSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssessmentTargetSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeSetId != nil {
+		s.WriteString(schemas.AssessmentTargetSummary_ChangeSetId, *v.ChangeSetId)
+	}
+	if v.EntityId != nil {
+		s.WriteString(schemas.AssessmentTargetSummary_EntityId, *v.EntityId)
+	}
+}
+func (v *AssessmentTargetSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AssessmentTargetSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AssessmentTargetSummary_ChangeSetId:
+			v.ChangeSetId = new(string)
+			return d.ReadString(schemas.AssessmentTargetSummary_ChangeSetId, v.ChangeSetId)
+		case schemas.AssessmentTargetSummary_EntityId:
+			v.EntityId = new(string)
+			return d.ReadString(schemas.AssessmentTargetSummary_EntityId, v.EntityId)
+		}
+		return nil
+	})
 }
 
 // An object that contains an error code and error message.
@@ -116,6 +713,77 @@ type BatchDescribeErrorDetail struct {
 	ErrorMessage *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *BatchDescribeErrorDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchDescribeErrorDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchDescribeErrorDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != nil {
+		s.WriteString(schemas.BatchDescribeErrorDetail_ErrorCode, *v.ErrorCode)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.BatchDescribeErrorDetail_ErrorMessage, *v.ErrorMessage)
+	}
+}
+func (v *BatchDescribeErrorDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchDescribeErrorDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchDescribeErrorDetail_ErrorCode:
+			v.ErrorCode = new(string)
+			return d.ReadString(schemas.BatchDescribeErrorDetail_ErrorCode, v.ErrorCode)
+		case schemas.BatchDescribeErrorDetail_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.BatchDescribeErrorDetail_ErrorMessage, v.ErrorMessage)
+		}
+		return nil
+	})
+}
+
+// A proposed set of case studies for a solution.
+type CaseStudiesAlternative struct {
+
+	// Why this set of case studies fits the solution.
+	//
+	// This member is required.
+	Rationale *string
+
+	// The proposed case studies.
+	//
+	// This member is required.
+	Value []ListingCaseStudy
+
+	noSmithyDocumentSerde
+}
+
+func (v *CaseStudiesAlternative) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CaseStudiesAlternative)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CaseStudiesAlternative) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Rationale != nil {
+		s.WriteString(schemas.CaseStudiesAlternative_Rationale, *v.Rationale)
+	}
+	if v.Value != nil {
+		serializeCaseStudyList(s, schemas.CaseStudiesAlternative_Value, v.Value)
+	}
+}
+func (v *CaseStudiesAlternative) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CaseStudiesAlternative, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CaseStudiesAlternative_Rationale:
+			v.Rationale = new(string)
+			return d.ReadString(schemas.CaseStudiesAlternative_Rationale, v.Rationale)
+		case schemas.CaseStudiesAlternative_Value:
+			return deserializeCaseStudyList(d, schemas.CaseStudiesAlternative_Value, &v.Value)
+		}
+		return nil
+	})
 }
 
 // An object that contains the ChangeType , Details , and Entity .
@@ -165,6 +833,65 @@ type Change struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Change) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Change)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Change) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeName != nil {
+		s.WriteString(schemas.Change_ChangeName, *v.ChangeName)
+	}
+	if v.ChangeType != nil {
+		s.WriteString(schemas.Change_ChangeType, *v.ChangeType)
+	}
+	if v.Details != nil {
+		s.WriteString(schemas.Change_Details, *v.Details)
+	}
+	if v.DetailsDocument != nil {
+		s.WriteDocument(schemas.Change_DetailsDocument, &smithydocument.Opaque{Value: v.DetailsDocument})
+	}
+	if v.Entity != nil {
+		s.WriteStruct(schemas.Change_Entity)
+		v.Entity.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EntityTags != nil {
+		serializeTagList(s, schemas.Change_EntityTags, v.EntityTags)
+	}
+}
+func (v *Change) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Change, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Change_ChangeName:
+			v.ChangeName = new(string)
+			return d.ReadString(schemas.Change_ChangeName, v.ChangeName)
+		case schemas.Change_ChangeType:
+			v.ChangeType = new(string)
+			return d.ReadString(schemas.Change_ChangeType, v.ChangeType)
+		case schemas.Change_Details:
+			v.Details = new(string)
+			return d.ReadString(schemas.Change_Details, v.Details)
+		case schemas.Change_DetailsDocument:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.Change_DetailsDocument, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.DetailsDocument = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		case schemas.Change_Entity:
+			v.Entity = &Entity{}
+			return v.Entity.Deserialize(d)
+		case schemas.Change_EntityTags:
+			return deserializeTagList(d, schemas.Change_EntityTags, &v.EntityTags)
+		}
+		return nil
+	})
+}
+
 // A summary of a change set returned in a list of change sets when the
 // ListChangeSets action is called.
 type ChangeSetSummaryListItem struct {
@@ -204,6 +931,77 @@ type ChangeSetSummaryListItem struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ChangeSetSummaryListItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChangeSetSummaryListItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChangeSetSummaryListItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeSetArn != nil {
+		s.WriteString(schemas.ChangeSetSummaryListItem_ChangeSetArn, *v.ChangeSetArn)
+	}
+	if v.ChangeSetId != nil {
+		s.WriteString(schemas.ChangeSetSummaryListItem_ChangeSetId, *v.ChangeSetId)
+	}
+	if v.ChangeSetName != nil {
+		s.WriteString(schemas.ChangeSetSummaryListItem_ChangeSetName, *v.ChangeSetName)
+	}
+	if v.EndTime != nil {
+		s.WriteString(schemas.ChangeSetSummaryListItem_EndTime, *v.EndTime)
+	}
+	if v.EntityIdList != nil {
+		serializeResourceIdList(s, schemas.ChangeSetSummaryListItem_EntityIdList, v.EntityIdList)
+	}
+	if v.FailureCode != "" {
+		s.WriteString(schemas.ChangeSetSummaryListItem_FailureCode, string(v.FailureCode))
+	}
+	if v.StartTime != nil {
+		s.WriteString(schemas.ChangeSetSummaryListItem_StartTime, *v.StartTime)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ChangeSetSummaryListItem_Status, string(v.Status))
+	}
+}
+func (v *ChangeSetSummaryListItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChangeSetSummaryListItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChangeSetSummaryListItem_ChangeSetArn:
+			v.ChangeSetArn = new(string)
+			return d.ReadString(schemas.ChangeSetSummaryListItem_ChangeSetArn, v.ChangeSetArn)
+		case schemas.ChangeSetSummaryListItem_ChangeSetId:
+			v.ChangeSetId = new(string)
+			return d.ReadString(schemas.ChangeSetSummaryListItem_ChangeSetId, v.ChangeSetId)
+		case schemas.ChangeSetSummaryListItem_ChangeSetName:
+			v.ChangeSetName = new(string)
+			return d.ReadString(schemas.ChangeSetSummaryListItem_ChangeSetName, v.ChangeSetName)
+		case schemas.ChangeSetSummaryListItem_EndTime:
+			v.EndTime = new(string)
+			return d.ReadString(schemas.ChangeSetSummaryListItem_EndTime, v.EndTime)
+		case schemas.ChangeSetSummaryListItem_EntityIdList:
+			return deserializeResourceIdList(d, schemas.ChangeSetSummaryListItem_EntityIdList, &v.EntityIdList)
+		case schemas.ChangeSetSummaryListItem_FailureCode:
+			var ev string
+			if err := d.ReadString(schemas.ChangeSetSummaryListItem_FailureCode, &ev); err != nil {
+				return err
+			}
+			v.FailureCode = FailureCode(ev)
+			return nil
+		case schemas.ChangeSetSummaryListItem_StartTime:
+			v.StartTime = new(string)
+			return d.ReadString(schemas.ChangeSetSummaryListItem_StartTime, v.StartTime)
+		case schemas.ChangeSetSummaryListItem_Status:
+			var ev string
+			if err := d.ReadString(schemas.ChangeSetSummaryListItem_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ChangeStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // This object is a container for common summary information about the change. The
 // summary doesn't contain the whole change structure.
 type ChangeSummary struct {
@@ -236,6 +1034,65 @@ type ChangeSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ChangeSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChangeSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChangeSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeName != nil {
+		s.WriteString(schemas.ChangeSummary_ChangeName, *v.ChangeName)
+	}
+	if v.ChangeType != nil {
+		s.WriteString(schemas.ChangeSummary_ChangeType, *v.ChangeType)
+	}
+	if v.Details != nil {
+		s.WriteString(schemas.ChangeSummary_Details, *v.Details)
+	}
+	if v.DetailsDocument != nil {
+		s.WriteDocument(schemas.ChangeSummary_DetailsDocument, &smithydocument.Opaque{Value: v.DetailsDocument})
+	}
+	if v.Entity != nil {
+		s.WriteStruct(schemas.ChangeSummary_Entity)
+		v.Entity.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ErrorDetailList != nil {
+		serializeErrorDetailList(s, schemas.ChangeSummary_ErrorDetailList, v.ErrorDetailList)
+	}
+}
+func (v *ChangeSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChangeSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChangeSummary_ChangeName:
+			v.ChangeName = new(string)
+			return d.ReadString(schemas.ChangeSummary_ChangeName, v.ChangeName)
+		case schemas.ChangeSummary_ChangeType:
+			v.ChangeType = new(string)
+			return d.ReadString(schemas.ChangeSummary_ChangeType, v.ChangeType)
+		case schemas.ChangeSummary_Details:
+			v.Details = new(string)
+			return d.ReadString(schemas.ChangeSummary_Details, v.Details)
+		case schemas.ChangeSummary_DetailsDocument:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.ChangeSummary_DetailsDocument, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.DetailsDocument = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		case schemas.ChangeSummary_Entity:
+			v.Entity = &Entity{}
+			return v.Entity.Deserialize(d)
+		case schemas.ChangeSummary_ErrorDetailList:
+			return deserializeErrorDetailList(d, schemas.ChangeSummary_ErrorDetailList, &v.ErrorDetailList)
+		}
+		return nil
+	})
+}
+
 // Object that allows filtering on entity id of a container product.
 type ContainerProductEntityIdFilter struct {
 
@@ -243,6 +1100,27 @@ type ContainerProductEntityIdFilter struct {
 	ValueList []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ContainerProductEntityIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContainerProductEntityIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContainerProductEntityIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeContainerProductEntityIdFilterValueList(s, schemas.ContainerProductEntityIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *ContainerProductEntityIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContainerProductEntityIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContainerProductEntityIdFilter_ValueList:
+			return deserializeContainerProductEntityIdFilterValueList(d, schemas.ContainerProductEntityIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
 }
 
 // Object containing all the filter fields for container products. Client can add
@@ -265,6 +1143,54 @@ type ContainerProductFilters struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ContainerProductFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContainerProductFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContainerProductFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EntityId != nil {
+		s.WriteStruct(schemas.ContainerProductFilters_EntityId)
+		v.EntityId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastModifiedDate != nil {
+		s.WriteStruct(schemas.ContainerProductFilters_LastModifiedDate)
+		v.LastModifiedDate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProductTitle != nil {
+		s.WriteStruct(schemas.ContainerProductFilters_ProductTitle)
+		v.ProductTitle.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Visibility != nil {
+		s.WriteStruct(schemas.ContainerProductFilters_Visibility)
+		v.Visibility.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ContainerProductFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContainerProductFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContainerProductFilters_EntityId:
+			v.EntityId = &ContainerProductEntityIdFilter{}
+			return v.EntityId.Deserialize(d)
+		case schemas.ContainerProductFilters_LastModifiedDate:
+			v.LastModifiedDate = &ContainerProductLastModifiedDateFilter{}
+			return v.LastModifiedDate.Deserialize(d)
+		case schemas.ContainerProductFilters_ProductTitle:
+			v.ProductTitle = &ContainerProductTitleFilter{}
+			return v.ProductTitle.Deserialize(d)
+		case schemas.ContainerProductFilters_Visibility:
+			v.Visibility = &ContainerProductVisibilityFilter{}
+			return v.Visibility.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Object that allows filtering based on the last modified date of container
 // products.
 type ContainerProductLastModifiedDateFilter struct {
@@ -273,6 +1199,30 @@ type ContainerProductLastModifiedDateFilter struct {
 	DateRange *ContainerProductLastModifiedDateFilterDateRange
 
 	noSmithyDocumentSerde
+}
+
+func (v *ContainerProductLastModifiedDateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContainerProductLastModifiedDateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContainerProductLastModifiedDateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DateRange != nil {
+		s.WriteStruct(schemas.ContainerProductLastModifiedDateFilter_DateRange)
+		v.DateRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ContainerProductLastModifiedDateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContainerProductLastModifiedDateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContainerProductLastModifiedDateFilter_DateRange:
+			v.DateRange = &ContainerProductLastModifiedDateFilterDateRange{}
+			return v.DateRange.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Object that contains date range of the last modified date to be filtered on.
@@ -286,6 +1236,34 @@ type ContainerProductLastModifiedDateFilterDateRange struct {
 	BeforeValue *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ContainerProductLastModifiedDateFilterDateRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContainerProductLastModifiedDateFilterDateRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContainerProductLastModifiedDateFilterDateRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AfterValue != nil {
+		s.WriteString(schemas.ContainerProductLastModifiedDateFilterDateRange_AfterValue, *v.AfterValue)
+	}
+	if v.BeforeValue != nil {
+		s.WriteString(schemas.ContainerProductLastModifiedDateFilterDateRange_BeforeValue, *v.BeforeValue)
+	}
+}
+func (v *ContainerProductLastModifiedDateFilterDateRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContainerProductLastModifiedDateFilterDateRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContainerProductLastModifiedDateFilterDateRange_AfterValue:
+			v.AfterValue = new(string)
+			return d.ReadString(schemas.ContainerProductLastModifiedDateFilterDateRange_AfterValue, v.AfterValue)
+		case schemas.ContainerProductLastModifiedDateFilterDateRange_BeforeValue:
+			v.BeforeValue = new(string)
+			return d.ReadString(schemas.ContainerProductLastModifiedDateFilterDateRange_BeforeValue, v.BeforeValue)
+		}
+		return nil
+	})
 }
 
 // Objects that allows sorting on container products based on certain fields and
@@ -302,6 +1280,42 @@ type ContainerProductSort struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ContainerProductSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContainerProductSort)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContainerProductSort) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SortBy != "" {
+		s.WriteString(schemas.ContainerProductSort_SortBy, string(v.SortBy))
+	}
+	if v.SortOrder != "" {
+		s.WriteString(schemas.ContainerProductSort_SortOrder, string(v.SortOrder))
+	}
+}
+func (v *ContainerProductSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContainerProductSort, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContainerProductSort_SortBy:
+			var ev string
+			if err := d.ReadString(schemas.ContainerProductSort_SortBy, &ev); err != nil {
+				return err
+			}
+			v.SortBy = ContainerProductSortBy(ev)
+			return nil
+		case schemas.ContainerProductSort_SortOrder:
+			var ev string
+			if err := d.ReadString(schemas.ContainerProductSort_SortOrder, &ev); err != nil {
+				return err
+			}
+			v.SortOrder = SortOrder(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Object that contains summarized information about a container product.
 type ContainerProductSummary struct {
 
@@ -312,6 +1326,38 @@ type ContainerProductSummary struct {
 	Visibility ContainerProductVisibilityString
 
 	noSmithyDocumentSerde
+}
+
+func (v *ContainerProductSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContainerProductSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContainerProductSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ProductTitle != nil {
+		s.WriteString(schemas.ContainerProductSummary_ProductTitle, *v.ProductTitle)
+	}
+	if v.Visibility != "" {
+		s.WriteString(schemas.ContainerProductSummary_Visibility, string(v.Visibility))
+	}
+}
+func (v *ContainerProductSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContainerProductSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContainerProductSummary_ProductTitle:
+			v.ProductTitle = new(string)
+			return d.ReadString(schemas.ContainerProductSummary_ProductTitle, v.ProductTitle)
+		case schemas.ContainerProductSummary_Visibility:
+			var ev string
+			if err := d.ReadString(schemas.ContainerProductSummary_Visibility, &ev); err != nil {
+				return err
+			}
+			v.Visibility = ContainerProductVisibilityString(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Object that allows filtering on product title.
@@ -327,6 +1373,33 @@ type ContainerProductTitleFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ContainerProductTitleFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContainerProductTitleFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContainerProductTitleFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeContainerProductTitleFilterValueList(s, schemas.ContainerProductTitleFilter_ValueList, v.ValueList)
+	}
+	if v.WildCardValue != nil {
+		s.WriteString(schemas.ContainerProductTitleFilter_WildCardValue, *v.WildCardValue)
+	}
+}
+func (v *ContainerProductTitleFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContainerProductTitleFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContainerProductTitleFilter_ValueList:
+			return deserializeContainerProductTitleFilterValueList(d, schemas.ContainerProductTitleFilter_ValueList, &v.ValueList)
+		case schemas.ContainerProductTitleFilter_WildCardValue:
+			v.WildCardValue = new(string)
+			return d.ReadString(schemas.ContainerProductTitleFilter_WildCardValue, v.WildCardValue)
+		}
+		return nil
+	})
+}
+
 // Object that allows filtering on the visibility of the product in the AWS
 // Marketplace.
 type ContainerProductVisibilityFilter struct {
@@ -337,6 +1410,461 @@ type ContainerProductVisibilityFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ContainerProductVisibilityFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContainerProductVisibilityFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContainerProductVisibilityFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeContainerProductVisibilityFilterValueList(s, schemas.ContainerProductVisibilityFilter_ValueList, v.ValueList)
+	}
+}
+func (v *ContainerProductVisibilityFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContainerProductVisibilityFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContainerProductVisibilityFilter_ValueList:
+			return deserializeContainerProductVisibilityFilterValueList(d, schemas.ContainerProductVisibilityFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
+// Filters that apply to assessments performed against the Container Security
+// framework.
+type ContainerSecurityFilters struct {
+
+	// The unique ID of the delivery option whose Container Security assessments you
+	// want to list.
+	DeliveryOptionId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContainerSecurityFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContainerSecurityFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContainerSecurityFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeliveryOptionId != nil {
+		s.WriteString(schemas.ContainerSecurityFilters_DeliveryOptionId, *v.DeliveryOptionId)
+	}
+}
+func (v *ContainerSecurityFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContainerSecurityFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContainerSecurityFilters_DeliveryOptionId:
+			v.DeliveryOptionId = new(string)
+			return d.ReadString(schemas.ContainerSecurityFilters_DeliveryOptionId, v.DeliveryOptionId)
+		}
+		return nil
+	})
+}
+
+// The details of the resource assessed under the Container Security framework.
+type ContainerSecuritySummary struct {
+
+	// The unique ID of the delivery option that was evaluated.
+	DeliveryOptionId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContainerSecuritySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContainerSecuritySummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContainerSecuritySummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeliveryOptionId != nil {
+		s.WriteString(schemas.ContainerSecuritySummary_DeliveryOptionId, *v.DeliveryOptionId)
+	}
+}
+func (v *ContainerSecuritySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContainerSecuritySummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContainerSecuritySummary_DeliveryOptionId:
+			v.DeliveryOptionId = new(string)
+			return d.ReadString(schemas.ContainerSecuritySummary_DeliveryOptionId, v.DeliveryOptionId)
+		}
+		return nil
+	})
+}
+
+// The proposed values for a listing field. Exactly one member is set, depending
+// on the field. The list in that member is empty if the status of the
+// recommendation is INSUFFICIENT_CONTEXT .
+//
+// The following types satisfy this interface:
+//
+//	ContentAlternativesMemberAdditionalResources
+//	ContentAlternativesMemberCaseStudies
+//	ContentAlternativesMemberText
+//	ContentAlternativesMemberTextList
+//	ContentAlternativesMemberUseCases
+type ContentAlternatives interface {
+	isContentAlternatives()
+}
+
+// The proposed values for AdditionalResources . You can have up to 3 alternatives.
+type ContentAlternativesMemberAdditionalResources struct {
+	Value []AdditionalResourcesAlternative
+
+	noSmithyDocumentSerde
+}
+
+func (*ContentAlternativesMemberAdditionalResources) isContentAlternatives() {}
+func (v *ContentAlternativesMemberAdditionalResources) Serialize(s smithy.ShapeSerializer) {
+	serializeAdditionalResourcesAlternativeList(s, schemas.ContentAlternatives_AdditionalResources, v.Value)
+}
+func (v *ContentAlternativesMemberAdditionalResources) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeAdditionalResourcesAlternativeList(d, schemas.ContentAlternatives_AdditionalResources, &v.Value)
+}
+
+// The proposed values for CaseStudies . You can have up to 3 alternatives.
+type ContentAlternativesMemberCaseStudies struct {
+	Value []CaseStudiesAlternative
+
+	noSmithyDocumentSerde
+}
+
+func (*ContentAlternativesMemberCaseStudies) isContentAlternatives() {}
+func (v *ContentAlternativesMemberCaseStudies) Serialize(s smithy.ShapeSerializer) {
+	serializeCaseStudiesAlternativeList(s, schemas.ContentAlternatives_CaseStudies, v.Value)
+}
+func (v *ContentAlternativesMemberCaseStudies) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeCaseStudiesAlternativeList(d, schemas.ContentAlternatives_CaseStudies, &v.Value)
+}
+
+// The proposed values for a text field, such as ProductTitle or LongDescription .
+// You can have up to 3 alternatives.
+type ContentAlternativesMemberText struct {
+	Value []TextAlternative
+
+	noSmithyDocumentSerde
+}
+
+func (*ContentAlternativesMemberText) isContentAlternatives() {}
+func (v *ContentAlternativesMemberText) Serialize(s smithy.ShapeSerializer) {
+	serializeTextAlternativeList(s, schemas.ContentAlternatives_Text, v.Value)
+}
+func (v *ContentAlternativesMemberText) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeTextAlternativeList(d, schemas.ContentAlternatives_Text, &v.Value)
+}
+
+// The proposed values for Highlights , SearchKeywords , or Categories . You can
+// have up to 3 alternatives.
+type ContentAlternativesMemberTextList struct {
+	Value []TextListAlternative
+
+	noSmithyDocumentSerde
+}
+
+func (*ContentAlternativesMemberTextList) isContentAlternatives() {}
+func (v *ContentAlternativesMemberTextList) Serialize(s smithy.ShapeSerializer) {
+	serializeTextListAlternativeList(s, schemas.ContentAlternatives_TextList, v.Value)
+}
+func (v *ContentAlternativesMemberTextList) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeTextListAlternativeList(d, schemas.ContentAlternatives_TextList, &v.Value)
+}
+
+// The proposed values for UseCases . You can have up to 3 alternatives.
+type ContentAlternativesMemberUseCases struct {
+	Value []UseCasesAlternative
+
+	noSmithyDocumentSerde
+}
+
+func (*ContentAlternativesMemberUseCases) isContentAlternatives() {}
+func (v *ContentAlternativesMemberUseCases) Serialize(s smithy.ShapeSerializer) {
+	serializeUseCasesAlternativeList(s, schemas.ContentAlternatives_UseCases, v.Value)
+}
+func (v *ContentAlternativesMemberUseCases) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeUseCasesAlternativeList(d, schemas.ContentAlternatives_UseCases, &v.Value)
+}
+
+// A recommendation for a listing field.
+type ContentRecommendation struct {
+
+	// The proposed values for the field, in ranked order.
+	//
+	// This member is required.
+	Alternatives ContentAlternatives
+
+	// The checklist of criteria for the field, in ranked order. It includes the
+	// criteria that the field passes and the criteria that it fails. The list is empty
+	// if there are none.
+	//
+	// This member is required.
+	Findings []ListingFinding
+
+	// Questions that you can answer to get a better recommendation. The list is empty
+	// if there are none.
+	//
+	// This member is required.
+	FollowUpQuestions []FollowUpQuestion
+
+	// The status of the recommendation. Valid values are:
+	//
+	//   - GENERATED - The service proposed values for the field.
+	//
+	//   - INSUFFICIENT_CONTEXT - The service couldn't propose a value. The follow-up
+	//   questions say what is missing.
+	//
+	// This member is required.
+	Status ContentRecommendationStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContentRecommendation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContentRecommendation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContentRecommendation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Alternatives != nil {
+		serializeContentAlternatives(s, schemas.ContentRecommendation_Alternatives, v.Alternatives)
+	}
+	if v.Findings != nil {
+		serializeFindingList(s, schemas.ContentRecommendation_Findings, v.Findings)
+	}
+	if v.FollowUpQuestions != nil {
+		serializeFollowUpQuestionList(s, schemas.ContentRecommendation_FollowUpQuestions, v.FollowUpQuestions)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ContentRecommendation_Status, string(v.Status))
+	}
+}
+func (v *ContentRecommendation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContentRecommendation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContentRecommendation_Alternatives:
+			return deserializeContentAlternatives(d, schemas.ContentRecommendation_Alternatives, &v.Alternatives)
+		case schemas.ContentRecommendation_Findings:
+			return deserializeFindingList(d, schemas.ContentRecommendation_Findings, &v.Findings)
+		case schemas.ContentRecommendation_FollowUpQuestions:
+			return deserializeFollowUpQuestionList(d, schemas.ContentRecommendation_FollowUpQuestions, &v.FollowUpQuestions)
+		case schemas.ContentRecommendation_Status:
+			var ev string
+			if err := d.ReadString(schemas.ContentRecommendation_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ContentRecommendationStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The result of evaluating a single control as part of an assessment.
+type ControlAssessment struct {
+
+	// The result of the control evaluation.
+	ControlAssessmentResult ControlAssessmentResult
+
+	// The unique ID of the control that was evaluated.
+	ControlId *string
+
+	// A summary of what the control produced, such as recommendations for the listing.
+	ControlSummary ControlSummary
+
+	// An array of ControlError objects associated with the control evaluation.
+	Errors []ControlError
+
+	// Where the result of the control came from. This value doesn't say whether the
+	// control passed. A control that you attested to can still have a result of PASS .
+	// Valid values are:
+	//
+	//   - AWS_VERIFIED - AWS evaluated the control.
+	//
+	//   - SELF_ATTESTED - You attested to the result of the control.
+	VerificationSource VerificationSource
+
+	noSmithyDocumentSerde
+}
+
+func (v *ControlAssessment) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ControlAssessment)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ControlAssessment) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ControlAssessmentResult != "" {
+		s.WriteString(schemas.ControlAssessment_ControlAssessmentResult, string(v.ControlAssessmentResult))
+	}
+	if v.ControlId != nil {
+		s.WriteString(schemas.ControlAssessment_ControlId, *v.ControlId)
+	}
+	if v.ControlSummary != nil {
+		serializeControlSummary(s, schemas.ControlAssessment_ControlSummary, v.ControlSummary)
+	}
+	if v.Errors != nil {
+		serializeControlErrorList(s, schemas.ControlAssessment_Errors, v.Errors)
+	}
+	if v.VerificationSource != "" {
+		s.WriteString(schemas.ControlAssessment_VerificationSource, string(v.VerificationSource))
+	}
+}
+func (v *ControlAssessment) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ControlAssessment, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ControlAssessment_ControlAssessmentResult:
+			var ev string
+			if err := d.ReadString(schemas.ControlAssessment_ControlAssessmentResult, &ev); err != nil {
+				return err
+			}
+			v.ControlAssessmentResult = ControlAssessmentResult(ev)
+			return nil
+		case schemas.ControlAssessment_ControlId:
+			v.ControlId = new(string)
+			return d.ReadString(schemas.ControlAssessment_ControlId, v.ControlId)
+		case schemas.ControlAssessment_ControlSummary:
+			return deserializeControlSummary(d, schemas.ControlAssessment_ControlSummary, &v.ControlSummary)
+		case schemas.ControlAssessment_Errors:
+			return deserializeControlErrorList(d, schemas.ControlAssessment_Errors, &v.Errors)
+		case schemas.ControlAssessment_VerificationSource:
+			var ev string
+			if err := d.ReadString(schemas.ControlAssessment_VerificationSource, &ev); err != nil {
+				return err
+			}
+			v.VerificationSource = VerificationSource(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// An error reported during the evaluation of a single control.
+type ControlError struct {
+
+	// The error code that identifies the type of error.
+	Code *string
+
+	// The message for the error.
+	Message *string
+
+	// The list of name-value pairs that identify the resource or attribute that the
+	// error applies to.
+	Scope []ErrorScope
+
+	noSmithyDocumentSerde
+}
+
+func (v *ControlError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ControlError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ControlError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != nil {
+		s.WriteString(schemas.ControlError_Code, *v.Code)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.ControlError_Message, *v.Message)
+	}
+	if v.Scope != nil {
+		serializeErrorScopeList(s, schemas.ControlError_Scope, v.Scope)
+	}
+}
+func (v *ControlError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ControlError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ControlError_Code:
+			v.Code = new(string)
+			return d.ReadString(schemas.ControlError_Code, v.Code)
+		case schemas.ControlError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ControlError_Message, v.Message)
+		case schemas.ControlError_Scope:
+			return deserializeErrorScopeList(d, schemas.ControlError_Scope, &v.Scope)
+		}
+		return nil
+	})
+}
+
+// A control to run as part of an assessment, and the input to run it with.
+type ControlInput struct {
+
+	// The unique identifier of the control to run.
+	//
+	// This member is required.
+	ControlId *string
+
+	// Optional. The input for the control, as a JSON document. The fields that a
+	// control accepts depend on the control.
+	Input document.Interface
+
+	noSmithyDocumentSerde
+}
+
+func (v *ControlInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ControlInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ControlInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ControlId != nil {
+		s.WriteString(schemas.ControlInput_ControlId, *v.ControlId)
+	}
+	if v.Input != nil {
+		s.WriteDocument(schemas.ControlInput_Input, &smithydocument.Opaque{Value: v.Input})
+	}
+}
+func (v *ControlInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ControlInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ControlInput_ControlId:
+			v.ControlId = new(string)
+			return d.ReadString(schemas.ControlInput_ControlId, v.ControlId)
+		case schemas.ControlInput_Input:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.ControlInput_Input, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.Input = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		}
+		return nil
+	})
+}
+
+// A summary of what a control produced. Exactly one member is set, corresponding
+// to the kind of control.
+//
+// The following types satisfy this interface:
+//
+//	ControlSummaryMemberListingRecommendations
+type ControlSummary interface {
+	isControlSummary()
+}
+
+// The recommendations that a listing recommendations control produced for the
+// listing.
+type ControlSummaryMemberListingRecommendations struct {
+	Value ListingRecommendations
+
+	noSmithyDocumentSerde
+}
+
+func (*ControlSummaryMemberListingRecommendations) isControlSummary() {}
+func (v *ControlSummaryMemberListingRecommendations) Serialize(s smithy.ShapeSerializer) {
+	serializeListingRecommendations(s, schemas.ControlSummary_ListingRecommendations, v.Value)
+}
+func (v *ControlSummaryMemberListingRecommendations) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeListingRecommendations(d, schemas.ControlSummary_ListingRecommendations, &v.Value)
+}
+
 // Object that allows filtering on entity id of a data product.
 type DataProductEntityIdFilter struct {
 
@@ -344,6 +1872,27 @@ type DataProductEntityIdFilter struct {
 	ValueList []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DataProductEntityIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataProductEntityIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataProductEntityIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeDataProductEntityIdFilterValueList(s, schemas.DataProductEntityIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *DataProductEntityIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataProductEntityIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataProductEntityIdFilter_ValueList:
+			return deserializeDataProductEntityIdFilterValueList(d, schemas.DataProductEntityIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
 }
 
 // Object containing all the filter fields for data products. Client can add only
@@ -365,6 +1914,54 @@ type DataProductFilters struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DataProductFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataProductFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataProductFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EntityId != nil {
+		s.WriteStruct(schemas.DataProductFilters_EntityId)
+		v.EntityId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastModifiedDate != nil {
+		s.WriteStruct(schemas.DataProductFilters_LastModifiedDate)
+		v.LastModifiedDate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProductTitle != nil {
+		s.WriteStruct(schemas.DataProductFilters_ProductTitle)
+		v.ProductTitle.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Visibility != nil {
+		s.WriteStruct(schemas.DataProductFilters_Visibility)
+		v.Visibility.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DataProductFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataProductFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataProductFilters_EntityId:
+			v.EntityId = &DataProductEntityIdFilter{}
+			return v.EntityId.Deserialize(d)
+		case schemas.DataProductFilters_LastModifiedDate:
+			v.LastModifiedDate = &DataProductLastModifiedDateFilter{}
+			return v.LastModifiedDate.Deserialize(d)
+		case schemas.DataProductFilters_ProductTitle:
+			v.ProductTitle = &DataProductTitleFilter{}
+			return v.ProductTitle.Deserialize(d)
+		case schemas.DataProductFilters_Visibility:
+			v.Visibility = &DataProductVisibilityFilter{}
+			return v.Visibility.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Object that allows filtering based on the last modified date of data products.
 type DataProductLastModifiedDateFilter struct {
 
@@ -372,6 +1969,30 @@ type DataProductLastModifiedDateFilter struct {
 	DateRange *DataProductLastModifiedDateFilterDateRange
 
 	noSmithyDocumentSerde
+}
+
+func (v *DataProductLastModifiedDateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataProductLastModifiedDateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataProductLastModifiedDateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DateRange != nil {
+		s.WriteStruct(schemas.DataProductLastModifiedDateFilter_DateRange)
+		v.DateRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DataProductLastModifiedDateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataProductLastModifiedDateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataProductLastModifiedDateFilter_DateRange:
+			v.DateRange = &DataProductLastModifiedDateFilterDateRange{}
+			return v.DateRange.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Object that contains date range of the last modified date to be filtered on.
@@ -385,6 +2006,34 @@ type DataProductLastModifiedDateFilterDateRange struct {
 	BeforeValue *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DataProductLastModifiedDateFilterDateRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataProductLastModifiedDateFilterDateRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataProductLastModifiedDateFilterDateRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AfterValue != nil {
+		s.WriteString(schemas.DataProductLastModifiedDateFilterDateRange_AfterValue, *v.AfterValue)
+	}
+	if v.BeforeValue != nil {
+		s.WriteString(schemas.DataProductLastModifiedDateFilterDateRange_BeforeValue, *v.BeforeValue)
+	}
+}
+func (v *DataProductLastModifiedDateFilterDateRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataProductLastModifiedDateFilterDateRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataProductLastModifiedDateFilterDateRange_AfterValue:
+			v.AfterValue = new(string)
+			return d.ReadString(schemas.DataProductLastModifiedDateFilterDateRange_AfterValue, v.AfterValue)
+		case schemas.DataProductLastModifiedDateFilterDateRange_BeforeValue:
+			v.BeforeValue = new(string)
+			return d.ReadString(schemas.DataProductLastModifiedDateFilterDateRange_BeforeValue, v.BeforeValue)
+		}
+		return nil
+	})
 }
 
 // Objects that allows sorting on data products based on certain fields and
@@ -401,6 +2050,42 @@ type DataProductSort struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DataProductSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataProductSort)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataProductSort) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SortBy != "" {
+		s.WriteString(schemas.DataProductSort_SortBy, string(v.SortBy))
+	}
+	if v.SortOrder != "" {
+		s.WriteString(schemas.DataProductSort_SortOrder, string(v.SortOrder))
+	}
+}
+func (v *DataProductSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataProductSort, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataProductSort_SortBy:
+			var ev string
+			if err := d.ReadString(schemas.DataProductSort_SortBy, &ev); err != nil {
+				return err
+			}
+			v.SortBy = DataProductSortBy(ev)
+			return nil
+		case schemas.DataProductSort_SortOrder:
+			var ev string
+			if err := d.ReadString(schemas.DataProductSort_SortOrder, &ev); err != nil {
+				return err
+			}
+			v.SortOrder = SortOrder(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Object that contains summarized information about a data product.
 type DataProductSummary struct {
 
@@ -411,6 +2096,38 @@ type DataProductSummary struct {
 	Visibility DataProductVisibilityString
 
 	noSmithyDocumentSerde
+}
+
+func (v *DataProductSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataProductSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataProductSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ProductTitle != nil {
+		s.WriteString(schemas.DataProductSummary_ProductTitle, *v.ProductTitle)
+	}
+	if v.Visibility != "" {
+		s.WriteString(schemas.DataProductSummary_Visibility, string(v.Visibility))
+	}
+}
+func (v *DataProductSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataProductSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataProductSummary_ProductTitle:
+			v.ProductTitle = new(string)
+			return d.ReadString(schemas.DataProductSummary_ProductTitle, v.ProductTitle)
+		case schemas.DataProductSummary_Visibility:
+			var ev string
+			if err := d.ReadString(schemas.DataProductSummary_Visibility, &ev); err != nil {
+				return err
+			}
+			v.Visibility = DataProductVisibilityString(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Object that allows filtering on product title.
@@ -426,6 +2143,33 @@ type DataProductTitleFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DataProductTitleFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataProductTitleFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataProductTitleFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeDataProductTitleFilterValueList(s, schemas.DataProductTitleFilter_ValueList, v.ValueList)
+	}
+	if v.WildCardValue != nil {
+		s.WriteString(schemas.DataProductTitleFilter_WildCardValue, *v.WildCardValue)
+	}
+}
+func (v *DataProductTitleFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataProductTitleFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataProductTitleFilter_ValueList:
+			return deserializeDataProductTitleFilterValueList(d, schemas.DataProductTitleFilter_ValueList, &v.ValueList)
+		case schemas.DataProductTitleFilter_WildCardValue:
+			v.WildCardValue = new(string)
+			return d.ReadString(schemas.DataProductTitleFilter_WildCardValue, v.WildCardValue)
+		}
+		return nil
+	})
+}
+
 // Object that allows filtering on the visibility of the product in the AWS
 // Marketplace.
 type DataProductVisibilityFilter struct {
@@ -434,6 +2178,27 @@ type DataProductVisibilityFilter struct {
 	ValueList []DataProductVisibilityString
 
 	noSmithyDocumentSerde
+}
+
+func (v *DataProductVisibilityFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataProductVisibilityFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataProductVisibilityFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeDataProductVisibilityFilterValueList(s, schemas.DataProductVisibilityFilter_ValueList, v.ValueList)
+	}
+}
+func (v *DataProductVisibilityFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataProductVisibilityFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataProductVisibilityFilter_ValueList:
+			return deserializeDataProductVisibilityFilterValueList(d, schemas.DataProductVisibilityFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
 }
 
 // An entity contains data that describes your product, its supported features,
@@ -449,6 +2214,34 @@ type Entity struct {
 	Identifier *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Entity) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Entity)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Entity) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Identifier != nil {
+		s.WriteString(schemas.Entity_Identifier, *v.Identifier)
+	}
+	if v.Type != nil {
+		s.WriteString(schemas.Entity_Type, *v.Type)
+	}
+}
+func (v *Entity) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Entity, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Entity_Identifier:
+			v.Identifier = new(string)
+			return d.ReadString(schemas.Entity_Identifier, v.Identifier)
+		case schemas.Entity_Type:
+			v.Type = new(string)
+			return d.ReadString(schemas.Entity_Type, v.Type)
+		}
+		return nil
+	})
 }
 
 // An object that contains metadata and details about the entity.
@@ -472,6 +2265,58 @@ type EntityDetail struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EntityDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EntityDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DetailsDocument != nil {
+		s.WriteDocument(schemas.EntityDetail_DetailsDocument, &smithydocument.Opaque{Value: v.DetailsDocument})
+	}
+	if v.EntityArn != nil {
+		s.WriteString(schemas.EntityDetail_EntityArn, *v.EntityArn)
+	}
+	if v.EntityIdentifier != nil {
+		s.WriteString(schemas.EntityDetail_EntityIdentifier, *v.EntityIdentifier)
+	}
+	if v.EntityType != nil {
+		s.WriteString(schemas.EntityDetail_EntityType, *v.EntityType)
+	}
+	if v.LastModifiedDate != nil {
+		s.WriteString(schemas.EntityDetail_LastModifiedDate, *v.LastModifiedDate)
+	}
+}
+func (v *EntityDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EntityDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EntityDetail_DetailsDocument:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.EntityDetail_DetailsDocument, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.DetailsDocument = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		case schemas.EntityDetail_EntityArn:
+			v.EntityArn = new(string)
+			return d.ReadString(schemas.EntityDetail_EntityArn, v.EntityArn)
+		case schemas.EntityDetail_EntityIdentifier:
+			v.EntityIdentifier = new(string)
+			return d.ReadString(schemas.EntityDetail_EntityIdentifier, v.EntityIdentifier)
+		case schemas.EntityDetail_EntityType:
+			v.EntityType = new(string)
+			return d.ReadString(schemas.EntityDetail_EntityType, v.EntityType)
+		case schemas.EntityDetail_LastModifiedDate:
+			v.LastModifiedDate = new(string)
+			return d.ReadString(schemas.EntityDetail_LastModifiedDate, v.LastModifiedDate)
+		}
+		return nil
+	})
+}
+
 // An object that contains entity ID and the catalog in which the entity is
 // present.
 type EntityRequest struct {
@@ -488,6 +2333,34 @@ type EntityRequest struct {
 	EntityId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *EntityRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EntityRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Catalog != nil {
+		s.WriteString(schemas.EntityRequest_Catalog, *v.Catalog)
+	}
+	if v.EntityId != nil {
+		s.WriteString(schemas.EntityRequest_EntityId, *v.EntityId)
+	}
+}
+func (v *EntityRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EntityRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EntityRequest_Catalog:
+			v.Catalog = new(string)
+			return d.ReadString(schemas.EntityRequest_Catalog, v.Catalog)
+		case schemas.EntityRequest_EntityId:
+			v.EntityId = new(string)
+			return d.ReadString(schemas.EntityRequest_EntityId, v.EntityId)
+		}
+		return nil
+	})
 }
 
 // This object is a container for common summary information about the entity. The
@@ -513,6 +2386,10 @@ type EntitySummary struct {
 	// The type of the entity.
 	EntityType *string
 
+	// An object that contains summary information about the express private offer
+	// configuration.
+	ExpressPrivateOfferConfigurationSummary *ExpressPrivateOfferConfigurationSummary
+
 	// The last time the entity was published, using ISO 8601 format
 	// (2018-02-27T13:45:22Z).
 	LastModifiedDate *string
@@ -535,6 +2412,11 @@ type EntitySummary struct {
 	// An object that contains summary information about the SaaS product.
 	SaaSProductSummary *SaaSProductSummary
 
+	// An object that contains summary information about the subsidiary authorization,
+	// such as its status and authorized resource, when the entity type is
+	// SubsidiaryAuthorization .
+	SubsidiaryAuthorizationSummary *SubsidiaryAuthorizationSummary
+
 	// The visibility status of the entity to buyers. This value can be Public
 	// (everyone can view the entity), Limited (the entity is visible to limited
 	// accounts only), or Restricted (the entity was published and then unpublished
@@ -544,6 +2426,138 @@ type EntitySummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EntitySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntitySummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EntitySummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AmiProductSummary != nil {
+		s.WriteStruct(schemas.EntitySummary_AmiProductSummary)
+		v.AmiProductSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ContainerProductSummary != nil {
+		s.WriteStruct(schemas.EntitySummary_ContainerProductSummary)
+		v.ContainerProductSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DataProductSummary != nil {
+		s.WriteStruct(schemas.EntitySummary_DataProductSummary)
+		v.DataProductSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EntityArn != nil {
+		s.WriteString(schemas.EntitySummary_EntityArn, *v.EntityArn)
+	}
+	if v.EntityId != nil {
+		s.WriteString(schemas.EntitySummary_EntityId, *v.EntityId)
+	}
+	if v.EntityType != nil {
+		s.WriteString(schemas.EntitySummary_EntityType, *v.EntityType)
+	}
+	if v.ExpressPrivateOfferConfigurationSummary != nil {
+		s.WriteStruct(schemas.EntitySummary_ExpressPrivateOfferConfigurationSummary)
+		v.ExpressPrivateOfferConfigurationSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastModifiedDate != nil {
+		s.WriteString(schemas.EntitySummary_LastModifiedDate, *v.LastModifiedDate)
+	}
+	if v.MachineLearningProductSummary != nil {
+		s.WriteStruct(schemas.EntitySummary_MachineLearningProductSummary)
+		v.MachineLearningProductSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.EntitySummary_Name, *v.Name)
+	}
+	if v.OfferSetSummary != nil {
+		s.WriteStruct(schemas.EntitySummary_OfferSetSummary)
+		v.OfferSetSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OfferSummary != nil {
+		s.WriteStruct(schemas.EntitySummary_OfferSummary)
+		v.OfferSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ResaleAuthorizationSummary != nil {
+		s.WriteStruct(schemas.EntitySummary_ResaleAuthorizationSummary)
+		v.ResaleAuthorizationSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SaaSProductSummary != nil {
+		s.WriteStruct(schemas.EntitySummary_SaaSProductSummary)
+		v.SaaSProductSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SubsidiaryAuthorizationSummary != nil {
+		s.WriteStruct(schemas.EntitySummary_SubsidiaryAuthorizationSummary)
+		v.SubsidiaryAuthorizationSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Visibility != nil {
+		s.WriteString(schemas.EntitySummary_Visibility, *v.Visibility)
+	}
+}
+func (v *EntitySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EntitySummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EntitySummary_AmiProductSummary:
+			v.AmiProductSummary = &AmiProductSummary{}
+			return v.AmiProductSummary.Deserialize(d)
+		case schemas.EntitySummary_ContainerProductSummary:
+			v.ContainerProductSummary = &ContainerProductSummary{}
+			return v.ContainerProductSummary.Deserialize(d)
+		case schemas.EntitySummary_DataProductSummary:
+			v.DataProductSummary = &DataProductSummary{}
+			return v.DataProductSummary.Deserialize(d)
+		case schemas.EntitySummary_EntityArn:
+			v.EntityArn = new(string)
+			return d.ReadString(schemas.EntitySummary_EntityArn, v.EntityArn)
+		case schemas.EntitySummary_EntityId:
+			v.EntityId = new(string)
+			return d.ReadString(schemas.EntitySummary_EntityId, v.EntityId)
+		case schemas.EntitySummary_EntityType:
+			v.EntityType = new(string)
+			return d.ReadString(schemas.EntitySummary_EntityType, v.EntityType)
+		case schemas.EntitySummary_ExpressPrivateOfferConfigurationSummary:
+			v.ExpressPrivateOfferConfigurationSummary = &ExpressPrivateOfferConfigurationSummary{}
+			return v.ExpressPrivateOfferConfigurationSummary.Deserialize(d)
+		case schemas.EntitySummary_LastModifiedDate:
+			v.LastModifiedDate = new(string)
+			return d.ReadString(schemas.EntitySummary_LastModifiedDate, v.LastModifiedDate)
+		case schemas.EntitySummary_MachineLearningProductSummary:
+			v.MachineLearningProductSummary = &MachineLearningProductSummary{}
+			return v.MachineLearningProductSummary.Deserialize(d)
+		case schemas.EntitySummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.EntitySummary_Name, v.Name)
+		case schemas.EntitySummary_OfferSetSummary:
+			v.OfferSetSummary = &OfferSetSummary{}
+			return v.OfferSetSummary.Deserialize(d)
+		case schemas.EntitySummary_OfferSummary:
+			v.OfferSummary = &OfferSummary{}
+			return v.OfferSummary.Deserialize(d)
+		case schemas.EntitySummary_ResaleAuthorizationSummary:
+			v.ResaleAuthorizationSummary = &ResaleAuthorizationSummary{}
+			return v.ResaleAuthorizationSummary.Deserialize(d)
+		case schemas.EntitySummary_SaaSProductSummary:
+			v.SaaSProductSummary = &SaaSProductSummary{}
+			return v.SaaSProductSummary.Deserialize(d)
+		case schemas.EntitySummary_SubsidiaryAuthorizationSummary:
+			v.SubsidiaryAuthorizationSummary = &SubsidiaryAuthorizationSummary{}
+			return v.SubsidiaryAuthorizationSummary.Deserialize(d)
+		case schemas.EntitySummary_Visibility:
+			v.Visibility = new(string)
+			return d.ReadString(schemas.EntitySummary_Visibility, v.Visibility)
+		}
+		return nil
+	})
+}
+
 // Object containing all the filter fields per entity type.
 //
 // The following types satisfy this interface:
@@ -551,11 +2565,13 @@ type EntitySummary struct {
 //	EntityTypeFiltersMemberAmiProductFilters
 //	EntityTypeFiltersMemberContainerProductFilters
 //	EntityTypeFiltersMemberDataProductFilters
+//	EntityTypeFiltersMemberExpressPrivateOfferConfigurationFilters
 //	EntityTypeFiltersMemberMachineLearningProductFilters
 //	EntityTypeFiltersMemberOfferFilters
 //	EntityTypeFiltersMemberOfferSetFilters
 //	EntityTypeFiltersMemberResaleAuthorizationFilters
 //	EntityTypeFiltersMemberSaaSProductFilters
+//	EntityTypeFiltersMemberSubsidiaryAuthorizationFilters
 type EntityTypeFilters interface {
 	isEntityTypeFilters()
 }
@@ -568,6 +2584,14 @@ type EntityTypeFiltersMemberAmiProductFilters struct {
 }
 
 func (*EntityTypeFiltersMemberAmiProductFilters) isEntityTypeFilters() {}
+func (v *EntityTypeFiltersMemberAmiProductFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeFilters_AmiProductFilters)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeFiltersMemberAmiProductFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A filter for container products.
 type EntityTypeFiltersMemberContainerProductFilters struct {
@@ -577,6 +2601,14 @@ type EntityTypeFiltersMemberContainerProductFilters struct {
 }
 
 func (*EntityTypeFiltersMemberContainerProductFilters) isEntityTypeFilters() {}
+func (v *EntityTypeFiltersMemberContainerProductFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeFilters_ContainerProductFilters)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeFiltersMemberContainerProductFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A filter for data products.
 type EntityTypeFiltersMemberDataProductFilters struct {
@@ -586,6 +2618,31 @@ type EntityTypeFiltersMemberDataProductFilters struct {
 }
 
 func (*EntityTypeFiltersMemberDataProductFilters) isEntityTypeFilters() {}
+func (v *EntityTypeFiltersMemberDataProductFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeFilters_DataProductFilters)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeFiltersMemberDataProductFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A filter for express private offer configurations.
+type EntityTypeFiltersMemberExpressPrivateOfferConfigurationFilters struct {
+	Value ExpressPrivateOfferConfigurationFilters
+
+	noSmithyDocumentSerde
+}
+
+func (*EntityTypeFiltersMemberExpressPrivateOfferConfigurationFilters) isEntityTypeFilters() {}
+func (v *EntityTypeFiltersMemberExpressPrivateOfferConfigurationFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeFilters_ExpressPrivateOfferConfigurationFilters)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeFiltersMemberExpressPrivateOfferConfigurationFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The filters that you can use with the ListEntities operation to filter machine
 // learning products. You can filter by EntityId , astModifiedDate , ProductTitle ,
@@ -597,6 +2654,14 @@ type EntityTypeFiltersMemberMachineLearningProductFilters struct {
 }
 
 func (*EntityTypeFiltersMemberMachineLearningProductFilters) isEntityTypeFilters() {}
+func (v *EntityTypeFiltersMemberMachineLearningProductFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeFilters_MachineLearningProductFilters)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeFiltersMemberMachineLearningProductFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A filter for offers.
 type EntityTypeFiltersMemberOfferFilters struct {
@@ -606,6 +2671,14 @@ type EntityTypeFiltersMemberOfferFilters struct {
 }
 
 func (*EntityTypeFiltersMemberOfferFilters) isEntityTypeFilters() {}
+func (v *EntityTypeFiltersMemberOfferFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeFilters_OfferFilters)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeFiltersMemberOfferFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A filter for offer sets.
 type EntityTypeFiltersMemberOfferSetFilters struct {
@@ -615,6 +2688,14 @@ type EntityTypeFiltersMemberOfferSetFilters struct {
 }
 
 func (*EntityTypeFiltersMemberOfferSetFilters) isEntityTypeFilters() {}
+func (v *EntityTypeFiltersMemberOfferSetFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeFilters_OfferSetFilters)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeFiltersMemberOfferSetFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A filter for Resale Authorizations.
 type EntityTypeFiltersMemberResaleAuthorizationFilters struct {
@@ -624,6 +2705,14 @@ type EntityTypeFiltersMemberResaleAuthorizationFilters struct {
 }
 
 func (*EntityTypeFiltersMemberResaleAuthorizationFilters) isEntityTypeFilters() {}
+func (v *EntityTypeFiltersMemberResaleAuthorizationFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeFilters_ResaleAuthorizationFilters)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeFiltersMemberResaleAuthorizationFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A filter for SaaS products.
 type EntityTypeFiltersMemberSaaSProductFilters struct {
@@ -633,6 +2722,31 @@ type EntityTypeFiltersMemberSaaSProductFilters struct {
 }
 
 func (*EntityTypeFiltersMemberSaaSProductFilters) isEntityTypeFilters() {}
+func (v *EntityTypeFiltersMemberSaaSProductFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeFilters_SaaSProductFilters)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeFiltersMemberSaaSProductFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A filter for subsidiary authorizations.
+type EntityTypeFiltersMemberSubsidiaryAuthorizationFilters struct {
+	Value SubsidiaryAuthorizationFilters
+
+	noSmithyDocumentSerde
+}
+
+func (*EntityTypeFiltersMemberSubsidiaryAuthorizationFilters) isEntityTypeFilters() {}
+func (v *EntityTypeFiltersMemberSubsidiaryAuthorizationFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeFilters_SubsidiaryAuthorizationFilters)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeFiltersMemberSubsidiaryAuthorizationFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Object containing all the sort fields per entity type.
 //
@@ -641,11 +2755,13 @@ func (*EntityTypeFiltersMemberSaaSProductFilters) isEntityTypeFilters() {}
 //	EntityTypeSortMemberAmiProductSort
 //	EntityTypeSortMemberContainerProductSort
 //	EntityTypeSortMemberDataProductSort
+//	EntityTypeSortMemberExpressPrivateOfferConfigurationSort
 //	EntityTypeSortMemberMachineLearningProductSort
 //	EntityTypeSortMemberOfferSetSort
 //	EntityTypeSortMemberOfferSort
 //	EntityTypeSortMemberResaleAuthorizationSort
 //	EntityTypeSortMemberSaaSProductSort
+//	EntityTypeSortMemberSubsidiaryAuthorizationSort
 type EntityTypeSort interface {
 	isEntityTypeSort()
 }
@@ -658,6 +2774,14 @@ type EntityTypeSortMemberAmiProductSort struct {
 }
 
 func (*EntityTypeSortMemberAmiProductSort) isEntityTypeSort() {}
+func (v *EntityTypeSortMemberAmiProductSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeSort_AmiProductSort)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeSortMemberAmiProductSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A sort for container products.
 type EntityTypeSortMemberContainerProductSort struct {
@@ -667,6 +2791,14 @@ type EntityTypeSortMemberContainerProductSort struct {
 }
 
 func (*EntityTypeSortMemberContainerProductSort) isEntityTypeSort() {}
+func (v *EntityTypeSortMemberContainerProductSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeSort_ContainerProductSort)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeSortMemberContainerProductSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A sort for data products.
 type EntityTypeSortMemberDataProductSort struct {
@@ -676,6 +2808,31 @@ type EntityTypeSortMemberDataProductSort struct {
 }
 
 func (*EntityTypeSortMemberDataProductSort) isEntityTypeSort() {}
+func (v *EntityTypeSortMemberDataProductSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeSort_DataProductSort)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeSortMemberDataProductSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A sort for express private offer configurations.
+type EntityTypeSortMemberExpressPrivateOfferConfigurationSort struct {
+	Value ExpressPrivateOfferConfigurationSort
+
+	noSmithyDocumentSerde
+}
+
+func (*EntityTypeSortMemberExpressPrivateOfferConfigurationSort) isEntityTypeSort() {}
+func (v *EntityTypeSortMemberExpressPrivateOfferConfigurationSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeSort_ExpressPrivateOfferConfigurationSort)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeSortMemberExpressPrivateOfferConfigurationSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // The sort options for machine learning products.
 type EntityTypeSortMemberMachineLearningProductSort struct {
@@ -685,6 +2842,14 @@ type EntityTypeSortMemberMachineLearningProductSort struct {
 }
 
 func (*EntityTypeSortMemberMachineLearningProductSort) isEntityTypeSort() {}
+func (v *EntityTypeSortMemberMachineLearningProductSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeSort_MachineLearningProductSort)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeSortMemberMachineLearningProductSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A sort for offer sets.
 type EntityTypeSortMemberOfferSetSort struct {
@@ -694,6 +2859,14 @@ type EntityTypeSortMemberOfferSetSort struct {
 }
 
 func (*EntityTypeSortMemberOfferSetSort) isEntityTypeSort() {}
+func (v *EntityTypeSortMemberOfferSetSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeSort_OfferSetSort)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeSortMemberOfferSetSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A sort for offers.
 type EntityTypeSortMemberOfferSort struct {
@@ -703,6 +2876,14 @@ type EntityTypeSortMemberOfferSort struct {
 }
 
 func (*EntityTypeSortMemberOfferSort) isEntityTypeSort() {}
+func (v *EntityTypeSortMemberOfferSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeSort_OfferSort)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeSortMemberOfferSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A sort for Resale Authorizations.
 type EntityTypeSortMemberResaleAuthorizationSort struct {
@@ -712,6 +2893,14 @@ type EntityTypeSortMemberResaleAuthorizationSort struct {
 }
 
 func (*EntityTypeSortMemberResaleAuthorizationSort) isEntityTypeSort() {}
+func (v *EntityTypeSortMemberResaleAuthorizationSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeSort_ResaleAuthorizationSort)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeSortMemberResaleAuthorizationSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A sort for SaaS products.
 type EntityTypeSortMemberSaaSProductSort struct {
@@ -721,6 +2910,31 @@ type EntityTypeSortMemberSaaSProductSort struct {
 }
 
 func (*EntityTypeSortMemberSaaSProductSort) isEntityTypeSort() {}
+func (v *EntityTypeSortMemberSaaSProductSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeSort_SaaSProductSort)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeSortMemberSaaSProductSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A sort for subsidiary authorizations.
+type EntityTypeSortMemberSubsidiaryAuthorizationSort struct {
+	Value SubsidiaryAuthorizationSort
+
+	noSmithyDocumentSerde
+}
+
+func (*EntityTypeSortMemberSubsidiaryAuthorizationSort) isEntityTypeSort() {}
+func (v *EntityTypeSortMemberSubsidiaryAuthorizationSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeSort_SubsidiaryAuthorizationSort)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeSortMemberSubsidiaryAuthorizationSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Details about the error.
 type ErrorDetail struct {
@@ -732,6 +2946,452 @@ type ErrorDetail struct {
 	ErrorMessage *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ErrorDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ErrorDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ErrorDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != nil {
+		s.WriteString(schemas.ErrorDetail_ErrorCode, *v.ErrorCode)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.ErrorDetail_ErrorMessage, *v.ErrorMessage)
+	}
+}
+func (v *ErrorDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ErrorDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ErrorDetail_ErrorCode:
+			v.ErrorCode = new(string)
+			return d.ReadString(schemas.ErrorDetail_ErrorCode, v.ErrorCode)
+		case schemas.ErrorDetail_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.ErrorDetail_ErrorMessage, v.ErrorMessage)
+		}
+		return nil
+	})
+}
+
+// A name-value pair that identifies the resource or attribute that a ControlError
+// applies to.
+type ErrorScope struct {
+
+	// The name of the resource field the error applies to (for example, AMI_ID ,
+	// FILE_PATH , or PACKAGE_NAME ).
+	Name *string
+
+	// The value of the resource field the error applies to.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ErrorScope) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ErrorScope)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ErrorScope) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.ErrorScope_Name, *v.Name)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.ErrorScope_Value, *v.Value)
+	}
+}
+func (v *ErrorScope) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ErrorScope, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ErrorScope_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ErrorScope_Name, v.Name)
+		case schemas.ErrorScope_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.ErrorScope_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// The filter for the EntityId of an express private offer configuration.
+type ExpressPrivateOfferConfigurationEntityIdFilter struct {
+
+	// A list of EntityId values to filter on.
+	ValueList []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExpressPrivateOfferConfigurationEntityIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExpressPrivateOfferConfigurationEntityIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExpressPrivateOfferConfigurationEntityIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeExpressPrivateOfferConfigurationEntityIdFilterValueList(s, schemas.ExpressPrivateOfferConfigurationEntityIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *ExpressPrivateOfferConfigurationEntityIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExpressPrivateOfferConfigurationEntityIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExpressPrivateOfferConfigurationEntityIdFilter_ValueList:
+			return deserializeExpressPrivateOfferConfigurationEntityIdFilterValueList(d, schemas.ExpressPrivateOfferConfigurationEntityIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
+// The filter fields for the express private offer configuration entity.
+type ExpressPrivateOfferConfigurationFilters struct {
+
+	// You can filter on the EntityId of an express private offer configuration.
+	EntityId *ExpressPrivateOfferConfigurationEntityIdFilter
+
+	// You can filter on the ProductId of an express private offer configuration.
+	ProductId *ExpressPrivateOfferConfigurationProductIdFilter
+
+	// The state of the express private offer configuration to filter on. Valid values
+	// are the following:
+	//
+	//   - ACTIVE – The configuration is active and you can use it to generate offers.
+	//
+	//   - INACTIVE – The configuration is deprecated or deleted.
+	State *ExpressPrivateOfferConfigurationStateFilter
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExpressPrivateOfferConfigurationFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExpressPrivateOfferConfigurationFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExpressPrivateOfferConfigurationFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EntityId != nil {
+		s.WriteStruct(schemas.ExpressPrivateOfferConfigurationFilters_EntityId)
+		v.EntityId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProductId != nil {
+		s.WriteStruct(schemas.ExpressPrivateOfferConfigurationFilters_ProductId)
+		v.ProductId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.State != nil {
+		s.WriteStruct(schemas.ExpressPrivateOfferConfigurationFilters_State)
+		v.State.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ExpressPrivateOfferConfigurationFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExpressPrivateOfferConfigurationFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExpressPrivateOfferConfigurationFilters_EntityId:
+			v.EntityId = &ExpressPrivateOfferConfigurationEntityIdFilter{}
+			return v.EntityId.Deserialize(d)
+		case schemas.ExpressPrivateOfferConfigurationFilters_ProductId:
+			v.ProductId = &ExpressPrivateOfferConfigurationProductIdFilter{}
+			return v.ProductId.Deserialize(d)
+		case schemas.ExpressPrivateOfferConfigurationFilters_State:
+			v.State = &ExpressPrivateOfferConfigurationStateFilter{}
+			return v.State.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The filter for the ProductId of an express private offer configuration.
+type ExpressPrivateOfferConfigurationProductIdFilter struct {
+
+	// A list of ProductId values to filter on.
+	ValueList []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExpressPrivateOfferConfigurationProductIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExpressPrivateOfferConfigurationProductIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExpressPrivateOfferConfigurationProductIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeExpressPrivateOfferConfigurationProductIdFilterValueList(s, schemas.ExpressPrivateOfferConfigurationProductIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *ExpressPrivateOfferConfigurationProductIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExpressPrivateOfferConfigurationProductIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExpressPrivateOfferConfigurationProductIdFilter_ValueList:
+			return deserializeExpressPrivateOfferConfigurationProductIdFilterValueList(d, schemas.ExpressPrivateOfferConfigurationProductIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
+// The sort fields for express private offer configurations.
+type ExpressPrivateOfferConfigurationSort struct {
+
+	// The field to sort by. Valid values are EntityId , LastModifiedDate , ProductId ,
+	// and State .
+	SortBy ExpressPrivateOfferConfigurationSortBy
+
+	// The sorting order. Valid values are ASCENDING and DESCENDING .
+	SortOrder SortOrder
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExpressPrivateOfferConfigurationSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExpressPrivateOfferConfigurationSort)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExpressPrivateOfferConfigurationSort) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SortBy != "" {
+		s.WriteString(schemas.ExpressPrivateOfferConfigurationSort_SortBy, string(v.SortBy))
+	}
+	if v.SortOrder != "" {
+		s.WriteString(schemas.ExpressPrivateOfferConfigurationSort_SortOrder, string(v.SortOrder))
+	}
+}
+func (v *ExpressPrivateOfferConfigurationSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExpressPrivateOfferConfigurationSort, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExpressPrivateOfferConfigurationSort_SortBy:
+			var ev string
+			if err := d.ReadString(schemas.ExpressPrivateOfferConfigurationSort_SortBy, &ev); err != nil {
+				return err
+			}
+			v.SortBy = ExpressPrivateOfferConfigurationSortBy(ev)
+			return nil
+		case schemas.ExpressPrivateOfferConfigurationSort_SortOrder:
+			var ev string
+			if err := d.ReadString(schemas.ExpressPrivateOfferConfigurationSort_SortOrder, &ev); err != nil {
+				return err
+			}
+			v.SortOrder = SortOrder(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The filter for the State of an express private offer configuration.
+type ExpressPrivateOfferConfigurationStateFilter struct {
+
+	// A list of State values to filter on. Valid values are ACTIVE and INACTIVE .
+	ValueList []ExpressPrivateOfferConfigurationStateString
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExpressPrivateOfferConfigurationStateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExpressPrivateOfferConfigurationStateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExpressPrivateOfferConfigurationStateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeExpressPrivateOfferConfigurationStateFilterValueList(s, schemas.ExpressPrivateOfferConfigurationStateFilter_ValueList, v.ValueList)
+	}
+}
+func (v *ExpressPrivateOfferConfigurationStateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExpressPrivateOfferConfigurationStateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExpressPrivateOfferConfigurationStateFilter_ValueList:
+			return deserializeExpressPrivateOfferConfigurationStateFilterValueList(d, schemas.ExpressPrivateOfferConfigurationStateFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
+// Summarized information about an express private offer configuration.
+type ExpressPrivateOfferConfigurationSummary struct {
+
+	// The product ID associated with the express private offer configuration.
+	ProductId *string
+
+	// The state of the express private offer configuration. Valid values are the
+	// following:
+	//
+	//   - ACTIVE – The configuration is active and you can use it to generate offers.
+	//
+	//   - INACTIVE – The configuration is deprecated or deleted.
+	State ExpressPrivateOfferConfigurationStateString
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExpressPrivateOfferConfigurationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExpressPrivateOfferConfigurationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExpressPrivateOfferConfigurationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ProductId != nil {
+		s.WriteString(schemas.ExpressPrivateOfferConfigurationSummary_ProductId, *v.ProductId)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.ExpressPrivateOfferConfigurationSummary_State, string(v.State))
+	}
+}
+func (v *ExpressPrivateOfferConfigurationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExpressPrivateOfferConfigurationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExpressPrivateOfferConfigurationSummary_ProductId:
+			v.ProductId = new(string)
+			return d.ReadString(schemas.ExpressPrivateOfferConfigurationSummary_ProductId, v.ProductId)
+		case schemas.ExpressPrivateOfferConfigurationSummary_State:
+			var ev string
+			if err := d.ReadString(schemas.ExpressPrivateOfferConfigurationSummary_State, &ev); err != nil {
+				return err
+			}
+			v.State = ExpressPrivateOfferConfigurationStateString(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A recommended AWS Marketplace feature for a listing.
+type FeatureRecommendation struct {
+
+	// What you should do. It might contain a link to the console.
+	//
+	// This member is required.
+	Action *string
+
+	// The feature that is recommended. Valid values are REQUEST_PRIVATE_OFFER ,
+	// REQUEST_A_DEMO , PROMOTIONAL_MEDIA , FREE_TRIAL , and QUICK_LAUNCH .
+	//
+	// This member is required.
+	FeatureId RecommendedFeatureId
+
+	// Why the feature is recommended.
+	//
+	// This member is required.
+	Rationale *string
+
+	// How much the recommendation blocks the listing. Valid values are BLOCKING and
+	// ADVISORY .
+	//
+	// This member is required.
+	Severity RecommendationSeverity
+
+	// Whether the listing has the feature. Valid values are:
+	//
+	//   - PASS - The listing already has the feature.
+	//
+	//   - FAIL - The feature is one to turn on.
+	//
+	// This member is required.
+	Status RecommendedFeatureStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *FeatureRecommendation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FeatureRecommendation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FeatureRecommendation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != nil {
+		s.WriteString(schemas.FeatureRecommendation_Action, *v.Action)
+	}
+	if v.FeatureId != "" {
+		s.WriteString(schemas.FeatureRecommendation_FeatureId, string(v.FeatureId))
+	}
+	if v.Rationale != nil {
+		s.WriteString(schemas.FeatureRecommendation_Rationale, *v.Rationale)
+	}
+	if v.Severity != "" {
+		s.WriteString(schemas.FeatureRecommendation_Severity, string(v.Severity))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.FeatureRecommendation_Status, string(v.Status))
+	}
+}
+func (v *FeatureRecommendation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FeatureRecommendation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FeatureRecommendation_Action:
+			v.Action = new(string)
+			return d.ReadString(schemas.FeatureRecommendation_Action, v.Action)
+		case schemas.FeatureRecommendation_FeatureId:
+			var ev string
+			if err := d.ReadString(schemas.FeatureRecommendation_FeatureId, &ev); err != nil {
+				return err
+			}
+			v.FeatureId = RecommendedFeatureId(ev)
+			return nil
+		case schemas.FeatureRecommendation_Rationale:
+			v.Rationale = new(string)
+			return d.ReadString(schemas.FeatureRecommendation_Rationale, v.Rationale)
+		case schemas.FeatureRecommendation_Severity:
+			var ev string
+			if err := d.ReadString(schemas.FeatureRecommendation_Severity, &ev); err != nil {
+				return err
+			}
+			v.Severity = RecommendationSeverity(ev)
+			return nil
+		case schemas.FeatureRecommendation_Status:
+			var ev string
+			if err := d.ReadString(schemas.FeatureRecommendation_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = RecommendedFeatureStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The feature recommendations for a listing, for a product or a solution.
+type FeatureRecommendations struct {
+
+	// The recommended features, in ranked order. The list has at most one entry for
+	// each feature and up to 5 entries.
+	//
+	// This member is required.
+	Recommendations []FeatureRecommendation
+
+	noSmithyDocumentSerde
+}
+
+func (v *FeatureRecommendations) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FeatureRecommendations)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FeatureRecommendations) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Recommendations != nil {
+		serializeFeatureRecommendationList(s, schemas.FeatureRecommendations_Recommendations, v.Recommendations)
+	}
+}
+func (v *FeatureRecommendations) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FeatureRecommendations, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FeatureRecommendations_Recommendations:
+			return deserializeFeatureRecommendationList(d, schemas.FeatureRecommendations_Recommendations, &v.Recommendations)
+		}
+		return nil
+	})
 }
 
 // A filter object, used to optionally filter results from calls to the
@@ -772,6 +3432,609 @@ type Filter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Filter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Filter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Filter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.Filter_Name, *v.Name)
+	}
+	if v.ValueList != nil {
+		serializeValueList(s, schemas.Filter_ValueList, v.ValueList)
+	}
+}
+func (v *Filter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Filter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Filter_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Filter_Name, v.Name)
+		case schemas.Filter_ValueList:
+			return deserializeValueList(d, schemas.Filter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
+// A question that you can answer to get a better recommendation, and the reason
+// that it's asked.
+type FollowUpQuestion struct {
+
+	// Why the question is asked.
+	//
+	// This member is required.
+	Justification *string
+
+	// The question to answer.
+	//
+	// This member is required.
+	Question *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *FollowUpQuestion) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FollowUpQuestion)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FollowUpQuestion) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Justification != nil {
+		s.WriteString(schemas.FollowUpQuestion_Justification, *v.Justification)
+	}
+	if v.Question != nil {
+		s.WriteString(schemas.FollowUpQuestion_Question, *v.Question)
+	}
+}
+func (v *FollowUpQuestion) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FollowUpQuestion, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FollowUpQuestion_Justification:
+			v.Justification = new(string)
+			return d.ReadString(schemas.FollowUpQuestion_Justification, v.Justification)
+		case schemas.FollowUpQuestion_Question:
+			v.Question = new(string)
+			return d.ReadString(schemas.FollowUpQuestion_Question, v.Question)
+		}
+		return nil
+	})
+}
+
+// Framework-specific filters used to scope ListAssessments results. Set exactly
+// one member, corresponding to the framework you want to filter by.
+//
+// The following types satisfy this interface:
+//
+//	FrameworkFiltersMemberAMISecurityFilters
+//	FrameworkFiltersMemberContainerSecurityFilters
+type FrameworkFilters interface {
+	isFrameworkFilters()
+}
+
+// Filters that apply to assessments performed against the AMI Security framework.
+type FrameworkFiltersMemberAMISecurityFilters struct {
+	Value AMISecurityFilters
+
+	noSmithyDocumentSerde
+}
+
+func (*FrameworkFiltersMemberAMISecurityFilters) isFrameworkFilters() {}
+func (v *FrameworkFiltersMemberAMISecurityFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FrameworkFilters_AMISecurityFilters)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FrameworkFiltersMemberAMISecurityFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Filters that apply to assessments performed against the Container Security
+// framework.
+type FrameworkFiltersMemberContainerSecurityFilters struct {
+	Value ContainerSecurityFilters
+
+	noSmithyDocumentSerde
+}
+
+func (*FrameworkFiltersMemberContainerSecurityFilters) isFrameworkFilters() {}
+func (v *FrameworkFiltersMemberContainerSecurityFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FrameworkFilters_ContainerSecurityFilters)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FrameworkFiltersMemberContainerSecurityFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The framework-specific details of the assessed resource. Exactly one member is
+// set, corresponding to the framework that was assessed.
+//
+// The following types satisfy this interface:
+//
+//	FrameworkSummaryMemberAMISecuritySummary
+//	FrameworkSummaryMemberContainerSecuritySummary
+//	FrameworkSummaryMemberListingQualitySummary
+//	FrameworkSummaryMemberListingRecommendationsSummary
+type FrameworkSummary interface {
+	isFrameworkSummary()
+}
+
+// The details of the resource assessed under the AMI Security framework.
+type FrameworkSummaryMemberAMISecuritySummary struct {
+	Value AMISecuritySummary
+
+	noSmithyDocumentSerde
+}
+
+func (*FrameworkSummaryMemberAMISecuritySummary) isFrameworkSummary() {}
+func (v *FrameworkSummaryMemberAMISecuritySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FrameworkSummary_AMISecuritySummary)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FrameworkSummaryMemberAMISecuritySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The details of the resource assessed under the Container Security framework.
+type FrameworkSummaryMemberContainerSecuritySummary struct {
+	Value ContainerSecuritySummary
+
+	noSmithyDocumentSerde
+}
+
+func (*FrameworkSummaryMemberContainerSecuritySummary) isFrameworkSummary() {}
+func (v *FrameworkSummaryMemberContainerSecuritySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FrameworkSummary_ContainerSecuritySummary)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FrameworkSummaryMemberContainerSecuritySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The details of the resource assessed under the Listing Quality framework.
+type FrameworkSummaryMemberListingQualitySummary struct {
+	Value ListingQualitySummary
+
+	noSmithyDocumentSerde
+}
+
+func (*FrameworkSummaryMemberListingQualitySummary) isFrameworkSummary() {}
+func (v *FrameworkSummaryMemberListingQualitySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FrameworkSummary_ListingQualitySummary)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FrameworkSummaryMemberListingQualitySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The details of the resource assessed under the Listing Recommendations
+// framework.
+type FrameworkSummaryMemberListingRecommendationsSummary struct {
+	Value ListingRecommendationsSummary
+
+	noSmithyDocumentSerde
+}
+
+func (*FrameworkSummaryMemberListingRecommendationsSummary) isFrameworkSummary() {}
+func (v *FrameworkSummaryMemberListingRecommendationsSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FrameworkSummary_ListingRecommendationsSummary)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FrameworkSummaryMemberListingRecommendationsSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A recommended case study.
+type ListingCaseStudy struct {
+
+	// The ID of the case study entity. Identify a case study by this ID and not by
+	// Title , which you can edit.
+	//
+	// This member is required.
+	Id *string
+
+	// Why this case study was selected.
+	//
+	// This member is required.
+	Rationale *string
+
+	// The title of the case study.
+	//
+	// This member is required.
+	Title *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ListingCaseStudy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListingCaseStudy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListingCaseStudy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.ListingCaseStudy_Id, *v.Id)
+	}
+	if v.Rationale != nil {
+		s.WriteString(schemas.ListingCaseStudy_Rationale, *v.Rationale)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.ListingCaseStudy_Title, *v.Title)
+	}
+}
+func (v *ListingCaseStudy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListingCaseStudy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListingCaseStudy_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ListingCaseStudy_Id, v.Id)
+		case schemas.ListingCaseStudy_Rationale:
+			v.Rationale = new(string)
+			return d.ReadString(schemas.ListingCaseStudy_Rationale, v.Rationale)
+		case schemas.ListingCaseStudy_Title:
+			v.Title = new(string)
+			return d.ReadString(schemas.ListingCaseStudy_Title, v.Title)
+		}
+		return nil
+	})
+}
+
+// One row of the checklist of criteria for a listing field. A row is either a
+// criterion that the field already meets or advice for a criterion that it
+// doesn't.
+type ListingFinding struct {
+
+	// What you should do to meet the criterion.
+	//
+	// This member is required.
+	Action *string
+
+	// What the criterion asks for. The text is the same for every listing. The
+	// reasoning for a specific listing is in the rationale of the alternatives.
+	//
+	// This member is required.
+	Description *string
+
+	// How much the criterion blocks the listing. It is set on every row. For a row
+	// with a status of PASS , it is the weight of a criterion that is already met.
+	// Valid values are BLOCKING and ADVISORY .
+	//
+	// This member is required.
+	Severity RecommendationSeverity
+
+	// The result for the criterion. Valid values are:
+	//
+	//   - PASS - The criterion is met and no action is needed.
+	//
+	//   - FAIL - The criterion isn't met or wasn't scored.
+	//
+	// This value is different from the status of the content recommendation.
+	//
+	// This member is required.
+	Status ListingFindingStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *ListingFinding) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListingFinding)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListingFinding) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != nil {
+		s.WriteString(schemas.ListingFinding_Action, *v.Action)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ListingFinding_Description, *v.Description)
+	}
+	if v.Severity != "" {
+		s.WriteString(schemas.ListingFinding_Severity, string(v.Severity))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ListingFinding_Status, string(v.Status))
+	}
+}
+func (v *ListingFinding) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListingFinding, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListingFinding_Action:
+			v.Action = new(string)
+			return d.ReadString(schemas.ListingFinding_Action, v.Action)
+		case schemas.ListingFinding_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ListingFinding_Description, v.Description)
+		case schemas.ListingFinding_Severity:
+			var ev string
+			if err := d.ReadString(schemas.ListingFinding_Severity, &ev); err != nil {
+				return err
+			}
+			v.Severity = RecommendationSeverity(ev)
+			return nil
+		case schemas.ListingFinding_Status:
+			var ev string
+			if err := d.ReadString(schemas.ListingFinding_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ListingFindingStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The details of the resource assessed under the Listing Quality framework.
+type ListingQualitySummary struct {
+
+	// The quality tier of the listing. Valid values are NEEDS_IMPROVEMENT , BASIC ,
+	// STRONG , and EXCELLENT .
+	//
+	// This member is required.
+	Tier ListingQualityTier
+
+	// The revision of the entity that the tier was evaluated against. To check
+	// whether the tier is out of date, compare this value with the current revision of
+	// the entity.
+	EntityRevision *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ListingQualitySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListingQualitySummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListingQualitySummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EntityRevision != nil {
+		s.WriteString(schemas.ListingQualitySummary_EntityRevision, *v.EntityRevision)
+	}
+	if v.Tier != "" {
+		s.WriteString(schemas.ListingQualitySummary_Tier, string(v.Tier))
+	}
+}
+func (v *ListingQualitySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListingQualitySummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListingQualitySummary_EntityRevision:
+			v.EntityRevision = new(string)
+			return d.ReadString(schemas.ListingQualitySummary_EntityRevision, v.EntityRevision)
+		case schemas.ListingQualitySummary_Tier:
+			var ev string
+			if err := d.ReadString(schemas.ListingQualitySummary_Tier, &ev); err != nil {
+				return err
+			}
+			v.Tier = ListingQualityTier(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The recommendations that a listing recommendations control produced. Exactly
+// one member is set, corresponding to the control: content recommendations for a
+// product, content recommendations for a solution, or feature recommendations.
+//
+// The following types satisfy this interface:
+//
+//	ListingRecommendationsMemberFeatureRecommendations
+//	ListingRecommendationsMemberProductContentRecommendations
+//	ListingRecommendationsMemberSolutionContentRecommendations
+type ListingRecommendations interface {
+	isListingRecommendations()
+}
+
+// The recommendations for AWS Marketplace features to use with the listing, for a
+// product or a solution.
+type ListingRecommendationsMemberFeatureRecommendations struct {
+	Value FeatureRecommendations
+
+	noSmithyDocumentSerde
+}
+
+func (*ListingRecommendationsMemberFeatureRecommendations) isListingRecommendations() {}
+func (v *ListingRecommendationsMemberFeatureRecommendations) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListingRecommendations_FeatureRecommendations)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ListingRecommendationsMemberFeatureRecommendations) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The content recommendations for a product listing.
+type ListingRecommendationsMemberProductContentRecommendations struct {
+	Value ProductContentRecommendations
+
+	noSmithyDocumentSerde
+}
+
+func (*ListingRecommendationsMemberProductContentRecommendations) isListingRecommendations() {}
+func (v *ListingRecommendationsMemberProductContentRecommendations) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListingRecommendations_ProductContentRecommendations)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ListingRecommendationsMemberProductContentRecommendations) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The content recommendations for a solution listing.
+type ListingRecommendationsMemberSolutionContentRecommendations struct {
+	Value SolutionContentRecommendations
+
+	noSmithyDocumentSerde
+}
+
+func (*ListingRecommendationsMemberSolutionContentRecommendations) isListingRecommendations() {}
+func (v *ListingRecommendationsMemberSolutionContentRecommendations) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListingRecommendations_SolutionContentRecommendations)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ListingRecommendationsMemberSolutionContentRecommendations) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The details of the resource assessed under the Listing Recommendations
+// framework.
+type ListingRecommendationsSummary struct {
+
+	// The quality tier of the listing. Valid values are NEEDS_IMPROVEMENT , BASIC ,
+	// STRONG , and EXCELLENT .
+	//
+	// This member is required.
+	Tier ListingQualityTier
+
+	// The revision of the entity that the recommendations were generated against. To
+	// check whether the recommendations are out of date, compare this value with the
+	// current revision of the entity.
+	EntityRevision *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ListingRecommendationsSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListingRecommendationsSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListingRecommendationsSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EntityRevision != nil {
+		s.WriteString(schemas.ListingRecommendationsSummary_EntityRevision, *v.EntityRevision)
+	}
+	if v.Tier != "" {
+		s.WriteString(schemas.ListingRecommendationsSummary_Tier, string(v.Tier))
+	}
+}
+func (v *ListingRecommendationsSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListingRecommendationsSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListingRecommendationsSummary_EntityRevision:
+			v.EntityRevision = new(string)
+			return d.ReadString(schemas.ListingRecommendationsSummary_EntityRevision, v.EntityRevision)
+		case schemas.ListingRecommendationsSummary_Tier:
+			var ev string
+			if err := d.ReadString(schemas.ListingRecommendationsSummary_Tier, &ev); err != nil {
+				return err
+			}
+			v.Tier = ListingQualityTier(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A use case from the AWS Marketplace use case taxonomy.
+type ListingUseCase struct {
+
+	// The group of the use case in the taxonomy.
+	//
+	// This member is required.
+	Group *string
+
+	// The unique identifier of the use case.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the use case.
+	//
+	// This member is required.
+	Name *string
+
+	// The rank of the use case. A rank of 1 is the strongest match. Valid values
+	// range from 1 to 5.
+	//
+	// This member is required.
+	Rank *int32
+
+	// Why this use case is recommended.
+	//
+	// This member is required.
+	Rationale *string
+
+	// The subgroup of the use case in the taxonomy.
+	//
+	// This member is required.
+	Subgroup *string
+
+	// How the solution serves the use case.
+	UseCaseDetails *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ListingUseCase) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListingUseCase)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListingUseCase) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Group != nil {
+		s.WriteString(schemas.ListingUseCase_Group, *v.Group)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ListingUseCase_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ListingUseCase_Name, *v.Name)
+	}
+	if v.Rank != nil {
+		s.WriteInt32(schemas.ListingUseCase_Rank, *v.Rank)
+	}
+	if v.Rationale != nil {
+		s.WriteString(schemas.ListingUseCase_Rationale, *v.Rationale)
+	}
+	if v.Subgroup != nil {
+		s.WriteString(schemas.ListingUseCase_Subgroup, *v.Subgroup)
+	}
+	if v.UseCaseDetails != nil {
+		s.WriteString(schemas.ListingUseCase_UseCaseDetails, *v.UseCaseDetails)
+	}
+}
+func (v *ListingUseCase) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListingUseCase, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListingUseCase_Group:
+			v.Group = new(string)
+			return d.ReadString(schemas.ListingUseCase_Group, v.Group)
+		case schemas.ListingUseCase_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ListingUseCase_Id, v.Id)
+		case schemas.ListingUseCase_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ListingUseCase_Name, v.Name)
+		case schemas.ListingUseCase_Rank:
+			v.Rank = new(int32)
+			return d.ReadInt32(schemas.ListingUseCase_Rank, v.Rank)
+		case schemas.ListingUseCase_Rationale:
+			v.Rationale = new(string)
+			return d.ReadString(schemas.ListingUseCase_Rationale, v.Rationale)
+		case schemas.ListingUseCase_Subgroup:
+			v.Subgroup = new(string)
+			return d.ReadString(schemas.ListingUseCase_Subgroup, v.Subgroup)
+		case schemas.ListingUseCase_UseCaseDetails:
+			v.UseCaseDetails = new(string)
+			return d.ReadString(schemas.ListingUseCase_UseCaseDetails, v.UseCaseDetails)
+		}
+		return nil
+	})
+}
+
 // The filter for machine learning product entity IDs.
 type MachineLearningProductEntityIdFilter struct {
 
@@ -780,6 +4043,27 @@ type MachineLearningProductEntityIdFilter struct {
 	ValueList []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *MachineLearningProductEntityIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MachineLearningProductEntityIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MachineLearningProductEntityIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeMachineLearningProductEntityIdFilterValueList(s, schemas.MachineLearningProductEntityIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *MachineLearningProductEntityIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MachineLearningProductEntityIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MachineLearningProductEntityIdFilter_ValueList:
+			return deserializeMachineLearningProductEntityIdFilterValueList(d, schemas.MachineLearningProductEntityIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
 }
 
 // The filters that you can use with the ListEntities operation to filter machine
@@ -802,6 +4086,54 @@ type MachineLearningProductFilters struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MachineLearningProductFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MachineLearningProductFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MachineLearningProductFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EntityId != nil {
+		s.WriteStruct(schemas.MachineLearningProductFilters_EntityId)
+		v.EntityId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastModifiedDate != nil {
+		s.WriteStruct(schemas.MachineLearningProductFilters_LastModifiedDate)
+		v.LastModifiedDate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProductTitle != nil {
+		s.WriteStruct(schemas.MachineLearningProductFilters_ProductTitle)
+		v.ProductTitle.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Visibility != nil {
+		s.WriteStruct(schemas.MachineLearningProductFilters_Visibility)
+		v.Visibility.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *MachineLearningProductFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MachineLearningProductFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MachineLearningProductFilters_EntityId:
+			v.EntityId = &MachineLearningProductEntityIdFilter{}
+			return v.EntityId.Deserialize(d)
+		case schemas.MachineLearningProductFilters_LastModifiedDate:
+			v.LastModifiedDate = &MachineLearningProductLastModifiedDateFilter{}
+			return v.LastModifiedDate.Deserialize(d)
+		case schemas.MachineLearningProductFilters_ProductTitle:
+			v.ProductTitle = &MachineLearningProductTitleFilter{}
+			return v.ProductTitle.Deserialize(d)
+		case schemas.MachineLearningProductFilters_Visibility:
+			v.Visibility = &MachineLearningProductVisibilityFilter{}
+			return v.Visibility.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // The filter for machine learning product last modified date.
 type MachineLearningProductLastModifiedDateFilter struct {
 
@@ -810,6 +4142,30 @@ type MachineLearningProductLastModifiedDateFilter struct {
 	DateRange *MachineLearningProductLastModifiedDateFilterDateRange
 
 	noSmithyDocumentSerde
+}
+
+func (v *MachineLearningProductLastModifiedDateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MachineLearningProductLastModifiedDateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MachineLearningProductLastModifiedDateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DateRange != nil {
+		s.WriteStruct(schemas.MachineLearningProductLastModifiedDateFilter_DateRange)
+		v.DateRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *MachineLearningProductLastModifiedDateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MachineLearningProductLastModifiedDateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MachineLearningProductLastModifiedDateFilter_DateRange:
+			v.DateRange = &MachineLearningProductLastModifiedDateFilterDateRange{}
+			return v.DateRange.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // A date range for filtering machine learning products by their last modified
@@ -827,6 +4183,34 @@ type MachineLearningProductLastModifiedDateFilterDateRange struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MachineLearningProductLastModifiedDateFilterDateRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MachineLearningProductLastModifiedDateFilterDateRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MachineLearningProductLastModifiedDateFilterDateRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AfterValue != nil {
+		s.WriteString(schemas.MachineLearningProductLastModifiedDateFilterDateRange_AfterValue, *v.AfterValue)
+	}
+	if v.BeforeValue != nil {
+		s.WriteString(schemas.MachineLearningProductLastModifiedDateFilterDateRange_BeforeValue, *v.BeforeValue)
+	}
+}
+func (v *MachineLearningProductLastModifiedDateFilterDateRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MachineLearningProductLastModifiedDateFilterDateRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MachineLearningProductLastModifiedDateFilterDateRange_AfterValue:
+			v.AfterValue = new(string)
+			return d.ReadString(schemas.MachineLearningProductLastModifiedDateFilterDateRange_AfterValue, v.AfterValue)
+		case schemas.MachineLearningProductLastModifiedDateFilterDateRange_BeforeValue:
+			v.BeforeValue = new(string)
+			return d.ReadString(schemas.MachineLearningProductLastModifiedDateFilterDateRange_BeforeValue, v.BeforeValue)
+		}
+		return nil
+	})
+}
+
 // The sort options for machine learning products.
 type MachineLearningProductSort struct {
 
@@ -840,6 +4224,42 @@ type MachineLearningProductSort struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MachineLearningProductSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MachineLearningProductSort)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MachineLearningProductSort) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SortBy != "" {
+		s.WriteString(schemas.MachineLearningProductSort_SortBy, string(v.SortBy))
+	}
+	if v.SortOrder != "" {
+		s.WriteString(schemas.MachineLearningProductSort_SortOrder, string(v.SortOrder))
+	}
+}
+func (v *MachineLearningProductSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MachineLearningProductSort, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MachineLearningProductSort_SortBy:
+			var ev string
+			if err := d.ReadString(schemas.MachineLearningProductSort_SortBy, &ev); err != nil {
+				return err
+			}
+			v.SortBy = MachineLearningProductSortBy(ev)
+			return nil
+		case schemas.MachineLearningProductSort_SortOrder:
+			var ev string
+			if err := d.ReadString(schemas.MachineLearningProductSort_SortOrder, &ev); err != nil {
+				return err
+			}
+			v.SortOrder = SortOrder(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A summary of a machine learning product.
 type MachineLearningProductSummary struct {
 
@@ -851,6 +4271,38 @@ type MachineLearningProductSummary struct {
 	Visibility MachineLearningProductVisibilityString
 
 	noSmithyDocumentSerde
+}
+
+func (v *MachineLearningProductSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MachineLearningProductSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MachineLearningProductSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ProductTitle != nil {
+		s.WriteString(schemas.MachineLearningProductSummary_ProductTitle, *v.ProductTitle)
+	}
+	if v.Visibility != "" {
+		s.WriteString(schemas.MachineLearningProductSummary_Visibility, string(v.Visibility))
+	}
+}
+func (v *MachineLearningProductSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MachineLearningProductSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MachineLearningProductSummary_ProductTitle:
+			v.ProductTitle = new(string)
+			return d.ReadString(schemas.MachineLearningProductSummary_ProductTitle, v.ProductTitle)
+		case schemas.MachineLearningProductSummary_Visibility:
+			var ev string
+			if err := d.ReadString(schemas.MachineLearningProductSummary_Visibility, &ev); err != nil {
+				return err
+			}
+			v.Visibility = MachineLearningProductVisibilityString(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // The filter for machine learning product titles.
@@ -867,6 +4319,33 @@ type MachineLearningProductTitleFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MachineLearningProductTitleFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MachineLearningProductTitleFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MachineLearningProductTitleFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeMachineLearningProductTitleFilterValueList(s, schemas.MachineLearningProductTitleFilter_ValueList, v.ValueList)
+	}
+	if v.WildCardValue != nil {
+		s.WriteString(schemas.MachineLearningProductTitleFilter_WildCardValue, *v.WildCardValue)
+	}
+}
+func (v *MachineLearningProductTitleFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MachineLearningProductTitleFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MachineLearningProductTitleFilter_ValueList:
+			return deserializeMachineLearningProductTitleFilterValueList(d, schemas.MachineLearningProductTitleFilter_ValueList, &v.ValueList)
+		case schemas.MachineLearningProductTitleFilter_WildCardValue:
+			v.WildCardValue = new(string)
+			return d.ReadString(schemas.MachineLearningProductTitleFilter_WildCardValue, v.WildCardValue)
+		}
+		return nil
+	})
+}
+
 // The filter for machine learning product visibility status.
 type MachineLearningProductVisibilityFilter struct {
 
@@ -877,6 +4356,27 @@ type MachineLearningProductVisibilityFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MachineLearningProductVisibilityFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MachineLearningProductVisibilityFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MachineLearningProductVisibilityFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeMachineLearningProductVisibilityFilterValueList(s, schemas.MachineLearningProductVisibilityFilter_ValueList, v.ValueList)
+	}
+}
+func (v *MachineLearningProductVisibilityFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MachineLearningProductVisibilityFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MachineLearningProductVisibilityFilter_ValueList:
+			return deserializeMachineLearningProductVisibilityFilterValueList(d, schemas.MachineLearningProductVisibilityFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on the AvailabilityEndDate of an offer.
 type OfferAvailabilityEndDateFilter struct {
 
@@ -885,6 +4385,30 @@ type OfferAvailabilityEndDateFilter struct {
 	DateRange *OfferAvailabilityEndDateFilterDateRange
 
 	noSmithyDocumentSerde
+}
+
+func (v *OfferAvailabilityEndDateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferAvailabilityEndDateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferAvailabilityEndDateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DateRange != nil {
+		s.WriteStruct(schemas.OfferAvailabilityEndDateFilter_DateRange)
+		v.DateRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *OfferAvailabilityEndDateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferAvailabilityEndDateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferAvailabilityEndDateFilter_DateRange:
+			v.DateRange = &OfferAvailabilityEndDateFilterDateRange{}
+			return v.DateRange.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Allows filtering on the AvailabilityEndDate of an offer with date range as
@@ -900,6 +4424,34 @@ type OfferAvailabilityEndDateFilterDateRange struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OfferAvailabilityEndDateFilterDateRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferAvailabilityEndDateFilterDateRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferAvailabilityEndDateFilterDateRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AfterValue != nil {
+		s.WriteString(schemas.OfferAvailabilityEndDateFilterDateRange_AfterValue, *v.AfterValue)
+	}
+	if v.BeforeValue != nil {
+		s.WriteString(schemas.OfferAvailabilityEndDateFilterDateRange_BeforeValue, *v.BeforeValue)
+	}
+}
+func (v *OfferAvailabilityEndDateFilterDateRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferAvailabilityEndDateFilterDateRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferAvailabilityEndDateFilterDateRange_AfterValue:
+			v.AfterValue = new(string)
+			return d.ReadString(schemas.OfferAvailabilityEndDateFilterDateRange_AfterValue, v.AfterValue)
+		case schemas.OfferAvailabilityEndDateFilterDateRange_BeforeValue:
+			v.BeforeValue = new(string)
+			return d.ReadString(schemas.OfferAvailabilityEndDateFilterDateRange_BeforeValue, v.BeforeValue)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on the BuyerAccounts of an offer.
 type OfferBuyerAccountsFilter struct {
 
@@ -907,6 +4459,58 @@ type OfferBuyerAccountsFilter struct {
 	WildCardValue *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *OfferBuyerAccountsFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferBuyerAccountsFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferBuyerAccountsFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.WildCardValue != nil {
+		s.WriteString(schemas.OfferBuyerAccountsFilter_WildCardValue, *v.WildCardValue)
+	}
+}
+func (v *OfferBuyerAccountsFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferBuyerAccountsFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferBuyerAccountsFilter_WildCardValue:
+			v.WildCardValue = new(string)
+			return d.ReadString(schemas.OfferBuyerAccountsFilter_WildCardValue, v.WildCardValue)
+		}
+		return nil
+	})
+}
+
+// Allows filtering on the CreatedBySource of an offer.
+type OfferCreatedBySourceFilter struct {
+
+	// Allows filtering on the CreatedBySource of an offer with list input.
+	ValueList []OfferCreatedBySourceString
+
+	noSmithyDocumentSerde
+}
+
+func (v *OfferCreatedBySourceFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferCreatedBySourceFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferCreatedBySourceFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeOfferCreatedBySourceFilterValueList(s, schemas.OfferCreatedBySourceFilter_ValueList, v.ValueList)
+	}
+}
+func (v *OfferCreatedBySourceFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferCreatedBySourceFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferCreatedBySourceFilter_ValueList:
+			return deserializeOfferCreatedBySourceFilterValueList(d, schemas.OfferCreatedBySourceFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
 }
 
 // Allows filtering on the entity id of an offer.
@@ -918,6 +4522,27 @@ type OfferEntityIdFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OfferEntityIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferEntityIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferEntityIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeOfferEntityIdFilterValueList(s, schemas.OfferEntityIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *OfferEntityIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferEntityIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferEntityIdFilter_ValueList:
+			return deserializeOfferEntityIdFilterValueList(d, schemas.OfferEntityIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
 // Object containing all the filter fields for offers entity. Client can add only
 // one wildcard filter and a maximum of 8 filters in a single ListEntities request.
 type OfferFilters struct {
@@ -927,6 +4552,9 @@ type OfferFilters struct {
 
 	// Allows filtering on the BuyerAccounts of an offer.
 	BuyerAccounts *OfferBuyerAccountsFilter
+
+	// Allows filtering on the CreatedBySource of an offer.
+	CreatedBySource *OfferCreatedBySourceFilter
 
 	// Allows filtering on EntityId of an offer.
 	EntityId *OfferEntityIdFilter
@@ -955,10 +4583,158 @@ type OfferFilters struct {
 	// Allows filtering on the State of an offer.
 	State *OfferStateFilter
 
+	// A filter that matches offers by the ID of the subsidiary authorization that
+	// they were created from.
+	//
+	// Not all offers have a SubsidiaryAuthorizationId .
+	SubsidiaryAuthorizationId *OfferSubsidiaryAuthorizationIdFilter
+
+	// Allows filtering on the TargetAgreementId of an offer.
+	TargetAgreementId *OfferTargetAgreementIdFilter
+
+	// Allows filtering on the TargetAgreementIntent of an offer.
+	TargetAgreementIntent *OfferTargetAgreementIntentFilter
+
 	// Allows filtering on the Targeting of an offer.
 	Targeting *OfferTargetingFilter
 
 	noSmithyDocumentSerde
+}
+
+func (v *OfferFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityEndDate != nil {
+		s.WriteStruct(schemas.OfferFilters_AvailabilityEndDate)
+		v.AvailabilityEndDate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.BuyerAccounts != nil {
+		s.WriteStruct(schemas.OfferFilters_BuyerAccounts)
+		v.BuyerAccounts.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CreatedBySource != nil {
+		s.WriteStruct(schemas.OfferFilters_CreatedBySource)
+		v.CreatedBySource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EntityId != nil {
+		s.WriteStruct(schemas.OfferFilters_EntityId)
+		v.EntityId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastModifiedDate != nil {
+		s.WriteStruct(schemas.OfferFilters_LastModifiedDate)
+		v.LastModifiedDate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteStruct(schemas.OfferFilters_Name)
+		v.Name.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OfferSetId != nil {
+		s.WriteStruct(schemas.OfferFilters_OfferSetId)
+		v.OfferSetId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProductId != nil {
+		s.WriteStruct(schemas.OfferFilters_ProductId)
+		v.ProductId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ReleaseDate != nil {
+		s.WriteStruct(schemas.OfferFilters_ReleaseDate)
+		v.ReleaseDate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ResaleAuthorizationId != nil {
+		s.WriteStruct(schemas.OfferFilters_ResaleAuthorizationId)
+		v.ResaleAuthorizationId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.State != nil {
+		s.WriteStruct(schemas.OfferFilters_State)
+		v.State.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SubsidiaryAuthorizationId != nil {
+		s.WriteStruct(schemas.OfferFilters_SubsidiaryAuthorizationId)
+		v.SubsidiaryAuthorizationId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TargetAgreementId != nil {
+		s.WriteStruct(schemas.OfferFilters_TargetAgreementId)
+		v.TargetAgreementId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TargetAgreementIntent != nil {
+		s.WriteStruct(schemas.OfferFilters_TargetAgreementIntent)
+		v.TargetAgreementIntent.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Targeting != nil {
+		s.WriteStruct(schemas.OfferFilters_Targeting)
+		v.Targeting.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *OfferFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferFilters_AvailabilityEndDate:
+			v.AvailabilityEndDate = &OfferAvailabilityEndDateFilter{}
+			return v.AvailabilityEndDate.Deserialize(d)
+		case schemas.OfferFilters_BuyerAccounts:
+			v.BuyerAccounts = &OfferBuyerAccountsFilter{}
+			return v.BuyerAccounts.Deserialize(d)
+		case schemas.OfferFilters_CreatedBySource:
+			v.CreatedBySource = &OfferCreatedBySourceFilter{}
+			return v.CreatedBySource.Deserialize(d)
+		case schemas.OfferFilters_EntityId:
+			v.EntityId = &OfferEntityIdFilter{}
+			return v.EntityId.Deserialize(d)
+		case schemas.OfferFilters_LastModifiedDate:
+			v.LastModifiedDate = &OfferLastModifiedDateFilter{}
+			return v.LastModifiedDate.Deserialize(d)
+		case schemas.OfferFilters_Name:
+			v.Name = &OfferNameFilter{}
+			return v.Name.Deserialize(d)
+		case schemas.OfferFilters_OfferSetId:
+			v.OfferSetId = &OfferSetIdFilter{}
+			return v.OfferSetId.Deserialize(d)
+		case schemas.OfferFilters_ProductId:
+			v.ProductId = &OfferProductIdFilter{}
+			return v.ProductId.Deserialize(d)
+		case schemas.OfferFilters_ReleaseDate:
+			v.ReleaseDate = &OfferReleaseDateFilter{}
+			return v.ReleaseDate.Deserialize(d)
+		case schemas.OfferFilters_ResaleAuthorizationId:
+			v.ResaleAuthorizationId = &OfferResaleAuthorizationIdFilter{}
+			return v.ResaleAuthorizationId.Deserialize(d)
+		case schemas.OfferFilters_State:
+			v.State = &OfferStateFilter{}
+			return v.State.Deserialize(d)
+		case schemas.OfferFilters_SubsidiaryAuthorizationId:
+			v.SubsidiaryAuthorizationId = &OfferSubsidiaryAuthorizationIdFilter{}
+			return v.SubsidiaryAuthorizationId.Deserialize(d)
+		case schemas.OfferFilters_TargetAgreementId:
+			v.TargetAgreementId = &OfferTargetAgreementIdFilter{}
+			return v.TargetAgreementId.Deserialize(d)
+		case schemas.OfferFilters_TargetAgreementIntent:
+			v.TargetAgreementIntent = &OfferTargetAgreementIntentFilter{}
+			return v.TargetAgreementIntent.Deserialize(d)
+		case schemas.OfferFilters_Targeting:
+			v.Targeting = &OfferTargetingFilter{}
+			return v.Targeting.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Allows filtering on the LastModifiedDate of an offer.
@@ -968,6 +4744,30 @@ type OfferLastModifiedDateFilter struct {
 	DateRange *OfferLastModifiedDateFilterDateRange
 
 	noSmithyDocumentSerde
+}
+
+func (v *OfferLastModifiedDateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferLastModifiedDateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferLastModifiedDateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DateRange != nil {
+		s.WriteStruct(schemas.OfferLastModifiedDateFilter_DateRange)
+		v.DateRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *OfferLastModifiedDateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferLastModifiedDateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferLastModifiedDateFilter_DateRange:
+			v.DateRange = &OfferLastModifiedDateFilterDateRange{}
+			return v.DateRange.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Allows filtering on the LastModifiedDate of an offer with date range as input.
@@ -982,6 +4782,34 @@ type OfferLastModifiedDateFilterDateRange struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OfferLastModifiedDateFilterDateRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferLastModifiedDateFilterDateRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferLastModifiedDateFilterDateRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AfterValue != nil {
+		s.WriteString(schemas.OfferLastModifiedDateFilterDateRange_AfterValue, *v.AfterValue)
+	}
+	if v.BeforeValue != nil {
+		s.WriteString(schemas.OfferLastModifiedDateFilterDateRange_BeforeValue, *v.BeforeValue)
+	}
+}
+func (v *OfferLastModifiedDateFilterDateRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferLastModifiedDateFilterDateRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferLastModifiedDateFilterDateRange_AfterValue:
+			v.AfterValue = new(string)
+			return d.ReadString(schemas.OfferLastModifiedDateFilterDateRange_AfterValue, v.AfterValue)
+		case schemas.OfferLastModifiedDateFilterDateRange_BeforeValue:
+			v.BeforeValue = new(string)
+			return d.ReadString(schemas.OfferLastModifiedDateFilterDateRange_BeforeValue, v.BeforeValue)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on the Name of an offer.
 type OfferNameFilter struct {
 
@@ -994,6 +4822,33 @@ type OfferNameFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OfferNameFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferNameFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferNameFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeOfferNameFilterValueList(s, schemas.OfferNameFilter_ValueList, v.ValueList)
+	}
+	if v.WildCardValue != nil {
+		s.WriteString(schemas.OfferNameFilter_WildCardValue, *v.WildCardValue)
+	}
+}
+func (v *OfferNameFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferNameFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferNameFilter_ValueList:
+			return deserializeOfferNameFilterValueList(d, schemas.OfferNameFilter_ValueList, &v.ValueList)
+		case schemas.OfferNameFilter_WildCardValue:
+			v.WildCardValue = new(string)
+			return d.ReadString(schemas.OfferNameFilter_WildCardValue, v.WildCardValue)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on the ProductId of an offer.
 type OfferProductIdFilter struct {
 
@@ -1003,6 +4858,27 @@ type OfferProductIdFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OfferProductIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferProductIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferProductIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeOfferProductIdFilterValueList(s, schemas.OfferProductIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *OfferProductIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferProductIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferProductIdFilter_ValueList:
+			return deserializeOfferProductIdFilterValueList(d, schemas.OfferProductIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on the ReleaseDate of an offer.
 type OfferReleaseDateFilter struct {
 
@@ -1010,6 +4886,30 @@ type OfferReleaseDateFilter struct {
 	DateRange *OfferReleaseDateFilterDateRange
 
 	noSmithyDocumentSerde
+}
+
+func (v *OfferReleaseDateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferReleaseDateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferReleaseDateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DateRange != nil {
+		s.WriteStruct(schemas.OfferReleaseDateFilter_DateRange)
+		v.DateRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *OfferReleaseDateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferReleaseDateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferReleaseDateFilter_DateRange:
+			v.DateRange = &OfferReleaseDateFilterDateRange{}
+			return v.DateRange.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Allows filtering on the ReleaseDate of an offer with date range as input.
@@ -1024,6 +4924,34 @@ type OfferReleaseDateFilterDateRange struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OfferReleaseDateFilterDateRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferReleaseDateFilterDateRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferReleaseDateFilterDateRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AfterValue != nil {
+		s.WriteString(schemas.OfferReleaseDateFilterDateRange_AfterValue, *v.AfterValue)
+	}
+	if v.BeforeValue != nil {
+		s.WriteString(schemas.OfferReleaseDateFilterDateRange_BeforeValue, *v.BeforeValue)
+	}
+}
+func (v *OfferReleaseDateFilterDateRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferReleaseDateFilterDateRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferReleaseDateFilterDateRange_AfterValue:
+			v.AfterValue = new(string)
+			return d.ReadString(schemas.OfferReleaseDateFilterDateRange_AfterValue, v.AfterValue)
+		case schemas.OfferReleaseDateFilterDateRange_BeforeValue:
+			v.BeforeValue = new(string)
+			return d.ReadString(schemas.OfferReleaseDateFilterDateRange_BeforeValue, v.BeforeValue)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on the ResaleAuthorizationId of an offer.
 //
 // Not all offers have a ResaleAuthorizationId . The response will only include
@@ -1036,6 +4964,27 @@ type OfferResaleAuthorizationIdFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OfferResaleAuthorizationIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferResaleAuthorizationIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferResaleAuthorizationIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeOfferResaleAuthorizationIdFilterValueList(s, schemas.OfferResaleAuthorizationIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *OfferResaleAuthorizationIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferResaleAuthorizationIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferResaleAuthorizationIdFilter_ValueList:
+			return deserializeOfferResaleAuthorizationIdFilterValueList(d, schemas.OfferResaleAuthorizationIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on the AssociatedOfferIds of an offer set.
 type OfferSetAssociatedOfferIdsFilter struct {
 
@@ -1045,6 +4994,27 @@ type OfferSetAssociatedOfferIdsFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OfferSetAssociatedOfferIdsFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferSetAssociatedOfferIdsFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferSetAssociatedOfferIdsFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeOfferSetAssociatedOfferIdsFilterValueList(s, schemas.OfferSetAssociatedOfferIdsFilter_ValueList, v.ValueList)
+	}
+}
+func (v *OfferSetAssociatedOfferIdsFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferSetAssociatedOfferIdsFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferSetAssociatedOfferIdsFilter_ValueList:
+			return deserializeOfferSetAssociatedOfferIdsFilterValueList(d, schemas.OfferSetAssociatedOfferIdsFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on the entity id of an offer set.
 type OfferSetEntityIdFilter struct {
 
@@ -1052,6 +5022,27 @@ type OfferSetEntityIdFilter struct {
 	ValueList []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *OfferSetEntityIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferSetEntityIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferSetEntityIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeOfferSetEntityIdFilterValueList(s, schemas.OfferSetEntityIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *OfferSetEntityIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferSetEntityIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferSetEntityIdFilter_ValueList:
+			return deserializeOfferSetEntityIdFilterValueList(d, schemas.OfferSetEntityIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
 }
 
 // Object containing all the filter fields for offer sets entity. Client can add a
@@ -1082,6 +5073,78 @@ type OfferSetFilters struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OfferSetFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferSetFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferSetFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociatedOfferIds != nil {
+		s.WriteStruct(schemas.OfferSetFilters_AssociatedOfferIds)
+		v.AssociatedOfferIds.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EntityId != nil {
+		s.WriteStruct(schemas.OfferSetFilters_EntityId)
+		v.EntityId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastModifiedDate != nil {
+		s.WriteStruct(schemas.OfferSetFilters_LastModifiedDate)
+		v.LastModifiedDate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteStruct(schemas.OfferSetFilters_Name)
+		v.Name.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ReleaseDate != nil {
+		s.WriteStruct(schemas.OfferSetFilters_ReleaseDate)
+		v.ReleaseDate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SolutionId != nil {
+		s.WriteStruct(schemas.OfferSetFilters_SolutionId)
+		v.SolutionId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.State != nil {
+		s.WriteStruct(schemas.OfferSetFilters_State)
+		v.State.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *OfferSetFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferSetFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferSetFilters_AssociatedOfferIds:
+			v.AssociatedOfferIds = &OfferSetAssociatedOfferIdsFilter{}
+			return v.AssociatedOfferIds.Deserialize(d)
+		case schemas.OfferSetFilters_EntityId:
+			v.EntityId = &OfferSetEntityIdFilter{}
+			return v.EntityId.Deserialize(d)
+		case schemas.OfferSetFilters_LastModifiedDate:
+			v.LastModifiedDate = &OfferSetLastModifiedDateFilter{}
+			return v.LastModifiedDate.Deserialize(d)
+		case schemas.OfferSetFilters_Name:
+			v.Name = &OfferSetNameFilter{}
+			return v.Name.Deserialize(d)
+		case schemas.OfferSetFilters_ReleaseDate:
+			v.ReleaseDate = &OfferSetReleaseDateFilter{}
+			return v.ReleaseDate.Deserialize(d)
+		case schemas.OfferSetFilters_SolutionId:
+			v.SolutionId = &OfferSetSolutionIdFilter{}
+			return v.SolutionId.Deserialize(d)
+		case schemas.OfferSetFilters_State:
+			v.State = &OfferSetStateFilter{}
+			return v.State.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on the OfferSetId of an offer.
 type OfferSetIdFilter struct {
 
@@ -1089,6 +5152,27 @@ type OfferSetIdFilter struct {
 	ValueList []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *OfferSetIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferSetIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferSetIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeOfferSetIdFilterValueList(s, schemas.OfferSetIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *OfferSetIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferSetIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferSetIdFilter_ValueList:
+			return deserializeOfferSetIdFilterValueList(d, schemas.OfferSetIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
 }
 
 // Allows filtering on the LastModifiedDate of an offer set.
@@ -1099,6 +5183,30 @@ type OfferSetLastModifiedDateFilter struct {
 	DateRange *OfferSetLastModifiedDateFilterDateRange
 
 	noSmithyDocumentSerde
+}
+
+func (v *OfferSetLastModifiedDateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferSetLastModifiedDateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferSetLastModifiedDateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DateRange != nil {
+		s.WriteStruct(schemas.OfferSetLastModifiedDateFilter_DateRange)
+		v.DateRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *OfferSetLastModifiedDateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferSetLastModifiedDateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferSetLastModifiedDateFilter_DateRange:
+			v.DateRange = &OfferSetLastModifiedDateFilterDateRange{}
+			return v.DateRange.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Allows filtering on the LastModifiedDate of an offer set with date range as
@@ -1114,6 +5222,34 @@ type OfferSetLastModifiedDateFilterDateRange struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OfferSetLastModifiedDateFilterDateRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferSetLastModifiedDateFilterDateRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferSetLastModifiedDateFilterDateRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AfterValue != nil {
+		s.WriteString(schemas.OfferSetLastModifiedDateFilterDateRange_AfterValue, *v.AfterValue)
+	}
+	if v.BeforeValue != nil {
+		s.WriteString(schemas.OfferSetLastModifiedDateFilterDateRange_BeforeValue, *v.BeforeValue)
+	}
+}
+func (v *OfferSetLastModifiedDateFilterDateRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferSetLastModifiedDateFilterDateRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferSetLastModifiedDateFilterDateRange_AfterValue:
+			v.AfterValue = new(string)
+			return d.ReadString(schemas.OfferSetLastModifiedDateFilterDateRange_AfterValue, v.AfterValue)
+		case schemas.OfferSetLastModifiedDateFilterDateRange_BeforeValue:
+			v.BeforeValue = new(string)
+			return d.ReadString(schemas.OfferSetLastModifiedDateFilterDateRange_BeforeValue, v.BeforeValue)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on the Name of an offer set.
 type OfferSetNameFilter struct {
 
@@ -1123,6 +5259,27 @@ type OfferSetNameFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OfferSetNameFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferSetNameFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferSetNameFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeOfferSetNameFilterValueList(s, schemas.OfferSetNameFilter_ValueList, v.ValueList)
+	}
+}
+func (v *OfferSetNameFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferSetNameFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferSetNameFilter_ValueList:
+			return deserializeOfferSetNameFilterValueList(d, schemas.OfferSetNameFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on the ReleaseDate of an offer set.
 type OfferSetReleaseDateFilter struct {
 
@@ -1130,6 +5287,30 @@ type OfferSetReleaseDateFilter struct {
 	DateRange *OfferSetReleaseDateFilterDateRange
 
 	noSmithyDocumentSerde
+}
+
+func (v *OfferSetReleaseDateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferSetReleaseDateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferSetReleaseDateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DateRange != nil {
+		s.WriteStruct(schemas.OfferSetReleaseDateFilter_DateRange)
+		v.DateRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *OfferSetReleaseDateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferSetReleaseDateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferSetReleaseDateFilter_DateRange:
+			v.DateRange = &OfferSetReleaseDateFilterDateRange{}
+			return v.DateRange.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Allows filtering on the ReleaseDate of an offer set with date range as input.
@@ -1144,6 +5325,34 @@ type OfferSetReleaseDateFilterDateRange struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OfferSetReleaseDateFilterDateRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferSetReleaseDateFilterDateRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferSetReleaseDateFilterDateRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AfterValue != nil {
+		s.WriteString(schemas.OfferSetReleaseDateFilterDateRange_AfterValue, *v.AfterValue)
+	}
+	if v.BeforeValue != nil {
+		s.WriteString(schemas.OfferSetReleaseDateFilterDateRange_BeforeValue, *v.BeforeValue)
+	}
+}
+func (v *OfferSetReleaseDateFilterDateRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferSetReleaseDateFilterDateRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferSetReleaseDateFilterDateRange_AfterValue:
+			v.AfterValue = new(string)
+			return d.ReadString(schemas.OfferSetReleaseDateFilterDateRange_AfterValue, v.AfterValue)
+		case schemas.OfferSetReleaseDateFilterDateRange_BeforeValue:
+			v.BeforeValue = new(string)
+			return d.ReadString(schemas.OfferSetReleaseDateFilterDateRange_BeforeValue, v.BeforeValue)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on the SolutionId of an offer set.
 type OfferSetSolutionIdFilter struct {
 
@@ -1151,6 +5360,27 @@ type OfferSetSolutionIdFilter struct {
 	ValueList []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *OfferSetSolutionIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferSetSolutionIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferSetSolutionIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeOfferSetSolutionIdFilterValueList(s, schemas.OfferSetSolutionIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *OfferSetSolutionIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferSetSolutionIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferSetSolutionIdFilter_ValueList:
+			return deserializeOfferSetSolutionIdFilterValueList(d, schemas.OfferSetSolutionIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
 }
 
 // Allows to sort offer sets.
@@ -1165,6 +5395,42 @@ type OfferSetSort struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OfferSetSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferSetSort)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferSetSort) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SortBy != "" {
+		s.WriteString(schemas.OfferSetSort_SortBy, string(v.SortBy))
+	}
+	if v.SortOrder != "" {
+		s.WriteString(schemas.OfferSetSort_SortOrder, string(v.SortOrder))
+	}
+}
+func (v *OfferSetSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferSetSort, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferSetSort_SortBy:
+			var ev string
+			if err := d.ReadString(schemas.OfferSetSort_SortBy, &ev); err != nil {
+				return err
+			}
+			v.SortBy = OfferSetSortBy(ev)
+			return nil
+		case schemas.OfferSetSort_SortOrder:
+			var ev string
+			if err := d.ReadString(schemas.OfferSetSort_SortOrder, &ev); err != nil {
+				return err
+			}
+			v.SortOrder = SortOrder(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Allows filtering on the State of an offer set.
 type OfferSetStateFilter struct {
 
@@ -1172,6 +5438,27 @@ type OfferSetStateFilter struct {
 	ValueList []OfferSetStateString
 
 	noSmithyDocumentSerde
+}
+
+func (v *OfferSetStateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferSetStateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferSetStateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeOfferSetStateFilterValueList(s, schemas.OfferSetStateFilter_ValueList, v.ValueList)
+	}
+}
+func (v *OfferSetStateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferSetStateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferSetStateFilter_ValueList:
+			return deserializeOfferSetStateFilterValueList(d, schemas.OfferSetStateFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
 }
 
 // Summarized information about an offer set.
@@ -1195,6 +5482,55 @@ type OfferSetSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OfferSetSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferSetSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferSetSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociatedOfferIds != nil {
+		serializeOfferSetAssociatedOfferIdsList(s, schemas.OfferSetSummary_AssociatedOfferIds, v.AssociatedOfferIds)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.OfferSetSummary_Name, *v.Name)
+	}
+	if v.ReleaseDate != nil {
+		s.WriteString(schemas.OfferSetSummary_ReleaseDate, *v.ReleaseDate)
+	}
+	if v.SolutionId != nil {
+		s.WriteString(schemas.OfferSetSummary_SolutionId, *v.SolutionId)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.OfferSetSummary_State, string(v.State))
+	}
+}
+func (v *OfferSetSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferSetSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferSetSummary_AssociatedOfferIds:
+			return deserializeOfferSetAssociatedOfferIdsList(d, schemas.OfferSetSummary_AssociatedOfferIds, &v.AssociatedOfferIds)
+		case schemas.OfferSetSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.OfferSetSummary_Name, v.Name)
+		case schemas.OfferSetSummary_ReleaseDate:
+			v.ReleaseDate = new(string)
+			return d.ReadString(schemas.OfferSetSummary_ReleaseDate, v.ReleaseDate)
+		case schemas.OfferSetSummary_SolutionId:
+			v.SolutionId = new(string)
+			return d.ReadString(schemas.OfferSetSummary_SolutionId, v.SolutionId)
+		case schemas.OfferSetSummary_State:
+			var ev string
+			if err := d.ReadString(schemas.OfferSetSummary_State, &ev); err != nil {
+				return err
+			}
+			v.State = OfferSetStateString(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Allows to sort offers.
 type OfferSort struct {
 
@@ -1207,6 +5543,42 @@ type OfferSort struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OfferSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferSort)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferSort) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SortBy != "" {
+		s.WriteString(schemas.OfferSort_SortBy, string(v.SortBy))
+	}
+	if v.SortOrder != "" {
+		s.WriteString(schemas.OfferSort_SortOrder, string(v.SortOrder))
+	}
+}
+func (v *OfferSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferSort, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferSort_SortBy:
+			var ev string
+			if err := d.ReadString(schemas.OfferSort_SortBy, &ev); err != nil {
+				return err
+			}
+			v.SortBy = OfferSortBy(ev)
+			return nil
+		case schemas.OfferSort_SortOrder:
+			var ev string
+			if err := d.ReadString(schemas.OfferSort_SortOrder, &ev); err != nil {
+				return err
+			}
+			v.SortOrder = SortOrder(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Allows filtering on the State of an offer.
 type OfferStateFilter struct {
 
@@ -1214,6 +5586,61 @@ type OfferStateFilter struct {
 	ValueList []OfferStateString
 
 	noSmithyDocumentSerde
+}
+
+func (v *OfferStateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferStateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferStateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeOfferStateFilterValueList(s, schemas.OfferStateFilter_ValueList, v.ValueList)
+	}
+}
+func (v *OfferStateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferStateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferStateFilter_ValueList:
+			return deserializeOfferStateFilterValueList(d, schemas.OfferStateFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
+// A filter that matches offers by the ID of the subsidiary authorization they
+// were created from.
+//
+// Not all offers have a SubsidiaryAuthorizationId .
+type OfferSubsidiaryAuthorizationIdFilter struct {
+
+	// A list of subsidiary authorization IDs to filter offers by. You can include up
+	// to 10 subsidiary authorization IDs in this list.
+	ValueList []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *OfferSubsidiaryAuthorizationIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferSubsidiaryAuthorizationIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferSubsidiaryAuthorizationIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeOfferSubsidiaryAuthorizationIdFilterValueList(s, schemas.OfferSubsidiaryAuthorizationIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *OfferSubsidiaryAuthorizationIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferSubsidiaryAuthorizationIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferSubsidiaryAuthorizationIdFilter_ValueList:
+			return deserializeOfferSubsidiaryAuthorizationIdFilterValueList(d, schemas.OfferSubsidiaryAuthorizationIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
 }
 
 // Summarized information about an offer.
@@ -1224,6 +5651,9 @@ type OfferSummary struct {
 
 	// The buyer accounts in the offer.
 	BuyerAccounts []string
+
+	// The creation source of the offer.
+	CreatedBySource OfferCreatedBySourceString
 
 	// The name of the offer.
 	Name *string
@@ -1243,10 +5673,184 @@ type OfferSummary struct {
 	// The status of the offer.
 	State OfferStateString
 
+	// The ID of the subsidiary authorization that the offer was created from. The ID
+	// begins with subauthz- followed by 13 alphanumeric characters.
+	SubsidiaryAuthorizationId *string
+
+	// The target agreement ID of the offer.
+	TargetAgreementId *string
+
+	// The target agreement intent of the offer.
+	TargetAgreementIntent OfferTargetAgreementIntentString
+
 	// The targeting in the offer.
 	Targeting []OfferTargetingString
 
 	noSmithyDocumentSerde
+}
+
+func (v *OfferSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityEndDate != nil {
+		s.WriteString(schemas.OfferSummary_AvailabilityEndDate, *v.AvailabilityEndDate)
+	}
+	if v.BuyerAccounts != nil {
+		serializeOfferBuyerAccountsList(s, schemas.OfferSummary_BuyerAccounts, v.BuyerAccounts)
+	}
+	if v.CreatedBySource != "" {
+		s.WriteString(schemas.OfferSummary_CreatedBySource, string(v.CreatedBySource))
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.OfferSummary_Name, *v.Name)
+	}
+	if v.OfferSetId != nil {
+		s.WriteString(schemas.OfferSummary_OfferSetId, *v.OfferSetId)
+	}
+	if v.ProductId != nil {
+		s.WriteString(schemas.OfferSummary_ProductId, *v.ProductId)
+	}
+	if v.ReleaseDate != nil {
+		s.WriteString(schemas.OfferSummary_ReleaseDate, *v.ReleaseDate)
+	}
+	if v.ResaleAuthorizationId != nil {
+		s.WriteString(schemas.OfferSummary_ResaleAuthorizationId, *v.ResaleAuthorizationId)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.OfferSummary_State, string(v.State))
+	}
+	if v.SubsidiaryAuthorizationId != nil {
+		s.WriteString(schemas.OfferSummary_SubsidiaryAuthorizationId, *v.SubsidiaryAuthorizationId)
+	}
+	if v.TargetAgreementId != nil {
+		s.WriteString(schemas.OfferSummary_TargetAgreementId, *v.TargetAgreementId)
+	}
+	if v.TargetAgreementIntent != "" {
+		s.WriteString(schemas.OfferSummary_TargetAgreementIntent, string(v.TargetAgreementIntent))
+	}
+	if v.Targeting != nil {
+		serializeOfferTargetingList(s, schemas.OfferSummary_Targeting, v.Targeting)
+	}
+}
+func (v *OfferSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferSummary_AvailabilityEndDate:
+			v.AvailabilityEndDate = new(string)
+			return d.ReadString(schemas.OfferSummary_AvailabilityEndDate, v.AvailabilityEndDate)
+		case schemas.OfferSummary_BuyerAccounts:
+			return deserializeOfferBuyerAccountsList(d, schemas.OfferSummary_BuyerAccounts, &v.BuyerAccounts)
+		case schemas.OfferSummary_CreatedBySource:
+			var ev string
+			if err := d.ReadString(schemas.OfferSummary_CreatedBySource, &ev); err != nil {
+				return err
+			}
+			v.CreatedBySource = OfferCreatedBySourceString(ev)
+			return nil
+		case schemas.OfferSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.OfferSummary_Name, v.Name)
+		case schemas.OfferSummary_OfferSetId:
+			v.OfferSetId = new(string)
+			return d.ReadString(schemas.OfferSummary_OfferSetId, v.OfferSetId)
+		case schemas.OfferSummary_ProductId:
+			v.ProductId = new(string)
+			return d.ReadString(schemas.OfferSummary_ProductId, v.ProductId)
+		case schemas.OfferSummary_ReleaseDate:
+			v.ReleaseDate = new(string)
+			return d.ReadString(schemas.OfferSummary_ReleaseDate, v.ReleaseDate)
+		case schemas.OfferSummary_ResaleAuthorizationId:
+			v.ResaleAuthorizationId = new(string)
+			return d.ReadString(schemas.OfferSummary_ResaleAuthorizationId, v.ResaleAuthorizationId)
+		case schemas.OfferSummary_State:
+			var ev string
+			if err := d.ReadString(schemas.OfferSummary_State, &ev); err != nil {
+				return err
+			}
+			v.State = OfferStateString(ev)
+			return nil
+		case schemas.OfferSummary_SubsidiaryAuthorizationId:
+			v.SubsidiaryAuthorizationId = new(string)
+			return d.ReadString(schemas.OfferSummary_SubsidiaryAuthorizationId, v.SubsidiaryAuthorizationId)
+		case schemas.OfferSummary_TargetAgreementId:
+			v.TargetAgreementId = new(string)
+			return d.ReadString(schemas.OfferSummary_TargetAgreementId, v.TargetAgreementId)
+		case schemas.OfferSummary_TargetAgreementIntent:
+			var ev string
+			if err := d.ReadString(schemas.OfferSummary_TargetAgreementIntent, &ev); err != nil {
+				return err
+			}
+			v.TargetAgreementIntent = OfferTargetAgreementIntentString(ev)
+			return nil
+		case schemas.OfferSummary_Targeting:
+			return deserializeOfferTargetingList(d, schemas.OfferSummary_Targeting, &v.Targeting)
+		}
+		return nil
+	})
+}
+
+// Allows filtering on the TargetAgreementId of an offer.
+type OfferTargetAgreementIdFilter struct {
+
+	// Allows filtering on the TargetAgreementId of an offer with list input.
+	ValueList []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *OfferTargetAgreementIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferTargetAgreementIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferTargetAgreementIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeOfferTargetAgreementIdFilterValueList(s, schemas.OfferTargetAgreementIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *OfferTargetAgreementIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferTargetAgreementIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferTargetAgreementIdFilter_ValueList:
+			return deserializeOfferTargetAgreementIdFilterValueList(d, schemas.OfferTargetAgreementIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
+// Allows filtering on the TargetAgreementIntent of an offer.
+type OfferTargetAgreementIntentFilter struct {
+
+	// Allows filtering on the TargetAgreementIntent of an offer with list input.
+	ValueList []OfferTargetAgreementIntentString
+
+	noSmithyDocumentSerde
+}
+
+func (v *OfferTargetAgreementIntentFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferTargetAgreementIntentFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferTargetAgreementIntentFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeOfferTargetAgreementIntentFilterValueList(s, schemas.OfferTargetAgreementIntentFilter_ValueList, v.ValueList)
+	}
+}
+func (v *OfferTargetAgreementIntentFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferTargetAgreementIntentFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferTargetAgreementIntentFilter_ValueList:
+			return deserializeOfferTargetAgreementIntentFilterValueList(d, schemas.OfferTargetAgreementIntentFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
 }
 
 // Allows filtering on the Targeting of an offer.
@@ -1256,6 +5860,183 @@ type OfferTargetingFilter struct {
 	ValueList []OfferTargetingString
 
 	noSmithyDocumentSerde
+}
+
+func (v *OfferTargetingFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferTargetingFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OfferTargetingFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeOfferTargetingFilterValueList(s, schemas.OfferTargetingFilter_ValueList, v.ValueList)
+	}
+}
+func (v *OfferTargetingFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OfferTargetingFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OfferTargetingFilter_ValueList:
+			return deserializeOfferTargetingFilterValueList(d, schemas.OfferTargetingFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
+// The content recommendations for a product listing, with one member for each
+// listing field. A member is absent if nothing is recommended for that field.
+type ProductContentRecommendations struct {
+
+	// The sources that the recommendations are based on. You can have up to 5
+	// sources. The list is empty if there are none.
+	//
+	// This member is required.
+	Citations []RecommendationCitation
+
+	// The recommendation for the additional resources. Each alternative has up to 3
+	// resources.
+	AdditionalResources *ContentRecommendation
+
+	// The recommendation for the categories.
+	Categories *ContentRecommendation
+
+	// The recommendation for the highlights.
+	Highlights *ContentRecommendation
+
+	// The recommendation for the long description.
+	LongDescription *ContentRecommendation
+
+	// The recommendation for the product title.
+	ProductTitle *ContentRecommendation
+
+	// The recommendation for the search keywords.
+	SearchKeywords *ContentRecommendation
+
+	// The recommendation for the short description.
+	ShortDescription *ContentRecommendation
+
+	// The recommendation for the support description.
+	SupportDescription *ContentRecommendation
+
+	noSmithyDocumentSerde
+}
+
+func (v *ProductContentRecommendations) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProductContentRecommendations)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProductContentRecommendations) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdditionalResources != nil {
+		s.WriteStruct(schemas.ProductContentRecommendations_AdditionalResources)
+		v.AdditionalResources.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Categories != nil {
+		s.WriteStruct(schemas.ProductContentRecommendations_Categories)
+		v.Categories.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Citations != nil {
+		serializeCitationList(s, schemas.ProductContentRecommendations_Citations, v.Citations)
+	}
+	if v.Highlights != nil {
+		s.WriteStruct(schemas.ProductContentRecommendations_Highlights)
+		v.Highlights.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LongDescription != nil {
+		s.WriteStruct(schemas.ProductContentRecommendations_LongDescription)
+		v.LongDescription.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProductTitle != nil {
+		s.WriteStruct(schemas.ProductContentRecommendations_ProductTitle)
+		v.ProductTitle.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SearchKeywords != nil {
+		s.WriteStruct(schemas.ProductContentRecommendations_SearchKeywords)
+		v.SearchKeywords.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ShortDescription != nil {
+		s.WriteStruct(schemas.ProductContentRecommendations_ShortDescription)
+		v.ShortDescription.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SupportDescription != nil {
+		s.WriteStruct(schemas.ProductContentRecommendations_SupportDescription)
+		v.SupportDescription.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ProductContentRecommendations) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProductContentRecommendations, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProductContentRecommendations_AdditionalResources:
+			v.AdditionalResources = &ContentRecommendation{}
+			return v.AdditionalResources.Deserialize(d)
+		case schemas.ProductContentRecommendations_Categories:
+			v.Categories = &ContentRecommendation{}
+			return v.Categories.Deserialize(d)
+		case schemas.ProductContentRecommendations_Citations:
+			return deserializeCitationList(d, schemas.ProductContentRecommendations_Citations, &v.Citations)
+		case schemas.ProductContentRecommendations_Highlights:
+			v.Highlights = &ContentRecommendation{}
+			return v.Highlights.Deserialize(d)
+		case schemas.ProductContentRecommendations_LongDescription:
+			v.LongDescription = &ContentRecommendation{}
+			return v.LongDescription.Deserialize(d)
+		case schemas.ProductContentRecommendations_ProductTitle:
+			v.ProductTitle = &ContentRecommendation{}
+			return v.ProductTitle.Deserialize(d)
+		case schemas.ProductContentRecommendations_SearchKeywords:
+			v.SearchKeywords = &ContentRecommendation{}
+			return v.SearchKeywords.Deserialize(d)
+		case schemas.ProductContentRecommendations_ShortDescription:
+			v.ShortDescription = &ContentRecommendation{}
+			return v.ShortDescription.Deserialize(d)
+		case schemas.ProductContentRecommendations_SupportDescription:
+			v.SupportDescription = &ContentRecommendation{}
+			return v.SupportDescription.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A source that the recommendations are based on.
+type RecommendationCitation struct {
+
+	// The HTTPS URL of the source.
+	//
+	// This member is required.
+	Url *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RecommendationCitation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecommendationCitation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecommendationCitation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Url != nil {
+		s.WriteString(schemas.RecommendationCitation_Url, *v.Url)
+	}
+}
+func (v *RecommendationCitation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RecommendationCitation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RecommendationCitation_Url:
+			v.Url = new(string)
+			return d.ReadString(schemas.RecommendationCitation_Url, v.Url)
+		}
+		return nil
+	})
 }
 
 // Allows filtering on AvailabilityEndDate of a ResaleAuthorization.
@@ -1272,6 +6053,35 @@ type ResaleAuthorizationAvailabilityEndDateFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResaleAuthorizationAvailabilityEndDateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationAvailabilityEndDateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationAvailabilityEndDateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DateRange != nil {
+		s.WriteStruct(schemas.ResaleAuthorizationAvailabilityEndDateFilter_DateRange)
+		v.DateRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ValueList != nil {
+		serializeResaleAuthorizationAvailabilityEndDateFilterValueList(s, schemas.ResaleAuthorizationAvailabilityEndDateFilter_ValueList, v.ValueList)
+	}
+}
+func (v *ResaleAuthorizationAvailabilityEndDateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationAvailabilityEndDateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationAvailabilityEndDateFilter_DateRange:
+			v.DateRange = &ResaleAuthorizationAvailabilityEndDateFilterDateRange{}
+			return v.DateRange.Deserialize(d)
+		case schemas.ResaleAuthorizationAvailabilityEndDateFilter_ValueList:
+			return deserializeResaleAuthorizationAvailabilityEndDateFilterValueList(d, schemas.ResaleAuthorizationAvailabilityEndDateFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on AvailabilityEndDate of a ResaleAuthorization with date
 // range as input.
 type ResaleAuthorizationAvailabilityEndDateFilterDateRange struct {
@@ -1283,6 +6093,34 @@ type ResaleAuthorizationAvailabilityEndDateFilterDateRange struct {
 	BeforeValue *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResaleAuthorizationAvailabilityEndDateFilterDateRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationAvailabilityEndDateFilterDateRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationAvailabilityEndDateFilterDateRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AfterValue != nil {
+		s.WriteString(schemas.ResaleAuthorizationAvailabilityEndDateFilterDateRange_AfterValue, *v.AfterValue)
+	}
+	if v.BeforeValue != nil {
+		s.WriteString(schemas.ResaleAuthorizationAvailabilityEndDateFilterDateRange_BeforeValue, *v.BeforeValue)
+	}
+}
+func (v *ResaleAuthorizationAvailabilityEndDateFilterDateRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationAvailabilityEndDateFilterDateRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationAvailabilityEndDateFilterDateRange_AfterValue:
+			v.AfterValue = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationAvailabilityEndDateFilterDateRange_AfterValue, v.AfterValue)
+		case schemas.ResaleAuthorizationAvailabilityEndDateFilterDateRange_BeforeValue:
+			v.BeforeValue = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationAvailabilityEndDateFilterDateRange_BeforeValue, v.BeforeValue)
+		}
+		return nil
+	})
 }
 
 // Allows filtering on CreatedDate of a ResaleAuthorization.
@@ -1299,6 +6137,35 @@ type ResaleAuthorizationCreatedDateFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResaleAuthorizationCreatedDateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationCreatedDateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationCreatedDateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DateRange != nil {
+		s.WriteStruct(schemas.ResaleAuthorizationCreatedDateFilter_DateRange)
+		v.DateRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ValueList != nil {
+		serializeResaleAuthorizationCreatedDateFilterValueList(s, schemas.ResaleAuthorizationCreatedDateFilter_ValueList, v.ValueList)
+	}
+}
+func (v *ResaleAuthorizationCreatedDateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationCreatedDateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationCreatedDateFilter_DateRange:
+			v.DateRange = &ResaleAuthorizationCreatedDateFilterDateRange{}
+			return v.DateRange.Deserialize(d)
+		case schemas.ResaleAuthorizationCreatedDateFilter_ValueList:
+			return deserializeResaleAuthorizationCreatedDateFilterValueList(d, schemas.ResaleAuthorizationCreatedDateFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on CreatedDate of a ResaleAuthorization with date range as
 // input.
 type ResaleAuthorizationCreatedDateFilterDateRange struct {
@@ -1312,6 +6179,34 @@ type ResaleAuthorizationCreatedDateFilterDateRange struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResaleAuthorizationCreatedDateFilterDateRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationCreatedDateFilterDateRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationCreatedDateFilterDateRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AfterValue != nil {
+		s.WriteString(schemas.ResaleAuthorizationCreatedDateFilterDateRange_AfterValue, *v.AfterValue)
+	}
+	if v.BeforeValue != nil {
+		s.WriteString(schemas.ResaleAuthorizationCreatedDateFilterDateRange_BeforeValue, *v.BeforeValue)
+	}
+}
+func (v *ResaleAuthorizationCreatedDateFilterDateRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationCreatedDateFilterDateRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationCreatedDateFilterDateRange_AfterValue:
+			v.AfterValue = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationCreatedDateFilterDateRange_AfterValue, v.AfterValue)
+		case schemas.ResaleAuthorizationCreatedDateFilterDateRange_BeforeValue:
+			v.BeforeValue = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationCreatedDateFilterDateRange_BeforeValue, v.BeforeValue)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on EntityId of a ResaleAuthorization.
 type ResaleAuthorizationEntityIdFilter struct {
 
@@ -1319,6 +6214,27 @@ type ResaleAuthorizationEntityIdFilter struct {
 	ValueList []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResaleAuthorizationEntityIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationEntityIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationEntityIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeResaleAuthorizationEntityIdFilterValueList(s, schemas.ResaleAuthorizationEntityIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *ResaleAuthorizationEntityIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationEntityIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationEntityIdFilter_ValueList:
+			return deserializeResaleAuthorizationEntityIdFilterValueList(d, schemas.ResaleAuthorizationEntityIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
 }
 
 // Object containing all the filter fields for resale authorization entity. Client
@@ -1334,6 +6250,9 @@ type ResaleAuthorizationFilters struct {
 
 	// Allows filtering on the EntityId of a ResaleAuthorization.
 	EntityId *ResaleAuthorizationEntityIdFilter
+
+	// Allows filtering on the IssuerAccountId of a ResaleAuthorization.
+	IssuerAccountId *ResaleAuthorizationIssuerAccountIdFilter
 
 	// Allows filtering on the LastModifiedDate of a ResaleAuthorization.
 	LastModifiedDate *ResaleAuthorizationLastModifiedDateFilter
@@ -1362,10 +6281,191 @@ type ResaleAuthorizationFilters struct {
 	// Allows filtering on the ResellerLegalName of a ResaleAuthorization.
 	ResellerLegalName *ResaleAuthorizationResellerLegalNameFilter
 
+	// Allows filtering on the ResellerRole of a ResaleAuthorization.
+	ResellerRole *ResaleAuthorizationResellerRoleFilter
+
+	// Allows filtering on the SourceAuthorization of a ResaleAuthorization.
+	SourceAuthorization *ResaleAuthorizationSourceAuthorizationFilter
+
 	// Allows filtering on the Status of a ResaleAuthorization.
 	Status *ResaleAuthorizationStatusFilter
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResaleAuthorizationFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityEndDate != nil {
+		s.WriteStruct(schemas.ResaleAuthorizationFilters_AvailabilityEndDate)
+		v.AvailabilityEndDate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CreatedDate != nil {
+		s.WriteStruct(schemas.ResaleAuthorizationFilters_CreatedDate)
+		v.CreatedDate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EntityId != nil {
+		s.WriteStruct(schemas.ResaleAuthorizationFilters_EntityId)
+		v.EntityId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IssuerAccountId != nil {
+		s.WriteStruct(schemas.ResaleAuthorizationFilters_IssuerAccountId)
+		v.IssuerAccountId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastModifiedDate != nil {
+		s.WriteStruct(schemas.ResaleAuthorizationFilters_LastModifiedDate)
+		v.LastModifiedDate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ManufacturerAccountId != nil {
+		s.WriteStruct(schemas.ResaleAuthorizationFilters_ManufacturerAccountId)
+		v.ManufacturerAccountId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ManufacturerLegalName != nil {
+		s.WriteStruct(schemas.ResaleAuthorizationFilters_ManufacturerLegalName)
+		v.ManufacturerLegalName.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteStruct(schemas.ResaleAuthorizationFilters_Name)
+		v.Name.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OfferExtendedStatus != nil {
+		s.WriteStruct(schemas.ResaleAuthorizationFilters_OfferExtendedStatus)
+		v.OfferExtendedStatus.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProductId != nil {
+		s.WriteStruct(schemas.ResaleAuthorizationFilters_ProductId)
+		v.ProductId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProductName != nil {
+		s.WriteStruct(schemas.ResaleAuthorizationFilters_ProductName)
+		v.ProductName.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ResellerAccountID != nil {
+		s.WriteStruct(schemas.ResaleAuthorizationFilters_ResellerAccountID)
+		v.ResellerAccountID.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ResellerLegalName != nil {
+		s.WriteStruct(schemas.ResaleAuthorizationFilters_ResellerLegalName)
+		v.ResellerLegalName.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ResellerRole != nil {
+		s.WriteStruct(schemas.ResaleAuthorizationFilters_ResellerRole)
+		v.ResellerRole.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourceAuthorization != nil {
+		s.WriteStruct(schemas.ResaleAuthorizationFilters_SourceAuthorization)
+		v.SourceAuthorization.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.ResaleAuthorizationFilters_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ResaleAuthorizationFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationFilters_AvailabilityEndDate:
+			v.AvailabilityEndDate = &ResaleAuthorizationAvailabilityEndDateFilter{}
+			return v.AvailabilityEndDate.Deserialize(d)
+		case schemas.ResaleAuthorizationFilters_CreatedDate:
+			v.CreatedDate = &ResaleAuthorizationCreatedDateFilter{}
+			return v.CreatedDate.Deserialize(d)
+		case schemas.ResaleAuthorizationFilters_EntityId:
+			v.EntityId = &ResaleAuthorizationEntityIdFilter{}
+			return v.EntityId.Deserialize(d)
+		case schemas.ResaleAuthorizationFilters_IssuerAccountId:
+			v.IssuerAccountId = &ResaleAuthorizationIssuerAccountIdFilter{}
+			return v.IssuerAccountId.Deserialize(d)
+		case schemas.ResaleAuthorizationFilters_LastModifiedDate:
+			v.LastModifiedDate = &ResaleAuthorizationLastModifiedDateFilter{}
+			return v.LastModifiedDate.Deserialize(d)
+		case schemas.ResaleAuthorizationFilters_ManufacturerAccountId:
+			v.ManufacturerAccountId = &ResaleAuthorizationManufacturerAccountIdFilter{}
+			return v.ManufacturerAccountId.Deserialize(d)
+		case schemas.ResaleAuthorizationFilters_ManufacturerLegalName:
+			v.ManufacturerLegalName = &ResaleAuthorizationManufacturerLegalNameFilter{}
+			return v.ManufacturerLegalName.Deserialize(d)
+		case schemas.ResaleAuthorizationFilters_Name:
+			v.Name = &ResaleAuthorizationNameFilter{}
+			return v.Name.Deserialize(d)
+		case schemas.ResaleAuthorizationFilters_OfferExtendedStatus:
+			v.OfferExtendedStatus = &ResaleAuthorizationOfferExtendedStatusFilter{}
+			return v.OfferExtendedStatus.Deserialize(d)
+		case schemas.ResaleAuthorizationFilters_ProductId:
+			v.ProductId = &ResaleAuthorizationProductIdFilter{}
+			return v.ProductId.Deserialize(d)
+		case schemas.ResaleAuthorizationFilters_ProductName:
+			v.ProductName = &ResaleAuthorizationProductNameFilter{}
+			return v.ProductName.Deserialize(d)
+		case schemas.ResaleAuthorizationFilters_ResellerAccountID:
+			v.ResellerAccountID = &ResaleAuthorizationResellerAccountIDFilter{}
+			return v.ResellerAccountID.Deserialize(d)
+		case schemas.ResaleAuthorizationFilters_ResellerLegalName:
+			v.ResellerLegalName = &ResaleAuthorizationResellerLegalNameFilter{}
+			return v.ResellerLegalName.Deserialize(d)
+		case schemas.ResaleAuthorizationFilters_ResellerRole:
+			v.ResellerRole = &ResaleAuthorizationResellerRoleFilter{}
+			return v.ResellerRole.Deserialize(d)
+		case schemas.ResaleAuthorizationFilters_SourceAuthorization:
+			v.SourceAuthorization = &ResaleAuthorizationSourceAuthorizationFilter{}
+			return v.SourceAuthorization.Deserialize(d)
+		case schemas.ResaleAuthorizationFilters_Status:
+			v.Status = &ResaleAuthorizationStatusFilter{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Allows filtering on the IssuerAccountId of a ResaleAuthorization.
+type ResaleAuthorizationIssuerAccountIdFilter struct {
+
+	// Allows filtering on the IssuerAccountId of a ResaleAuthorization with list
+	// input.
+	ValueList []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ResaleAuthorizationIssuerAccountIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationIssuerAccountIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationIssuerAccountIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeResaleAuthorizationIssuerAccountIdFilterValueList(s, schemas.ResaleAuthorizationIssuerAccountIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *ResaleAuthorizationIssuerAccountIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationIssuerAccountIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationIssuerAccountIdFilter_ValueList:
+			return deserializeResaleAuthorizationIssuerAccountIdFilterValueList(d, schemas.ResaleAuthorizationIssuerAccountIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
 }
 
 // Allows filtering on the LastModifiedDate of a ResaleAuthorization.
@@ -1376,6 +6476,30 @@ type ResaleAuthorizationLastModifiedDateFilter struct {
 	DateRange *ResaleAuthorizationLastModifiedDateFilterDateRange
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResaleAuthorizationLastModifiedDateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationLastModifiedDateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationLastModifiedDateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DateRange != nil {
+		s.WriteStruct(schemas.ResaleAuthorizationLastModifiedDateFilter_DateRange)
+		v.DateRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ResaleAuthorizationLastModifiedDateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationLastModifiedDateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationLastModifiedDateFilter_DateRange:
+			v.DateRange = &ResaleAuthorizationLastModifiedDateFilterDateRange{}
+			return v.DateRange.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Allows filtering on the LastModifiedDate of a ResaleAuthorization with date
@@ -1389,6 +6513,34 @@ type ResaleAuthorizationLastModifiedDateFilterDateRange struct {
 	BeforeValue *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResaleAuthorizationLastModifiedDateFilterDateRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationLastModifiedDateFilterDateRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationLastModifiedDateFilterDateRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AfterValue != nil {
+		s.WriteString(schemas.ResaleAuthorizationLastModifiedDateFilterDateRange_AfterValue, *v.AfterValue)
+	}
+	if v.BeforeValue != nil {
+		s.WriteString(schemas.ResaleAuthorizationLastModifiedDateFilterDateRange_BeforeValue, *v.BeforeValue)
+	}
+}
+func (v *ResaleAuthorizationLastModifiedDateFilterDateRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationLastModifiedDateFilterDateRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationLastModifiedDateFilterDateRange_AfterValue:
+			v.AfterValue = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationLastModifiedDateFilterDateRange_AfterValue, v.AfterValue)
+		case schemas.ResaleAuthorizationLastModifiedDateFilterDateRange_BeforeValue:
+			v.BeforeValue = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationLastModifiedDateFilterDateRange_BeforeValue, v.BeforeValue)
+		}
+		return nil
+	})
 }
 
 // Allows filtering on the ManufacturerAccountId of a ResaleAuthorization.
@@ -1405,6 +6557,33 @@ type ResaleAuthorizationManufacturerAccountIdFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResaleAuthorizationManufacturerAccountIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationManufacturerAccountIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationManufacturerAccountIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeResaleAuthorizationManufacturerAccountIdFilterValueList(s, schemas.ResaleAuthorizationManufacturerAccountIdFilter_ValueList, v.ValueList)
+	}
+	if v.WildCardValue != nil {
+		s.WriteString(schemas.ResaleAuthorizationManufacturerAccountIdFilter_WildCardValue, *v.WildCardValue)
+	}
+}
+func (v *ResaleAuthorizationManufacturerAccountIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationManufacturerAccountIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationManufacturerAccountIdFilter_ValueList:
+			return deserializeResaleAuthorizationManufacturerAccountIdFilterValueList(d, schemas.ResaleAuthorizationManufacturerAccountIdFilter_ValueList, &v.ValueList)
+		case schemas.ResaleAuthorizationManufacturerAccountIdFilter_WildCardValue:
+			v.WildCardValue = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationManufacturerAccountIdFilter_WildCardValue, v.WildCardValue)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on the ManufacturerLegalName of a ResaleAuthorization.
 type ResaleAuthorizationManufacturerLegalNameFilter struct {
 
@@ -1419,6 +6598,33 @@ type ResaleAuthorizationManufacturerLegalNameFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResaleAuthorizationManufacturerLegalNameFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationManufacturerLegalNameFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationManufacturerLegalNameFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeResaleAuthorizationManufacturerLegalNameFilterValueList(s, schemas.ResaleAuthorizationManufacturerLegalNameFilter_ValueList, v.ValueList)
+	}
+	if v.WildCardValue != nil {
+		s.WriteString(schemas.ResaleAuthorizationManufacturerLegalNameFilter_WildCardValue, *v.WildCardValue)
+	}
+}
+func (v *ResaleAuthorizationManufacturerLegalNameFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationManufacturerLegalNameFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationManufacturerLegalNameFilter_ValueList:
+			return deserializeResaleAuthorizationManufacturerLegalNameFilterValueList(d, schemas.ResaleAuthorizationManufacturerLegalNameFilter_ValueList, &v.ValueList)
+		case schemas.ResaleAuthorizationManufacturerLegalNameFilter_WildCardValue:
+			v.WildCardValue = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationManufacturerLegalNameFilter_WildCardValue, v.WildCardValue)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on the Name of a ResaleAuthorization.
 type ResaleAuthorizationNameFilter struct {
 
@@ -1431,6 +6637,33 @@ type ResaleAuthorizationNameFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResaleAuthorizationNameFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationNameFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationNameFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeResaleAuthorizationNameFilterValueList(s, schemas.ResaleAuthorizationNameFilter_ValueList, v.ValueList)
+	}
+	if v.WildCardValue != nil {
+		s.WriteString(schemas.ResaleAuthorizationNameFilter_WildCardValue, *v.WildCardValue)
+	}
+}
+func (v *ResaleAuthorizationNameFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationNameFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationNameFilter_ValueList:
+			return deserializeResaleAuthorizationNameFilterValueList(d, schemas.ResaleAuthorizationNameFilter_ValueList, &v.ValueList)
+		case schemas.ResaleAuthorizationNameFilter_WildCardValue:
+			v.WildCardValue = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationNameFilter_WildCardValue, v.WildCardValue)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on the OfferExtendedStatus of a ResaleAuthorization.
 type ResaleAuthorizationOfferExtendedStatusFilter struct {
 
@@ -1439,6 +6672,27 @@ type ResaleAuthorizationOfferExtendedStatusFilter struct {
 	ValueList []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResaleAuthorizationOfferExtendedStatusFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationOfferExtendedStatusFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationOfferExtendedStatusFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeResaleAuthorizationOfferExtendedStatusFilterValueList(s, schemas.ResaleAuthorizationOfferExtendedStatusFilter_ValueList, v.ValueList)
+	}
+}
+func (v *ResaleAuthorizationOfferExtendedStatusFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationOfferExtendedStatusFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationOfferExtendedStatusFilter_ValueList:
+			return deserializeResaleAuthorizationOfferExtendedStatusFilterValueList(d, schemas.ResaleAuthorizationOfferExtendedStatusFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
 }
 
 // Allows filtering on the ProductId of a ResaleAuthorization.
@@ -1453,6 +6707,33 @@ type ResaleAuthorizationProductIdFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResaleAuthorizationProductIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationProductIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationProductIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeResaleAuthorizationProductIdFilterValueList(s, schemas.ResaleAuthorizationProductIdFilter_ValueList, v.ValueList)
+	}
+	if v.WildCardValue != nil {
+		s.WriteString(schemas.ResaleAuthorizationProductIdFilter_WildCardValue, *v.WildCardValue)
+	}
+}
+func (v *ResaleAuthorizationProductIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationProductIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationProductIdFilter_ValueList:
+			return deserializeResaleAuthorizationProductIdFilterValueList(d, schemas.ResaleAuthorizationProductIdFilter_ValueList, &v.ValueList)
+		case schemas.ResaleAuthorizationProductIdFilter_WildCardValue:
+			v.WildCardValue = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationProductIdFilter_WildCardValue, v.WildCardValue)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on the ProductName of a ResaleAuthorization.
 type ResaleAuthorizationProductNameFilter struct {
 
@@ -1464,6 +6745,33 @@ type ResaleAuthorizationProductNameFilter struct {
 	WildCardValue *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResaleAuthorizationProductNameFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationProductNameFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationProductNameFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeResaleAuthorizationProductNameFilterValueList(s, schemas.ResaleAuthorizationProductNameFilter_ValueList, v.ValueList)
+	}
+	if v.WildCardValue != nil {
+		s.WriteString(schemas.ResaleAuthorizationProductNameFilter_WildCardValue, *v.WildCardValue)
+	}
+}
+func (v *ResaleAuthorizationProductNameFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationProductNameFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationProductNameFilter_ValueList:
+			return deserializeResaleAuthorizationProductNameFilterValueList(d, schemas.ResaleAuthorizationProductNameFilter_ValueList, &v.ValueList)
+		case schemas.ResaleAuthorizationProductNameFilter_WildCardValue:
+			v.WildCardValue = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationProductNameFilter_WildCardValue, v.WildCardValue)
+		}
+		return nil
+	})
 }
 
 // Allows filtering on the ResellerAccountID of a ResaleAuthorization.
@@ -1480,6 +6788,33 @@ type ResaleAuthorizationResellerAccountIDFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResaleAuthorizationResellerAccountIDFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationResellerAccountIDFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationResellerAccountIDFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeResaleAuthorizationResellerAccountIDFilterValueList(s, schemas.ResaleAuthorizationResellerAccountIDFilter_ValueList, v.ValueList)
+	}
+	if v.WildCardValue != nil {
+		s.WriteString(schemas.ResaleAuthorizationResellerAccountIDFilter_WildCardValue, *v.WildCardValue)
+	}
+}
+func (v *ResaleAuthorizationResellerAccountIDFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationResellerAccountIDFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationResellerAccountIDFilter_ValueList:
+			return deserializeResaleAuthorizationResellerAccountIDFilterValueList(d, schemas.ResaleAuthorizationResellerAccountIDFilter_ValueList, &v.ValueList)
+		case schemas.ResaleAuthorizationResellerAccountIDFilter_WildCardValue:
+			v.WildCardValue = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationResellerAccountIDFilter_WildCardValue, v.WildCardValue)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on the ResellerLegalName of a ResaleAuthorization.
 type ResaleAuthorizationResellerLegalNameFilter struct {
 
@@ -1494,6 +6829,63 @@ type ResaleAuthorizationResellerLegalNameFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResaleAuthorizationResellerLegalNameFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationResellerLegalNameFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationResellerLegalNameFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeResaleAuthorizationResellerLegalNameFilterValueList(s, schemas.ResaleAuthorizationResellerLegalNameFilter_ValueList, v.ValueList)
+	}
+	if v.WildCardValue != nil {
+		s.WriteString(schemas.ResaleAuthorizationResellerLegalNameFilter_WildCardValue, *v.WildCardValue)
+	}
+}
+func (v *ResaleAuthorizationResellerLegalNameFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationResellerLegalNameFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationResellerLegalNameFilter_ValueList:
+			return deserializeResaleAuthorizationResellerLegalNameFilterValueList(d, schemas.ResaleAuthorizationResellerLegalNameFilter_ValueList, &v.ValueList)
+		case schemas.ResaleAuthorizationResellerLegalNameFilter_WildCardValue:
+			v.WildCardValue = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationResellerLegalNameFilter_WildCardValue, v.WildCardValue)
+		}
+		return nil
+	})
+}
+
+// Allows filtering on the ResellerRole of a ResaleAuthorization.
+type ResaleAuthorizationResellerRoleFilter struct {
+
+	// Allows filtering on the ResellerRole of a ResaleAuthorization with list input.
+	ValueList []ResaleAuthorizationResellerRoleString
+
+	noSmithyDocumentSerde
+}
+
+func (v *ResaleAuthorizationResellerRoleFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationResellerRoleFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationResellerRoleFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeResaleAuthorizationResellerRoleFilterValueList(s, schemas.ResaleAuthorizationResellerRoleFilter_ValueList, v.ValueList)
+	}
+}
+func (v *ResaleAuthorizationResellerRoleFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationResellerRoleFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationResellerRoleFilter_ValueList:
+			return deserializeResaleAuthorizationResellerRoleFilterValueList(d, schemas.ResaleAuthorizationResellerRoleFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
 // Allows to sort ResaleAuthorization.
 type ResaleAuthorizationSort struct {
 
@@ -1506,6 +6898,73 @@ type ResaleAuthorizationSort struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResaleAuthorizationSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationSort)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationSort) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SortBy != "" {
+		s.WriteString(schemas.ResaleAuthorizationSort_SortBy, string(v.SortBy))
+	}
+	if v.SortOrder != "" {
+		s.WriteString(schemas.ResaleAuthorizationSort_SortOrder, string(v.SortOrder))
+	}
+}
+func (v *ResaleAuthorizationSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationSort, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationSort_SortBy:
+			var ev string
+			if err := d.ReadString(schemas.ResaleAuthorizationSort_SortBy, &ev); err != nil {
+				return err
+			}
+			v.SortBy = ResaleAuthorizationSortBy(ev)
+			return nil
+		case schemas.ResaleAuthorizationSort_SortOrder:
+			var ev string
+			if err := d.ReadString(schemas.ResaleAuthorizationSort_SortOrder, &ev); err != nil {
+				return err
+			}
+			v.SortOrder = SortOrder(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Allows filtering on the SourceAuthorization of a ResaleAuthorization.
+type ResaleAuthorizationSourceAuthorizationFilter struct {
+
+	// Allows filtering on the SourceAuthorization of a ResaleAuthorization with list
+	// input.
+	ValueList []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ResaleAuthorizationSourceAuthorizationFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationSourceAuthorizationFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationSourceAuthorizationFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeResaleAuthorizationSourceAuthorizationFilterValueList(s, schemas.ResaleAuthorizationSourceAuthorizationFilter_ValueList, v.ValueList)
+	}
+}
+func (v *ResaleAuthorizationSourceAuthorizationFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationSourceAuthorizationFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationSourceAuthorizationFilter_ValueList:
+			return deserializeResaleAuthorizationSourceAuthorizationFilterValueList(d, schemas.ResaleAuthorizationSourceAuthorizationFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
 // Allows filtering on the Status of a ResaleAuthorization.
 type ResaleAuthorizationStatusFilter struct {
 
@@ -1513,6 +6972,27 @@ type ResaleAuthorizationStatusFilter struct {
 	ValueList []ResaleAuthorizationStatusString
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResaleAuthorizationStatusFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationStatusFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationStatusFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeResaleAuthorizationStatusFilterValueList(s, schemas.ResaleAuthorizationStatusFilter_ValueList, v.ValueList)
+	}
+}
+func (v *ResaleAuthorizationStatusFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationStatusFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationStatusFilter_ValueList:
+			return deserializeResaleAuthorizationStatusFilterValueList(d, schemas.ResaleAuthorizationStatusFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
 }
 
 // Summarized information about a Resale Authorization.
@@ -1523,6 +7003,9 @@ type ResaleAuthorizationSummary struct {
 
 	// The created date of the ResaleAuthorization.
 	CreatedDate *string
+
+	// The issuer account ID of the ResaleAuthorization.
+	IssuerAccountId *string
 
 	// The manufacturer account ID of the ResaleAuthorization.
 	ManufacturerAccountId *string
@@ -1548,10 +7031,124 @@ type ResaleAuthorizationSummary struct {
 	// The reseller legal name of the ResaleAuthorization
 	ResellerLegalName *string
 
+	// The reseller role of the ResaleAuthorization.
+	ResellerRole ResaleAuthorizationResellerRoleString
+
+	// The source authorization of the ResaleAuthorization.
+	SourceAuthorization *string
+
 	// The status of the ResaleAuthorization.
 	Status ResaleAuthorizationStatusString
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResaleAuthorizationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResaleAuthorizationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResaleAuthorizationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityEndDate != nil {
+		s.WriteString(schemas.ResaleAuthorizationSummary_AvailabilityEndDate, *v.AvailabilityEndDate)
+	}
+	if v.CreatedDate != nil {
+		s.WriteString(schemas.ResaleAuthorizationSummary_CreatedDate, *v.CreatedDate)
+	}
+	if v.IssuerAccountId != nil {
+		s.WriteString(schemas.ResaleAuthorizationSummary_IssuerAccountId, *v.IssuerAccountId)
+	}
+	if v.ManufacturerAccountId != nil {
+		s.WriteString(schemas.ResaleAuthorizationSummary_ManufacturerAccountId, *v.ManufacturerAccountId)
+	}
+	if v.ManufacturerLegalName != nil {
+		s.WriteString(schemas.ResaleAuthorizationSummary_ManufacturerLegalName, *v.ManufacturerLegalName)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ResaleAuthorizationSummary_Name, *v.Name)
+	}
+	if v.OfferExtendedStatus != nil {
+		s.WriteString(schemas.ResaleAuthorizationSummary_OfferExtendedStatus, *v.OfferExtendedStatus)
+	}
+	if v.ProductId != nil {
+		s.WriteString(schemas.ResaleAuthorizationSummary_ProductId, *v.ProductId)
+	}
+	if v.ProductName != nil {
+		s.WriteString(schemas.ResaleAuthorizationSummary_ProductName, *v.ProductName)
+	}
+	if v.ResellerAccountID != nil {
+		s.WriteString(schemas.ResaleAuthorizationSummary_ResellerAccountID, *v.ResellerAccountID)
+	}
+	if v.ResellerLegalName != nil {
+		s.WriteString(schemas.ResaleAuthorizationSummary_ResellerLegalName, *v.ResellerLegalName)
+	}
+	if v.ResellerRole != "" {
+		s.WriteString(schemas.ResaleAuthorizationSummary_ResellerRole, string(v.ResellerRole))
+	}
+	if v.SourceAuthorization != nil {
+		s.WriteString(schemas.ResaleAuthorizationSummary_SourceAuthorization, *v.SourceAuthorization)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ResaleAuthorizationSummary_Status, string(v.Status))
+	}
+}
+func (v *ResaleAuthorizationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResaleAuthorizationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResaleAuthorizationSummary_AvailabilityEndDate:
+			v.AvailabilityEndDate = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationSummary_AvailabilityEndDate, v.AvailabilityEndDate)
+		case schemas.ResaleAuthorizationSummary_CreatedDate:
+			v.CreatedDate = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationSummary_CreatedDate, v.CreatedDate)
+		case schemas.ResaleAuthorizationSummary_IssuerAccountId:
+			v.IssuerAccountId = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationSummary_IssuerAccountId, v.IssuerAccountId)
+		case schemas.ResaleAuthorizationSummary_ManufacturerAccountId:
+			v.ManufacturerAccountId = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationSummary_ManufacturerAccountId, v.ManufacturerAccountId)
+		case schemas.ResaleAuthorizationSummary_ManufacturerLegalName:
+			v.ManufacturerLegalName = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationSummary_ManufacturerLegalName, v.ManufacturerLegalName)
+		case schemas.ResaleAuthorizationSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationSummary_Name, v.Name)
+		case schemas.ResaleAuthorizationSummary_OfferExtendedStatus:
+			v.OfferExtendedStatus = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationSummary_OfferExtendedStatus, v.OfferExtendedStatus)
+		case schemas.ResaleAuthorizationSummary_ProductId:
+			v.ProductId = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationSummary_ProductId, v.ProductId)
+		case schemas.ResaleAuthorizationSummary_ProductName:
+			v.ProductName = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationSummary_ProductName, v.ProductName)
+		case schemas.ResaleAuthorizationSummary_ResellerAccountID:
+			v.ResellerAccountID = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationSummary_ResellerAccountID, v.ResellerAccountID)
+		case schemas.ResaleAuthorizationSummary_ResellerLegalName:
+			v.ResellerLegalName = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationSummary_ResellerLegalName, v.ResellerLegalName)
+		case schemas.ResaleAuthorizationSummary_ResellerRole:
+			var ev string
+			if err := d.ReadString(schemas.ResaleAuthorizationSummary_ResellerRole, &ev); err != nil {
+				return err
+			}
+			v.ResellerRole = ResaleAuthorizationResellerRoleString(ev)
+			return nil
+		case schemas.ResaleAuthorizationSummary_SourceAuthorization:
+			v.SourceAuthorization = new(string)
+			return d.ReadString(schemas.ResaleAuthorizationSummary_SourceAuthorization, v.SourceAuthorization)
+		case schemas.ResaleAuthorizationSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.ResaleAuthorizationSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ResaleAuthorizationStatusString(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Object that allows filtering on entity id of a SaaS product.
@@ -1561,6 +7158,27 @@ type SaaSProductEntityIdFilter struct {
 	ValueList []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *SaaSProductEntityIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SaaSProductEntityIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SaaSProductEntityIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeSaaSProductEntityIdFilterValueList(s, schemas.SaaSProductEntityIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *SaaSProductEntityIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SaaSProductEntityIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SaaSProductEntityIdFilter_ValueList:
+			return deserializeSaaSProductEntityIdFilterValueList(d, schemas.SaaSProductEntityIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
 }
 
 // Object containing all the filter fields for SaaS products. Client can add only
@@ -1582,6 +7200,54 @@ type SaaSProductFilters struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SaaSProductFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SaaSProductFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SaaSProductFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EntityId != nil {
+		s.WriteStruct(schemas.SaaSProductFilters_EntityId)
+		v.EntityId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastModifiedDate != nil {
+		s.WriteStruct(schemas.SaaSProductFilters_LastModifiedDate)
+		v.LastModifiedDate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProductTitle != nil {
+		s.WriteStruct(schemas.SaaSProductFilters_ProductTitle)
+		v.ProductTitle.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Visibility != nil {
+		s.WriteStruct(schemas.SaaSProductFilters_Visibility)
+		v.Visibility.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SaaSProductFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SaaSProductFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SaaSProductFilters_EntityId:
+			v.EntityId = &SaaSProductEntityIdFilter{}
+			return v.EntityId.Deserialize(d)
+		case schemas.SaaSProductFilters_LastModifiedDate:
+			v.LastModifiedDate = &SaaSProductLastModifiedDateFilter{}
+			return v.LastModifiedDate.Deserialize(d)
+		case schemas.SaaSProductFilters_ProductTitle:
+			v.ProductTitle = &SaaSProductTitleFilter{}
+			return v.ProductTitle.Deserialize(d)
+		case schemas.SaaSProductFilters_Visibility:
+			v.Visibility = &SaaSProductVisibilityFilter{}
+			return v.Visibility.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Object that allows filtering based on the last modified date of SaaS products
 type SaaSProductLastModifiedDateFilter struct {
 
@@ -1589,6 +7255,30 @@ type SaaSProductLastModifiedDateFilter struct {
 	DateRange *SaaSProductLastModifiedDateFilterDateRange
 
 	noSmithyDocumentSerde
+}
+
+func (v *SaaSProductLastModifiedDateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SaaSProductLastModifiedDateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SaaSProductLastModifiedDateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DateRange != nil {
+		s.WriteStruct(schemas.SaaSProductLastModifiedDateFilter_DateRange)
+		v.DateRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SaaSProductLastModifiedDateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SaaSProductLastModifiedDateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SaaSProductLastModifiedDateFilter_DateRange:
+			v.DateRange = &SaaSProductLastModifiedDateFilterDateRange{}
+			return v.DateRange.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Object that contains date range of the last modified date to be filtered on.
@@ -1602,6 +7292,34 @@ type SaaSProductLastModifiedDateFilterDateRange struct {
 	BeforeValue *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *SaaSProductLastModifiedDateFilterDateRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SaaSProductLastModifiedDateFilterDateRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SaaSProductLastModifiedDateFilterDateRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AfterValue != nil {
+		s.WriteString(schemas.SaaSProductLastModifiedDateFilterDateRange_AfterValue, *v.AfterValue)
+	}
+	if v.BeforeValue != nil {
+		s.WriteString(schemas.SaaSProductLastModifiedDateFilterDateRange_BeforeValue, *v.BeforeValue)
+	}
+}
+func (v *SaaSProductLastModifiedDateFilterDateRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SaaSProductLastModifiedDateFilterDateRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SaaSProductLastModifiedDateFilterDateRange_AfterValue:
+			v.AfterValue = new(string)
+			return d.ReadString(schemas.SaaSProductLastModifiedDateFilterDateRange_AfterValue, v.AfterValue)
+		case schemas.SaaSProductLastModifiedDateFilterDateRange_BeforeValue:
+			v.BeforeValue = new(string)
+			return d.ReadString(schemas.SaaSProductLastModifiedDateFilterDateRange_BeforeValue, v.BeforeValue)
+		}
+		return nil
+	})
 }
 
 // Objects that allows sorting on SaaS products based on certain fields and
@@ -1618,6 +7336,42 @@ type SaaSProductSort struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SaaSProductSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SaaSProductSort)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SaaSProductSort) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SortBy != "" {
+		s.WriteString(schemas.SaaSProductSort_SortBy, string(v.SortBy))
+	}
+	if v.SortOrder != "" {
+		s.WriteString(schemas.SaaSProductSort_SortOrder, string(v.SortOrder))
+	}
+}
+func (v *SaaSProductSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SaaSProductSort, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SaaSProductSort_SortBy:
+			var ev string
+			if err := d.ReadString(schemas.SaaSProductSort_SortBy, &ev); err != nil {
+				return err
+			}
+			v.SortBy = SaaSProductSortBy(ev)
+			return nil
+		case schemas.SaaSProductSort_SortOrder:
+			var ev string
+			if err := d.ReadString(schemas.SaaSProductSort_SortOrder, &ev); err != nil {
+				return err
+			}
+			v.SortOrder = SortOrder(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Object that contains summarized information about a SaaS product.
 type SaaSProductSummary struct {
 
@@ -1628,6 +7382,38 @@ type SaaSProductSummary struct {
 	Visibility SaaSProductVisibilityString
 
 	noSmithyDocumentSerde
+}
+
+func (v *SaaSProductSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SaaSProductSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SaaSProductSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ProductTitle != nil {
+		s.WriteString(schemas.SaaSProductSummary_ProductTitle, *v.ProductTitle)
+	}
+	if v.Visibility != "" {
+		s.WriteString(schemas.SaaSProductSummary_Visibility, string(v.Visibility))
+	}
+}
+func (v *SaaSProductSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SaaSProductSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SaaSProductSummary_ProductTitle:
+			v.ProductTitle = new(string)
+			return d.ReadString(schemas.SaaSProductSummary_ProductTitle, v.ProductTitle)
+		case schemas.SaaSProductSummary_Visibility:
+			var ev string
+			if err := d.ReadString(schemas.SaaSProductSummary_Visibility, &ev); err != nil {
+				return err
+			}
+			v.Visibility = SaaSProductVisibilityString(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Object that allows filtering on product title.
@@ -1643,6 +7429,33 @@ type SaaSProductTitleFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SaaSProductTitleFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SaaSProductTitleFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SaaSProductTitleFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeSaaSProductTitleFilterValueList(s, schemas.SaaSProductTitleFilter_ValueList, v.ValueList)
+	}
+	if v.WildCardValue != nil {
+		s.WriteString(schemas.SaaSProductTitleFilter_WildCardValue, *v.WildCardValue)
+	}
+}
+func (v *SaaSProductTitleFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SaaSProductTitleFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SaaSProductTitleFilter_ValueList:
+			return deserializeSaaSProductTitleFilterValueList(d, schemas.SaaSProductTitleFilter_ValueList, &v.ValueList)
+		case schemas.SaaSProductTitleFilter_WildCardValue:
+			v.WildCardValue = new(string)
+			return d.ReadString(schemas.SaaSProductTitleFilter_WildCardValue, v.WildCardValue)
+		}
+		return nil
+	})
+}
+
 // Object that allows filtering on the visibility of the product in the AWS
 // Marketplace.
 type SaaSProductVisibilityFilter struct {
@@ -1651,6 +7464,140 @@ type SaaSProductVisibilityFilter struct {
 	ValueList []SaaSProductVisibilityString
 
 	noSmithyDocumentSerde
+}
+
+func (v *SaaSProductVisibilityFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SaaSProductVisibilityFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SaaSProductVisibilityFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeSaaSProductVisibilityFilterValueList(s, schemas.SaaSProductVisibilityFilter_ValueList, v.ValueList)
+	}
+}
+func (v *SaaSProductVisibilityFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SaaSProductVisibilityFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SaaSProductVisibilityFilter_ValueList:
+			return deserializeSaaSProductVisibilityFilterValueList(d, schemas.SaaSProductVisibilityFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
+// The content recommendations for a solution listing, with one member for each
+// listing field. A member is absent if nothing is recommended for that field.
+type SolutionContentRecommendations struct {
+
+	// The sources that the recommendations are based on. You can have up to 5
+	// sources. The list is empty if there are none.
+	//
+	// This member is required.
+	Citations []RecommendationCitation
+
+	// The recommendation for the additional resources. Each alternative has up to 8
+	// resources.
+	AdditionalResources *ContentRecommendation
+
+	// The recommendation for the case studies of the solution. Each alternative has
+	// up to 20 case studies.
+	CaseStudies *ContentRecommendation
+
+	// The recommendation for the integration details of the solution.
+	IntegrationDetails *ContentRecommendation
+
+	// The recommendation for the long description of the solution.
+	LongDescription *ContentRecommendation
+
+	// The recommendation for the value proposition of the solution.
+	ShortDescription *ContentRecommendation
+
+	// The recommendation for the external title of the solution.
+	Title *ContentRecommendation
+
+	// The recommendation for the use cases of the solution.
+	UseCases *ContentRecommendation
+
+	noSmithyDocumentSerde
+}
+
+func (v *SolutionContentRecommendations) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SolutionContentRecommendations)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SolutionContentRecommendations) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdditionalResources != nil {
+		s.WriteStruct(schemas.SolutionContentRecommendations_AdditionalResources)
+		v.AdditionalResources.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CaseStudies != nil {
+		s.WriteStruct(schemas.SolutionContentRecommendations_CaseStudies)
+		v.CaseStudies.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Citations != nil {
+		serializeCitationList(s, schemas.SolutionContentRecommendations_Citations, v.Citations)
+	}
+	if v.IntegrationDetails != nil {
+		s.WriteStruct(schemas.SolutionContentRecommendations_IntegrationDetails)
+		v.IntegrationDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LongDescription != nil {
+		s.WriteStruct(schemas.SolutionContentRecommendations_LongDescription)
+		v.LongDescription.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ShortDescription != nil {
+		s.WriteStruct(schemas.SolutionContentRecommendations_ShortDescription)
+		v.ShortDescription.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Title != nil {
+		s.WriteStruct(schemas.SolutionContentRecommendations_Title)
+		v.Title.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UseCases != nil {
+		s.WriteStruct(schemas.SolutionContentRecommendations_UseCases)
+		v.UseCases.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SolutionContentRecommendations) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SolutionContentRecommendations, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SolutionContentRecommendations_AdditionalResources:
+			v.AdditionalResources = &ContentRecommendation{}
+			return v.AdditionalResources.Deserialize(d)
+		case schemas.SolutionContentRecommendations_CaseStudies:
+			v.CaseStudies = &ContentRecommendation{}
+			return v.CaseStudies.Deserialize(d)
+		case schemas.SolutionContentRecommendations_Citations:
+			return deserializeCitationList(d, schemas.SolutionContentRecommendations_Citations, &v.Citations)
+		case schemas.SolutionContentRecommendations_IntegrationDetails:
+			v.IntegrationDetails = &ContentRecommendation{}
+			return v.IntegrationDetails.Deserialize(d)
+		case schemas.SolutionContentRecommendations_LongDescription:
+			v.LongDescription = &ContentRecommendation{}
+			return v.LongDescription.Deserialize(d)
+		case schemas.SolutionContentRecommendations_ShortDescription:
+			v.ShortDescription = &ContentRecommendation{}
+			return v.ShortDescription.Deserialize(d)
+		case schemas.SolutionContentRecommendations_Title:
+			v.Title = &ContentRecommendation{}
+			return v.Title.Deserialize(d)
+		case schemas.SolutionContentRecommendations_UseCases:
+			v.UseCases = &ContentRecommendation{}
+			return v.UseCases.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // An object that contains two attributes, SortBy and SortOrder .
@@ -1670,6 +7617,672 @@ type Sort struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Sort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Sort)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Sort) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SortBy != nil {
+		s.WriteString(schemas.Sort_SortBy, *v.SortBy)
+	}
+	if v.SortOrder != "" {
+		s.WriteString(schemas.Sort_SortOrder, string(v.SortOrder))
+	}
+}
+func (v *Sort) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Sort, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Sort_SortBy:
+			v.SortBy = new(string)
+			return d.ReadString(schemas.Sort_SortBy, v.SortBy)
+		case schemas.Sort_SortOrder:
+			var ev string
+			if err := d.ReadString(schemas.Sort_SortOrder, &ev); err != nil {
+				return err
+			}
+			v.SortOrder = SortOrder(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The filter for the date a subsidiary authorization was created.
+type SubsidiaryAuthorizationCreatedDateFilter struct {
+
+	// A date range to filter by. The operation returns subsidiary authorizations with
+	// creation dates that fall within this range.
+	DateRange *SubsidiaryAuthorizationCreatedDateFilterDateRange
+
+	noSmithyDocumentSerde
+}
+
+func (v *SubsidiaryAuthorizationCreatedDateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubsidiaryAuthorizationCreatedDateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubsidiaryAuthorizationCreatedDateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DateRange != nil {
+		s.WriteStruct(schemas.SubsidiaryAuthorizationCreatedDateFilter_DateRange)
+		v.DateRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SubsidiaryAuthorizationCreatedDateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubsidiaryAuthorizationCreatedDateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubsidiaryAuthorizationCreatedDateFilter_DateRange:
+			v.DateRange = &SubsidiaryAuthorizationCreatedDateFilterDateRange{}
+			return v.DateRange.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A date range for filtering subsidiary authorizations by creation date.
+type SubsidiaryAuthorizationCreatedDateFilterDateRange struct {
+
+	// The start date (inclusive) of the date range. The operation returns subsidiary
+	// authorizations created on or after this date.
+	AfterValue *string
+
+	// The end date (inclusive) of the date range. The operation returns subsidiary
+	// authorizations created on or before this date.
+	BeforeValue *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SubsidiaryAuthorizationCreatedDateFilterDateRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubsidiaryAuthorizationCreatedDateFilterDateRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubsidiaryAuthorizationCreatedDateFilterDateRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AfterValue != nil {
+		s.WriteString(schemas.SubsidiaryAuthorizationCreatedDateFilterDateRange_AfterValue, *v.AfterValue)
+	}
+	if v.BeforeValue != nil {
+		s.WriteString(schemas.SubsidiaryAuthorizationCreatedDateFilterDateRange_BeforeValue, *v.BeforeValue)
+	}
+}
+func (v *SubsidiaryAuthorizationCreatedDateFilterDateRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubsidiaryAuthorizationCreatedDateFilterDateRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubsidiaryAuthorizationCreatedDateFilterDateRange_AfterValue:
+			v.AfterValue = new(string)
+			return d.ReadString(schemas.SubsidiaryAuthorizationCreatedDateFilterDateRange_AfterValue, v.AfterValue)
+		case schemas.SubsidiaryAuthorizationCreatedDateFilterDateRange_BeforeValue:
+			v.BeforeValue = new(string)
+			return d.ReadString(schemas.SubsidiaryAuthorizationCreatedDateFilterDateRange_BeforeValue, v.BeforeValue)
+		}
+		return nil
+	})
+}
+
+// The filter for subsidiary authorization entity IDs. Each ID begins with
+// subauthz- followed by 13 alphanumeric characters.
+type SubsidiaryAuthorizationEntityIdFilter struct {
+
+	// A list of entity IDs to filter by. The operation returns subsidiary
+	// authorizations with an entity ID that matches any value in this list. You can
+	// include up to 10 entity IDs in this list.
+	ValueList []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SubsidiaryAuthorizationEntityIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubsidiaryAuthorizationEntityIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubsidiaryAuthorizationEntityIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeSubsidiaryAuthorizationEntityIdFilterValueList(s, schemas.SubsidiaryAuthorizationEntityIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *SubsidiaryAuthorizationEntityIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubsidiaryAuthorizationEntityIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubsidiaryAuthorizationEntityIdFilter_ValueList:
+			return deserializeSubsidiaryAuthorizationEntityIdFilterValueList(d, schemas.SubsidiaryAuthorizationEntityIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
+// The filters that you can use with the ListEntities operation to filter
+// subsidiary authorizations. You can filter by EntityId , Status , ResourceId ,
+// ResourceName , Name , SubsidiaryAccountId , CreatedDate , and LastModifiedDate .
+// You can add only one wildcard filter in a single ListEntities request.
+type SubsidiaryAuthorizationFilters struct {
+
+	// A filter that matches subsidiary authorizations by creation date.
+	CreatedDate *SubsidiaryAuthorizationCreatedDateFilter
+
+	// A filter that matches subsidiary authorizations by entity ID.
+	EntityId *SubsidiaryAuthorizationEntityIdFilter
+
+	// A filter that matches subsidiary authorizations by last modified date.
+	LastModifiedDate *SubsidiaryAuthorizationLastModifiedDateFilter
+
+	// A filter that matches subsidiary authorizations by name.
+	Name *SubsidiaryAuthorizationNameFilter
+
+	// A filter that matches subsidiary authorizations by the ID of the authorized
+	// resource.
+	ResourceId *SubsidiaryAuthorizationResourceIdFilter
+
+	// A filter that matches subsidiary authorizations by the name of the authorized
+	// resource.
+	ResourceName *SubsidiaryAuthorizationResourceNameFilter
+
+	// A filter that matches subsidiary authorizations by status.
+	Status *SubsidiaryAuthorizationStatusFilter
+
+	// A filter that matches subsidiary authorizations by the AWS account ID of the
+	// subsidiary account.
+	SubsidiaryAccountId *SubsidiaryAuthorizationSubsidiaryAccountIdFilter
+
+	noSmithyDocumentSerde
+}
+
+func (v *SubsidiaryAuthorizationFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubsidiaryAuthorizationFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubsidiaryAuthorizationFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedDate != nil {
+		s.WriteStruct(schemas.SubsidiaryAuthorizationFilters_CreatedDate)
+		v.CreatedDate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EntityId != nil {
+		s.WriteStruct(schemas.SubsidiaryAuthorizationFilters_EntityId)
+		v.EntityId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastModifiedDate != nil {
+		s.WriteStruct(schemas.SubsidiaryAuthorizationFilters_LastModifiedDate)
+		v.LastModifiedDate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteStruct(schemas.SubsidiaryAuthorizationFilters_Name)
+		v.Name.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ResourceId != nil {
+		s.WriteStruct(schemas.SubsidiaryAuthorizationFilters_ResourceId)
+		v.ResourceId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ResourceName != nil {
+		s.WriteStruct(schemas.SubsidiaryAuthorizationFilters_ResourceName)
+		v.ResourceName.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.SubsidiaryAuthorizationFilters_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SubsidiaryAccountId != nil {
+		s.WriteStruct(schemas.SubsidiaryAuthorizationFilters_SubsidiaryAccountId)
+		v.SubsidiaryAccountId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SubsidiaryAuthorizationFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubsidiaryAuthorizationFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubsidiaryAuthorizationFilters_CreatedDate:
+			v.CreatedDate = &SubsidiaryAuthorizationCreatedDateFilter{}
+			return v.CreatedDate.Deserialize(d)
+		case schemas.SubsidiaryAuthorizationFilters_EntityId:
+			v.EntityId = &SubsidiaryAuthorizationEntityIdFilter{}
+			return v.EntityId.Deserialize(d)
+		case schemas.SubsidiaryAuthorizationFilters_LastModifiedDate:
+			v.LastModifiedDate = &SubsidiaryAuthorizationLastModifiedDateFilter{}
+			return v.LastModifiedDate.Deserialize(d)
+		case schemas.SubsidiaryAuthorizationFilters_Name:
+			v.Name = &SubsidiaryAuthorizationNameFilter{}
+			return v.Name.Deserialize(d)
+		case schemas.SubsidiaryAuthorizationFilters_ResourceId:
+			v.ResourceId = &SubsidiaryAuthorizationResourceIdFilter{}
+			return v.ResourceId.Deserialize(d)
+		case schemas.SubsidiaryAuthorizationFilters_ResourceName:
+			v.ResourceName = &SubsidiaryAuthorizationResourceNameFilter{}
+			return v.ResourceName.Deserialize(d)
+		case schemas.SubsidiaryAuthorizationFilters_Status:
+			v.Status = &SubsidiaryAuthorizationStatusFilter{}
+			return v.Status.Deserialize(d)
+		case schemas.SubsidiaryAuthorizationFilters_SubsidiaryAccountId:
+			v.SubsidiaryAccountId = &SubsidiaryAuthorizationSubsidiaryAccountIdFilter{}
+			return v.SubsidiaryAccountId.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The filter for the date a subsidiary authorization was last modified.
+type SubsidiaryAuthorizationLastModifiedDateFilter struct {
+
+	// A date range to filter by. The operation returns subsidiary authorizations with
+	// last modified dates that fall within this range.
+	DateRange *SubsidiaryAuthorizationLastModifiedDateFilterDateRange
+
+	noSmithyDocumentSerde
+}
+
+func (v *SubsidiaryAuthorizationLastModifiedDateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubsidiaryAuthorizationLastModifiedDateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubsidiaryAuthorizationLastModifiedDateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DateRange != nil {
+		s.WriteStruct(schemas.SubsidiaryAuthorizationLastModifiedDateFilter_DateRange)
+		v.DateRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SubsidiaryAuthorizationLastModifiedDateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubsidiaryAuthorizationLastModifiedDateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubsidiaryAuthorizationLastModifiedDateFilter_DateRange:
+			v.DateRange = &SubsidiaryAuthorizationLastModifiedDateFilterDateRange{}
+			return v.DateRange.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A date range for filtering subsidiary authorizations by last modified date.
+type SubsidiaryAuthorizationLastModifiedDateFilterDateRange struct {
+
+	// The start date (inclusive) of the date range. The operation returns subsidiary
+	// authorizations last modified on or after this date.
+	AfterValue *string
+
+	// The end date (inclusive) of the date range. The operation returns subsidiary
+	// authorizations last modified on or before this date.
+	BeforeValue *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SubsidiaryAuthorizationLastModifiedDateFilterDateRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubsidiaryAuthorizationLastModifiedDateFilterDateRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubsidiaryAuthorizationLastModifiedDateFilterDateRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AfterValue != nil {
+		s.WriteString(schemas.SubsidiaryAuthorizationLastModifiedDateFilterDateRange_AfterValue, *v.AfterValue)
+	}
+	if v.BeforeValue != nil {
+		s.WriteString(schemas.SubsidiaryAuthorizationLastModifiedDateFilterDateRange_BeforeValue, *v.BeforeValue)
+	}
+}
+func (v *SubsidiaryAuthorizationLastModifiedDateFilterDateRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubsidiaryAuthorizationLastModifiedDateFilterDateRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubsidiaryAuthorizationLastModifiedDateFilterDateRange_AfterValue:
+			v.AfterValue = new(string)
+			return d.ReadString(schemas.SubsidiaryAuthorizationLastModifiedDateFilterDateRange_AfterValue, v.AfterValue)
+		case schemas.SubsidiaryAuthorizationLastModifiedDateFilterDateRange_BeforeValue:
+			v.BeforeValue = new(string)
+			return d.ReadString(schemas.SubsidiaryAuthorizationLastModifiedDateFilterDateRange_BeforeValue, v.BeforeValue)
+		}
+		return nil
+	})
+}
+
+// The filter for subsidiary authorization names.
+type SubsidiaryAuthorizationNameFilter struct {
+
+	// A list of names to filter by. The operation returns subsidiary authorizations
+	// with a name that matches any value in this list. You can include up to 10 names
+	// in this list.
+	ValueList []string
+
+	// A partial name to filter by. The operation returns subsidiary authorizations
+	// whose name contains this value. The value must be at least 3 characters.
+	WildCardValue *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SubsidiaryAuthorizationNameFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubsidiaryAuthorizationNameFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubsidiaryAuthorizationNameFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeSubsidiaryAuthorizationNameFilterValueList(s, schemas.SubsidiaryAuthorizationNameFilter_ValueList, v.ValueList)
+	}
+	if v.WildCardValue != nil {
+		s.WriteString(schemas.SubsidiaryAuthorizationNameFilter_WildCardValue, *v.WildCardValue)
+	}
+}
+func (v *SubsidiaryAuthorizationNameFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubsidiaryAuthorizationNameFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubsidiaryAuthorizationNameFilter_ValueList:
+			return deserializeSubsidiaryAuthorizationNameFilterValueList(d, schemas.SubsidiaryAuthorizationNameFilter_ValueList, &v.ValueList)
+		case schemas.SubsidiaryAuthorizationNameFilter_WildCardValue:
+			v.WildCardValue = new(string)
+			return d.ReadString(schemas.SubsidiaryAuthorizationNameFilter_WildCardValue, v.WildCardValue)
+		}
+		return nil
+	})
+}
+
+// The filter for the IDs of resources that subsidiary authorizations apply to.
+type SubsidiaryAuthorizationResourceIdFilter struct {
+
+	// A list of resource IDs to filter by. The operation returns subsidiary
+	// authorizations for resources with an ID that matches any value in this list. You
+	// can include up to 10 resource IDs in this list.
+	ValueList []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SubsidiaryAuthorizationResourceIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubsidiaryAuthorizationResourceIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubsidiaryAuthorizationResourceIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeSubsidiaryAuthorizationResourceIdFilterValueList(s, schemas.SubsidiaryAuthorizationResourceIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *SubsidiaryAuthorizationResourceIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubsidiaryAuthorizationResourceIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubsidiaryAuthorizationResourceIdFilter_ValueList:
+			return deserializeSubsidiaryAuthorizationResourceIdFilterValueList(d, schemas.SubsidiaryAuthorizationResourceIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
+// The filter for the names of resources that subsidiary authorizations apply to.
+type SubsidiaryAuthorizationResourceNameFilter struct {
+
+	// A list of resource names to filter by. The operation returns subsidiary
+	// authorizations for resources with a name that matches any value in this list.
+	// You can include up to 10 resource names in this list.
+	ValueList []string
+
+	// A partial resource name to filter by. The operation returns subsidiary
+	// authorizations for resources whose name contains this value. The value must be
+	// at least 3 characters.
+	WildCardValue *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SubsidiaryAuthorizationResourceNameFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubsidiaryAuthorizationResourceNameFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubsidiaryAuthorizationResourceNameFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeSubsidiaryAuthorizationResourceNameFilterValueList(s, schemas.SubsidiaryAuthorizationResourceNameFilter_ValueList, v.ValueList)
+	}
+	if v.WildCardValue != nil {
+		s.WriteString(schemas.SubsidiaryAuthorizationResourceNameFilter_WildCardValue, *v.WildCardValue)
+	}
+}
+func (v *SubsidiaryAuthorizationResourceNameFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubsidiaryAuthorizationResourceNameFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubsidiaryAuthorizationResourceNameFilter_ValueList:
+			return deserializeSubsidiaryAuthorizationResourceNameFilterValueList(d, schemas.SubsidiaryAuthorizationResourceNameFilter_ValueList, &v.ValueList)
+		case schemas.SubsidiaryAuthorizationResourceNameFilter_WildCardValue:
+			v.WildCardValue = new(string)
+			return d.ReadString(schemas.SubsidiaryAuthorizationResourceNameFilter_WildCardValue, v.WildCardValue)
+		}
+		return nil
+	})
+}
+
+// Specifies the field to sort subsidiary authorizations by and the order
+// (ascending or descending) to apply.
+type SubsidiaryAuthorizationSort struct {
+
+	// The field to sort subsidiary authorizations by. Valid values are EntityId ,
+	// Status , ResourceId , SubsidiaryAccountId , CreatedDate , and LastModifiedDate .
+	SortBy SubsidiaryAuthorizationSortBy
+
+	// The sorting order. Can be ASCENDING or DESCENDING . The default value is
+	// DESCENDING .
+	SortOrder SortOrder
+
+	noSmithyDocumentSerde
+}
+
+func (v *SubsidiaryAuthorizationSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubsidiaryAuthorizationSort)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubsidiaryAuthorizationSort) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SortBy != "" {
+		s.WriteString(schemas.SubsidiaryAuthorizationSort_SortBy, string(v.SortBy))
+	}
+	if v.SortOrder != "" {
+		s.WriteString(schemas.SubsidiaryAuthorizationSort_SortOrder, string(v.SortOrder))
+	}
+}
+func (v *SubsidiaryAuthorizationSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubsidiaryAuthorizationSort, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubsidiaryAuthorizationSort_SortBy:
+			var ev string
+			if err := d.ReadString(schemas.SubsidiaryAuthorizationSort_SortBy, &ev); err != nil {
+				return err
+			}
+			v.SortBy = SubsidiaryAuthorizationSortBy(ev)
+			return nil
+		case schemas.SubsidiaryAuthorizationSort_SortOrder:
+			var ev string
+			if err := d.ReadString(schemas.SubsidiaryAuthorizationSort_SortOrder, &ev); err != nil {
+				return err
+			}
+			v.SortOrder = SortOrder(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The filter for subsidiary authorization statuses.
+type SubsidiaryAuthorizationStatusFilter struct {
+
+	// A list of statuses to filter by. The operation returns subsidiary
+	// authorizations with a status that matches a value in this list. Valid values
+	// are:
+	//
+	//   - Draft - The subsidiary authorization was created but not yet released. The
+	//   subsidiary account can't see it.
+	//
+	//   - Active - The subsidiary account can use the subsidiary authorization to
+	//   create offers for the authorized product.
+	//
+	//   - Restricted - The subsidiary authorization was discarded while in Draft or
+	//   revoked while Active . It can't be used to create new offers. This status is
+	//   final.
+	ValueList []SubsidiaryAuthorizationStatusString
+
+	noSmithyDocumentSerde
+}
+
+func (v *SubsidiaryAuthorizationStatusFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubsidiaryAuthorizationStatusFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubsidiaryAuthorizationStatusFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeSubsidiaryAuthorizationStatusFilterValueList(s, schemas.SubsidiaryAuthorizationStatusFilter_ValueList, v.ValueList)
+	}
+}
+func (v *SubsidiaryAuthorizationStatusFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubsidiaryAuthorizationStatusFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubsidiaryAuthorizationStatusFilter_ValueList:
+			return deserializeSubsidiaryAuthorizationStatusFilterValueList(d, schemas.SubsidiaryAuthorizationStatusFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
+// The filter for the AWS account IDs of subsidiary accounts.
+type SubsidiaryAuthorizationSubsidiaryAccountIdFilter struct {
+
+	// A list of AWS account IDs to filter by. The operation returns subsidiary
+	// authorizations whose subsidiary account ID matches any value in this list. You
+	// can include up to 10 account IDs in this list.
+	ValueList []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SubsidiaryAuthorizationSubsidiaryAccountIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubsidiaryAuthorizationSubsidiaryAccountIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubsidiaryAuthorizationSubsidiaryAccountIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializeSubsidiaryAuthorizationSubsidiaryAccountIdFilterValueList(s, schemas.SubsidiaryAuthorizationSubsidiaryAccountIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *SubsidiaryAuthorizationSubsidiaryAccountIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubsidiaryAuthorizationSubsidiaryAccountIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubsidiaryAuthorizationSubsidiaryAccountIdFilter_ValueList:
+			return deserializeSubsidiaryAuthorizationSubsidiaryAccountIdFilterValueList(d, schemas.SubsidiaryAuthorizationSubsidiaryAccountIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
+// An object that contains summary information about a subsidiary authorization,
+// including its name, status, authorized resource, subsidiary account, and
+// creation date. A subsidiary authorization lets a seller authorize one of its
+// subsidiary accounts to create offers for one of its products.
+type SubsidiaryAuthorizationSummary struct {
+
+	// The date the subsidiary authorization was created.
+	CreatedDate *string
+
+	// The name of the subsidiary authorization.
+	Name *string
+
+	// The ID of the resource that the subsidiary authorization applies to. Currently,
+	// this is always a product ID, such as prod-example123 .
+	ResourceId *string
+
+	// The name of the resource that the subsidiary authorization applies to.
+	// Currently, this is always a product name.
+	ResourceName *string
+
+	// The status of the subsidiary authorization. Valid values are:
+	//
+	//   - Draft - The subsidiary authorization was created but not yet released. The
+	//   subsidiary account can't see it.
+	//
+	//   - Active - The subsidiary account can use the subsidiary authorization to
+	//   create offers for the authorized product.
+	//
+	//   - Restricted - The subsidiary authorization was discarded while in Draft or
+	//   revoked while Active . It can't be used to create new offers. This status is
+	//   final.
+	Status *string
+
+	// The 12-digit AWS account ID of the subsidiary account.
+	SubsidiaryAccountId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SubsidiaryAuthorizationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubsidiaryAuthorizationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubsidiaryAuthorizationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedDate != nil {
+		s.WriteString(schemas.SubsidiaryAuthorizationSummary_CreatedDate, *v.CreatedDate)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.SubsidiaryAuthorizationSummary_Name, *v.Name)
+	}
+	if v.ResourceId != nil {
+		s.WriteString(schemas.SubsidiaryAuthorizationSummary_ResourceId, *v.ResourceId)
+	}
+	if v.ResourceName != nil {
+		s.WriteString(schemas.SubsidiaryAuthorizationSummary_ResourceName, *v.ResourceName)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.SubsidiaryAuthorizationSummary_Status, *v.Status)
+	}
+	if v.SubsidiaryAccountId != nil {
+		s.WriteString(schemas.SubsidiaryAuthorizationSummary_SubsidiaryAccountId, *v.SubsidiaryAccountId)
+	}
+}
+func (v *SubsidiaryAuthorizationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubsidiaryAuthorizationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubsidiaryAuthorizationSummary_CreatedDate:
+			v.CreatedDate = new(string)
+			return d.ReadString(schemas.SubsidiaryAuthorizationSummary_CreatedDate, v.CreatedDate)
+		case schemas.SubsidiaryAuthorizationSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.SubsidiaryAuthorizationSummary_Name, v.Name)
+		case schemas.SubsidiaryAuthorizationSummary_ResourceId:
+			v.ResourceId = new(string)
+			return d.ReadString(schemas.SubsidiaryAuthorizationSummary_ResourceId, v.ResourceId)
+		case schemas.SubsidiaryAuthorizationSummary_ResourceName:
+			v.ResourceName = new(string)
+			return d.ReadString(schemas.SubsidiaryAuthorizationSummary_ResourceName, v.ResourceName)
+		case schemas.SubsidiaryAuthorizationSummary_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.SubsidiaryAuthorizationSummary_Status, v.Status)
+		case schemas.SubsidiaryAuthorizationSummary_SubsidiaryAccountId:
+			v.SubsidiaryAccountId = new(string)
+			return d.ReadString(schemas.SubsidiaryAuthorizationSummary_SubsidiaryAccountId, v.SubsidiaryAccountId)
+		}
+		return nil
+	})
+}
+
 // A list of objects specifying each key name and value.
 type Tag struct {
 
@@ -1686,6 +8299,251 @@ type Tag struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Tag) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Tag)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Tag) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.Tag_Key, *v.Key)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.Tag_Value, *v.Value)
+	}
+}
+func (v *Tag) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Tag, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Tag_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.Tag_Key, v.Key)
+		case schemas.Tag_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.Tag_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// A proposed text value for a listing field.
+type TextAlternative struct {
+
+	// Why this alternative is recommended.
+	//
+	// This member is required.
+	Rationale *string
+
+	// The proposed text. The limit of the field itself, such as 255 characters for a
+	// title, applies.
+	//
+	// This member is required.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TextAlternative) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TextAlternative)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TextAlternative) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Rationale != nil {
+		s.WriteString(schemas.TextAlternative_Rationale, *v.Rationale)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.TextAlternative_Value, *v.Value)
+	}
+}
+func (v *TextAlternative) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TextAlternative, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TextAlternative_Rationale:
+			v.Rationale = new(string)
+			return d.ReadString(schemas.TextAlternative_Rationale, v.Rationale)
+		case schemas.TextAlternative_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.TextAlternative_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// A proposed list of text values for a listing field.
+type TextListAlternative struct {
+
+	// Why this alternative is recommended.
+	//
+	// This member is required.
+	Rationale *string
+
+	// The proposed list of text values. The list has 1–15 items.
+	//
+	// This member is required.
+	Value []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TextListAlternative) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TextListAlternative)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TextListAlternative) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Rationale != nil {
+		s.WriteString(schemas.TextListAlternative_Rationale, *v.Rationale)
+	}
+	if v.Value != nil {
+		serializeFieldTextList(s, schemas.TextListAlternative_Value, v.Value)
+	}
+}
+func (v *TextListAlternative) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TextListAlternative, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TextListAlternative_Rationale:
+			v.Rationale = new(string)
+			return d.ReadString(schemas.TextListAlternative_Rationale, v.Rationale)
+		case schemas.TextListAlternative_Value:
+			return deserializeFieldTextList(d, schemas.TextListAlternative_Value, &v.Value)
+		}
+		return nil
+	})
+}
+
+// A proposed set of use cases for a solution.
+type UseCasesAlternative struct {
+
+	// Why this alternative is recommended.
+	//
+	// This member is required.
+	Rationale *string
+
+	// The proposed use cases, in ranked order.
+	//
+	// This member is required.
+	Value []ListingUseCase
+
+	noSmithyDocumentSerde
+}
+
+func (v *UseCasesAlternative) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UseCasesAlternative)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UseCasesAlternative) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Rationale != nil {
+		s.WriteString(schemas.UseCasesAlternative_Rationale, *v.Rationale)
+	}
+	if v.Value != nil {
+		serializeUseCaseList(s, schemas.UseCasesAlternative_Value, v.Value)
+	}
+}
+func (v *UseCasesAlternative) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UseCasesAlternative, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UseCasesAlternative_Rationale:
+			v.Rationale = new(string)
+			return d.ReadString(schemas.UseCasesAlternative_Rationale, v.Rationale)
+		case schemas.UseCasesAlternative_Value:
+			return deserializeUseCaseList(d, schemas.UseCasesAlternative_Value, &v.Value)
+		}
+		return nil
+	})
+}
+
+// Detailed information about a single request field that failed validation,
+// including the field's location, the reason it failed, and a human-readable
+// message.
+type ValidationExceptionField struct {
+
+	// The change type the failing field applies to, if the field is part of a change
+	// request. For example, AddDeliveryOptions .
+	ChangeType *string
+
+	// The entity identifier the failing field applies to, if the field is on a
+	// specific entity.
+	EntityId *string
+
+	// The entity type the failing field applies to, if the field is on a specific
+	// entity. For example, AmiProduct@1.0 .
+	EntityType *string
+
+	// The name of the request field that failed validation, expressed as a JSON path
+	// (for example, Details.DeliveryOptions[0].Type ).
+	Field *string
+
+	// A human-readable message describing why the field failed validation.
+	Message *string
+
+	// The reason the field failed validation.
+	Reason ValidationExceptionReason
+
+	noSmithyDocumentSerde
+}
+
+func (v *ValidationExceptionField) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ValidationExceptionField)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ValidationExceptionField) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeType != nil {
+		s.WriteString(schemas.ValidationExceptionField_ChangeType, *v.ChangeType)
+	}
+	if v.EntityId != nil {
+		s.WriteString(schemas.ValidationExceptionField_EntityId, *v.EntityId)
+	}
+	if v.EntityType != nil {
+		s.WriteString(schemas.ValidationExceptionField_EntityType, *v.EntityType)
+	}
+	if v.Field != nil {
+		s.WriteString(schemas.ValidationExceptionField_Field, *v.Field)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.ValidationExceptionField_Message, *v.Message)
+	}
+	if v.Reason != "" {
+		s.WriteString(schemas.ValidationExceptionField_Reason, string(v.Reason))
+	}
+}
+func (v *ValidationExceptionField) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ValidationExceptionField, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ValidationExceptionField_ChangeType:
+			v.ChangeType = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_ChangeType, v.ChangeType)
+		case schemas.ValidationExceptionField_EntityId:
+			v.EntityId = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_EntityId, v.EntityId)
+		case schemas.ValidationExceptionField_EntityType:
+			v.EntityType = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_EntityType, v.EntityType)
+		case schemas.ValidationExceptionField_Field:
+			v.Field = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_Field, v.Field)
+		case schemas.ValidationExceptionField_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_Message, v.Message)
+		case schemas.ValidationExceptionField_Reason:
+			var ev string
+			if err := d.ReadString(schemas.ValidationExceptionField_Reason, &ev); err != nil {
+				return err
+			}
+			v.Reason = ValidationExceptionReason(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 type noSmithyDocumentSerde = smithydocument.NoSerde
 
 // UnknownUnionMember is returned when a union member is returned over the wire,
@@ -1697,5 +8555,10 @@ type UnknownUnionMember struct {
 	noSmithyDocumentSerde
 }
 
-func (*UnknownUnionMember) isEntityTypeFilters() {}
-func (*UnknownUnionMember) isEntityTypeSort()    {}
+func (*UnknownUnionMember) isContentAlternatives()    {}
+func (*UnknownUnionMember) isControlSummary()         {}
+func (*UnknownUnionMember) isEntityTypeFilters()      {}
+func (*UnknownUnionMember) isEntityTypeSort()         {}
+func (*UnknownUnionMember) isFrameworkFilters()       {}
+func (*UnknownUnionMember) isFrameworkSummary()       {}
+func (*UnknownUnionMember) isListingRecommendations() {}

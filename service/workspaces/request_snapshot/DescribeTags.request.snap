@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/DescribeTags
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿jResourceIdn__ResourceId__ÿ

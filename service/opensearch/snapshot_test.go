@@ -98,6 +98,18 @@ func TestCheckSnapshot_AddDirectQueryDataSource(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_AddReplicationPeer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AddReplicationPeer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AddReplicationPeer")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_AddTags(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AddTags(context.Background(), nil, func(o *Options) {
@@ -134,6 +146,18 @@ func TestCheckSnapshot_AssociatePackages(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_AttachDataSource(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AttachDataSource(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AttachDataSource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_AuthorizeVpcEndpointAccess(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AuthorizeVpcEndpointAccess(context.Background(), nil, func(o *Options) {
@@ -158,11 +182,35 @@ func TestCheckSnapshot_CancelDomainConfigChange(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CancelIngestionJob(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CancelIngestionJob(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CancelIngestionJob")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CancelServiceSoftwareUpdate(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CancelServiceSoftwareUpdate(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "CancelServiceSoftwareUpdate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CompareDomainConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CompareDomainConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CompareDomainConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -199,6 +247,30 @@ func TestCheckSnapshot_CreateIndex(t *testing.T) {
 	_, err := svc.CreateIndex(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "CreateIndex")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateIngestionJob(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateIngestionJob(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateIngestionJob")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateIngestionStream(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateIngestionStream(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateIngestionStream")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -314,6 +386,18 @@ func TestCheckSnapshot_DeleteIndex(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteIngestionStream(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteIngestionStream(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteIngestionStream")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteOutboundConnection(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteOutboundConnection(context.Background(), nil, func(o *Options) {
@@ -355,6 +439,18 @@ func TestCheckSnapshot_DeregisterCapability(t *testing.T) {
 	_, err := svc.DeregisterCapability(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeregisterCapability")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeDataSourceAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeDataSourceAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeDataSourceAttachment")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -427,6 +523,18 @@ func TestCheckSnapshot_DescribeDomainNodes(t *testing.T) {
 	_, err := svc.DescribeDomainNodes(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DescribeDomainNodes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeDomainReplication(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeDomainReplication(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeDomainReplication")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -554,6 +662,18 @@ func TestCheckSnapshot_DescribeVpcEndpoints(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DetachDataSource(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DetachDataSource(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DetachDataSource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DissociatePackage(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DissociatePackage(context.Background(), nil, func(o *Options) {
@@ -571,6 +691,18 @@ func TestCheckSnapshot_DissociatePackages(t *testing.T) {
 	_, err := svc.DissociatePackages(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DissociatePackages")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_FailoverReplication(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.FailoverReplication(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "FailoverReplication")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -674,6 +806,42 @@ func TestCheckSnapshot_GetIndex(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetIngestionJob(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetIngestionJob(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetIngestionJob")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetIngestionStream(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetIngestionStream(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetIngestionStream")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetMigration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetMigration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetMigration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetPackageVersionHistory(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetPackageVersionHistory(context.Background(), nil, func(o *Options) {
@@ -710,11 +878,35 @@ func TestCheckSnapshot_GetUpgradeStatus(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_InsightFeedback(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.InsightFeedback(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "InsightFeedback")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListApplications(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListApplications(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListApplications")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListDataSourceAttachments(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListDataSourceAttachments(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListDataSourceAttachments")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -782,6 +974,30 @@ func TestCheckSnapshot_ListDomainsForPackage(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListIngestionJobs(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListIngestionJobs(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListIngestionJobs")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListIngestionStreams(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListIngestionStreams(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListIngestionStreams")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListInsights(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListInsights(context.Background(), nil, func(o *Options) {
@@ -799,6 +1015,18 @@ func TestCheckSnapshot_ListInstanceTypeDetails(t *testing.T) {
 	_, err := svc.ListInstanceTypeDetails(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListInstanceTypeDetails")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListMigrations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListMigrations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListMigrations")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -938,6 +1166,18 @@ func TestCheckSnapshot_RejectInboundConnection(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_RemoveReplicationPeer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RemoveReplicationPeer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "RemoveReplicationPeer")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_RemoveTags(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.RemoveTags(context.Background(), nil, func(o *Options) {
@@ -986,6 +1226,18 @@ func TestCheckSnapshot_StartDomainMaintenance(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_StartMigration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartMigration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StartMigration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_StartServiceSoftwareUpdate(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StartServiceSoftwareUpdate(context.Background(), nil, func(o *Options) {
@@ -998,11 +1250,35 @@ func TestCheckSnapshot_StartServiceSoftwareUpdate(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_SwitchoverReplication(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SwitchoverReplication(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "SwitchoverReplication")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateApplication(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateApplication(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "UpdateApplication")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateClone(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateClone(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateClone")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1153,6 +1429,18 @@ func TestUpdateSnapshot_AddDirectQueryDataSource(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_AddReplicationPeer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AddReplicationPeer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AddReplicationPeer")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_AddTags(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AddTags(context.Background(), nil, func(o *Options) {
@@ -1189,6 +1477,18 @@ func TestUpdateSnapshot_AssociatePackages(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_AttachDataSource(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AttachDataSource(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AttachDataSource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_AuthorizeVpcEndpointAccess(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AuthorizeVpcEndpointAccess(context.Background(), nil, func(o *Options) {
@@ -1213,11 +1513,35 @@ func TestUpdateSnapshot_CancelDomainConfigChange(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CancelIngestionJob(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CancelIngestionJob(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CancelIngestionJob")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CancelServiceSoftwareUpdate(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CancelServiceSoftwareUpdate(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CancelServiceSoftwareUpdate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CompareDomainConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CompareDomainConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CompareDomainConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1254,6 +1578,30 @@ func TestUpdateSnapshot_CreateIndex(t *testing.T) {
 	_, err := svc.CreateIndex(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreateIndex")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateIngestionJob(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateIngestionJob(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateIngestionJob")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateIngestionStream(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateIngestionStream(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateIngestionStream")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1369,6 +1717,18 @@ func TestUpdateSnapshot_DeleteIndex(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteIngestionStream(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteIngestionStream(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteIngestionStream")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteOutboundConnection(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteOutboundConnection(context.Background(), nil, func(o *Options) {
@@ -1410,6 +1770,18 @@ func TestUpdateSnapshot_DeregisterCapability(t *testing.T) {
 	_, err := svc.DeregisterCapability(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeregisterCapability")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeDataSourceAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeDataSourceAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeDataSourceAttachment")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1482,6 +1854,18 @@ func TestUpdateSnapshot_DescribeDomainNodes(t *testing.T) {
 	_, err := svc.DescribeDomainNodes(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DescribeDomainNodes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeDomainReplication(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeDomainReplication(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeDomainReplication")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1609,6 +1993,18 @@ func TestUpdateSnapshot_DescribeVpcEndpoints(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DetachDataSource(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DetachDataSource(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DetachDataSource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DissociatePackage(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DissociatePackage(context.Background(), nil, func(o *Options) {
@@ -1626,6 +2022,18 @@ func TestUpdateSnapshot_DissociatePackages(t *testing.T) {
 	_, err := svc.DissociatePackages(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DissociatePackages")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_FailoverReplication(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.FailoverReplication(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "FailoverReplication")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1729,6 +2137,42 @@ func TestUpdateSnapshot_GetIndex(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetIngestionJob(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetIngestionJob(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetIngestionJob")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetIngestionStream(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetIngestionStream(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetIngestionStream")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetMigration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetMigration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetMigration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetPackageVersionHistory(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetPackageVersionHistory(context.Background(), nil, func(o *Options) {
@@ -1765,11 +2209,35 @@ func TestUpdateSnapshot_GetUpgradeStatus(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_InsightFeedback(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.InsightFeedback(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "InsightFeedback")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListApplications(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListApplications(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListApplications")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListDataSourceAttachments(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListDataSourceAttachments(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListDataSourceAttachments")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1837,6 +2305,30 @@ func TestUpdateSnapshot_ListDomainsForPackage(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListIngestionJobs(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListIngestionJobs(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListIngestionJobs")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListIngestionStreams(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListIngestionStreams(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListIngestionStreams")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListInsights(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListInsights(context.Background(), nil, func(o *Options) {
@@ -1854,6 +2346,18 @@ func TestUpdateSnapshot_ListInstanceTypeDetails(t *testing.T) {
 	_, err := svc.ListInstanceTypeDetails(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListInstanceTypeDetails")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListMigrations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListMigrations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListMigrations")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1993,6 +2497,18 @@ func TestUpdateSnapshot_RejectInboundConnection(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_RemoveReplicationPeer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RemoveReplicationPeer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "RemoveReplicationPeer")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_RemoveTags(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.RemoveTags(context.Background(), nil, func(o *Options) {
@@ -2041,6 +2557,18 @@ func TestUpdateSnapshot_StartDomainMaintenance(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_StartMigration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartMigration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StartMigration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_StartServiceSoftwareUpdate(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StartServiceSoftwareUpdate(context.Background(), nil, func(o *Options) {
@@ -2053,11 +2581,35 @@ func TestUpdateSnapshot_StartServiceSoftwareUpdate(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_SwitchoverReplication(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SwitchoverReplication(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "SwitchoverReplication")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_UpdateApplication(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateApplication(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateApplication")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateClone(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateClone(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateClone")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

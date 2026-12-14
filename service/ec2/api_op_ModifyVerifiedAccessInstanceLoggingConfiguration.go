@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies the logging configuration for the specified Amazon Web Services
@@ -55,6 +55,29 @@ type ModifyVerifiedAccessInstanceLoggingConfigurationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyVerifiedAccessInstanceLoggingConfigurationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyVerifiedAccessInstanceLoggingConfigurationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyVerifiedAccessInstanceLoggingConfigurationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessLogs != nil {
+		s.WriteStruct(schemas.ModifyVerifiedAccessInstanceLoggingConfigurationRequest_AccessLogs)
+		v.AccessLogs.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.ModifyVerifiedAccessInstanceLoggingConfigurationRequest_ClientToken, *v.ClientToken)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyVerifiedAccessInstanceLoggingConfigurationRequest_DryRun, *v.DryRun)
+	}
+	if v.VerifiedAccessInstanceId != nil {
+		s.WriteString(schemas.ModifyVerifiedAccessInstanceLoggingConfigurationRequest_VerifiedAccessInstanceId, *v.VerifiedAccessInstanceId)
+	}
+}
+
 type ModifyVerifiedAccessInstanceLoggingConfigurationOutput struct {
 
 	// The logging configuration for the Verified Access instance.
@@ -66,65 +89,44 @@ type ModifyVerifiedAccessInstanceLoggingConfigurationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyVerifiedAccessInstanceLoggingConfigurationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyVerifiedAccessInstanceLoggingConfigurationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyVerifiedAccessInstanceLoggingConfigurationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LoggingConfiguration != nil {
+		s.WriteStruct(schemas.ModifyVerifiedAccessInstanceLoggingConfigurationResult_LoggingConfiguration)
+		v.LoggingConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ModifyVerifiedAccessInstanceLoggingConfigurationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyVerifiedAccessInstanceLoggingConfigurationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyVerifiedAccessInstanceLoggingConfigurationResult_LoggingConfiguration:
+			v.LoggingConfiguration = &types.VerifiedAccessInstanceLoggingConfiguration{}
+			return v.LoggingConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyVerifiedAccessInstanceLoggingConfigurationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyVerifiedAccessInstanceLoggingConfiguration, schemas.ModifyVerifiedAccessInstanceLoggingConfigurationRequest, schemas.ModifyVerifiedAccessInstanceLoggingConfigurationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyVerifiedAccessInstanceLoggingConfiguration{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyVerifiedAccessInstanceLoggingConfiguration, schemas.ModifyVerifiedAccessInstanceLoggingConfigurationRequest, schemas.ModifyVerifiedAccessInstanceLoggingConfigurationResult), output: &ModifyVerifiedAccessInstanceLoggingConfigurationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyVerifiedAccessInstanceLoggingConfiguration{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyVerifiedAccessInstanceLoggingConfiguration"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -134,12 +136,6 @@ func (c *Client) addOperationModifyVerifiedAccessInstanceLoggingConfigurationMid
 		return err
 	}
 	if err = addOpModifyVerifiedAccessInstanceLoggingConfigurationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyVerifiedAccessInstanceLoggingConfiguration(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -152,12 +148,6 @@ func (c *Client) addOperationModifyVerifiedAccessInstanceLoggingConfigurationMid
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -197,12 +187,4 @@ func (m *idempotencyToken_initializeOpModifyVerifiedAccessInstanceLoggingConfigu
 }
 func addIdempotencyToken_opModifyVerifiedAccessInstanceLoggingConfigurationMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpModifyVerifiedAccessInstanceLoggingConfiguration{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opModifyVerifiedAccessInstanceLoggingConfiguration(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyVerifiedAccessInstanceLoggingConfiguration",
-	}
 }

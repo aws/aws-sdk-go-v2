@@ -4,16 +4,15 @@ package elasticbeanstalk
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elasticbeanstalk/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elasticbeanstalk/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
-// Launches an AWS Elastic Beanstalk environment for the specified application
-// using the specified configuration.
+// Launches an Elastic Beanstalk environment for the specified application using
+// the specified configuration.
 func (c *Client) CreateEnvironment(ctx context.Context, params *CreateEnvironmentInput, optFns ...func(*Options)) (*CreateEnvironmentOutput, error) {
 	if params == nil {
 		params = &CreateEnvironmentInput{}
@@ -64,20 +63,19 @@ type CreateEnvironmentInput struct {
 	// [Environment Manifest (env.yaml)]: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environment-cfg-manifest.html
 	GroupName *string
 
+	// The operations role feature of Elastic Beanstalk is in beta release and is
+	// subject to change.
+	//
 	// The Amazon Resource Name (ARN) of an existing IAM role to be used as the
 	// environment's operations role. If specified, Elastic Beanstalk uses the
 	// operations role for permissions to downstream services during this call and
 	// during subsequent calls acting on this environment. To specify an operations
-	// role, you must have the iam:PassRole permission for the role. For more
-	// information, see [Operations roles]in the AWS Elastic Beanstalk Developer Guide.
-	//
-	// [Operations roles]: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/iam-operationsrole.html
+	// role, you must have the iam:PassRole permission for the role.
 	OperationsRole *string
 
-	// If specified, AWS Elastic Beanstalk sets the specified configuration options to
-	// the requested value in the configuration set for the new environment. These
-	// override the values obtained from the solution stack or the configuration
-	// template.
+	// If specified, Elastic Beanstalk sets the specified configuration options to the
+	// requested value in the configuration set for the new environment. These override
+	// the values obtained from the solution stack or the configuration template.
 	OptionSettings []types.ConfigurationOptionSetting
 
 	// A list of custom user-defined configuration options to remove from the
@@ -85,8 +83,7 @@ type CreateEnvironmentInput struct {
 	OptionsToRemove []types.OptionSpecification
 
 	// The Amazon Resource Name (ARN) of the custom platform to use with the
-	// environment. For more information, see [Custom Platforms]in the AWS Elastic Beanstalk Developer
-	// Guide.
+	// environment. For more information, see [Custom Platforms]in the Elastic Beanstalk Developer Guide.
 	//
 	// If you specify PlatformArn , don't specify SolutionStackName .
 	//
@@ -96,7 +93,7 @@ type CreateEnvironmentInput struct {
 	// The name of an Elastic Beanstalk solution stack (platform version) to use with
 	// the environment. If specified, Elastic Beanstalk sets the configuration values
 	// to the default values associated with the specified solution stack. For a list
-	// of current solution stacks, see [Elastic Beanstalk Supported Platforms]in the AWS Elastic Beanstalk Platforms guide.
+	// of current solution stacks, see [Elastic Beanstalk Supported Platforms]in the Elastic Beanstalk Platforms guide.
 	//
 	// If you specify SolutionStackName , don't specify PlatformArn or TemplateName .
 	//
@@ -113,9 +110,10 @@ type CreateEnvironmentInput struct {
 	TemplateName *string
 
 	// Specifies the tier to use in creating this environment. The environment tier
-	// that you choose determines whether Elastic Beanstalk provisions resources to
-	// support a web application that handles HTTP(S) requests or a web application
-	// that handles background-processing tasks.
+	// that you choose determines whether Elastic Beanstalk provisions resources on
+	// Amazon EC2 instances or on an Amazon EKS cluster, and, for Amazon EC2, whether
+	// the environment serves HTTP(S) requests or processes background tasks from a
+	// queue.
 	Tier *types.EnvironmentTier
 
 	// The name of the application version to deploy.
@@ -125,6 +123,59 @@ type CreateEnvironmentInput struct {
 	VersionLabel *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateEnvironmentInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateEnvironmentMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateEnvironmentInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplicationName != nil {
+		s.WriteString(schemas.CreateEnvironmentMessage_ApplicationName, *v.ApplicationName)
+	}
+	if v.CNAMEPrefix != nil {
+		s.WriteString(schemas.CreateEnvironmentMessage_CNAMEPrefix, *v.CNAMEPrefix)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateEnvironmentMessage_Description, *v.Description)
+	}
+	if v.EnvironmentName != nil {
+		s.WriteString(schemas.CreateEnvironmentMessage_EnvironmentName, *v.EnvironmentName)
+	}
+	if v.GroupName != nil {
+		s.WriteString(schemas.CreateEnvironmentMessage_GroupName, *v.GroupName)
+	}
+	if v.OperationsRole != nil {
+		s.WriteString(schemas.CreateEnvironmentMessage_OperationsRole, *v.OperationsRole)
+	}
+	if v.OptionSettings != nil {
+		serializeConfigurationOptionSettingsList(s, schemas.CreateEnvironmentMessage_OptionSettings, v.OptionSettings)
+	}
+	if v.OptionsToRemove != nil {
+		serializeOptionsSpecifierList(s, schemas.CreateEnvironmentMessage_OptionsToRemove, v.OptionsToRemove)
+	}
+	if v.PlatformArn != nil {
+		s.WriteString(schemas.CreateEnvironmentMessage_PlatformArn, *v.PlatformArn)
+	}
+	if v.SolutionStackName != nil {
+		s.WriteString(schemas.CreateEnvironmentMessage_SolutionStackName, *v.SolutionStackName)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateEnvironmentMessage_Tags, v.Tags)
+	}
+	if v.TemplateName != nil {
+		s.WriteString(schemas.CreateEnvironmentMessage_TemplateName, *v.TemplateName)
+	}
+	if v.Tier != nil {
+		s.WriteStruct(schemas.CreateEnvironmentMessage_Tier)
+		v.Tier.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VersionLabel != nil {
+		s.WriteString(schemas.CreateEnvironmentMessage_VersionLabel, *v.VersionLabel)
+	}
 }
 
 // Describes the properties of an environment.
@@ -170,8 +221,8 @@ type CreateEnvironmentOutput struct {
 	// The name of this environment.
 	EnvironmentName *string
 
-	// Describes the health status of the environment. AWS Elastic Beanstalk indicates
-	// the failure levels for a running environment:
+	// Describes the health status of the environment. Elastic Beanstalk indicates the
+	// failure levels for a running environment:
 	//
 	//   - Red : Indicates the environment is not responsive. Occurs when three or more
 	//   consecutive failures occur for an environment.
@@ -194,16 +245,16 @@ type CreateEnvironmentOutput struct {
 	// [Health Colors and Statuses]: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/health-enhanced-status.html
 	HealthStatus types.EnvironmentHealthStatus
 
-	// The Amazon Resource Name (ARN) of the environment's operations role. For more
-	// information, see [Operations roles]in the AWS Elastic Beanstalk Developer Guide.
+	// The operations role feature of Elastic Beanstalk is in beta release and is
+	// subject to change.
 	//
-	// [Operations roles]: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/iam-operationsrole.html
+	// The Amazon Resource Name (ARN) of the environment's operations role.
 	OperationsRole *string
 
 	// The ARN of the platform version.
 	PlatformArn *string
 
-	// The description of the AWS resources used by this environment.
+	// The description of the Amazon Web Services resources used by this environment.
 	Resources *types.EnvironmentResourcesDescription
 
 	//  The name of the SolutionStack deployed with this environment.
@@ -211,7 +262,15 @@ type CreateEnvironmentOutput struct {
 
 	// The current operational status of the environment:
 	//
+	//   - Aborting : Environment is in the process of aborting a deployment.
+	//
 	//   - Launching : Environment is in the process of initial deployment.
+	//
+	//   - LinkingFrom : Environment is in the process of being linked to by another
+	//   environment. See [Environment links]for details.
+	//
+	//   - LinkingTo : Environment is in the process of linking to another environment.
+	//   See [Environment links]for details.
 	//
 	//   - Updating : Environment is in the process of updating its configuration
 	//   settings or application version.
@@ -222,6 +281,8 @@ type CreateEnvironmentOutput struct {
 	//   - Terminating : Environment is in the shut-down process.
 	//
 	//   - Terminated : Environment is not running.
+	//
+	// [Environment links]: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environment-cfg-links.html
 	Status types.EnvironmentStatus
 
 	// The name of the configuration template used to originally launch this
@@ -240,77 +301,183 @@ type CreateEnvironmentOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateEnvironmentOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EnvironmentDescription)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateEnvironmentOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AbortableOperationInProgress != nil {
+		s.WriteBool(schemas.EnvironmentDescription_AbortableOperationInProgress, *v.AbortableOperationInProgress)
+	}
+	if v.ApplicationName != nil {
+		s.WriteString(schemas.EnvironmentDescription_ApplicationName, *v.ApplicationName)
+	}
+	if v.CNAME != nil {
+		s.WriteString(schemas.EnvironmentDescription_CNAME, *v.CNAME)
+	}
+	if v.DateCreated != nil {
+		s.WriteTime(schemas.EnvironmentDescription_DateCreated, *v.DateCreated)
+	}
+	if v.DateUpdated != nil {
+		s.WriteTime(schemas.EnvironmentDescription_DateUpdated, *v.DateUpdated)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.EnvironmentDescription_Description, *v.Description)
+	}
+	if v.EndpointURL != nil {
+		s.WriteString(schemas.EnvironmentDescription_EndpointURL, *v.EndpointURL)
+	}
+	if v.EnvironmentArn != nil {
+		s.WriteString(schemas.EnvironmentDescription_EnvironmentArn, *v.EnvironmentArn)
+	}
+	if v.EnvironmentId != nil {
+		s.WriteString(schemas.EnvironmentDescription_EnvironmentId, *v.EnvironmentId)
+	}
+	if v.EnvironmentLinks != nil {
+		serializeEnvironmentLinks(s, schemas.EnvironmentDescription_EnvironmentLinks, v.EnvironmentLinks)
+	}
+	if v.EnvironmentName != nil {
+		s.WriteString(schemas.EnvironmentDescription_EnvironmentName, *v.EnvironmentName)
+	}
+	if v.Health != "" {
+		s.WriteString(schemas.EnvironmentDescription_Health, string(v.Health))
+	}
+	if v.HealthStatus != "" {
+		s.WriteString(schemas.EnvironmentDescription_HealthStatus, string(v.HealthStatus))
+	}
+	if v.OperationsRole != nil {
+		s.WriteString(schemas.EnvironmentDescription_OperationsRole, *v.OperationsRole)
+	}
+	if v.PlatformArn != nil {
+		s.WriteString(schemas.EnvironmentDescription_PlatformArn, *v.PlatformArn)
+	}
+	if v.Resources != nil {
+		s.WriteStruct(schemas.EnvironmentDescription_Resources)
+		v.Resources.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SolutionStackName != nil {
+		s.WriteString(schemas.EnvironmentDescription_SolutionStackName, *v.SolutionStackName)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.EnvironmentDescription_Status, string(v.Status))
+	}
+	if v.TemplateName != nil {
+		s.WriteString(schemas.EnvironmentDescription_TemplateName, *v.TemplateName)
+	}
+	if v.Tier != nil {
+		s.WriteStruct(schemas.EnvironmentDescription_Tier)
+		v.Tier.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VersionLabel != nil {
+		s.WriteString(schemas.EnvironmentDescription_VersionLabel, *v.VersionLabel)
+	}
+}
+func (v *CreateEnvironmentOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EnvironmentDescription, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EnvironmentDescription_AbortableOperationInProgress:
+			v.AbortableOperationInProgress = new(bool)
+			return d.ReadBool(schemas.EnvironmentDescription_AbortableOperationInProgress, v.AbortableOperationInProgress)
+		case schemas.EnvironmentDescription_ApplicationName:
+			v.ApplicationName = new(string)
+			return d.ReadString(schemas.EnvironmentDescription_ApplicationName, v.ApplicationName)
+		case schemas.EnvironmentDescription_CNAME:
+			v.CNAME = new(string)
+			return d.ReadString(schemas.EnvironmentDescription_CNAME, v.CNAME)
+		case schemas.EnvironmentDescription_DateCreated:
+			v.DateCreated = new(time.Time)
+			return d.ReadTime(schemas.EnvironmentDescription_DateCreated, v.DateCreated)
+		case schemas.EnvironmentDescription_DateUpdated:
+			v.DateUpdated = new(time.Time)
+			return d.ReadTime(schemas.EnvironmentDescription_DateUpdated, v.DateUpdated)
+		case schemas.EnvironmentDescription_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.EnvironmentDescription_Description, v.Description)
+		case schemas.EnvironmentDescription_EndpointURL:
+			v.EndpointURL = new(string)
+			return d.ReadString(schemas.EnvironmentDescription_EndpointURL, v.EndpointURL)
+		case schemas.EnvironmentDescription_EnvironmentArn:
+			v.EnvironmentArn = new(string)
+			return d.ReadString(schemas.EnvironmentDescription_EnvironmentArn, v.EnvironmentArn)
+		case schemas.EnvironmentDescription_EnvironmentId:
+			v.EnvironmentId = new(string)
+			return d.ReadString(schemas.EnvironmentDescription_EnvironmentId, v.EnvironmentId)
+		case schemas.EnvironmentDescription_EnvironmentLinks:
+			return deserializeEnvironmentLinks(d, schemas.EnvironmentDescription_EnvironmentLinks, &v.EnvironmentLinks)
+		case schemas.EnvironmentDescription_EnvironmentName:
+			v.EnvironmentName = new(string)
+			return d.ReadString(schemas.EnvironmentDescription_EnvironmentName, v.EnvironmentName)
+		case schemas.EnvironmentDescription_Health:
+			var ev string
+			if err := d.ReadString(schemas.EnvironmentDescription_Health, &ev); err != nil {
+				return err
+			}
+			v.Health = types.EnvironmentHealth(ev)
+			return nil
+		case schemas.EnvironmentDescription_HealthStatus:
+			var ev string
+			if err := d.ReadString(schemas.EnvironmentDescription_HealthStatus, &ev); err != nil {
+				return err
+			}
+			v.HealthStatus = types.EnvironmentHealthStatus(ev)
+			return nil
+		case schemas.EnvironmentDescription_OperationsRole:
+			v.OperationsRole = new(string)
+			return d.ReadString(schemas.EnvironmentDescription_OperationsRole, v.OperationsRole)
+		case schemas.EnvironmentDescription_PlatformArn:
+			v.PlatformArn = new(string)
+			return d.ReadString(schemas.EnvironmentDescription_PlatformArn, v.PlatformArn)
+		case schemas.EnvironmentDescription_Resources:
+			v.Resources = &types.EnvironmentResourcesDescription{}
+			return v.Resources.Deserialize(d)
+		case schemas.EnvironmentDescription_SolutionStackName:
+			v.SolutionStackName = new(string)
+			return d.ReadString(schemas.EnvironmentDescription_SolutionStackName, v.SolutionStackName)
+		case schemas.EnvironmentDescription_Status:
+			var ev string
+			if err := d.ReadString(schemas.EnvironmentDescription_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.EnvironmentStatus(ev)
+			return nil
+		case schemas.EnvironmentDescription_TemplateName:
+			v.TemplateName = new(string)
+			return d.ReadString(schemas.EnvironmentDescription_TemplateName, v.TemplateName)
+		case schemas.EnvironmentDescription_Tier:
+			v.Tier = &types.EnvironmentTier{}
+			return v.Tier.Deserialize(d)
+		case schemas.EnvironmentDescription_VersionLabel:
+			v.VersionLabel = new(string)
+			return d.ReadString(schemas.EnvironmentDescription_VersionLabel, v.VersionLabel)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateEnvironmentMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateEnvironment, schemas.CreateEnvironmentMessage, schemas.EnvironmentDescription)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpCreateEnvironment{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateEnvironment, schemas.CreateEnvironmentMessage, schemas.EnvironmentDescription), output: &CreateEnvironmentOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpCreateEnvironment{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateEnvironment"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateEnvironmentValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateEnvironment(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -325,22 +492,8 @@ func (c *Client) addOperationCreateEnvironmentMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateEnvironment(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateEnvironment",
-	}
 }

@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Describes one or more route server peers.
@@ -65,6 +65,30 @@ type DescribeRouteServerPeersInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeRouteServerPeersInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeRouteServerPeersRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeRouteServerPeersInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeRouteServerPeersRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeRouteServerPeersRequest_Filters, v.Filters)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeRouteServerPeersRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeRouteServerPeersRequest_NextToken, *v.NextToken)
+	}
+	if v.RouteServerPeerIds != nil {
+		serializeRouteServerPeerIdsList(s, schemas.DescribeRouteServerPeersRequest_RouteServerPeerIds, v.RouteServerPeerIds)
+	}
+}
+
 type DescribeRouteServerPeersOutput struct {
 
 	// The token to use to retrieve the next page of results. This value is null when
@@ -80,74 +104,50 @@ type DescribeRouteServerPeersOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeRouteServerPeersOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeRouteServerPeersResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeRouteServerPeersOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeRouteServerPeersResult_NextToken, *v.NextToken)
+	}
+	if v.RouteServerPeers != nil {
+		serializeRouteServerPeersList(s, schemas.DescribeRouteServerPeersResult_RouteServerPeers, v.RouteServerPeers)
+	}
+}
+func (v *DescribeRouteServerPeersOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeRouteServerPeersResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeRouteServerPeersResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeRouteServerPeersResult_NextToken, v.NextToken)
+		case schemas.DescribeRouteServerPeersResult_RouteServerPeers:
+			return deserializeRouteServerPeersList(d, schemas.DescribeRouteServerPeersResult_RouteServerPeers, &v.RouteServerPeers)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeRouteServerPeersMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeRouteServerPeers, schemas.DescribeRouteServerPeersRequest, schemas.DescribeRouteServerPeersResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeRouteServerPeers{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeRouteServerPeers, schemas.DescribeRouteServerPeersRequest, schemas.DescribeRouteServerPeersResult), output: &DescribeRouteServerPeersOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeRouteServerPeers{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeRouteServerPeers"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeRouteServerPeers(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -160,12 +160,6 @@ func (c *Client) addOperationDescribeRouteServerPeersMiddlewares(stack *middlewa
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -268,11 +262,3 @@ type DescribeRouteServerPeersAPIClient interface {
 }
 
 var _ DescribeRouteServerPeersAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeRouteServerPeers(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeRouteServerPeers",
-	}
-}

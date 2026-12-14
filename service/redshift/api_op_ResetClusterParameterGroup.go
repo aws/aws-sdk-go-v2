@@ -4,11 +4,10 @@ package redshift
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/redshift/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/redshift/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Sets one or more parameters of the specified parameter group to their default
@@ -52,6 +51,24 @@ type ResetClusterParameterGroupInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResetClusterParameterGroupInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResetClusterParameterGroupMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResetClusterParameterGroupInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ParameterGroupName != nil {
+		s.WriteString(schemas.ResetClusterParameterGroupMessage_ParameterGroupName, *v.ParameterGroupName)
+	}
+	if v.Parameters != nil {
+		serializeParametersList(s, schemas.ResetClusterParameterGroupMessage_Parameters, v.Parameters)
+	}
+	if v.ResetAllParameters != nil {
+		s.WriteBool(schemas.ResetClusterParameterGroupMessage_ResetAllParameters, *v.ResetAllParameters)
+	}
+}
+
 type ResetClusterParameterGroupOutput struct {
 
 	// The name of the cluster parameter group.
@@ -68,77 +85,54 @@ type ResetClusterParameterGroupOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResetClusterParameterGroupOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClusterParameterGroupNameMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResetClusterParameterGroupOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ParameterGroupName != nil {
+		s.WriteString(schemas.ClusterParameterGroupNameMessage_ParameterGroupName, *v.ParameterGroupName)
+	}
+	if v.ParameterGroupStatus != nil {
+		s.WriteString(schemas.ClusterParameterGroupNameMessage_ParameterGroupStatus, *v.ParameterGroupStatus)
+	}
+}
+func (v *ResetClusterParameterGroupOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClusterParameterGroupNameMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClusterParameterGroupNameMessage_ParameterGroupName:
+			v.ParameterGroupName = new(string)
+			return d.ReadString(schemas.ClusterParameterGroupNameMessage_ParameterGroupName, v.ParameterGroupName)
+		case schemas.ClusterParameterGroupNameMessage_ParameterGroupStatus:
+			v.ParameterGroupStatus = new(string)
+			return d.ReadString(schemas.ClusterParameterGroupNameMessage_ParameterGroupStatus, v.ParameterGroupStatus)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationResetClusterParameterGroupMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ResetClusterParameterGroup, schemas.ResetClusterParameterGroupMessage, schemas.ClusterParameterGroupNameMessage)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpResetClusterParameterGroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ResetClusterParameterGroup, schemas.ResetClusterParameterGroupMessage, schemas.ClusterParameterGroupNameMessage), output: &ResetClusterParameterGroupOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpResetClusterParameterGroup{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ResetClusterParameterGroup"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpResetClusterParameterGroupValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opResetClusterParameterGroup(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -153,22 +147,8 @@ func (c *Client) addOperationResetClusterParameterGroupMiddlewares(stack *middle
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opResetClusterParameterGroup(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ResetClusterParameterGroup",
-	}
 }

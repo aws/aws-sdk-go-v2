@@ -170,6 +170,26 @@ func (m *validateOpDeleteChannel) HandleInitialize(ctx context.Context, in middl
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteFailoverSlateConfiguration struct {
+}
+
+func (*validateOpDeleteFailoverSlateConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteFailoverSlateConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteFailoverSlateConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteFailoverSlateConfigurationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeletePlaybackKeyPair struct {
 }
 
@@ -285,6 +305,26 @@ func (m *validateOpGetChannel) HandleInitialize(ctx context.Context, in middlewa
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetChannelInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetFailoverSlateConfiguration struct {
+}
+
+func (*validateOpGetFailoverSlateConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetFailoverSlateConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetFailoverSlateConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetFailoverSlateConfigurationInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -610,6 +650,26 @@ func (m *validateOpUntagResource) HandleInitialize(ctx context.Context, in middl
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateAdConfiguration struct {
+}
+
+func (*validateOpUpdateAdConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateAdConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateAdConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateAdConfigurationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateChannel struct {
 }
 
@@ -625,6 +685,26 @@ func (m *validateOpUpdateChannel) HandleInitialize(ctx context.Context, in middl
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpUpdateChannelInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateFailoverSlateConfiguration struct {
+}
+
+func (*validateOpUpdateFailoverSlateConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateFailoverSlateConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateFailoverSlateConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateFailoverSlateConfigurationInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -682,6 +762,10 @@ func addOpDeleteChannelValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteChannel{}, middleware.After)
 }
 
+func addOpDeleteFailoverSlateConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteFailoverSlateConfiguration{}, middleware.After)
+}
+
 func addOpDeletePlaybackKeyPairValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeletePlaybackKeyPair{}, middleware.After)
 }
@@ -704,6 +788,10 @@ func addOpGetAdConfigurationValidationMiddleware(stack *middleware.Stack) error 
 
 func addOpGetChannelValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetChannel{}, middleware.After)
+}
+
+func addOpGetFailoverSlateConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetFailoverSlateConfiguration{}, middleware.After)
 }
 
 func addOpGetPlaybackKeyPairValidationMiddleware(stack *middleware.Stack) error {
@@ -770,8 +858,16 @@ func addOpUntagResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUntagResource{}, middleware.After)
 }
 
+func addOpUpdateAdConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateAdConfiguration{}, middleware.After)
+}
+
 func addOpUpdateChannelValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateChannel{}, middleware.After)
+}
+
+func addOpUpdateFailoverSlateConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateFailoverSlateConfiguration{}, middleware.After)
 }
 
 func addOpUpdatePlaybackRestrictionPolicyValidationMiddleware(stack *middleware.Stack) error {
@@ -822,6 +918,21 @@ func validateDestinationConfiguration(v *types.DestinationConfiguration) error {
 		if err := validateS3DestinationConfiguration(v.S3); err != nil {
 			invalidParams.AddNested("S3", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePostRollConfiguration(v *types.PostRollConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PostRollConfiguration"}
+	if v.DurationSeconds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DurationSeconds"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -902,6 +1013,11 @@ func validateOpCreateAdConfigurationInput(v *CreateAdConfigurationInput) error {
 	if v.MediaTailorPlaybackConfigurations == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("MediaTailorPlaybackConfigurations"))
 	}
+	if v.PostRollConfiguration != nil {
+		if err := validatePostRollConfiguration(v.PostRollConfiguration); err != nil {
+			invalidParams.AddNested("PostRollConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -963,6 +1079,21 @@ func validateOpDeleteChannelInput(v *DeleteChannelInput) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteChannelInput"}
+	if v.Arn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Arn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteFailoverSlateConfigurationInput(v *DeleteFailoverSlateConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteFailoverSlateConfigurationInput"}
 	if v.Arn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Arn"))
 	}
@@ -1053,6 +1184,21 @@ func validateOpGetChannelInput(v *GetChannelInput) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "GetChannelInput"}
+	if v.Arn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Arn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetFailoverSlateConfigurationInput(v *GetFailoverSlateConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetFailoverSlateConfigurationInput"}
 	if v.Arn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Arn"))
 	}
@@ -1318,11 +1464,46 @@ func validateOpUntagResourceInput(v *UntagResourceInput) error {
 	}
 }
 
+func validateOpUpdateAdConfigurationInput(v *UpdateAdConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateAdConfigurationInput"}
+	if v.Arn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Arn"))
+	}
+	if v.PostRollConfiguration != nil {
+		if err := validatePostRollConfiguration(v.PostRollConfiguration); err != nil {
+			invalidParams.AddNested("PostRollConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUpdateChannelInput(v *UpdateChannelInput) error {
 	if v == nil {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "UpdateChannelInput"}
+	if v.Arn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Arn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateFailoverSlateConfigurationInput(v *UpdateFailoverSlateConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateFailoverSlateConfigurationInput"}
 	if v.Arn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Arn"))
 	}

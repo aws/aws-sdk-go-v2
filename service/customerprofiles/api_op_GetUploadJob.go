@@ -4,11 +4,10 @@ package customerprofiles
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -41,6 +40,21 @@ type GetUploadJobInput struct {
 	JobId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetUploadJobInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetUploadJobRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetUploadJobInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainName != nil {
+		s.WriteString(schemas.GetUploadJobRequest_DomainName, *v.DomainName)
+	}
+	if v.JobId != nil {
+		s.WriteString(schemas.GetUploadJobRequest_JobId, *v.JobId)
+	}
 }
 
 type GetUploadJobOutput struct {
@@ -107,77 +121,111 @@ type GetUploadJobOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetUploadJobOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetUploadJobResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetUploadJobOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CompletedAt != nil {
+		s.WriteTime(schemas.GetUploadJobResponse_CompletedAt, *v.CompletedAt)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GetUploadJobResponse_CreatedAt, *v.CreatedAt)
+	}
+	if v.DataExpiry != nil {
+		s.WriteInt32(schemas.GetUploadJobResponse_DataExpiry, *v.DataExpiry)
+	}
+	if v.DisplayName != nil {
+		s.WriteString(schemas.GetUploadJobResponse_DisplayName, *v.DisplayName)
+	}
+	if v.Fields != nil {
+		serializeFieldMap(s, schemas.GetUploadJobResponse_Fields, v.Fields)
+	}
+	if v.JobId != nil {
+		s.WriteString(schemas.GetUploadJobResponse_JobId, *v.JobId)
+	}
+	if v.ResultsSummary != nil {
+		s.WriteStruct(schemas.GetUploadJobResponse_ResultsSummary)
+		v.ResultsSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GetUploadJobResponse_Status, string(v.Status))
+	}
+	if v.StatusReason != "" {
+		s.WriteString(schemas.GetUploadJobResponse_StatusReason, string(v.StatusReason))
+	}
+	if v.UniqueKey != nil {
+		s.WriteString(schemas.GetUploadJobResponse_UniqueKey, *v.UniqueKey)
+	}
+}
+func (v *GetUploadJobOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetUploadJobResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetUploadJobResponse_CompletedAt:
+			v.CompletedAt = new(time.Time)
+			return d.ReadTime(schemas.GetUploadJobResponse_CompletedAt, v.CompletedAt)
+		case schemas.GetUploadJobResponse_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetUploadJobResponse_CreatedAt, v.CreatedAt)
+		case schemas.GetUploadJobResponse_DataExpiry:
+			v.DataExpiry = new(int32)
+			return d.ReadInt32(schemas.GetUploadJobResponse_DataExpiry, v.DataExpiry)
+		case schemas.GetUploadJobResponse_DisplayName:
+			v.DisplayName = new(string)
+			return d.ReadString(schemas.GetUploadJobResponse_DisplayName, v.DisplayName)
+		case schemas.GetUploadJobResponse_Fields:
+			return deserializeFieldMap(d, schemas.GetUploadJobResponse_Fields, &v.Fields)
+		case schemas.GetUploadJobResponse_JobId:
+			v.JobId = new(string)
+			return d.ReadString(schemas.GetUploadJobResponse_JobId, v.JobId)
+		case schemas.GetUploadJobResponse_ResultsSummary:
+			v.ResultsSummary = &types.ResultsSummary{}
+			return v.ResultsSummary.Deserialize(d)
+		case schemas.GetUploadJobResponse_Status:
+			var ev string
+			if err := d.ReadString(schemas.GetUploadJobResponse_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.UploadJobStatus(ev)
+			return nil
+		case schemas.GetUploadJobResponse_StatusReason:
+			var ev string
+			if err := d.ReadString(schemas.GetUploadJobResponse_StatusReason, &ev); err != nil {
+				return err
+			}
+			v.StatusReason = types.StatusReason(ev)
+			return nil
+		case schemas.GetUploadJobResponse_UniqueKey:
+			v.UniqueKey = new(string)
+			return d.ReadString(schemas.GetUploadJobResponse_UniqueKey, v.UniqueKey)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetUploadJobMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetUploadJob, schemas.GetUploadJobRequest, schemas.GetUploadJobResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetUploadJob{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetUploadJob, schemas.GetUploadJobRequest, schemas.GetUploadJobResponse), output: &GetUploadJobOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetUploadJob{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetUploadJob"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetUploadJobValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetUploadJob(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -192,22 +240,8 @@ func (c *Client) addOperationGetUploadJobMiddlewares(stack *middleware.Stack, op
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetUploadJob(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetUploadJob",
-	}
 }

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ExportClientVpnClientConfigurationResponse><clientConfiguration>__ClientConfiguration__</clientConfiguration></ExportClientVpnClientConfigurationResponse>

@@ -1,0 +1,5 @@
+POST /data-catalogs
+
+Content-Type: application/json
+
+{"Description":"__Description__","Name":"__Name__","Parameters":{"key0":"__Value__"},"Tags":[{"Key":"__Key__","Value":"__Value__"},{"Key":"__Key__","Value":"__Value__"}],"Type":"LAMBDA"}

@@ -5,10 +5,10 @@ package rds
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Describes the properties of specific platform versions for Aurora Serverless v2.
@@ -70,6 +70,36 @@ type DescribeServerlessV2PlatformVersionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeServerlessV2PlatformVersionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeServerlessV2PlatformVersionsMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeServerlessV2PlatformVersionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DefaultOnly != nil {
+		s.WriteBool(schemas.DescribeServerlessV2PlatformVersionsMessage_DefaultOnly, *v.DefaultOnly)
+	}
+	if v.Engine != nil {
+		s.WriteString(schemas.DescribeServerlessV2PlatformVersionsMessage_Engine, *v.Engine)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeServerlessV2PlatformVersionsMessage_Filters, v.Filters)
+	}
+	if v.IncludeAll != nil {
+		s.WriteBool(schemas.DescribeServerlessV2PlatformVersionsMessage_IncludeAll, *v.IncludeAll)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.DescribeServerlessV2PlatformVersionsMessage_Marker, *v.Marker)
+	}
+	if v.MaxRecords != nil {
+		s.WriteInt32(schemas.DescribeServerlessV2PlatformVersionsMessage_MaxRecords, *v.MaxRecords)
+	}
+	if v.ServerlessV2PlatformVersion != nil {
+		s.WriteString(schemas.DescribeServerlessV2PlatformVersionsMessage_ServerlessV2PlatformVersion, *v.ServerlessV2PlatformVersion)
+	}
+}
+
 // Contains the result of a successful invocation of the
 // DescribeServerlessV2PlatformVersions action.
 type DescribeServerlessV2PlatformVersionsOutput struct {
@@ -88,77 +118,53 @@ type DescribeServerlessV2PlatformVersionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeServerlessV2PlatformVersionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServerlessV2PlatformVersionsMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeServerlessV2PlatformVersionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.ServerlessV2PlatformVersionsMessage_Marker, *v.Marker)
+	}
+	if v.ServerlessV2PlatformVersions != nil {
+		serializeServerlessV2PlatformVersionList(s, schemas.ServerlessV2PlatformVersionsMessage_ServerlessV2PlatformVersions, v.ServerlessV2PlatformVersions)
+	}
+}
+func (v *DescribeServerlessV2PlatformVersionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServerlessV2PlatformVersionsMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServerlessV2PlatformVersionsMessage_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.ServerlessV2PlatformVersionsMessage_Marker, v.Marker)
+		case schemas.ServerlessV2PlatformVersionsMessage_ServerlessV2PlatformVersions:
+			return deserializeServerlessV2PlatformVersionList(d, schemas.ServerlessV2PlatformVersionsMessage_ServerlessV2PlatformVersions, &v.ServerlessV2PlatformVersions)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeServerlessV2PlatformVersionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeServerlessV2PlatformVersions, schemas.DescribeServerlessV2PlatformVersionsMessage, schemas.ServerlessV2PlatformVersionsMessage)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeServerlessV2PlatformVersions{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeServerlessV2PlatformVersions, schemas.DescribeServerlessV2PlatformVersionsMessage, schemas.ServerlessV2PlatformVersionsMessage), output: &DescribeServerlessV2PlatformVersionsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeServerlessV2PlatformVersions{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeServerlessV2PlatformVersions"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeServerlessV2PlatformVersionsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeServerlessV2PlatformVersions(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -171,12 +177,6 @@ func (c *Client) addOperationDescribeServerlessV2PlatformVersionsMiddlewares(sta
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -286,11 +286,3 @@ type DescribeServerlessV2PlatformVersionsAPIClient interface {
 }
 
 var _ DescribeServerlessV2PlatformVersionsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeServerlessV2PlatformVersions(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeServerlessV2PlatformVersions",
-	}
-}

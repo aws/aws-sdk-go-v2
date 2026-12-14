@@ -4,11 +4,10 @@ package customerprofiles
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -74,6 +73,39 @@ type CreateDomainLayoutInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateDomainLayoutInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateDomainLayoutRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateDomainLayoutInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.CreateDomainLayoutRequest_Description, *v.Description)
+	}
+	if v.DisplayName != nil {
+		s.WriteString(schemas.CreateDomainLayoutRequest_DisplayName, *v.DisplayName)
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.CreateDomainLayoutRequest_DomainName, *v.DomainName)
+	}
+	if v.IsDefault != false {
+		s.WriteBool(schemas.CreateDomainLayoutRequest_IsDefault, v.IsDefault)
+	}
+	if v.Layout != nil {
+		s.WriteString(schemas.CreateDomainLayoutRequest_Layout, *v.Layout)
+	}
+	if v.LayoutDefinitionName != nil {
+		s.WriteString(schemas.CreateDomainLayoutRequest_LayoutDefinitionName, *v.LayoutDefinitionName)
+	}
+	if v.LayoutType != "" {
+		s.WriteString(schemas.CreateDomainLayoutRequest_LayoutType, string(v.LayoutType))
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateDomainLayoutRequest_Tags, v.Tags)
+	}
+}
+
 type CreateDomainLayoutOutput struct {
 
 	// The timestamp of when the layout was created.
@@ -129,77 +161,104 @@ type CreateDomainLayoutOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateDomainLayoutOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateDomainLayoutResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateDomainLayoutOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.CreateDomainLayoutResponse_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateDomainLayoutResponse_Description, *v.Description)
+	}
+	if v.DisplayName != nil {
+		s.WriteString(schemas.CreateDomainLayoutResponse_DisplayName, *v.DisplayName)
+	}
+	if v.IsDefault != false {
+		s.WriteBool(schemas.CreateDomainLayoutResponse_IsDefault, v.IsDefault)
+	}
+	if v.LastUpdatedAt != nil {
+		s.WriteTime(schemas.CreateDomainLayoutResponse_LastUpdatedAt, *v.LastUpdatedAt)
+	}
+	if v.Layout != nil {
+		s.WriteString(schemas.CreateDomainLayoutResponse_Layout, *v.Layout)
+	}
+	if v.LayoutDefinitionName != nil {
+		s.WriteString(schemas.CreateDomainLayoutResponse_LayoutDefinitionName, *v.LayoutDefinitionName)
+	}
+	if v.LayoutType != "" {
+		s.WriteString(schemas.CreateDomainLayoutResponse_LayoutType, string(v.LayoutType))
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateDomainLayoutResponse_Tags, v.Tags)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.CreateDomainLayoutResponse_Version, *v.Version)
+	}
+}
+func (v *CreateDomainLayoutOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateDomainLayoutResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateDomainLayoutResponse_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateDomainLayoutResponse_CreatedAt, v.CreatedAt)
+		case schemas.CreateDomainLayoutResponse_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.CreateDomainLayoutResponse_Description, v.Description)
+		case schemas.CreateDomainLayoutResponse_DisplayName:
+			v.DisplayName = new(string)
+			return d.ReadString(schemas.CreateDomainLayoutResponse_DisplayName, v.DisplayName)
+		case schemas.CreateDomainLayoutResponse_IsDefault:
+			return d.ReadBool(schemas.CreateDomainLayoutResponse_IsDefault, &v.IsDefault)
+		case schemas.CreateDomainLayoutResponse_LastUpdatedAt:
+			v.LastUpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateDomainLayoutResponse_LastUpdatedAt, v.LastUpdatedAt)
+		case schemas.CreateDomainLayoutResponse_Layout:
+			v.Layout = new(string)
+			return d.ReadString(schemas.CreateDomainLayoutResponse_Layout, v.Layout)
+		case schemas.CreateDomainLayoutResponse_LayoutDefinitionName:
+			v.LayoutDefinitionName = new(string)
+			return d.ReadString(schemas.CreateDomainLayoutResponse_LayoutDefinitionName, v.LayoutDefinitionName)
+		case schemas.CreateDomainLayoutResponse_LayoutType:
+			var ev string
+			if err := d.ReadString(schemas.CreateDomainLayoutResponse_LayoutType, &ev); err != nil {
+				return err
+			}
+			v.LayoutType = types.LayoutType(ev)
+			return nil
+		case schemas.CreateDomainLayoutResponse_Tags:
+			return deserializeTagMap(d, schemas.CreateDomainLayoutResponse_Tags, &v.Tags)
+		case schemas.CreateDomainLayoutResponse_Version:
+			v.Version = new(string)
+			return d.ReadString(schemas.CreateDomainLayoutResponse_Version, v.Version)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateDomainLayoutMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateDomainLayout, schemas.CreateDomainLayoutRequest, schemas.CreateDomainLayoutResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateDomainLayout{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateDomainLayout, schemas.CreateDomainLayoutRequest, schemas.CreateDomainLayoutResponse), output: &CreateDomainLayoutOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateDomainLayout{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateDomainLayout"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateDomainLayoutValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateDomainLayout(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -214,22 +273,8 @@ func (c *Client) addOperationCreateDomainLayoutMiddlewares(stack *middleware.Sta
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateDomainLayout(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateDomainLayout",
-	}
 }

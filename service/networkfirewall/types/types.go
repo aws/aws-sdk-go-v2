@@ -3,6 +3,8 @@
 package types
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/networkfirewall/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
 	"time"
 )
@@ -22,6 +24,30 @@ type ActionDefinition struct {
 	PublishMetricAction *PublishMetricAction
 
 	noSmithyDocumentSerde
+}
+
+func (v *ActionDefinition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ActionDefinition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ActionDefinition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PublishMetricAction != nil {
+		s.WriteStruct(schemas.ActionDefinition_PublishMetricAction)
+		v.PublishMetricAction.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ActionDefinition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ActionDefinition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ActionDefinition_PublishMetricAction:
+			v.PublishMetricAction = &PublishMetricAction{}
+			return v.PublishMetricAction.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // A single IP address specification. This is used in the MatchAttributes source and destination
@@ -59,6 +85,72 @@ type Address struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Address) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Address)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Address) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AddressDefinition != nil {
+		s.WriteString(schemas.Address_AddressDefinition, *v.AddressDefinition)
+	}
+}
+func (v *Address) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Address, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Address_AddressDefinition:
+			v.AddressDefinition = new(string)
+			return d.ReadString(schemas.Address_AddressDefinition, v.AddressDefinition)
+		}
+		return nil
+	})
+}
+
+// The public IP addresses that an internet gateway firewall uses for network
+// address translation in one Availability Zone. Resources that don't have a public
+// IP address reach the internet through these addresses. Network Firewall manages
+// the addresses for you: it allocates them in your account and adds or removes
+// addresses automatically based on traffic.
+type AddressTranslations struct {
+
+	// The public IPv4 addresses that the internet gateway firewall uses for network
+	// address translation in this Availability Zone.
+	PublicIPv4Addresses []string
+
+	// The public IPv6 addresses that the internet gateway firewall uses for network
+	// address translation in this Availability Zone.
+	PublicIPv6Addresses []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AddressTranslations) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AddressTranslations)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AddressTranslations) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PublicIPv4Addresses != nil {
+		serializePublicIPv4Addresses(s, schemas.AddressTranslations_PublicIPv4Addresses, v.PublicIPv4Addresses)
+	}
+	if v.PublicIPv6Addresses != nil {
+		serializePublicIPv6Addresses(s, schemas.AddressTranslations_PublicIPv6Addresses, v.PublicIPv6Addresses)
+	}
+}
+func (v *AddressTranslations) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AddressTranslations, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AddressTranslations_PublicIPv4Addresses:
+			return deserializePublicIPv4Addresses(d, schemas.AddressTranslations_PublicIPv4Addresses, &v.PublicIPv4Addresses)
+		case schemas.AddressTranslations_PublicIPv6Addresses:
+			return deserializePublicIPv6Addresses(d, schemas.AddressTranslations_PublicIPv6Addresses, &v.PublicIPv6Addresses)
+		}
+		return nil
+	})
+}
+
 // A report that captures key activity from the last 30 days of network traffic
 // monitored by your firewall.
 //
@@ -83,6 +175,50 @@ type AnalysisReport struct {
 	Status *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *AnalysisReport) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalysisReport)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalysisReport) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnalysisReportId != nil {
+		s.WriteString(schemas.AnalysisReport_AnalysisReportId, *v.AnalysisReportId)
+	}
+	if v.AnalysisType != "" {
+		s.WriteString(schemas.AnalysisReport_AnalysisType, string(v.AnalysisType))
+	}
+	if v.ReportTime != nil {
+		s.WriteTime(schemas.AnalysisReport_ReportTime, *v.ReportTime)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.AnalysisReport_Status, *v.Status)
+	}
+}
+func (v *AnalysisReport) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalysisReport, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalysisReport_AnalysisReportId:
+			v.AnalysisReportId = new(string)
+			return d.ReadString(schemas.AnalysisReport_AnalysisReportId, v.AnalysisReportId)
+		case schemas.AnalysisReport_AnalysisType:
+			var ev string
+			if err := d.ReadString(schemas.AnalysisReport_AnalysisType, &ev); err != nil {
+				return err
+			}
+			v.AnalysisType = EnabledAnalysisType(ev)
+			return nil
+		case schemas.AnalysisReport_ReportTime:
+			v.ReportTime = new(time.Time)
+			return d.ReadTime(schemas.AnalysisReport_ReportTime, v.ReportTime)
+		case schemas.AnalysisReport_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.AnalysisReport_Status, v.Status)
+		}
+		return nil
+	})
 }
 
 // The analysis result for Network Firewall's stateless rule group analyzer. Every
@@ -136,6 +272,43 @@ type AnalysisResult struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AnalysisResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalysisResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalysisResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnalysisDetail != nil {
+		s.WriteString(schemas.AnalysisResult_AnalysisDetail, *v.AnalysisDetail)
+	}
+	if v.IdentifiedRuleIds != nil {
+		serializeRuleIdList(s, schemas.AnalysisResult_IdentifiedRuleIds, v.IdentifiedRuleIds)
+	}
+	if v.IdentifiedType != "" {
+		s.WriteString(schemas.AnalysisResult_IdentifiedType, string(v.IdentifiedType))
+	}
+}
+func (v *AnalysisResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalysisResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalysisResult_AnalysisDetail:
+			v.AnalysisDetail = new(string)
+			return d.ReadString(schemas.AnalysisResult_AnalysisDetail, v.AnalysisDetail)
+		case schemas.AnalysisResult_IdentifiedRuleIds:
+			return deserializeRuleIdList(d, schemas.AnalysisResult_IdentifiedRuleIds, &v.IdentifiedRuleIds)
+		case schemas.AnalysisResult_IdentifiedType:
+			var ev string
+			if err := d.ReadString(schemas.AnalysisResult_IdentifiedType, &ev); err != nil {
+				return err
+			}
+			v.IdentifiedType = IdentifiedType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The results of a COMPLETED analysis report generated with StartAnalysisReport.
 //
 // For an example of traffic analysis report results, see the response syntax of GetAnalysisReportResults.
@@ -162,6 +335,62 @@ type AnalysisTypeReportResult struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AnalysisTypeReportResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalysisTypeReportResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalysisTypeReportResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Domain != nil {
+		s.WriteString(schemas.AnalysisTypeReportResult_Domain, *v.Domain)
+	}
+	if v.FirstAccessed != nil {
+		s.WriteTime(schemas.AnalysisTypeReportResult_FirstAccessed, *v.FirstAccessed)
+	}
+	if v.Hits != nil {
+		s.WriteStruct(schemas.AnalysisTypeReportResult_Hits)
+		v.Hits.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastAccessed != nil {
+		s.WriteTime(schemas.AnalysisTypeReportResult_LastAccessed, *v.LastAccessed)
+	}
+	if v.Protocol != nil {
+		s.WriteString(schemas.AnalysisTypeReportResult_Protocol, *v.Protocol)
+	}
+	if v.UniqueSources != nil {
+		s.WriteStruct(schemas.AnalysisTypeReportResult_UniqueSources)
+		v.UniqueSources.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AnalysisTypeReportResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalysisTypeReportResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalysisTypeReportResult_Domain:
+			v.Domain = new(string)
+			return d.ReadString(schemas.AnalysisTypeReportResult_Domain, v.Domain)
+		case schemas.AnalysisTypeReportResult_FirstAccessed:
+			v.FirstAccessed = new(time.Time)
+			return d.ReadTime(schemas.AnalysisTypeReportResult_FirstAccessed, v.FirstAccessed)
+		case schemas.AnalysisTypeReportResult_Hits:
+			v.Hits = &Hits{}
+			return v.Hits.Deserialize(d)
+		case schemas.AnalysisTypeReportResult_LastAccessed:
+			v.LastAccessed = new(time.Time)
+			return d.ReadTime(schemas.AnalysisTypeReportResult_LastAccessed, v.LastAccessed)
+		case schemas.AnalysisTypeReportResult_Protocol:
+			v.Protocol = new(string)
+			return d.ReadString(schemas.AnalysisTypeReportResult_Protocol, v.Protocol)
+		case schemas.AnalysisTypeReportResult_UniqueSources:
+			v.UniqueSources = &UniqueSources{}
+			return v.UniqueSources.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // The definition and status of the firewall endpoint for a single subnet. In each
 // configured subnet, Network Firewall instantiates a firewall endpoint to handle
 // network traffic.
@@ -177,6 +406,17 @@ type AnalysisTypeReportResult struct {
 //     using CreateVpcEndpointAssociation .
 type Attachment struct {
 
+	// The proxy DNS name of a proxy mode firewall. Your clients send proxy requests
+	// to the firewall at this name. It's your ProxySettings DomainName if you
+	// specified one, or a name that Network Firewall generates in the format
+	// proxy-id.nfw.region.amazonaws.com .
+	//
+	// The firewall has one proxy DNS name for every Availability Zone and VPC that it
+	// serves. In each Availability Zone, the name resolves to the firewall endpoint in
+	// that Availability Zone, so traffic stays in your client's Availability Zone.
+	// Your clients must use the VPC's Route 53 Resolver.
+	DnsName *string
+
 	// The identifier of the firewall endpoint that Network Firewall has instantiated
 	// in the subnet. You use this to identify the firewall endpoint in the VPC route
 	// tables, when you redirect the VPC traffic through the endpoint.
@@ -186,6 +426,10 @@ type Attachment struct {
 	//
 	// When this value is READY , the endpoint is available to handle network traffic.
 	// Otherwise, this value reflects its state, for example CREATING or DELETING .
+	//
+	// For an internet gateway firewall, STANDBY indicates an Availability Zone that
+	// has no resources yet. Network Firewall provisions the endpoint there when the
+	// first resource is launched in that Availability Zone.
 	Status AttachmentStatus
 
 	// If Network Firewall fails to create or delete the firewall endpoint in the
@@ -206,11 +450,63 @@ type Attachment struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Attachment) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Attachment)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Attachment) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DnsName != nil {
+		s.WriteString(schemas.Attachment_DnsName, *v.DnsName)
+	}
+	if v.EndpointId != nil {
+		s.WriteString(schemas.Attachment_EndpointId, *v.EndpointId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.Attachment_Status, string(v.Status))
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.Attachment_StatusMessage, *v.StatusMessage)
+	}
+	if v.SubnetId != nil {
+		s.WriteString(schemas.Attachment_SubnetId, *v.SubnetId)
+	}
+}
+func (v *Attachment) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Attachment, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Attachment_DnsName:
+			v.DnsName = new(string)
+			return d.ReadString(schemas.Attachment_DnsName, v.DnsName)
+		case schemas.Attachment_EndpointId:
+			v.EndpointId = new(string)
+			return d.ReadString(schemas.Attachment_EndpointId, v.EndpointId)
+		case schemas.Attachment_Status:
+			var ev string
+			if err := d.ReadString(schemas.Attachment_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = AttachmentStatus(ev)
+			return nil
+		case schemas.Attachment_StatusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.Attachment_StatusMessage, v.StatusMessage)
+		case schemas.Attachment_SubnetId:
+			v.SubnetId = new(string)
+			return d.ReadString(schemas.Attachment_SubnetId, v.SubnetId)
+		}
+		return nil
+	})
+}
+
 // Defines the mapping between an Availability Zone and a firewall endpoint for a
 // transit gateway-attached firewall. Each mapping represents where the firewall
-// can process traffic. You use these mappings when calling CreateFirewall, AssociateAvailabilityZones, and DisassociateAvailabilityZones.
+// can process traffic. You use these mappings when calling CreateFirewall ,
+// AssociateAvailabilityZones , and DisassociateAvailabilityZones .
 //
-// To retrieve the current Availability Zone mappings for a firewall, use DescribeFirewall.
+// To retrieve the current Availability Zone mappings for a firewall, use
+// DescribeFirewall .
 type AvailabilityZoneMapping struct {
 
 	// The ID of the Availability Zone where the firewall endpoint is located. For
@@ -223,6 +519,28 @@ type AvailabilityZoneMapping struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AvailabilityZoneMapping) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AvailabilityZoneMapping)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AvailabilityZoneMapping) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.AvailabilityZoneMapping_AvailabilityZone, *v.AvailabilityZone)
+	}
+}
+func (v *AvailabilityZoneMapping) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AvailabilityZoneMapping, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AvailabilityZoneMapping_AvailabilityZone:
+			v.AvailabilityZone = new(string)
+			return d.ReadString(schemas.AvailabilityZoneMapping_AvailabilityZone, v.AvailabilityZone)
+		}
+		return nil
+	})
+}
+
 // High-level information about an Availability Zone where the firewall has an
 // endpoint defined.
 type AvailabilityZoneMetadata struct {
@@ -232,6 +550,32 @@ type AvailabilityZoneMetadata struct {
 	IPAddressType IPAddressType
 
 	noSmithyDocumentSerde
+}
+
+func (v *AvailabilityZoneMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AvailabilityZoneMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AvailabilityZoneMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IPAddressType != "" {
+		s.WriteString(schemas.AvailabilityZoneMetadata_IPAddressType, string(v.IPAddressType))
+	}
+}
+func (v *AvailabilityZoneMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AvailabilityZoneMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AvailabilityZoneMetadata_IPAddressType:
+			var ev string
+			if err := d.ReadString(schemas.AvailabilityZoneMetadata_IPAddressType, &ev); err != nil {
+				return err
+			}
+			v.IPAddressType = IPAddressType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // The status of the firewall endpoint defined by a VpcEndpointAssociation .
@@ -255,6 +599,30 @@ type AZSyncState struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AZSyncState) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AZSyncState)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AZSyncState) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attachment != nil {
+		s.WriteStruct(schemas.AZSyncState_Attachment)
+		v.Attachment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AZSyncState) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AZSyncState, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AZSyncState_Attachment:
+			v.Attachment = &Attachment{}
+			return v.Attachment.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // The capacity usage summary of the resources used by the ReferenceSets in a firewall.
 type CapacityUsageSummary struct {
 
@@ -263,6 +631,30 @@ type CapacityUsageSummary struct {
 	CIDRs *CIDRSummary
 
 	noSmithyDocumentSerde
+}
+
+func (v *CapacityUsageSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CapacityUsageSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CapacityUsageSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CIDRs != nil {
+		s.WriteStruct(schemas.CapacityUsageSummary_CIDRs)
+		v.CIDRs.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CapacityUsageSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CapacityUsageSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CapacityUsageSummary_CIDRs:
+			v.CIDRs = &CIDRSummary{}
+			return v.CIDRs.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Defines the actions to take on the SSL/TLS connection if the certificate
@@ -304,6 +696,42 @@ type CheckCertificateRevocationStatusActions struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CheckCertificateRevocationStatusActions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CheckCertificateRevocationStatusActions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CheckCertificateRevocationStatusActions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RevokedStatusAction != "" {
+		s.WriteString(schemas.CheckCertificateRevocationStatusActions_RevokedStatusAction, string(v.RevokedStatusAction))
+	}
+	if v.UnknownStatusAction != "" {
+		s.WriteString(schemas.CheckCertificateRevocationStatusActions_UnknownStatusAction, string(v.UnknownStatusAction))
+	}
+}
+func (v *CheckCertificateRevocationStatusActions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CheckCertificateRevocationStatusActions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CheckCertificateRevocationStatusActions_RevokedStatusAction:
+			var ev string
+			if err := d.ReadString(schemas.CheckCertificateRevocationStatusActions_RevokedStatusAction, &ev); err != nil {
+				return err
+			}
+			v.RevokedStatusAction = RevocationCheckAction(ev)
+			return nil
+		case schemas.CheckCertificateRevocationStatusActions_UnknownStatusAction:
+			var ev string
+			if err := d.ReadString(schemas.CheckCertificateRevocationStatusActions_UnknownStatusAction, &ev); err != nil {
+				return err
+			}
+			v.UnknownStatusAction = RevocationCheckAction(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Summarizes the CIDR blocks used by the IP set references in a firewall. Network
 // Firewall calculates the number of CIDRs by taking an aggregated count of all
 // CIDRs used by the IP sets you are referencing.
@@ -322,53 +750,408 @@ type CIDRSummary struct {
 	noSmithyDocumentSerde
 }
 
-// Individual rules that define match conditions and actions for application-layer
-// traffic. Rules specify what to inspect (domains, headers, methods) and what
-// action to take (allow, deny, alert).
-type CreateProxyRule struct {
+func (v *CIDRSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CIDRSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
 
-	// Action to take.
-	Action ProxyRulePhaseAction
+func (v *CIDRSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailableCIDRCount != nil {
+		s.WriteInt32(schemas.CIDRSummary_AvailableCIDRCount, *v.AvailableCIDRCount)
+	}
+	if v.IPSetReferences != nil {
+		serializeIPSetMetadataMap(s, schemas.CIDRSummary_IPSetReferences, v.IPSetReferences)
+	}
+	if v.UtilizedCIDRCount != nil {
+		s.WriteInt32(schemas.CIDRSummary_UtilizedCIDRCount, *v.UtilizedCIDRCount)
+	}
+}
+func (v *CIDRSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CIDRSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CIDRSummary_AvailableCIDRCount:
+			v.AvailableCIDRCount = new(int32)
+			return d.ReadInt32(schemas.CIDRSummary_AvailableCIDRCount, v.AvailableCIDRCount)
+		case schemas.CIDRSummary_IPSetReferences:
+			return deserializeIPSetMetadataMap(d, schemas.CIDRSummary_IPSetReferences, &v.IPSetReferences)
+		case schemas.CIDRSummary_UtilizedCIDRCount:
+			v.UtilizedCIDRCount = new(int32)
+			return d.ReadInt32(schemas.CIDRSummary_UtilizedCIDRCount, v.UtilizedCIDRCount)
+		}
+		return nil
+	})
+}
 
-	// Match criteria that specify what traffic attributes to examine. Conditions
-	// include operators (StringEquals, StringLike) and values to match against.
-	Conditions []ProxyRuleCondition
+// The metadata for a container association returned by ListContainerAssociations .
+// Contains the ARN and name that you use to identify the container association in
+// other operations.
+type ContainerAssociationSummary struct {
 
-	// A description of the proxy rule.
-	Description *string
+	// The Amazon Resource Name (ARN) of the container association.
+	Arn *string
 
-	// Where to insert a proxy rule in a proxy rule group.
-	InsertPosition *int32
-
-	// The descriptive name of the proxy rule. You can't change the name of a proxy
-	// rule after you create it.
-	ProxyRuleName *string
+	// The descriptive name of the container association.
+	Name *string
 
 	noSmithyDocumentSerde
 }
 
-// Evaluation points in the traffic flow where rules are applied. There are three
-// phases in a traffic where the rule match is applied.
-//
-// This data type is used specifically for the CreateProxyRules API.
-//
-// Pre-DNS - before domain resolution.
-//
-// Pre-Request - after DNS, before request.
-//
-// Post-Response - after receiving response.
-type CreateProxyRulesByRequestPhase struct {
+func (v *ContainerAssociationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContainerAssociationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
 
-	// After receiving response.
-	PostRESPONSE []CreateProxyRule
+func (v *ContainerAssociationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.ContainerAssociationSummary_Arn, *v.Arn)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ContainerAssociationSummary_Name, *v.Name)
+	}
+}
+func (v *ContainerAssociationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContainerAssociationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContainerAssociationSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ContainerAssociationSummary_Arn, v.Arn)
+		case schemas.ContainerAssociationSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ContainerAssociationSummary_Name, v.Name)
+		}
+		return nil
+	})
+}
 
-	// Before domain resolution.
-	PreDNS []CreateProxyRule
+// A key-value filter pair used in container association monitoring configurations
+// to narrow which containers are tracked. The key must match exactly. The value
+// can be an exact value or a wildcard pattern.
+type ContainerAttribute struct {
 
-	// After DNS, before request.
-	PreREQUEST []CreateProxyRule
+	// The attribute key to filter on. For Amazon EKS, specify namespace to filter by
+	// namespace, or specify a Kubernetes label key. For Amazon ECS, specify a
+	// container instance attribute name. Keys don't support wildcards.
+	//
+	// Valid characters are letters, numbers, spaces, hyphens ( - ), underscores ( _ ),
+	// periods ( . ), forward slashes ( / ), and colons ( : ).
+	//
+	// This member is required.
+	Key *string
+
+	// The attribute value to match. You can specify an exact value, such as
+	// payments-api , or a wildcard pattern, such as payments-* .
+	//
+	// Valid characters are letters, numbers, spaces, hyphens ( - ), underscores ( _ ),
+	// periods ( . ), forward slashes ( / ), colons ( : ), asterisks ( * ), and
+	// backslashes ( \ ).
+	//
+	// Network Firewall evaluates the value using the following rules:
+	//
+	//   - An asterisk ( * ) matches zero or more characters. For example, payments-*
+	//   matches payments- , payments-api , and payments-api-v2 , and *-prod matches
+	//   web-prod .
+	//
+	//   - The pattern must match the entire value. For example, payments-* doesn't
+	//   match my-payments-api . To match a value that contains payments anywhere, use
+	//   *payments* .
+	//
+	//   - Matching is case sensitive. For example, Payments-* doesn't match
+	//   payments-api .
+	//
+	//   - To match a literal asterisk, escape it with a backslash ( \* ). To match a
+	//   literal backslash, use \\ . A backslash followed by any other character
+	//   matches a literal backslash followed by that character.
+	//
+	//   - A wildcard pattern matches only containers that have the attribute. For
+	//   example, a filter with key app and value * matches every container that has an
+	//   app label, but doesn't match a container without an app label.
+	//
+	//   - A value that doesn't contain * or \ matches only that exact value.
+	//
+	// A value can contain at most 10 unescaped asterisks. Escaped asterisks ( \* )
+	// don't count toward this limit. A value can't end with a single unescaped
+	// backslash.
+	//
+	// This member is required.
+	Value *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ContainerAttribute) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContainerAttribute)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContainerAttribute) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.ContainerAttribute_Key, *v.Key)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.ContainerAttribute_Value, *v.Value)
+	}
+}
+func (v *ContainerAttribute) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContainerAttribute, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContainerAttribute_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.ContainerAttribute_Key, v.Key)
+		case schemas.ContainerAttribute_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.ContainerAttribute_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// Contains the monitoring configuration for a single cluster in a container
+// association. Specifies the cluster ARN and optional attribute filters to narrow
+// which containers are tracked.
+type ContainerMonitoringConfiguration struct {
+
+	// The ARN of the Amazon ECS or Amazon EKS cluster to monitor. The cluster must be
+	// in the same Region and account as the container association.
+	//
+	// This member is required.
+	ClusterArn *string
+
+	// Key-value pairs that filter which containers are tracked. For Amazon EKS, you
+	// can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by
+	// container instance attributes (EC2 launch type only).
+	//
+	// Attribute values can contain wildcard patterns, for example payments-* .
+	// Attribute keys must match exactly.
+	AttributeFilters []ContainerAttribute
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContainerMonitoringConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContainerMonitoringConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContainerMonitoringConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributeFilters != nil {
+		serializeContainerAttributes(s, schemas.ContainerMonitoringConfiguration_AttributeFilters, v.AttributeFilters)
+	}
+	if v.ClusterArn != nil {
+		s.WriteString(schemas.ContainerMonitoringConfiguration_ClusterArn, *v.ClusterArn)
+	}
+}
+func (v *ContainerMonitoringConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContainerMonitoringConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContainerMonitoringConfiguration_AttributeFilters:
+			return deserializeContainerAttributes(d, schemas.ContainerMonitoringConfiguration_AttributeFilters, &v.AttributeFilters)
+		case schemas.ContainerMonitoringConfiguration_ClusterArn:
+			v.ClusterArn = new(string)
+			return d.ReadString(schemas.ContainerMonitoringConfiguration_ClusterArn, v.ClusterArn)
+		}
+		return nil
+	})
+}
+
+// Filters for ListResourcesInContextStore . Both filters are optional. If you
+// specify both, Network Firewall returns only the resources that match both.
+type ContextFilters struct {
+
+	// The Amazon Web Services Region of the resources to return, for example us-east-1
+	// .
+	Region *string
+
+	// The type of resource to return. Each resource type corresponds to the
+	// ContextType that Network Firewall reports for the resource:
+	//
+	//   - SecurityGroup - Security groups. Reported with the SegmentId context type.
+	//
+	//   - VPC - VPCs. Reported with the ResourceId context type.
+	//
+	//   - Subnet - Subnets. Reported with the Subnet context type.
+	//
+	//   - TGWAttachment - Transit gateway attachments. Reported with the Attachment
+	//   context type.
+	ResourceType ResourceType
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContextFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContextFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContextFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Region != nil {
+		s.WriteString(schemas.ContextFilters_Region, *v.Region)
+	}
+	if v.ResourceType != "" {
+		s.WriteString(schemas.ContextFilters_ResourceType, string(v.ResourceType))
+	}
+}
+func (v *ContextFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContextFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContextFilters_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.ContextFilters_Region, v.Region)
+		case schemas.ContextFilters_ResourceType:
+			var ev string
+			if err := d.ReadString(schemas.ContextFilters_ResourceType, &ev); err != nil {
+				return err
+			}
+			v.ResourceType = ResourceType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A list of resource identifiers from the context store that is associated with
+// the firewall. Use a context set to write stateful rules against Amazon Web
+// Services resources instead of IP addresses. This is part of a RuleVariables.
+type ContextSet struct {
+
+	// The list of resource identifiers. Each entry is the ID of a resource that the
+	// context store records, for example vpc-1234567890abcdef0 ,
+	// subnet-1234567890abcdef0 , sg-1234567890abcdef0 , or
+	// tgw-attach-1234567890abcdef0 . You can specify 1-1,000 entries.
+	//
+	// This member is required.
+	Definition []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContextSet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContextSet)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContextSet) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Definition != nil {
+		serializeContextDefinitionList(s, schemas.ContextSet_Definition, v.Definition)
+	}
+}
+func (v *ContextSet) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContextSet, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContextSet_Definition:
+			return deserializeContextDefinitionList(d, schemas.ContextSet_Definition, &v.Definition)
+		}
+		return nil
+	})
+}
+
+// Contains details about a context store, including its unique identifier and the
+// account that owns it.
+type ContextStore struct {
+
+	// The unique identifier of the context store. Use this value in
+	// ListResourcesInContextStore to list the resources that the context store records.
+	//
+	// This member is required.
+	ContextStoreId *string
+
+	// The ID of the Amazon Web Services account that owns the context store.
+	//
+	// This member is required.
+	ContextStoreOwnerAccountId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContextStore) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContextStore)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContextStore) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContextStoreId != nil {
+		s.WriteString(schemas.ContextStore_ContextStoreId, *v.ContextStoreId)
+	}
+	if v.ContextStoreOwnerAccountId != nil {
+		s.WriteString(schemas.ContextStore_ContextStoreOwnerAccountId, *v.ContextStoreOwnerAccountId)
+	}
+}
+func (v *ContextStore) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContextStore, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContextStore_ContextStoreId:
+			v.ContextStoreId = new(string)
+			return d.ReadString(schemas.ContextStore_ContextStoreId, v.ContextStoreId)
+		case schemas.ContextStore_ContextStoreOwnerAccountId:
+			v.ContextStoreOwnerAccountId = new(string)
+			return d.ReadString(schemas.ContextStore_ContextStoreOwnerAccountId, v.ContextStoreOwnerAccountId)
+		}
+		return nil
+	})
+}
+
+// The synchronization state of a firewall's context sets with its context store.
+// This indicates whether the resource identifiers in the firewall's context sets
+// resolve to resources that the context store records.
+type ContextStoreSyncState struct {
+
+	// A message that provides additional information about the synchronization
+	// status, particularly when the status is not FULLY_RESOLVED .
+	StatusMessage *string
+
+	// The synchronization status of the firewall's context sets. Valid values:
+	//
+	//   - SYNCING - The firewall is applying the latest context store data.
+	//
+	//   - FULLY_RESOLVED - All resource identifiers in the firewall's context sets
+	//   resolve to resources in the context store.
+	//
+	//   - PARTIALLY_RESOLVED - Some resource identifiers in the firewall's context
+	//   sets don't resolve to resources in the context store.
+	//
+	//   - SYNC_FAILED - The firewall couldn't sync with the context store. For
+	//   details, see StatusMessage .
+	SyncStatus ContextStoreSyncStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContextStoreSyncState) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContextStoreSyncState)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContextStoreSyncState) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.ContextStoreSyncState_StatusMessage, *v.StatusMessage)
+	}
+	if v.SyncStatus != "" {
+		s.WriteString(schemas.ContextStoreSyncState_SyncStatus, string(v.SyncStatus))
+	}
+}
+func (v *ContextStoreSyncState) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContextStoreSyncState, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContextStoreSyncState_StatusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.ContextStoreSyncState_StatusMessage, v.StatusMessage)
+		case schemas.ContextStoreSyncState_SyncStatus:
+			var ev string
+			if err := d.ReadString(schemas.ContextStoreSyncState_SyncStatus, &ev); err != nil {
+				return err
+			}
+			v.SyncStatus = ContextStoreSyncStatus(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // An optional, non-standard action to use for stateless packet handling. You can
@@ -402,6 +1185,36 @@ type CustomAction struct {
 	ActionName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CustomAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CustomAction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CustomAction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActionDefinition != nil {
+		s.WriteStruct(schemas.CustomAction_ActionDefinition)
+		v.ActionDefinition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ActionName != nil {
+		s.WriteString(schemas.CustomAction_ActionName, *v.ActionName)
+	}
+}
+func (v *CustomAction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CustomAction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CustomAction_ActionDefinition:
+			v.ActionDefinition = &ActionDefinition{}
+			return v.ActionDefinition.Deserialize(d)
+		case schemas.CustomAction_ActionName:
+			v.ActionName = new(string)
+			return d.ReadString(schemas.CustomAction_ActionName, v.ActionName)
+		}
+		return nil
+	})
 }
 
 // Proxy attached to a NAT gateway.
@@ -463,6 +1276,132 @@ type DescribeProxyResource struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeProxyResource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeProxyResource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeProxyResource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreateTime != nil {
+		s.WriteTime(schemas.DescribeProxyResource_CreateTime, *v.CreateTime)
+	}
+	if v.DeleteTime != nil {
+		s.WriteTime(schemas.DescribeProxyResource_DeleteTime, *v.DeleteTime)
+	}
+	if v.FailureCode != nil {
+		s.WriteString(schemas.DescribeProxyResource_FailureCode, *v.FailureCode)
+	}
+	if v.FailureMessage != nil {
+		s.WriteString(schemas.DescribeProxyResource_FailureMessage, *v.FailureMessage)
+	}
+	if v.ListenerProperties != nil {
+		serializeListenerProperties(s, schemas.DescribeProxyResource_ListenerProperties, v.ListenerProperties)
+	}
+	if v.NatGatewayId != nil {
+		s.WriteString(schemas.DescribeProxyResource_NatGatewayId, *v.NatGatewayId)
+	}
+	if v.PrivateDNSName != nil {
+		s.WriteString(schemas.DescribeProxyResource_PrivateDNSName, *v.PrivateDNSName)
+	}
+	if v.ProxyArn != nil {
+		s.WriteString(schemas.DescribeProxyResource_ProxyArn, *v.ProxyArn)
+	}
+	if v.ProxyConfigurationArn != nil {
+		s.WriteString(schemas.DescribeProxyResource_ProxyConfigurationArn, *v.ProxyConfigurationArn)
+	}
+	if v.ProxyConfigurationName != nil {
+		s.WriteString(schemas.DescribeProxyResource_ProxyConfigurationName, *v.ProxyConfigurationName)
+	}
+	if v.ProxyModifyState != "" {
+		s.WriteString(schemas.DescribeProxyResource_ProxyModifyState, string(v.ProxyModifyState))
+	}
+	if v.ProxyName != nil {
+		s.WriteString(schemas.DescribeProxyResource_ProxyName, *v.ProxyName)
+	}
+	if v.ProxyState != "" {
+		s.WriteString(schemas.DescribeProxyResource_ProxyState, string(v.ProxyState))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.DescribeProxyResource_Tags, v.Tags)
+	}
+	if v.TlsInterceptProperties != nil {
+		s.WriteStruct(schemas.DescribeProxyResource_TlsInterceptProperties)
+		v.TlsInterceptProperties.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UpdateTime != nil {
+		s.WriteTime(schemas.DescribeProxyResource_UpdateTime, *v.UpdateTime)
+	}
+	if v.VpcEndpointServiceName != nil {
+		s.WriteString(schemas.DescribeProxyResource_VpcEndpointServiceName, *v.VpcEndpointServiceName)
+	}
+}
+func (v *DescribeProxyResource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeProxyResource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeProxyResource_CreateTime:
+			v.CreateTime = new(time.Time)
+			return d.ReadTime(schemas.DescribeProxyResource_CreateTime, v.CreateTime)
+		case schemas.DescribeProxyResource_DeleteTime:
+			v.DeleteTime = new(time.Time)
+			return d.ReadTime(schemas.DescribeProxyResource_DeleteTime, v.DeleteTime)
+		case schemas.DescribeProxyResource_FailureCode:
+			v.FailureCode = new(string)
+			return d.ReadString(schemas.DescribeProxyResource_FailureCode, v.FailureCode)
+		case schemas.DescribeProxyResource_FailureMessage:
+			v.FailureMessage = new(string)
+			return d.ReadString(schemas.DescribeProxyResource_FailureMessage, v.FailureMessage)
+		case schemas.DescribeProxyResource_ListenerProperties:
+			return deserializeListenerProperties(d, schemas.DescribeProxyResource_ListenerProperties, &v.ListenerProperties)
+		case schemas.DescribeProxyResource_NatGatewayId:
+			v.NatGatewayId = new(string)
+			return d.ReadString(schemas.DescribeProxyResource_NatGatewayId, v.NatGatewayId)
+		case schemas.DescribeProxyResource_PrivateDNSName:
+			v.PrivateDNSName = new(string)
+			return d.ReadString(schemas.DescribeProxyResource_PrivateDNSName, v.PrivateDNSName)
+		case schemas.DescribeProxyResource_ProxyArn:
+			v.ProxyArn = new(string)
+			return d.ReadString(schemas.DescribeProxyResource_ProxyArn, v.ProxyArn)
+		case schemas.DescribeProxyResource_ProxyConfigurationArn:
+			v.ProxyConfigurationArn = new(string)
+			return d.ReadString(schemas.DescribeProxyResource_ProxyConfigurationArn, v.ProxyConfigurationArn)
+		case schemas.DescribeProxyResource_ProxyConfigurationName:
+			v.ProxyConfigurationName = new(string)
+			return d.ReadString(schemas.DescribeProxyResource_ProxyConfigurationName, v.ProxyConfigurationName)
+		case schemas.DescribeProxyResource_ProxyModifyState:
+			var ev string
+			if err := d.ReadString(schemas.DescribeProxyResource_ProxyModifyState, &ev); err != nil {
+				return err
+			}
+			v.ProxyModifyState = ProxyModifyState(ev)
+			return nil
+		case schemas.DescribeProxyResource_ProxyName:
+			v.ProxyName = new(string)
+			return d.ReadString(schemas.DescribeProxyResource_ProxyName, v.ProxyName)
+		case schemas.DescribeProxyResource_ProxyState:
+			var ev string
+			if err := d.ReadString(schemas.DescribeProxyResource_ProxyState, &ev); err != nil {
+				return err
+			}
+			v.ProxyState = ProxyState(ev)
+			return nil
+		case schemas.DescribeProxyResource_Tags:
+			return deserializeTagList(d, schemas.DescribeProxyResource_Tags, &v.Tags)
+		case schemas.DescribeProxyResource_TlsInterceptProperties:
+			v.TlsInterceptProperties = &TlsInterceptProperties{}
+			return v.TlsInterceptProperties.Deserialize(d)
+		case schemas.DescribeProxyResource_UpdateTime:
+			v.UpdateTime = new(time.Time)
+			return d.ReadTime(schemas.DescribeProxyResource_UpdateTime, v.UpdateTime)
+		case schemas.DescribeProxyResource_VpcEndpointServiceName:
+			v.VpcEndpointServiceName = new(string)
+			return d.ReadString(schemas.DescribeProxyResource_VpcEndpointServiceName, v.VpcEndpointServiceName)
+		}
+		return nil
+	})
+}
+
 // The value to use in an Amazon CloudWatch custom metric dimension. This is used
 // in the PublishMetricsCustomAction . A CloudWatch custom metric dimension is a name/value
 // pair that's part of the identity of a metric.
@@ -482,6 +1421,62 @@ type Dimension struct {
 	Value *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Dimension) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Dimension)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Dimension) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Value != nil {
+		s.WriteString(schemas.Dimension_Value, *v.Value)
+	}
+}
+func (v *Dimension) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Dimension, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Dimension_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.Dimension_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// The domains that a ServerCertificateScope matches for SSL/TLS inspection on a proxy mode firewall.
+type DomainMatch struct {
+
+	// The domains to match. You can specify an exact domain, such as example.com , or
+	// a domain with a single leading wildcard label, such as *.example.com . You can
+	// specify from 1 to 50 domains, and each domain can be up to 255 characters long.
+	//
+	// This member is required.
+	Domains []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DomainMatch) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DomainMatch)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DomainMatch) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Domains != nil {
+		serializeTLSInspectionDomains(s, schemas.DomainMatch_Domains, v.Domains)
+	}
+}
+func (v *DomainMatch) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DomainMatch, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DomainMatch_Domains:
+			return deserializeTLSInspectionDomains(d, schemas.DomainMatch_Domains, &v.Domains)
+		}
+		return nil
+	})
 }
 
 // A complex type that contains optional Amazon Web Services Key Management
@@ -511,6 +1506,38 @@ type EncryptionConfiguration struct {
 	KeyId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *EncryptionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EncryptionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EncryptionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KeyId != nil {
+		s.WriteString(schemas.EncryptionConfiguration_KeyId, *v.KeyId)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.EncryptionConfiguration_Type, string(v.Type))
+	}
+}
+func (v *EncryptionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EncryptionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EncryptionConfiguration_KeyId:
+			v.KeyId = new(string)
+			return d.ReadString(schemas.EncryptionConfiguration_KeyId, v.KeyId)
+		case schemas.EncryptionConfiguration_Type:
+			var ev string
+			if err := d.ReadString(schemas.EncryptionConfiguration_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = EncryptionType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // A firewall defines the behavior of a firewall, the main VPC where the firewall
@@ -575,6 +1602,17 @@ type Firewall struct {
 	// firewall processes traffic.
 	AvailabilityZoneMappings []AvailabilityZoneMapping
 
+	// The unique identifier of the context store that the firewall uses to resolve
+	// context sets in its rule groups. Network Firewall discovers the context store
+	// from the transit gateway association in Network Manager. This field is only
+	// present for transit gateway-attached firewalls whose transit gateway is
+	// associated with a context store.
+	ContextStoreId *string
+
+	// The Amazon Web Services account ID that owns the context store. This may be
+	// different from the firewall owner's account ID.
+	ContextStoreOwnerAccountId *string
+
 	// A flag indicating whether it is possible to delete the firewall. A setting of
 	// TRUE indicates that the firewall is protected against deletion. Use this setting
 	// to protect against accidentally deleting a firewall that is in use. When you
@@ -605,8 +1643,23 @@ type Firewall struct {
 	// firewall, the operation initializes this setting to TRUE .
 	FirewallPolicyChangeProtection bool
 
+	// Contains the settings that configure an internet gateway firewall, which Amazon
+	// Web Services Network Security Manager creates and manages for a VPC. Network
+	// Firewall returns this setting only for an internet gateway firewall. For a
+	// standard firewall, this setting isn't present.
+	IgwFirewallConfiguration *IgwFirewallConfiguration
+
+	// The NAT gateways that you specified for Network Firewall to create for a proxy
+	// mode firewall. To get the IDs and status of the NAT gateways that are attached
+	// to the firewall, see NatGatewayAttachments in the firewall's SyncStates .
+	NatGatewayCreateMappings []NatGatewayCreateMapping
+
 	// The number of VpcEndpointAssociation resources that use this firewall.
 	NumberOfAssociations *int32
+
+	// The proxy settings of a proxy mode firewall: its listeners and, if you
+	// specified them, your own CertificateArn and DomainName .
+	ProxySettings *ProxySettings
 
 	// A setting indicating whether the firewall is protected against changes to the
 	// subnet associations. Use this setting to protect against accidentally modifying
@@ -626,7 +1679,185 @@ type Firewall struct {
 	// gateway.
 	TransitGatewayOwnerAccountId *string
 
+	// How a proxy mode firewall handles traffic that isn't sent to its proxy
+	// listener. NAT_ALL sends this traffic out through the firewall's NAT gateway
+	// after inspection. NAT_NONE returns it to the firewall endpoint without address
+	// translation.
+	TransparentFilteringNatScope TransparentFilteringNatScope
+
+	// The VPC and subnets for the endpoints of a proxy mode firewall.
+	VpcEndpoint *VpcEndpoint
+
 	noSmithyDocumentSerde
+}
+
+func (v *Firewall) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Firewall)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Firewall) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZoneChangeProtection != false {
+		s.WriteBool(schemas.Firewall_AvailabilityZoneChangeProtection, v.AvailabilityZoneChangeProtection)
+	}
+	if v.AvailabilityZoneMappings != nil {
+		serializeAvailabilityZoneMappings(s, schemas.Firewall_AvailabilityZoneMappings, v.AvailabilityZoneMappings)
+	}
+	if v.ContextStoreId != nil {
+		s.WriteString(schemas.Firewall_ContextStoreId, *v.ContextStoreId)
+	}
+	if v.ContextStoreOwnerAccountId != nil {
+		s.WriteString(schemas.Firewall_ContextStoreOwnerAccountId, *v.ContextStoreOwnerAccountId)
+	}
+	if v.DeleteProtection != false {
+		s.WriteBool(schemas.Firewall_DeleteProtection, v.DeleteProtection)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.Firewall_Description, *v.Description)
+	}
+	if v.EnabledAnalysisTypes != nil {
+		serializeEnabledAnalysisTypes(s, schemas.Firewall_EnabledAnalysisTypes, v.EnabledAnalysisTypes)
+	}
+	if v.EncryptionConfiguration != nil {
+		s.WriteStruct(schemas.Firewall_EncryptionConfiguration)
+		v.EncryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FirewallArn != nil {
+		s.WriteString(schemas.Firewall_FirewallArn, *v.FirewallArn)
+	}
+	if v.FirewallId != nil {
+		s.WriteString(schemas.Firewall_FirewallId, *v.FirewallId)
+	}
+	if v.FirewallName != nil {
+		s.WriteString(schemas.Firewall_FirewallName, *v.FirewallName)
+	}
+	if v.FirewallPolicyArn != nil {
+		s.WriteString(schemas.Firewall_FirewallPolicyArn, *v.FirewallPolicyArn)
+	}
+	if v.FirewallPolicyChangeProtection != false {
+		s.WriteBool(schemas.Firewall_FirewallPolicyChangeProtection, v.FirewallPolicyChangeProtection)
+	}
+	if v.IgwFirewallConfiguration != nil {
+		s.WriteStruct(schemas.Firewall_IgwFirewallConfiguration)
+		v.IgwFirewallConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NatGatewayCreateMappings != nil {
+		serializeNatGatewayCreateMappingsList(s, schemas.Firewall_NatGatewayCreateMappings, v.NatGatewayCreateMappings)
+	}
+	if v.NumberOfAssociations != nil {
+		s.WriteInt32(schemas.Firewall_NumberOfAssociations, *v.NumberOfAssociations)
+	}
+	if v.ProxySettings != nil {
+		s.WriteStruct(schemas.Firewall_ProxySettings)
+		v.ProxySettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SubnetChangeProtection != false {
+		s.WriteBool(schemas.Firewall_SubnetChangeProtection, v.SubnetChangeProtection)
+	}
+	if v.SubnetMappings != nil {
+		serializeSubnetMappings(s, schemas.Firewall_SubnetMappings, v.SubnetMappings)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.Firewall_Tags, v.Tags)
+	}
+	if v.TransitGatewayId != nil {
+		s.WriteString(schemas.Firewall_TransitGatewayId, *v.TransitGatewayId)
+	}
+	if v.TransitGatewayOwnerAccountId != nil {
+		s.WriteString(schemas.Firewall_TransitGatewayOwnerAccountId, *v.TransitGatewayOwnerAccountId)
+	}
+	if v.TransparentFilteringNatScope != "" {
+		s.WriteString(schemas.Firewall_TransparentFilteringNatScope, string(v.TransparentFilteringNatScope))
+	}
+	if v.VpcEndpoint != nil {
+		s.WriteStruct(schemas.Firewall_VpcEndpoint)
+		v.VpcEndpoint.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VpcId != nil {
+		s.WriteString(schemas.Firewall_VpcId, *v.VpcId)
+	}
+}
+func (v *Firewall) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Firewall, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Firewall_AvailabilityZoneChangeProtection:
+			return d.ReadBool(schemas.Firewall_AvailabilityZoneChangeProtection, &v.AvailabilityZoneChangeProtection)
+		case schemas.Firewall_AvailabilityZoneMappings:
+			return deserializeAvailabilityZoneMappings(d, schemas.Firewall_AvailabilityZoneMappings, &v.AvailabilityZoneMappings)
+		case schemas.Firewall_ContextStoreId:
+			v.ContextStoreId = new(string)
+			return d.ReadString(schemas.Firewall_ContextStoreId, v.ContextStoreId)
+		case schemas.Firewall_ContextStoreOwnerAccountId:
+			v.ContextStoreOwnerAccountId = new(string)
+			return d.ReadString(schemas.Firewall_ContextStoreOwnerAccountId, v.ContextStoreOwnerAccountId)
+		case schemas.Firewall_DeleteProtection:
+			return d.ReadBool(schemas.Firewall_DeleteProtection, &v.DeleteProtection)
+		case schemas.Firewall_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.Firewall_Description, v.Description)
+		case schemas.Firewall_EnabledAnalysisTypes:
+			return deserializeEnabledAnalysisTypes(d, schemas.Firewall_EnabledAnalysisTypes, &v.EnabledAnalysisTypes)
+		case schemas.Firewall_EncryptionConfiguration:
+			v.EncryptionConfiguration = &EncryptionConfiguration{}
+			return v.EncryptionConfiguration.Deserialize(d)
+		case schemas.Firewall_FirewallArn:
+			v.FirewallArn = new(string)
+			return d.ReadString(schemas.Firewall_FirewallArn, v.FirewallArn)
+		case schemas.Firewall_FirewallId:
+			v.FirewallId = new(string)
+			return d.ReadString(schemas.Firewall_FirewallId, v.FirewallId)
+		case schemas.Firewall_FirewallName:
+			v.FirewallName = new(string)
+			return d.ReadString(schemas.Firewall_FirewallName, v.FirewallName)
+		case schemas.Firewall_FirewallPolicyArn:
+			v.FirewallPolicyArn = new(string)
+			return d.ReadString(schemas.Firewall_FirewallPolicyArn, v.FirewallPolicyArn)
+		case schemas.Firewall_FirewallPolicyChangeProtection:
+			return d.ReadBool(schemas.Firewall_FirewallPolicyChangeProtection, &v.FirewallPolicyChangeProtection)
+		case schemas.Firewall_IgwFirewallConfiguration:
+			v.IgwFirewallConfiguration = &IgwFirewallConfiguration{}
+			return v.IgwFirewallConfiguration.Deserialize(d)
+		case schemas.Firewall_NatGatewayCreateMappings:
+			return deserializeNatGatewayCreateMappingsList(d, schemas.Firewall_NatGatewayCreateMappings, &v.NatGatewayCreateMappings)
+		case schemas.Firewall_NumberOfAssociations:
+			v.NumberOfAssociations = new(int32)
+			return d.ReadInt32(schemas.Firewall_NumberOfAssociations, v.NumberOfAssociations)
+		case schemas.Firewall_ProxySettings:
+			v.ProxySettings = &ProxySettings{}
+			return v.ProxySettings.Deserialize(d)
+		case schemas.Firewall_SubnetChangeProtection:
+			return d.ReadBool(schemas.Firewall_SubnetChangeProtection, &v.SubnetChangeProtection)
+		case schemas.Firewall_SubnetMappings:
+			return deserializeSubnetMappings(d, schemas.Firewall_SubnetMappings, &v.SubnetMappings)
+		case schemas.Firewall_Tags:
+			return deserializeTagList(d, schemas.Firewall_Tags, &v.Tags)
+		case schemas.Firewall_TransitGatewayId:
+			v.TransitGatewayId = new(string)
+			return d.ReadString(schemas.Firewall_TransitGatewayId, v.TransitGatewayId)
+		case schemas.Firewall_TransitGatewayOwnerAccountId:
+			v.TransitGatewayOwnerAccountId = new(string)
+			return d.ReadString(schemas.Firewall_TransitGatewayOwnerAccountId, v.TransitGatewayOwnerAccountId)
+		case schemas.Firewall_TransparentFilteringNatScope:
+			var ev string
+			if err := d.ReadString(schemas.Firewall_TransparentFilteringNatScope, &ev); err != nil {
+				return err
+			}
+			v.TransparentFilteringNatScope = TransparentFilteringNatScope(ev)
+			return nil
+		case schemas.Firewall_VpcEndpoint:
+			v.VpcEndpoint = &VpcEndpoint{}
+			return v.VpcEndpoint.Deserialize(d)
+		case schemas.Firewall_VpcId:
+			v.VpcId = new(string)
+			return d.ReadString(schemas.Firewall_VpcId, v.VpcId)
+		}
+		return nil
+	})
 }
 
 // High-level information about a firewall, returned by operations like create and
@@ -646,6 +1877,40 @@ type FirewallMetadata struct {
 	TransitGatewayAttachmentId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *FirewallMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FirewallMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FirewallMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FirewallArn != nil {
+		s.WriteString(schemas.FirewallMetadata_FirewallArn, *v.FirewallArn)
+	}
+	if v.FirewallName != nil {
+		s.WriteString(schemas.FirewallMetadata_FirewallName, *v.FirewallName)
+	}
+	if v.TransitGatewayAttachmentId != nil {
+		s.WriteString(schemas.FirewallMetadata_TransitGatewayAttachmentId, *v.TransitGatewayAttachmentId)
+	}
+}
+func (v *FirewallMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FirewallMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FirewallMetadata_FirewallArn:
+			v.FirewallArn = new(string)
+			return d.ReadString(schemas.FirewallMetadata_FirewallArn, v.FirewallArn)
+		case schemas.FirewallMetadata_FirewallName:
+			v.FirewallName = new(string)
+			return d.ReadString(schemas.FirewallMetadata_FirewallName, v.FirewallName)
+		case schemas.FirewallMetadata_TransitGatewayAttachmentId:
+			v.TransitGatewayAttachmentId = new(string)
+			return d.ReadString(schemas.FirewallMetadata_TransitGatewayAttachmentId, v.TransitGatewayAttachmentId)
+		}
+		return nil
+	})
 }
 
 // The firewall policy defines the behavior of a firewall using a collection of
@@ -697,6 +1962,15 @@ type FirewallPolicy struct {
 	// your firewall policy.
 	PolicyVariables *PolicyVariables
 
+	// The settings that enable resolved IP validation for the policy. Resolved IP
+	// validation verifies that a connection's destination IP address is one that the
+	// Amazon Route 53 Resolver returned in a DNS response for a domain. A VPC that's
+	// associated with the Route 53 Resolver DNS Firewall rule group that you specify
+	// must send the response. This checks how the destination IP address was obtained,
+	// instead of relying only on the domain that the client asserts in its TLS Server
+	// Name Indication (SNI) or HTTP Host header. For more information, see Route53ResolvedIPValidation.
+	Route53ResolvedIPValidation *Route53ResolvedIPValidation
+
 	// The default actions to take on a packet that doesn't match any stateful rules.
 	// The stateful default action is optional, and is only valid when using the strict
 	// rule order.
@@ -710,6 +1984,14 @@ type FirewallPolicy struct {
 	//   - aws:alert_strict
 	//
 	//   - aws:alert_established
+	//
+	//   - aws:drop_established_app_layer
+	//
+	//   - aws:alert_established_app_layer
+	//
+	//   - aws:drop_established_app_layer_to_server
+	//
+	//   - aws:alert_established_app_layer_to_server
 	//
 	// For more information, see [Strict evaluation order] in the Network Firewall Developer Guide.
 	//
@@ -740,6 +2022,157 @@ type FirewallPolicy struct {
 	noSmithyDocumentSerde
 }
 
+func (v *FirewallPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FirewallPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FirewallPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EnableTLSSessionHolding != nil {
+		s.WriteBool(schemas.FirewallPolicy_EnableTLSSessionHolding, *v.EnableTLSSessionHolding)
+	}
+	if v.PolicyVariables != nil {
+		s.WriteStruct(schemas.FirewallPolicy_PolicyVariables)
+		v.PolicyVariables.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Route53ResolvedIPValidation != nil {
+		s.WriteStruct(schemas.FirewallPolicy_Route53ResolvedIPValidation)
+		v.Route53ResolvedIPValidation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StatefulDefaultActions != nil {
+		serializeStatefulActions(s, schemas.FirewallPolicy_StatefulDefaultActions, v.StatefulDefaultActions)
+	}
+	if v.StatefulEngineOptions != nil {
+		s.WriteStruct(schemas.FirewallPolicy_StatefulEngineOptions)
+		v.StatefulEngineOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StatefulRuleGroupReferences != nil {
+		serializeStatefulRuleGroupReferences(s, schemas.FirewallPolicy_StatefulRuleGroupReferences, v.StatefulRuleGroupReferences)
+	}
+	if v.StatelessCustomActions != nil {
+		serializeCustomActions(s, schemas.FirewallPolicy_StatelessCustomActions, v.StatelessCustomActions)
+	}
+	if v.StatelessDefaultActions != nil {
+		serializeStatelessActions(s, schemas.FirewallPolicy_StatelessDefaultActions, v.StatelessDefaultActions)
+	}
+	if v.StatelessFragmentDefaultActions != nil {
+		serializeStatelessActions(s, schemas.FirewallPolicy_StatelessFragmentDefaultActions, v.StatelessFragmentDefaultActions)
+	}
+	if v.StatelessRuleGroupReferences != nil {
+		serializeStatelessRuleGroupReferences(s, schemas.FirewallPolicy_StatelessRuleGroupReferences, v.StatelessRuleGroupReferences)
+	}
+	if v.TLSInspectionConfigurationArn != nil {
+		s.WriteString(schemas.FirewallPolicy_TLSInspectionConfigurationArn, *v.TLSInspectionConfigurationArn)
+	}
+}
+func (v *FirewallPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FirewallPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FirewallPolicy_EnableTLSSessionHolding:
+			v.EnableTLSSessionHolding = new(bool)
+			return d.ReadBool(schemas.FirewallPolicy_EnableTLSSessionHolding, v.EnableTLSSessionHolding)
+		case schemas.FirewallPolicy_PolicyVariables:
+			v.PolicyVariables = &PolicyVariables{}
+			return v.PolicyVariables.Deserialize(d)
+		case schemas.FirewallPolicy_Route53ResolvedIPValidation:
+			v.Route53ResolvedIPValidation = &Route53ResolvedIPValidation{}
+			return v.Route53ResolvedIPValidation.Deserialize(d)
+		case schemas.FirewallPolicy_StatefulDefaultActions:
+			return deserializeStatefulActions(d, schemas.FirewallPolicy_StatefulDefaultActions, &v.StatefulDefaultActions)
+		case schemas.FirewallPolicy_StatefulEngineOptions:
+			v.StatefulEngineOptions = &StatefulEngineOptions{}
+			return v.StatefulEngineOptions.Deserialize(d)
+		case schemas.FirewallPolicy_StatefulRuleGroupReferences:
+			return deserializeStatefulRuleGroupReferences(d, schemas.FirewallPolicy_StatefulRuleGroupReferences, &v.StatefulRuleGroupReferences)
+		case schemas.FirewallPolicy_StatelessCustomActions:
+			return deserializeCustomActions(d, schemas.FirewallPolicy_StatelessCustomActions, &v.StatelessCustomActions)
+		case schemas.FirewallPolicy_StatelessDefaultActions:
+			return deserializeStatelessActions(d, schemas.FirewallPolicy_StatelessDefaultActions, &v.StatelessDefaultActions)
+		case schemas.FirewallPolicy_StatelessFragmentDefaultActions:
+			return deserializeStatelessActions(d, schemas.FirewallPolicy_StatelessFragmentDefaultActions, &v.StatelessFragmentDefaultActions)
+		case schemas.FirewallPolicy_StatelessRuleGroupReferences:
+			return deserializeStatelessRuleGroupReferences(d, schemas.FirewallPolicy_StatelessRuleGroupReferences, &v.StatelessRuleGroupReferences)
+		case schemas.FirewallPolicy_TLSInspectionConfigurationArn:
+			v.TLSInspectionConfigurationArn = new(string)
+			return d.ReadString(schemas.FirewallPolicy_TLSInspectionConfigurationArn, v.TLSInspectionConfigurationArn)
+		}
+		return nil
+	})
+}
+
+// A configuration error that Network Firewall detected for a firewall policy.
+type FirewallPolicyError struct {
+
+	// The error code identifies the type of error. Valid values are the following:
+	//
+	//   - DNS_FIREWALL_RULE_GROUP_UNAVAILABLE – The Amazon Route 53 Resolver DNS
+	//   Firewall rule group that resolved IP validation references is unavailable, for
+	//   example, because it was deleted or is no longer accessible from your account.
+	//   Update the rule group ID or remove the resolved IP validation configuration.
+	//
+	//   - ROUTE53_RESOLVED_IP_VALIDATION_MISSING – An associated stateful rule group
+	//   uses the aws_route_53_resolved_domain keyword, but the policy doesn't have
+	//   resolved IP validation configured. The affected rules are inactive until you add
+	//   resolved IP validation to the policy or remove the keyword rules.
+	//
+	// This member is required.
+	Code FirewallPolicyErrorCode
+
+	// A description of the error and how to resolve it.
+	//
+	// This member is required.
+	Message *string
+
+	// The ID of the resource that the error relates to, when applicable. For example,
+	// for DNS_FIREWALL_RULE_GROUP_UNAVAILABLE this is the Amazon Route 53 Resolver
+	// DNS Firewall rule group ID.
+	ResourceId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *FirewallPolicyError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FirewallPolicyError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FirewallPolicyError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.FirewallPolicyError_Code, string(v.Code))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.FirewallPolicyError_Message, *v.Message)
+	}
+	if v.ResourceId != nil {
+		s.WriteString(schemas.FirewallPolicyError_ResourceId, *v.ResourceId)
+	}
+}
+func (v *FirewallPolicyError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FirewallPolicyError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FirewallPolicyError_Code:
+			var ev string
+			if err := d.ReadString(schemas.FirewallPolicyError_Code, &ev); err != nil {
+				return err
+			}
+			v.Code = FirewallPolicyErrorCode(ev)
+			return nil
+		case schemas.FirewallPolicyError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.FirewallPolicyError_Message, v.Message)
+		case schemas.FirewallPolicyError_ResourceId:
+			v.ResourceId = new(string)
+			return d.ReadString(schemas.FirewallPolicyError_ResourceId, v.ResourceId)
+		}
+		return nil
+	})
+}
+
 // High-level information about a firewall policy, returned by operations like
 // create and describe. You can use the information provided in the metadata to
 // retrieve and manage a firewall policy. You can retrieve all objects for a
@@ -754,6 +2187,34 @@ type FirewallPolicyMetadata struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *FirewallPolicyMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FirewallPolicyMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FirewallPolicyMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.FirewallPolicyMetadata_Arn, *v.Arn)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.FirewallPolicyMetadata_Name, *v.Name)
+	}
+}
+func (v *FirewallPolicyMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FirewallPolicyMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FirewallPolicyMetadata_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.FirewallPolicyMetadata_Arn, v.Arn)
+		case schemas.FirewallPolicyMetadata_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.FirewallPolicyMetadata_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 // The high-level properties of a firewall policy. This, along with the FirewallPolicy, define
@@ -797,6 +2258,13 @@ type FirewallPolicyResponse struct {
 	// configuration settings for your firewall policy.
 	EncryptionConfiguration *EncryptionConfiguration
 
+	// Any configuration errors that apply to the firewall policy. Network Firewall
+	// detects these errors asynchronously, after you create or update the policy, so
+	// an error can appear after the request that caused it has already succeeded. Each
+	// entry describes the problem and how to resolve it, and Network Firewall clears
+	// it automatically after you resolve the problem.
+	Errors []FirewallPolicyError
+
 	// The current status of the firewall policy. You can retrieve this for a firewall
 	// policy by calling DescribeFirewallPolicyand providing the firewall policy's name or ARN.
 	FirewallPolicyStatus ResourceStatus
@@ -807,10 +2275,922 @@ type FirewallPolicyResponse struct {
 	// The number of firewalls that are associated with this firewall policy.
 	NumberOfAssociations *int32
 
+	// Additional detail about the firewall policy's current status, when applicable.
+	// For example, while an Amazon Route 53 Resolver DNS Firewall rule group change is
+	// in progress, the status is UPDATING and this message is "A DNS Firewall rule
+	// group change is in progress."
+	StatusMessage *string
+
 	// The key:value pairs to associate with the resource.
 	Tags []Tag
 
 	noSmithyDocumentSerde
+}
+
+func (v *FirewallPolicyResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FirewallPolicyResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FirewallPolicyResponse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConsumedStatefulDomainCapacity != nil {
+		s.WriteInt32(schemas.FirewallPolicyResponse_ConsumedStatefulDomainCapacity, *v.ConsumedStatefulDomainCapacity)
+	}
+	if v.ConsumedStatefulRuleCapacity != nil {
+		s.WriteInt32(schemas.FirewallPolicyResponse_ConsumedStatefulRuleCapacity, *v.ConsumedStatefulRuleCapacity)
+	}
+	if v.ConsumedStatelessRuleCapacity != nil {
+		s.WriteInt32(schemas.FirewallPolicyResponse_ConsumedStatelessRuleCapacity, *v.ConsumedStatelessRuleCapacity)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.FirewallPolicyResponse_Description, *v.Description)
+	}
+	if v.EncryptionConfiguration != nil {
+		s.WriteStruct(schemas.FirewallPolicyResponse_EncryptionConfiguration)
+		v.EncryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Errors != nil {
+		serializeFirewallPolicyErrors(s, schemas.FirewallPolicyResponse_Errors, v.Errors)
+	}
+	if v.FirewallPolicyArn != nil {
+		s.WriteString(schemas.FirewallPolicyResponse_FirewallPolicyArn, *v.FirewallPolicyArn)
+	}
+	if v.FirewallPolicyId != nil {
+		s.WriteString(schemas.FirewallPolicyResponse_FirewallPolicyId, *v.FirewallPolicyId)
+	}
+	if v.FirewallPolicyName != nil {
+		s.WriteString(schemas.FirewallPolicyResponse_FirewallPolicyName, *v.FirewallPolicyName)
+	}
+	if v.FirewallPolicyStatus != "" {
+		s.WriteString(schemas.FirewallPolicyResponse_FirewallPolicyStatus, string(v.FirewallPolicyStatus))
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.FirewallPolicyResponse_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.NumberOfAssociations != nil {
+		s.WriteInt32(schemas.FirewallPolicyResponse_NumberOfAssociations, *v.NumberOfAssociations)
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.FirewallPolicyResponse_StatusMessage, *v.StatusMessage)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.FirewallPolicyResponse_Tags, v.Tags)
+	}
+}
+func (v *FirewallPolicyResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FirewallPolicyResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FirewallPolicyResponse_ConsumedStatefulDomainCapacity:
+			v.ConsumedStatefulDomainCapacity = new(int32)
+			return d.ReadInt32(schemas.FirewallPolicyResponse_ConsumedStatefulDomainCapacity, v.ConsumedStatefulDomainCapacity)
+		case schemas.FirewallPolicyResponse_ConsumedStatefulRuleCapacity:
+			v.ConsumedStatefulRuleCapacity = new(int32)
+			return d.ReadInt32(schemas.FirewallPolicyResponse_ConsumedStatefulRuleCapacity, v.ConsumedStatefulRuleCapacity)
+		case schemas.FirewallPolicyResponse_ConsumedStatelessRuleCapacity:
+			v.ConsumedStatelessRuleCapacity = new(int32)
+			return d.ReadInt32(schemas.FirewallPolicyResponse_ConsumedStatelessRuleCapacity, v.ConsumedStatelessRuleCapacity)
+		case schemas.FirewallPolicyResponse_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.FirewallPolicyResponse_Description, v.Description)
+		case schemas.FirewallPolicyResponse_EncryptionConfiguration:
+			v.EncryptionConfiguration = &EncryptionConfiguration{}
+			return v.EncryptionConfiguration.Deserialize(d)
+		case schemas.FirewallPolicyResponse_Errors:
+			return deserializeFirewallPolicyErrors(d, schemas.FirewallPolicyResponse_Errors, &v.Errors)
+		case schemas.FirewallPolicyResponse_FirewallPolicyArn:
+			v.FirewallPolicyArn = new(string)
+			return d.ReadString(schemas.FirewallPolicyResponse_FirewallPolicyArn, v.FirewallPolicyArn)
+		case schemas.FirewallPolicyResponse_FirewallPolicyId:
+			v.FirewallPolicyId = new(string)
+			return d.ReadString(schemas.FirewallPolicyResponse_FirewallPolicyId, v.FirewallPolicyId)
+		case schemas.FirewallPolicyResponse_FirewallPolicyName:
+			v.FirewallPolicyName = new(string)
+			return d.ReadString(schemas.FirewallPolicyResponse_FirewallPolicyName, v.FirewallPolicyName)
+		case schemas.FirewallPolicyResponse_FirewallPolicyStatus:
+			var ev string
+			if err := d.ReadString(schemas.FirewallPolicyResponse_FirewallPolicyStatus, &ev); err != nil {
+				return err
+			}
+			v.FirewallPolicyStatus = ResourceStatus(ev)
+			return nil
+		case schemas.FirewallPolicyResponse_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.FirewallPolicyResponse_LastModifiedTime, v.LastModifiedTime)
+		case schemas.FirewallPolicyResponse_NumberOfAssociations:
+			v.NumberOfAssociations = new(int32)
+			return d.ReadInt32(schemas.FirewallPolicyResponse_NumberOfAssociations, v.NumberOfAssociations)
+		case schemas.FirewallPolicyResponse_StatusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.FirewallPolicyResponse_StatusMessage, v.StatusMessage)
+		case schemas.FirewallPolicyResponse_Tags:
+			return deserializeTagList(d, schemas.FirewallPolicyResponse_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
+// The object that defines a Next Generation policy. This, along with the FirewallPolicyV2Response, define
+// the policy.
+//
+// A Next Generation policy defines how the firewall engine and IPS engine inspect
+// and control your VPC network traffic. You define the policy as a firewall
+// section and an IPS section, each a collection of rule groups, along with
+// policy-wide settings such as the policy mode and default actions. For more
+// information, see [Next Generation policies]in the Network Firewall Developer Guide.
+//
+// [Next Generation policies]: https://docs.aws.amazon.com/network-firewall/latest/developerguide/firewall-policies-v2.html
+type FirewallPolicyV2 struct {
+
+	// The action that the firewall engine takes on traffic that doesn't match any
+	// firewall engine rule at a hook. The firewall engine is drop by default. You can
+	// set the default action to one of the following:
+	//
+	//   - DROP - Block the traffic.
+	//
+	//   - ACCEPT - Allow the traffic.
+	//
+	//   - REJECT - Block the traffic and send a TCP reset packet back to the client.
+	//
+	//   - ALERT - Allow the traffic and generate an alert log for the traffic that
+	//   reaches the default action at every hook. This is distinct from setting the
+	//   policy mode to MONITOR .
+	//
+	// For more information, see [Next Generation policies] in the Network Firewall Developer Guide.
+	//
+	// [Next Generation policies]: https://docs.aws.amazon.com/network-firewall/latest/developerguide/firewall-policies-v2.html
+	FirewallDefaultAction PolicyDefaultAction
+
+	// The firewall section of the policy—the rule groups that the firewall engine
+	// evaluates. Each entry references an existing firewall engine rule group or
+	// embeds a rule group directly in the policy, and each entry has a unique priority
+	// that sets its evaluation order within the section.
+	FirewallRuleGroupEntries []FirewallRuleGroupEntry
+
+	// The IPS section of the policy—the rule groups that the IPS engine evaluates.
+	// Each entry references an existing IPS engine rule group or embeds a rule group
+	// directly in the policy. IPS section entries don't use a priority.
+	IpsRuleGroupEntries []IpsRuleGroupEntry
+
+	// Indicates whether the policy's engines enforce their verdicts or only report
+	// them. In ENFORCE mode, the firewall engine and IPS engine apply their verdicts
+	// to traffic. In MONITOR mode, the engines evaluate traffic and generate logs and
+	// metrics, but don't block traffic, so you can observe how a policy would behave
+	// before you enforce it. For more information, see [Next Generation policies]in the Network Firewall
+	// Developer Guide.
+	//
+	// [Next Generation policies]: https://docs.aws.amazon.com/network-firewall/latest/developerguide/firewall-policies-v2.html
+	PolicyMode PolicyMode
+
+	// Contains variables that you can use to override default Suricata settings in
+	// your Next Generation policy.
+	PolicyVariables *PolicyVariables
+
+	// The settings that enable resolved IP validation for the Next Generation policy.
+	// Resolved IP validation verifies that a connection's destination IP address is
+	// one that the Amazon Route 53 Resolver returned in a DNS response for a domain. A
+	// VPC that's associated with the Route 53 Resolver DNS Firewall rule group that
+	// you specify must send the response. This checks how the destination IP address
+	// was obtained, instead of relying only on the domain that the client asserts in
+	// its TLS Server Name Indication (SNI) or HTTP Host header. For more information,
+	// see Route53ResolvedIPValidation.
+	Route53ResolvedIPValidation *Route53ResolvedIPValidation
+
+	// Additional options governing how the engines handle stateful traffic, such as
+	// the stream exception policy and flow timeouts.
+	StatefulEngineOptions *StatefulEngineOptionsV2
+
+	// The Amazon Resource Name (ARN) of the TLS inspection configuration to use to
+	// decrypt traffic for inspection. Next Generation policies support session holding
+	// only. For more information, see [Inspecting SSL/TLS traffic with TLS inspection configurations]in the Network Firewall Developer Guide.
+	//
+	// [Inspecting SSL/TLS traffic with TLS inspection configurations]: https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection.html
+	TLSInspectionConfigurationArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *FirewallPolicyV2) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FirewallPolicyV2)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FirewallPolicyV2) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FirewallDefaultAction != "" {
+		s.WriteString(schemas.FirewallPolicyV2_FirewallDefaultAction, string(v.FirewallDefaultAction))
+	}
+	if v.FirewallRuleGroupEntries != nil {
+		serializeFirewallRuleGroupEntries(s, schemas.FirewallPolicyV2_FirewallRuleGroupEntries, v.FirewallRuleGroupEntries)
+	}
+	if v.IpsRuleGroupEntries != nil {
+		serializeIpsRuleGroupEntries(s, schemas.FirewallPolicyV2_IpsRuleGroupEntries, v.IpsRuleGroupEntries)
+	}
+	if v.PolicyMode != "" {
+		s.WriteString(schemas.FirewallPolicyV2_PolicyMode, string(v.PolicyMode))
+	}
+	if v.PolicyVariables != nil {
+		s.WriteStruct(schemas.FirewallPolicyV2_PolicyVariables)
+		v.PolicyVariables.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Route53ResolvedIPValidation != nil {
+		s.WriteStruct(schemas.FirewallPolicyV2_Route53ResolvedIPValidation)
+		v.Route53ResolvedIPValidation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StatefulEngineOptions != nil {
+		s.WriteStruct(schemas.FirewallPolicyV2_StatefulEngineOptions)
+		v.StatefulEngineOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TLSInspectionConfigurationArn != nil {
+		s.WriteString(schemas.FirewallPolicyV2_TLSInspectionConfigurationArn, *v.TLSInspectionConfigurationArn)
+	}
+}
+func (v *FirewallPolicyV2) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FirewallPolicyV2, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FirewallPolicyV2_FirewallDefaultAction:
+			var ev string
+			if err := d.ReadString(schemas.FirewallPolicyV2_FirewallDefaultAction, &ev); err != nil {
+				return err
+			}
+			v.FirewallDefaultAction = PolicyDefaultAction(ev)
+			return nil
+		case schemas.FirewallPolicyV2_FirewallRuleGroupEntries:
+			return deserializeFirewallRuleGroupEntries(d, schemas.FirewallPolicyV2_FirewallRuleGroupEntries, &v.FirewallRuleGroupEntries)
+		case schemas.FirewallPolicyV2_IpsRuleGroupEntries:
+			return deserializeIpsRuleGroupEntries(d, schemas.FirewallPolicyV2_IpsRuleGroupEntries, &v.IpsRuleGroupEntries)
+		case schemas.FirewallPolicyV2_PolicyMode:
+			var ev string
+			if err := d.ReadString(schemas.FirewallPolicyV2_PolicyMode, &ev); err != nil {
+				return err
+			}
+			v.PolicyMode = PolicyMode(ev)
+			return nil
+		case schemas.FirewallPolicyV2_PolicyVariables:
+			v.PolicyVariables = &PolicyVariables{}
+			return v.PolicyVariables.Deserialize(d)
+		case schemas.FirewallPolicyV2_Route53ResolvedIPValidation:
+			v.Route53ResolvedIPValidation = &Route53ResolvedIPValidation{}
+			return v.Route53ResolvedIPValidation.Deserialize(d)
+		case schemas.FirewallPolicyV2_StatefulEngineOptions:
+			v.StatefulEngineOptions = &StatefulEngineOptionsV2{}
+			return v.StatefulEngineOptions.Deserialize(d)
+		case schemas.FirewallPolicyV2_TLSInspectionConfigurationArn:
+			v.TLSInspectionConfigurationArn = new(string)
+			return d.ReadString(schemas.FirewallPolicyV2_TLSInspectionConfigurationArn, v.TLSInspectionConfigurationArn)
+		}
+		return nil
+	})
+}
+
+// High-level information about a Next Generation policy, returned in a list of
+// policies. To retrieve the policy's full properties, rule groups, and settings,
+// use the Next Generation policy describe operation.
+type FirewallPolicyV2Metadata struct {
+
+	// The Amazon Resource Name (ARN) of the Next Generation policy.
+	Arn *string
+
+	// The descriptive name of the Next Generation policy. You can't change the name
+	// of a firewall policy after you create it.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *FirewallPolicyV2Metadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FirewallPolicyV2Metadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FirewallPolicyV2Metadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.FirewallPolicyV2Metadata_Arn, *v.Arn)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.FirewallPolicyV2Metadata_Name, *v.Name)
+	}
+}
+func (v *FirewallPolicyV2Metadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FirewallPolicyV2Metadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FirewallPolicyV2Metadata_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.FirewallPolicyV2Metadata_Arn, v.Arn)
+		case schemas.FirewallPolicyV2Metadata_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.FirewallPolicyV2Metadata_Name, v.Name)
+		}
+		return nil
+	})
+}
+
+// The high-level properties of a Next Generation policy. This includes the
+// policy's identity, status, consumed capacity, and association count. Network
+// Firewall returns this object in response to the Next Generation policy
+// operations. To retrieve the policy's rule groups and settings, use the
+// FirewallPolicyV2 object.
+type FirewallPolicyV2Response struct {
+
+	// The Amazon Resource Name (ARN) of the Next Generation policy.
+	//
+	// This member is required.
+	FirewallPolicyV2Arn *string
+
+	// The unique identifier of the Next Generation policy. Network Firewall assigns
+	// this identifier when you create the policy.
+	//
+	// This member is required.
+	FirewallPolicyV2Id *string
+
+	// The descriptive name of the Next Generation policy. You can't change the name
+	// of a firewall policy after you create it.
+	//
+	// This member is required.
+	FirewallPolicyV2Name *string
+
+	// The number of firewall engine rule capacity units that the policy's firewall
+	// section currently consumes.
+	ConsumedFirewallRuleCapacity *int32
+
+	// The number of IPS domain list capacity units that the policy's IPS section
+	// currently consumes.
+	ConsumedIpsDomainCapacity *int32
+
+	// The number of IPS engine rule capacity units that the policy's IPS section
+	// currently consumes.
+	ConsumedIpsRuleCapacity *int32
+
+	// A description of the Next Generation policy.
+	Description *string
+
+	// A complex type that contains the Amazon Web Services KMS encryption
+	// configuration settings for your Next Generation policy.
+	EncryptionConfiguration *EncryptionConfiguration
+
+	// Any configuration errors that apply to the Next Generation policy. Network
+	// Firewall detects these errors asynchronously, after you create or update the
+	// policy, so an error can appear after the request that caused it has already
+	// succeeded. Each entry describes the problem and how to resolve it, and Network
+	// Firewall clears it automatically after you resolve the problem.
+	Errors []FirewallPolicyError
+
+	// The current status of the Next Generation policy. A policy must be in the ACTIVE
+	// state before you can use it in a firewall.
+	FirewallPolicyV2Status ResourceStatus
+
+	// The last time that the Next Generation policy was changed.
+	LastModifiedTime *time.Time
+
+	// The number of firewalls that are associated with the Next Generation policy.
+	NumberOfAssociations *int32
+
+	// Additional information about the current status of the Next Generation policy.
+	StatusMessage *string
+
+	// The key-value tag pairs that are associated with the Next Generation policy.
+	Tags []Tag
+
+	noSmithyDocumentSerde
+}
+
+func (v *FirewallPolicyV2Response) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FirewallPolicyV2Response)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FirewallPolicyV2Response) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConsumedFirewallRuleCapacity != nil {
+		s.WriteInt32(schemas.FirewallPolicyV2Response_ConsumedFirewallRuleCapacity, *v.ConsumedFirewallRuleCapacity)
+	}
+	if v.ConsumedIpsDomainCapacity != nil {
+		s.WriteInt32(schemas.FirewallPolicyV2Response_ConsumedIpsDomainCapacity, *v.ConsumedIpsDomainCapacity)
+	}
+	if v.ConsumedIpsRuleCapacity != nil {
+		s.WriteInt32(schemas.FirewallPolicyV2Response_ConsumedIpsRuleCapacity, *v.ConsumedIpsRuleCapacity)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.FirewallPolicyV2Response_Description, *v.Description)
+	}
+	if v.EncryptionConfiguration != nil {
+		s.WriteStruct(schemas.FirewallPolicyV2Response_EncryptionConfiguration)
+		v.EncryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Errors != nil {
+		serializeFirewallPolicyErrors(s, schemas.FirewallPolicyV2Response_Errors, v.Errors)
+	}
+	if v.FirewallPolicyV2Arn != nil {
+		s.WriteString(schemas.FirewallPolicyV2Response_FirewallPolicyV2Arn, *v.FirewallPolicyV2Arn)
+	}
+	if v.FirewallPolicyV2Id != nil {
+		s.WriteString(schemas.FirewallPolicyV2Response_FirewallPolicyV2Id, *v.FirewallPolicyV2Id)
+	}
+	if v.FirewallPolicyV2Name != nil {
+		s.WriteString(schemas.FirewallPolicyV2Response_FirewallPolicyV2Name, *v.FirewallPolicyV2Name)
+	}
+	if v.FirewallPolicyV2Status != "" {
+		s.WriteString(schemas.FirewallPolicyV2Response_FirewallPolicyV2Status, string(v.FirewallPolicyV2Status))
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.FirewallPolicyV2Response_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.NumberOfAssociations != nil {
+		s.WriteInt32(schemas.FirewallPolicyV2Response_NumberOfAssociations, *v.NumberOfAssociations)
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.FirewallPolicyV2Response_StatusMessage, *v.StatusMessage)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.FirewallPolicyV2Response_Tags, v.Tags)
+	}
+}
+func (v *FirewallPolicyV2Response) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FirewallPolicyV2Response, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FirewallPolicyV2Response_ConsumedFirewallRuleCapacity:
+			v.ConsumedFirewallRuleCapacity = new(int32)
+			return d.ReadInt32(schemas.FirewallPolicyV2Response_ConsumedFirewallRuleCapacity, v.ConsumedFirewallRuleCapacity)
+		case schemas.FirewallPolicyV2Response_ConsumedIpsDomainCapacity:
+			v.ConsumedIpsDomainCapacity = new(int32)
+			return d.ReadInt32(schemas.FirewallPolicyV2Response_ConsumedIpsDomainCapacity, v.ConsumedIpsDomainCapacity)
+		case schemas.FirewallPolicyV2Response_ConsumedIpsRuleCapacity:
+			v.ConsumedIpsRuleCapacity = new(int32)
+			return d.ReadInt32(schemas.FirewallPolicyV2Response_ConsumedIpsRuleCapacity, v.ConsumedIpsRuleCapacity)
+		case schemas.FirewallPolicyV2Response_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.FirewallPolicyV2Response_Description, v.Description)
+		case schemas.FirewallPolicyV2Response_EncryptionConfiguration:
+			v.EncryptionConfiguration = &EncryptionConfiguration{}
+			return v.EncryptionConfiguration.Deserialize(d)
+		case schemas.FirewallPolicyV2Response_Errors:
+			return deserializeFirewallPolicyErrors(d, schemas.FirewallPolicyV2Response_Errors, &v.Errors)
+		case schemas.FirewallPolicyV2Response_FirewallPolicyV2Arn:
+			v.FirewallPolicyV2Arn = new(string)
+			return d.ReadString(schemas.FirewallPolicyV2Response_FirewallPolicyV2Arn, v.FirewallPolicyV2Arn)
+		case schemas.FirewallPolicyV2Response_FirewallPolicyV2Id:
+			v.FirewallPolicyV2Id = new(string)
+			return d.ReadString(schemas.FirewallPolicyV2Response_FirewallPolicyV2Id, v.FirewallPolicyV2Id)
+		case schemas.FirewallPolicyV2Response_FirewallPolicyV2Name:
+			v.FirewallPolicyV2Name = new(string)
+			return d.ReadString(schemas.FirewallPolicyV2Response_FirewallPolicyV2Name, v.FirewallPolicyV2Name)
+		case schemas.FirewallPolicyV2Response_FirewallPolicyV2Status:
+			var ev string
+			if err := d.ReadString(schemas.FirewallPolicyV2Response_FirewallPolicyV2Status, &ev); err != nil {
+				return err
+			}
+			v.FirewallPolicyV2Status = ResourceStatus(ev)
+			return nil
+		case schemas.FirewallPolicyV2Response_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.FirewallPolicyV2Response_LastModifiedTime, v.LastModifiedTime)
+		case schemas.FirewallPolicyV2Response_NumberOfAssociations:
+			v.NumberOfAssociations = new(int32)
+			return d.ReadInt32(schemas.FirewallPolicyV2Response_NumberOfAssociations, v.NumberOfAssociations)
+		case schemas.FirewallPolicyV2Response_StatusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.FirewallPolicyV2Response_StatusMessage, v.StatusMessage)
+		case schemas.FirewallPolicyV2Response_Tags:
+			return deserializeTagList(d, schemas.FirewallPolicyV2Response_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
+// A single structured firewall engine rule, for use in a firewall engine rule
+// group or as an embedded rule in a Next Generation policy. A firewall rule
+// accepts, drops, or rejects traffic at a connection-state hook. For more
+// information about authoring firewall engine rules, see [Rule groups for a firewall using a Next Generation policy]in the Network Firewall
+// Developer Guide.
+//
+// [Rule groups for a firewall using a Next Generation policy]: https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-v2.html
+type FirewallRule struct {
+
+	// The action that the firewall engine takes on traffic that matches the rule. The
+	// firewall engine supports the following actions:
+	//
+	//   - ACCEPT - Allow the traffic.
+	//
+	//   - DROP - Block the traffic and discontinue inspection.
+	//
+	//   - REJECT - Block the traffic and send a TCP reset packet back to the client.
+	//
+	//   - REJECT_DST - Block the traffic and send a TCP reset packet to the
+	//   destination.
+	//
+	//   - REJECT_BOTH - Block the traffic and send a TCP reset packet to both the
+	//   client and the destination.
+	//
+	// You combine the action with an action scope, for example accept:flow . To send
+	// accepted traffic straight to its destination and skip the IPS engine, pair an
+	// accept action with the BypassIPSEnabled setting. For more information, see [Rule groups for a firewall using a Next Generation policy] in
+	// the Network Firewall Developer Guide.
+	//
+	// [Rule groups for a firewall using a Next Generation policy]: https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-v2.html
+	//
+	// This member is required.
+	Action FirewallRuleAction
+
+	// The scope that controls how much of the matched traffic the action applies to.
+	// The valid scopes depend on the action: ACCEPT supports all four scopes, and DROP
+	// , REJECT , REJECT_DST , and REJECT_BOTH support only PACKET and FLOW .
+	//
+	//   - PACKET - The current packet only.
+	//
+	//   - HOOK - The current hook only. The firewall engine evaluates the connection
+	//   again at the next hook.
+	//
+	//   - TX - The current transaction. The firewall engine continues to evaluate
+	//   later transactions on the connection.
+	//
+	//   - FLOW - The entire connection. For an accept action, the connection skips the
+	//   firewall engine's remaining hooks and advances to the IPS engine.
+	//
+	// In a Suricata-compatible rule string, you write the scope in lowercase, for
+	// example accept:flow .
+	//
+	// This member is required.
+	ActionScope ActionScope
+
+	// The connection-state hook at which the firewall engine evaluates the rule. The
+	// hook encodes both the protocol and the connection state, for example a TCP hook
+	// or a TLS client_hello hook. For the hooks that the firewall engine supports and
+	// how they map to the connection lifecycle, see [Rule groups for a firewall using a Next Generation policy]in the Network Firewall Developer
+	// Guide and the [Suricata firewall mode documentation].
+	//
+	// [Suricata firewall mode documentation]: https://suricata.readthedocs.io/en/suricata-8.0.3/firewall/firewall-design.html
+	// [Rule groups for a firewall using a Next Generation policy]: https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-v2.html
+	//
+	// This member is required.
+	Hook HookKey
+
+	// The protocol of the rule's hook. The protocol is derived from the hook and must
+	// match the hook's protocol prefix. Network Firewall rejects a rule whose protocol
+	// doesn't match its hook.
+	//
+	// This member is required.
+	Protocol FirewallRuleProtocol
+
+	// Whether Network Firewall automatically accepts the earlier application-layer
+	// hooks that a connection must pass to reach this rule's hook. Because the
+	// firewall engine is drop by default, accepting prior hooks lets you author a
+	// single rule for the hook you care about, instead of also authoring a rule for
+	// each earlier hook. This setting accepts the earlier application-layer hooks
+	// only; it doesn't accept the TCP layer. For more information, see [Rule groups for a firewall using a Next Generation policy]in the Network
+	// Firewall Developer Guide.
+	//
+	// [Rule groups for a firewall using a Next Generation policy]: https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-v2.html
+	AcceptPriorHooks *bool
+
+	// Specifies whether the rule also generates an alert log for the traffic that it
+	// matches. Turning on alerting adds a secondary alert action to the rule, so that
+	// Network Firewall logs the match in addition to taking the rule's primary action.
+	AlertEnabled *bool
+
+	// Specifies whether an accepted connection bypasses the IPS engine. By default,
+	// traffic that the firewall engine accepts advances to the IPS engine for threat
+	// inspection. When you turn on this setting for an accept rule, the accepted
+	// traffic goes straight to its destination without IPS inspection. You can set the
+	// bypass only on accept rules, and it uses the same scope as the rule's accept
+	// action; only the flow and packet scopes support a bypass. For more information,
+	// see [Rule groups for a firewall using a Next Generation policy]in the Network Firewall Developer Guide.
+	//
+	// [Rule groups for a firewall using a Next Generation policy]: https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-v2.html
+	BypassIPSEnabled *bool
+
+	// The destination IP addresses and address ranges to inspect for, in CIDR
+	// notation. A firewall rule always compiles to a forward-direction rule, so you
+	// express inbound compared to outbound traffic through the source and destination
+	// addresses.
+	DestIPs *string
+
+	// The destination ports to inspect for.
+	DestPorts *string
+
+	// Optional metadata for the rule: whether the rule is enabled and a description.
+	// Metadata doesn't change how the rule matches or acts on traffic.
+	RuleMetadata *RuleMetadata
+
+	// Additional options for the rule. These are the Suricata RuleOptions settings,
+	// such as the signature ID ( sid ) and match keywords.
+	RuleOptions []RuleOption
+
+	// The source IP addresses and address ranges to inspect for, in CIDR notation. A
+	// firewall rule always compiles to a forward-direction rule, so you express
+	// inbound compared to outbound traffic through the source and destination
+	// addresses.
+	SourceIPs *string
+
+	// The source ports to inspect for.
+	SourcePorts *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *FirewallRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FirewallRule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FirewallRule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceptPriorHooks != nil {
+		s.WriteBool(schemas.FirewallRule_AcceptPriorHooks, *v.AcceptPriorHooks)
+	}
+	if v.Action != "" {
+		s.WriteString(schemas.FirewallRule_Action, string(v.Action))
+	}
+	if v.ActionScope != "" {
+		s.WriteString(schemas.FirewallRule_ActionScope, string(v.ActionScope))
+	}
+	if v.AlertEnabled != nil {
+		s.WriteBool(schemas.FirewallRule_AlertEnabled, *v.AlertEnabled)
+	}
+	if v.BypassIPSEnabled != nil {
+		s.WriteBool(schemas.FirewallRule_BypassIPSEnabled, *v.BypassIPSEnabled)
+	}
+	if v.DestIPs != nil {
+		s.WriteString(schemas.FirewallRule_DestIPs, *v.DestIPs)
+	}
+	if v.DestPorts != nil {
+		s.WriteString(schemas.FirewallRule_DestPorts, *v.DestPorts)
+	}
+	if v.Hook != "" {
+		s.WriteString(schemas.FirewallRule_Hook, string(v.Hook))
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.FirewallRule_Protocol, string(v.Protocol))
+	}
+	if v.RuleMetadata != nil {
+		s.WriteStruct(schemas.FirewallRule_RuleMetadata)
+		v.RuleMetadata.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RuleOptions != nil {
+		serializeRuleOptions(s, schemas.FirewallRule_RuleOptions, v.RuleOptions)
+	}
+	if v.SourceIPs != nil {
+		s.WriteString(schemas.FirewallRule_SourceIPs, *v.SourceIPs)
+	}
+	if v.SourcePorts != nil {
+		s.WriteString(schemas.FirewallRule_SourcePorts, *v.SourcePorts)
+	}
+}
+func (v *FirewallRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FirewallRule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FirewallRule_AcceptPriorHooks:
+			v.AcceptPriorHooks = new(bool)
+			return d.ReadBool(schemas.FirewallRule_AcceptPriorHooks, v.AcceptPriorHooks)
+		case schemas.FirewallRule_Action:
+			var ev string
+			if err := d.ReadString(schemas.FirewallRule_Action, &ev); err != nil {
+				return err
+			}
+			v.Action = FirewallRuleAction(ev)
+			return nil
+		case schemas.FirewallRule_ActionScope:
+			var ev string
+			if err := d.ReadString(schemas.FirewallRule_ActionScope, &ev); err != nil {
+				return err
+			}
+			v.ActionScope = ActionScope(ev)
+			return nil
+		case schemas.FirewallRule_AlertEnabled:
+			v.AlertEnabled = new(bool)
+			return d.ReadBool(schemas.FirewallRule_AlertEnabled, v.AlertEnabled)
+		case schemas.FirewallRule_BypassIPSEnabled:
+			v.BypassIPSEnabled = new(bool)
+			return d.ReadBool(schemas.FirewallRule_BypassIPSEnabled, v.BypassIPSEnabled)
+		case schemas.FirewallRule_DestIPs:
+			v.DestIPs = new(string)
+			return d.ReadString(schemas.FirewallRule_DestIPs, v.DestIPs)
+		case schemas.FirewallRule_DestPorts:
+			v.DestPorts = new(string)
+			return d.ReadString(schemas.FirewallRule_DestPorts, v.DestPorts)
+		case schemas.FirewallRule_Hook:
+			var ev string
+			if err := d.ReadString(schemas.FirewallRule_Hook, &ev); err != nil {
+				return err
+			}
+			v.Hook = HookKey(ev)
+			return nil
+		case schemas.FirewallRule_Protocol:
+			var ev string
+			if err := d.ReadString(schemas.FirewallRule_Protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = FirewallRuleProtocol(ev)
+			return nil
+		case schemas.FirewallRule_RuleMetadata:
+			v.RuleMetadata = &RuleMetadata{}
+			return v.RuleMetadata.Deserialize(d)
+		case schemas.FirewallRule_RuleOptions:
+			return deserializeRuleOptions(d, schemas.FirewallRule_RuleOptions, &v.RuleOptions)
+		case schemas.FirewallRule_SourceIPs:
+			v.SourceIPs = new(string)
+			return d.ReadString(schemas.FirewallRule_SourceIPs, v.SourceIPs)
+		case schemas.FirewallRule_SourcePorts:
+			v.SourcePorts = new(string)
+			return d.ReadString(schemas.FirewallRule_SourcePorts, v.SourcePorts)
+		}
+		return nil
+	})
+}
+
+// The object that defines a firewall engine rule group, for use in a Next
+// Generation policy. A firewall engine rule group provides access-control rules
+// that the firewall engine evaluates at connection-state hooks. You provide the
+// rules as a Suricata-compatible rule string, as structured firewall rules, or
+// generated from a list of domain names. For more information, see [Rule groups for a firewall using a Next Generation policy]in the Network
+// Firewall Developer Guide.
+//
+// [Rule groups for a firewall using a Next Generation policy]: https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-v2.html
+type FirewallRuleGroup struct {
+
+	// The stateful inspection criteria for the firewall engine rule group.
+	//
+	// This member is required.
+	RulesSource *FirewallRulesSource
+
+	// The list of a rule group's reference sets. Firewall engine rule groups don't
+	// support IP set references (reference sets); this setting applies to IPS engine
+	// rule groups. To use CIDR ranges in firewall engine rules, use rule variables
+	// instead.
+	ReferenceSets *ReferenceSets
+
+	// Settings that are available for use in the rules in the firewall engine rule
+	// group, such as IP set and port variables that the rules reference.
+	RuleVariables *RuleVariables
+
+	noSmithyDocumentSerde
+}
+
+func (v *FirewallRuleGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FirewallRuleGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FirewallRuleGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReferenceSets != nil {
+		s.WriteStruct(schemas.FirewallRuleGroup_ReferenceSets)
+		v.ReferenceSets.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RuleVariables != nil {
+		s.WriteStruct(schemas.FirewallRuleGroup_RuleVariables)
+		v.RuleVariables.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RulesSource != nil {
+		s.WriteStruct(schemas.FirewallRuleGroup_RulesSource)
+		v.RulesSource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *FirewallRuleGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FirewallRuleGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FirewallRuleGroup_ReferenceSets:
+			v.ReferenceSets = &ReferenceSets{}
+			return v.ReferenceSets.Deserialize(d)
+		case schemas.FirewallRuleGroup_RuleVariables:
+			v.RuleVariables = &RuleVariables{}
+			return v.RuleVariables.Deserialize(d)
+		case schemas.FirewallRuleGroup_RulesSource:
+			v.RulesSource = &FirewallRulesSource{}
+			return v.RulesSource.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A single entry in the firewall section of a Next Generation policy. An entry
+// either references an existing firewall engine rule group by ARN or embeds a rule
+// group directly in the policy, and it carries the priority that sets the rule
+// group's evaluation order within the firewall section.
+type FirewallRuleGroupEntry struct {
+
+	// A firewall engine rule group defined directly in the policy, instead of
+	// referenced by ARN. Provide either InlineRuleGroup to embed a rule group or
+	// ResourceArn to reference an existing rule group. An embedded rule group can't
+	// use a domain list rules source; to filter on a domain list, reference a
+	// standalone rule group by ARN instead.
+	InlineRuleGroup *FirewallRuleGroup
+
+	// The priority of the rule group entry within the firewall section. Network
+	// Firewall evaluates the firewall section's entries in order of increasing
+	// priority value. Each entry in the firewall section must have a unique priority.
+	Priority *int32
+
+	// The Amazon Resource Name (ARN) of an existing firewall engine rule group to
+	// reference in this entry. Provide either ResourceArn to reference an existing
+	// rule group or InlineRuleGroup to embed a rule group in the policy.
+	ResourceArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *FirewallRuleGroupEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FirewallRuleGroupEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FirewallRuleGroupEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InlineRuleGroup != nil {
+		s.WriteStruct(schemas.FirewallRuleGroupEntry_InlineRuleGroup)
+		v.InlineRuleGroup.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Priority != nil {
+		s.WriteInt32(schemas.FirewallRuleGroupEntry_Priority, *v.Priority)
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.FirewallRuleGroupEntry_ResourceArn, *v.ResourceArn)
+	}
+}
+func (v *FirewallRuleGroupEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FirewallRuleGroupEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FirewallRuleGroupEntry_InlineRuleGroup:
+			v.InlineRuleGroup = &FirewallRuleGroup{}
+			return v.InlineRuleGroup.Deserialize(d)
+		case schemas.FirewallRuleGroupEntry_Priority:
+			v.Priority = new(int32)
+			return d.ReadInt32(schemas.FirewallRuleGroupEntry_Priority, v.Priority)
+		case schemas.FirewallRuleGroupEntry_ResourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.FirewallRuleGroupEntry_ResourceArn, v.ResourceArn)
+		}
+		return nil
+	})
+}
+
+// The source of the rules for a firewall engine rule group. You provide the rules
+// as a single Suricata-compatible rule string, as a list of structured firewall
+// rules, or as a list of domain names to generate rules from.
+type FirewallRulesSource struct {
+
+	// An array of individual firewall engine rules, provided as structured rules
+	// rather than as a rule string.
+	FirewallRules []FirewallRule
+
+	// Stateful inspection criteria for a domain list, specified as the list of domain
+	// names that Network Firewall generates firewall engine rules from.
+	RulesSourceList *RulesSourceList
+
+	// Firewall engine rules, provided as a single Suricata-compatible rule string in
+	// firewall mode. Use this to provide rules that you've already written in the
+	// Suricata firewall-mode format. For the rule format, see [Rule groups for a firewall using a Next Generation policy]in the Network Firewall
+	// Developer Guide.
+	//
+	// [Rule groups for a firewall using a Next Generation policy]: https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-v2.html
+	RulesString *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *FirewallRulesSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FirewallRulesSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FirewallRulesSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FirewallRules != nil {
+		serializeFirewallRules(s, schemas.FirewallRulesSource_FirewallRules, v.FirewallRules)
+	}
+	if v.RulesSourceList != nil {
+		s.WriteStruct(schemas.FirewallRulesSource_RulesSourceList)
+		v.RulesSourceList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RulesString != nil {
+		s.WriteString(schemas.FirewallRulesSource_RulesString, *v.RulesString)
+	}
+}
+func (v *FirewallRulesSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FirewallRulesSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FirewallRulesSource_FirewallRules:
+			return deserializeFirewallRules(d, schemas.FirewallRulesSource_FirewallRules, &v.FirewallRules)
+		case schemas.FirewallRulesSource_RulesSourceList:
+			v.RulesSourceList = &RulesSourceList{}
+			return v.RulesSourceList.Deserialize(d)
+		case schemas.FirewallRulesSource_RulesString:
+			v.RulesString = new(string)
+			return d.ReadString(schemas.FirewallRulesSource_RulesString, v.RulesString)
+		}
+		return nil
+	})
 }
 
 // Detailed information about the current status of a Firewall. You can retrieve this for
@@ -844,6 +3224,11 @@ type FirewallStatus struct {
 	// only when the ConfigurationSyncStateSummary value is IN_SYNC and the Attachment
 	// Status values for all of the configured subnets are READY .
 	//
+	// For an internet gateway firewall, this setting is STANDBY while no Availability
+	// Zone in the VPC has resources that need the firewall. Network Firewall
+	// provisions the firewall in an Availability Zone when the first resource is
+	// launched there.
+	//
 	// This member is required.
 	Status FirewallStatusValue
 
@@ -852,6 +3237,11 @@ type FirewallStatus struct {
 	// aggregated count of all of the resources used by all of the reference sets in a
 	// firewall.
 	CapacityUsageSummary *CapacityUsageSummary
+
+	// The synchronization state of the context sets in the firewall's rule groups
+	// with the firewall's context store. This field is only present when the firewall
+	// has a context store and its rule groups reference context sets.
+	ContextStoreSyncState *ContextStoreSyncState
 
 	// Status for the subnets that you've configured in the firewall. This contains
 	// one array element per Availability Zone where you've configured a subnet in the
@@ -868,6 +3258,71 @@ type FirewallStatus struct {
 	TransitGatewayAttachmentSyncState *TransitGatewayAttachmentSyncState
 
 	noSmithyDocumentSerde
+}
+
+func (v *FirewallStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FirewallStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FirewallStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CapacityUsageSummary != nil {
+		s.WriteStruct(schemas.FirewallStatus_CapacityUsageSummary)
+		v.CapacityUsageSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ConfigurationSyncStateSummary != "" {
+		s.WriteString(schemas.FirewallStatus_ConfigurationSyncStateSummary, string(v.ConfigurationSyncStateSummary))
+	}
+	if v.ContextStoreSyncState != nil {
+		s.WriteStruct(schemas.FirewallStatus_ContextStoreSyncState)
+		v.ContextStoreSyncState.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.FirewallStatus_Status, string(v.Status))
+	}
+	if v.SyncStates != nil {
+		serializeSyncStates(s, schemas.FirewallStatus_SyncStates, v.SyncStates)
+	}
+	if v.TransitGatewayAttachmentSyncState != nil {
+		s.WriteStruct(schemas.FirewallStatus_TransitGatewayAttachmentSyncState)
+		v.TransitGatewayAttachmentSyncState.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *FirewallStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FirewallStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FirewallStatus_CapacityUsageSummary:
+			v.CapacityUsageSummary = &CapacityUsageSummary{}
+			return v.CapacityUsageSummary.Deserialize(d)
+		case schemas.FirewallStatus_ConfigurationSyncStateSummary:
+			var ev string
+			if err := d.ReadString(schemas.FirewallStatus_ConfigurationSyncStateSummary, &ev); err != nil {
+				return err
+			}
+			v.ConfigurationSyncStateSummary = ConfigurationSyncState(ev)
+			return nil
+		case schemas.FirewallStatus_ContextStoreSyncState:
+			v.ContextStoreSyncState = &ContextStoreSyncState{}
+			return v.ContextStoreSyncState.Deserialize(d)
+		case schemas.FirewallStatus_Status:
+			var ev string
+			if err := d.ReadString(schemas.FirewallStatus_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = FirewallStatusValue(ev)
+			return nil
+		case schemas.FirewallStatus_SyncStates:
+			return deserializeSyncStates(d, schemas.FirewallStatus_SyncStates, &v.SyncStates)
+		case schemas.FirewallStatus_TransitGatewayAttachmentSyncState:
+			v.TransitGatewayAttachmentSyncState = &TransitGatewayAttachmentSyncState{}
+			return v.TransitGatewayAttachmentSyncState.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Any number of arrays, where each array is a single flow identified in the scope
@@ -910,6 +3365,73 @@ type Flow struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Flow) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Flow)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Flow) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Age != nil {
+		s.WriteInt32(schemas.Flow_Age, *v.Age)
+	}
+	if v.ByteCount != 0 {
+		s.WriteInt64(schemas.Flow_ByteCount, v.ByteCount)
+	}
+	if v.DestinationAddress != nil {
+		s.WriteStruct(schemas.Flow_DestinationAddress)
+		v.DestinationAddress.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DestinationPort != nil {
+		s.WriteString(schemas.Flow_DestinationPort, *v.DestinationPort)
+	}
+	if v.PacketCount != nil {
+		s.WriteInt32(schemas.Flow_PacketCount, *v.PacketCount)
+	}
+	if v.Protocol != nil {
+		s.WriteString(schemas.Flow_Protocol, *v.Protocol)
+	}
+	if v.SourceAddress != nil {
+		s.WriteStruct(schemas.Flow_SourceAddress)
+		v.SourceAddress.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourcePort != nil {
+		s.WriteString(schemas.Flow_SourcePort, *v.SourcePort)
+	}
+}
+func (v *Flow) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Flow, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Flow_Age:
+			v.Age = new(int32)
+			return d.ReadInt32(schemas.Flow_Age, v.Age)
+		case schemas.Flow_ByteCount:
+			return d.ReadInt64(schemas.Flow_ByteCount, &v.ByteCount)
+		case schemas.Flow_DestinationAddress:
+			v.DestinationAddress = &Address{}
+			return v.DestinationAddress.Deserialize(d)
+		case schemas.Flow_DestinationPort:
+			v.DestinationPort = new(string)
+			return d.ReadString(schemas.Flow_DestinationPort, v.DestinationPort)
+		case schemas.Flow_PacketCount:
+			v.PacketCount = new(int32)
+			return d.ReadInt32(schemas.Flow_PacketCount, v.PacketCount)
+		case schemas.Flow_Protocol:
+			v.Protocol = new(string)
+			return d.ReadString(schemas.Flow_Protocol, v.Protocol)
+		case schemas.Flow_SourceAddress:
+			v.SourceAddress = &Address{}
+			return v.SourceAddress.Deserialize(d)
+		case schemas.Flow_SourcePort:
+			v.SourcePort = new(string)
+			return d.ReadString(schemas.Flow_SourcePort, v.SourcePort)
+		}
+		return nil
+	})
+}
+
 // Defines the scope a flow operation. You can use up to 20 filters to configure a
 // single flow operation.
 type FlowFilter struct {
@@ -940,6 +3462,55 @@ type FlowFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *FlowFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FlowFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FlowFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationAddress != nil {
+		s.WriteStruct(schemas.FlowFilter_DestinationAddress)
+		v.DestinationAddress.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DestinationPort != nil {
+		s.WriteString(schemas.FlowFilter_DestinationPort, *v.DestinationPort)
+	}
+	if v.Protocols != nil {
+		serializeProtocolStrings(s, schemas.FlowFilter_Protocols, v.Protocols)
+	}
+	if v.SourceAddress != nil {
+		s.WriteStruct(schemas.FlowFilter_SourceAddress)
+		v.SourceAddress.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourcePort != nil {
+		s.WriteString(schemas.FlowFilter_SourcePort, *v.SourcePort)
+	}
+}
+func (v *FlowFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FlowFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FlowFilter_DestinationAddress:
+			v.DestinationAddress = &Address{}
+			return v.DestinationAddress.Deserialize(d)
+		case schemas.FlowFilter_DestinationPort:
+			v.DestinationPort = new(string)
+			return d.ReadString(schemas.FlowFilter_DestinationPort, v.DestinationPort)
+		case schemas.FlowFilter_Protocols:
+			return deserializeProtocolStrings(d, schemas.FlowFilter_Protocols, &v.Protocols)
+		case schemas.FlowFilter_SourceAddress:
+			v.SourceAddress = &Address{}
+			return v.SourceAddress.Deserialize(d)
+		case schemas.FlowFilter_SourcePort:
+			v.SourcePort = new(string)
+			return d.ReadString(schemas.FlowFilter_SourcePort, v.SourcePort)
+		}
+		return nil
+	})
+}
+
 // Contains information about a flow operation, such as related statuses, unique
 // identifiers, and all filters defined in the operation.
 //
@@ -960,6 +3531,33 @@ type FlowOperation struct {
 	MinimumFlowAgeInSeconds *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *FlowOperation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FlowOperation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FlowOperation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FlowFilters != nil {
+		serializeFlowFilters(s, schemas.FlowOperation_FlowFilters, v.FlowFilters)
+	}
+	if v.MinimumFlowAgeInSeconds != nil {
+		s.WriteInt32(schemas.FlowOperation_MinimumFlowAgeInSeconds, *v.MinimumFlowAgeInSeconds)
+	}
+}
+func (v *FlowOperation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FlowOperation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FlowOperation_FlowFilters:
+			return deserializeFlowFilters(d, schemas.FlowOperation_FlowFilters, &v.FlowFilters)
+		case schemas.FlowOperation_MinimumFlowAgeInSeconds:
+			v.MinimumFlowAgeInSeconds = new(int32)
+			return d.ReadInt32(schemas.FlowOperation_MinimumFlowAgeInSeconds, v.MinimumFlowAgeInSeconds)
+		}
+		return nil
+	})
 }
 
 // An array of objects with metadata about the requested FlowOperation .
@@ -987,11 +3585,59 @@ type FlowOperationMetadata struct {
 	noSmithyDocumentSerde
 }
 
+func (v *FlowOperationMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FlowOperationMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FlowOperationMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FlowOperationId != nil {
+		s.WriteString(schemas.FlowOperationMetadata_FlowOperationId, *v.FlowOperationId)
+	}
+	if v.FlowOperationStatus != "" {
+		s.WriteString(schemas.FlowOperationMetadata_FlowOperationStatus, string(v.FlowOperationStatus))
+	}
+	if v.FlowOperationType != "" {
+		s.WriteString(schemas.FlowOperationMetadata_FlowOperationType, string(v.FlowOperationType))
+	}
+	if v.FlowRequestTimestamp != nil {
+		s.WriteTime(schemas.FlowOperationMetadata_FlowRequestTimestamp, *v.FlowRequestTimestamp)
+	}
+}
+func (v *FlowOperationMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FlowOperationMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FlowOperationMetadata_FlowOperationId:
+			v.FlowOperationId = new(string)
+			return d.ReadString(schemas.FlowOperationMetadata_FlowOperationId, v.FlowOperationId)
+		case schemas.FlowOperationMetadata_FlowOperationStatus:
+			var ev string
+			if err := d.ReadString(schemas.FlowOperationMetadata_FlowOperationStatus, &ev); err != nil {
+				return err
+			}
+			v.FlowOperationStatus = FlowOperationStatus(ev)
+			return nil
+		case schemas.FlowOperationMetadata_FlowOperationType:
+			var ev string
+			if err := d.ReadString(schemas.FlowOperationMetadata_FlowOperationType, &ev); err != nil {
+				return err
+			}
+			v.FlowOperationType = FlowOperationType(ev)
+			return nil
+		case schemas.FlowOperationMetadata_FlowRequestTimestamp:
+			v.FlowRequestTimestamp = new(time.Time)
+			return d.ReadTime(schemas.FlowOperationMetadata_FlowRequestTimestamp, v.FlowRequestTimestamp)
+		}
+		return nil
+	})
+}
+
 // Describes the amount of time that can pass without any traffic sent through the
 // firewall before the firewall determines that the connection is idle and Network
-// Firewall removes the flow entry from its flow table. Existing connections and
-// flows are not impacted when you update this value. Only new connections after
-// you update this value are impacted.
+// Firewall removes the flow entry from its flow table. When you update this value,
+// existing connections will be treated according to your stream exception policy
+// configuration.
 type FlowTimeouts struct {
 
 	// The number of seconds that can pass without any TCP traffic sent through the
@@ -1005,6 +3651,28 @@ type FlowTimeouts struct {
 	TcpIdleTimeoutSeconds *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *FlowTimeouts) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FlowTimeouts)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FlowTimeouts) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TcpIdleTimeoutSeconds != nil {
+		s.WriteInt32(schemas.FlowTimeouts_TcpIdleTimeoutSeconds, *v.TcpIdleTimeoutSeconds)
+	}
+}
+func (v *FlowTimeouts) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FlowTimeouts, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FlowTimeouts_TcpIdleTimeoutSeconds:
+			v.TcpIdleTimeoutSeconds = new(int32)
+			return d.ReadInt32(schemas.FlowTimeouts_TcpIdleTimeoutSeconds, v.TcpIdleTimeoutSeconds)
+		}
+		return nil
+	})
 }
 
 // The basic rule criteria for Network Firewall to use to inspect packet headers
@@ -1105,6 +3773,66 @@ type Header struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Header) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Header)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Header) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Destination != nil {
+		s.WriteString(schemas.Header_Destination, *v.Destination)
+	}
+	if v.DestinationPort != nil {
+		s.WriteString(schemas.Header_DestinationPort, *v.DestinationPort)
+	}
+	if v.Direction != "" {
+		s.WriteString(schemas.Header_Direction, string(v.Direction))
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.Header_Protocol, string(v.Protocol))
+	}
+	if v.Source != nil {
+		s.WriteString(schemas.Header_Source, *v.Source)
+	}
+	if v.SourcePort != nil {
+		s.WriteString(schemas.Header_SourcePort, *v.SourcePort)
+	}
+}
+func (v *Header) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Header, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Header_Destination:
+			v.Destination = new(string)
+			return d.ReadString(schemas.Header_Destination, v.Destination)
+		case schemas.Header_DestinationPort:
+			v.DestinationPort = new(string)
+			return d.ReadString(schemas.Header_DestinationPort, v.DestinationPort)
+		case schemas.Header_Direction:
+			var ev string
+			if err := d.ReadString(schemas.Header_Direction, &ev); err != nil {
+				return err
+			}
+			v.Direction = StatefulRuleDirection(ev)
+			return nil
+		case schemas.Header_Protocol:
+			var ev string
+			if err := d.ReadString(schemas.Header_Protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = StatefulRuleProtocol(ev)
+			return nil
+		case schemas.Header_Source:
+			v.Source = new(string)
+			return d.ReadString(schemas.Header_Source, v.Source)
+		case schemas.Header_SourcePort:
+			v.SourcePort = new(string)
+			return d.ReadString(schemas.Header_SourcePort, v.SourcePort)
+		}
+		return nil
+	})
+}
+
 // Attempts made to a access domain.
 type Hits struct {
 
@@ -1112,6 +3840,72 @@ type Hits struct {
 	Count int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *Hits) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Hits)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Hits) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Count != 0 {
+		s.WriteInt32(schemas.Hits_Count, v.Count)
+	}
+}
+func (v *Hits) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Hits, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Hits_Count:
+			return d.ReadInt32(schemas.Hits_Count, &v.Count)
+		}
+		return nil
+	})
+}
+
+// Contains the settings that configure an internet gateway firewall. An internet
+// gateway firewall inspects all traffic between your VPC and its internet gateway,
+// without changes to your subnets or route tables. You can describe and list
+// internet gateway firewalls in Network Firewall, but you can't create, modify, or
+// delete them directly, because Amazon Web Services Network Security Manager
+// creates and manages them on your behalf.
+type IgwFirewallConfiguration struct {
+
+	// How the internet gateway firewall enforces its rules. The only supported value
+	// is POLICY_CONTROLLED , which means that the enforcement mode is set by the
+	// firewall policy that Amazon Web Services Network Security Manager associates
+	// with the firewall.
+	//
+	// This member is required.
+	EnforcementMode EnforcementMode
+
+	noSmithyDocumentSerde
+}
+
+func (v *IgwFirewallConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IgwFirewallConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IgwFirewallConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EnforcementMode != "" {
+		s.WriteString(schemas.IgwFirewallConfiguration_EnforcementMode, string(v.EnforcementMode))
+	}
+}
+func (v *IgwFirewallConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IgwFirewallConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IgwFirewallConfiguration_EnforcementMode:
+			var ev string
+			if err := d.ReadString(schemas.IgwFirewallConfiguration_EnforcementMode, &ev); err != nil {
+				return err
+			}
+			v.EnforcementMode = EnforcementMode(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // A list of IP addresses and address ranges, in CIDR notation. This is part of a RuleVariables
@@ -1126,6 +3920,27 @@ type IPSet struct {
 	noSmithyDocumentSerde
 }
 
+func (v *IPSet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IPSet)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IPSet) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Definition != nil {
+		serializeVariableDefinitionList(s, schemas.IPSet_Definition, v.Definition)
+	}
+}
+func (v *IPSet) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IPSet, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IPSet_Definition:
+			return deserializeVariableDefinitionList(d, schemas.IPSet_Definition, &v.Definition)
+		}
+		return nil
+	})
+}
+
 // General information about the IP set.
 type IPSetMetadata struct {
 
@@ -1135,6 +3950,28 @@ type IPSetMetadata struct {
 	ResolvedCIDRCount *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *IPSetMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IPSetMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IPSetMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ResolvedCIDRCount != nil {
+		s.WriteInt32(schemas.IPSetMetadata_ResolvedCIDRCount, *v.ResolvedCIDRCount)
+	}
+}
+func (v *IPSetMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IPSetMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IPSetMetadata_ResolvedCIDRCount:
+			v.ResolvedCIDRCount = new(int32)
+			return d.ReadInt32(schemas.IPSetMetadata_ResolvedCIDRCount, v.ResolvedCIDRCount)
+		}
+		return nil
+	})
 }
 
 // Configures one or more IP set references for a Suricata-compatible rule group.
@@ -1161,6 +3998,223 @@ type IPSetReference struct {
 	noSmithyDocumentSerde
 }
 
+func (v *IPSetReference) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IPSetReference)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IPSetReference) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReferenceArn != nil {
+		s.WriteString(schemas.IPSetReference_ReferenceArn, *v.ReferenceArn)
+	}
+}
+func (v *IPSetReference) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IPSetReference, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IPSetReference_ReferenceArn:
+			v.ReferenceArn = new(string)
+			return d.ReadString(schemas.IPSetReference_ReferenceArn, v.ReferenceArn)
+		}
+		return nil
+	})
+}
+
+// The object that defines an IPS engine rule group, for use in a Next Generation
+// policy. An IPS engine rule group provides threat-detection rules that the IPS
+// engine evaluates in the context of the traffic flow. You provide the rules as a
+// Suricata-compatible rule string. For more information, see [Rule groups for a firewall using a Next Generation policy]in the Network
+// Firewall Developer Guide.
+//
+// [Rule groups for a firewall using a Next Generation policy]: https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-v2.html
+type IpsRuleGroup struct {
+
+	// The stateful inspection criteria for the IPS engine rule group.
+	//
+	// This member is required.
+	RulesSource *IpsRulesSource
+
+	// The list of a rule group's reference sets.
+	ReferenceSets *ReferenceSets
+
+	// Settings that are available for use in the rules in the IPS engine rule group.
+	RuleVariables *RuleVariables
+
+	noSmithyDocumentSerde
+}
+
+func (v *IpsRuleGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IpsRuleGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IpsRuleGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReferenceSets != nil {
+		s.WriteStruct(schemas.IpsRuleGroup_ReferenceSets)
+		v.ReferenceSets.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RuleVariables != nil {
+		s.WriteStruct(schemas.IpsRuleGroup_RuleVariables)
+		v.RuleVariables.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RulesSource != nil {
+		s.WriteStruct(schemas.IpsRuleGroup_RulesSource)
+		v.RulesSource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *IpsRuleGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IpsRuleGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IpsRuleGroup_ReferenceSets:
+			v.ReferenceSets = &ReferenceSets{}
+			return v.ReferenceSets.Deserialize(d)
+		case schemas.IpsRuleGroup_RuleVariables:
+			v.RuleVariables = &RuleVariables{}
+			return v.RuleVariables.Deserialize(d)
+		case schemas.IpsRuleGroup_RulesSource:
+			v.RulesSource = &IpsRulesSource{}
+			return v.RulesSource.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A single entry in the IPS section of a Next Generation policy. An entry either
+// references an existing IPS engine rule group by ARN or embeds a rule group
+// directly in the policy. IPS section entries don't use a priority.
+type IpsRuleGroupEntry struct {
+
+	// An IPS engine rule group defined directly in the policy, instead of referenced
+	// by ARN. Provide either InlineRuleGroup to embed a rule group or ResourceArn to
+	// reference an existing rule group.
+	InlineRuleGroup *IpsRuleGroup
+
+	// The setting that allows the policy owner to change the behavior of the IPS
+	// engine rule group within this policy, such as changing a managed rule group's
+	// action from DROP to ALERT .
+	Override *IpsRuleGroupOverride
+
+	// The Amazon Resource Name (ARN) of an existing IPS engine rule group to
+	// reference in this entry. Provide either ResourceArn to reference an existing
+	// rule group or InlineRuleGroup to embed a rule group in the policy.
+	ResourceArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *IpsRuleGroupEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IpsRuleGroupEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IpsRuleGroupEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InlineRuleGroup != nil {
+		s.WriteStruct(schemas.IpsRuleGroupEntry_InlineRuleGroup)
+		v.InlineRuleGroup.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Override != nil {
+		s.WriteStruct(schemas.IpsRuleGroupEntry_Override)
+		v.Override.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.IpsRuleGroupEntry_ResourceArn, *v.ResourceArn)
+	}
+}
+func (v *IpsRuleGroupEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IpsRuleGroupEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IpsRuleGroupEntry_InlineRuleGroup:
+			v.InlineRuleGroup = &IpsRuleGroup{}
+			return v.InlineRuleGroup.Deserialize(d)
+		case schemas.IpsRuleGroupEntry_Override:
+			v.Override = &IpsRuleGroupOverride{}
+			return v.Override.Deserialize(d)
+		case schemas.IpsRuleGroupEntry_ResourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.IpsRuleGroupEntry_ResourceArn, v.ResourceArn)
+		}
+		return nil
+	})
+}
+
+// The setting that allows the policy owner to change the behavior of an IPS
+// engine rule group within a Next Generation policy.
+type IpsRuleGroupOverride struct {
+
+	// The action that changes the rule group from DROP to ALERT . This only applies to
+	// managed rule groups.
+	Action OverrideAction
+
+	noSmithyDocumentSerde
+}
+
+func (v *IpsRuleGroupOverride) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IpsRuleGroupOverride)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IpsRuleGroupOverride) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.IpsRuleGroupOverride_Action, string(v.Action))
+	}
+}
+func (v *IpsRuleGroupOverride) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IpsRuleGroupOverride, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IpsRuleGroupOverride_Action:
+			var ev string
+			if err := d.ReadString(schemas.IpsRuleGroupOverride_Action, &ev); err != nil {
+				return err
+			}
+			v.Action = OverrideAction(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The source of the rules for an IPS engine rule group.
+type IpsRulesSource struct {
+
+	// IPS engine rules, provided as a single Suricata-compatible rule string. For the
+	// rule format, see [Rules Format]on the Suricata website.
+	//
+	// [Rules Format]: https://suricata.readthedocs.io/en/suricata-8.0.3/rules/intro.html
+	RulesString *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *IpsRulesSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IpsRulesSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IpsRulesSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RulesString != nil {
+		s.WriteString(schemas.IpsRulesSource_RulesString, *v.RulesString)
+	}
+}
+func (v *IpsRulesSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IpsRulesSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IpsRulesSource_RulesString:
+			v.RulesString = new(string)
+			return d.ReadString(schemas.IpsRulesSource_RulesString, v.RulesString)
+		}
+		return nil
+	})
+}
+
 // Open port for taking HTTP or HTTPS traffic.
 type ListenerProperty struct {
 
@@ -1173,22 +4227,36 @@ type ListenerProperty struct {
 	noSmithyDocumentSerde
 }
 
-// This data type is used specifically for the CreateProxy and UpdateProxy APIs.
-//
-// Open port for taking HTTP or HTTPS traffic.
-type ListenerPropertyRequest struct {
+func (v *ListenerProperty) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListenerProperty)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
 
-	// Port for processing traffic.
-	//
-	// This member is required.
-	Port *int32
-
-	// Selection of HTTP or HTTPS traffic.
-	//
-	// This member is required.
-	Type ListenerPropertyType
-
-	noSmithyDocumentSerde
+func (v *ListenerProperty) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Port != nil {
+		s.WriteInt32(schemas.ListenerProperty_Port, *v.Port)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.ListenerProperty_Type, string(v.Type))
+	}
+}
+func (v *ListenerProperty) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListenerProperty, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListenerProperty_Port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.ListenerProperty_Port, v.Port)
+		case schemas.ListenerProperty_Type:
+			var ev string
+			if err := d.ReadString(schemas.ListenerProperty_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = ListenerPropertyType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Defines where Network Firewall sends logs for the firewall for one log type.
@@ -1253,6 +4321,47 @@ type LogDestinationConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *LogDestinationConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LogDestinationConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LogDestinationConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LogDestination != nil {
+		serializeLogDestinationMap(s, schemas.LogDestinationConfig_LogDestination, v.LogDestination)
+	}
+	if v.LogDestinationType != "" {
+		s.WriteString(schemas.LogDestinationConfig_LogDestinationType, string(v.LogDestinationType))
+	}
+	if v.LogType != "" {
+		s.WriteString(schemas.LogDestinationConfig_LogType, string(v.LogType))
+	}
+}
+func (v *LogDestinationConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LogDestinationConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LogDestinationConfig_LogDestination:
+			return deserializeLogDestinationMap(d, schemas.LogDestinationConfig_LogDestination, &v.LogDestination)
+		case schemas.LogDestinationConfig_LogDestinationType:
+			var ev string
+			if err := d.ReadString(schemas.LogDestinationConfig_LogDestinationType, &ev); err != nil {
+				return err
+			}
+			v.LogDestinationType = LogDestinationType(ev)
+			return nil
+		case schemas.LogDestinationConfig_LogType:
+			var ev string
+			if err := d.ReadString(schemas.LogDestinationConfig_LogType, &ev); err != nil {
+				return err
+			}
+			v.LogType = LogType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Defines how Network Firewall performs logging for a Firewall.
 type LoggingConfiguration struct {
 
@@ -1263,6 +4372,27 @@ type LoggingConfiguration struct {
 	LogDestinationConfigs []LogDestinationConfig
 
 	noSmithyDocumentSerde
+}
+
+func (v *LoggingConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LoggingConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LoggingConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LogDestinationConfigs != nil {
+		serializeLogDestinationConfigs(s, schemas.LoggingConfiguration_LogDestinationConfigs, v.LogDestinationConfigs)
+	}
+}
+func (v *LoggingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LoggingConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LoggingConfiguration_LogDestinationConfigs:
+			return deserializeLogDestinationConfigs(d, schemas.LoggingConfiguration_LogDestinationConfigs, &v.LogDestinationConfigs)
+		}
+		return nil
+	})
 }
 
 // Criteria for Network Firewall to use to inspect an individual packet in
@@ -1306,6 +4436,192 @@ type MatchAttributes struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MatchAttributes) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MatchAttributes)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MatchAttributes) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationPorts != nil {
+		serializePortRanges(s, schemas.MatchAttributes_DestinationPorts, v.DestinationPorts)
+	}
+	if v.Destinations != nil {
+		serializeAddresses(s, schemas.MatchAttributes_Destinations, v.Destinations)
+	}
+	if v.Protocols != nil {
+		serializeProtocolNumbers(s, schemas.MatchAttributes_Protocols, v.Protocols)
+	}
+	if v.SourcePorts != nil {
+		serializePortRanges(s, schemas.MatchAttributes_SourcePorts, v.SourcePorts)
+	}
+	if v.Sources != nil {
+		serializeAddresses(s, schemas.MatchAttributes_Sources, v.Sources)
+	}
+	if v.TCPFlags != nil {
+		serializeTCPFlags(s, schemas.MatchAttributes_TCPFlags, v.TCPFlags)
+	}
+}
+func (v *MatchAttributes) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MatchAttributes, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MatchAttributes_DestinationPorts:
+			return deserializePortRanges(d, schemas.MatchAttributes_DestinationPorts, &v.DestinationPorts)
+		case schemas.MatchAttributes_Destinations:
+			return deserializeAddresses(d, schemas.MatchAttributes_Destinations, &v.Destinations)
+		case schemas.MatchAttributes_Protocols:
+			return deserializeProtocolNumbers(d, schemas.MatchAttributes_Protocols, &v.Protocols)
+		case schemas.MatchAttributes_SourcePorts:
+			return deserializePortRanges(d, schemas.MatchAttributes_SourcePorts, &v.SourcePorts)
+		case schemas.MatchAttributes_Sources:
+			return deserializeAddresses(d, schemas.MatchAttributes_Sources, &v.Sources)
+		case schemas.MatchAttributes_TCPFlags:
+			return deserializeTCPFlags(d, schemas.MatchAttributes_TCPFlags, &v.TCPFlags)
+		}
+		return nil
+	})
+}
+
+// The NAT gateway that's attached to a proxy mode firewall in an Availability
+// Zone, and the status of the attachment. Traffic that the firewall allows in the
+// Availability Zone leaves through this NAT gateway.
+type NatGatewayAttachment struct {
+
+	// The ID of the NAT gateway.
+	//
+	// This member is required.
+	NatGatewayId *string
+
+	// The status of the NAT gateway attachment. READY means that the NAT gateway is
+	// attached and the firewall can send traffic through it. Other values are CREATING
+	// , UPDATING , DELETING , and FAILED .
+	//
+	// This member is required.
+	Status NatGatewayAttachmentStatus
+
+	// The proxy DNS name of the firewall in this Availability Zone. This is the same
+	// as the DnsName of the firewall's Attachment .
+	DnsName *string
+
+	// The reason that Network Firewall couldn't create or attach the NAT gateway, if
+	// it couldn't.
+	StatusMessage *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *NatGatewayAttachment) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NatGatewayAttachment)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NatGatewayAttachment) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DnsName != nil {
+		s.WriteString(schemas.NatGatewayAttachment_DnsName, *v.DnsName)
+	}
+	if v.NatGatewayId != nil {
+		s.WriteString(schemas.NatGatewayAttachment_NatGatewayId, *v.NatGatewayId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.NatGatewayAttachment_Status, string(v.Status))
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.NatGatewayAttachment_StatusMessage, *v.StatusMessage)
+	}
+}
+func (v *NatGatewayAttachment) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NatGatewayAttachment, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NatGatewayAttachment_DnsName:
+			v.DnsName = new(string)
+			return d.ReadString(schemas.NatGatewayAttachment_DnsName, v.DnsName)
+		case schemas.NatGatewayAttachment_NatGatewayId:
+			v.NatGatewayId = new(string)
+			return d.ReadString(schemas.NatGatewayAttachment_NatGatewayId, v.NatGatewayId)
+		case schemas.NatGatewayAttachment_Status:
+			var ev string
+			if err := d.ReadString(schemas.NatGatewayAttachment_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = NatGatewayAttachmentStatus(ev)
+			return nil
+		case schemas.NatGatewayAttachment_StatusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.NatGatewayAttachment_StatusMessage, v.StatusMessage)
+		}
+		return nil
+	})
+}
+
+// A NAT gateway that Network Firewall creates for a proxy mode firewall in one
+// Availability Zone. You use this in CreateFirewall and AssociateSubnets .
+//
+// To create a public NAT gateway, specify AllocationIds , and one PrivateIps
+// address for each Elastic IP address. To create a private NAT gateway, specify
+// only PrivateIps . You must specify at least one of them. Each Elastic IP address
+// and private IP address can appear only once in a request.
+//
+// The NAT gateway is a resource in your account. To change its IP addresses, use
+// Amazon EC2 NAT gateway actions.
+type NatGatewayCreateMapping struct {
+
+	// The ID of the subnet where Network Firewall creates the NAT gateway. The subnet
+	// must be in the firewall's VPC and can't be one of the firewall endpoint subnets.
+	// Each mapping must be in a different Availability Zone.
+	//
+	// This member is required.
+	SubnetId *string
+
+	// The allocation IDs of the Elastic IP addresses for a public NAT gateway, from 1
+	// to 8. For each allocation ID, specify one address in PrivateIps . If you don't
+	// specify this, Network Firewall creates a private NAT gateway.
+	AllocationIds []string
+
+	// The private IPv4 addresses of the NAT gateway. The addresses must be in the
+	// subnet that you specify and can't be the subnet's reserved addresses.
+	//
+	// For a public NAT gateway, you must specify exactly one address for each Elastic
+	// IP address in AllocationIds , even if you specify only one. For a private NAT
+	// gateway, specify from 1 to 8 addresses. The first address is the primary
+	// address.
+	PrivateIps []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *NatGatewayCreateMapping) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NatGatewayCreateMapping)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NatGatewayCreateMapping) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllocationIds != nil {
+		serializeNatGatewayAllocationIdList(s, schemas.NatGatewayCreateMapping_AllocationIds, v.AllocationIds)
+	}
+	if v.PrivateIps != nil {
+		serializeNatGatewayPrivateIpList(s, schemas.NatGatewayCreateMapping_PrivateIps, v.PrivateIps)
+	}
+	if v.SubnetId != nil {
+		s.WriteString(schemas.NatGatewayCreateMapping_SubnetId, *v.SubnetId)
+	}
+}
+func (v *NatGatewayCreateMapping) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NatGatewayCreateMapping, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NatGatewayCreateMapping_AllocationIds:
+			return deserializeNatGatewayAllocationIdList(d, schemas.NatGatewayCreateMapping_AllocationIds, &v.AllocationIds)
+		case schemas.NatGatewayCreateMapping_PrivateIps:
+			return deserializeNatGatewayPrivateIpList(d, schemas.NatGatewayCreateMapping_PrivateIps, &v.PrivateIps)
+		case schemas.NatGatewayCreateMapping_SubnetId:
+			v.SubnetId = new(string)
+			return d.ReadString(schemas.NatGatewayCreateMapping_SubnetId, v.SubnetId)
+		}
+		return nil
+	})
+}
+
 // Provides configuration status for a single policy or rule group that is used
 // for a firewall endpoint. Network Firewall provides each endpoint with the rules
 // that are configured in the firewall policy. Each time you add a subnet or modify
@@ -1325,6 +4641,38 @@ type PerObjectStatus struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PerObjectStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PerObjectStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PerObjectStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SyncStatus != "" {
+		s.WriteString(schemas.PerObjectStatus_SyncStatus, string(v.SyncStatus))
+	}
+	if v.UpdateToken != nil {
+		s.WriteString(schemas.PerObjectStatus_UpdateToken, *v.UpdateToken)
+	}
+}
+func (v *PerObjectStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PerObjectStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PerObjectStatus_SyncStatus:
+			var ev string
+			if err := d.ReadString(schemas.PerObjectStatus_SyncStatus, &ev); err != nil {
+				return err
+			}
+			v.SyncStatus = PerObjectSyncStatus(ev)
+			return nil
+		case schemas.PerObjectStatus_UpdateToken:
+			v.UpdateToken = new(string)
+			return d.ReadString(schemas.PerObjectStatus_UpdateToken, v.UpdateToken)
+		}
+		return nil
+	})
+}
+
 // Contains variables that you can use to override default Suricata settings in
 // your firewall policy.
 type PolicyVariables struct {
@@ -1337,6 +4685,27 @@ type PolicyVariables struct {
 	RuleVariables map[string]IPSet
 
 	noSmithyDocumentSerde
+}
+
+func (v *PolicyVariables) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyVariables)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyVariables) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RuleVariables != nil {
+		serializeIPSets(s, schemas.PolicyVariables_RuleVariables, v.RuleVariables)
+	}
+}
+func (v *PolicyVariables) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyVariables, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyVariables_RuleVariables:
+			return deserializeIPSets(d, schemas.PolicyVariables_RuleVariables, &v.RuleVariables)
+		}
+		return nil
+	})
 }
 
 // A single port range specification. This is used for source and destination port
@@ -1358,6 +4727,28 @@ type PortRange struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PortRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PortRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PortRange) SerializeMembers(s smithy.ShapeSerializer) {
+	s.WriteInt32(schemas.PortRange_FromPort, v.FromPort)
+	s.WriteInt32(schemas.PortRange_ToPort, v.ToPort)
+}
+func (v *PortRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PortRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PortRange_FromPort:
+			return d.ReadInt32(schemas.PortRange_FromPort, &v.FromPort)
+		case schemas.PortRange_ToPort:
+			return d.ReadInt32(schemas.PortRange_ToPort, &v.ToPort)
+		}
+		return nil
+	})
+}
+
 // A set of port ranges for use in the rules in a rule group.
 type PortSet struct {
 
@@ -1367,317 +4758,111 @@ type PortSet struct {
 	noSmithyDocumentSerde
 }
 
-// Proxy attached to a NAT gateway.
-type Proxy struct {
+func (v *PortSet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PortSet)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
 
-	// Time the Proxy was created.
-	CreateTime *time.Time
+func (v *PortSet) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Definition != nil {
+		serializeVariableDefinitionList(s, schemas.PortSet_Definition, v.Definition)
+	}
+}
+func (v *PortSet) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PortSet, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PortSet_Definition:
+			return deserializeVariableDefinitionList(d, schemas.PortSet_Definition, &v.Definition)
+		}
+		return nil
+	})
+}
 
-	// Time the Proxy was deleted.
-	DeleteTime *time.Time
+// The proxy settings of a proxy mode firewall: the ports and protocols on which
+// the firewall's proxy listens for traffic, and optionally your own domain name
+// and certificate.
+type ProxySettings struct {
 
-	// Failure code for cases when the Proxy fails to attach or update.
-	FailureCode *string
-
-	// Failure message for cases when the Proxy fails to attach or update.
-	FailureMessage *string
-
-	// Listener properties for HTTP and HTTPS traffic.
+	// The listeners of the firewall's proxy. Specify at least one listener, and at
+	// most one HTTP listener and one HTTPS listener. Each listener needs a port from 1
+	// to 65535, and the two listeners must use different ports.
+	//
+	// If you don't specify listeners when you create the firewall, the firewall
+	// listens for HTTP on port 3128 and HTTPS on port 8443.
+	//
+	// This member is required.
 	ListenerProperties []ListenerProperty
 
-	// The NAT Gateway for the proxy.
-	NatGatewayId *string
-
-	// The Amazon Resource Name (ARN) of a proxy.
-	ProxyArn *string
-
-	// The Amazon Resource Name (ARN) of a proxy configuration.
-	ProxyConfigurationArn *string
-
-	// The descriptive name of the proxy configuration. You can't change the name of a
-	// proxy configuration after you create it.
-	ProxyConfigurationName *string
-
-	// Current modification status of the Proxy.
-	ProxyModifyState ProxyModifyState
-
-	// The descriptive name of the proxy. You can't change the name of a proxy after
-	// you create it.
-	ProxyName *string
-
-	// Current attachment/detachment status of the Proxy.
-	ProxyState ProxyState
-
-	// The key:value pairs to associate with the resource.
-	Tags []Tag
-
-	// TLS decryption on traffic to filter on attributes in the HTTP header.
-	TlsInterceptProperties *TlsInterceptProperties
-
-	// Time the Proxy was updated.
-	UpdateTime *time.Time
-
-	noSmithyDocumentSerde
-}
-
-// Evaluation points in the traffic flow where rules are applied. There are three
-// phases in a traffic where the rule match is applied.
-//
-// This data type is used specifically for the CreateProxyConfiguration and UpdateProxyConfiguration APIs.
-type ProxyConfigDefaultRulePhaseActionsRequest struct {
-
-	// After receiving response.
-	PostRESPONSE ProxyRulePhaseAction
-
-	// Before domain resolution.
-	PreDNS ProxyRulePhaseAction
-
-	// After DNS, before request.
-	PreREQUEST ProxyRulePhaseAction
-
-	noSmithyDocumentSerde
-}
-
-// Proxy rule group contained within a proxy configuration.
-type ProxyConfigRuleGroup struct {
-
-	// Priority of the proxy rule group in the proxy configuration.
-	Priority *int32
-
-	// The Amazon Resource Name (ARN) of a proxy rule group.
-	ProxyRuleGroupArn *string
-
-	// The descriptive name of the proxy rule group. You can't change the name of a
-	// proxy rule group after you create it.
-	ProxyRuleGroupName *string
-
-	// Proxy rule group type.
-	Type *string
-
-	noSmithyDocumentSerde
-}
-
-// A Proxy Configuration defines the monitoring and protection behavior for a
-// Proxy. The details of the behavior are defined in the rule groups that you add
-// to your configuration.
-type ProxyConfiguration struct {
-
-	// Time the Proxy Configuration was created.
-	CreateTime *time.Time
-
-	// Evaluation points in the traffic flow where rules are applied. There are three
-	// phases in a traffic where the rule match is applied.
+	// The Amazon Resource Name (ARN) of the certificate that the firewall's HTTPS
+	// proxy listener presents to clients. The certificate must be an Certificate
+	// Manager (ACM) certificate in the same account and Region as the firewall. Its
+	// subject alternative names must cover DomainName , either exactly or with a
+	// wildcard that matches exactly one label. For example, *.example.com covers
+	// proxy.example.com . If you don't specify this, Network Firewall uses a
+	// certificate that it manages for a domain name that it generates.
 	//
-	// Pre-DNS - before domain resolution.
+	// You manage and renew the certificate in ACM, and Network Firewall uses renewed
+	// certificates automatically. While the firewall uses the certificate, you can't
+	// delete it from ACM. Your clients must trust the certificate's certificate
+	// authority.
 	//
-	// Pre-Request - after DNS, before request.
+	// If you specify CertificateArn , you must also specify DomainName . You can set
+	// them only when you create the firewall. When you call UpdateProxySettings ,
+	// specify the same values.
+	CertificateArn *string
+
+	// The domain name that your clients use to reach the firewall's proxy. The name
+	// must have at least two labels and at most 253 characters. It can't contain a
+	// wildcard or use the proxy-id.nfw.region.amazonaws.com format, and the
+	// certificate in CertificateArn must cover it. If you don't specify this, Network
+	// Firewall generates a domain name.
 	//
-	// Post-Response - after receiving response.
-	DefaultRulePhaseActions *ProxyConfigDefaultRulePhaseActionsRequest
-
-	// Time the Proxy Configuration was deleted.
-	DeleteTime *time.Time
-
-	// A description of the proxy configuration.
-	Description *string
-
-	// The Amazon Resource Name (ARN) of a proxy configuration.
-	ProxyConfigurationArn *string
-
-	// The descriptive name of the proxy configuration. You can't change the name of a
-	// proxy configuration after you create it.
-	ProxyConfigurationName *string
-
-	// Proxy rule groups within the proxy configuration.
-	RuleGroups []ProxyConfigRuleGroup
-
-	// The key:value pairs to associate with the resource.
-	Tags []Tag
+	// Network Firewall creates the Route 53 private hosted zones that resolve this
+	// name to the firewall endpoints, so you don't need to configure DNS. A VPC can
+	// have only one private hosted zone with a given name. If a VPC that the firewall
+	// serves already has one with this name, Network Firewall can't set up the
+	// Availability Zones in that VPC.
+	//
+	// If you specify DomainName , you must also specify CertificateArn . You can set
+	// them only when you create the firewall. When you call UpdateProxySettings ,
+	// specify the same values.
+	DomainName *string
 
 	noSmithyDocumentSerde
 }
 
-// High-level information about a proxy configuration, returned by operations like
-// create and describe. You can use the information provided in the metadata to
-// retrieve and manage a proxy configuration. You can retrieve all objects for a
-// proxy configuration by calling DescribeProxyConfiguration.
-type ProxyConfigurationMetadata struct {
-
-	// The Amazon Resource Name (ARN) of a proxy configuration.
-	Arn *string
-
-	// The descriptive name of the proxy configuration. You can't change the name of a
-	// proxy configuration after you create it.
-	Name *string
-
-	noSmithyDocumentSerde
+func (v *ProxySettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProxySettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
 }
 
-// High-level information about a proxy, returned by operations like create and
-// describe. You can use the information provided in the metadata to retrieve and
-// manage a proxy. You can retrieve all objects for a proxy by calling DescribeProxy.
-type ProxyMetadata struct {
-
-	// The Amazon Resource Name (ARN) of a proxy.
-	Arn *string
-
-	// The descriptive name of the proxy. You can't change the name of a proxy after
-	// you create it.
-	Name *string
-
-	noSmithyDocumentSerde
+func (v *ProxySettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CertificateArn != nil {
+		s.WriteString(schemas.ProxySettings_CertificateArn, *v.CertificateArn)
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.ProxySettings_DomainName, *v.DomainName)
+	}
+	if v.ListenerProperties != nil {
+		serializeListenerProperties(s, schemas.ProxySettings_ListenerProperties, v.ListenerProperties)
+	}
 }
-
-// Individual rules that define match conditions and actions for application-layer
-// traffic. Rules specify what to inspect (domains, headers, methods) and what
-// action to take (allow, deny, alert).
-type ProxyRule struct {
-
-	// Action to take.
-	Action ProxyRulePhaseAction
-
-	// Match criteria that specify what traffic attributes to examine. Conditions
-	// include operators (StringEquals, StringLike) and values to match against.
-	Conditions []ProxyRuleCondition
-
-	// A description of the proxy rule.
-	Description *string
-
-	// The descriptive name of the proxy rule. You can't change the name of a proxy
-	// rule after you create it.
-	ProxyRuleName *string
-
-	noSmithyDocumentSerde
-}
-
-// Match criteria that specify what traffic attributes to examine.
-type ProxyRuleCondition struct {
-
-	// Defines what is to be matched.
-	ConditionKey *string
-
-	// Defines how to perform a match.
-	ConditionOperator *string
-
-	// Specifes the exact value that needs to be matched against.
-	ConditionValues []string
-
-	noSmithyDocumentSerde
-}
-
-// Collections of related proxy filtering rules. Rule groups help you manage and
-// reuse sets of rules across multiple proxy configurations.
-type ProxyRuleGroup struct {
-
-	// Time the Proxy Rule Group was created.
-	CreateTime *time.Time
-
-	// Time the Proxy Rule Group was deleted.
-	DeleteTime *time.Time
-
-	// A description of the proxy rule group.
-	Description *string
-
-	// The Amazon Resource Name (ARN) of a proxy rule group.
-	ProxyRuleGroupArn *string
-
-	// The descriptive name of the proxy rule group. You can't change the name of a
-	// proxy rule group after you create it.
-	ProxyRuleGroupName *string
-
-	// Individual rules that define match conditions and actions for application-layer
-	// traffic. Rules specify what to inspect (domains, headers, methods) and what
-	// action to take (allow, deny, alert).
-	Rules *ProxyRulesByRequestPhase
-
-	// The key:value pairs to associate with the resource.
-	Tags []Tag
-
-	noSmithyDocumentSerde
-}
-
-// The proxy rule group(s) to attach to the proxy configuration
-type ProxyRuleGroupAttachment struct {
-
-	// Where to insert a proxy rule group in a proxy configuration.
-	InsertPosition *int32
-
-	// The descriptive name of the proxy rule group. You can't change the name of a
-	// proxy rule group after you create it.
-	ProxyRuleGroupName *string
-
-	noSmithyDocumentSerde
-}
-
-// High-level information about a proxy rule group, returned by operations like
-// create and describe. You can use the information provided in the metadata to
-// retrieve and manage a proxy rule group. You can retrieve all objects for a proxy
-// rule group by calling DescribeProxyRuleGroup.
-type ProxyRuleGroupMetadata struct {
-
-	// The Amazon Resource Name (ARN) of a proxy rule group.
-	Arn *string
-
-	// The descriptive name of the proxy rule group. You can't change the name of a
-	// proxy rule group after you create it.
-	Name *string
-
-	noSmithyDocumentSerde
-}
-
-// Proxy rule group name and new desired position.
-type ProxyRuleGroupPriority struct {
-
-	// Where to move a proxy rule group in a proxy configuration.
-	NewPosition *int32
-
-	// The descriptive name of the proxy rule group. You can't change the name of a
-	// proxy rule group after you create it.
-	ProxyRuleGroupName *string
-
-	noSmithyDocumentSerde
-}
-
-// Proxy rule group along with its priority.
-type ProxyRuleGroupPriorityResult struct {
-
-	// Priority of the proxy rule group in the proxy configuration.
-	Priority *int32
-
-	// The descriptive name of the proxy rule group. You can't change the name of a
-	// proxy rule group after you create it.
-	ProxyRuleGroupName *string
-
-	noSmithyDocumentSerde
-}
-
-// Proxy rule name and new desired position.
-type ProxyRulePriority struct {
-
-	// Where to move a proxy rule in a proxy rule group.
-	NewPosition *int32
-
-	// The descriptive name of the proxy rule. You can't change the name of a proxy
-	// rule after you create it.
-	ProxyRuleName *string
-
-	noSmithyDocumentSerde
-}
-
-// Evaluation points in the traffic flow where rules are applied. There are three
-// phases in a traffic where the rule match is applied.
-type ProxyRulesByRequestPhase struct {
-
-	// After receiving response.
-	PostRESPONSE []ProxyRule
-
-	// Before domain resolution.
-	PreDNS []ProxyRule
-
-	// After DNS, before request.
-	PreREQUEST []ProxyRule
-
-	noSmithyDocumentSerde
+func (v *ProxySettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProxySettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProxySettings_CertificateArn:
+			v.CertificateArn = new(string)
+			return d.ReadString(schemas.ProxySettings_CertificateArn, v.CertificateArn)
+		case schemas.ProxySettings_DomainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.ProxySettings_DomainName, v.DomainName)
+		case schemas.ProxySettings_ListenerProperties:
+			return deserializeListenerProperties(d, schemas.ProxySettings_ListenerProperties, &v.ListenerProperties)
+		}
+		return nil
+	})
 }
 
 // Stateless inspection criteria that publishes the specified metrics to Amazon
@@ -1693,6 +4878,27 @@ type PublishMetricAction struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PublishMetricAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PublishMetricAction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublishMetricAction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Dimensions != nil {
+		serializeDimensions(s, schemas.PublishMetricAction_Dimensions, v.Dimensions)
+	}
+}
+func (v *PublishMetricAction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PublishMetricAction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PublishMetricAction_Dimensions:
+			return deserializeDimensions(d, schemas.PublishMetricAction_Dimensions, &v.Dimensions)
+		}
+		return nil
+	})
+}
+
 // Contains a set of IP set references.
 type ReferenceSets struct {
 
@@ -1700,6 +4906,267 @@ type ReferenceSets struct {
 	IPSetReferences map[string]IPSetReference
 
 	noSmithyDocumentSerde
+}
+
+func (v *ReferenceSets) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ReferenceSets)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ReferenceSets) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IPSetReferences != nil {
+		serializeIPSetReferenceMap(s, schemas.ReferenceSets_IPSetReferences, v.IPSetReferences)
+	}
+}
+func (v *ReferenceSets) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ReferenceSets, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ReferenceSets_IPSetReferences:
+			return deserializeIPSetReferenceMap(d, schemas.ReferenceSets_IPSetReferences, &v.IPSetReferences)
+		}
+		return nil
+	})
+}
+
+// A resource that a context store records, which ListResourcesInContextStore
+// returns.
+type ResourceContext struct {
+
+	// The identifier of the resource, for example vpc-1234567890abcdef0 ,
+	// subnet-1234567890abcdef0 , sg-1234567890abcdef0 , or
+	// tgw-attach-1234567890abcdef0 .
+	//
+	// This member is required.
+	PublicId *string
+
+	// The type of the transit gateway attachment. Present for attachments.
+	AttachmentType *string
+
+	// The Availability Zone of the resource. Present for subnets.
+	AvailabilityZone *string
+
+	// The kind of context that the context store records for the resource. Valid
+	// values:
+	//
+	//   - ResourceId - A VPC.
+	//
+	//   - SegmentId - A security group.
+	//
+	//   - Subnet - A subnet.
+	//
+	//   - Attachment - A transit gateway attachment.
+	ContextType ContextType
+
+	// The Amazon Web Services Region of the resource.
+	Region *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ResourceContext) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceContext)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResourceContext) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttachmentType != nil {
+		s.WriteString(schemas.ResourceContext_AttachmentType, *v.AttachmentType)
+	}
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.ResourceContext_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.ContextType != "" {
+		s.WriteString(schemas.ResourceContext_ContextType, string(v.ContextType))
+	}
+	if v.PublicId != nil {
+		s.WriteString(schemas.ResourceContext_PublicId, *v.PublicId)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.ResourceContext_Region, *v.Region)
+	}
+}
+func (v *ResourceContext) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResourceContext, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResourceContext_AttachmentType:
+			v.AttachmentType = new(string)
+			return d.ReadString(schemas.ResourceContext_AttachmentType, v.AttachmentType)
+		case schemas.ResourceContext_AvailabilityZone:
+			v.AvailabilityZone = new(string)
+			return d.ReadString(schemas.ResourceContext_AvailabilityZone, v.AvailabilityZone)
+		case schemas.ResourceContext_ContextType:
+			var ev string
+			if err := d.ReadString(schemas.ResourceContext_ContextType, &ev); err != nil {
+				return err
+			}
+			v.ContextType = ContextType(ev)
+			return nil
+		case schemas.ResourceContext_PublicId:
+			v.PublicId = new(string)
+			return d.ReadString(schemas.ResourceContext_PublicId, v.PublicId)
+		case schemas.ResourceContext_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.ResourceContext_Region, v.Region)
+		}
+		return nil
+	})
+}
+
+// The policy-level configuration for resolved IP validation. When you set this on
+// a firewall policy, you require that the destination IP address of a connection
+// is one that the Amazon Route 53 Resolver returned in a DNS response for a
+// domain. The Route 53 Resolver must have returned the response in a VPC that's
+// associated with the Route 53 Resolver DNS Firewall rule group identified by
+// DNSFirewallRuleGroupId . At the policy level, this verifies that the destination
+// IP address was resolved for some domain. To match specific domains, also
+// configure stateful rule groups that use the AWS_ROUTE_53_RESOLVED_DOMAIN target
+// type or the aws_route_53_resolved_domain rule keyword.
+//
+// Enabling or disabling resolved IP validation, or changing DNSFirewallRuleGroupId
+// , may require a restart of the stateful engine in order to apply the change.
+// When this occurs, existing connections will be treated according to your stream
+// exception policy configuration. Changes to Action , DNSExpiryExceptionPolicy ,
+// SourceIPRanges , and BypassDestinationValidationIPRanges don't require a
+// restart.
+type Route53ResolvedIPValidation struct {
+
+	// The action that Network Firewall takes for a connection whose destination IP
+	// address fails resolved IP validation. A destination IP address fails validation
+	// when the Route 53 Resolver didn't return it in a DNS response in an associated
+	// VPC. Valid values are the following:
+	//
+	//   - ALERT – Tags the matching connection in the firewall's flow logs without
+	//   blocking it, when you enable logging. Use this to observe the effect of resolved
+	//   IP validation before you enforce it.
+	//
+	//   - DROP – Silently blocks the connection without sending any response to the
+	//   client.
+	//
+	//   - REJECT – Blocks the connection and sends a TCP reset (RST) to the client.
+	//   Because a TCP reset applies only to TCP connections, Network Firewall drops
+	//   non-TCP traffic instead of resetting it.
+	//
+	// This member is required.
+	Action Route53ResolvedIPValidationAction
+
+	// The action that Network Firewall takes when the DNS resolution recorded for a
+	// destination IP address has expired from the resolved IP cache. This applies when
+	// Network Firewall still sees traffic to that IP address after the expiry. Network
+	// Firewall keeps a resolution for longer than the DNS record's time to live (TTL).
+	// Valid values are the following:
+	//
+	//   - CONTINUE – Treats the expired resolution as still valid and doesn't block
+	//   the connection because of expiry.
+	//
+	//   - DROP – Silently blocks traffic to the IP address after its resolution has
+	//   expired, without sending any response to the client.
+	//
+	//   - REJECT – Blocks traffic to the IP address after its resolution has expired
+	//   and sends a TCP reset (RST) to the client. Network Firewall drops non-TCP
+	//   traffic instead of resetting it.
+	//
+	// This member is required.
+	DNSExpiryExceptionPolicy DNSExpiryExceptionPolicy
+
+	// The ID of the Route 53 Resolver DNS Firewall rule group that determines which
+	// VPCs' DNS resolutions count for resolved IP validation. A destination IP address
+	// counts as resolved for a domain only when the Route 53 Resolver returned it in a
+	// DNS response within a VPC that's associated with this rule group. Associate the
+	// rule group with the VPCs that send traffic to the firewall. The ID must match
+	// the pattern ^rslvr-frg-[0-9a-f]+$ . It must also exist and be accessible from
+	// your account. Network Firewall validates this when you create or update the
+	// policy.
+	//
+	// Changing this value swaps the managed rule group association. Network Firewall
+	// processes the swap asynchronously. Each policy can have only one managed Route
+	// 53 Resolver DNS Firewall association. While a swap is in progress, Network
+	// Firewall rejects further changes to this setting. Wait until the swap completes,
+	// then retry. The change may also require a restart of the stateful engine. When
+	// this occurs, existing connections will be treated according to your stream
+	// exception policy configuration.
+	//
+	// This member is required.
+	DNSFirewallRuleGroupId *string
+
+	// The destination IP address ranges that are exempt from the policy-level
+	// resolved IP check. Network Firewall doesn't apply the Action in this
+	// configuration to a connection whose destination falls in these ranges, even if
+	// the Route 53 Resolver didn't return that IP address in an associated VPC.
+	// Specify each entry as an IPv4 or IPv6 address or CIDR range, up to 100 entries.
+	//
+	// This exemption applies only to the policy-level check. Stateful rules that use
+	// the AWS_ROUTE_53_RESOLVED_DOMAIN target type or the aws_route_53_resolved_domain
+	// keyword still evaluate connections to these destinations and match them
+	// independently of this list.
+	BypassDestinationValidationIPRanges []Address
+
+	// The client source IP address ranges whose connections are subject to resolved
+	// IP validation. Specify each entry as an IPv4 or IPv6 address or CIDR range, up
+	// to 100 entries. If you omit this field, resolved IP validation applies to the
+	// CIDR ranges of the firewall's VPC and of any additional VPCs attached to the
+	// firewall. Specifying an empty list is not the same as omitting the field: an
+	// empty list means that Network Firewall doesn't validate any source addresses.
+	//
+	// This scope applies to the policy-level check only. Stateful rules that use the
+	// AWS_ROUTE_53_RESOLVED_DOMAIN target type or the aws_route_53_resolved_domain
+	// keyword still evaluate their destinations regardless of SourceIPRanges .
+	SourceIPRanges []Address
+
+	noSmithyDocumentSerde
+}
+
+func (v *Route53ResolvedIPValidation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Route53ResolvedIPValidation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Route53ResolvedIPValidation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.Route53ResolvedIPValidation_Action, string(v.Action))
+	}
+	if v.BypassDestinationValidationIPRanges != nil {
+		serializeRoute53ResolvedIPValidationAddresses(s, schemas.Route53ResolvedIPValidation_BypassDestinationValidationIPRanges, v.BypassDestinationValidationIPRanges)
+	}
+	if v.DNSExpiryExceptionPolicy != "" {
+		s.WriteString(schemas.Route53ResolvedIPValidation_DNSExpiryExceptionPolicy, string(v.DNSExpiryExceptionPolicy))
+	}
+	if v.DNSFirewallRuleGroupId != nil {
+		s.WriteString(schemas.Route53ResolvedIPValidation_DNSFirewallRuleGroupId, *v.DNSFirewallRuleGroupId)
+	}
+	if v.SourceIPRanges != nil {
+		serializeRoute53ResolvedIPValidationAddresses(s, schemas.Route53ResolvedIPValidation_SourceIPRanges, v.SourceIPRanges)
+	}
+}
+func (v *Route53ResolvedIPValidation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Route53ResolvedIPValidation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Route53ResolvedIPValidation_Action:
+			var ev string
+			if err := d.ReadString(schemas.Route53ResolvedIPValidation_Action, &ev); err != nil {
+				return err
+			}
+			v.Action = Route53ResolvedIPValidationAction(ev)
+			return nil
+		case schemas.Route53ResolvedIPValidation_BypassDestinationValidationIPRanges:
+			return deserializeRoute53ResolvedIPValidationAddresses(d, schemas.Route53ResolvedIPValidation_BypassDestinationValidationIPRanges, &v.BypassDestinationValidationIPRanges)
+		case schemas.Route53ResolvedIPValidation_DNSExpiryExceptionPolicy:
+			var ev string
+			if err := d.ReadString(schemas.Route53ResolvedIPValidation_DNSExpiryExceptionPolicy, &ev); err != nil {
+				return err
+			}
+			v.DNSExpiryExceptionPolicy = DNSExpiryExceptionPolicy(ev)
+			return nil
+		case schemas.Route53ResolvedIPValidation_DNSFirewallRuleGroupId:
+			v.DNSFirewallRuleGroupId = new(string)
+			return d.ReadString(schemas.Route53ResolvedIPValidation_DNSFirewallRuleGroupId, v.DNSFirewallRuleGroupId)
+		case schemas.Route53ResolvedIPValidation_SourceIPRanges:
+			return deserializeRoute53ResolvedIPValidationAddresses(d, schemas.Route53ResolvedIPValidation_SourceIPRanges, &v.SourceIPRanges)
+		}
+		return nil
+	})
 }
 
 // The inspection criteria and action for a single stateless rule. Network
@@ -1750,6 +5217,35 @@ type RuleDefinition struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RuleDefinition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RuleDefinition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RuleDefinition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Actions != nil {
+		serializeStatelessActions(s, schemas.RuleDefinition_Actions, v.Actions)
+	}
+	if v.MatchAttributes != nil {
+		s.WriteStruct(schemas.RuleDefinition_MatchAttributes)
+		v.MatchAttributes.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RuleDefinition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RuleDefinition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RuleDefinition_Actions:
+			return deserializeStatelessActions(d, schemas.RuleDefinition_Actions, &v.Actions)
+		case schemas.RuleDefinition_MatchAttributes:
+			v.MatchAttributes = &MatchAttributes{}
+			return v.MatchAttributes.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // The object that defines the rules in a rule group. This, along with RuleGroupResponse, define
 // the rule group. You can retrieve all objects for a rule group by calling DescribeRuleGroup.
 //
@@ -1786,6 +5282,54 @@ type RuleGroup struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RuleGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RuleGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RuleGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReferenceSets != nil {
+		s.WriteStruct(schemas.RuleGroup_ReferenceSets)
+		v.ReferenceSets.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RuleVariables != nil {
+		s.WriteStruct(schemas.RuleGroup_RuleVariables)
+		v.RuleVariables.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RulesSource != nil {
+		s.WriteStruct(schemas.RuleGroup_RulesSource)
+		v.RulesSource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StatefulRuleOptions != nil {
+		s.WriteStruct(schemas.RuleGroup_StatefulRuleOptions)
+		v.StatefulRuleOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RuleGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RuleGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RuleGroup_ReferenceSets:
+			v.ReferenceSets = &ReferenceSets{}
+			return v.ReferenceSets.Deserialize(d)
+		case schemas.RuleGroup_RuleVariables:
+			v.RuleVariables = &RuleVariables{}
+			return v.RuleVariables.Deserialize(d)
+		case schemas.RuleGroup_RulesSource:
+			v.RulesSource = &RulesSource{}
+			return v.RulesSource.Deserialize(d)
+		case schemas.RuleGroup_StatefulRuleOptions:
+			v.StatefulRuleOptions = &StatefulRuleOptions{}
+			return v.StatefulRuleOptions.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // High-level information about a rule group, returned by ListRuleGroups. You can use the
 // information provided in the metadata to retrieve and manage a rule group.
 type RuleGroupMetadata struct {
@@ -1802,6 +5346,40 @@ type RuleGroupMetadata struct {
 	VendorName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *RuleGroupMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RuleGroupMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RuleGroupMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.RuleGroupMetadata_Arn, *v.Arn)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RuleGroupMetadata_Name, *v.Name)
+	}
+	if v.VendorName != nil {
+		s.WriteString(schemas.RuleGroupMetadata_VendorName, *v.VendorName)
+	}
+}
+func (v *RuleGroupMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RuleGroupMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RuleGroupMetadata_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.RuleGroupMetadata_Arn, v.Arn)
+		case schemas.RuleGroupMetadata_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RuleGroupMetadata_Name, v.Name)
+		case schemas.RuleGroupMetadata_VendorName:
+			v.VendorName = new(string)
+			return d.ReadString(schemas.RuleGroupMetadata_VendorName, v.VendorName)
+		}
+		return nil
+	})
 }
 
 // The high-level properties of a rule group. This, along with the RuleGroup, define the
@@ -1888,12 +5466,190 @@ type RuleGroupResponse struct {
 	// The key:value pairs to associate with the resource.
 	Tags []Tag
 
-	// Indicates whether the rule group is stateless or stateful. If the rule group is
-	// stateless, it contains stateless rules. If it is stateful, it contains stateful
-	// rules.
+	// Indicates the type of the rule group. Valid values are:
+	//
+	//   - STATELESS - Stateless rules, for use in a Classic Network Firewall policy.
+	//
+	//   - STATEFUL - Stateful rules, for use in a Classic Network Firewall policy.
+	//
+	//   - FIREWALL - Firewall engine rules, for use in a Next Generation policy.
+	//
+	//   - IPS - IPS engine rules, for use in a Next Generation policy.
 	Type RuleGroupType
 
 	noSmithyDocumentSerde
+}
+
+func (v *RuleGroupResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RuleGroupResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RuleGroupResponse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnalysisResults != nil {
+		serializeAnalysisResultList(s, schemas.RuleGroupResponse_AnalysisResults, v.AnalysisResults)
+	}
+	if v.Capacity != nil {
+		s.WriteInt32(schemas.RuleGroupResponse_Capacity, *v.Capacity)
+	}
+	if v.ConsumedCapacity != nil {
+		s.WriteInt32(schemas.RuleGroupResponse_ConsumedCapacity, *v.ConsumedCapacity)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.RuleGroupResponse_Description, *v.Description)
+	}
+	if v.EncryptionConfiguration != nil {
+		s.WriteStruct(schemas.RuleGroupResponse_EncryptionConfiguration)
+		v.EncryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.RuleGroupResponse_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.NumberOfAssociations != nil {
+		s.WriteInt32(schemas.RuleGroupResponse_NumberOfAssociations, *v.NumberOfAssociations)
+	}
+	if v.RuleGroupArn != nil {
+		s.WriteString(schemas.RuleGroupResponse_RuleGroupArn, *v.RuleGroupArn)
+	}
+	if v.RuleGroupId != nil {
+		s.WriteString(schemas.RuleGroupResponse_RuleGroupId, *v.RuleGroupId)
+	}
+	if v.RuleGroupName != nil {
+		s.WriteString(schemas.RuleGroupResponse_RuleGroupName, *v.RuleGroupName)
+	}
+	if v.RuleGroupStatus != "" {
+		s.WriteString(schemas.RuleGroupResponse_RuleGroupStatus, string(v.RuleGroupStatus))
+	}
+	if v.SnsTopic != nil {
+		s.WriteString(schemas.RuleGroupResponse_SnsTopic, *v.SnsTopic)
+	}
+	if v.SourceMetadata != nil {
+		s.WriteStruct(schemas.RuleGroupResponse_SourceMetadata)
+		v.SourceMetadata.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SummaryConfiguration != nil {
+		s.WriteStruct(schemas.RuleGroupResponse_SummaryConfiguration)
+		v.SummaryConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.RuleGroupResponse_Tags, v.Tags)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.RuleGroupResponse_Type, string(v.Type))
+	}
+}
+func (v *RuleGroupResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RuleGroupResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RuleGroupResponse_AnalysisResults:
+			return deserializeAnalysisResultList(d, schemas.RuleGroupResponse_AnalysisResults, &v.AnalysisResults)
+		case schemas.RuleGroupResponse_Capacity:
+			v.Capacity = new(int32)
+			return d.ReadInt32(schemas.RuleGroupResponse_Capacity, v.Capacity)
+		case schemas.RuleGroupResponse_ConsumedCapacity:
+			v.ConsumedCapacity = new(int32)
+			return d.ReadInt32(schemas.RuleGroupResponse_ConsumedCapacity, v.ConsumedCapacity)
+		case schemas.RuleGroupResponse_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.RuleGroupResponse_Description, v.Description)
+		case schemas.RuleGroupResponse_EncryptionConfiguration:
+			v.EncryptionConfiguration = &EncryptionConfiguration{}
+			return v.EncryptionConfiguration.Deserialize(d)
+		case schemas.RuleGroupResponse_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.RuleGroupResponse_LastModifiedTime, v.LastModifiedTime)
+		case schemas.RuleGroupResponse_NumberOfAssociations:
+			v.NumberOfAssociations = new(int32)
+			return d.ReadInt32(schemas.RuleGroupResponse_NumberOfAssociations, v.NumberOfAssociations)
+		case schemas.RuleGroupResponse_RuleGroupArn:
+			v.RuleGroupArn = new(string)
+			return d.ReadString(schemas.RuleGroupResponse_RuleGroupArn, v.RuleGroupArn)
+		case schemas.RuleGroupResponse_RuleGroupId:
+			v.RuleGroupId = new(string)
+			return d.ReadString(schemas.RuleGroupResponse_RuleGroupId, v.RuleGroupId)
+		case schemas.RuleGroupResponse_RuleGroupName:
+			v.RuleGroupName = new(string)
+			return d.ReadString(schemas.RuleGroupResponse_RuleGroupName, v.RuleGroupName)
+		case schemas.RuleGroupResponse_RuleGroupStatus:
+			var ev string
+			if err := d.ReadString(schemas.RuleGroupResponse_RuleGroupStatus, &ev); err != nil {
+				return err
+			}
+			v.RuleGroupStatus = ResourceStatus(ev)
+			return nil
+		case schemas.RuleGroupResponse_SnsTopic:
+			v.SnsTopic = new(string)
+			return d.ReadString(schemas.RuleGroupResponse_SnsTopic, v.SnsTopic)
+		case schemas.RuleGroupResponse_SourceMetadata:
+			v.SourceMetadata = &SourceMetadata{}
+			return v.SourceMetadata.Deserialize(d)
+		case schemas.RuleGroupResponse_SummaryConfiguration:
+			v.SummaryConfiguration = &SummaryConfiguration{}
+			return v.SummaryConfiguration.Deserialize(d)
+		case schemas.RuleGroupResponse_Tags:
+			return deserializeTagList(d, schemas.RuleGroupResponse_Tags, &v.Tags)
+		case schemas.RuleGroupResponse_Type:
+			var ev string
+			if err := d.ReadString(schemas.RuleGroupResponse_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = RuleGroupType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Metadata for a single firewall engine rule. Use it to disable a rule without
+// removing it and to attach a description. When you describe a rule group in
+// RULES_STRING format, Network Firewall renders a disabled rule and its
+// description as # comment lines above the rule.
+type RuleMetadata struct {
+
+	// A description of the rule, up to 512 characters. The description can span
+	// multiple lines. A description line can't itself look like a firewall rule; to
+	// disable a rule, set RuleEnabled to FALSE instead.
+	RuleDescription *string
+
+	// Specifies whether the rule is active. The default is TRUE . When you set this to
+	// FALSE , Network Firewall keeps the rule in the rule group but doesn't evaluate
+	// it against traffic and doesn't count it toward the rule group's consumed
+	// capacity.
+	RuleEnabled *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *RuleMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RuleMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RuleMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RuleDescription != nil {
+		s.WriteString(schemas.RuleMetadata_RuleDescription, *v.RuleDescription)
+	}
+	if v.RuleEnabled != nil {
+		s.WriteBool(schemas.RuleMetadata_RuleEnabled, *v.RuleEnabled)
+	}
+}
+func (v *RuleMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RuleMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RuleMetadata_RuleDescription:
+			v.RuleDescription = new(string)
+			return d.ReadString(schemas.RuleMetadata_RuleDescription, v.RuleDescription)
+		case schemas.RuleMetadata_RuleEnabled:
+			v.RuleEnabled = new(bool)
+			return d.ReadBool(schemas.RuleMetadata_RuleEnabled, v.RuleEnabled)
+		}
+		return nil
+	})
 }
 
 // Additional settings for a stateful rule. This is part of the StatefulRule configuration.
@@ -1903,7 +5659,7 @@ type RuleOption struct {
 	// (signature ID), and can optionally include other keywords. For information about
 	// Suricata compatible keywords, see [Rule options]in the Suricata documentation.
 	//
-	// [Rule options]: https://suricata.readthedocs.io/en/suricata-7.0.3/rules/intro.html#rule-options
+	// [Rule options]: https://suricata.readthedocs.io/en/suricata-8.0.3/rules/intro.html#rule-options
 	//
 	// This member is required.
 	Keyword *string
@@ -1913,10 +5669,37 @@ type RuleOption struct {
 	// the Keyword . For more information about the settings for specific options, see [Rule options]
 	// .
 	//
-	// [Rule options]: https://suricata.readthedocs.io/en/suricata-7.0.3/rules/intro.html#rule-options
+	// [Rule options]: https://suricata.readthedocs.io/en/suricata-8.0.3/rules/intro.html#rule-options
 	Settings []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *RuleOption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RuleOption)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RuleOption) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Keyword != nil {
+		s.WriteString(schemas.RuleOption_Keyword, *v.Keyword)
+	}
+	if v.Settings != nil {
+		serializeSettings(s, schemas.RuleOption_Settings, v.Settings)
+	}
+}
+func (v *RuleOption) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RuleOption, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RuleOption_Keyword:
+			v.Keyword = new(string)
+			return d.ReadString(schemas.RuleOption_Keyword, v.Keyword)
+		case schemas.RuleOption_Settings:
+			return deserializeSettings(d, schemas.RuleOption_Settings, &v.Settings)
+		}
+		return nil
+	})
 }
 
 // The stateless or stateful rules definitions for use in a single rule group.
@@ -1942,15 +5725,58 @@ type RulesSource struct {
 	// An array of individual stateful rules inspection criteria to be used together
 	// in a stateful rule group. Use this option to specify simple Suricata rules with
 	// protocol, source and destination, ports, direction, and rule options. For
-	// information about the Suricata Rules format, see [Rules Format].
+	// information about the Suricata Rules format, see [Rules Format] on the Suricata website.
 	//
-	// [Rules Format]: https://suricata.readthedocs.io/en/suricata-7.0.3/rules/intro.html
+	// [Rules Format]: https://suricata.readthedocs.io/en/suricata-8.0.3/rules/intro.html
 	StatefulRules []StatefulRule
 
 	// Stateless inspection criteria to be used in a stateless rule group.
 	StatelessRulesAndCustomActions *StatelessRulesAndCustomActions
 
 	noSmithyDocumentSerde
+}
+
+func (v *RulesSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RulesSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RulesSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RulesSourceList != nil {
+		s.WriteStruct(schemas.RulesSource_RulesSourceList)
+		v.RulesSourceList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RulesString != nil {
+		s.WriteString(schemas.RulesSource_RulesString, *v.RulesString)
+	}
+	if v.StatefulRules != nil {
+		serializeStatefulRules(s, schemas.RulesSource_StatefulRules, v.StatefulRules)
+	}
+	if v.StatelessRulesAndCustomActions != nil {
+		s.WriteStruct(schemas.RulesSource_StatelessRulesAndCustomActions)
+		v.StatelessRulesAndCustomActions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RulesSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RulesSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RulesSource_RulesSourceList:
+			v.RulesSourceList = &RulesSourceList{}
+			return v.RulesSourceList.Deserialize(d)
+		case schemas.RulesSource_RulesString:
+			v.RulesString = new(string)
+			return d.ReadString(schemas.RulesSource_RulesString, v.RulesString)
+		case schemas.RulesSource_StatefulRules:
+			return deserializeStatefulRules(d, schemas.RulesSource_StatefulRules, &v.StatefulRules)
+		case schemas.RulesSource_StatelessRulesAndCustomActions:
+			v.StatelessRulesAndCustomActions = &StatelessRulesAndCustomActions{}
+			return v.StatelessRulesAndCustomActions.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Stateful inspection criteria for a domain list rule group.
@@ -1978,8 +5804,47 @@ type RulesSourceList struct {
 	// This member is required.
 	GeneratedRulesType GeneratedRulesType
 
-	// The protocols you want to inspect. Specify TLS_SNI for HTTPS . Specify HTTP_HOST
-	// for HTTP . You can specify either or both.
+	// The types of matching to perform against the domains in Targets . You can
+	// specify any combination of the following:
+	//
+	//   - AWS_ROUTE_53_RESOLVED_DOMAIN – Match the domain against the domain that the
+	//   Amazon Route 53 Resolver resolved the connection's destination IP address for.
+	//
+	//   - HTTP_HOST – Match the domain against the Host header of HTTP traffic.
+	//
+	//   - TLS_SNI – Match the domain against the Server Name Indication (SNI) of HTTPS
+	//   traffic.
+	//
+	// AWS_ROUTE_53_RESOLVED_DOMAIN matches on how the destination IP address was
+	// resolved, rather than on the domain that the client asserts in its TLS SNI or
+	// HTTP Host header. This target type takes effect when you configure resolved IP
+	// validation on the firewall policy. For more information, see the
+	// Route53ResolvedIPValidation firewall policy setting.
+	//
+	// Whether you include AWS_ROUTE_53_RESOLVED_DOMAIN changes what the generated
+	// rules match, together with GeneratedRulesType :
+	//
+	//   - In an ALLOWLIST , combining AWS_ROUTE_53_RESOLVED_DOMAIN with TLS_SNI or
+	//   HTTP_HOST requires both conditions to match: the SNI or Host header matches
+	//   the domain, and the Route 53 Resolver resolved the destination IP address for
+	//   that domain. Network Firewall allows the traffic only when both conditions
+	//   match, so it blocks traffic that matches just one—for example, a spoofed Host
+	//   header sent to an unresolved IP address.
+	//
+	//   - In a DENYLIST , or when AWS_ROUTE_53_RESOLVED_DOMAIN is the only target
+	//   type, Network Firewall evaluates each condition independently: a match on either
+	//   the domain (SNI or Host ) or the resolved destination IP address triggers the
+	//   rule.
+	//
+	//   - When you don't include AWS_ROUTE_53_RESOLVED_DOMAIN , the generated rules
+	//   match only on the SNI or Host header, without checking how the destination IP
+	//   address was resolved.
+	//
+	// An ALLOWLIST whose only target type is AWS_ROUTE_53_RESOLVED_DOMAIN is
+	// additive: it allows matching traffic but doesn't generate a default rule that
+	// drops non-matching traffic. Only the TLS_SNI and HTTP_HOST target types
+	// generate that default drop. To allow only the resolved domains and drop all
+	// other traffic, include a protocol target type as well.
 	//
 	// This member is required.
 	TargetTypes []TargetType
@@ -1998,6 +5863,42 @@ type RulesSourceList struct {
 	Targets []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *RulesSourceList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RulesSourceList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RulesSourceList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GeneratedRulesType != "" {
+		s.WriteString(schemas.RulesSourceList_GeneratedRulesType, string(v.GeneratedRulesType))
+	}
+	if v.TargetTypes != nil {
+		serializeTargetTypes(s, schemas.RulesSourceList_TargetTypes, v.TargetTypes)
+	}
+	if v.Targets != nil {
+		serializeRuleTargets(s, schemas.RulesSourceList_Targets, v.Targets)
+	}
+}
+func (v *RulesSourceList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RulesSourceList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RulesSourceList_GeneratedRulesType:
+			var ev string
+			if err := d.ReadString(schemas.RulesSourceList_GeneratedRulesType, &ev); err != nil {
+				return err
+			}
+			v.GeneratedRulesType = GeneratedRulesType(ev)
+			return nil
+		case schemas.RulesSourceList_TargetTypes:
+			return deserializeTargetTypes(d, schemas.RulesSourceList_TargetTypes, &v.TargetTypes)
+		case schemas.RulesSourceList_Targets:
+			return deserializeRuleTargets(d, schemas.RulesSourceList_Targets, &v.Targets)
+		}
+		return nil
+	})
 }
 
 // A complex type containing details about a Suricata rule. Contains:
@@ -2024,9 +5925,47 @@ type RuleSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RuleSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RuleSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RuleSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Metadata != nil {
+		s.WriteString(schemas.RuleSummary_Metadata, *v.Metadata)
+	}
+	if v.Msg != nil {
+		s.WriteString(schemas.RuleSummary_Msg, *v.Msg)
+	}
+	if v.SID != nil {
+		s.WriteString(schemas.RuleSummary_SID, *v.SID)
+	}
+}
+func (v *RuleSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RuleSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RuleSummary_Metadata:
+			v.Metadata = new(string)
+			return d.ReadString(schemas.RuleSummary_Metadata, v.Metadata)
+		case schemas.RuleSummary_Msg:
+			v.Msg = new(string)
+			return d.ReadString(schemas.RuleSummary_Msg, v.Msg)
+		case schemas.RuleSummary_SID:
+			v.SID = new(string)
+			return d.ReadString(schemas.RuleSummary_SID, v.SID)
+		}
+		return nil
+	})
+}
+
 // Settings that are available for use in the rules in the RuleGroup where this is defined.
 // See CreateRuleGroupor UpdateRuleGroup for usage.
 type RuleVariables struct {
+
+	// A list of context sets. Each context set lists resources from the context store
+	// that is associated with the firewall.
+	ContextSets map[string]ContextSet
 
 	// A list of IP addresses and address ranges, in CIDR notation.
 	IPSets map[string]IPSet
@@ -2035,6 +5974,37 @@ type RuleVariables struct {
 	PortSets map[string]PortSet
 
 	noSmithyDocumentSerde
+}
+
+func (v *RuleVariables) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RuleVariables)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RuleVariables) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContextSets != nil {
+		serializeContextSets(s, schemas.RuleVariables_ContextSets, v.ContextSets)
+	}
+	if v.IPSets != nil {
+		serializeIPSets(s, schemas.RuleVariables_IPSets, v.IPSets)
+	}
+	if v.PortSets != nil {
+		serializePortSets(s, schemas.RuleVariables_PortSets, v.PortSets)
+	}
+}
+func (v *RuleVariables) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RuleVariables, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RuleVariables_ContextSets:
+			return deserializeContextSets(d, schemas.RuleVariables_ContextSets, &v.ContextSets)
+		case schemas.RuleVariables_IPSets:
+			return deserializeIPSets(d, schemas.RuleVariables_IPSets, &v.IPSets)
+		case schemas.RuleVariables_PortSets:
+			return deserializePortSets(d, schemas.RuleVariables_PortSets, &v.PortSets)
+		}
+		return nil
+	})
 }
 
 // Any Certificate Manager (ACM) Secure Sockets Layer/Transport Layer Security
@@ -2055,6 +6025,28 @@ type ServerCertificate struct {
 	ResourceArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ServerCertificate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServerCertificate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServerCertificate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.ServerCertificate_ResourceArn, *v.ResourceArn)
+	}
+}
+func (v *ServerCertificate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServerCertificate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServerCertificate_ResourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.ServerCertificate_ResourceArn, v.ResourceArn)
+		}
+		return nil
+	})
 }
 
 // Configures the Certificate Manager certificates and scope that Network Firewall
@@ -2097,6 +6089,18 @@ type ServerCertificateConfiguration struct {
 	// status, you must also specify a CertificateAuthorityArn in ServerCertificateConfiguration.
 	CheckCertificateRevocationStatus *CheckCertificateRevocationStatusActions
 
+	// What the firewall does with SSL/TLS traffic that doesn't match any scope in
+	// this server certificate configuration. This setting applies only to proxy mode
+	// firewalls. If you don't specify a value, the firewall uses BYPASS . You can
+	// choose from the following values:
+	//
+	//   - BYPASS - The firewall doesn't decrypt the traffic.
+	//
+	//   - DECRYPT - The firewall decrypts the traffic for inspection. You can use
+	//   DECRYPT only if every scope in the configuration sets DeploymentMode to
+	//   EXPLICIT_PROXY_ONLY .
+	DefaultDecryptionBehavior DecryptionAction
+
 	// A list of scopes.
 	Scopes []ServerCertificateScope
 
@@ -2106,10 +6110,81 @@ type ServerCertificateConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ServerCertificateConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServerCertificateConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServerCertificateConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CertificateAuthorityArn != nil {
+		s.WriteString(schemas.ServerCertificateConfiguration_CertificateAuthorityArn, *v.CertificateAuthorityArn)
+	}
+	if v.CheckCertificateRevocationStatus != nil {
+		s.WriteStruct(schemas.ServerCertificateConfiguration_CheckCertificateRevocationStatus)
+		v.CheckCertificateRevocationStatus.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DefaultDecryptionBehavior != "" {
+		s.WriteString(schemas.ServerCertificateConfiguration_DefaultDecryptionBehavior, string(v.DefaultDecryptionBehavior))
+	}
+	if v.Scopes != nil {
+		serializeServerCertificateScopes(s, schemas.ServerCertificateConfiguration_Scopes, v.Scopes)
+	}
+	if v.ServerCertificates != nil {
+		serializeServerCertificates(s, schemas.ServerCertificateConfiguration_ServerCertificates, v.ServerCertificates)
+	}
+}
+func (v *ServerCertificateConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServerCertificateConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServerCertificateConfiguration_CertificateAuthorityArn:
+			v.CertificateAuthorityArn = new(string)
+			return d.ReadString(schemas.ServerCertificateConfiguration_CertificateAuthorityArn, v.CertificateAuthorityArn)
+		case schemas.ServerCertificateConfiguration_CheckCertificateRevocationStatus:
+			v.CheckCertificateRevocationStatus = &CheckCertificateRevocationStatusActions{}
+			return v.CheckCertificateRevocationStatus.Deserialize(d)
+		case schemas.ServerCertificateConfiguration_DefaultDecryptionBehavior:
+			var ev string
+			if err := d.ReadString(schemas.ServerCertificateConfiguration_DefaultDecryptionBehavior, &ev); err != nil {
+				return err
+			}
+			v.DefaultDecryptionBehavior = DecryptionAction(ev)
+			return nil
+		case schemas.ServerCertificateConfiguration_Scopes:
+			return deserializeServerCertificateScopes(d, schemas.ServerCertificateConfiguration_Scopes, &v.Scopes)
+		case schemas.ServerCertificateConfiguration_ServerCertificates:
+			return deserializeServerCertificates(d, schemas.ServerCertificateConfiguration_ServerCertificates, &v.ServerCertificates)
+		}
+		return nil
+	})
+}
+
 // Settings that define the Secure Sockets Layer/Transport Layer Security
 // (SSL/TLS) traffic that Network Firewall should decrypt for inspection by the
 // stateful rule engine.
 type ServerCertificateScope struct {
+
+	// Whether the firewall decrypts traffic that matches this scope. You can choose
+	// from the following values:
+	//
+	//   - DECRYPT - The firewall decrypts the traffic for inspection.
+	//
+	//   - BYPASS - The firewall doesn't decrypt the traffic.
+	DecryptionAction DecryptionAction
+
+	// The type of firewall that this scope applies to. If you don't specify a value,
+	// the scope applies to both types, the same as ALL . You can choose from the
+	// following values:
+	//
+	//   - ALL - The scope applies to both transparent firewalls and proxy mode
+	//   firewalls.
+	//
+	//   - TRANSPARENT_FIREWALL_ONLY - The scope applies only to transparent firewalls.
+	//
+	//   - EXPLICIT_PROXY_ONLY - The scope applies only to proxy mode firewalls. A
+	//   scope that specifies DomainMatch must use this value.
+	DeploymentMode TLSInspectionScopeDeploymentMode
 
 	// The destination ports to decrypt for inspection, in Transmission Control
 	// Protocol (TCP) format. If not specified, this matches with any destination port.
@@ -2121,6 +6196,13 @@ type ServerCertificateScope struct {
 	// The destination IP addresses and address ranges to decrypt for inspection, in
 	// CIDR notation. If not specified, this matches with any destination address.
 	Destinations []Address
+
+	// The domains that this scope matches, based on the host name in the client's
+	// HTTP CONNECT request. Domain matching applies only to proxy mode firewalls. If
+	// you specify DomainMatch , you must set DeploymentMode to EXPLICIT_PROXY_ONLY .
+	// If you don't specify DomainMatch , the scope matches traffic by its source,
+	// destination, ports, and protocols only.
+	DomainMatch *DomainMatch
 
 	// The protocols to inspect for, specified using the assigned internet protocol
 	// number (IANA) for each protocol. If not specified, this matches with any
@@ -2141,6 +6223,75 @@ type ServerCertificateScope struct {
 	Sources []Address
 
 	noSmithyDocumentSerde
+}
+
+func (v *ServerCertificateScope) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServerCertificateScope)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServerCertificateScope) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DecryptionAction != "" {
+		s.WriteString(schemas.ServerCertificateScope_DecryptionAction, string(v.DecryptionAction))
+	}
+	if v.DeploymentMode != "" {
+		s.WriteString(schemas.ServerCertificateScope_DeploymentMode, string(v.DeploymentMode))
+	}
+	if v.DestinationPorts != nil {
+		serializePortRanges(s, schemas.ServerCertificateScope_DestinationPorts, v.DestinationPorts)
+	}
+	if v.Destinations != nil {
+		serializeAddresses(s, schemas.ServerCertificateScope_Destinations, v.Destinations)
+	}
+	if v.DomainMatch != nil {
+		s.WriteStruct(schemas.ServerCertificateScope_DomainMatch)
+		v.DomainMatch.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Protocols != nil {
+		serializeProtocolNumbers(s, schemas.ServerCertificateScope_Protocols, v.Protocols)
+	}
+	if v.SourcePorts != nil {
+		serializePortRanges(s, schemas.ServerCertificateScope_SourcePorts, v.SourcePorts)
+	}
+	if v.Sources != nil {
+		serializeAddresses(s, schemas.ServerCertificateScope_Sources, v.Sources)
+	}
+}
+func (v *ServerCertificateScope) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServerCertificateScope, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServerCertificateScope_DecryptionAction:
+			var ev string
+			if err := d.ReadString(schemas.ServerCertificateScope_DecryptionAction, &ev); err != nil {
+				return err
+			}
+			v.DecryptionAction = DecryptionAction(ev)
+			return nil
+		case schemas.ServerCertificateScope_DeploymentMode:
+			var ev string
+			if err := d.ReadString(schemas.ServerCertificateScope_DeploymentMode, &ev); err != nil {
+				return err
+			}
+			v.DeploymentMode = TLSInspectionScopeDeploymentMode(ev)
+			return nil
+		case schemas.ServerCertificateScope_DestinationPorts:
+			return deserializePortRanges(d, schemas.ServerCertificateScope_DestinationPorts, &v.DestinationPorts)
+		case schemas.ServerCertificateScope_Destinations:
+			return deserializeAddresses(d, schemas.ServerCertificateScope_Destinations, &v.Destinations)
+		case schemas.ServerCertificateScope_DomainMatch:
+			v.DomainMatch = &DomainMatch{}
+			return v.DomainMatch.Deserialize(d)
+		case schemas.ServerCertificateScope_Protocols:
+			return deserializeProtocolNumbers(d, schemas.ServerCertificateScope_Protocols, &v.Protocols)
+		case schemas.ServerCertificateScope_SourcePorts:
+			return deserializePortRanges(d, schemas.ServerCertificateScope_SourcePorts, &v.SourcePorts)
+		case schemas.ServerCertificateScope_Sources:
+			return deserializeAddresses(d, schemas.ServerCertificateScope_Sources, &v.Sources)
+		}
+		return nil
+	})
 }
 
 // High-level information about the managed rule group that your own rule group is
@@ -2165,8 +6316,41 @@ type SourceMetadata struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SourceMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SourceMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SourceArn != nil {
+		s.WriteString(schemas.SourceMetadata_SourceArn, *v.SourceArn)
+	}
+	if v.SourceUpdateToken != nil {
+		s.WriteString(schemas.SourceMetadata_SourceUpdateToken, *v.SourceUpdateToken)
+	}
+}
+func (v *SourceMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SourceMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SourceMetadata_SourceArn:
+			v.SourceArn = new(string)
+			return d.ReadString(schemas.SourceMetadata_SourceArn, v.SourceArn)
+		case schemas.SourceMetadata_SourceUpdateToken:
+			v.SourceUpdateToken = new(string)
+			return d.ReadString(schemas.SourceMetadata_SourceUpdateToken, v.SourceUpdateToken)
+		}
+		return nil
+	})
+}
+
 // Configuration settings for the handling of the stateful rule groups in a
 // firewall policy.
+//
+// Updating any setting in StatefulEngineOptions may require a restart of the
+// stateful engine in order to apply the changes. When this occurs, existing
+// connections will be treated according to your stream exception policy
+// configuration.
 type StatefulEngineOptions struct {
 
 	// Configures the amount of time that can pass without any traffic sent through
@@ -2213,12 +6397,108 @@ type StatefulEngineOptions struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StatefulEngineOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StatefulEngineOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StatefulEngineOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FlowTimeouts != nil {
+		s.WriteStruct(schemas.StatefulEngineOptions_FlowTimeouts)
+		v.FlowTimeouts.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RuleOrder != "" {
+		s.WriteString(schemas.StatefulEngineOptions_RuleOrder, string(v.RuleOrder))
+	}
+	if v.StreamExceptionPolicy != "" {
+		s.WriteString(schemas.StatefulEngineOptions_StreamExceptionPolicy, string(v.StreamExceptionPolicy))
+	}
+}
+func (v *StatefulEngineOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StatefulEngineOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StatefulEngineOptions_FlowTimeouts:
+			v.FlowTimeouts = &FlowTimeouts{}
+			return v.FlowTimeouts.Deserialize(d)
+		case schemas.StatefulEngineOptions_RuleOrder:
+			var ev string
+			if err := d.ReadString(schemas.StatefulEngineOptions_RuleOrder, &ev); err != nil {
+				return err
+			}
+			v.RuleOrder = RuleOrder(ev)
+			return nil
+		case schemas.StatefulEngineOptions_StreamExceptionPolicy:
+			var ev string
+			if err := d.ReadString(schemas.StatefulEngineOptions_StreamExceptionPolicy, &ev); err != nil {
+				return err
+			}
+			v.StreamExceptionPolicy = StreamExceptionPolicy(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Configuration settings for the handling of stateful traffic in a Next
+// Generation policy.
+type StatefulEngineOptionsV2 struct {
+
+	// The amount of time that can pass without any traffic sent through the firewall
+	// before the firewall determines that the connection is idle.
+	FlowTimeouts *FlowTimeouts
+
+	// How Network Firewall handles traffic on a network connection that breaks
+	// midstream. A Next Generation policy supports DROP and REJECT . For more
+	// information, see [Stream exception policy options in your firewall policy]in the Network Firewall Developer Guide.
+	//
+	// [Stream exception policy options in your firewall policy]: https://docs.aws.amazon.com/network-firewall/latest/developerguide/stream-exception-policy.html
+	StreamExceptionPolicy StreamExceptionPolicyV2
+
+	noSmithyDocumentSerde
+}
+
+func (v *StatefulEngineOptionsV2) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StatefulEngineOptionsV2)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StatefulEngineOptionsV2) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FlowTimeouts != nil {
+		s.WriteStruct(schemas.StatefulEngineOptionsV2_FlowTimeouts)
+		v.FlowTimeouts.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StreamExceptionPolicy != "" {
+		s.WriteString(schemas.StatefulEngineOptionsV2_StreamExceptionPolicy, string(v.StreamExceptionPolicy))
+	}
+}
+func (v *StatefulEngineOptionsV2) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StatefulEngineOptionsV2, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StatefulEngineOptionsV2_FlowTimeouts:
+			v.FlowTimeouts = &FlowTimeouts{}
+			return v.FlowTimeouts.Deserialize(d)
+		case schemas.StatefulEngineOptionsV2_StreamExceptionPolicy:
+			var ev string
+			if err := d.ReadString(schemas.StatefulEngineOptionsV2_StreamExceptionPolicy, &ev); err != nil {
+				return err
+			}
+			v.StreamExceptionPolicy = StreamExceptionPolicyV2(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A single Suricata rules specification, for use in a stateful rule group. Use
 // this option to specify a simple Suricata rule with protocol, source and
 // destination, ports, direction, and rule options. For information about the
-// Suricata Rules format, see [Rules Format].
+// Suricata Rules format, see [Rules Format] on the Suricata website.
 //
-// [Rules Format]: https://suricata.readthedocs.io/en/suricata-7.0.3/rules/intro.html
+// [Rules Format]: https://suricata.readthedocs.io/en/suricata-8.0.3/rules/intro.html
 type StatefulRule struct {
 
 	// Defines what Network Firewall should do with the packets in a traffic flow when
@@ -2261,6 +6541,45 @@ type StatefulRule struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StatefulRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StatefulRule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StatefulRule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.StatefulRule_Action, string(v.Action))
+	}
+	if v.Header != nil {
+		s.WriteStruct(schemas.StatefulRule_Header)
+		v.Header.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RuleOptions != nil {
+		serializeRuleOptions(s, schemas.StatefulRule_RuleOptions, v.RuleOptions)
+	}
+}
+func (v *StatefulRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StatefulRule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StatefulRule_Action:
+			var ev string
+			if err := d.ReadString(schemas.StatefulRule_Action, &ev); err != nil {
+				return err
+			}
+			v.Action = StatefulAction(ev)
+			return nil
+		case schemas.StatefulRule_Header:
+			v.Header = &Header{}
+			return v.Header.Deserialize(d)
+		case schemas.StatefulRule_RuleOptions:
+			return deserializeRuleOptions(d, schemas.StatefulRule_RuleOptions, &v.RuleOptions)
+		}
+		return nil
+	})
+}
+
 // The setting that allows the policy owner to change the behavior of the rule
 // group within a policy.
 type StatefulRuleGroupOverride struct {
@@ -2270,6 +6589,32 @@ type StatefulRuleGroupOverride struct {
 	Action OverrideAction
 
 	noSmithyDocumentSerde
+}
+
+func (v *StatefulRuleGroupOverride) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StatefulRuleGroupOverride)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StatefulRuleGroupOverride) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.StatefulRuleGroupOverride_Action, string(v.Action))
+	}
+}
+func (v *StatefulRuleGroupOverride) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StatefulRuleGroupOverride, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StatefulRuleGroupOverride_Action:
+			var ev string
+			if err := d.ReadString(schemas.StatefulRuleGroupOverride_Action, &ev); err != nil {
+				return err
+			}
+			v.Action = OverrideAction(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Identifier for a single stateful rule group, used in a firewall policy to refer
@@ -2315,6 +6660,48 @@ type StatefulRuleGroupReference struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StatefulRuleGroupReference) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StatefulRuleGroupReference)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StatefulRuleGroupReference) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeepThreatInspection != nil {
+		s.WriteBool(schemas.StatefulRuleGroupReference_DeepThreatInspection, *v.DeepThreatInspection)
+	}
+	if v.Override != nil {
+		s.WriteStruct(schemas.StatefulRuleGroupReference_Override)
+		v.Override.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Priority != nil {
+		s.WriteInt32(schemas.StatefulRuleGroupReference_Priority, *v.Priority)
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.StatefulRuleGroupReference_ResourceArn, *v.ResourceArn)
+	}
+}
+func (v *StatefulRuleGroupReference) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StatefulRuleGroupReference, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StatefulRuleGroupReference_DeepThreatInspection:
+			v.DeepThreatInspection = new(bool)
+			return d.ReadBool(schemas.StatefulRuleGroupReference_DeepThreatInspection, v.DeepThreatInspection)
+		case schemas.StatefulRuleGroupReference_Override:
+			v.Override = &StatefulRuleGroupOverride{}
+			return v.Override.Deserialize(d)
+		case schemas.StatefulRuleGroupReference_Priority:
+			v.Priority = new(int32)
+			return d.ReadInt32(schemas.StatefulRuleGroupReference_Priority, v.Priority)
+		case schemas.StatefulRuleGroupReference_ResourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.StatefulRuleGroupReference_ResourceArn, v.ResourceArn)
+		}
+		return nil
+	})
+}
+
 // Additional options governing how Network Firewall handles the rule group. You
 // can only use these for stateful rule groups.
 type StatefulRuleOptions struct {
@@ -2329,6 +6716,32 @@ type StatefulRuleOptions struct {
 	RuleOrder RuleOrder
 
 	noSmithyDocumentSerde
+}
+
+func (v *StatefulRuleOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StatefulRuleOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StatefulRuleOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RuleOrder != "" {
+		s.WriteString(schemas.StatefulRuleOptions_RuleOrder, string(v.RuleOrder))
+	}
+}
+func (v *StatefulRuleOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StatefulRuleOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StatefulRuleOptions_RuleOrder:
+			var ev string
+			if err := d.ReadString(schemas.StatefulRuleOptions_RuleOrder, &ev); err != nil {
+				return err
+			}
+			v.RuleOrder = RuleOrder(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // A single stateless rule. This is used in StatelessRulesAndCustomActions.
@@ -2361,6 +6774,36 @@ type StatelessRule struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StatelessRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StatelessRule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StatelessRule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Priority != nil {
+		s.WriteInt32(schemas.StatelessRule_Priority, *v.Priority)
+	}
+	if v.RuleDefinition != nil {
+		s.WriteStruct(schemas.StatelessRule_RuleDefinition)
+		v.RuleDefinition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *StatelessRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StatelessRule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StatelessRule_Priority:
+			v.Priority = new(int32)
+			return d.ReadInt32(schemas.StatelessRule_Priority, v.Priority)
+		case schemas.StatelessRule_RuleDefinition:
+			v.RuleDefinition = &RuleDefinition{}
+			return v.RuleDefinition.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Identifier for a single stateless rule group, used in a firewall policy to
 // refer to the rule group.
 type StatelessRuleGroupReference struct {
@@ -2381,6 +6824,34 @@ type StatelessRuleGroupReference struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StatelessRuleGroupReference) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StatelessRuleGroupReference)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StatelessRuleGroupReference) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Priority != nil {
+		s.WriteInt32(schemas.StatelessRuleGroupReference_Priority, *v.Priority)
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.StatelessRuleGroupReference_ResourceArn, *v.ResourceArn)
+	}
+}
+func (v *StatelessRuleGroupReference) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StatelessRuleGroupReference, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StatelessRuleGroupReference_Priority:
+			v.Priority = new(int32)
+			return d.ReadInt32(schemas.StatelessRuleGroupReference_Priority, v.Priority)
+		case schemas.StatelessRuleGroupReference_ResourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.StatelessRuleGroupReference_ResourceArn, v.ResourceArn)
+		}
+		return nil
+	})
+}
+
 // Stateless inspection criteria. Each stateless rule group uses exactly one of
 // these data types to define its stateless rules.
 type StatelessRulesAndCustomActions struct {
@@ -2399,10 +6870,36 @@ type StatelessRulesAndCustomActions struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StatelessRulesAndCustomActions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StatelessRulesAndCustomActions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StatelessRulesAndCustomActions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomActions != nil {
+		serializeCustomActions(s, schemas.StatelessRulesAndCustomActions_CustomActions, v.CustomActions)
+	}
+	if v.StatelessRules != nil {
+		serializeStatelessRules(s, schemas.StatelessRulesAndCustomActions_StatelessRules, v.StatelessRules)
+	}
+}
+func (v *StatelessRulesAndCustomActions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StatelessRulesAndCustomActions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StatelessRulesAndCustomActions_CustomActions:
+			return deserializeCustomActions(d, schemas.StatelessRulesAndCustomActions_CustomActions, &v.CustomActions)
+		case schemas.StatelessRulesAndCustomActions_StatelessRules:
+			return deserializeStatelessRules(d, schemas.StatelessRulesAndCustomActions_StatelessRules, &v.StatelessRules)
+		}
+		return nil
+	})
+}
+
 // The ID for a subnet that's used in an association with a firewall. This is used
-// in CreateFirewall, AssociateSubnets, and CreateVpcEndpointAssociation. Network Firewall creates an instance of the associated firewall in
-// each subnet that you specify, to filter traffic in the subnet's Availability
-// Zone.
+// in CreateFirewall , AssociateSubnets , and CreateVpcEndpointAssociation .
+// Network Firewall creates an instance of the associated firewall in each subnet
+// that you specify, to filter traffic in the subnet's Availability Zone.
 type SubnetMapping struct {
 
 	// The unique identifier for the subnet.
@@ -2417,6 +6914,38 @@ type SubnetMapping struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SubnetMapping) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubnetMapping)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubnetMapping) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IPAddressType != "" {
+		s.WriteString(schemas.SubnetMapping_IPAddressType, string(v.IPAddressType))
+	}
+	if v.SubnetId != nil {
+		s.WriteString(schemas.SubnetMapping_SubnetId, *v.SubnetId)
+	}
+}
+func (v *SubnetMapping) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubnetMapping, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubnetMapping_IPAddressType:
+			var ev string
+			if err := d.ReadString(schemas.SubnetMapping_IPAddressType, &ev); err != nil {
+				return err
+			}
+			v.IPAddressType = IPAddressType(ev)
+			return nil
+		case schemas.SubnetMapping_SubnetId:
+			v.SubnetId = new(string)
+			return d.ReadString(schemas.SubnetMapping_SubnetId, v.SubnetId)
+		}
+		return nil
+	})
+}
+
 // A complex type containing summaries of security protections provided by a rule
 // group.
 //
@@ -2429,6 +6958,27 @@ type Summary struct {
 	RuleSummaries []RuleSummary
 
 	noSmithyDocumentSerde
+}
+
+func (v *Summary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Summary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Summary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RuleSummaries != nil {
+		serializeRuleSummaries(s, schemas.Summary_RuleSummaries, v.RuleSummaries)
+	}
+}
+func (v *Summary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Summary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Summary_RuleSummaries:
+			return deserializeRuleSummaries(d, schemas.Summary_RuleSummaries, &v.RuleSummaries)
+		}
+		return nil
+	})
 }
 
 // A complex type that specifies which Suricata rule metadata fields to use when
@@ -2447,6 +6997,27 @@ type SummaryConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SummaryConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SummaryConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SummaryConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RuleOptions != nil {
+		serializeSummaryRuleOptions(s, schemas.SummaryConfiguration_RuleOptions, v.RuleOptions)
+	}
+}
+func (v *SummaryConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SummaryConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SummaryConfiguration_RuleOptions:
+			return deserializeSummaryRuleOptions(d, schemas.SummaryConfiguration_RuleOptions, &v.RuleOptions)
+		}
+		return nil
+	})
+}
+
 // The status of the firewall endpoint and firewall policy configuration for a
 // single VPC subnet. This is part of the FirewallStatus.
 //
@@ -2463,6 +7034,12 @@ type SummaryConfiguration struct {
 // or not ready status until the changes are complete.
 type SyncState struct {
 
+	// The public IP addresses that an internet gateway firewall uses for network
+	// address translation in this Availability Zone. Network Firewall allocates these
+	// addresses in your account and adds or removes addresses automatically based on
+	// traffic. This setting is only present for an internet gateway firewall.
+	AddressTranslations *AddressTranslations
+
 	// The configuration and status for a single firewall subnet. For each configured
 	// subnet, Network Firewall creates the attachment by instantiating the firewall
 	// endpoint in the subnet so that it's ready to take traffic.
@@ -2475,7 +7052,57 @@ type SyncState struct {
 	// can properly filter network traffic.
 	Config map[string]PerObjectStatus
 
+	// The NAT gateway that's attached to a proxy mode firewall in the Availability
+	// Zone, and the status of the attachment. To get NAT gateway details, such as IP
+	// addresses, use the Amazon EC2 DescribeNatGateways action.
+	//
+	// A proxy mode firewall is READY when at least one Availability Zone's firewall
+	// endpoint and NAT gateway attachment are READY .
+	NatGatewayAttachments []NatGatewayAttachment
+
 	noSmithyDocumentSerde
+}
+
+func (v *SyncState) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SyncState)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SyncState) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AddressTranslations != nil {
+		s.WriteStruct(schemas.SyncState_AddressTranslations)
+		v.AddressTranslations.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Attachment != nil {
+		s.WriteStruct(schemas.SyncState_Attachment)
+		v.Attachment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Config != nil {
+		serializeSyncStateConfig(s, schemas.SyncState_Config, v.Config)
+	}
+	if v.NatGatewayAttachments != nil {
+		serializeNatGatewayAttachmentsList(s, schemas.SyncState_NatGatewayAttachments, v.NatGatewayAttachments)
+	}
+}
+func (v *SyncState) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SyncState, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SyncState_AddressTranslations:
+			v.AddressTranslations = &AddressTranslations{}
+			return v.AddressTranslations.Deserialize(d)
+		case schemas.SyncState_Attachment:
+			v.Attachment = &Attachment{}
+			return v.Attachment.Deserialize(d)
+		case schemas.SyncState_Config:
+			return deserializeSyncStateConfig(d, schemas.SyncState_Config, &v.Config)
+		case schemas.SyncState_NatGatewayAttachments:
+			return deserializeNatGatewayAttachmentsList(d, schemas.SyncState_NatGatewayAttachments, &v.NatGatewayAttachments)
+		}
+		return nil
+	})
 }
 
 // A key:value pair associated with an Amazon Web Services resource. The key:value
@@ -2500,6 +7127,34 @@ type Tag struct {
 	Value *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Tag) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Tag)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Tag) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.Tag_Key, *v.Key)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.Tag_Value, *v.Value)
+	}
+}
+func (v *Tag) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Tag, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Tag_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.Tag_Key, v.Key)
+		case schemas.Tag_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.Tag_Value, v.Value)
+		}
+		return nil
+	})
 }
 
 // TCP flags and masks to inspect packets for, used in stateless rules MatchAttributes settings.
@@ -2527,6 +7182,32 @@ type TCPFlagField struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TCPFlagField) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TCPFlagField)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TCPFlagField) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Flags != nil {
+		serializeFlags(s, schemas.TCPFlagField_Flags, v.Flags)
+	}
+	if v.Masks != nil {
+		serializeFlags(s, schemas.TCPFlagField_Masks, v.Masks)
+	}
+}
+func (v *TCPFlagField) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TCPFlagField, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TCPFlagField_Flags:
+			return deserializeFlags(d, schemas.TCPFlagField_Flags, &v.Flags)
+		case schemas.TCPFlagField_Masks:
+			return deserializeFlags(d, schemas.TCPFlagField_Masks, &v.Masks)
+		}
+		return nil
+	})
+}
+
 // Contains metadata about an Certificate Manager certificate.
 type TlsCertificateData struct {
 
@@ -2544,6 +7225,46 @@ type TlsCertificateData struct {
 	StatusMessage *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *TlsCertificateData) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TlsCertificateData)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TlsCertificateData) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CertificateArn != nil {
+		s.WriteString(schemas.TlsCertificateData_CertificateArn, *v.CertificateArn)
+	}
+	if v.CertificateSerial != nil {
+		s.WriteString(schemas.TlsCertificateData_CertificateSerial, *v.CertificateSerial)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.TlsCertificateData_Status, *v.Status)
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.TlsCertificateData_StatusMessage, *v.StatusMessage)
+	}
+}
+func (v *TlsCertificateData) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TlsCertificateData, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TlsCertificateData_CertificateArn:
+			v.CertificateArn = new(string)
+			return d.ReadString(schemas.TlsCertificateData_CertificateArn, v.CertificateArn)
+		case schemas.TlsCertificateData_CertificateSerial:
+			v.CertificateSerial = new(string)
+			return d.ReadString(schemas.TlsCertificateData_CertificateSerial, v.CertificateSerial)
+		case schemas.TlsCertificateData_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.TlsCertificateData_Status, v.Status)
+		case schemas.TlsCertificateData_StatusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.TlsCertificateData_StatusMessage, v.StatusMessage)
+		}
+		return nil
+	})
 }
 
 // The object that defines a TLS inspection configuration. This, along with TLSInspectionConfigurationResponse,
@@ -2571,6 +7292,27 @@ type TLSInspectionConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TLSInspectionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TLSInspectionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TLSInspectionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ServerCertificateConfigurations != nil {
+		serializeServerCertificateConfigurations(s, schemas.TLSInspectionConfiguration_ServerCertificateConfigurations, v.ServerCertificateConfigurations)
+	}
+}
+func (v *TLSInspectionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TLSInspectionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TLSInspectionConfiguration_ServerCertificateConfigurations:
+			return deserializeServerCertificateConfigurations(d, schemas.TLSInspectionConfiguration_ServerCertificateConfigurations, &v.ServerCertificateConfigurations)
+		}
+		return nil
+	})
+}
+
 // High-level information about a TLS inspection configuration, returned by
 // ListTLSInspectionConfigurations . You can use the information provided in the
 // metadata to retrieve and manage a TLS configuration.
@@ -2584,6 +7326,34 @@ type TLSInspectionConfigurationMetadata struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *TLSInspectionConfigurationMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TLSInspectionConfigurationMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TLSInspectionConfigurationMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.TLSInspectionConfigurationMetadata_Arn, *v.Arn)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.TLSInspectionConfigurationMetadata_Name, *v.Name)
+	}
+}
+func (v *TLSInspectionConfigurationMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TLSInspectionConfigurationMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TLSInspectionConfigurationMetadata_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.TLSInspectionConfigurationMetadata_Arn, v.Arn)
+		case schemas.TLSInspectionConfigurationMetadata_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.TLSInspectionConfigurationMetadata_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 // The high-level properties of a TLS inspection configuration. This, along with
@@ -2640,6 +7410,94 @@ type TLSInspectionConfigurationResponse struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TLSInspectionConfigurationResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TLSInspectionConfigurationResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TLSInspectionConfigurationResponse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CertificateAuthority != nil {
+		s.WriteStruct(schemas.TLSInspectionConfigurationResponse_CertificateAuthority)
+		v.CertificateAuthority.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Certificates != nil {
+		serializeCertificates(s, schemas.TLSInspectionConfigurationResponse_Certificates, v.Certificates)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.TLSInspectionConfigurationResponse_Description, *v.Description)
+	}
+	if v.EncryptionConfiguration != nil {
+		s.WriteStruct(schemas.TLSInspectionConfigurationResponse_EncryptionConfiguration)
+		v.EncryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.TLSInspectionConfigurationResponse_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.NumberOfAssociations != nil {
+		s.WriteInt32(schemas.TLSInspectionConfigurationResponse_NumberOfAssociations, *v.NumberOfAssociations)
+	}
+	if v.TLSInspectionConfigurationArn != nil {
+		s.WriteString(schemas.TLSInspectionConfigurationResponse_TLSInspectionConfigurationArn, *v.TLSInspectionConfigurationArn)
+	}
+	if v.TLSInspectionConfigurationId != nil {
+		s.WriteString(schemas.TLSInspectionConfigurationResponse_TLSInspectionConfigurationId, *v.TLSInspectionConfigurationId)
+	}
+	if v.TLSInspectionConfigurationName != nil {
+		s.WriteString(schemas.TLSInspectionConfigurationResponse_TLSInspectionConfigurationName, *v.TLSInspectionConfigurationName)
+	}
+	if v.TLSInspectionConfigurationStatus != "" {
+		s.WriteString(schemas.TLSInspectionConfigurationResponse_TLSInspectionConfigurationStatus, string(v.TLSInspectionConfigurationStatus))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.TLSInspectionConfigurationResponse_Tags, v.Tags)
+	}
+}
+func (v *TLSInspectionConfigurationResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TLSInspectionConfigurationResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TLSInspectionConfigurationResponse_CertificateAuthority:
+			v.CertificateAuthority = &TlsCertificateData{}
+			return v.CertificateAuthority.Deserialize(d)
+		case schemas.TLSInspectionConfigurationResponse_Certificates:
+			return deserializeCertificates(d, schemas.TLSInspectionConfigurationResponse_Certificates, &v.Certificates)
+		case schemas.TLSInspectionConfigurationResponse_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.TLSInspectionConfigurationResponse_Description, v.Description)
+		case schemas.TLSInspectionConfigurationResponse_EncryptionConfiguration:
+			v.EncryptionConfiguration = &EncryptionConfiguration{}
+			return v.EncryptionConfiguration.Deserialize(d)
+		case schemas.TLSInspectionConfigurationResponse_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.TLSInspectionConfigurationResponse_LastModifiedTime, v.LastModifiedTime)
+		case schemas.TLSInspectionConfigurationResponse_NumberOfAssociations:
+			v.NumberOfAssociations = new(int32)
+			return d.ReadInt32(schemas.TLSInspectionConfigurationResponse_NumberOfAssociations, v.NumberOfAssociations)
+		case schemas.TLSInspectionConfigurationResponse_TLSInspectionConfigurationArn:
+			v.TLSInspectionConfigurationArn = new(string)
+			return d.ReadString(schemas.TLSInspectionConfigurationResponse_TLSInspectionConfigurationArn, v.TLSInspectionConfigurationArn)
+		case schemas.TLSInspectionConfigurationResponse_TLSInspectionConfigurationId:
+			v.TLSInspectionConfigurationId = new(string)
+			return d.ReadString(schemas.TLSInspectionConfigurationResponse_TLSInspectionConfigurationId, v.TLSInspectionConfigurationId)
+		case schemas.TLSInspectionConfigurationResponse_TLSInspectionConfigurationName:
+			v.TLSInspectionConfigurationName = new(string)
+			return d.ReadString(schemas.TLSInspectionConfigurationResponse_TLSInspectionConfigurationName, v.TLSInspectionConfigurationName)
+		case schemas.TLSInspectionConfigurationResponse_TLSInspectionConfigurationStatus:
+			var ev string
+			if err := d.ReadString(schemas.TLSInspectionConfigurationResponse_TLSInspectionConfigurationStatus, &ev); err != nil {
+				return err
+			}
+			v.TLSInspectionConfigurationStatus = ResourceStatus(ev)
+			return nil
+		case schemas.TLSInspectionConfigurationResponse_Tags:
+			return deserializeTagList(d, schemas.TLSInspectionConfigurationResponse_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
 // TLS decryption on traffic to filter on attributes in the HTTP header.
 type TlsInterceptProperties struct {
 
@@ -2655,21 +7513,36 @@ type TlsInterceptProperties struct {
 	noSmithyDocumentSerde
 }
 
-// This data type is used specifically for the CreateProxy and UpdateProxy APIs.
-//
-// TLS decryption on traffic to filter on attributes in the HTTP header.
-type TlsInterceptPropertiesRequest struct {
+func (v *TlsInterceptProperties) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TlsInterceptProperties)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
 
-	// Private Certificate Authority (PCA) used to issue private TLS certificates so
-	// that the proxy can present PCA-signed certificates which applications trust
-	// through the same root, establishing a secure and consistent trust model for
-	// encrypted communication.
-	PcaArn *string
-
-	// Specifies whether to enable or disable TLS Intercept Mode.
-	TlsInterceptMode TlsInterceptMode
-
-	noSmithyDocumentSerde
+func (v *TlsInterceptProperties) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PcaArn != nil {
+		s.WriteString(schemas.TlsInterceptProperties_PcaArn, *v.PcaArn)
+	}
+	if v.TlsInterceptMode != "" {
+		s.WriteString(schemas.TlsInterceptProperties_TlsInterceptMode, string(v.TlsInterceptMode))
+	}
+}
+func (v *TlsInterceptProperties) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TlsInterceptProperties, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TlsInterceptProperties_PcaArn:
+			v.PcaArn = new(string)
+			return d.ReadString(schemas.TlsInterceptProperties_PcaArn, v.PcaArn)
+		case schemas.TlsInterceptProperties_TlsInterceptMode:
+			var ev string
+			if err := d.ReadString(schemas.TlsInterceptProperties_TlsInterceptMode, &ev); err != nil {
+				return err
+			}
+			v.TlsInterceptMode = TlsInterceptMode(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Contains information about the synchronization state of a transit gateway
@@ -2737,6 +7610,44 @@ type TransitGatewayAttachmentSyncState struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TransitGatewayAttachmentSyncState) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TransitGatewayAttachmentSyncState)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TransitGatewayAttachmentSyncState) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttachmentId != nil {
+		s.WriteString(schemas.TransitGatewayAttachmentSyncState_AttachmentId, *v.AttachmentId)
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.TransitGatewayAttachmentSyncState_StatusMessage, *v.StatusMessage)
+	}
+	if v.TransitGatewayAttachmentStatus != "" {
+		s.WriteString(schemas.TransitGatewayAttachmentSyncState_TransitGatewayAttachmentStatus, string(v.TransitGatewayAttachmentStatus))
+	}
+}
+func (v *TransitGatewayAttachmentSyncState) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TransitGatewayAttachmentSyncState, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TransitGatewayAttachmentSyncState_AttachmentId:
+			v.AttachmentId = new(string)
+			return d.ReadString(schemas.TransitGatewayAttachmentSyncState_AttachmentId, v.AttachmentId)
+		case schemas.TransitGatewayAttachmentSyncState_StatusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.TransitGatewayAttachmentSyncState_StatusMessage, v.StatusMessage)
+		case schemas.TransitGatewayAttachmentSyncState_TransitGatewayAttachmentStatus:
+			var ev string
+			if err := d.ReadString(schemas.TransitGatewayAttachmentSyncState_TransitGatewayAttachmentStatus, &ev); err != nil {
+				return err
+			}
+			v.TransitGatewayAttachmentStatus = TransitGatewayAttachmentStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A unique source IP address that connected to a domain.
 type UniqueSources struct {
 
@@ -2744,6 +7655,78 @@ type UniqueSources struct {
 	Count int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *UniqueSources) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UniqueSources)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UniqueSources) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Count != 0 {
+		s.WriteInt32(schemas.UniqueSources_Count, v.Count)
+	}
+}
+func (v *UniqueSources) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UniqueSources, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UniqueSources_Count:
+			return d.ReadInt32(schemas.UniqueSources_Count, &v.Count)
+		}
+		return nil
+	})
+}
+
+// The VPC and subnets for the endpoints of a proxy mode firewall. You use this in
+// CreateFirewall . Network Firewall creates the firewall endpoints and the
+// firewall's NAT gateways in this VPC.
+//
+// This differs from VpcEndpointAssociation , which defines additional endpoints
+// for a firewall in other VPCs.
+type VpcEndpoint struct {
+
+	// The subnets where Network Firewall creates the firewall endpoints of a proxy
+	// mode firewall. Specify one subnet for each Availability Zone, and a NAT gateway
+	// mapping in each of those Availability Zones.
+	//
+	// This member is required.
+	SubnetMappings []SubnetMapping
+
+	// The ID of the VPC where Network Firewall creates the endpoints and NAT gateways
+	// of a proxy mode firewall.
+	//
+	// This member is required.
+	VpcId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *VpcEndpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcEndpoint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcEndpoint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SubnetMappings != nil {
+		serializeSubnetMappings(s, schemas.VpcEndpoint_SubnetMappings, v.SubnetMappings)
+	}
+	if v.VpcId != nil {
+		s.WriteString(schemas.VpcEndpoint_VpcId, *v.VpcId)
+	}
+}
+func (v *VpcEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcEndpoint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcEndpoint_SubnetMappings:
+			return deserializeSubnetMappings(d, schemas.VpcEndpoint_SubnetMappings, &v.SubnetMappings)
+		case schemas.VpcEndpoint_VpcId:
+			v.VpcId = new(string)
+			return d.ReadString(schemas.VpcEndpoint_VpcId, v.VpcId)
+		}
+		return nil
+	})
 }
 
 // A VPC endpoint association defines a single subnet to use for a firewall
@@ -2792,9 +7775,9 @@ type VpcEndpointAssociation struct {
 	FirewallArn *string
 
 	// The ID for a subnet that's used in an association with a firewall. This is used
-	// in CreateFirewall, AssociateSubnets, and CreateVpcEndpointAssociation. Network Firewall creates an instance of the associated firewall in
-	// each subnet that you specify, to filter traffic in the subnet's Availability
-	// Zone.
+	// in CreateFirewall , AssociateSubnets , and CreateVpcEndpointAssociation .
+	// Network Firewall creates an instance of the associated firewall in each subnet
+	// that you specify, to filter traffic in the subnet's Availability Zone.
 	//
 	// This member is required.
 	SubnetMapping *SubnetMapping
@@ -2821,6 +7804,65 @@ type VpcEndpointAssociation struct {
 	noSmithyDocumentSerde
 }
 
+func (v *VpcEndpointAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcEndpointAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcEndpointAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.VpcEndpointAssociation_Description, *v.Description)
+	}
+	if v.FirewallArn != nil {
+		s.WriteString(schemas.VpcEndpointAssociation_FirewallArn, *v.FirewallArn)
+	}
+	if v.SubnetMapping != nil {
+		s.WriteStruct(schemas.VpcEndpointAssociation_SubnetMapping)
+		v.SubnetMapping.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.VpcEndpointAssociation_Tags, v.Tags)
+	}
+	if v.VpcEndpointAssociationArn != nil {
+		s.WriteString(schemas.VpcEndpointAssociation_VpcEndpointAssociationArn, *v.VpcEndpointAssociationArn)
+	}
+	if v.VpcEndpointAssociationId != nil {
+		s.WriteString(schemas.VpcEndpointAssociation_VpcEndpointAssociationId, *v.VpcEndpointAssociationId)
+	}
+	if v.VpcId != nil {
+		s.WriteString(schemas.VpcEndpointAssociation_VpcId, *v.VpcId)
+	}
+}
+func (v *VpcEndpointAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcEndpointAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcEndpointAssociation_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.VpcEndpointAssociation_Description, v.Description)
+		case schemas.VpcEndpointAssociation_FirewallArn:
+			v.FirewallArn = new(string)
+			return d.ReadString(schemas.VpcEndpointAssociation_FirewallArn, v.FirewallArn)
+		case schemas.VpcEndpointAssociation_SubnetMapping:
+			v.SubnetMapping = &SubnetMapping{}
+			return v.SubnetMapping.Deserialize(d)
+		case schemas.VpcEndpointAssociation_Tags:
+			return deserializeTagList(d, schemas.VpcEndpointAssociation_Tags, &v.Tags)
+		case schemas.VpcEndpointAssociation_VpcEndpointAssociationArn:
+			v.VpcEndpointAssociationArn = new(string)
+			return d.ReadString(schemas.VpcEndpointAssociation_VpcEndpointAssociationArn, v.VpcEndpointAssociationArn)
+		case schemas.VpcEndpointAssociation_VpcEndpointAssociationId:
+			v.VpcEndpointAssociationId = new(string)
+			return d.ReadString(schemas.VpcEndpointAssociation_VpcEndpointAssociationId, v.VpcEndpointAssociationId)
+		case schemas.VpcEndpointAssociation_VpcId:
+			v.VpcId = new(string)
+			return d.ReadString(schemas.VpcEndpointAssociation_VpcId, v.VpcId)
+		}
+		return nil
+	})
+}
+
 // High-level information about a VPC endpoint association, returned by
 // ListVpcEndpointAssociations . You can use the information provided in the
 // metadata to retrieve and manage a VPC endpoint association.
@@ -2830,6 +7872,28 @@ type VpcEndpointAssociationMetadata struct {
 	VpcEndpointAssociationArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *VpcEndpointAssociationMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcEndpointAssociationMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcEndpointAssociationMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.VpcEndpointAssociationArn != nil {
+		s.WriteString(schemas.VpcEndpointAssociationMetadata_VpcEndpointAssociationArn, *v.VpcEndpointAssociationArn)
+	}
+}
+func (v *VpcEndpointAssociationMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcEndpointAssociationMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcEndpointAssociationMetadata_VpcEndpointAssociationArn:
+			v.VpcEndpointAssociationArn = new(string)
+			return d.ReadString(schemas.VpcEndpointAssociationMetadata_VpcEndpointAssociationArn, v.VpcEndpointAssociationArn)
+		}
+		return nil
+	})
 }
 
 // Detailed information about the current status of a VpcEndpointAssociation. You can retrieve this by
@@ -2846,6 +7910,37 @@ type VpcEndpointAssociationStatus struct {
 	AssociationSyncState map[string]AZSyncState
 
 	noSmithyDocumentSerde
+}
+
+func (v *VpcEndpointAssociationStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcEndpointAssociationStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcEndpointAssociationStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociationSyncState != nil {
+		serializeAssociationSyncState(s, schemas.VpcEndpointAssociationStatus_AssociationSyncState, v.AssociationSyncState)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.VpcEndpointAssociationStatus_Status, string(v.Status))
+	}
+}
+func (v *VpcEndpointAssociationStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcEndpointAssociationStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcEndpointAssociationStatus_AssociationSyncState:
+			return deserializeAssociationSyncState(d, schemas.VpcEndpointAssociationStatus_AssociationSyncState, &v.AssociationSyncState)
+		case schemas.VpcEndpointAssociationStatus_Status:
+			var ev string
+			if err := d.ReadString(schemas.VpcEndpointAssociationStatus_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = FirewallStatusValue(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 type noSmithyDocumentSerde = smithydocument.NoSerde

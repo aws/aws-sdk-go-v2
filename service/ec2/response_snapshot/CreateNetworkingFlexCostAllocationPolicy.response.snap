@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateNetworkingFlexCostAllocationPolicyResponse><createdAt>2000-01-01T00:00:00Z</createdAt><expectedEffectiveAt>2000-01-01T00:00:00Z</expectedEffectiveAt><fcaPolicyArn>__FcaPolicyArn__</fcaPolicyArn><fcaPolicyId>__FcaPolicyId__</fcaPolicyId></CreateNetworkingFlexCostAllocationPolicyResponse>

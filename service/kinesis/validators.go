@@ -10,6 +10,46 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
+type validateOpAcknowledgeDeadLetterQueueRecords struct {
+}
+
+func (*validateOpAcknowledgeDeadLetterQueueRecords) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAcknowledgeDeadLetterQueueRecords) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AcknowledgeDeadLetterQueueRecordsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAcknowledgeDeadLetterQueueRecordsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpAcknowledgeQueueRecords struct {
+}
+
+func (*validateOpAcknowledgeQueueRecords) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAcknowledgeQueueRecords) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AcknowledgeQueueRecordsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAcknowledgeQueueRecordsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpAddTagsToStream struct {
 }
 
@@ -25,6 +65,46 @@ func (m *validateOpAddTagsToStream) HandleInitialize(ctx context.Context, in mid
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpAddTagsToStreamInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateChannel struct {
+}
+
+func (*validateOpCreateChannel) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateChannel) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateChannelInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateChannelInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateQueue struct {
+}
+
+func (*validateOpCreateQueue) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateQueue) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateQueueInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateQueueInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -70,6 +150,46 @@ func (m *validateOpDecreaseStreamRetentionPeriod) HandleInitialize(ctx context.C
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteChannel struct {
+}
+
+func (*validateOpDeleteChannel) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteChannel) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteChannelInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteChannelInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteQueue struct {
+}
+
+func (*validateOpDeleteQueue) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteQueue) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteQueueInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteQueueInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteResourcePolicy struct {
 }
 
@@ -85,6 +205,46 @@ func (m *validateOpDeleteResourcePolicy) HandleInitialize(ctx context.Context, i
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteResourcePolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDescribeChannel struct {
+}
+
+func (*validateOpDescribeChannel) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeChannel) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeChannelInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeChannelInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDescribeQueue struct {
+}
+
+func (*validateOpDescribeQueue) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeQueue) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeQueueInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeQueueInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -205,6 +365,46 @@ func (m *validateOpIncreaseStreamRetentionPeriod) HandleInitialize(ctx context.C
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpIncreaseStreamRetentionPeriodInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListChannels struct {
+}
+
+func (*validateOpListChannels) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListChannels) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListChannelsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListChannelsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListQueues struct {
+}
+
+func (*validateOpListQueues) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListQueues) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListQueuesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListQueuesInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -350,6 +550,46 @@ func (m *validateOpPutResourcePolicy) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpReceiveDeadLetterQueueRecords struct {
+}
+
+func (*validateOpReceiveDeadLetterQueueRecords) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpReceiveDeadLetterQueueRecords) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ReceiveDeadLetterQueueRecordsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpReceiveDeadLetterQueueRecordsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpReceiveQueueRecords struct {
+}
+
+func (*validateOpReceiveQueueRecords) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpReceiveQueueRecords) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ReceiveQueueRecordsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpReceiveQueueRecordsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpRegisterStreamConsumer struct {
 }
 
@@ -385,6 +625,26 @@ func (m *validateOpRemoveTagsFromStream) HandleInitialize(ctx context.Context, i
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpRemoveTagsFromStreamInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpRestoreDeadLetterQueueRecords struct {
+}
+
+func (*validateOpRestoreDeadLetterQueueRecords) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpRestoreDeadLetterQueueRecords) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*RestoreDeadLetterQueueRecordsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpRestoreDeadLetterQueueRecordsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -530,6 +790,46 @@ func (m *validateOpUpdateAccountSettings) HandleInitialize(ctx context.Context, 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateChannel struct {
+}
+
+func (*validateOpUpdateChannel) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateChannel) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateChannelInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateChannelInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateDeadLetterQueueRecordsVisibility struct {
+}
+
+func (*validateOpUpdateDeadLetterQueueRecordsVisibility) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateDeadLetterQueueRecordsVisibility) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateDeadLetterQueueRecordsVisibilityInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateDeadLetterQueueRecordsVisibilityInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateMaxRecordSize struct {
 }
 
@@ -545,6 +845,46 @@ func (m *validateOpUpdateMaxRecordSize) HandleInitialize(ctx context.Context, in
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpUpdateMaxRecordSizeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateQueue struct {
+}
+
+func (*validateOpUpdateQueue) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateQueue) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateQueueInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateQueueInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateQueueRecordsVisibility struct {
+}
+
+func (*validateOpUpdateQueueRecordsVisibility) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateQueueRecordsVisibility) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateQueueRecordsVisibilityInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateQueueRecordsVisibilityInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -590,6 +930,26 @@ func (m *validateOpUpdateStreamMode) HandleInitialize(ctx context.Context, in mi
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateStreamRecordDistributionStrategy struct {
+}
+
+func (*validateOpUpdateStreamRecordDistributionStrategy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateStreamRecordDistributionStrategy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateStreamRecordDistributionStrategyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateStreamRecordDistributionStrategyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateStreamWarmThroughput struct {
 }
 
@@ -610,8 +970,24 @@ func (m *validateOpUpdateStreamWarmThroughput) HandleInitialize(ctx context.Cont
 	return next.HandleInitialize(ctx, in)
 }
 
+func addOpAcknowledgeDeadLetterQueueRecordsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAcknowledgeDeadLetterQueueRecords{}, middleware.After)
+}
+
+func addOpAcknowledgeQueueRecordsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAcknowledgeQueueRecords{}, middleware.After)
+}
+
 func addOpAddTagsToStreamValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAddTagsToStream{}, middleware.After)
+}
+
+func addOpCreateChannelValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateChannel{}, middleware.After)
+}
+
+func addOpCreateQueueValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateQueue{}, middleware.After)
 }
 
 func addOpCreateStreamValidationMiddleware(stack *middleware.Stack) error {
@@ -622,8 +998,24 @@ func addOpDecreaseStreamRetentionPeriodValidationMiddleware(stack *middleware.St
 	return stack.Initialize.Add(&validateOpDecreaseStreamRetentionPeriod{}, middleware.After)
 }
 
+func addOpDeleteChannelValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteChannel{}, middleware.After)
+}
+
+func addOpDeleteQueueValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteQueue{}, middleware.After)
+}
+
 func addOpDeleteResourcePolicyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteResourcePolicy{}, middleware.After)
+}
+
+func addOpDescribeChannelValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeChannel{}, middleware.After)
+}
+
+func addOpDescribeQueueValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeQueue{}, middleware.After)
 }
 
 func addOpDisableEnhancedMonitoringValidationMiddleware(stack *middleware.Stack) error {
@@ -648,6 +1040,14 @@ func addOpGetShardIteratorValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpIncreaseStreamRetentionPeriodValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpIncreaseStreamRetentionPeriod{}, middleware.After)
+}
+
+func addOpListChannelsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListChannels{}, middleware.After)
+}
+
+func addOpListQueuesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListQueues{}, middleware.After)
 }
 
 func addOpListShardsValidationMiddleware(stack *middleware.Stack) error {
@@ -678,12 +1078,24 @@ func addOpPutResourcePolicyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpPutResourcePolicy{}, middleware.After)
 }
 
+func addOpReceiveDeadLetterQueueRecordsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpReceiveDeadLetterQueueRecords{}, middleware.After)
+}
+
+func addOpReceiveQueueRecordsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpReceiveQueueRecords{}, middleware.After)
+}
+
 func addOpRegisterStreamConsumerValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpRegisterStreamConsumer{}, middleware.After)
 }
 
 func addOpRemoveTagsFromStreamValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpRemoveTagsFromStream{}, middleware.After)
+}
+
+func addOpRestoreDeadLetterQueueRecordsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpRestoreDeadLetterQueueRecords{}, middleware.After)
 }
 
 func addOpSplitShardValidationMiddleware(stack *middleware.Stack) error {
@@ -714,8 +1126,24 @@ func addOpUpdateAccountSettingsValidationMiddleware(stack *middleware.Stack) err
 	return stack.Initialize.Add(&validateOpUpdateAccountSettings{}, middleware.After)
 }
 
+func addOpUpdateChannelValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateChannel{}, middleware.After)
+}
+
+func addOpUpdateDeadLetterQueueRecordsVisibilityValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateDeadLetterQueueRecordsVisibility{}, middleware.After)
+}
+
 func addOpUpdateMaxRecordSizeValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateMaxRecordSize{}, middleware.After)
+}
+
+func addOpUpdateQueueValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateQueue{}, middleware.After)
+}
+
+func addOpUpdateQueueRecordsVisibilityValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateQueueRecordsVisibility{}, middleware.After)
 }
 
 func addOpUpdateShardCountValidationMiddleware(stack *middleware.Stack) error {
@@ -726,8 +1154,234 @@ func addOpUpdateStreamModeValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateStreamMode{}, middleware.After)
 }
 
+func addOpUpdateStreamRecordDistributionStrategyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateStreamRecordDistributionStrategy{}, middleware.After)
+}
+
 func addOpUpdateStreamWarmThroughputValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateStreamWarmThroughput{}, middleware.After)
+}
+
+func validateAcknowledgeDeadLetterQueueRecordsRequestEntry(v *types.AcknowledgeDeadLetterQueueRecordsRequestEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AcknowledgeDeadLetterQueueRecordsRequestEntry"}
+	if v.ReceiptHandle == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ReceiptHandle"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAcknowledgeDeadLetterQueueRecordsRequestEntryList(v []types.AcknowledgeDeadLetterQueueRecordsRequestEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AcknowledgeDeadLetterQueueRecordsRequestEntryList"}
+	for i := range v {
+		if err := validateAcknowledgeDeadLetterQueueRecordsRequestEntry(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAcknowledgeQueueRecordsRequestEntry(v *types.AcknowledgeQueueRecordsRequestEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AcknowledgeQueueRecordsRequestEntry"}
+	if v.ReceiptHandle == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ReceiptHandle"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAcknowledgeQueueRecordsRequestEntryList(v []types.AcknowledgeQueueRecordsRequestEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AcknowledgeQueueRecordsRequestEntryList"}
+	for i := range v {
+		if err := validateAcknowledgeQueueRecordsRequestEntry(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateChannelEncryptionConfiguration(v *types.ChannelEncryptionConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ChannelEncryptionConfiguration"}
+	if len(v.EncryptionType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("EncryptionType"))
+	}
+	if v.KeyId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("KeyId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateChannelLoggingConfiguration(v *types.ChannelLoggingConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ChannelLoggingConfiguration"}
+	if v.CloudWatchLogs == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CloudWatchLogs"))
+	} else if v.CloudWatchLogs != nil {
+		if err := validateCloudWatchLogs(v.CloudWatchLogs); err != nil {
+			invalidParams.AddNested("CloudWatchLogs", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateChannelLoggingUpdateInput(v *types.ChannelLoggingUpdateInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ChannelLoggingUpdateInput"}
+	if v.CloudWatchLogs == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CloudWatchLogs"))
+	} else if v.CloudWatchLogs != nil {
+		if err := validateCloudWatchLogsUpdateInput(v.CloudWatchLogs); err != nil {
+			invalidParams.AddNested("CloudWatchLogs", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateChannelStreamConfiguration(v *types.ChannelStreamConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ChannelStreamConfiguration"}
+	if v.StreamARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("StreamARN"))
+	}
+	if v.RecordConfiguration == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RecordConfiguration"))
+	} else if v.RecordConfiguration != nil {
+		if err := validateRecordConfiguration(v.RecordConfiguration); err != nil {
+			invalidParams.AddNested("RecordConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateChannelStreamConfigurationList(v []types.ChannelStreamConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ChannelStreamConfigurationList"}
+	for i := range v {
+		if err := validateChannelStreamConfiguration(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateCloudWatchLogs(v *types.CloudWatchLogs) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CloudWatchLogs"}
+	if v.Enabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Enabled"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateCloudWatchLogsUpdateInput(v *types.CloudWatchLogsUpdateInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CloudWatchLogsUpdateInput"}
+	if v.Enabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Enabled"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDeadLetterConfiguration(v *types.DeadLetterConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeadLetterConfiguration"}
+	if len(v.TargetType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetType"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDeadLetterQueueS3Configuration(v *types.DeadLetterQueueS3Configuration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeadLetterQueueS3Configuration"}
+	if v.BucketARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("BucketARN"))
+	}
+	if v.ExpectedBucketOwner == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExpectedBucketOwner"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
 }
 
 func validateMinimumThroughputBillingCommitmentInput(v *types.MinimumThroughputBillingCommitmentInput) error {
@@ -745,6 +1399,60 @@ func validateMinimumThroughputBillingCommitmentInput(v *types.MinimumThroughputB
 	}
 }
 
+func validatePartitionField(v *types.PartitionField) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PartitionField"}
+	if len(v.Transform) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Transform"))
+	}
+	if v.SourceName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SourceName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePartitionFieldList(v []types.PartitionField) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PartitionFieldList"}
+	for i := range v {
+		if err := validatePartitionField(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePartitionSpec(v *types.PartitionSpec) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PartitionSpec"}
+	if v.PartitionFields == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PartitionFields"))
+	} else if v.PartitionFields != nil {
+		if err := validatePartitionFieldList(v.PartitionFields); err != nil {
+			invalidParams.AddNested("PartitionFields", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validatePutRecordsRequestEntry(v *types.PutRecordsRequestEntry) error {
 	if v == nil {
 		return nil
@@ -752,9 +1460,6 @@ func validatePutRecordsRequestEntry(v *types.PutRecordsRequestEntry) error {
 	invalidParams := smithy.InvalidParamsError{Context: "PutRecordsRequestEntry"}
 	if v.Data == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Data"))
-	}
-	if v.PartitionKey == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("PartitionKey"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -772,6 +1477,301 @@ func validatePutRecordsRequestEntryList(v []types.PutRecordsRequestEntry) error 
 		if err := validatePutRecordsRequestEntry(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateQueueAttributes(v *types.QueueAttributes) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "QueueAttributes"}
+	if v.DeadLetterConfiguration != nil {
+		if err := validateDeadLetterConfiguration(v.DeadLetterConfiguration); err != nil {
+			invalidParams.AddNested("DeadLetterConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateQueueStartingPosition(v *types.QueueStartingPosition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "QueueStartingPosition"}
+	if len(v.Type) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Type"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateQueueStreamConfiguration(v *types.QueueStreamConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "QueueStreamConfiguration"}
+	if v.StreamARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("StreamARN"))
+	}
+	if v.StartingPosition != nil {
+		if err := validateQueueStartingPosition(v.StartingPosition); err != nil {
+			invalidParams.AddNested("StartingPosition", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateQueueStreamConfigurationList(v []types.QueueStreamConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "QueueStreamConfigurationList"}
+	for i := range v {
+		if err := validateQueueStreamConfiguration(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateQueueStreamFilter(v *types.QueueStreamFilter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "QueueStreamFilter"}
+	if v.StreamARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("StreamARN"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateQueueStreamFilterList(v []types.QueueStreamFilter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "QueueStreamFilterList"}
+	for i := range v {
+		if err := validateQueueStreamFilter(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRecordConfiguration(v *types.RecordConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RecordConfiguration"}
+	if len(v.RecordFormatType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("RecordFormatType"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRestoreDeadLetterQueueRecordsRequestEntry(v *types.RestoreDeadLetterQueueRecordsRequestEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RestoreDeadLetterQueueRecordsRequestEntry"}
+	if v.ReceiptHandle == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ReceiptHandle"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRestoreDeadLetterQueueRecordsRequestEntryList(v []types.RestoreDeadLetterQueueRecordsRequestEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RestoreDeadLetterQueueRecordsRequestEntryList"}
+	for i := range v {
+		if err := validateRestoreDeadLetterQueueRecordsRequestEntry(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateS3DestinationConfiguration(v *types.S3DestinationConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "S3DestinationConfiguration"}
+	if v.DeadLetterQueueS3Configuration != nil {
+		if err := validateDeadLetterQueueS3Configuration(v.DeadLetterQueueS3Configuration); err != nil {
+			invalidParams.AddNested("DeadLetterQueueS3Configuration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.StorageConfiguration == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("StorageConfiguration"))
+	} else if v.StorageConfiguration != nil {
+		if err := validateS3StorageConfiguration(v.StorageConfiguration); err != nil {
+			invalidParams.AddNested("StorageConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateS3DestinationUpdateInput(v *types.S3DestinationUpdateInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "S3DestinationUpdateInput"}
+	if v.DataFreshnessInSeconds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DataFreshnessInSeconds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateS3StorageConfiguration(v *types.S3StorageConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "S3StorageConfiguration"}
+	if v.BucketARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("BucketARN"))
+	}
+	if v.ExpectedBucketOwner == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExpectedBucketOwner"))
+	}
+	if len(v.CompressionType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("CompressionType"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateS3TablesConfiguration(v *types.S3TablesConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "S3TablesConfiguration"}
+	if v.TableBucketARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TableBucketARN"))
+	}
+	if v.Namespace == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Namespace"))
+	}
+	if v.TableName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TableName"))
+	}
+	if len(v.CompressionType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("CompressionType"))
+	}
+	if v.PartitionSpec != nil {
+		if err := validatePartitionSpec(v.PartitionSpec); err != nil {
+			invalidParams.AddNested("PartitionSpec", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateS3TablesConfigurationList(v []types.S3TablesConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "S3TablesConfigurationList"}
+	for i := range v {
+		if err := validateS3TablesConfiguration(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateS3TablesDestinationConfiguration(v *types.S3TablesDestinationConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "S3TablesDestinationConfiguration"}
+	if v.DeadLetterQueueS3Configuration == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DeadLetterQueueS3Configuration"))
+	} else if v.DeadLetterQueueS3Configuration != nil {
+		if err := validateDeadLetterQueueS3Configuration(v.DeadLetterQueueS3Configuration); err != nil {
+			invalidParams.AddNested("DeadLetterQueueS3Configuration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.S3TablesConfigurationList == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("S3TablesConfigurationList"))
+	} else if v.S3TablesConfigurationList != nil {
+		if err := validateS3TablesConfigurationList(v.S3TablesConfigurationList); err != nil {
+			invalidParams.AddNested("S3TablesConfigurationList", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateS3TablesDestinationUpdateInput(v *types.S3TablesDestinationUpdateInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "S3TablesDestinationUpdateInput"}
+	if v.DataFreshnessInSeconds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DataFreshnessInSeconds"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -810,6 +1810,38 @@ func validateStartingPosition(v *types.StartingPosition) error {
 	}
 }
 
+func validateStreamFilter(v *types.StreamFilter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StreamFilter"}
+	if v.StreamARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("StreamARN"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateStreamFilterList(v []types.StreamFilter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StreamFilterList"}
+	for i := range v {
+		if err := validateStreamFilter(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateStreamModeDetails(v *types.StreamModeDetails) error {
 	if v == nil {
 		return nil
@@ -825,6 +1857,120 @@ func validateStreamModeDetails(v *types.StreamModeDetails) error {
 	}
 }
 
+func validateUpdateDeadLetterQueueRecordsVisibilityRequestEntry(v *types.UpdateDeadLetterQueueRecordsVisibilityRequestEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateDeadLetterQueueRecordsVisibilityRequestEntry"}
+	if v.ReceiptHandle == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ReceiptHandle"))
+	}
+	if v.VisibilityTimeoutSeconds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VisibilityTimeoutSeconds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateUpdateDeadLetterQueueRecordsVisibilityRequestEntryList(v []types.UpdateDeadLetterQueueRecordsVisibilityRequestEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateDeadLetterQueueRecordsVisibilityRequestEntryList"}
+	for i := range v {
+		if err := validateUpdateDeadLetterQueueRecordsVisibilityRequestEntry(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateUpdateQueueRecordsVisibilityRequestEntry(v *types.UpdateQueueRecordsVisibilityRequestEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateQueueRecordsVisibilityRequestEntry"}
+	if v.ReceiptHandle == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ReceiptHandle"))
+	}
+	if v.VisibilityTimeoutSeconds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VisibilityTimeoutSeconds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateUpdateQueueRecordsVisibilityRequestEntryList(v []types.UpdateQueueRecordsVisibilityRequestEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateQueueRecordsVisibilityRequestEntryList"}
+	for i := range v {
+		if err := validateUpdateQueueRecordsVisibilityRequestEntry(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpAcknowledgeDeadLetterQueueRecordsInput(v *AcknowledgeDeadLetterQueueRecordsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AcknowledgeDeadLetterQueueRecordsInput"}
+	if v.QueueARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("QueueARN"))
+	}
+	if v.Entries == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Entries"))
+	} else if v.Entries != nil {
+		if err := validateAcknowledgeDeadLetterQueueRecordsRequestEntryList(v.Entries); err != nil {
+			invalidParams.AddNested("Entries", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpAcknowledgeQueueRecordsInput(v *AcknowledgeQueueRecordsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AcknowledgeQueueRecordsInput"}
+	if v.QueueARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("QueueARN"))
+	}
+	if v.Entries == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Entries"))
+	} else if v.Entries != nil {
+		if err := validateAcknowledgeQueueRecordsRequestEntryList(v.Entries); err != nil {
+			invalidParams.AddNested("Entries", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpAddTagsToStreamInput(v *AddTagsToStreamInput) error {
 	if v == nil {
 		return nil
@@ -832,6 +1978,78 @@ func validateOpAddTagsToStreamInput(v *AddTagsToStreamInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "AddTagsToStreamInput"}
 	if v.Tags == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Tags"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateChannelInput(v *CreateChannelInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateChannelInput"}
+	if v.ChannelName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ChannelName"))
+	}
+	if v.ServiceExecutionRoleARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ServiceExecutionRoleARN"))
+	}
+	if v.StreamConfigurationList == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("StreamConfigurationList"))
+	} else if v.StreamConfigurationList != nil {
+		if err := validateChannelStreamConfigurationList(v.StreamConfigurationList); err != nil {
+			invalidParams.AddNested("StreamConfigurationList", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.S3DestinationConfiguration != nil {
+		if err := validateS3DestinationConfiguration(v.S3DestinationConfiguration); err != nil {
+			invalidParams.AddNested("S3DestinationConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.S3TablesDestinationConfiguration != nil {
+		if err := validateS3TablesDestinationConfiguration(v.S3TablesDestinationConfiguration); err != nil {
+			invalidParams.AddNested("S3TablesDestinationConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.EncryptionConfiguration != nil {
+		if err := validateChannelEncryptionConfiguration(v.EncryptionConfiguration); err != nil {
+			invalidParams.AddNested("EncryptionConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.LoggingConfiguration != nil {
+		if err := validateChannelLoggingConfiguration(v.LoggingConfiguration); err != nil {
+			invalidParams.AddNested("LoggingConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateQueueInput(v *CreateQueueInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateQueueInput"}
+	if v.QueueName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("QueueName"))
+	}
+	if v.StreamConfigurationList == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("StreamConfigurationList"))
+	} else if v.StreamConfigurationList != nil {
+		if err := validateQueueStreamConfigurationList(v.StreamConfigurationList); err != nil {
+			invalidParams.AddNested("StreamConfigurationList", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.QueueAttributes != nil {
+		if err := validateQueueAttributes(v.QueueAttributes); err != nil {
+			invalidParams.AddNested("QueueAttributes", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -875,6 +2093,36 @@ func validateOpDecreaseStreamRetentionPeriodInput(v *DecreaseStreamRetentionPeri
 	}
 }
 
+func validateOpDeleteChannelInput(v *DeleteChannelInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteChannelInput"}
+	if v.ChannelARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ChannelARN"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteQueueInput(v *DeleteQueueInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteQueueInput"}
+	if v.QueueARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("QueueARN"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteResourcePolicyInput(v *DeleteResourcePolicyInput) error {
 	if v == nil {
 		return nil
@@ -882,6 +2130,36 @@ func validateOpDeleteResourcePolicyInput(v *DeleteResourcePolicyInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteResourcePolicyInput"}
 	if v.ResourceARN == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ResourceARN"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDescribeChannelInput(v *DescribeChannelInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeChannelInput"}
+	if v.ChannelARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ChannelARN"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDescribeQueueInput(v *DescribeQueueInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeQueueInput"}
+	if v.QueueARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("QueueARN"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -983,6 +2261,40 @@ func validateOpIncreaseStreamRetentionPeriodInput(v *IncreaseStreamRetentionPeri
 	}
 }
 
+func validateOpListChannelsInput(v *ListChannelsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListChannelsInput"}
+	if v.StreamFilter != nil {
+		if err := validateStreamFilterList(v.StreamFilter); err != nil {
+			invalidParams.AddNested("StreamFilter", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListQueuesInput(v *ListQueuesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListQueuesInput"}
+	if v.StreamFilter != nil {
+		if err := validateQueueStreamFilterList(v.StreamFilter); err != nil {
+			invalidParams.AddNested("StreamFilter", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListShardsInput(v *ListShardsInput) error {
 	if v == nil {
 		return nil
@@ -1056,9 +2368,6 @@ func validateOpPutRecordInput(v *PutRecordInput) error {
 	if v.Data == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Data"))
 	}
-	if v.PartitionKey == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("PartitionKey"))
-	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -1103,6 +2412,36 @@ func validateOpPutResourcePolicyInput(v *PutResourcePolicyInput) error {
 	}
 }
 
+func validateOpReceiveDeadLetterQueueRecordsInput(v *ReceiveDeadLetterQueueRecordsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ReceiveDeadLetterQueueRecordsInput"}
+	if v.QueueARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("QueueARN"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpReceiveQueueRecordsInput(v *ReceiveQueueRecordsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ReceiveQueueRecordsInput"}
+	if v.QueueARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("QueueARN"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpRegisterStreamConsumerInput(v *RegisterStreamConsumerInput) error {
 	if v == nil {
 		return nil
@@ -1128,6 +2467,28 @@ func validateOpRemoveTagsFromStreamInput(v *RemoveTagsFromStreamInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "RemoveTagsFromStreamInput"}
 	if v.TagKeys == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TagKeys"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpRestoreDeadLetterQueueRecordsInput(v *RestoreDeadLetterQueueRecordsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RestoreDeadLetterQueueRecordsInput"}
+	if v.QueueARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("QueueARN"))
+	}
+	if v.Entries == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Entries"))
+	} else if v.Entries != nil {
+		if err := validateRestoreDeadLetterQueueRecordsRequestEntryList(v.Entries); err != nil {
+			invalidParams.AddNested("Entries", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1270,6 +2631,58 @@ func validateOpUpdateAccountSettingsInput(v *UpdateAccountSettingsInput) error {
 	}
 }
 
+func validateOpUpdateChannelInput(v *UpdateChannelInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateChannelInput"}
+	if v.ChannelARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ChannelARN"))
+	}
+	if v.S3DestinationConfiguration != nil {
+		if err := validateS3DestinationUpdateInput(v.S3DestinationConfiguration); err != nil {
+			invalidParams.AddNested("S3DestinationConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.S3TablesDestinationConfiguration != nil {
+		if err := validateS3TablesDestinationUpdateInput(v.S3TablesDestinationConfiguration); err != nil {
+			invalidParams.AddNested("S3TablesDestinationConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.LoggingConfiguration != nil {
+		if err := validateChannelLoggingUpdateInput(v.LoggingConfiguration); err != nil {
+			invalidParams.AddNested("LoggingConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateDeadLetterQueueRecordsVisibilityInput(v *UpdateDeadLetterQueueRecordsVisibilityInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateDeadLetterQueueRecordsVisibilityInput"}
+	if v.QueueARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("QueueARN"))
+	}
+	if v.Entries == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Entries"))
+	} else if v.Entries != nil {
+		if err := validateUpdateDeadLetterQueueRecordsVisibilityRequestEntryList(v.Entries); err != nil {
+			invalidParams.AddNested("Entries", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUpdateMaxRecordSizeInput(v *UpdateMaxRecordSizeInput) error {
 	if v == nil {
 		return nil
@@ -1277,6 +2690,50 @@ func validateOpUpdateMaxRecordSizeInput(v *UpdateMaxRecordSizeInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "UpdateMaxRecordSizeInput"}
 	if v.MaxRecordSizeInKiB == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("MaxRecordSizeInKiB"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateQueueInput(v *UpdateQueueInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateQueueInput"}
+	if v.QueueARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("QueueARN"))
+	}
+	if v.QueueAttributes == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("QueueAttributes"))
+	} else if v.QueueAttributes != nil {
+		if err := validateQueueAttributes(v.QueueAttributes); err != nil {
+			invalidParams.AddNested("QueueAttributes", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateQueueRecordsVisibilityInput(v *UpdateQueueRecordsVisibilityInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateQueueRecordsVisibilityInput"}
+	if v.QueueARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("QueueARN"))
+	}
+	if v.Entries == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Entries"))
+	} else if v.Entries != nil {
+		if err := validateUpdateQueueRecordsVisibilityRequestEntryList(v.Entries); err != nil {
+			invalidParams.AddNested("Entries", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1317,6 +2774,24 @@ func validateOpUpdateStreamModeInput(v *UpdateStreamModeInput) error {
 		if err := validateStreamModeDetails(v.StreamModeDetails); err != nil {
 			invalidParams.AddNested("StreamModeDetails", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateStreamRecordDistributionStrategyInput(v *UpdateStreamRecordDistributionStrategyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateStreamRecordDistributionStrategyInput"}
+	if v.StreamARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("StreamARN"))
+	}
+	if len(v.RecordDistributionStrategy) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("RecordDistributionStrategy"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

@@ -1,0 +1,7 @@
+POST /service/NetworkFirewall_20201112/operation/UpdateProxy
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿wListenerPropertiesToAddŸ¿dPortdTypedHTTPÿ¿dPortdTypedHTTPÿÿxListenerPropertiesToRemoveŸ¿dPortdTypedHTTPÿ¿dPortdTypedHTTPÿÿlNatGatewayIdp__NatGatewayId__hProxyArnl__ProxyArn__iProxyNamem__ProxyName__vTlsInterceptProperties¿fPcaArnj__PcaArn__pTlsInterceptModegENABLEDÿkUpdateTokeno__UpdateToken__ÿ

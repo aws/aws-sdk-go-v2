@@ -5,13 +5,13 @@ package elementalinference
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elementalinference/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
-// Releases the resource (for example, an MediaLive channel) that is associated
-// with this feed. The outputs in the feed become disabled.
+// Releases the resource (the source media) that is associated with this feed. The
+// outputs in the feed become DISABLED.
 func (c *Client) DisassociateFeed(ctx context.Context, params *DisassociateFeedInput, optFns ...func(*Options)) (*DisassociateFeedOutput, error) {
 	if params == nil {
 		params = &DisassociateFeedInput{}
@@ -29,7 +29,7 @@ func (c *Client) DisassociateFeed(ctx context.Context, params *DisassociateFeedI
 
 type DisassociateFeedInput struct {
 
-	// The name of the resource currently associated with the feed'.
+	// The name of the resource currently associated with the feed.
 	//
 	// This member is required.
 	AssociatedResourceName *string
@@ -40,19 +40,41 @@ type DisassociateFeedInput struct {
 	Id *string
 
 	// Set to true if you want to do a dry run of the disassociate action.
+	//
+	// Elemental Inference will validate that the real request would succeed without
+	// actually making any changes. A dry run catches errors such as missing IAM
+	// permissions. If the dry run fails, the action returns a 4xx error code.
 	DryRun bool
 
 	noSmithyDocumentSerde
 }
 
+func (v *DisassociateFeedInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisassociateFeedRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisassociateFeedInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociatedResourceName != nil {
+		s.WriteString(schemas.DisassociateFeedRequest_associatedResourceName, *v.AssociatedResourceName)
+	}
+	if v.DryRun != false {
+		s.WriteBool(schemas.DisassociateFeedRequest_dryRun, v.DryRun)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.DisassociateFeedRequest_id, *v.Id)
+	}
+}
+
 type DisassociateFeedOutput struct {
 
-	// The ID of the feed where you deleted the associated resource.
+	// The ARN of the feed.
 	//
 	// This member is required.
 	Arn *string
 
-	// The ARN of the resource that you deleted.
+	// The ID of the feed.
 	//
 	// This member is required.
 	Id *string
@@ -63,65 +85,48 @@ type DisassociateFeedOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisassociateFeedOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisassociateFeedResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisassociateFeedOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.DisassociateFeedResponse_arn, *v.Arn)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.DisassociateFeedResponse_id, *v.Id)
+	}
+}
+func (v *DisassociateFeedOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DisassociateFeedResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DisassociateFeedResponse_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.DisassociateFeedResponse_arn, v.Arn)
+		case schemas.DisassociateFeedResponse_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.DisassociateFeedResponse_id, v.Id)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDisassociateFeedMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisassociateFeed, schemas.DisassociateFeedRequest, schemas.DisassociateFeedResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpDisassociateFeed{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisassociateFeed, schemas.DisassociateFeedRequest, schemas.DisassociateFeedResponse), output: &DisassociateFeedOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpDisassociateFeed{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DisassociateFeed"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -131,12 +136,6 @@ func (c *Client) addOperationDisassociateFeedMiddlewares(stack *middleware.Stack
 		return err
 	}
 	if err = addOpDisassociateFeedValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDisassociateFeed(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -149,12 +148,6 @@ func (c *Client) addOperationDisassociateFeedMiddlewares(stack *middleware.Stack
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -194,12 +187,4 @@ func (m *idempotencyToken_initializeOpDisassociateFeed) HandleInitialize(ctx con
 }
 func addIdempotencyToken_opDisassociateFeedMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpDisassociateFeed{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opDisassociateFeed(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DisassociateFeed",
-	}
 }

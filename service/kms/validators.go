@@ -130,6 +130,26 @@ func (m *validateOpCreateKey) HandleInitialize(ctx context.Context, in middlewar
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDecapsulate struct {
+}
+
+func (*validateOpDecapsulate) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDecapsulate) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DecapsulateInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDecapsulateInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteAlias struct {
 }
 
@@ -325,6 +345,26 @@ func (m *validateOpEnableKeyRotation) HandleInitialize(ctx context.Context, in m
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpEnableKeyRotationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpEncapsulate struct {
+}
+
+func (*validateOpEncapsulate) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpEncapsulate) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*EncapsulateInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpEncapsulateInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -645,26 +685,6 @@ func (m *validateOpListResourceTags) HandleInitialize(ctx context.Context, in mi
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListResourceTagsInput(input); err != nil {
-		return out, metadata, err
-	}
-	return next.HandleInitialize(ctx, in)
-}
-
-type validateOpListRetirableGrants struct {
-}
-
-func (*validateOpListRetirableGrants) ID() string {
-	return "OperationInputValidation"
-}
-
-func (m *validateOpListRetirableGrants) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
-	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
-) {
-	input, ok := in.Parameters.(*ListRetirableGrantsInput)
-	if !ok {
-		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
-	}
-	if err := validateOpListRetirableGrantsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -994,6 +1014,10 @@ func addOpCreateKeyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateKey{}, middleware.After)
 }
 
+func addOpDecapsulateValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDecapsulate{}, middleware.After)
+}
+
 func addOpDeleteAliasValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteAlias{}, middleware.After)
 }
@@ -1032,6 +1056,10 @@ func addOpEnableKeyValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpEnableKeyRotationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpEnableKeyRotation{}, middleware.After)
+}
+
+func addOpEncapsulateValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpEncapsulate{}, middleware.After)
 }
 
 func addOpEncryptValidationMiddleware(stack *middleware.Stack) error {
@@ -1096,10 +1124,6 @@ func addOpListKeyRotationsValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpListResourceTagsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListResourceTags{}, middleware.After)
-}
-
-func addOpListRetirableGrantsValidationMiddleware(stack *middleware.Stack) error {
-	return stack.Initialize.Add(&validateOpListRetirableGrants{}, middleware.After)
 }
 
 func addOpPutKeyPolicyValidationMiddleware(stack *middleware.Stack) error {
@@ -1291,9 +1315,6 @@ func validateOpCreateGrantInput(v *CreateGrantInput) error {
 	if v.KeyId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("KeyId"))
 	}
-	if v.GranteePrincipal == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("GranteePrincipal"))
-	}
 	if v.Operations == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Operations"))
 	}
@@ -1313,6 +1334,27 @@ func validateOpCreateKeyInput(v *CreateKeyInput) error {
 		if err := validateTagList(v.Tags); err != nil {
 			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDecapsulateInput(v *DecapsulateInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DecapsulateInput"}
+	if v.KeyId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("KeyId"))
+	}
+	if v.SharedSecretCiphertextBlob == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SharedSecretCiphertextBlob"))
+	}
+	if len(v.EncapsulationAlgorithm) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("EncapsulationAlgorithm"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1469,6 +1511,24 @@ func validateOpEnableKeyRotationInput(v *EnableKeyRotationInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "EnableKeyRotationInput"}
 	if v.KeyId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("KeyId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpEncapsulateInput(v *EncapsulateInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EncapsulateInput"}
+	if v.KeyId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("KeyId"))
+	}
+	if len(v.EncapsulationAlgorithm) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("EncapsulationAlgorithm"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1736,21 +1796,6 @@ func validateOpListResourceTagsInput(v *ListResourceTagsInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "ListResourceTagsInput"}
 	if v.KeyId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("KeyId"))
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
-func validateOpListRetirableGrantsInput(v *ListRetirableGrantsInput) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "ListRetirableGrantsInput"}
-	if v.RetiringPrincipal == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("RetiringPrincipal"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

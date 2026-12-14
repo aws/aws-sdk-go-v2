@@ -1,0 +1,7 @@
+POST /service/DirectoryService_20150416/operation/CreateHybridAD
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿lAssessmentIdp__AssessmentId__iSecretArnm__SecretArn__dTagsŸ¿cKeyg__Key__eValuei__Value__ÿ¿cKeyg__Key__eValuei__Value__ÿÿÿ

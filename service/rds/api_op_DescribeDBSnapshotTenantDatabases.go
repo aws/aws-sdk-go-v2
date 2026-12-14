@@ -5,10 +5,10 @@ package rds
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Describes the tenant databases that exist in a DB snapshot. This command only
@@ -112,6 +112,36 @@ type DescribeDBSnapshotTenantDatabasesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeDBSnapshotTenantDatabasesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeDBSnapshotTenantDatabasesMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeDBSnapshotTenantDatabasesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DBInstanceIdentifier != nil {
+		s.WriteString(schemas.DescribeDBSnapshotTenantDatabasesMessage_DBInstanceIdentifier, *v.DBInstanceIdentifier)
+	}
+	if v.DBSnapshotIdentifier != nil {
+		s.WriteString(schemas.DescribeDBSnapshotTenantDatabasesMessage_DBSnapshotIdentifier, *v.DBSnapshotIdentifier)
+	}
+	if v.DbiResourceId != nil {
+		s.WriteString(schemas.DescribeDBSnapshotTenantDatabasesMessage_DbiResourceId, *v.DbiResourceId)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeDBSnapshotTenantDatabasesMessage_Filters, v.Filters)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.DescribeDBSnapshotTenantDatabasesMessage_Marker, *v.Marker)
+	}
+	if v.MaxRecords != nil {
+		s.WriteInt32(schemas.DescribeDBSnapshotTenantDatabasesMessage_MaxRecords, *v.MaxRecords)
+	}
+	if v.SnapshotType != nil {
+		s.WriteString(schemas.DescribeDBSnapshotTenantDatabasesMessage_SnapshotType, *v.SnapshotType)
+	}
+}
+
 type DescribeDBSnapshotTenantDatabasesOutput struct {
 
 	// A list of DB snapshot tenant databases.
@@ -128,77 +158,53 @@ type DescribeDBSnapshotTenantDatabasesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeDBSnapshotTenantDatabasesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBSnapshotTenantDatabasesMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeDBSnapshotTenantDatabasesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DBSnapshotTenantDatabases != nil {
+		serializeDBSnapshotTenantDatabasesList(s, schemas.DBSnapshotTenantDatabasesMessage_DBSnapshotTenantDatabases, v.DBSnapshotTenantDatabases)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.DBSnapshotTenantDatabasesMessage_Marker, *v.Marker)
+	}
+}
+func (v *DescribeDBSnapshotTenantDatabasesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBSnapshotTenantDatabasesMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBSnapshotTenantDatabasesMessage_DBSnapshotTenantDatabases:
+			return deserializeDBSnapshotTenantDatabasesList(d, schemas.DBSnapshotTenantDatabasesMessage_DBSnapshotTenantDatabases, &v.DBSnapshotTenantDatabases)
+		case schemas.DBSnapshotTenantDatabasesMessage_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.DBSnapshotTenantDatabasesMessage_Marker, v.Marker)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeDBSnapshotTenantDatabasesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeDBSnapshotTenantDatabases, schemas.DescribeDBSnapshotTenantDatabasesMessage, schemas.DBSnapshotTenantDatabasesMessage)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeDBSnapshotTenantDatabases{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeDBSnapshotTenantDatabases, schemas.DescribeDBSnapshotTenantDatabasesMessage, schemas.DBSnapshotTenantDatabasesMessage), output: &DescribeDBSnapshotTenantDatabasesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeDBSnapshotTenantDatabases{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeDBSnapshotTenantDatabases"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeDBSnapshotTenantDatabasesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeDBSnapshotTenantDatabases(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -211,12 +217,6 @@ func (c *Client) addOperationDescribeDBSnapshotTenantDatabasesMiddlewares(stack 
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -322,11 +322,3 @@ type DescribeDBSnapshotTenantDatabasesAPIClient interface {
 }
 
 var _ DescribeDBSnapshotTenantDatabasesAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeDBSnapshotTenantDatabases(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeDBSnapshotTenantDatabases",
-	}
-}

@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Create a local gateway virtual interface group.
@@ -53,6 +52,30 @@ type CreateLocalGatewayVirtualInterfaceGroupInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateLocalGatewayVirtualInterfaceGroupInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateLocalGatewayVirtualInterfaceGroupRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateLocalGatewayVirtualInterfaceGroupInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateLocalGatewayVirtualInterfaceGroupRequest_DryRun, *v.DryRun)
+	}
+	if v.LocalBgpAsn != nil {
+		s.WriteInt32(schemas.CreateLocalGatewayVirtualInterfaceGroupRequest_LocalBgpAsn, *v.LocalBgpAsn)
+	}
+	if v.LocalBgpAsnExtended != nil {
+		s.WriteInt64(schemas.CreateLocalGatewayVirtualInterfaceGroupRequest_LocalBgpAsnExtended, *v.LocalBgpAsnExtended)
+	}
+	if v.LocalGatewayId != nil {
+		s.WriteString(schemas.CreateLocalGatewayVirtualInterfaceGroupRequest_LocalGatewayId, *v.LocalGatewayId)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateLocalGatewayVirtualInterfaceGroupRequest_TagSpecifications, v.TagSpecifications)
+	}
+}
+
 type CreateLocalGatewayVirtualInterfaceGroupOutput struct {
 
 	// Information about the created local gateway virtual interface group.
@@ -64,77 +87,50 @@ type CreateLocalGatewayVirtualInterfaceGroupOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateLocalGatewayVirtualInterfaceGroupOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateLocalGatewayVirtualInterfaceGroupResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateLocalGatewayVirtualInterfaceGroupOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LocalGatewayVirtualInterfaceGroup != nil {
+		s.WriteStruct(schemas.CreateLocalGatewayVirtualInterfaceGroupResult_LocalGatewayVirtualInterfaceGroup)
+		v.LocalGatewayVirtualInterfaceGroup.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateLocalGatewayVirtualInterfaceGroupOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateLocalGatewayVirtualInterfaceGroupResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateLocalGatewayVirtualInterfaceGroupResult_LocalGatewayVirtualInterfaceGroup:
+			v.LocalGatewayVirtualInterfaceGroup = &types.LocalGatewayVirtualInterfaceGroup{}
+			return v.LocalGatewayVirtualInterfaceGroup.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateLocalGatewayVirtualInterfaceGroupMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateLocalGatewayVirtualInterfaceGroup, schemas.CreateLocalGatewayVirtualInterfaceGroupRequest, schemas.CreateLocalGatewayVirtualInterfaceGroupResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateLocalGatewayVirtualInterfaceGroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateLocalGatewayVirtualInterfaceGroup, schemas.CreateLocalGatewayVirtualInterfaceGroupRequest, schemas.CreateLocalGatewayVirtualInterfaceGroupResult), output: &CreateLocalGatewayVirtualInterfaceGroupOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateLocalGatewayVirtualInterfaceGroup{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateLocalGatewayVirtualInterfaceGroup"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateLocalGatewayVirtualInterfaceGroupValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateLocalGatewayVirtualInterfaceGroup(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -149,22 +145,8 @@ func (c *Client) addOperationCreateLocalGatewayVirtualInterfaceGroupMiddlewares(
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateLocalGatewayVirtualInterfaceGroup(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateLocalGatewayVirtualInterfaceGroup",
-	}
 }

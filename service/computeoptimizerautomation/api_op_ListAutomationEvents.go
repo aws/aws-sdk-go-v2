@@ -5,10 +5,10 @@ package computeoptimizerautomation
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/computeoptimizerautomation/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/computeoptimizerautomation/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -37,16 +37,50 @@ type ListAutomationEventsInput struct {
 	//  The filters to apply to the list of automation events.
 	Filters []types.AutomationEventFilter
 
-	//  The maximum number of results to return in a single call.
+	//  The maximum number of automation events to return in a single response. If you
+	// don't specify a value, the default is 100.
 	MaxResults *int32
 
 	//  The token for the next page of results.
 	NextToken *string
 
+	//  The organizational unit (OU) or organization root IDs to use to filter the
+	// results. The response includes events for accounts in the specified OUs and
+	// their child OUs. Only the management account or a delegated administrator can
+	// specify this parameter.
+	OrganizationalUnitIds []string
+
 	//  The start of the time range to query for events.
 	StartTimeInclusive *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *ListAutomationEventsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListAutomationEventsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListAutomationEventsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndTimeExclusive != nil {
+		s.WriteTime(schemas.ListAutomationEventsRequest_endTimeExclusive, *v.EndTimeExclusive)
+	}
+	if v.Filters != nil {
+		serializeAutomationEventFilterList(s, schemas.ListAutomationEventsRequest_filters, v.Filters)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListAutomationEventsRequest_maxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListAutomationEventsRequest_nextToken, *v.NextToken)
+	}
+	if v.OrganizationalUnitIds != nil {
+		serializeOrganizationalUnitIds(s, schemas.ListAutomationEventsRequest_organizationalUnitIds, v.OrganizationalUnitIds)
+	}
+	if v.StartTimeInclusive != nil {
+		s.WriteTime(schemas.ListAutomationEventsRequest_startTimeInclusive, *v.StartTimeInclusive)
+	}
 }
 
 type ListAutomationEventsOutput struct {
@@ -63,65 +97,47 @@ type ListAutomationEventsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListAutomationEventsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListAutomationEventsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListAutomationEventsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutomationEvents != nil {
+		serializeAutomationEvents(s, schemas.ListAutomationEventsResponse_automationEvents, v.AutomationEvents)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListAutomationEventsResponse_nextToken, *v.NextToken)
+	}
+}
+func (v *ListAutomationEventsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListAutomationEventsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListAutomationEventsResponse_automationEvents:
+			return deserializeAutomationEvents(d, schemas.ListAutomationEventsResponse_automationEvents, &v.AutomationEvents)
+		case schemas.ListAutomationEventsResponse_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListAutomationEventsResponse_nextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListAutomationEventsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListAutomationEvents, schemas.ListAutomationEventsRequest, schemas.ListAutomationEventsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&smithyRpcv2cbor_serializeOpListAutomationEvents{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListAutomationEvents, schemas.ListAutomationEventsRequest, schemas.ListAutomationEventsResponse), output: &ListAutomationEventsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&smithyRpcv2cbor_deserializeOpListAutomationEvents{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListAutomationEvents"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
@@ -131,12 +147,6 @@ func (c *Client) addOperationListAutomationEventsMiddlewares(stack *middleware.S
 		return err
 	}
 	if err = addOpListAutomationEventsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListAutomationEvents(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -151,12 +161,6 @@ func (c *Client) addOperationListAutomationEventsMiddlewares(stack *middleware.S
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
@@ -166,7 +170,8 @@ func (c *Client) addOperationListAutomationEventsMiddlewares(stack *middleware.S
 // ListAutomationEventsPaginatorOptions is the paginator options for
 // ListAutomationEvents
 type ListAutomationEventsPaginatorOptions struct {
-	//  The maximum number of results to return in a single call.
+	//  The maximum number of automation events to return in a single response. If you
+	// don't specify a value, the default is 100.
 	Limit int32
 
 	// Set to true if pagination should stop if the service returns a pagination token
@@ -256,11 +261,3 @@ type ListAutomationEventsAPIClient interface {
 }
 
 var _ ListAutomationEventsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListAutomationEvents(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListAutomationEvents",
-	}
-}

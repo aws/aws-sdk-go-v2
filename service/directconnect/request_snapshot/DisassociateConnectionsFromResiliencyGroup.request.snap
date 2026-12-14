@@ -1,0 +1,7 @@
+POST /service/OvertureService/operation/DisassociateConnectionsFromResiliencyGroup
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kclientTokeno__ClientToken__uconnectionIdentifiersŸj__Member__j__Member__ÿqresiliencyGroupIdu__ResiliencyGroupId__ÿ

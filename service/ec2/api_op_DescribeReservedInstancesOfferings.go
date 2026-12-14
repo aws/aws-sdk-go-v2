@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Describes Reserved Instance offerings that are available for purchase. With
@@ -159,6 +159,63 @@ type DescribeReservedInstancesOfferingsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeReservedInstancesOfferingsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeReservedInstancesOfferingsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeReservedInstancesOfferingsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.DescribeReservedInstancesOfferingsRequest_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.DescribeReservedInstancesOfferingsRequest_AvailabilityZoneId, *v.AvailabilityZoneId)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeReservedInstancesOfferingsRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeReservedInstancesOfferingsRequest_Filters, v.Filters)
+	}
+	if v.IncludeMarketplace != nil {
+		s.WriteBool(schemas.DescribeReservedInstancesOfferingsRequest_IncludeMarketplace, *v.IncludeMarketplace)
+	}
+	if v.InstanceTenancy != "" {
+		s.WriteString(schemas.DescribeReservedInstancesOfferingsRequest_InstanceTenancy, string(v.InstanceTenancy))
+	}
+	if v.InstanceType != "" {
+		s.WriteString(schemas.DescribeReservedInstancesOfferingsRequest_InstanceType, string(v.InstanceType))
+	}
+	if v.MaxDuration != nil {
+		s.WriteInt64(schemas.DescribeReservedInstancesOfferingsRequest_MaxDuration, *v.MaxDuration)
+	}
+	if v.MaxInstanceCount != nil {
+		s.WriteInt32(schemas.DescribeReservedInstancesOfferingsRequest_MaxInstanceCount, *v.MaxInstanceCount)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeReservedInstancesOfferingsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.MinDuration != nil {
+		s.WriteInt64(schemas.DescribeReservedInstancesOfferingsRequest_MinDuration, *v.MinDuration)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeReservedInstancesOfferingsRequest_NextToken, *v.NextToken)
+	}
+	if v.OfferingClass != "" {
+		s.WriteString(schemas.DescribeReservedInstancesOfferingsRequest_OfferingClass, string(v.OfferingClass))
+	}
+	if v.OfferingType != "" {
+		s.WriteString(schemas.DescribeReservedInstancesOfferingsRequest_OfferingType, string(v.OfferingType))
+	}
+	if v.ProductDescription != "" {
+		s.WriteString(schemas.DescribeReservedInstancesOfferingsRequest_ProductDescription, string(v.ProductDescription))
+	}
+	if v.ReservedInstancesOfferingIds != nil {
+		serializeReservedInstancesOfferingIdStringList(s, schemas.DescribeReservedInstancesOfferingsRequest_ReservedInstancesOfferingIds, v.ReservedInstancesOfferingIds)
+	}
+}
+
 // Contains the output of DescribeReservedInstancesOfferings.
 type DescribeReservedInstancesOfferingsOutput struct {
 
@@ -175,74 +232,50 @@ type DescribeReservedInstancesOfferingsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeReservedInstancesOfferingsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeReservedInstancesOfferingsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeReservedInstancesOfferingsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeReservedInstancesOfferingsResult_NextToken, *v.NextToken)
+	}
+	if v.ReservedInstancesOfferings != nil {
+		serializeReservedInstancesOfferingList(s, schemas.DescribeReservedInstancesOfferingsResult_ReservedInstancesOfferings, v.ReservedInstancesOfferings)
+	}
+}
+func (v *DescribeReservedInstancesOfferingsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeReservedInstancesOfferingsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeReservedInstancesOfferingsResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeReservedInstancesOfferingsResult_NextToken, v.NextToken)
+		case schemas.DescribeReservedInstancesOfferingsResult_ReservedInstancesOfferings:
+			return deserializeReservedInstancesOfferingList(d, schemas.DescribeReservedInstancesOfferingsResult_ReservedInstancesOfferings, &v.ReservedInstancesOfferings)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeReservedInstancesOfferingsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeReservedInstancesOfferings, schemas.DescribeReservedInstancesOfferingsRequest, schemas.DescribeReservedInstancesOfferingsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeReservedInstancesOfferings{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeReservedInstancesOfferings, schemas.DescribeReservedInstancesOfferingsRequest, schemas.DescribeReservedInstancesOfferingsResult), output: &DescribeReservedInstancesOfferingsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeReservedInstancesOfferings{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeReservedInstancesOfferings"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeReservedInstancesOfferings(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -255,12 +288,6 @@ func (c *Client) addOperationDescribeReservedInstancesOfferingsMiddlewares(stack
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -368,11 +395,3 @@ type DescribeReservedInstancesOfferingsAPIClient interface {
 }
 
 var _ DescribeReservedInstancesOfferingsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeReservedInstancesOfferings(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeReservedInstancesOfferings",
-	}
-}

@@ -4,11 +4,10 @@ package redshift
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/redshift/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/redshift/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies the lakehouse configuration for a cluster. This operation allows you
@@ -73,6 +72,33 @@ type ModifyLakehouseConfigurationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyLakehouseConfigurationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyLakehouseConfigurationMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyLakehouseConfigurationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CatalogName != nil {
+		s.WriteString(schemas.ModifyLakehouseConfigurationMessage_CatalogName, *v.CatalogName)
+	}
+	if v.ClusterIdentifier != nil {
+		s.WriteString(schemas.ModifyLakehouseConfigurationMessage_ClusterIdentifier, *v.ClusterIdentifier)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyLakehouseConfigurationMessage_DryRun, *v.DryRun)
+	}
+	if v.LakehouseIdcApplicationArn != nil {
+		s.WriteString(schemas.ModifyLakehouseConfigurationMessage_LakehouseIdcApplicationArn, *v.LakehouseIdcApplicationArn)
+	}
+	if v.LakehouseIdcRegistration != "" {
+		s.WriteString(schemas.ModifyLakehouseConfigurationMessage_LakehouseIdcRegistration, string(v.LakehouseIdcRegistration))
+	}
+	if v.LakehouseRegistration != "" {
+		s.WriteString(schemas.ModifyLakehouseConfigurationMessage_LakehouseRegistration, string(v.LakehouseRegistration))
+	}
+}
+
 // Contains configuration information for lakehouse integration, including the
 // cluster identifier, catalog ARN, and registration status.
 type ModifyLakehouseConfigurationOutput struct {
@@ -100,77 +126,66 @@ type ModifyLakehouseConfigurationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyLakehouseConfigurationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LakehouseConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyLakehouseConfigurationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CatalogArn != nil {
+		s.WriteString(schemas.LakehouseConfiguration_CatalogArn, *v.CatalogArn)
+	}
+	if v.ClusterIdentifier != nil {
+		s.WriteString(schemas.LakehouseConfiguration_ClusterIdentifier, *v.ClusterIdentifier)
+	}
+	if v.LakehouseIdcApplicationArn != nil {
+		s.WriteString(schemas.LakehouseConfiguration_LakehouseIdcApplicationArn, *v.LakehouseIdcApplicationArn)
+	}
+	if v.LakehouseRegistrationStatus != nil {
+		s.WriteString(schemas.LakehouseConfiguration_LakehouseRegistrationStatus, *v.LakehouseRegistrationStatus)
+	}
+}
+func (v *ModifyLakehouseConfigurationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LakehouseConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LakehouseConfiguration_CatalogArn:
+			v.CatalogArn = new(string)
+			return d.ReadString(schemas.LakehouseConfiguration_CatalogArn, v.CatalogArn)
+		case schemas.LakehouseConfiguration_ClusterIdentifier:
+			v.ClusterIdentifier = new(string)
+			return d.ReadString(schemas.LakehouseConfiguration_ClusterIdentifier, v.ClusterIdentifier)
+		case schemas.LakehouseConfiguration_LakehouseIdcApplicationArn:
+			v.LakehouseIdcApplicationArn = new(string)
+			return d.ReadString(schemas.LakehouseConfiguration_LakehouseIdcApplicationArn, v.LakehouseIdcApplicationArn)
+		case schemas.LakehouseConfiguration_LakehouseRegistrationStatus:
+			v.LakehouseRegistrationStatus = new(string)
+			return d.ReadString(schemas.LakehouseConfiguration_LakehouseRegistrationStatus, v.LakehouseRegistrationStatus)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyLakehouseConfigurationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyLakehouseConfiguration, schemas.ModifyLakehouseConfigurationMessage, schemas.LakehouseConfiguration)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpModifyLakehouseConfiguration{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyLakehouseConfiguration, schemas.ModifyLakehouseConfigurationMessage, schemas.LakehouseConfiguration), output: &ModifyLakehouseConfigurationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpModifyLakehouseConfiguration{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyLakehouseConfiguration"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyLakehouseConfigurationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyLakehouseConfiguration(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -185,22 +200,8 @@ func (c *Client) addOperationModifyLakehouseConfigurationMiddlewares(stack *midd
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyLakehouseConfiguration(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyLakehouseConfiguration",
-	}
 }

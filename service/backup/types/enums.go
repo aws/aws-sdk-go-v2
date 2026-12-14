@@ -2,6 +2,35 @@
 
 package types
 
+type AccessPointStatus string
+
+// Enum values for AccessPointStatus
+const (
+	AccessPointStatusAvailable      AccessPointStatus = "AVAILABLE"
+	AccessPointStatusCreating       AccessPointStatus = "CREATING"
+	AccessPointStatusDeleting       AccessPointStatus = "DELETING"
+	AccessPointStatusDisassociated  AccessPointStatus = "DISASSOCIATED"
+	AccessPointStatusDisassociating AccessPointStatus = "DISASSOCIATING"
+	AccessPointStatusExpired        AccessPointStatus = "EXPIRED"
+	AccessPointStatusFailed         AccessPointStatus = "FAILED"
+)
+
+// Values returns all known values for AccessPointStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AccessPointStatus) Values() []AccessPointStatus {
+	return []AccessPointStatus{
+		"AVAILABLE",
+		"CREATING",
+		"DELETING",
+		"DISASSOCIATED",
+		"DISASSOCIATING",
+		"EXPIRED",
+		"FAILED",
+	}
+}
+
 type AggregationPeriod string
 
 // Enum values for AggregationPeriod
@@ -97,30 +126,43 @@ type BackupVaultEvent string
 
 // Enum values for BackupVaultEvent
 const (
-	BackupVaultEventBackupJobStarted            BackupVaultEvent = "BACKUP_JOB_STARTED"
-	BackupVaultEventBackupJobCompleted          BackupVaultEvent = "BACKUP_JOB_COMPLETED"
-	BackupVaultEventBackupJobSuccessful         BackupVaultEvent = "BACKUP_JOB_SUCCESSFUL"
-	BackupVaultEventBackupJobFailed             BackupVaultEvent = "BACKUP_JOB_FAILED"
-	BackupVaultEventBackupJobExpired            BackupVaultEvent = "BACKUP_JOB_EXPIRED"
-	BackupVaultEventRestoreJobStarted           BackupVaultEvent = "RESTORE_JOB_STARTED"
-	BackupVaultEventRestoreJobCompleted         BackupVaultEvent = "RESTORE_JOB_COMPLETED"
-	BackupVaultEventRestoreJobSuccessful        BackupVaultEvent = "RESTORE_JOB_SUCCESSFUL"
-	BackupVaultEventRestoreJobFailed            BackupVaultEvent = "RESTORE_JOB_FAILED"
-	BackupVaultEventCopyJobStarted              BackupVaultEvent = "COPY_JOB_STARTED"
-	BackupVaultEventCopyJobSuccessful           BackupVaultEvent = "COPY_JOB_SUCCESSFUL"
-	BackupVaultEventCopyJobFailed               BackupVaultEvent = "COPY_JOB_FAILED"
-	BackupVaultEventRecoveryPointModified       BackupVaultEvent = "RECOVERY_POINT_MODIFIED"
-	BackupVaultEventBackupPlanCreated           BackupVaultEvent = "BACKUP_PLAN_CREATED"
-	BackupVaultEventBackupPlanModified          BackupVaultEvent = "BACKUP_PLAN_MODIFIED"
-	BackupVaultEventS3BackupObjectFailed        BackupVaultEvent = "S3_BACKUP_OBJECT_FAILED"
-	BackupVaultEventS3RestoreObjectFailed       BackupVaultEvent = "S3_RESTORE_OBJECT_FAILED"
-	BackupVaultEventContinuousBackupInterrupted BackupVaultEvent = "CONTINUOUS_BACKUP_INTERRUPTED"
-	BackupVaultEventRecoveryPointIndexCompleted BackupVaultEvent = "RECOVERY_POINT_INDEX_COMPLETED"
-	BackupVaultEventRecoveryPointIndexDeleted   BackupVaultEvent = "RECOVERY_POINT_INDEX_DELETED"
-	BackupVaultEventRecoveryPointIndexingFailed BackupVaultEvent = "RECOVERY_POINT_INDEXING_FAILED"
-	BackupVaultEventEksRestoreObjectFailed      BackupVaultEvent = "EKS_RESTORE_OBJECT_FAILED"
-	BackupVaultEventEksRestoreObjectSkipped     BackupVaultEvent = "EKS_RESTORE_OBJECT_SKIPPED"
-	BackupVaultEventEksBackupObjectFailed       BackupVaultEvent = "EKS_BACKUP_OBJECT_FAILED"
+	BackupVaultEventBackupJobStarted              BackupVaultEvent = "BACKUP_JOB_STARTED"
+	BackupVaultEventBackupJobCompleted            BackupVaultEvent = "BACKUP_JOB_COMPLETED"
+	BackupVaultEventBackupJobSuccessful           BackupVaultEvent = "BACKUP_JOB_SUCCESSFUL"
+	BackupVaultEventBackupJobFailed               BackupVaultEvent = "BACKUP_JOB_FAILED"
+	BackupVaultEventBackupJobExpired              BackupVaultEvent = "BACKUP_JOB_EXPIRED"
+	BackupVaultEventRestoreJobStarted             BackupVaultEvent = "RESTORE_JOB_STARTED"
+	BackupVaultEventRestoreJobCompleted           BackupVaultEvent = "RESTORE_JOB_COMPLETED"
+	BackupVaultEventRestoreJobSuccessful          BackupVaultEvent = "RESTORE_JOB_SUCCESSFUL"
+	BackupVaultEventRestoreJobFailed              BackupVaultEvent = "RESTORE_JOB_FAILED"
+	BackupVaultEventCopyJobStarted                BackupVaultEvent = "COPY_JOB_STARTED"
+	BackupVaultEventCopyJobSuccessful             BackupVaultEvent = "COPY_JOB_SUCCESSFUL"
+	BackupVaultEventCopyJobFailed                 BackupVaultEvent = "COPY_JOB_FAILED"
+	BackupVaultEventRecoveryPointModified         BackupVaultEvent = "RECOVERY_POINT_MODIFIED"
+	BackupVaultEventBackupPlanCreated             BackupVaultEvent = "BACKUP_PLAN_CREATED"
+	BackupVaultEventBackupPlanModified            BackupVaultEvent = "BACKUP_PLAN_MODIFIED"
+	BackupVaultEventS3BackupObjectFailed          BackupVaultEvent = "S3_BACKUP_OBJECT_FAILED"
+	BackupVaultEventS3RestoreObjectFailed         BackupVaultEvent = "S3_RESTORE_OBJECT_FAILED"
+	BackupVaultEventContinuousBackupInterrupted   BackupVaultEvent = "CONTINUOUS_BACKUP_INTERRUPTED"
+	BackupVaultEventRecoveryPointIndexCompleted   BackupVaultEvent = "RECOVERY_POINT_INDEX_COMPLETED"
+	BackupVaultEventRecoveryPointIndexDeleted     BackupVaultEvent = "RECOVERY_POINT_INDEX_DELETED"
+	BackupVaultEventRecoveryPointIndexingFailed   BackupVaultEvent = "RECOVERY_POINT_INDEXING_FAILED"
+	BackupVaultEventEksRestoreObjectFailed        BackupVaultEvent = "EKS_RESTORE_OBJECT_FAILED"
+	BackupVaultEventEksRestoreObjectSkipped       BackupVaultEvent = "EKS_RESTORE_OBJECT_SKIPPED"
+	BackupVaultEventEksBackupObjectFailed         BackupVaultEvent = "EKS_BACKUP_OBJECT_FAILED"
+	BackupVaultEventEksRestoreModificationSuccess BackupVaultEvent = "EKS_RESTORE_MODIFICATION_SUCCESS"
+	BackupVaultEventEksRestoreModificationFailed  BackupVaultEvent = "EKS_RESTORE_MODIFICATION_FAILED"
+	BackupVaultEventLogBackupPending              BackupVaultEvent = "LOG_BACKUP_PENDING"
+	BackupVaultEventLogBackupCapturing            BackupVaultEvent = "LOG_BACKUP_CAPTURING"
+	BackupVaultEventLogBackupNotCapturing         BackupVaultEvent = "LOG_BACKUP_NOT_CAPTURING"
+	BackupVaultEventLogBackupUnknown              BackupVaultEvent = "LOG_BACKUP_UNKNOWN"
+	BackupVaultEventLogBackupRangeBreak           BackupVaultEvent = "LOG_BACKUP_RANGE_BREAK"
+	BackupVaultEventAccessPointAvailable          BackupVaultEvent = "ACCESS_POINT_AVAILABLE"
+	BackupVaultEventAccessPointCreationFailed     BackupVaultEvent = "ACCESS_POINT_CREATION_FAILED"
+	BackupVaultEventAccessPointDeleted            BackupVaultEvent = "ACCESS_POINT_DELETED"
+	BackupVaultEventAccessPointDeletionFailed     BackupVaultEvent = "ACCESS_POINT_DELETION_FAILED"
+	BackupVaultEventAccessPointExpired            BackupVaultEvent = "ACCESS_POINT_EXPIRED"
+	BackupVaultEventAccessPointDisassociated      BackupVaultEvent = "ACCESS_POINT_DISASSOCIATED"
 )
 
 // Values returns all known values for BackupVaultEvent. Note that this can be
@@ -153,6 +195,19 @@ func (BackupVaultEvent) Values() []BackupVaultEvent {
 		"EKS_RESTORE_OBJECT_FAILED",
 		"EKS_RESTORE_OBJECT_SKIPPED",
 		"EKS_BACKUP_OBJECT_FAILED",
+		"EKS_RESTORE_MODIFICATION_SUCCESS",
+		"EKS_RESTORE_MODIFICATION_FAILED",
+		"LOG_BACKUP_PENDING",
+		"LOG_BACKUP_CAPTURING",
+		"LOG_BACKUP_NOT_CAPTURING",
+		"LOG_BACKUP_UNKNOWN",
+		"LOG_BACKUP_RANGE_BREAK",
+		"ACCESS_POINT_AVAILABLE",
+		"ACCESS_POINT_CREATION_FAILED",
+		"ACCESS_POINT_DELETED",
+		"ACCESS_POINT_DELETION_FAILED",
+		"ACCESS_POINT_EXPIRED",
+		"ACCESS_POINT_DISASSOCIATED",
 	}
 }
 
@@ -323,7 +378,8 @@ type LifecycleDeleteAfterEvent string
 
 // Enum values for LifecycleDeleteAfterEvent
 const (
-	LifecycleDeleteAfterEventDeleteAfterCopy LifecycleDeleteAfterEvent = "DELETE_AFTER_COPY"
+	LifecycleDeleteAfterEventDeleteAfterCopy       LifecycleDeleteAfterEvent = "DELETE_AFTER_COPY"
+	LifecycleDeleteAfterEventDeleteAfterNextBackup LifecycleDeleteAfterEvent = "DELETE_AFTER_NEXT_BACKUP"
 )
 
 // Values returns all known values for LifecycleDeleteAfterEvent. Note that this
@@ -333,6 +389,7 @@ const (
 func (LifecycleDeleteAfterEvent) Values() []LifecycleDeleteAfterEvent {
 	return []LifecycleDeleteAfterEvent{
 		"DELETE_AFTER_COPY",
+		"DELETE_AFTER_NEXT_BACKUP",
 	}
 }
 
@@ -700,6 +757,7 @@ type ScanResultStatus string
 const (
 	ScanResultStatusNoThreatsFound ScanResultStatus = "NO_THREATS_FOUND"
 	ScanResultStatusThreatsFound   ScanResultStatus = "THREATS_FOUND"
+	ScanResultStatusUnknown        ScanResultStatus = "UNKNOWN"
 )
 
 // Values returns all known values for ScanResultStatus. Note that this can be
@@ -710,6 +768,7 @@ func (ScanResultStatus) Values() []ScanResultStatus {
 	return []ScanResultStatus{
 		"NO_THREATS_FOUND",
 		"THREATS_FOUND",
+		"UNKNOWN",
 	}
 }
 
@@ -789,6 +848,7 @@ const (
 	VaultTypeBackupVault                   VaultType = "BACKUP_VAULT"
 	VaultTypeLogicallyAirGappedBackupVault VaultType = "LOGICALLY_AIR_GAPPED_BACKUP_VAULT"
 	VaultTypeRestoreAccessBackupVault      VaultType = "RESTORE_ACCESS_BACKUP_VAULT"
+	VaultTypeLocalBackupVault              VaultType = "LOCAL_BACKUP_VAULT"
 )
 
 // Values returns all known values for VaultType. Note that this can be expanded
@@ -800,5 +860,6 @@ func (VaultType) Values() []VaultType {
 		"BACKUP_VAULT",
 		"LOGICALLY_AIR_GAPPED_BACKUP_VAULT",
 		"RESTORE_ACCESS_BACKUP_VAULT",
+		"LOCAL_BACKUP_VAULT",
 	}
 }

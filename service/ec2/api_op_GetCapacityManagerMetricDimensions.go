@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -80,6 +80,39 @@ type GetCapacityManagerMetricDimensionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetCapacityManagerMetricDimensionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetCapacityManagerMetricDimensionsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetCapacityManagerMetricDimensionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.GetCapacityManagerMetricDimensionsRequest_DryRun, *v.DryRun)
+	}
+	if v.EndTime != nil {
+		s.WriteTime(schemas.GetCapacityManagerMetricDimensionsRequest_EndTime, *v.EndTime)
+	}
+	if v.FilterBy != nil {
+		serializeCapacityManagerConditionSet(s, schemas.GetCapacityManagerMetricDimensionsRequest_FilterBy, v.FilterBy)
+	}
+	if v.GroupBy != nil {
+		serializeGroupBySet(s, schemas.GetCapacityManagerMetricDimensionsRequest_GroupBy, v.GroupBy)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.GetCapacityManagerMetricDimensionsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.MetricNames != nil {
+		serializeMetricSet(s, schemas.GetCapacityManagerMetricDimensionsRequest_MetricNames, v.MetricNames)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetCapacityManagerMetricDimensionsRequest_NextToken, *v.NextToken)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.GetCapacityManagerMetricDimensionsRequest_StartTime, *v.StartTime)
+	}
+}
+
 type GetCapacityManagerMetricDimensionsOutput struct {
 
 	//  The available dimension combinations that have data within the specified time
@@ -96,77 +129,53 @@ type GetCapacityManagerMetricDimensionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetCapacityManagerMetricDimensionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetCapacityManagerMetricDimensionsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetCapacityManagerMetricDimensionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MetricDimensionResults != nil {
+		serializeMetricDimensionResultSet(s, schemas.GetCapacityManagerMetricDimensionsResult_MetricDimensionResults, v.MetricDimensionResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetCapacityManagerMetricDimensionsResult_NextToken, *v.NextToken)
+	}
+}
+func (v *GetCapacityManagerMetricDimensionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetCapacityManagerMetricDimensionsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetCapacityManagerMetricDimensionsResult_MetricDimensionResults:
+			return deserializeMetricDimensionResultSet(d, schemas.GetCapacityManagerMetricDimensionsResult_MetricDimensionResults, &v.MetricDimensionResults)
+		case schemas.GetCapacityManagerMetricDimensionsResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.GetCapacityManagerMetricDimensionsResult_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetCapacityManagerMetricDimensionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetCapacityManagerMetricDimensions, schemas.GetCapacityManagerMetricDimensionsRequest, schemas.GetCapacityManagerMetricDimensionsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpGetCapacityManagerMetricDimensions{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetCapacityManagerMetricDimensions, schemas.GetCapacityManagerMetricDimensionsRequest, schemas.GetCapacityManagerMetricDimensionsResult), output: &GetCapacityManagerMetricDimensionsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpGetCapacityManagerMetricDimensions{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetCapacityManagerMetricDimensions"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetCapacityManagerMetricDimensionsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetCapacityManagerMetricDimensions(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -179,12 +188,6 @@ func (c *Client) addOperationGetCapacityManagerMetricDimensionsMiddlewares(stack
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -289,11 +292,3 @@ type GetCapacityManagerMetricDimensionsAPIClient interface {
 }
 
 var _ GetCapacityManagerMetricDimensionsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opGetCapacityManagerMetricDimensions(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetCapacityManagerMetricDimensions",
-	}
-}

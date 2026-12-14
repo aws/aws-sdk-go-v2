@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetIpamRouteOriginAuthorizationsResponse><ipamRouteOriginAuthorizationSet><item><asn>__Asn__</asn><cidr>__Cidr__</cidr><maxLength>1</maxLength></item><item><asn>__Asn__</asn><cidr>__Cidr__</cidr><maxLength>1</maxLength></item></ipamRouteOriginAuthorizationSet><nextToken>__NextToken__</nextToken></GetIpamRouteOriginAuthorizationsResponse>

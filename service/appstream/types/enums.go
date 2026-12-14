@@ -31,6 +31,7 @@ const (
 	ActionDomainPasswordSignin         Action = "DOMAIN_PASSWORD_SIGNIN"
 	ActionDomainSmartCardSignin        Action = "DOMAIN_SMART_CARD_SIGNIN"
 	ActionAutoTimeZoneRedirection      Action = "AUTO_TIME_ZONE_REDIRECTION"
+	ActionSmartCardRedirection         Action = "SMART_CARD_REDIRECTION"
 )
 
 // Values returns all known values for Action. Note that this can be expanded in
@@ -47,6 +48,7 @@ func (Action) Values() []Action {
 		"DOMAIN_PASSWORD_SIGNIN",
 		"DOMAIN_SMART_CARD_SIGNIN",
 		"AUTO_TIME_ZONE_REDIRECTION",
+		"SMART_CARD_REDIRECTION",
 	}
 }
 
@@ -54,8 +56,9 @@ type AgentAction string
 
 // Enum values for AgentAction
 const (
-	AgentActionComputerVision AgentAction = "COMPUTER_VISION"
-	AgentActionComputerInput  AgentAction = "COMPUTER_INPUT"
+	AgentActionComputerVision  AgentAction = "COMPUTER_VISION"
+	AgentActionComputerInput   AgentAction = "COMPUTER_INPUT"
+	AgentActionForwardMcpTools AgentAction = "FORWARD_MCP_TOOLS"
 )
 
 // Values returns all known values for AgentAction. Note that this can be expanded
@@ -66,6 +69,7 @@ func (AgentAction) Values() []AgentAction {
 	return []AgentAction{
 		"COMPUTER_VISION",
 		"COMPUTER_INPUT",
+		"FORWARD_MCP_TOOLS",
 	}
 }
 
@@ -294,6 +298,7 @@ const (
 	ExportImageTaskStateExporting ExportImageTaskState = "EXPORTING"
 	ExportImageTaskStateCompleted ExportImageTaskState = "COMPLETED"
 	ExportImageTaskStateFailed    ExportImageTaskState = "FAILED"
+	ExportImageTaskStateTimedOut  ExportImageTaskState = "TIMED_OUT"
 )
 
 // Values returns all known values for ExportImageTaskState. Note that this can be
@@ -305,6 +310,7 @@ func (ExportImageTaskState) Values() []ExportImageTaskState {
 		"EXPORTING",
 		"COMPLETED",
 		"FAILED",
+		"TIMED_OUT",
 	}
 }
 
@@ -460,6 +466,23 @@ func (FleetType) Values() []FleetType {
 	}
 }
 
+type ImageBuilderAttribute string
+
+// Enum values for ImageBuilderAttribute
+const (
+	ImageBuilderAttributeAgentAccessConfig ImageBuilderAttribute = "AGENT_ACCESS_CONFIG"
+)
+
+// Values returns all known values for ImageBuilderAttribute. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ImageBuilderAttribute) Values() []ImageBuilderAttribute {
+	return []ImageBuilderAttribute{
+		"AGENT_ACCESS_CONFIG",
+	}
+}
+
 type ImageBuilderState string
 
 // Enum values for ImageBuilderState
@@ -604,6 +627,7 @@ type ImageType string
 const (
 	ImageTypeCustom ImageType = "CUSTOM"
 	ImageTypeNative ImageType = "NATIVE"
+	ImageTypeByol   ImageType = "BYOL"
 )
 
 // Values returns all known values for ImageType. Note that this can be expanded
@@ -614,6 +638,7 @@ func (ImageType) Values() []ImageType {
 	return []ImageType{
 		"CUSTOM",
 		"NATIVE",
+		"BYOL",
 	}
 }
 
@@ -723,6 +748,7 @@ const (
 	PlatformTypeWindowsServer2019 PlatformType = "WINDOWS_SERVER_2019"
 	PlatformTypeWindowsServer2022 PlatformType = "WINDOWS_SERVER_2022"
 	PlatformTypeWindowsServer2025 PlatformType = "WINDOWS_SERVER_2025"
+	PlatformTypeWindows11         PlatformType = "WINDOWS_11"
 	PlatformTypeAmazonLinux2      PlatformType = "AMAZON_LINUX2"
 	PlatformTypeRhel8             PlatformType = "RHEL8"
 	PlatformTypeRockyLinux8       PlatformType = "ROCKY_LINUX8"
@@ -740,6 +766,7 @@ func (PlatformType) Values() []PlatformType {
 		"WINDOWS_SERVER_2019",
 		"WINDOWS_SERVER_2022",
 		"WINDOWS_SERVER_2025",
+		"WINDOWS_11",
 		"AMAZON_LINUX2",
 		"RHEL8",
 		"ROCKY_LINUX8",
@@ -875,20 +902,23 @@ type StackAttribute string
 
 // Enum values for StackAttribute
 const (
-	StackAttributeStorageConnectors           StackAttribute = "STORAGE_CONNECTORS"
-	StackAttributeStorageConnectorHomefolders StackAttribute = "STORAGE_CONNECTOR_HOMEFOLDERS"
-	StackAttributeStorageConnectorGoogleDrive StackAttribute = "STORAGE_CONNECTOR_GOOGLE_DRIVE"
-	StackAttributeStorageConnectorOneDrive    StackAttribute = "STORAGE_CONNECTOR_ONE_DRIVE"
-	StackAttributeRedirectUrl                 StackAttribute = "REDIRECT_URL"
-	StackAttributeFeedbackUrl                 StackAttribute = "FEEDBACK_URL"
-	StackAttributeThemeName                   StackAttribute = "THEME_NAME"
-	StackAttributeUserSettings                StackAttribute = "USER_SETTINGS"
-	StackAttributeEmbedHostDomains            StackAttribute = "EMBED_HOST_DOMAINS"
-	StackAttributeIamRoleArn                  StackAttribute = "IAM_ROLE_ARN"
-	StackAttributeAccessEndpoints             StackAttribute = "ACCESS_ENDPOINTS"
-	StackAttributeStreamingExperienceSettings StackAttribute = "STREAMING_EXPERIENCE_SETTINGS"
-	StackAttributeContentRedirection          StackAttribute = "CONTENT_REDIRECTION"
-	StackAttributeAgentAccessConfig           StackAttribute = "AGENT_ACCESS_CONFIG"
+	StackAttributeStorageConnectors              StackAttribute = "STORAGE_CONNECTORS"
+	StackAttributeStorageConnectorHomefolders    StackAttribute = "STORAGE_CONNECTOR_HOMEFOLDERS"
+	StackAttributeStorageConnectorGoogleDrive    StackAttribute = "STORAGE_CONNECTOR_GOOGLE_DRIVE"
+	StackAttributeStorageConnectorOneDrive       StackAttribute = "STORAGE_CONNECTOR_ONE_DRIVE"
+	StackAttributeRedirectUrl                    StackAttribute = "REDIRECT_URL"
+	StackAttributeFeedbackUrl                    StackAttribute = "FEEDBACK_URL"
+	StackAttributeThemeName                      StackAttribute = "THEME_NAME"
+	StackAttributeUserSettings                   StackAttribute = "USER_SETTINGS"
+	StackAttributeEmbedHostDomains               StackAttribute = "EMBED_HOST_DOMAINS"
+	StackAttributeIamRoleArn                     StackAttribute = "IAM_ROLE_ARN"
+	StackAttributeAccessEndpoints                StackAttribute = "ACCESS_ENDPOINTS"
+	StackAttributeStreamingExperienceSettings    StackAttribute = "STREAMING_EXPERIENCE_SETTINGS"
+	StackAttributeContentRedirection             StackAttribute = "CONTENT_REDIRECTION"
+	StackAttributeWebAuthnRedirection            StackAttribute = "WEB_AUTHN_REDIRECTION"
+	StackAttributeAgentAccessConfig              StackAttribute = "AGENT_ACCESS_CONFIG"
+	StackAttributeStorageConnectorAuthentication StackAttribute = "STORAGE_CONNECTOR_AUTHENTICATION"
+	StackAttributeAgentAccessConfigKmsKeyArn     StackAttribute = "AGENT_ACCESS_CONFIG_KMS_KEY_ARN"
 )
 
 // Values returns all known values for StackAttribute. Note that this can be
@@ -910,7 +940,10 @@ func (StackAttribute) Values() []StackAttribute {
 		"ACCESS_ENDPOINTS",
 		"STREAMING_EXPERIENCE_SETTINGS",
 		"CONTENT_REDIRECTION",
+		"WEB_AUTHN_REDIRECTION",
 		"AGENT_ACCESS_CONFIG",
+		"STORAGE_CONNECTOR_AUTHENTICATION",
+		"AGENT_ACCESS_CONFIG_KMS_KEY_ARN",
 	}
 }
 
@@ -930,6 +963,26 @@ func (StackErrorCode) Values() []StackErrorCode {
 	return []StackErrorCode{
 		"STORAGE_CONNECTOR_ERROR",
 		"INTERNAL_SERVICE_ERROR",
+	}
+}
+
+type StorageConnectorAuthentication string
+
+// Enum values for StorageConnectorAuthentication
+const (
+	StorageConnectorAuthenticationForceReauthentication StorageConnectorAuthentication = "FORCE_REAUTHENTICATION"
+	StorageConnectorAuthenticationReuseCredentials      StorageConnectorAuthentication = "REUSE_CREDENTIALS"
+)
+
+// Values returns all known values for StorageConnectorAuthentication. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (StorageConnectorAuthentication) Values() []StorageConnectorAuthentication {
+	return []StorageConnectorAuthentication{
+		"FORCE_REAUTHENTICATION",
+		"REUSE_CREDENTIALS",
 	}
 }
 
@@ -1068,6 +1121,27 @@ const (
 func (UsageReportSchedule) Values() []UsageReportSchedule {
 	return []UsageReportSchedule{
 		"DAILY",
+	}
+}
+
+type UserControlMode string
+
+// Enum values for UserControlMode
+const (
+	UserControlModeViewOnly UserControlMode = "VIEW_ONLY"
+	UserControlModeViewStop UserControlMode = "VIEW_STOP"
+	UserControlModeDisabled UserControlMode = "DISABLED"
+)
+
+// Values returns all known values for UserControlMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (UserControlMode) Values() []UserControlMode {
+	return []UserControlMode{
+		"VIEW_ONLY",
+		"VIEW_STOP",
+		"DISABLED",
 	}
 }
 

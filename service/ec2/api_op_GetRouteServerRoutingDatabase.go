@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Gets the routing database for the specified route server. The [Routing Information Base (RIB)] serves as a
@@ -79,6 +78,30 @@ type GetRouteServerRoutingDatabaseInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetRouteServerRoutingDatabaseInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetRouteServerRoutingDatabaseRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetRouteServerRoutingDatabaseInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.GetRouteServerRoutingDatabaseRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.GetRouteServerRoutingDatabaseRequest_Filters, v.Filters)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.GetRouteServerRoutingDatabaseRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetRouteServerRoutingDatabaseRequest_NextToken, *v.NextToken)
+	}
+	if v.RouteServerId != nil {
+		s.WriteString(schemas.GetRouteServerRoutingDatabaseRequest_RouteServerId, *v.RouteServerId)
+	}
+}
+
 type GetRouteServerRoutingDatabaseOutput struct {
 
 	// Indicates whether routes are being persisted in the routing database.
@@ -97,77 +120,59 @@ type GetRouteServerRoutingDatabaseOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetRouteServerRoutingDatabaseOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetRouteServerRoutingDatabaseResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetRouteServerRoutingDatabaseOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AreRoutesPersisted != nil {
+		s.WriteBool(schemas.GetRouteServerRoutingDatabaseResult_AreRoutesPersisted, *v.AreRoutesPersisted)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetRouteServerRoutingDatabaseResult_NextToken, *v.NextToken)
+	}
+	if v.Routes != nil {
+		serializeRouteServerRouteList(s, schemas.GetRouteServerRoutingDatabaseResult_Routes, v.Routes)
+	}
+}
+func (v *GetRouteServerRoutingDatabaseOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetRouteServerRoutingDatabaseResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetRouteServerRoutingDatabaseResult_AreRoutesPersisted:
+			v.AreRoutesPersisted = new(bool)
+			return d.ReadBool(schemas.GetRouteServerRoutingDatabaseResult_AreRoutesPersisted, v.AreRoutesPersisted)
+		case schemas.GetRouteServerRoutingDatabaseResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.GetRouteServerRoutingDatabaseResult_NextToken, v.NextToken)
+		case schemas.GetRouteServerRoutingDatabaseResult_Routes:
+			return deserializeRouteServerRouteList(d, schemas.GetRouteServerRoutingDatabaseResult_Routes, &v.Routes)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetRouteServerRoutingDatabaseMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetRouteServerRoutingDatabase, schemas.GetRouteServerRoutingDatabaseRequest, schemas.GetRouteServerRoutingDatabaseResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpGetRouteServerRoutingDatabase{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetRouteServerRoutingDatabase, schemas.GetRouteServerRoutingDatabaseRequest, schemas.GetRouteServerRoutingDatabaseResult), output: &GetRouteServerRoutingDatabaseOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpGetRouteServerRoutingDatabase{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetRouteServerRoutingDatabase"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetRouteServerRoutingDatabaseValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetRouteServerRoutingDatabase(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -182,22 +187,8 @@ func (c *Client) addOperationGetRouteServerRoutingDatabaseMiddlewares(stack *mid
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetRouteServerRoutingDatabase(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetRouteServerRoutingDatabase",
-	}
 }

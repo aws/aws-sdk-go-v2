@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a Traffic Mirror session.
@@ -108,6 +108,45 @@ type CreateTrafficMirrorSessionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateTrafficMirrorSessionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTrafficMirrorSessionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTrafficMirrorSessionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateTrafficMirrorSessionRequest_ClientToken, *v.ClientToken)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateTrafficMirrorSessionRequest_Description, *v.Description)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateTrafficMirrorSessionRequest_DryRun, *v.DryRun)
+	}
+	if v.NetworkInterfaceId != nil {
+		s.WriteString(schemas.CreateTrafficMirrorSessionRequest_NetworkInterfaceId, *v.NetworkInterfaceId)
+	}
+	if v.PacketLength != nil {
+		s.WriteInt32(schemas.CreateTrafficMirrorSessionRequest_PacketLength, *v.PacketLength)
+	}
+	if v.SessionNumber != nil {
+		s.WriteInt32(schemas.CreateTrafficMirrorSessionRequest_SessionNumber, *v.SessionNumber)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateTrafficMirrorSessionRequest_TagSpecifications, v.TagSpecifications)
+	}
+	if v.TrafficMirrorFilterId != nil {
+		s.WriteString(schemas.CreateTrafficMirrorSessionRequest_TrafficMirrorFilterId, *v.TrafficMirrorFilterId)
+	}
+	if v.TrafficMirrorTargetId != nil {
+		s.WriteString(schemas.CreateTrafficMirrorSessionRequest_TrafficMirrorTargetId, *v.TrafficMirrorTargetId)
+	}
+	if v.VirtualNetworkId != nil {
+		s.WriteInt32(schemas.CreateTrafficMirrorSessionRequest_VirtualNetworkId, *v.VirtualNetworkId)
+	}
+}
+
 type CreateTrafficMirrorSessionOutput struct {
 
 	// Unique, case-sensitive identifier that you provide to ensure the idempotency of
@@ -125,65 +164,50 @@ type CreateTrafficMirrorSessionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateTrafficMirrorSessionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTrafficMirrorSessionResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTrafficMirrorSessionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateTrafficMirrorSessionResult_ClientToken, *v.ClientToken)
+	}
+	if v.TrafficMirrorSession != nil {
+		s.WriteStruct(schemas.CreateTrafficMirrorSessionResult_TrafficMirrorSession)
+		v.TrafficMirrorSession.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateTrafficMirrorSessionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateTrafficMirrorSessionResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateTrafficMirrorSessionResult_ClientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.CreateTrafficMirrorSessionResult_ClientToken, v.ClientToken)
+		case schemas.CreateTrafficMirrorSessionResult_TrafficMirrorSession:
+			v.TrafficMirrorSession = &types.TrafficMirrorSession{}
+			return v.TrafficMirrorSession.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateTrafficMirrorSessionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTrafficMirrorSession, schemas.CreateTrafficMirrorSessionRequest, schemas.CreateTrafficMirrorSessionResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateTrafficMirrorSession{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTrafficMirrorSession, schemas.CreateTrafficMirrorSessionRequest, schemas.CreateTrafficMirrorSessionResult), output: &CreateTrafficMirrorSessionOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateTrafficMirrorSession{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateTrafficMirrorSession"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -193,12 +217,6 @@ func (c *Client) addOperationCreateTrafficMirrorSessionMiddlewares(stack *middle
 		return err
 	}
 	if err = addOpCreateTrafficMirrorSessionValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateTrafficMirrorSession(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -211,12 +229,6 @@ func (c *Client) addOperationCreateTrafficMirrorSessionMiddlewares(stack *middle
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -256,12 +268,4 @@ func (m *idempotencyToken_initializeOpCreateTrafficMirrorSession) HandleInitiali
 }
 func addIdempotencyToken_opCreateTrafficMirrorSessionMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateTrafficMirrorSession{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateTrafficMirrorSession(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateTrafficMirrorSession",
-	}
 }

@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Associates a target network with a Client VPN endpoint. A target network is a
@@ -73,6 +73,33 @@ type AssociateClientVpnTargetNetworkInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateClientVpnTargetNetworkInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociateClientVpnTargetNetworkRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateClientVpnTargetNetworkInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.AssociateClientVpnTargetNetworkRequest_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.AssociateClientVpnTargetNetworkRequest_AvailabilityZoneId, *v.AvailabilityZoneId)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.AssociateClientVpnTargetNetworkRequest_ClientToken, *v.ClientToken)
+	}
+	if v.ClientVpnEndpointId != nil {
+		s.WriteString(schemas.AssociateClientVpnTargetNetworkRequest_ClientVpnEndpointId, *v.ClientVpnEndpointId)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.AssociateClientVpnTargetNetworkRequest_DryRun, *v.DryRun)
+	}
+	if v.SubnetId != nil {
+		s.WriteString(schemas.AssociateClientVpnTargetNetworkRequest_SubnetId, *v.SubnetId)
+	}
+}
+
 type AssociateClientVpnTargetNetworkOutput struct {
 
 	// The unique ID of the target network association.
@@ -87,65 +114,50 @@ type AssociateClientVpnTargetNetworkOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateClientVpnTargetNetworkOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociateClientVpnTargetNetworkResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateClientVpnTargetNetworkOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociationId != nil {
+		s.WriteString(schemas.AssociateClientVpnTargetNetworkResult_AssociationId, *v.AssociationId)
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.AssociateClientVpnTargetNetworkResult_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AssociateClientVpnTargetNetworkOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AssociateClientVpnTargetNetworkResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AssociateClientVpnTargetNetworkResult_AssociationId:
+			v.AssociationId = new(string)
+			return d.ReadString(schemas.AssociateClientVpnTargetNetworkResult_AssociationId, v.AssociationId)
+		case schemas.AssociateClientVpnTargetNetworkResult_Status:
+			v.Status = &types.AssociationStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationAssociateClientVpnTargetNetworkMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateClientVpnTargetNetwork, schemas.AssociateClientVpnTargetNetworkRequest, schemas.AssociateClientVpnTargetNetworkResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpAssociateClientVpnTargetNetwork{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateClientVpnTargetNetwork, schemas.AssociateClientVpnTargetNetworkRequest, schemas.AssociateClientVpnTargetNetworkResult), output: &AssociateClientVpnTargetNetworkOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpAssociateClientVpnTargetNetwork{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "AssociateClientVpnTargetNetwork"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -155,12 +167,6 @@ func (c *Client) addOperationAssociateClientVpnTargetNetworkMiddlewares(stack *m
 		return err
 	}
 	if err = addOpAssociateClientVpnTargetNetworkValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opAssociateClientVpnTargetNetwork(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -173,12 +179,6 @@ func (c *Client) addOperationAssociateClientVpnTargetNetworkMiddlewares(stack *m
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -218,12 +218,4 @@ func (m *idempotencyToken_initializeOpAssociateClientVpnTargetNetwork) HandleIni
 }
 func addIdempotencyToken_opAssociateClientVpnTargetNetworkMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpAssociateClientVpnTargetNetwork{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opAssociateClientVpnTargetNetwork(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "AssociateClientVpnTargetNetwork",
-	}
 }

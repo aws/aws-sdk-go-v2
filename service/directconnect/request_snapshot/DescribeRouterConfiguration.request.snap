@@ -1,0 +1,7 @@
+POST /service/OvertureService/operation/DescribeRouterConfiguration
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿trouterTypeIdentifierx__RouterTypeIdentifier__rvirtualInterfaceIdv__VirtualInterfaceId__ÿ

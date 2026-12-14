@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/BatchGetAgenticPersonaConfiguration
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿xAgenticPersonaConfigurationIdsŸj__Member__j__Member__ÿÿ

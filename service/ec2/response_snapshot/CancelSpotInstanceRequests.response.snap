@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CancelSpotInstanceRequestsResponse><spotInstanceRequestSet><item><spotInstanceRequestId>__SpotInstanceRequestId__</spotInstanceRequestId><state>active</state></item><item><spotInstanceRequestId>__SpotInstanceRequestId__</spotInstanceRequestId><state>active</state></item></spotInstanceRequestSet></CancelSpotInstanceRequestsResponse>

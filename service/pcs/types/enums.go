@@ -93,6 +93,54 @@ func (ComputeNodeGroupStatus) Values() []ComputeNodeGroupStatus {
 	}
 }
 
+type DeepHealthCheckOnStartProfile string
+
+// Enum values for DeepHealthCheckOnStartProfile
+const (
+	DeepHealthCheckOnStartProfileNone   DeepHealthCheckOnStartProfile = "NONE"
+	DeepHealthCheckOnStartProfileQuick  DeepHealthCheckOnStartProfile = "QUICK"
+	DeepHealthCheckOnStartProfileMedium DeepHealthCheckOnStartProfile = "MEDIUM"
+	DeepHealthCheckOnStartProfileLong   DeepHealthCheckOnStartProfile = "LONG"
+)
+
+// Values returns all known values for DeepHealthCheckOnStartProfile. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DeepHealthCheckOnStartProfile) Values() []DeepHealthCheckOnStartProfile {
+	return []DeepHealthCheckOnStartProfile{
+		"NONE",
+		"QUICK",
+		"MEDIUM",
+		"LONG",
+	}
+}
+
+type DeepHealthCheckOnStartRepairAction string
+
+// Enum values for DeepHealthCheckOnStartRepairAction
+const (
+	DeepHealthCheckOnStartRepairActionAuto    DeepHealthCheckOnStartRepairAction = "AUTO"
+	DeepHealthCheckOnStartRepairActionReplace DeepHealthCheckOnStartRepairAction = "REPLACE"
+	DeepHealthCheckOnStartRepairActionIsolate DeepHealthCheckOnStartRepairAction = "ISOLATE"
+	DeepHealthCheckOnStartRepairActionNone    DeepHealthCheckOnStartRepairAction = "NONE"
+)
+
+// Values returns all known values for DeepHealthCheckOnStartRepairAction. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DeepHealthCheckOnStartRepairAction) Values() []DeepHealthCheckOnStartRepairAction {
+	return []DeepHealthCheckOnStartRepairAction{
+		"AUTO",
+		"REPLACE",
+		"ISOLATE",
+		"NONE",
+	}
+}
+
 type EndpointType string
 
 // Enum values for EndpointType
@@ -114,6 +162,104 @@ func (EndpointType) Values() []EndpointType {
 	}
 }
 
+type ExecutionPolicy string
+
+// Enum values for ExecutionPolicy
+const (
+	ExecutionPolicyFirstBootOnly ExecutionPolicy = "FIRST_BOOT_ONLY"
+	ExecutionPolicyEveryBoot     ExecutionPolicy = "EVERY_BOOT"
+)
+
+// Values returns all known values for ExecutionPolicy. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ExecutionPolicy) Values() []ExecutionPolicy {
+	return []ExecutionPolicy{
+		"FIRST_BOOT_ONLY",
+		"EVERY_BOOT",
+	}
+}
+
+type HealthMonitoringMode string
+
+// Enum values for HealthMonitoringMode
+const (
+	HealthMonitoringModeNone     HealthMonitoringMode = "NONE"
+	HealthMonitoringModeStandard HealthMonitoringMode = "STANDARD"
+)
+
+// Values returns all known values for HealthMonitoringMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (HealthMonitoringMode) Values() []HealthMonitoringMode {
+	return []HealthMonitoringMode{
+		"NONE",
+		"STANDARD",
+	}
+}
+
+type HealthMonitoringRepairAction string
+
+// Enum values for HealthMonitoringRepairAction
+const (
+	HealthMonitoringRepairActionAuto    HealthMonitoringRepairAction = "AUTO"
+	HealthMonitoringRepairActionReplace HealthMonitoringRepairAction = "REPLACE"
+	HealthMonitoringRepairActionIsolate HealthMonitoringRepairAction = "ISOLATE"
+	HealthMonitoringRepairActionNone    HealthMonitoringRepairAction = "NONE"
+)
+
+// Values returns all known values for HealthMonitoringRepairAction. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (HealthMonitoringRepairAction) Values() []HealthMonitoringRepairAction {
+	return []HealthMonitoringRepairAction{
+		"AUTO",
+		"REPLACE",
+		"ISOLATE",
+		"NONE",
+	}
+}
+
+type JobSubmitPluginType string
+
+// Enum values for JobSubmitPluginType
+const (
+	JobSubmitPluginTypeStarlark JobSubmitPluginType = "STARLARK"
+)
+
+// Values returns all known values for JobSubmitPluginType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (JobSubmitPluginType) Values() []JobSubmitPluginType {
+	return []JobSubmitPluginType{
+		"STARLARK",
+	}
+}
+
+type LaunchTemplateMode string
+
+// Enum values for LaunchTemplateMode
+const (
+	LaunchTemplateModeCustom  LaunchTemplateMode = "CUSTOM"
+	LaunchTemplateModeManaged LaunchTemplateMode = "MANAGED"
+)
+
+// Values returns all known values for LaunchTemplateMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LaunchTemplateMode) Values() []LaunchTemplateMode {
+	return []LaunchTemplateMode{
+		"CUSTOM",
+		"MANAGED",
+	}
+}
+
 type NetworkType string
 
 // Enum values for NetworkType
@@ -130,6 +276,27 @@ func (NetworkType) Values() []NetworkType {
 	return []NetworkType{
 		"IPV4",
 		"IPV6",
+	}
+}
+
+type OnError string
+
+// Enum values for OnError
+const (
+	OnErrorTerminate    OnError = "TERMINATE"
+	OnErrorStopSequence OnError = "STOP_SEQUENCE"
+	OnErrorContinue     OnError = "CONTINUE"
+)
+
+// Values returns all known values for OnError. Note that this can be expanded in
+// the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (OnError) Values() []OnError {
+	return []OnError{
+		"TERMINATE",
+		"STOP_SEQUENCE",
+		"CONTINUE",
 	}
 }
 
@@ -205,6 +372,25 @@ const (
 func (SchedulerType) Values() []SchedulerType {
 	return []SchedulerType{
 		"SLURM",
+	}
+}
+
+type ScriptCachingPolicy string
+
+// Enum values for ScriptCachingPolicy
+const (
+	ScriptCachingPolicyCacheOnce       ScriptCachingPolicy = "CACHE_ONCE"
+	ScriptCachingPolicyRefreshOnReboot ScriptCachingPolicy = "REFRESH_ON_REBOOT"
+)
+
+// Values returns all known values for ScriptCachingPolicy. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ScriptCachingPolicy) Values() []ScriptCachingPolicy {
+	return []ScriptCachingPolicy{
+		"CACHE_ONCE",
+		"REFRESH_ON_REBOOT",
 	}
 }
 

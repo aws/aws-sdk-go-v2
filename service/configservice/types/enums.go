@@ -236,6 +236,9 @@ const (
 	ConformancePackStateCreateInProgress ConformancePackState = "CREATE_IN_PROGRESS"
 	ConformancePackStateCreateComplete   ConformancePackState = "CREATE_COMPLETE"
 	ConformancePackStateCreateFailed     ConformancePackState = "CREATE_FAILED"
+	ConformancePackStateUpdateInProgress ConformancePackState = "UPDATE_IN_PROGRESS"
+	ConformancePackStateUpdateComplete   ConformancePackState = "UPDATE_COMPLETE"
+	ConformancePackStateUpdateFailed     ConformancePackState = "UPDATE_FAILED"
 	ConformancePackStateDeleteInProgress ConformancePackState = "DELETE_IN_PROGRESS"
 	ConformancePackStateDeleteFailed     ConformancePackState = "DELETE_FAILED"
 )
@@ -249,8 +252,47 @@ func (ConformancePackState) Values() []ConformancePackState {
 		"CREATE_IN_PROGRESS",
 		"CREATE_COMPLETE",
 		"CREATE_FAILED",
+		"UPDATE_IN_PROGRESS",
+		"UPDATE_COMPLETE",
+		"UPDATE_FAILED",
 		"DELETE_IN_PROGRESS",
 		"DELETE_FAILED",
+	}
+}
+
+type ConformancePackType string
+
+// Enum values for ConformancePackType
+const (
+	ConformancePackTypeCustom  ConformancePackType = "CUSTOM"
+	ConformancePackTypeManaged ConformancePackType = "MANAGED"
+)
+
+// Values returns all known values for ConformancePackType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ConformancePackType) Values() []ConformancePackType {
+	return []ConformancePackType{
+		"CUSTOM",
+		"MANAGED",
+	}
+}
+
+type ConnectorFilterName string
+
+// Enum values for ConnectorFilterName
+const (
+	ConnectorFilterNameProvider ConnectorFilterName = "provider"
+)
+
+// Values returns all known values for ConnectorFilterName. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ConnectorFilterName) Values() []ConnectorFilterName {
+	return []ConnectorFilterName{
+		"provider",
 	}
 }
 
@@ -552,6 +594,25 @@ func (Owner) Values() []Owner {
 		"CUSTOM_LAMBDA",
 		"AWS",
 		"CUSTOM_POLICY",
+	}
+}
+
+type Provider string
+
+// Enum values for Provider
+const (
+	ProviderAzure Provider = "AZURE"
+	ProviderGcp   Provider = "GCP"
+)
+
+// Values returns all known values for Provider. Note that this can be expanded in
+// the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (Provider) Values() []Provider {
+	return []Provider{
+		"AZURE",
+		"GCP",
 	}
 }
 
@@ -1862,6 +1923,25 @@ const (
 func (ResourceValueType) Values() []ResourceValueType {
 	return []ResourceValueType{
 		"RESOURCE_ID",
+	}
+}
+
+type RuleEvaluationVisibility string
+
+// Enum values for RuleEvaluationVisibility
+const (
+	RuleEvaluationVisibilityExternal RuleEvaluationVisibility = "EXTERNAL"
+	RuleEvaluationVisibilityInternal RuleEvaluationVisibility = "INTERNAL"
+)
+
+// Values returns all known values for RuleEvaluationVisibility. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RuleEvaluationVisibility) Values() []RuleEvaluationVisibility {
+	return []RuleEvaluationVisibility{
+		"EXTERNAL",
+		"INTERNAL",
 	}
 }
 

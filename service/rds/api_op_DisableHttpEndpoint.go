@@ -4,10 +4,9 @@ package rds
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Disables the HTTP endpoint for the specified DB cluster. Disabling this
@@ -45,6 +44,18 @@ type DisableHttpEndpointInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisableHttpEndpointInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisableHttpEndpointRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisableHttpEndpointInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.DisableHttpEndpointRequest_ResourceArn, *v.ResourceArn)
+	}
+}
+
 type DisableHttpEndpointOutput struct {
 
 	// Indicates whether the HTTP endpoint is enabled or disabled for the DB cluster.
@@ -59,77 +70,54 @@ type DisableHttpEndpointOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisableHttpEndpointOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisableHttpEndpointResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisableHttpEndpointOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HttpEndpointEnabled != nil {
+		s.WriteBool(schemas.DisableHttpEndpointResponse_HttpEndpointEnabled, *v.HttpEndpointEnabled)
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.DisableHttpEndpointResponse_ResourceArn, *v.ResourceArn)
+	}
+}
+func (v *DisableHttpEndpointOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DisableHttpEndpointResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DisableHttpEndpointResponse_HttpEndpointEnabled:
+			v.HttpEndpointEnabled = new(bool)
+			return d.ReadBool(schemas.DisableHttpEndpointResponse_HttpEndpointEnabled, v.HttpEndpointEnabled)
+		case schemas.DisableHttpEndpointResponse_ResourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.DisableHttpEndpointResponse_ResourceArn, v.ResourceArn)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDisableHttpEndpointMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisableHttpEndpoint, schemas.DisableHttpEndpointRequest, schemas.DisableHttpEndpointResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDisableHttpEndpoint{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisableHttpEndpoint, schemas.DisableHttpEndpointRequest, schemas.DisableHttpEndpointResponse), output: &DisableHttpEndpointOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDisableHttpEndpoint{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DisableHttpEndpoint"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDisableHttpEndpointValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDisableHttpEndpoint(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -144,22 +132,8 @@ func (c *Client) addOperationDisableHttpEndpointMiddlewares(stack *middleware.St
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDisableHttpEndpoint(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DisableHttpEndpoint",
-	}
 }

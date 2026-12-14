@@ -5,10 +5,10 @@ package mwaaserverless
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/mwaaserverless/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/mwaaserverless/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -73,6 +73,10 @@ type CreateWorkflowInput struct {
 	// of the request. This token prevents duplicate workflow creation requests.
 	ClientToken *string
 
+	// The location of code artifacts in Amazon S3 for the workflow. The service
+	// copies the code from this location at the time of the request.
+	Code types.Code
+
 	// An optional description of the workflow that you can use to provide additional
 	// context about the workflow's purpose and functionality.
 	Description *string
@@ -91,6 +95,10 @@ type CreateWorkflowInput struct {
 	// the service evolves.
 	EngineVersion types.EngineVersion
 
+	// The environment variables to set for tasks in the workflow. If you don't
+	// specify this parameter, the workflow has no environment variables.
+	Environment *types.Environment
+
 	// The configuration for workflow logging. Specifies the CloudWatch log group
 	// where workflow execution logs are stored. Amazon Managed Workflows for Apache
 	// Airflow Serverless automatically exports worker logs and task-level information
@@ -108,6 +116,24 @@ type CreateWorkflowInput struct {
 	// RDS databases or private endpoints.
 	NetworkConfiguration *types.NetworkConfiguration
 
+	// Specifies whether scheduled runs of the workflow carry your identity context in
+	// addition to the execution role. Identity context is information about your user
+	// identity that Amazon Web Services propagates with your credentials, for example
+	// when you sign in through IAM Identity Center. Specify one of the following
+	// values:
+	//
+	//   - EXECUTION_ROLE – If you specify this value, scheduled runs use only the
+	//   execution role that you specify in RoleArn . This is the default value.
+	//
+	//   - ORIGIN_IDENTITY – If you specify this value, scheduled runs use the
+	//   execution role that you specify in RoleArn , with your identity context
+	//   attached. To use this value, the workflow definition must include a schedule.
+	//   The credentials that you sign the request with must also include identity
+	//   context.
+	//
+	// If you don't specify this parameter, scheduled runs use EXECUTION_ROLE .
+	OnBehalfOf types.OnBehalfOfIdentity
+
 	// A map of tags to assign to the workflow resource. Tags are key-value pairs that
 	// are used for resource organization and cost allocation.
 	Tags map[string]string
@@ -116,6 +142,67 @@ type CreateWorkflowInput struct {
 	TriggerMode *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateWorkflowInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateWorkflowRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateWorkflowInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateWorkflowRequest_ClientToken, *v.ClientToken)
+	}
+	if v.Code != nil {
+		serializeCode(s, schemas.CreateWorkflowRequest_Code, v.Code)
+	}
+	if v.DefinitionS3Location != nil {
+		s.WriteStruct(schemas.CreateWorkflowRequest_DefinitionS3Location)
+		v.DefinitionS3Location.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateWorkflowRequest_Description, *v.Description)
+	}
+	if v.EncryptionConfiguration != nil {
+		s.WriteStruct(schemas.CreateWorkflowRequest_EncryptionConfiguration)
+		v.EncryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EngineVersion != 0 {
+		s.WriteInt32(schemas.CreateWorkflowRequest_EngineVersion, int32(v.EngineVersion))
+	}
+	if v.Environment != nil {
+		s.WriteStruct(schemas.CreateWorkflowRequest_Environment)
+		v.Environment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LoggingConfiguration != nil {
+		s.WriteStruct(schemas.CreateWorkflowRequest_LoggingConfiguration)
+		v.LoggingConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateWorkflowRequest_Name, *v.Name)
+	}
+	if v.NetworkConfiguration != nil {
+		s.WriteStruct(schemas.CreateWorkflowRequest_NetworkConfiguration)
+		v.NetworkConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OnBehalfOf != "" {
+		s.WriteString(schemas.CreateWorkflowRequest_OnBehalfOf, string(v.OnBehalfOf))
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.CreateWorkflowRequest_RoleArn, *v.RoleArn)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateWorkflowRequest_Tags, v.Tags)
+	}
+	if v.TriggerMode != nil {
+		s.WriteString(schemas.CreateWorkflowRequest_TriggerMode, *v.TriggerMode)
+	}
 }
 
 type CreateWorkflowOutput struct {
@@ -162,65 +249,81 @@ type CreateWorkflowOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateWorkflowOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateWorkflowResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateWorkflowOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.CreateWorkflowResponse_CreatedAt, *v.CreatedAt)
+	}
+	if v.IsLatestVersion != nil {
+		s.WriteBool(schemas.CreateWorkflowResponse_IsLatestVersion, *v.IsLatestVersion)
+	}
+	if v.RevisionId != nil {
+		s.WriteString(schemas.CreateWorkflowResponse_RevisionId, *v.RevisionId)
+	}
+	if v.Warnings != nil {
+		serializeWarningMessages(s, schemas.CreateWorkflowResponse_Warnings, v.Warnings)
+	}
+	if v.WorkflowArn != nil {
+		s.WriteString(schemas.CreateWorkflowResponse_WorkflowArn, *v.WorkflowArn)
+	}
+	if v.WorkflowStatus != "" {
+		s.WriteString(schemas.CreateWorkflowResponse_WorkflowStatus, string(v.WorkflowStatus))
+	}
+	if v.WorkflowVersion != nil {
+		s.WriteString(schemas.CreateWorkflowResponse_WorkflowVersion, *v.WorkflowVersion)
+	}
+}
+func (v *CreateWorkflowOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateWorkflowResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateWorkflowResponse_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateWorkflowResponse_CreatedAt, v.CreatedAt)
+		case schemas.CreateWorkflowResponse_IsLatestVersion:
+			v.IsLatestVersion = new(bool)
+			return d.ReadBool(schemas.CreateWorkflowResponse_IsLatestVersion, v.IsLatestVersion)
+		case schemas.CreateWorkflowResponse_RevisionId:
+			v.RevisionId = new(string)
+			return d.ReadString(schemas.CreateWorkflowResponse_RevisionId, v.RevisionId)
+		case schemas.CreateWorkflowResponse_Warnings:
+			return deserializeWarningMessages(d, schemas.CreateWorkflowResponse_Warnings, &v.Warnings)
+		case schemas.CreateWorkflowResponse_WorkflowArn:
+			v.WorkflowArn = new(string)
+			return d.ReadString(schemas.CreateWorkflowResponse_WorkflowArn, v.WorkflowArn)
+		case schemas.CreateWorkflowResponse_WorkflowStatus:
+			var ev string
+			if err := d.ReadString(schemas.CreateWorkflowResponse_WorkflowStatus, &ev); err != nil {
+				return err
+			}
+			v.WorkflowStatus = types.WorkflowStatus(ev)
+			return nil
+		case schemas.CreateWorkflowResponse_WorkflowVersion:
+			v.WorkflowVersion = new(string)
+			return d.ReadString(schemas.CreateWorkflowResponse_WorkflowVersion, v.WorkflowVersion)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateWorkflowMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateWorkflow, schemas.CreateWorkflowRequest, schemas.CreateWorkflowResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson10_serializeOpCreateWorkflow{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateWorkflow, schemas.CreateWorkflowRequest, schemas.CreateWorkflowResponse), output: &CreateWorkflowOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson10_deserializeOpCreateWorkflow{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateWorkflow"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -230,12 +333,6 @@ func (c *Client) addOperationCreateWorkflowMiddlewares(stack *middleware.Stack, 
 		return err
 	}
 	if err = addOpCreateWorkflowValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateWorkflow(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -248,12 +345,6 @@ func (c *Client) addOperationCreateWorkflowMiddlewares(stack *middleware.Stack, 
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -293,12 +384,4 @@ func (m *idempotencyToken_initializeOpCreateWorkflow) HandleInitialize(ctx conte
 }
 func addIdempotencyToken_opCreateWorkflowMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateWorkflow{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateWorkflow(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateWorkflow",
-	}
 }

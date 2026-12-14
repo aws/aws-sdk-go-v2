@@ -1,0 +1,4 @@
+400
+Content-Type: application/json
+
+{"__type":"InvalidRequestException","AthenaErrorCode":"__AthenaErrorCode__","Message":"__Message__"}

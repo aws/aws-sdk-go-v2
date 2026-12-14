@@ -5,10 +5,10 @@ package servicecatalog
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/servicecatalog/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/servicecatalog/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Gets information about the provisioned products that meet the specified
@@ -68,6 +68,38 @@ type SearchProvisionedProductsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SearchProvisionedProductsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SearchProvisionedProductsInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SearchProvisionedProductsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceptLanguage != nil {
+		s.WriteString(schemas.SearchProvisionedProductsInput_AcceptLanguage, *v.AcceptLanguage)
+	}
+	if v.AccessLevelFilter != nil {
+		s.WriteStruct(schemas.SearchProvisionedProductsInput_AccessLevelFilter)
+		v.AccessLevelFilter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Filters != nil {
+		serializeProvisionedProductFilters(s, schemas.SearchProvisionedProductsInput_Filters, v.Filters)
+	}
+	if v.PageSize != 0 {
+		s.WriteInt32(schemas.SearchProvisionedProductsInput_PageSize, v.PageSize)
+	}
+	if v.PageToken != nil {
+		s.WriteString(schemas.SearchProvisionedProductsInput_PageToken, *v.PageToken)
+	}
+	if v.SortBy != nil {
+		s.WriteString(schemas.SearchProvisionedProductsInput_SortBy, *v.SortBy)
+	}
+	if v.SortOrder != "" {
+		s.WriteString(schemas.SearchProvisionedProductsInput_SortOrder, string(v.SortOrder))
+	}
+}
+
 type SearchProvisionedProductsOutput struct {
 
 	// The page token to use to retrieve the next set of results. If there are no
@@ -86,74 +118,58 @@ type SearchProvisionedProductsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SearchProvisionedProductsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SearchProvisionedProductsOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SearchProvisionedProductsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextPageToken != nil {
+		s.WriteString(schemas.SearchProvisionedProductsOutput_NextPageToken, *v.NextPageToken)
+	}
+	if v.ProvisionedProducts != nil {
+		serializeProvisionedProductAttributes(s, schemas.SearchProvisionedProductsOutput_ProvisionedProducts, v.ProvisionedProducts)
+	}
+	if v.TotalResultsCount != 0 {
+		s.WriteInt32(schemas.SearchProvisionedProductsOutput_TotalResultsCount, v.TotalResultsCount)
+	}
+}
+func (v *SearchProvisionedProductsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SearchProvisionedProductsOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SearchProvisionedProductsOutput_NextPageToken:
+			v.NextPageToken = new(string)
+			return d.ReadString(schemas.SearchProvisionedProductsOutput_NextPageToken, v.NextPageToken)
+		case schemas.SearchProvisionedProductsOutput_ProvisionedProducts:
+			return deserializeProvisionedProductAttributes(d, schemas.SearchProvisionedProductsOutput_ProvisionedProducts, &v.ProvisionedProducts)
+		case schemas.SearchProvisionedProductsOutput_TotalResultsCount:
+			return d.ReadInt32(schemas.SearchProvisionedProductsOutput_TotalResultsCount, &v.TotalResultsCount)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationSearchProvisionedProductsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SearchProvisionedProducts, schemas.SearchProvisionedProductsInput, schemas.SearchProvisionedProductsOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpSearchProvisionedProducts{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SearchProvisionedProducts, schemas.SearchProvisionedProductsInput, schemas.SearchProvisionedProductsOutput), output: &SearchProvisionedProductsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpSearchProvisionedProducts{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "SearchProvisionedProducts"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opSearchProvisionedProducts(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -166,12 +182,6 @@ func (c *Client) addOperationSearchProvisionedProductsMiddlewares(stack *middlew
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -270,11 +280,3 @@ type SearchProvisionedProductsAPIClient interface {
 }
 
 var _ SearchProvisionedProductsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opSearchProvisionedProducts(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "SearchProvisionedProducts",
-	}
-}

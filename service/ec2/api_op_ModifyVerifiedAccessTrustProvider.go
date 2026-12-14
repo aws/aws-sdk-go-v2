@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies the configuration of the specified Amazon Web Services Verified Access
@@ -66,6 +66,47 @@ type ModifyVerifiedAccessTrustProviderInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyVerifiedAccessTrustProviderInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyVerifiedAccessTrustProviderRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyVerifiedAccessTrustProviderInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.ModifyVerifiedAccessTrustProviderRequest_ClientToken, *v.ClientToken)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ModifyVerifiedAccessTrustProviderRequest_Description, *v.Description)
+	}
+	if v.DeviceOptions != nil {
+		s.WriteStruct(schemas.ModifyVerifiedAccessTrustProviderRequest_DeviceOptions)
+		v.DeviceOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyVerifiedAccessTrustProviderRequest_DryRun, *v.DryRun)
+	}
+	if v.NativeApplicationOidcOptions != nil {
+		s.WriteStruct(schemas.ModifyVerifiedAccessTrustProviderRequest_NativeApplicationOidcOptions)
+		v.NativeApplicationOidcOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OidcOptions != nil {
+		s.WriteStruct(schemas.ModifyVerifiedAccessTrustProviderRequest_OidcOptions)
+		v.OidcOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SseSpecification != nil {
+		s.WriteStruct(schemas.ModifyVerifiedAccessTrustProviderRequest_SseSpecification)
+		v.SseSpecification.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VerifiedAccessTrustProviderId != nil {
+		s.WriteString(schemas.ModifyVerifiedAccessTrustProviderRequest_VerifiedAccessTrustProviderId, *v.VerifiedAccessTrustProviderId)
+	}
+}
+
 type ModifyVerifiedAccessTrustProviderOutput struct {
 
 	// Details about the Verified Access trust provider.
@@ -77,65 +118,44 @@ type ModifyVerifiedAccessTrustProviderOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyVerifiedAccessTrustProviderOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyVerifiedAccessTrustProviderResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyVerifiedAccessTrustProviderOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.VerifiedAccessTrustProvider != nil {
+		s.WriteStruct(schemas.ModifyVerifiedAccessTrustProviderResult_VerifiedAccessTrustProvider)
+		v.VerifiedAccessTrustProvider.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ModifyVerifiedAccessTrustProviderOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyVerifiedAccessTrustProviderResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyVerifiedAccessTrustProviderResult_VerifiedAccessTrustProvider:
+			v.VerifiedAccessTrustProvider = &types.VerifiedAccessTrustProvider{}
+			return v.VerifiedAccessTrustProvider.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyVerifiedAccessTrustProviderMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyVerifiedAccessTrustProvider, schemas.ModifyVerifiedAccessTrustProviderRequest, schemas.ModifyVerifiedAccessTrustProviderResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyVerifiedAccessTrustProvider{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyVerifiedAccessTrustProvider, schemas.ModifyVerifiedAccessTrustProviderRequest, schemas.ModifyVerifiedAccessTrustProviderResult), output: &ModifyVerifiedAccessTrustProviderOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyVerifiedAccessTrustProvider{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyVerifiedAccessTrustProvider"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -145,12 +165,6 @@ func (c *Client) addOperationModifyVerifiedAccessTrustProviderMiddlewares(stack 
 		return err
 	}
 	if err = addOpModifyVerifiedAccessTrustProviderValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyVerifiedAccessTrustProvider(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -163,12 +177,6 @@ func (c *Client) addOperationModifyVerifiedAccessTrustProviderMiddlewares(stack 
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -208,12 +216,4 @@ func (m *idempotencyToken_initializeOpModifyVerifiedAccessTrustProvider) HandleI
 }
 func addIdempotencyToken_opModifyVerifiedAccessTrustProviderMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpModifyVerifiedAccessTrustProvider{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opModifyVerifiedAccessTrustProvider(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyVerifiedAccessTrustProvider",
-	}
 }

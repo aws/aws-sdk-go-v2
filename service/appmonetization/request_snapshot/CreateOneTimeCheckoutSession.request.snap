@@ -1,0 +1,5 @@
+POST /apps/__AppId__/users/__UserId__/one-time-checkout-sessions?scope=sandbox
+
+Content-Type: application/json
+
+{"clientToken":"__ClientToken__","items":[{"oneTimePriceId":"__OneTimePriceId__","quantity":1},{"oneTimePriceId":"__OneTimePriceId__","quantity":1}],"returnUrl":"__ReturnUrl__"}

@@ -4,11 +4,10 @@ package rds
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -169,6 +168,42 @@ type RestoreDBInstanceToPointInTimeInput struct {
 	//
 	// [Configure IAM and your VPC]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-setup-orcl.html#custom-setup-orcl.iam-vpc
 	CustomIamInstanceProfile *string
+
+	// The identifier or the name of the DB capacity reservation to associate with
+	// this DB instance. You can specify the identifier, which has the prefix dbcr- ,
+	// or the reservation name. When you specify this parameter, the DB instance uses
+	// reserved capacity from the specified reservation.
+	//
+	// If you specify AvailabilityZone , Amazon RDS places the DB instance in that
+	// Availability Zone, and the reservation must cover it.
+	//
+	// Constraints:
+	//
+	//   - The reservation must reserve capacity for the DB instance class and the
+	//   database engine of the DB instance.
+	//
+	//   - If the reservation reserves capacity for a specific license model, the
+	//   license model of the DB instance must match it.
+	//
+	//   - The reservation must be in the active state, and it must not be past its end
+	//   date.
+	//
+	//   - If you specify AvailabilityZone , it must be one of the Availability Zones
+	//   of the reservation.
+	//
+	//   - For a Multi-AZ DB instance, the reservation must cover two or more
+	//   Availability Zones. A Multi-AZ DB instance uses one unit of reserved capacity in
+	//   each of two Availability Zones. If the reservation covers more than two
+	//   Availability Zones, Amazon RDS chooses the two that the DB instance uses.
+	//
+	//   - The reservation must have available capacity in each Availability Zone that
+	//   the DB instance uses.
+	//
+	//   - The DB subnet group must be in a VPC with default tenancy.
+	//
+	//   - The DB subnet group must cover each Availability Zone that the DB instance
+	//   uses.
+	DBCapacityReservationIdentifier *string
 
 	// The compute and memory capacity of the Amazon RDS DB instance, for example
 	// db.m4.large. Not all DB instance classes are available in all Amazon Web
@@ -338,6 +373,8 @@ type RestoreDBInstanceToPointInTimeInput struct {
 	//
 	//   - db2-ae
 	//
+	//   - db2-ce
+	//
 	//   - db2-se
 	//
 	//   - mariadb
@@ -369,7 +406,7 @@ type RestoreDBInstanceToPointInTimeInput struct {
 	//   - Must be compatible with the engine of the source.
 	Engine *string
 
-	// The life cycle type for this DB instance.
+	// The lifecycle type for this DB instance.
 	//
 	// By default, this value is set to open-source-rds-extended-support , which
 	// enrolls your DB instance into Amazon RDS Extended Support. At the end of
@@ -384,7 +421,7 @@ type RestoreDBInstanceToPointInTimeInput struct {
 	// version. For more information, see [Amazon RDS Extended Support with Amazon RDS]in the Amazon RDS User Guide.
 	//
 	// This setting applies only to RDS for MySQL and RDS for PostgreSQL. For Amazon
-	// Aurora DB instances, the life cycle type is managed by the DB cluster.
+	// Aurora DB instances, the engine lifecycle support is managed by the DB cluster.
 	//
 	// Valid Values: open-source-rds-extended-support |
 	// open-source-rds-extended-support-disabled
@@ -420,7 +457,7 @@ type RestoreDBInstanceToPointInTimeInput struct {
 	//
 	//   - RDS for MariaDB - general-public-license
 	//
-	//   - RDS for Microsoft SQL Server - license-included
+	//   - RDS for Microsoft SQL Server - license-included | bring-your-own-media
 	//
 	//   - RDS for MySQL - general-public-license
 	//
@@ -662,6 +699,174 @@ type RestoreDBInstanceToPointInTimeInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RestoreDBInstanceToPointInTimeInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RestoreDBInstanceToPointInTimeMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RestoreDBInstanceToPointInTimeInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdditionalStorageVolumes != nil {
+		serializeAdditionalStorageVolumesList(s, schemas.RestoreDBInstanceToPointInTimeMessage_AdditionalStorageVolumes, v.AdditionalStorageVolumes)
+	}
+	if v.AllocatedStorage != nil {
+		s.WriteInt32(schemas.RestoreDBInstanceToPointInTimeMessage_AllocatedStorage, *v.AllocatedStorage)
+	}
+	if v.AutoMinorVersionUpgrade != nil {
+		s.WriteBool(schemas.RestoreDBInstanceToPointInTimeMessage_AutoMinorVersionUpgrade, *v.AutoMinorVersionUpgrade)
+	}
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.BackupRetentionPeriod != nil {
+		s.WriteInt32(schemas.RestoreDBInstanceToPointInTimeMessage_BackupRetentionPeriod, *v.BackupRetentionPeriod)
+	}
+	if v.BackupTarget != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_BackupTarget, *v.BackupTarget)
+	}
+	if v.CACertificateIdentifier != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_CACertificateIdentifier, *v.CACertificateIdentifier)
+	}
+	if v.CopyTagsToSnapshot != nil {
+		s.WriteBool(schemas.RestoreDBInstanceToPointInTimeMessage_CopyTagsToSnapshot, *v.CopyTagsToSnapshot)
+	}
+	if v.CustomIamInstanceProfile != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_CustomIamInstanceProfile, *v.CustomIamInstanceProfile)
+	}
+	if v.DBCapacityReservationIdentifier != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_DBCapacityReservationIdentifier, *v.DBCapacityReservationIdentifier)
+	}
+	if v.DBInstanceClass != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_DBInstanceClass, *v.DBInstanceClass)
+	}
+	if v.DBName != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_DBName, *v.DBName)
+	}
+	if v.DBParameterGroupName != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_DBParameterGroupName, *v.DBParameterGroupName)
+	}
+	if v.DBSubnetGroupName != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_DBSubnetGroupName, *v.DBSubnetGroupName)
+	}
+	if v.DedicatedLogVolume != nil {
+		s.WriteBool(schemas.RestoreDBInstanceToPointInTimeMessage_DedicatedLogVolume, *v.DedicatedLogVolume)
+	}
+	if v.DeletionProtection != nil {
+		s.WriteBool(schemas.RestoreDBInstanceToPointInTimeMessage_DeletionProtection, *v.DeletionProtection)
+	}
+	if v.Domain != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_Domain, *v.Domain)
+	}
+	if v.DomainAuthSecretArn != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_DomainAuthSecretArn, *v.DomainAuthSecretArn)
+	}
+	if v.DomainDnsIps != nil {
+		serializeStringList(s, schemas.RestoreDBInstanceToPointInTimeMessage_DomainDnsIps, v.DomainDnsIps)
+	}
+	if v.DomainFqdn != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_DomainFqdn, *v.DomainFqdn)
+	}
+	if v.DomainIAMRoleName != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_DomainIAMRoleName, *v.DomainIAMRoleName)
+	}
+	if v.DomainOu != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_DomainOu, *v.DomainOu)
+	}
+	if v.EnableCloudwatchLogsExports != nil {
+		serializeLogTypeList(s, schemas.RestoreDBInstanceToPointInTimeMessage_EnableCloudwatchLogsExports, v.EnableCloudwatchLogsExports)
+	}
+	if v.EnableCustomerOwnedIp != nil {
+		s.WriteBool(schemas.RestoreDBInstanceToPointInTimeMessage_EnableCustomerOwnedIp, *v.EnableCustomerOwnedIp)
+	}
+	if v.EnableIAMDatabaseAuthentication != nil {
+		s.WriteBool(schemas.RestoreDBInstanceToPointInTimeMessage_EnableIAMDatabaseAuthentication, *v.EnableIAMDatabaseAuthentication)
+	}
+	if v.Engine != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_Engine, *v.Engine)
+	}
+	if v.EngineLifecycleSupport != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_EngineLifecycleSupport, *v.EngineLifecycleSupport)
+	}
+	if v.Iops != nil {
+		s.WriteInt32(schemas.RestoreDBInstanceToPointInTimeMessage_Iops, *v.Iops)
+	}
+	if v.LicenseModel != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_LicenseModel, *v.LicenseModel)
+	}
+	if v.ManageMasterUserPassword != nil {
+		s.WriteBool(schemas.RestoreDBInstanceToPointInTimeMessage_ManageMasterUserPassword, *v.ManageMasterUserPassword)
+	}
+	if v.MasterUserSecretKmsKeyId != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_MasterUserSecretKmsKeyId, *v.MasterUserSecretKmsKeyId)
+	}
+	if v.MaxAllocatedStorage != nil {
+		s.WriteInt32(schemas.RestoreDBInstanceToPointInTimeMessage_MaxAllocatedStorage, *v.MaxAllocatedStorage)
+	}
+	if v.MultiAZ != nil {
+		s.WriteBool(schemas.RestoreDBInstanceToPointInTimeMessage_MultiAZ, *v.MultiAZ)
+	}
+	if v.NetworkType != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_NetworkType, *v.NetworkType)
+	}
+	if v.OptionGroupName != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_OptionGroupName, *v.OptionGroupName)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.RestoreDBInstanceToPointInTimeMessage_Port, *v.Port)
+	}
+	if v.PreferredBackupWindow != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_PreferredBackupWindow, *v.PreferredBackupWindow)
+	}
+	if v.ProcessorFeatures != nil {
+		serializeProcessorFeatureList(s, schemas.RestoreDBInstanceToPointInTimeMessage_ProcessorFeatures, v.ProcessorFeatures)
+	}
+	if v.PubliclyAccessible != nil {
+		s.WriteBool(schemas.RestoreDBInstanceToPointInTimeMessage_PubliclyAccessible, *v.PubliclyAccessible)
+	}
+	if v.RestoreTime != nil {
+		s.WriteTime(schemas.RestoreDBInstanceToPointInTimeMessage_RestoreTime, *v.RestoreTime)
+	}
+	if v.SourceDBInstanceAutomatedBackupsArn != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_SourceDBInstanceAutomatedBackupsArn, *v.SourceDBInstanceAutomatedBackupsArn)
+	}
+	if v.SourceDBInstanceIdentifier != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_SourceDBInstanceIdentifier, *v.SourceDBInstanceIdentifier)
+	}
+	if v.SourceDbiResourceId != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_SourceDbiResourceId, *v.SourceDbiResourceId)
+	}
+	if v.StorageThroughput != nil {
+		s.WriteInt32(schemas.RestoreDBInstanceToPointInTimeMessage_StorageThroughput, *v.StorageThroughput)
+	}
+	if v.StorageType != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_StorageType, *v.StorageType)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.RestoreDBInstanceToPointInTimeMessage_TagSpecifications, v.TagSpecifications)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.RestoreDBInstanceToPointInTimeMessage_Tags, v.Tags)
+	}
+	if v.TargetDBInstanceIdentifier != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_TargetDBInstanceIdentifier, *v.TargetDBInstanceIdentifier)
+	}
+	if v.TdeCredentialArn != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_TdeCredentialArn, *v.TdeCredentialArn)
+	}
+	if v.TdeCredentialPassword != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_TdeCredentialPassword, *v.TdeCredentialPassword)
+	}
+	if v.UseDefaultProcessorFeatures != nil {
+		s.WriteBool(schemas.RestoreDBInstanceToPointInTimeMessage_UseDefaultProcessorFeatures, *v.UseDefaultProcessorFeatures)
+	}
+	if v.UseLatestRestorableTime != nil {
+		s.WriteBool(schemas.RestoreDBInstanceToPointInTimeMessage_UseLatestRestorableTime, *v.UseLatestRestorableTime)
+	}
+	if v.VpcSecurityGroupIds != nil {
+		serializeVpcSecurityGroupIdList(s, schemas.RestoreDBInstanceToPointInTimeMessage_VpcSecurityGroupIds, v.VpcSecurityGroupIds)
+	}
+}
+
 type RestoreDBInstanceToPointInTimeOutput struct {
 
 	// Contains the details of an Amazon RDS DB instance.
@@ -679,77 +884,50 @@ type RestoreDBInstanceToPointInTimeOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RestoreDBInstanceToPointInTimeOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RestoreDBInstanceToPointInTimeResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RestoreDBInstanceToPointInTimeOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DBInstance != nil {
+		s.WriteStruct(schemas.RestoreDBInstanceToPointInTimeResult_DBInstance)
+		v.DBInstance.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RestoreDBInstanceToPointInTimeOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RestoreDBInstanceToPointInTimeResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RestoreDBInstanceToPointInTimeResult_DBInstance:
+			v.DBInstance = &types.DBInstance{}
+			return v.DBInstance.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationRestoreDBInstanceToPointInTimeMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RestoreDBInstanceToPointInTime, schemas.RestoreDBInstanceToPointInTimeMessage, schemas.RestoreDBInstanceToPointInTimeResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpRestoreDBInstanceToPointInTime{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RestoreDBInstanceToPointInTime, schemas.RestoreDBInstanceToPointInTimeMessage, schemas.RestoreDBInstanceToPointInTimeResult), output: &RestoreDBInstanceToPointInTimeOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpRestoreDBInstanceToPointInTime{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "RestoreDBInstanceToPointInTime"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpRestoreDBInstanceToPointInTimeValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opRestoreDBInstanceToPointInTime(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -764,22 +942,8 @@ func (c *Client) addOperationRestoreDBInstanceToPointInTimeMiddlewares(stack *mi
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opRestoreDBInstanceToPointInTime(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "RestoreDBInstanceToPointInTime",
-	}
 }

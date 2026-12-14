@@ -4,18 +4,32 @@ package elasticbeanstalk
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elasticbeanstalk/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elasticbeanstalk/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
-// Retrieves detailed information about the health of instances in your AWS
-// Elastic Beanstalk. This operation requires [enhanced health reporting].
+// Retrieves detailed information about the health of instances in your Elastic
+// Beanstalk environments. This operation requires [enhanced health reporting].
+//
+// This action only returns information about environments that the calling
+// principle has IAM permissions to access. For example, consider a case where a
+// user only has permission to access one of three environments. When the user
+// calls this action, the response will only include the one environment that the
+// user has permission to access instead of all three environments. If the user
+// doesn’t have access to any of the environments an empty result is returned.
+//
+// The [AWSElasticBeanstalkReadOnly] managed policy allows operators to view information about resources
+// related to Elastic Beanstalk environments. For more information, see [Managing Elastic Beanstalk user policies]in the
+// Elastic Beanstalk Developer Guide. For detailed instructions to attach a policy
+// to a user or group, see the section [Controlling access with managed policies]in the same topic.
 //
 // [enhanced health reporting]: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/health-enhanced.html
+// [AWSElasticBeanstalkReadOnly]: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSElasticBeanstalkReadOnly.html
+// [Managing Elastic Beanstalk user policies]: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.iam.managed-policies.html
+// [Controlling access with managed policies]: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.iam.managed-policies.html#iam-userpolicies-managed
 func (c *Client) DescribeInstancesHealth(ctx context.Context, params *DescribeInstancesHealthInput, optFns ...func(*Options)) (*DescribeInstancesHealthOutput, error) {
 	if params == nil {
 		params = &DescribeInstancesHealthInput{}
@@ -39,10 +53,10 @@ type DescribeInstancesHealthInput struct {
 	// instances.
 	AttributeNames []types.InstancesHealthAttribute
 
-	// Specify the AWS Elastic Beanstalk environment by ID.
+	// Specify the Elastic Beanstalk environment by ID.
 	EnvironmentId *string
 
-	// Specify the AWS Elastic Beanstalk environment by name.
+	// Specify the Elastic Beanstalk environment by name.
 	EnvironmentName *string
 
 	// Specify the pagination token returned by a previous call.
@@ -51,7 +65,28 @@ type DescribeInstancesHealthInput struct {
 	noSmithyDocumentSerde
 }
 
-// Detailed health information about the Amazon EC2 instances in an AWS Elastic
+func (v *DescribeInstancesHealthInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeInstancesHealthRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeInstancesHealthInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributeNames != nil {
+		serializeInstancesHealthAttributes(s, schemas.DescribeInstancesHealthRequest_AttributeNames, v.AttributeNames)
+	}
+	if v.EnvironmentId != nil {
+		s.WriteString(schemas.DescribeInstancesHealthRequest_EnvironmentId, *v.EnvironmentId)
+	}
+	if v.EnvironmentName != nil {
+		s.WriteString(schemas.DescribeInstancesHealthRequest_EnvironmentName, *v.EnvironmentName)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeInstancesHealthRequest_NextToken, *v.NextToken)
+	}
+}
+
+// Detailed health information about the Amazon EC2 instances in an Elastic
 // Beanstalk environment.
 type DescribeInstancesHealthOutput struct {
 
@@ -73,74 +108,56 @@ type DescribeInstancesHealthOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeInstancesHealthOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeInstancesHealthResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeInstancesHealthOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InstanceHealthList != nil {
+		serializeInstanceHealthList(s, schemas.DescribeInstancesHealthResult_InstanceHealthList, v.InstanceHealthList)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeInstancesHealthResult_NextToken, *v.NextToken)
+	}
+	if v.RefreshedAt != nil {
+		s.WriteTime(schemas.DescribeInstancesHealthResult_RefreshedAt, *v.RefreshedAt)
+	}
+}
+func (v *DescribeInstancesHealthOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeInstancesHealthResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeInstancesHealthResult_InstanceHealthList:
+			return deserializeInstanceHealthList(d, schemas.DescribeInstancesHealthResult_InstanceHealthList, &v.InstanceHealthList)
+		case schemas.DescribeInstancesHealthResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeInstancesHealthResult_NextToken, v.NextToken)
+		case schemas.DescribeInstancesHealthResult_RefreshedAt:
+			v.RefreshedAt = new(time.Time)
+			return d.ReadTime(schemas.DescribeInstancesHealthResult_RefreshedAt, v.RefreshedAt)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeInstancesHealthMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeInstancesHealth, schemas.DescribeInstancesHealthRequest, schemas.DescribeInstancesHealthResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeInstancesHealth{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeInstancesHealth, schemas.DescribeInstancesHealthRequest, schemas.DescribeInstancesHealthResult), output: &DescribeInstancesHealthOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeInstancesHealth{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeInstancesHealth"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeInstancesHealth(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -155,22 +172,8 @@ func (c *Client) addOperationDescribeInstancesHealthMiddlewares(stack *middlewar
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDescribeInstancesHealth(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeInstancesHealth",
-	}
 }

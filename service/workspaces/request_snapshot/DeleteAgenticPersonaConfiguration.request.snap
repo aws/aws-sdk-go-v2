@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/DeleteAgenticPersonaConfiguration
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿xAgenticPersonaConfigurationIdx!__AgenticPersonaConfigurationId__ÿ

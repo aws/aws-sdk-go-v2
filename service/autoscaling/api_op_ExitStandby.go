@@ -4,11 +4,10 @@ package autoscaling
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/autoscaling/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/autoscaling/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Moves the specified instances out of the standby state.
@@ -47,6 +46,33 @@ type ExitStandbyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ExitStandbyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExitStandbyQuery)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExitStandbyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoScalingGroupName != nil {
+		s.WriteString(schemas.ExitStandbyQuery_AutoScalingGroupName, *v.AutoScalingGroupName)
+	}
+	if v.InstanceIds != nil {
+		serializeInstanceIds(s, schemas.ExitStandbyQuery_InstanceIds, v.InstanceIds)
+	}
+}
+func (v *ExitStandbyInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExitStandbyQuery, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExitStandbyQuery_AutoScalingGroupName:
+			v.AutoScalingGroupName = new(string)
+			return d.ReadString(schemas.ExitStandbyQuery_AutoScalingGroupName, v.AutoScalingGroupName)
+		case schemas.ExitStandbyQuery_InstanceIds:
+			return deserializeInstanceIds(d, schemas.ExitStandbyQuery_InstanceIds, &v.InstanceIds)
+		}
+		return nil
+	})
+}
+
 type ExitStandbyOutput struct {
 
 	// The activities related to moving instances out of Standby mode.
@@ -58,77 +84,47 @@ type ExitStandbyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ExitStandbyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExitStandbyAnswer)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExitStandbyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Activities != nil {
+		serializeActivities(s, schemas.ExitStandbyAnswer_Activities, v.Activities)
+	}
+}
+func (v *ExitStandbyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExitStandbyAnswer, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExitStandbyAnswer_Activities:
+			return deserializeActivities(d, schemas.ExitStandbyAnswer_Activities, &v.Activities)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationExitStandbyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ExitStandby, schemas.ExitStandbyQuery, schemas.ExitStandbyAnswer)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpExitStandby{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ExitStandby, schemas.ExitStandbyQuery, schemas.ExitStandbyAnswer), output: &ExitStandbyOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpExitStandby{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ExitStandby"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpExitStandbyValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opExitStandby(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -143,22 +139,8 @@ func (c *Client) addOperationExitStandbyMiddlewares(stack *middleware.Stack, opt
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opExitStandby(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ExitStandby",
-	}
 }

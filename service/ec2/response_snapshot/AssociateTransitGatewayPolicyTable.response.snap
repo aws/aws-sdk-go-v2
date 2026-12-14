@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<AssociateTransitGatewayPolicyTableResponse><association><resourceId>__ResourceId__</resourceId><resourceType>vpc</resourceType><state>associating</state><transitGatewayAttachmentId>__TransitGatewayAttachmentId__</transitGatewayAttachmentId><transitGatewayPolicyTableId>__TransitGatewayPolicyTableId__</transitGatewayPolicyTableId></association></AssociateTransitGatewayPolicyTableResponse>

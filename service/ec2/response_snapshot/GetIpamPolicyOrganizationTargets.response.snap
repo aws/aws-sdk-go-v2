@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetIpamPolicyOrganizationTargetsResponse><nextToken>__NextToken__</nextToken><organizationTargetSet><item><organizationTargetId>__OrganizationTargetId__</organizationTargetId></item><item><organizationTargetId>__OrganizationTargetId__</organizationTargetId></item></organizationTargetSet></GetIpamPolicyOrganizationTargetsResponse>

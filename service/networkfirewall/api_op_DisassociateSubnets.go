@@ -4,16 +4,21 @@ package networkfirewall
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/networkfirewall/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/networkfirewall/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Removes the specified subnet associations from the firewall. This removes the
 // firewall endpoints from the subnets and removes any network filtering
 // protections that the endpoints were providing.
+//
+// For a proxy mode firewall, this also removes the firewall's proxy DNS record in
+// the Availability Zone and detaches the Availability Zone's NAT gateway from the
+// firewall. Network Firewall keeps the NAT gateway. You can't remove the
+// firewall's last Availability Zone. To do that, delete the firewall. If a VPC
+// endpoint association exists in the Availability Zone, delete it first.
 func (c *Client) DisassociateSubnets(ctx context.Context, params *DisassociateSubnetsInput, optFns ...func(*Options)) (*DisassociateSubnetsOutput, error) {
 	if params == nil {
 		params = &DisassociateSubnetsInput{}
@@ -66,6 +71,27 @@ type DisassociateSubnetsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisassociateSubnetsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisassociateSubnetsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisassociateSubnetsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FirewallArn != nil {
+		s.WriteString(schemas.DisassociateSubnetsRequest_FirewallArn, *v.FirewallArn)
+	}
+	if v.FirewallName != nil {
+		s.WriteString(schemas.DisassociateSubnetsRequest_FirewallName, *v.FirewallName)
+	}
+	if v.SubnetIds != nil {
+		serializeAzSubnets(s, schemas.DisassociateSubnetsRequest_SubnetIds, v.SubnetIds)
+	}
+	if v.UpdateToken != nil {
+		s.WriteString(schemas.DisassociateSubnetsRequest_UpdateToken, *v.UpdateToken)
+	}
+}
+
 type DisassociateSubnetsOutput struct {
 
 	// The Amazon Resource Name (ARN) of the firewall.
@@ -100,77 +126,68 @@ type DisassociateSubnetsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisassociateSubnetsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisassociateSubnetsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisassociateSubnetsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FirewallArn != nil {
+		s.WriteString(schemas.DisassociateSubnetsResponse_FirewallArn, *v.FirewallArn)
+	}
+	if v.FirewallName != nil {
+		s.WriteString(schemas.DisassociateSubnetsResponse_FirewallName, *v.FirewallName)
+	}
+	if v.SubnetMappings != nil {
+		serializeSubnetMappings(s, schemas.DisassociateSubnetsResponse_SubnetMappings, v.SubnetMappings)
+	}
+	if v.UpdateToken != nil {
+		s.WriteString(schemas.DisassociateSubnetsResponse_UpdateToken, *v.UpdateToken)
+	}
+}
+func (v *DisassociateSubnetsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DisassociateSubnetsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DisassociateSubnetsResponse_FirewallArn:
+			v.FirewallArn = new(string)
+			return d.ReadString(schemas.DisassociateSubnetsResponse_FirewallArn, v.FirewallArn)
+		case schemas.DisassociateSubnetsResponse_FirewallName:
+			v.FirewallName = new(string)
+			return d.ReadString(schemas.DisassociateSubnetsResponse_FirewallName, v.FirewallName)
+		case schemas.DisassociateSubnetsResponse_SubnetMappings:
+			return deserializeSubnetMappings(d, schemas.DisassociateSubnetsResponse_SubnetMappings, &v.SubnetMappings)
+		case schemas.DisassociateSubnetsResponse_UpdateToken:
+			v.UpdateToken = new(string)
+			return d.ReadString(schemas.DisassociateSubnetsResponse_UpdateToken, v.UpdateToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDisassociateSubnetsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisassociateSubnets, schemas.DisassociateSubnetsRequest, schemas.DisassociateSubnetsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson10_serializeOpDisassociateSubnets{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisassociateSubnets, schemas.DisassociateSubnetsRequest, schemas.DisassociateSubnetsResponse), output: &DisassociateSubnetsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson10_deserializeOpDisassociateSubnets{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DisassociateSubnets"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDisassociateSubnetsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDisassociateSubnets(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -185,22 +202,8 @@ func (c *Client) addOperationDisassociateSubnetsMiddlewares(stack *middleware.St
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDisassociateSubnets(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DisassociateSubnets",
-	}
 }

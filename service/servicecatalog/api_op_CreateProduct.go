@@ -5,10 +5,10 @@ package servicecatalog
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/servicecatalog/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/servicecatalog/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a product.
@@ -101,6 +101,58 @@ type CreateProductInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateProductInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateProductInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateProductInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceptLanguage != nil {
+		s.WriteString(schemas.CreateProductInput_AcceptLanguage, *v.AcceptLanguage)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateProductInput_Description, *v.Description)
+	}
+	if v.Distributor != nil {
+		s.WriteString(schemas.CreateProductInput_Distributor, *v.Distributor)
+	}
+	if v.IdempotencyToken != nil {
+		s.WriteString(schemas.CreateProductInput_IdempotencyToken, *v.IdempotencyToken)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateProductInput_Name, *v.Name)
+	}
+	if v.Owner != nil {
+		s.WriteString(schemas.CreateProductInput_Owner, *v.Owner)
+	}
+	if v.ProductType != "" {
+		s.WriteString(schemas.CreateProductInput_ProductType, string(v.ProductType))
+	}
+	if v.ProvisioningArtifactParameters != nil {
+		s.WriteStruct(schemas.CreateProductInput_ProvisioningArtifactParameters)
+		v.ProvisioningArtifactParameters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourceConnection != nil {
+		s.WriteStruct(schemas.CreateProductInput_SourceConnection)
+		v.SourceConnection.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SupportDescription != nil {
+		s.WriteString(schemas.CreateProductInput_SupportDescription, *v.SupportDescription)
+	}
+	if v.SupportEmail != nil {
+		s.WriteString(schemas.CreateProductInput_SupportEmail, *v.SupportEmail)
+	}
+	if v.SupportUrl != nil {
+		s.WriteString(schemas.CreateProductInput_SupportUrl, *v.SupportUrl)
+	}
+	if v.Tags != nil {
+		serializeAddTags(s, schemas.CreateProductInput_Tags, v.Tags)
+	}
+}
+
 type CreateProductOutput struct {
 
 	// Information about the product view.
@@ -118,65 +170,60 @@ type CreateProductOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateProductOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateProductOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateProductOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ProductViewDetail != nil {
+		s.WriteStruct(schemas.CreateProductOutput_ProductViewDetail)
+		v.ProductViewDetail.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProvisioningArtifactDetail != nil {
+		s.WriteStruct(schemas.CreateProductOutput_ProvisioningArtifactDetail)
+		v.ProvisioningArtifactDetail.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateProductOutput_Tags, v.Tags)
+	}
+}
+func (v *CreateProductOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateProductOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateProductOutput_ProductViewDetail:
+			v.ProductViewDetail = &types.ProductViewDetail{}
+			return v.ProductViewDetail.Deserialize(d)
+		case schemas.CreateProductOutput_ProvisioningArtifactDetail:
+			v.ProvisioningArtifactDetail = &types.ProvisioningArtifactDetail{}
+			return v.ProvisioningArtifactDetail.Deserialize(d)
+		case schemas.CreateProductOutput_Tags:
+			return deserializeTags(d, schemas.CreateProductOutput_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateProductMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateProduct, schemas.CreateProductInput, schemas.CreateProductOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpCreateProduct{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateProduct, schemas.CreateProductInput, schemas.CreateProductOutput), output: &CreateProductOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpCreateProduct{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateProduct"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -186,12 +233,6 @@ func (c *Client) addOperationCreateProductMiddlewares(stack *middleware.Stack, o
 		return err
 	}
 	if err = addOpCreateProductValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateProduct(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -204,12 +245,6 @@ func (c *Client) addOperationCreateProductMiddlewares(stack *middleware.Stack, o
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -249,12 +284,4 @@ func (m *idempotencyToken_initializeOpCreateProduct) HandleInitialize(ctx contex
 }
 func addIdempotencyToken_opCreateProductMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateProduct{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateProduct(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateProduct",
-	}
 }

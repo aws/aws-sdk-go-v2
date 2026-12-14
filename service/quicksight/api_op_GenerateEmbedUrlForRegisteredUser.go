@@ -4,17 +4,16 @@ package quicksight
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/quicksight/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/quicksight/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
-// Generates an embed URL that you can use to embed an Amazon Quick experience in
-// your website. This action can be used for any type of user registered in an
-// Amazon Quick account. Before you use this action, make sure that you have
-// configured the relevant Amazon Quick resource and permissions.
+// Generates an embed URL that you can use to embed an Quick experience in your
+// website. This action can be used for any type of user registered in an Quick
+// account. Before you use this action, make sure that you have configured the
+// relevant Quick resource and permissions.
 //
 // The following rules apply to the generated URL:
 //
@@ -29,15 +28,15 @@ import (
 //	(maximum). The default session duration is 10 hours.
 //
 //	- You are charged only when the URL is used or there is interaction with
-//	Amazon Quick.
+//	Quick.
 //
-// For more information, see [Embedded Analytics] in the Amazon Quick User Guide.
+// For more information, see [Embedded Analytics] in the Quick User Guide.
 //
 // For more information about the high-level steps for embedding and for an
-// interactive demo of the ways you can customize embedding, visit the [Amazon Quick Developer Portal].
+// interactive demo of the ways you can customize embedding, visit the [Quick Developer Portal].
 //
 // [Embedded Analytics]: https://docs.aws.amazon.com/quicksight/latest/user/embedded-analytics.html
-// [Amazon Quick Developer Portal]: https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-portal.html
+// [Quick Developer Portal]: https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-portal.html
 // [SessionLifetimeInMinutes]: https://docs.aws.amazon.com/quicksight/latest/APIReference/API_GenerateEmbedUrlForRegisteredUser.html#QS-GenerateEmbedUrlForRegisteredUser-request-SessionLifetimeInMinutes
 func (c *Client) GenerateEmbedUrlForRegisteredUser(ctx context.Context, params *GenerateEmbedUrlForRegisteredUserInput, optFns ...func(*Options)) (*GenerateEmbedUrlForRegisteredUserOutput, error) {
 	if params == nil {
@@ -93,6 +92,32 @@ type GenerateEmbedUrlForRegisteredUserInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GenerateEmbedUrlForRegisteredUserInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GenerateEmbedUrlForRegisteredUserRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GenerateEmbedUrlForRegisteredUserInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllowedDomains != nil {
+		serializeStringList(s, schemas.GenerateEmbedUrlForRegisteredUserRequest_AllowedDomains, v.AllowedDomains)
+	}
+	if v.AwsAccountId != nil {
+		s.WriteString(schemas.GenerateEmbedUrlForRegisteredUserRequest_AwsAccountId, *v.AwsAccountId)
+	}
+	if v.ExperienceConfiguration != nil {
+		s.WriteStruct(schemas.GenerateEmbedUrlForRegisteredUserRequest_ExperienceConfiguration)
+		v.ExperienceConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SessionLifetimeInMinutes != nil {
+		s.WriteInt64(schemas.GenerateEmbedUrlForRegisteredUserRequest_SessionLifetimeInMinutes, *v.SessionLifetimeInMinutes)
+	}
+	if v.UserArn != nil {
+		s.WriteString(schemas.GenerateEmbedUrlForRegisteredUserRequest_UserArn, *v.UserArn)
+	}
+}
+
 type GenerateEmbedUrlForRegisteredUserOutput struct {
 
 	// The embed URL for the Amazon Quick Sight dashboard, visual, Q search bar,
@@ -117,77 +142,57 @@ type GenerateEmbedUrlForRegisteredUserOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GenerateEmbedUrlForRegisteredUserOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GenerateEmbedUrlForRegisteredUserResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GenerateEmbedUrlForRegisteredUserOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EmbedUrl != nil {
+		s.WriteString(schemas.GenerateEmbedUrlForRegisteredUserResponse_EmbedUrl, *v.EmbedUrl)
+	}
+	if v.RequestId != nil {
+		s.WriteString(schemas.GenerateEmbedUrlForRegisteredUserResponse_RequestId, *v.RequestId)
+	}
+	s.WriteInt32(schemas.GenerateEmbedUrlForRegisteredUserResponse_Status, v.Status)
+}
+func (v *GenerateEmbedUrlForRegisteredUserOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GenerateEmbedUrlForRegisteredUserResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GenerateEmbedUrlForRegisteredUserResponse_EmbedUrl:
+			v.EmbedUrl = new(string)
+			return d.ReadString(schemas.GenerateEmbedUrlForRegisteredUserResponse_EmbedUrl, v.EmbedUrl)
+		case schemas.GenerateEmbedUrlForRegisteredUserResponse_RequestId:
+			v.RequestId = new(string)
+			return d.ReadString(schemas.GenerateEmbedUrlForRegisteredUserResponse_RequestId, v.RequestId)
+		case schemas.GenerateEmbedUrlForRegisteredUserResponse_Status:
+			return d.ReadInt32(schemas.GenerateEmbedUrlForRegisteredUserResponse_Status, &v.Status)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGenerateEmbedUrlForRegisteredUserMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GenerateEmbedUrlForRegisteredUser, schemas.GenerateEmbedUrlForRegisteredUserRequest, schemas.GenerateEmbedUrlForRegisteredUserResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGenerateEmbedUrlForRegisteredUser{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GenerateEmbedUrlForRegisteredUser, schemas.GenerateEmbedUrlForRegisteredUserRequest, schemas.GenerateEmbedUrlForRegisteredUserResponse), output: &GenerateEmbedUrlForRegisteredUserOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGenerateEmbedUrlForRegisteredUser{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GenerateEmbedUrlForRegisteredUser"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGenerateEmbedUrlForRegisteredUserValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGenerateEmbedUrlForRegisteredUser(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -202,22 +207,8 @@ func (c *Client) addOperationGenerateEmbedUrlForRegisteredUserMiddlewares(stack 
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGenerateEmbedUrlForRegisteredUser(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GenerateEmbedUrlForRegisteredUser",
-	}
 }

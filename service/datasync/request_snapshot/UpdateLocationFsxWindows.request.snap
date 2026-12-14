@@ -1,0 +1,7 @@
+POST /service/FmrsService/operation/UpdateLocationFsxWindows
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿oCmkSecretConfig¿iKmsKeyArnm__KmsKeyArn__iSecretArnm__SecretArn__ÿrCustomSecretConfig¿sSecretAccessRoleArnw__SecretAccessRoleArn__iSecretArnm__SecretArn__ÿfDomainj__Domain__kLocationArno__LocationArn__hPasswordl__Password__lSubdirectoryp__Subdirectory__dUserh__User__ÿ

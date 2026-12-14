@@ -5,10 +5,10 @@ package sns
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/sns/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/sns/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Lists the endpoints and endpoint attributes for devices in a supported push
@@ -53,6 +53,21 @@ type ListEndpointsByPlatformApplicationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListEndpointsByPlatformApplicationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListEndpointsByPlatformApplicationInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListEndpointsByPlatformApplicationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListEndpointsByPlatformApplicationInput_NextToken, *v.NextToken)
+	}
+	if v.PlatformApplicationArn != nil {
+		s.WriteString(schemas.ListEndpointsByPlatformApplicationInput_PlatformApplicationArn, *v.PlatformApplicationArn)
+	}
+}
+
 // Response for ListEndpointsByPlatformApplication action.
 type ListEndpointsByPlatformApplicationOutput struct {
 
@@ -69,77 +84,53 @@ type ListEndpointsByPlatformApplicationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListEndpointsByPlatformApplicationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListEndpointsByPlatformApplicationResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListEndpointsByPlatformApplicationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Endpoints != nil {
+		serializeListOfEndpoints(s, schemas.ListEndpointsByPlatformApplicationResponse_Endpoints, v.Endpoints)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListEndpointsByPlatformApplicationResponse_NextToken, *v.NextToken)
+	}
+}
+func (v *ListEndpointsByPlatformApplicationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListEndpointsByPlatformApplicationResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListEndpointsByPlatformApplicationResponse_Endpoints:
+			return deserializeListOfEndpoints(d, schemas.ListEndpointsByPlatformApplicationResponse_Endpoints, &v.Endpoints)
+		case schemas.ListEndpointsByPlatformApplicationResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListEndpointsByPlatformApplicationResponse_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListEndpointsByPlatformApplicationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListEndpointsByPlatformApplication, schemas.ListEndpointsByPlatformApplicationInput, schemas.ListEndpointsByPlatformApplicationResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpListEndpointsByPlatformApplication{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListEndpointsByPlatformApplication, schemas.ListEndpointsByPlatformApplicationInput, schemas.ListEndpointsByPlatformApplicationResponse), output: &ListEndpointsByPlatformApplicationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpListEndpointsByPlatformApplication{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListEndpointsByPlatformApplication"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpListEndpointsByPlatformApplicationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListEndpointsByPlatformApplication(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -152,12 +143,6 @@ func (c *Client) addOperationListEndpointsByPlatformApplicationMiddlewares(stack
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -249,11 +234,3 @@ type ListEndpointsByPlatformApplicationAPIClient interface {
 }
 
 var _ ListEndpointsByPlatformApplicationAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListEndpointsByPlatformApplication(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListEndpointsByPlatformApplication",
-	}
-}

@@ -25,6 +25,7 @@ func TestInteg_PresigPost(t *testing.T) {
 	cases := map[string]struct {
 		params             s3.PutObjectInput
 		conditions         []interface{}
+		perCallCredentials bool
 		expectedStatusCode int
 	}{
 		"standard": {
@@ -42,6 +43,13 @@ func TestInteg_PresigPost(t *testing.T) {
 			},
 			expectedStatusCode: http.StatusBadRequest,
 		},
+		// The client is built with invalid credentials and the valid ones are
+		// passed per call, so S3 only accepts the upload if the policy is
+		// signed with the per-call credentials.
+		"per-call credentials": {
+			params:             s3.PutObjectInput{},
+			perCallCredentials: true,
+		},
 	}
 
 	for name, c := range cases {
@@ -55,6 +63,17 @@ func TestInteg_PresigPost(t *testing.T) {
 				t.Fatalf("failed to load config, %v", err)
 			}
 
+			validCredentials := cfg.Credentials
+			var clientOptions []func(*s3.Options)
+			if c.perCallCredentials {
+				cfg.Credentials = aws.CredentialsProviderFunc(func(context.Context) (aws.Credentials, error) {
+					return aws.Credentials{AccessKeyID: "AKIDINVALID", SecretAccessKey: "invalid"}, nil
+				})
+				clientOptions = append(clientOptions, func(o *s3.Options) {
+					o.Credentials = validCredentials
+				})
+			}
+
 			client := s3.NewFromConfig(cfg)
 
 			// construct a put object
@@ -65,15 +84,10 @@ func TestInteg_PresigPost(t *testing.T) {
 				params.Key = aws.String(integrationtest.UniqueID())
 			}
 			params.Bucket = &setupMetadata.Buckets.Source.Name
-			var presignRequest *s3.PresignedPostRequest
-			if c.conditions != nil {
-				presignRequest, err = presignerClient.PresignPostObject(ctx, &params, func(opts *s3.PresignPostOptions) {
-					opts.Conditions = c.conditions
-				})
-
-			} else {
-				presignRequest, err = presignerClient.PresignPostObject(ctx, &params)
-			}
+			presignRequest, err := presignerClient.PresignPostObject(ctx, &params, func(opts *s3.PresignPostOptions) {
+				opts.Conditions = c.conditions
+				opts.ClientOptions = append(opts.ClientOptions, clientOptions...)
+			})
 			if err != nil {
 				t.Fatalf("expect no error, got %v", err)
 			}
@@ -104,7 +118,7 @@ func TestInteg_PresigPost(t *testing.T) {
 			}
 
 			// This could be a regular GetObject call, but since we already have a presigner client available
-			getRequest, err := presignerClient.PresignGetObject(ctx, getObjectInput)
+			getRequest, err := presignerClient.PresignGetObject(ctx, getObjectInput, s3.WithPresignClientFromClientOptions(clientOptions...))
 			if err != nil {
 				t.Errorf("expect no error, got %v", err)
 			}

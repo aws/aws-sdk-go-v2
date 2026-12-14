@@ -4,11 +4,10 @@ package cloudformation
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudformation/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a template from existing resources that are not already managed with
@@ -54,6 +53,29 @@ type CreateGeneratedTemplateInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateGeneratedTemplateInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateGeneratedTemplateInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateGeneratedTemplateInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GeneratedTemplateName != nil {
+		s.WriteString(schemas.CreateGeneratedTemplateInput_GeneratedTemplateName, *v.GeneratedTemplateName)
+	}
+	if v.Resources != nil {
+		serializeResourceDefinitions(s, schemas.CreateGeneratedTemplateInput_Resources, v.Resources)
+	}
+	if v.StackName != nil {
+		s.WriteString(schemas.CreateGeneratedTemplateInput_StackName, *v.StackName)
+	}
+	if v.TemplateConfiguration != nil {
+		s.WriteStruct(schemas.CreateGeneratedTemplateInput_TemplateConfiguration)
+		v.TemplateConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type CreateGeneratedTemplateOutput struct {
 
 	// The ID of the generated template.
@@ -65,77 +87,48 @@ type CreateGeneratedTemplateOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateGeneratedTemplateOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateGeneratedTemplateOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateGeneratedTemplateOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GeneratedTemplateId != nil {
+		s.WriteString(schemas.CreateGeneratedTemplateOutput_GeneratedTemplateId, *v.GeneratedTemplateId)
+	}
+}
+func (v *CreateGeneratedTemplateOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateGeneratedTemplateOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateGeneratedTemplateOutput_GeneratedTemplateId:
+			v.GeneratedTemplateId = new(string)
+			return d.ReadString(schemas.CreateGeneratedTemplateOutput_GeneratedTemplateId, v.GeneratedTemplateId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateGeneratedTemplateMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateGeneratedTemplate, schemas.CreateGeneratedTemplateInput, schemas.CreateGeneratedTemplateOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpCreateGeneratedTemplate{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateGeneratedTemplate, schemas.CreateGeneratedTemplateInput, schemas.CreateGeneratedTemplateOutput), output: &CreateGeneratedTemplateOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpCreateGeneratedTemplate{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateGeneratedTemplate"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateGeneratedTemplateValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateGeneratedTemplate(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -150,22 +143,8 @@ func (c *Client) addOperationCreateGeneratedTemplateMiddlewares(stack *middlewar
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateGeneratedTemplate(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateGeneratedTemplate",
-	}
 }

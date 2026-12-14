@@ -1,0 +1,3 @@
+GET /integration-connections?environmentArn=__EnvironmentArn__&integrationArn=__IntegrationArn__&maxResults=1&nextToken=__NextToken__
+
+

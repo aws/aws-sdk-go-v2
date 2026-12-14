@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ReplaceRouteTableAssociationResponse><associationState><state>associating</state><statusMessage>__StatusMessage__</statusMessage></associationState><newAssociationId>__NewAssociationId__</newAssociationId></ReplaceRouteTableAssociationResponse>

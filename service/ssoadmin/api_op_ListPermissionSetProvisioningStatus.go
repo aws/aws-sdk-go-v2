@@ -5,10 +5,10 @@ package ssoadmin
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ssoadmin/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ssoadmin/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Lists the status of the permission set provisioning requests for a specified
@@ -50,6 +50,29 @@ type ListPermissionSetProvisioningStatusInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListPermissionSetProvisioningStatusInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListPermissionSetProvisioningStatusRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListPermissionSetProvisioningStatusInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filter != nil {
+		s.WriteStruct(schemas.ListPermissionSetProvisioningStatusRequest_Filter)
+		v.Filter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.InstanceArn != nil {
+		s.WriteString(schemas.ListPermissionSetProvisioningStatusRequest_InstanceArn, *v.InstanceArn)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListPermissionSetProvisioningStatusRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListPermissionSetProvisioningStatusRequest_NextToken, *v.NextToken)
+	}
+}
+
 type ListPermissionSetProvisioningStatusOutput struct {
 
 	// The pagination token for the list API. Initially the value is null. Use the
@@ -65,77 +88,53 @@ type ListPermissionSetProvisioningStatusOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListPermissionSetProvisioningStatusOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListPermissionSetProvisioningStatusResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListPermissionSetProvisioningStatusOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListPermissionSetProvisioningStatusResponse_NextToken, *v.NextToken)
+	}
+	if v.PermissionSetsProvisioningStatus != nil {
+		serializePermissionSetProvisioningStatusList(s, schemas.ListPermissionSetProvisioningStatusResponse_PermissionSetsProvisioningStatus, v.PermissionSetsProvisioningStatus)
+	}
+}
+func (v *ListPermissionSetProvisioningStatusOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListPermissionSetProvisioningStatusResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListPermissionSetProvisioningStatusResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListPermissionSetProvisioningStatusResponse_NextToken, v.NextToken)
+		case schemas.ListPermissionSetProvisioningStatusResponse_PermissionSetsProvisioningStatus:
+			return deserializePermissionSetProvisioningStatusList(d, schemas.ListPermissionSetProvisioningStatusResponse_PermissionSetsProvisioningStatus, &v.PermissionSetsProvisioningStatus)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListPermissionSetProvisioningStatusMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListPermissionSetProvisioningStatus, schemas.ListPermissionSetProvisioningStatusRequest, schemas.ListPermissionSetProvisioningStatusResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpListPermissionSetProvisioningStatus{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListPermissionSetProvisioningStatus, schemas.ListPermissionSetProvisioningStatusRequest, schemas.ListPermissionSetProvisioningStatusResponse), output: &ListPermissionSetProvisioningStatusOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpListPermissionSetProvisioningStatus{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListPermissionSetProvisioningStatus"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpListPermissionSetProvisioningStatusValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListPermissionSetProvisioningStatus(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -148,12 +147,6 @@ func (c *Client) addOperationListPermissionSetProvisioningStatusMiddlewares(stac
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -257,11 +250,3 @@ type ListPermissionSetProvisioningStatusAPIClient interface {
 }
 
 var _ ListPermissionSetProvisioningStatusAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListPermissionSetProvisioningStatus(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListPermissionSetProvisioningStatus",
-	}
-}

@@ -1,0 +1,7 @@
+POST /service/Textract/operation/TagResource
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kResourceARNo__ResourceARN__dTags¿dkey0i__Value__ÿÿ

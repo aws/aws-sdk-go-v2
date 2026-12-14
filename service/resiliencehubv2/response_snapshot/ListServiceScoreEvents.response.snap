@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"events":[{"band":"GOOD","eventDetails":{"description":"__Description__","title":"__Title__"},"eventId":"__EventId__","eventType":"FAILURE_MODE_ASSESSMENT_COMPLETED","newScore":1,"oldScore":1,"serviceArn":"__ServiceArn__","timestamp":946684800},{"band":"GOOD","eventDetails":{"description":"__Description__","title":"__Title__"},"eventId":"__EventId__","eventType":"FAILURE_MODE_ASSESSMENT_COMPLETED","newScore":1,"oldScore":1,"serviceArn":"__ServiceArn__","timestamp":946684800}],"nextToken":"__NextToken__"}

@@ -3,9 +3,52 @@
 package types
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/health/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
 	"time"
 )
+
+// An entity representing an affected account, including its account ID and
+// associated tags.
+type AccountEntity struct {
+
+	// The 12-digit Amazon Web Services account numbers that contains the affected
+	// entities.
+	AccountId *string
+
+	// A map of tag key-value pairs attached to the affected account.
+	AccountTags map[string]string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AccountEntity) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccountEntity)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccountEntity) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.AccountEntity_accountId, *v.AccountId)
+	}
+	if v.AccountTags != nil {
+		serializeAccountTagSet(s, schemas.AccountEntity_accountTags, v.AccountTags)
+	}
+}
+func (v *AccountEntity) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccountEntity, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccountEntity_accountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.AccountEntity_accountId, v.AccountId)
+		case schemas.AccountEntity_accountTags:
+			return deserializeAccountTagSet(d, schemas.AccountEntity_accountTags, &v.AccountTags)
+		}
+		return nil
+	})
+}
 
 // The number of entities in an account that are impacted by a specific event
 // aggregated by the entity status codes.
@@ -24,8 +67,148 @@ type AccountEntityAggregate struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AccountEntityAggregate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccountEntityAggregate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccountEntityAggregate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.AccountEntityAggregate_accountId, *v.AccountId)
+	}
+	if v.Count != 0 {
+		s.WriteInt32(schemas.AccountEntityAggregate_count, v.Count)
+	}
+	if v.Statuses != nil {
+		serializeentityStatuses(s, schemas.AccountEntityAggregate_statuses, v.Statuses)
+	}
+}
+func (v *AccountEntityAggregate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccountEntityAggregate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccountEntityAggregate_accountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.AccountEntityAggregate_accountId, v.AccountId)
+		case schemas.AccountEntityAggregate_count:
+			return d.ReadInt32(schemas.AccountEntityAggregate_count, &v.Count)
+		case schemas.AccountEntityAggregate_statuses:
+			return deserializeentityStatuses(d, schemas.AccountEntityAggregate_statuses, &v.Statuses)
+		}
+		return nil
+	})
+}
+
+// A tag key-value pair associated with a resource in an account.
+type AccountTag struct {
+
+	// The tag key.
+	Key *string
+
+	// The type of tag (resource tag or account tag).
+	Type AccountTagType
+
+	// The tag value.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AccountTag) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccountTag)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccountTag) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.AccountTag_key, *v.Key)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.AccountTag_type, string(v.Type))
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.AccountTag_value, *v.Value)
+	}
+}
+func (v *AccountTag) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccountTag, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccountTag_key:
+			v.Key = new(string)
+			return d.ReadString(schemas.AccountTag_key, v.Key)
+		case schemas.AccountTag_type:
+			var ev string
+			if err := d.ReadString(schemas.AccountTag_type, &ev); err != nil {
+				return err
+			}
+			v.Type = AccountTagType(ev)
+			return nil
+		case schemas.AccountTag_value:
+			v.Value = new(string)
+			return d.ReadString(schemas.AccountTag_value, v.Value)
+		}
+		return nil
+	})
+}
+
+// A filter for narrowing down affected accounts in an organization event.
+type AffectedAccountFilter struct {
+
+	// The unique identifier for the event. The event ARN has the
+	// arn:aws:health:event-region::event/SERVICE/EVENT_TYPE_CODE/EVENT_TYPE_PLUS_ID
+	// format.
+	//
+	// For example, an event ARN might look like the following:
+	//
+	//     arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-DEF456
+	EventArn *string
+
+	// A map of tag keys to lists of tag values. A tag matches when its key is in the
+	// map and its value is one of the values listed for that key. Matching is case
+	// sensitive, and the filter matches when at least one key in the map matches.
+	//
+	// An account is returned when its own tags, or the tags of one of its affected
+	// resources, match.
+	Tags map[string][]string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AffectedAccountFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AffectedAccountFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AffectedAccountFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EventArn != nil {
+		s.WriteString(schemas.AffectedAccountFilter_eventArn, *v.EventArn)
+	}
+	if v.Tags != nil {
+		serializeAffectedAccountsForOrganizationTagFilter(s, schemas.AffectedAccountFilter_tags, v.Tags)
+	}
+}
+func (v *AffectedAccountFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AffectedAccountFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AffectedAccountFilter_eventArn:
+			v.EventArn = new(string)
+			return d.ReadString(schemas.AffectedAccountFilter_eventArn, v.EventArn)
+		case schemas.AffectedAccountFilter_tags:
+			return deserializeAffectedAccountsForOrganizationTagFilter(d, schemas.AffectedAccountFilter_tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
 // Information about an entity that is affected by a Health event.
 type AffectedEntity struct {
+
+	// A map of account tag key-value pairs for the account that owns the affected
+	// entity. This field is returned only by DescribeAffectedEntitiesForOrganization
+	// and is not populated by DescribeAffectedEntities.
+	AccountTags map[string]string
 
 	// The 12-digit Amazon Web Services account number that contains the affected
 	// entity.
@@ -57,16 +240,132 @@ type AffectedEntity struct {
 	// The most recent time that the entity was updated.
 	LastUpdatedTime *time.Time
 
+	// A map of resource tag key-value pairs attached to the affected entity.
+	ResourceTags map[string]string
+
 	// The most recent status of the entity affected by the event. The possible values
 	// are IMPAIRED , UNIMPAIRED , UNKNOWN , PENDING , and RESOLVED .
 	StatusCode EntityStatusCode
 
-	// A map of entity tags attached to the affected entity.
+	noSmithyDocumentSerde
+}
+
+func (v *AffectedEntity) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AffectedEntity)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AffectedEntity) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountTags != nil {
+		serializeAccountTagSet(s, schemas.AffectedEntity_accountTags, v.AccountTags)
+	}
+	if v.AwsAccountId != nil {
+		s.WriteString(schemas.AffectedEntity_awsAccountId, *v.AwsAccountId)
+	}
+	if v.EntityArn != nil {
+		s.WriteString(schemas.AffectedEntity_entityArn, *v.EntityArn)
+	}
+	if v.EntityMetadata != nil {
+		serializeentityMetadata(s, schemas.AffectedEntity_entityMetadata, v.EntityMetadata)
+	}
+	if v.EntityUrl != nil {
+		s.WriteString(schemas.AffectedEntity_entityUrl, *v.EntityUrl)
+	}
+	if v.EntityValue != nil {
+		s.WriteString(schemas.AffectedEntity_entityValue, *v.EntityValue)
+	}
+	if v.EventArn != nil {
+		s.WriteString(schemas.AffectedEntity_eventArn, *v.EventArn)
+	}
+	if v.LastUpdatedTime != nil {
+		s.WriteTime(schemas.AffectedEntity_lastUpdatedTime, *v.LastUpdatedTime)
+	}
+	if v.ResourceTags != nil {
+		serializeResourceTagSet(s, schemas.AffectedEntity_resourceTags, v.ResourceTags)
+	}
+	if v.StatusCode != "" {
+		s.WriteString(schemas.AffectedEntity_statusCode, string(v.StatusCode))
+	}
+}
+func (v *AffectedEntity) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AffectedEntity, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AffectedEntity_accountTags:
+			return deserializeAccountTagSet(d, schemas.AffectedEntity_accountTags, &v.AccountTags)
+		case schemas.AffectedEntity_awsAccountId:
+			v.AwsAccountId = new(string)
+			return d.ReadString(schemas.AffectedEntity_awsAccountId, v.AwsAccountId)
+		case schemas.AffectedEntity_entityArn:
+			v.EntityArn = new(string)
+			return d.ReadString(schemas.AffectedEntity_entityArn, v.EntityArn)
+		case schemas.AffectedEntity_entityMetadata:
+			return deserializeentityMetadata(d, schemas.AffectedEntity_entityMetadata, &v.EntityMetadata)
+		case schemas.AffectedEntity_entityUrl:
+			v.EntityUrl = new(string)
+			return d.ReadString(schemas.AffectedEntity_entityUrl, v.EntityUrl)
+		case schemas.AffectedEntity_entityValue:
+			v.EntityValue = new(string)
+			return d.ReadString(schemas.AffectedEntity_entityValue, v.EntityValue)
+		case schemas.AffectedEntity_eventArn:
+			v.EventArn = new(string)
+			return d.ReadString(schemas.AffectedEntity_eventArn, v.EventArn)
+		case schemas.AffectedEntity_lastUpdatedTime:
+			v.LastUpdatedTime = new(time.Time)
+			return d.ReadTime(schemas.AffectedEntity_lastUpdatedTime, v.LastUpdatedTime)
+		case schemas.AffectedEntity_resourceTags:
+			return deserializeResourceTagSet(d, schemas.AffectedEntity_resourceTags, &v.ResourceTags)
+		case schemas.AffectedEntity_statusCode:
+			var ev string
+			if err := d.ReadString(schemas.AffectedEntity_statusCode, &ev); err != nil {
+				return err
+			}
+			v.StatusCode = EntityStatusCode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A resource tag key to configure for Health event tracking.
+type ConfigureTagsTagKey struct {
+
+	// The tag key name.
 	//
-	// Currently, the tags property isn't supported.
-	Tags map[string]string
+	// This member is required.
+	Key *string
+
+	// Whether this tag key is enabled for EventBridge notifications.
+	EnabledForEventBridge bool
 
 	noSmithyDocumentSerde
+}
+
+func (v *ConfigureTagsTagKey) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConfigureTagsTagKey)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConfigureTagsTagKey) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EnabledForEventBridge != false {
+		s.WriteBool(schemas.ConfigureTagsTagKey_enabledForEventBridge, v.EnabledForEventBridge)
+	}
+	if v.Key != nil {
+		s.WriteString(schemas.ConfigureTagsTagKey_key, *v.Key)
+	}
+}
+func (v *ConfigureTagsTagKey) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConfigureTagsTagKey, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConfigureTagsTagKey_enabledForEventBridge:
+			return d.ReadBool(schemas.ConfigureTagsTagKey_enabledForEventBridge, &v.EnabledForEventBridge)
+		case schemas.ConfigureTagsTagKey_key:
+			v.Key = new(string)
+			return d.ReadString(schemas.ConfigureTagsTagKey_key, v.Key)
+		}
+		return nil
+	})
 }
 
 // A range of dates and times that is used by the [EventFilter] and [EntityFilter] objects. If from is set
@@ -87,6 +386,64 @@ type DateTimeRange struct {
 	To *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *DateTimeRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DateTimeRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DateTimeRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.From != nil {
+		s.WriteTime(schemas.DateTimeRange_from, *v.From)
+	}
+	if v.To != nil {
+		s.WriteTime(schemas.DateTimeRange_to, *v.To)
+	}
+}
+func (v *DateTimeRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DateTimeRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DateTimeRange_from:
+			v.From = new(time.Time)
+			return d.ReadTime(schemas.DateTimeRange_from, v.From)
+		case schemas.DateTimeRange_to:
+			v.To = new(time.Time)
+			return d.ReadTime(schemas.DateTimeRange_to, v.To)
+		}
+		return nil
+	})
+}
+
+// A filter for narrowing down the tags returned by DescribeTagsForOrganization.
+type DescribeTagsForOrganizationFilter struct {
+
+	// The types of tags to include in the results.
+	TagTypes []OrganizationTagType
+
+	noSmithyDocumentSerde
+}
+
+func (v *DescribeTagsForOrganizationFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeTagsForOrganizationFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeTagsForOrganizationFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TagTypes != nil {
+		serializeOrganizationTagTypeFilter(s, schemas.DescribeTagsForOrganizationFilter_tagTypes, v.TagTypes)
+	}
+}
+func (v *DescribeTagsForOrganizationFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeTagsForOrganizationFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeTagsForOrganizationFilter_tagTypes:
+			return deserializeOrganizationTagTypeFilter(d, schemas.DescribeTagsForOrganizationFilter_tagTypes, &v.TagTypes)
+		}
+		return nil
+	})
 }
 
 // A JSON set of elements including the awsAccountId , eventArn and a set of
@@ -111,7 +468,54 @@ type EntityAccountFilter struct {
 	// A list of entity status codes.
 	StatusCodes []EntityStatusCode
 
+	// A map of tag keys to lists of tag values. A tag matches when its key is in the
+	// map and its value is one of the values listed for that key. Matching is case
+	// sensitive, and the filter matches when at least one key in the map matches.
+	//
+	// An entity is returned when the tags of the resource, or of the account it
+	// belongs to, match. When you specify several filters in
+	// organizationEntityAccountFilters , the tags must be identical in every filter.
+	Tags map[string][]string
+
 	noSmithyDocumentSerde
+}
+
+func (v *EntityAccountFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityAccountFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EntityAccountFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AwsAccountId != nil {
+		s.WriteString(schemas.EntityAccountFilter_awsAccountId, *v.AwsAccountId)
+	}
+	if v.EventArn != nil {
+		s.WriteString(schemas.EntityAccountFilter_eventArn, *v.EventArn)
+	}
+	if v.StatusCodes != nil {
+		serializeentityStatusCodeList(s, schemas.EntityAccountFilter_statusCodes, v.StatusCodes)
+	}
+	if v.Tags != nil {
+		serializeAffectedEntitiesForOrganizationTagFilter(s, schemas.EntityAccountFilter_tags, v.Tags)
+	}
+}
+func (v *EntityAccountFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EntityAccountFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EntityAccountFilter_awsAccountId:
+			v.AwsAccountId = new(string)
+			return d.ReadString(schemas.EntityAccountFilter_awsAccountId, v.AwsAccountId)
+		case schemas.EntityAccountFilter_eventArn:
+			v.EventArn = new(string)
+			return d.ReadString(schemas.EntityAccountFilter_eventArn, v.EventArn)
+		case schemas.EntityAccountFilter_statusCodes:
+			return deserializeentityStatusCodeList(d, schemas.EntityAccountFilter_statusCodes, &v.StatusCodes)
+		case schemas.EntityAccountFilter_tags:
+			return deserializeAffectedEntitiesForOrganizationTagFilter(d, schemas.EntityAccountFilter_tags, &v.Tags)
+		}
+		return nil
+	})
 }
 
 // The number of entities that are affected by one or more events. Returned by the [DescribeEntityAggregates]
@@ -138,6 +542,73 @@ type EntityAggregate struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EntityAggregate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityAggregate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EntityAggregate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Count != 0 {
+		s.WriteInt32(schemas.EntityAggregate_count, v.Count)
+	}
+	if v.EventArn != nil {
+		s.WriteString(schemas.EntityAggregate_eventArn, *v.EventArn)
+	}
+	if v.Statuses != nil {
+		serializeentityStatuses(s, schemas.EntityAggregate_statuses, v.Statuses)
+	}
+}
+func (v *EntityAggregate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EntityAggregate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EntityAggregate_count:
+			return d.ReadInt32(schemas.EntityAggregate_count, &v.Count)
+		case schemas.EntityAggregate_eventArn:
+			v.EventArn = new(string)
+			return d.ReadString(schemas.EntityAggregate_eventArn, v.EventArn)
+		case schemas.EntityAggregate_statuses:
+			return deserializeentityStatuses(d, schemas.EntityAggregate_statuses, &v.Statuses)
+		}
+		return nil
+	})
+}
+
+// A filter for narrowing down the entity aggregates returned by
+// DescribeEntityAggregates.
+type EntityAggregateFilter struct {
+
+	// A map of tag keys to lists of tag values. A tag matches when its key is in the
+	// map and its value is one of the values listed for that key. Matching is case
+	// sensitive, and the filter matches when at least one key in the map matches.
+	//
+	// Only entities whose tags match are included in the aggregates.
+	Tags map[string][]string
+
+	noSmithyDocumentSerde
+}
+
+func (v *EntityAggregateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityAggregateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EntityAggregateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Tags != nil {
+		serializeDescribeEntityAggregatesTagFilter(s, schemas.EntityAggregateFilter_tags, v.Tags)
+	}
+}
+func (v *EntityAggregateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EntityAggregateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EntityAggregateFilter_tags:
+			return deserializeDescribeEntityAggregatesTagFilter(d, schemas.EntityAggregateFilter_tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
 // The values to use to filter results from the [DescribeAffectedEntities] operation.
 //
 // [DescribeAffectedEntities]: https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeAffectedEntities.html
@@ -162,12 +633,58 @@ type EntityFilter struct {
 	// A list of entity status codes ( IMPAIRED , UNIMPAIRED , or UNKNOWN ).
 	StatusCodes []EntityStatusCode
 
-	// A map of entity tags attached to the affected entity.
-	//
-	// Currently, the tags property isn't supported.
-	Tags []map[string]string
+	// A map of tag keys to lists of tag values. A tag matches when its key is in the
+	// map and its value is one of the values listed for that key. The filter matches
+	// when at least one key in the map matches.
+	Tags map[string][]string
 
 	noSmithyDocumentSerde
+}
+
+func (v *EntityFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EntityFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EntityArns != nil {
+		serializeentityArnList(s, schemas.EntityFilter_entityArns, v.EntityArns)
+	}
+	if v.EntityValues != nil {
+		serializeentityValueList(s, schemas.EntityFilter_entityValues, v.EntityValues)
+	}
+	if v.EventArns != nil {
+		serializeeventArnList(s, schemas.EntityFilter_eventArns, v.EventArns)
+	}
+	if v.LastUpdatedTimes != nil {
+		serializedateTimeRangeList(s, schemas.EntityFilter_lastUpdatedTimes, v.LastUpdatedTimes)
+	}
+	if v.StatusCodes != nil {
+		serializeentityStatusCodeList(s, schemas.EntityFilter_statusCodes, v.StatusCodes)
+	}
+	if v.Tags != nil {
+		serializeDescribeAffectedEntitiesTagFilter(s, schemas.EntityFilter_tags, v.Tags)
+	}
+}
+func (v *EntityFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EntityFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EntityFilter_entityArns:
+			return deserializeentityArnList(d, schemas.EntityFilter_entityArns, &v.EntityArns)
+		case schemas.EntityFilter_entityValues:
+			return deserializeentityValueList(d, schemas.EntityFilter_entityValues, &v.EntityValues)
+		case schemas.EntityFilter_eventArns:
+			return deserializeeventArnList(d, schemas.EntityFilter_eventArns, &v.EventArns)
+		case schemas.EntityFilter_lastUpdatedTimes:
+			return deserializedateTimeRangeList(d, schemas.EntityFilter_lastUpdatedTimes, &v.LastUpdatedTimes)
+		case schemas.EntityFilter_statusCodes:
+			return deserializeentityStatusCodeList(d, schemas.EntityFilter_statusCodes, &v.StatusCodes)
+		case schemas.EntityFilter_tags:
+			return deserializeDescribeAffectedEntitiesTagFilter(d, schemas.EntityFilter_tags, &v.Tags)
+		}
+		return nil
+	})
 }
 
 // Summary information about an Health event.
@@ -265,6 +782,115 @@ type Event struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Event) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Event)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Event) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Actionability != "" {
+		s.WriteString(schemas.Event_actionability, string(v.Actionability))
+	}
+	if v.Arn != nil {
+		s.WriteString(schemas.Event_arn, *v.Arn)
+	}
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.Event_availabilityZone, *v.AvailabilityZone)
+	}
+	if v.EndTime != nil {
+		s.WriteTime(schemas.Event_endTime, *v.EndTime)
+	}
+	if v.EventScopeCode != "" {
+		s.WriteString(schemas.Event_eventScopeCode, string(v.EventScopeCode))
+	}
+	if v.EventTypeCategory != "" {
+		s.WriteString(schemas.Event_eventTypeCategory, string(v.EventTypeCategory))
+	}
+	if v.EventTypeCode != nil {
+		s.WriteString(schemas.Event_eventTypeCode, *v.EventTypeCode)
+	}
+	if v.LastUpdatedTime != nil {
+		s.WriteTime(schemas.Event_lastUpdatedTime, *v.LastUpdatedTime)
+	}
+	if v.Personas != nil {
+		serializeEventPersonaList(s, schemas.Event_personas, v.Personas)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.Event_region, *v.Region)
+	}
+	if v.Service != nil {
+		s.WriteString(schemas.Event_service, *v.Service)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.Event_startTime, *v.StartTime)
+	}
+	if v.StatusCode != "" {
+		s.WriteString(schemas.Event_statusCode, string(v.StatusCode))
+	}
+}
+func (v *Event) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Event, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Event_actionability:
+			var ev string
+			if err := d.ReadString(schemas.Event_actionability, &ev); err != nil {
+				return err
+			}
+			v.Actionability = EventActionability(ev)
+			return nil
+		case schemas.Event_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.Event_arn, v.Arn)
+		case schemas.Event_availabilityZone:
+			v.AvailabilityZone = new(string)
+			return d.ReadString(schemas.Event_availabilityZone, v.AvailabilityZone)
+		case schemas.Event_endTime:
+			v.EndTime = new(time.Time)
+			return d.ReadTime(schemas.Event_endTime, v.EndTime)
+		case schemas.Event_eventScopeCode:
+			var ev string
+			if err := d.ReadString(schemas.Event_eventScopeCode, &ev); err != nil {
+				return err
+			}
+			v.EventScopeCode = EventScopeCode(ev)
+			return nil
+		case schemas.Event_eventTypeCategory:
+			var ev string
+			if err := d.ReadString(schemas.Event_eventTypeCategory, &ev); err != nil {
+				return err
+			}
+			v.EventTypeCategory = EventTypeCategory(ev)
+			return nil
+		case schemas.Event_eventTypeCode:
+			v.EventTypeCode = new(string)
+			return d.ReadString(schemas.Event_eventTypeCode, v.EventTypeCode)
+		case schemas.Event_lastUpdatedTime:
+			v.LastUpdatedTime = new(time.Time)
+			return d.ReadTime(schemas.Event_lastUpdatedTime, v.LastUpdatedTime)
+		case schemas.Event_personas:
+			return deserializeEventPersonaList(d, schemas.Event_personas, &v.Personas)
+		case schemas.Event_region:
+			v.Region = new(string)
+			return d.ReadString(schemas.Event_region, v.Region)
+		case schemas.Event_service:
+			v.Service = new(string)
+			return d.ReadString(schemas.Event_service, v.Service)
+		case schemas.Event_startTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.Event_startTime, v.StartTime)
+		case schemas.Event_statusCode:
+			var ev string
+			if err := d.ReadString(schemas.Event_statusCode, &ev); err != nil {
+				return err
+			}
+			v.StatusCode = EventStatusCode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The values used to filter results from the [DescribeEventDetailsForOrganization] and [DescribeAffectedEntitiesForOrganization] operations.
 //
 // [DescribeEventDetailsForOrganization]: https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeEventDetailsForOrganization.html
@@ -289,6 +915,34 @@ type EventAccountFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EventAccountFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EventAccountFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EventAccountFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AwsAccountId != nil {
+		s.WriteString(schemas.EventAccountFilter_awsAccountId, *v.AwsAccountId)
+	}
+	if v.EventArn != nil {
+		s.WriteString(schemas.EventAccountFilter_eventArn, *v.EventArn)
+	}
+}
+func (v *EventAccountFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EventAccountFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EventAccountFilter_awsAccountId:
+			v.AwsAccountId = new(string)
+			return d.ReadString(schemas.EventAccountFilter_awsAccountId, v.AwsAccountId)
+		case schemas.EventAccountFilter_eventArn:
+			v.EventArn = new(string)
+			return d.ReadString(schemas.EventAccountFilter_eventArn, v.EventArn)
+		}
+		return nil
+	})
+}
+
 // The number of events of each issue type. Returned by the [DescribeEventAggregates] operation.
 //
 // [DescribeEventAggregates]: https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeEventAggregates.html
@@ -303,6 +957,33 @@ type EventAggregate struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EventAggregate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EventAggregate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EventAggregate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AggregateValue != nil {
+		s.WriteString(schemas.EventAggregate_aggregateValue, *v.AggregateValue)
+	}
+	if v.Count != 0 {
+		s.WriteInt32(schemas.EventAggregate_count, v.Count)
+	}
+}
+func (v *EventAggregate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EventAggregate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EventAggregate_aggregateValue:
+			v.AggregateValue = new(string)
+			return d.ReadString(schemas.EventAggregate_aggregateValue, v.AggregateValue)
+		case schemas.EventAggregate_count:
+			return d.ReadInt32(schemas.EventAggregate_count, &v.Count)
+		}
+		return nil
+	})
+}
+
 // The detailed description of the event. Included in the information returned by
 // the [DescribeEventDetails]operation.
 //
@@ -313,6 +994,28 @@ type EventDescription struct {
 	LatestDescription *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *EventDescription) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EventDescription)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EventDescription) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LatestDescription != nil {
+		s.WriteString(schemas.EventDescription_latestDescription, *v.LatestDescription)
+	}
+}
+func (v *EventDescription) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EventDescription, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EventDescription_latestDescription:
+			v.LatestDescription = new(string)
+			return d.ReadString(schemas.EventDescription_latestDescription, v.LatestDescription)
+		}
+		return nil
+	})
 }
 
 // Detailed information about an event. A combination of an [Event] object, an [EventDescription] object,
@@ -333,6 +1036,43 @@ type EventDetails struct {
 	EventMetadata map[string]string
 
 	noSmithyDocumentSerde
+}
+
+func (v *EventDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EventDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EventDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Event != nil {
+		s.WriteStruct(schemas.EventDetails_event)
+		v.Event.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EventDescription != nil {
+		s.WriteStruct(schemas.EventDetails_eventDescription)
+		v.EventDescription.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EventMetadata != nil {
+		serializeeventMetadata(s, schemas.EventDetails_eventMetadata, v.EventMetadata)
+	}
+}
+func (v *EventDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EventDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EventDetails_event:
+			v.Event = &Event{}
+			return v.Event.Deserialize(d)
+		case schemas.EventDetails_eventDescription:
+			v.EventDescription = &EventDescription{}
+			return v.EventDescription.Deserialize(d)
+		case schemas.EventDetails_eventMetadata:
+			return deserializeeventMetadata(d, schemas.EventDetails_eventMetadata, &v.EventMetadata)
+		}
+		return nil
+	})
 }
 
 // Error information returned when a [DescribeEventDetails] operation can't find a specified event.
@@ -356,6 +1096,40 @@ type EventDetailsErrorItem struct {
 	EventArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *EventDetailsErrorItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EventDetailsErrorItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EventDetailsErrorItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.EventDetailsErrorItem_errorMessage, *v.ErrorMessage)
+	}
+	if v.ErrorName != nil {
+		s.WriteString(schemas.EventDetailsErrorItem_errorName, *v.ErrorName)
+	}
+	if v.EventArn != nil {
+		s.WriteString(schemas.EventDetailsErrorItem_eventArn, *v.EventArn)
+	}
+}
+func (v *EventDetailsErrorItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EventDetailsErrorItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EventDetailsErrorItem_errorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.EventDetailsErrorItem_errorMessage, v.ErrorMessage)
+		case schemas.EventDetailsErrorItem_errorName:
+			v.ErrorName = new(string)
+			return d.ReadString(schemas.EventDetailsErrorItem_errorName, v.ErrorName)
+		case schemas.EventDetailsErrorItem_eventArn:
+			v.EventArn = new(string)
+			return d.ReadString(schemas.EventDetailsErrorItem_eventArn, v.EventArn)
+		}
+		return nil
+	})
 }
 
 // The values to use to filter results from the [DescribeEvents] and [DescribeEventAggregates] operations.
@@ -416,12 +1190,103 @@ type EventFilter struct {
 	// A list of dates and times that the event began.
 	StartTimes []DateTimeRange
 
-	// A map of entity tags attached to the affected entity.
-	//
-	// Currently, the tags property isn't supported.
-	Tags []map[string]string
+	// A map of tag keys to lists of tag values. A tag matches when its key is in the
+	// map and its value is one of the values listed for that key. The filter matches
+	// when at least one key in the map matches.
+	Tags map[string][]string
 
 	noSmithyDocumentSerde
+}
+
+func (v *EventFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EventFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EventFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Actionabilities != nil {
+		serializeEventActionabilityList(s, schemas.EventFilter_actionabilities, v.Actionabilities)
+	}
+	if v.AvailabilityZones != nil {
+		serializeavailabilityZones(s, schemas.EventFilter_availabilityZones, v.AvailabilityZones)
+	}
+	if v.EndTimes != nil {
+		serializedateTimeRangeList(s, schemas.EventFilter_endTimes, v.EndTimes)
+	}
+	if v.EntityArns != nil {
+		serializeentityArnList(s, schemas.EventFilter_entityArns, v.EntityArns)
+	}
+	if v.EntityValues != nil {
+		serializeentityValueList(s, schemas.EventFilter_entityValues, v.EntityValues)
+	}
+	if v.EventArns != nil {
+		serializeeventArnList(s, schemas.EventFilter_eventArns, v.EventArns)
+	}
+	if v.EventStatusCodes != nil {
+		serializeeventStatusCodeList(s, schemas.EventFilter_eventStatusCodes, v.EventStatusCodes)
+	}
+	if v.EventTypeCategories != nil {
+		serializeeventTypeCategoryList2(s, schemas.EventFilter_eventTypeCategories, v.EventTypeCategories)
+	}
+	if v.EventTypeCodes != nil {
+		serializeeventTypeList2(s, schemas.EventFilter_eventTypeCodes, v.EventTypeCodes)
+	}
+	if v.LastUpdatedTimes != nil {
+		serializedateTimeRangeList(s, schemas.EventFilter_lastUpdatedTimes, v.LastUpdatedTimes)
+	}
+	if v.Personas != nil {
+		serializeEventPersonaList(s, schemas.EventFilter_personas, v.Personas)
+	}
+	if v.Regions != nil {
+		serializeregionList(s, schemas.EventFilter_regions, v.Regions)
+	}
+	if v.Services != nil {
+		serializeserviceList(s, schemas.EventFilter_services, v.Services)
+	}
+	if v.StartTimes != nil {
+		serializedateTimeRangeList(s, schemas.EventFilter_startTimes, v.StartTimes)
+	}
+	if v.Tags != nil {
+		serializeDescribeEventsTagFilter(s, schemas.EventFilter_tags, v.Tags)
+	}
+}
+func (v *EventFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EventFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EventFilter_actionabilities:
+			return deserializeEventActionabilityList(d, schemas.EventFilter_actionabilities, &v.Actionabilities)
+		case schemas.EventFilter_availabilityZones:
+			return deserializeavailabilityZones(d, schemas.EventFilter_availabilityZones, &v.AvailabilityZones)
+		case schemas.EventFilter_endTimes:
+			return deserializedateTimeRangeList(d, schemas.EventFilter_endTimes, &v.EndTimes)
+		case schemas.EventFilter_entityArns:
+			return deserializeentityArnList(d, schemas.EventFilter_entityArns, &v.EntityArns)
+		case schemas.EventFilter_entityValues:
+			return deserializeentityValueList(d, schemas.EventFilter_entityValues, &v.EntityValues)
+		case schemas.EventFilter_eventArns:
+			return deserializeeventArnList(d, schemas.EventFilter_eventArns, &v.EventArns)
+		case schemas.EventFilter_eventStatusCodes:
+			return deserializeeventStatusCodeList(d, schemas.EventFilter_eventStatusCodes, &v.EventStatusCodes)
+		case schemas.EventFilter_eventTypeCategories:
+			return deserializeeventTypeCategoryList2(d, schemas.EventFilter_eventTypeCategories, &v.EventTypeCategories)
+		case schemas.EventFilter_eventTypeCodes:
+			return deserializeeventTypeList2(d, schemas.EventFilter_eventTypeCodes, &v.EventTypeCodes)
+		case schemas.EventFilter_lastUpdatedTimes:
+			return deserializedateTimeRangeList(d, schemas.EventFilter_lastUpdatedTimes, &v.LastUpdatedTimes)
+		case schemas.EventFilter_personas:
+			return deserializeEventPersonaList(d, schemas.EventFilter_personas, &v.Personas)
+		case schemas.EventFilter_regions:
+			return deserializeregionList(d, schemas.EventFilter_regions, &v.Regions)
+		case schemas.EventFilter_services:
+			return deserializeserviceList(d, schemas.EventFilter_services, &v.Services)
+		case schemas.EventFilter_startTimes:
+			return deserializedateTimeRangeList(d, schemas.EventFilter_startTimes, &v.StartTimes)
+		case schemas.EventFilter_tags:
+			return deserializeDescribeEventsTagFilter(d, schemas.EventFilter_tags, &v.Tags)
+		}
+		return nil
+	})
 }
 
 // Contains the metadata about a type of event that is reported by Health. The
@@ -471,6 +1336,59 @@ type EventType struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EventType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EventType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EventType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Actionability != "" {
+		s.WriteString(schemas.EventType_actionability, string(v.Actionability))
+	}
+	if v.Category != "" {
+		s.WriteString(schemas.EventType_category, string(v.Category))
+	}
+	if v.Code != nil {
+		s.WriteString(schemas.EventType_code, *v.Code)
+	}
+	if v.Personas != nil {
+		serializeEventTypePersonaList(s, schemas.EventType_personas, v.Personas)
+	}
+	if v.Service != nil {
+		s.WriteString(schemas.EventType_service, *v.Service)
+	}
+}
+func (v *EventType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EventType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EventType_actionability:
+			var ev string
+			if err := d.ReadString(schemas.EventType_actionability, &ev); err != nil {
+				return err
+			}
+			v.Actionability = EventTypeActionability(ev)
+			return nil
+		case schemas.EventType_category:
+			var ev string
+			if err := d.ReadString(schemas.EventType_category, &ev); err != nil {
+				return err
+			}
+			v.Category = EventTypeCategory(ev)
+			return nil
+		case schemas.EventType_code:
+			v.Code = new(string)
+			return d.ReadString(schemas.EventType_code, v.Code)
+		case schemas.EventType_personas:
+			return deserializeEventTypePersonaList(d, schemas.EventType_personas, &v.Personas)
+		case schemas.EventType_service:
+			v.Service = new(string)
+			return d.ReadString(schemas.EventType_service, v.Service)
+		}
+		return nil
+	})
+}
+
 // The values to use to filter results from the [DescribeEventTypes] operation.
 //
 // [DescribeEventTypes]: https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeEventTypes.html
@@ -497,6 +1415,113 @@ type EventTypeFilter struct {
 	Services []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *EventTypeFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EventTypeFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EventTypeFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Actionabilities != nil {
+		serializeEventTypeActionabilityList(s, schemas.EventTypeFilter_actionabilities, v.Actionabilities)
+	}
+	if v.EventTypeCategories != nil {
+		serializeEventTypeCategoryList(s, schemas.EventTypeFilter_eventTypeCategories, v.EventTypeCategories)
+	}
+	if v.EventTypeCodes != nil {
+		serializeEventTypeCodeList(s, schemas.EventTypeFilter_eventTypeCodes, v.EventTypeCodes)
+	}
+	if v.Personas != nil {
+		serializeEventTypePersonaList(s, schemas.EventTypeFilter_personas, v.Personas)
+	}
+	if v.Services != nil {
+		serializeserviceList(s, schemas.EventTypeFilter_services, v.Services)
+	}
+}
+func (v *EventTypeFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EventTypeFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EventTypeFilter_actionabilities:
+			return deserializeEventTypeActionabilityList(d, schemas.EventTypeFilter_actionabilities, &v.Actionabilities)
+		case schemas.EventTypeFilter_eventTypeCategories:
+			return deserializeEventTypeCategoryList(d, schemas.EventTypeFilter_eventTypeCategories, &v.EventTypeCategories)
+		case schemas.EventTypeFilter_eventTypeCodes:
+			return deserializeEventTypeCodeList(d, schemas.EventTypeFilter_eventTypeCodes, &v.EventTypeCodes)
+		case schemas.EventTypeFilter_personas:
+			return deserializeEventTypePersonaList(d, schemas.EventTypeFilter_personas, &v.Personas)
+		case schemas.EventTypeFilter_services:
+			return deserializeserviceList(d, schemas.EventTypeFilter_services, &v.Services)
+		}
+		return nil
+	})
+}
+
+// A lifecycle event for an Amazon Web Services service version, such as
+// end-of-support or end-of-life.
+type LifecycleEvent struct {
+
+	// The date of the lifecycle event.
+	Date *time.Time
+
+	// A description of the lifecycle event.
+	Description *string
+
+	// The potential impact risks associated with this lifecycle event.
+	ImpactRisks []string
+
+	// The type of lifecycle event (for example, end-of-support, end-of-life).
+	LifecycleEventType *string
+
+	// The Amazon Web Services Regions affected by this lifecycle event.
+	Regions []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LifecycleEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LifecycleEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LifecycleEvent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Date != nil {
+		s.WriteTime(schemas.LifecycleEvent_date, *v.Date)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.LifecycleEvent_description, *v.Description)
+	}
+	if v.ImpactRisks != nil {
+		serializeImpactRiskList(s, schemas.LifecycleEvent_impactRisks, v.ImpactRisks)
+	}
+	if v.LifecycleEventType != nil {
+		s.WriteString(schemas.LifecycleEvent_lifecycleEventType, *v.LifecycleEventType)
+	}
+	if v.Regions != nil {
+		serializeregionList(s, schemas.LifecycleEvent_regions, v.Regions)
+	}
+}
+func (v *LifecycleEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LifecycleEvent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LifecycleEvent_date:
+			v.Date = new(time.Time)
+			return d.ReadTime(schemas.LifecycleEvent_date, v.Date)
+		case schemas.LifecycleEvent_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.LifecycleEvent_description, v.Description)
+		case schemas.LifecycleEvent_impactRisks:
+			return deserializeImpactRiskList(d, schemas.LifecycleEvent_impactRisks, &v.ImpactRisks)
+		case schemas.LifecycleEvent_lifecycleEventType:
+			v.LifecycleEventType = new(string)
+			return d.ReadString(schemas.LifecycleEvent_lifecycleEventType, v.LifecycleEventType)
+		case schemas.LifecycleEvent_regions:
+			return deserializeregionList(d, schemas.LifecycleEvent_regions, &v.Regions)
+		}
+		return nil
+	})
 }
 
 // Error information returned when a [DescribeAffectedEntitiesForOrganization] operation can't find or process a specific
@@ -533,6 +1558,46 @@ type OrganizationAffectedEntitiesErrorItem struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OrganizationAffectedEntitiesErrorItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OrganizationAffectedEntitiesErrorItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OrganizationAffectedEntitiesErrorItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AwsAccountId != nil {
+		s.WriteString(schemas.OrganizationAffectedEntitiesErrorItem_awsAccountId, *v.AwsAccountId)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.OrganizationAffectedEntitiesErrorItem_errorMessage, *v.ErrorMessage)
+	}
+	if v.ErrorName != nil {
+		s.WriteString(schemas.OrganizationAffectedEntitiesErrorItem_errorName, *v.ErrorName)
+	}
+	if v.EventArn != nil {
+		s.WriteString(schemas.OrganizationAffectedEntitiesErrorItem_eventArn, *v.EventArn)
+	}
+}
+func (v *OrganizationAffectedEntitiesErrorItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OrganizationAffectedEntitiesErrorItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OrganizationAffectedEntitiesErrorItem_awsAccountId:
+			v.AwsAccountId = new(string)
+			return d.ReadString(schemas.OrganizationAffectedEntitiesErrorItem_awsAccountId, v.AwsAccountId)
+		case schemas.OrganizationAffectedEntitiesErrorItem_errorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.OrganizationAffectedEntitiesErrorItem_errorMessage, v.ErrorMessage)
+		case schemas.OrganizationAffectedEntitiesErrorItem_errorName:
+			v.ErrorName = new(string)
+			return d.ReadString(schemas.OrganizationAffectedEntitiesErrorItem_errorName, v.ErrorName)
+		case schemas.OrganizationAffectedEntitiesErrorItem_eventArn:
+			v.EventArn = new(string)
+			return d.ReadString(schemas.OrganizationAffectedEntitiesErrorItem_eventArn, v.EventArn)
+		}
+		return nil
+	})
+}
+
 // The aggregate results of entities affected by the specified event in your
 // organization. The results are aggregated by the entity status codes for the
 // specified set of accountsIDs.
@@ -556,6 +1621,78 @@ type OrganizationEntityAggregate struct {
 	Statuses map[string]int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *OrganizationEntityAggregate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OrganizationEntityAggregate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OrganizationEntityAggregate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Accounts != nil {
+		serializeAccountEntityAggregatesList(s, schemas.OrganizationEntityAggregate_accounts, v.Accounts)
+	}
+	if v.Count != 0 {
+		s.WriteInt32(schemas.OrganizationEntityAggregate_count, v.Count)
+	}
+	if v.EventArn != nil {
+		s.WriteString(schemas.OrganizationEntityAggregate_eventArn, *v.EventArn)
+	}
+	if v.Statuses != nil {
+		serializeentityStatuses(s, schemas.OrganizationEntityAggregate_statuses, v.Statuses)
+	}
+}
+func (v *OrganizationEntityAggregate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OrganizationEntityAggregate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OrganizationEntityAggregate_accounts:
+			return deserializeAccountEntityAggregatesList(d, schemas.OrganizationEntityAggregate_accounts, &v.Accounts)
+		case schemas.OrganizationEntityAggregate_count:
+			return d.ReadInt32(schemas.OrganizationEntityAggregate_count, &v.Count)
+		case schemas.OrganizationEntityAggregate_eventArn:
+			v.EventArn = new(string)
+			return d.ReadString(schemas.OrganizationEntityAggregate_eventArn, v.EventArn)
+		case schemas.OrganizationEntityAggregate_statuses:
+			return deserializeentityStatuses(d, schemas.OrganizationEntityAggregate_statuses, &v.Statuses)
+		}
+		return nil
+	})
+}
+
+// A filter for narrowing down the entity aggregates returned by
+// DescribeEntityAggregatesForOrganization.
+type OrganizationEntityAggregateFilter struct {
+
+	// A map of tag keys to lists of tag values. A tag matches when its key is in the
+	// map and its value is one of the values listed for that key. Matching is case
+	// sensitive, and the filter matches when at least one key in the map matches.
+	//
+	// Only entities whose tags match are included in the aggregates.
+	Tags map[string][]string
+
+	noSmithyDocumentSerde
+}
+
+func (v *OrganizationEntityAggregateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OrganizationEntityAggregateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OrganizationEntityAggregateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Tags != nil {
+		serializeOrganizationEntityAggregateTagFilter(s, schemas.OrganizationEntityAggregateFilter_tags, v.Tags)
+	}
+}
+func (v *OrganizationEntityAggregateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OrganizationEntityAggregateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OrganizationEntityAggregateFilter_tags:
+			return deserializeOrganizationEntityAggregateTagFilter(d, schemas.OrganizationEntityAggregateFilter_tags, &v.Tags)
+		}
+		return nil
+	})
 }
 
 // Summary information about an event, returned by the [DescribeEventsForOrganization] operation.
@@ -635,6 +1772,109 @@ type OrganizationEvent struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OrganizationEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OrganizationEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OrganizationEvent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Actionability != "" {
+		s.WriteString(schemas.OrganizationEvent_actionability, string(v.Actionability))
+	}
+	if v.Arn != nil {
+		s.WriteString(schemas.OrganizationEvent_arn, *v.Arn)
+	}
+	if v.EndTime != nil {
+		s.WriteTime(schemas.OrganizationEvent_endTime, *v.EndTime)
+	}
+	if v.EventScopeCode != "" {
+		s.WriteString(schemas.OrganizationEvent_eventScopeCode, string(v.EventScopeCode))
+	}
+	if v.EventTypeCategory != "" {
+		s.WriteString(schemas.OrganizationEvent_eventTypeCategory, string(v.EventTypeCategory))
+	}
+	if v.EventTypeCode != nil {
+		s.WriteString(schemas.OrganizationEvent_eventTypeCode, *v.EventTypeCode)
+	}
+	if v.LastUpdatedTime != nil {
+		s.WriteTime(schemas.OrganizationEvent_lastUpdatedTime, *v.LastUpdatedTime)
+	}
+	if v.Personas != nil {
+		serializeEventPersonaList(s, schemas.OrganizationEvent_personas, v.Personas)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.OrganizationEvent_region, *v.Region)
+	}
+	if v.Service != nil {
+		s.WriteString(schemas.OrganizationEvent_service, *v.Service)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.OrganizationEvent_startTime, *v.StartTime)
+	}
+	if v.StatusCode != "" {
+		s.WriteString(schemas.OrganizationEvent_statusCode, string(v.StatusCode))
+	}
+}
+func (v *OrganizationEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OrganizationEvent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OrganizationEvent_actionability:
+			var ev string
+			if err := d.ReadString(schemas.OrganizationEvent_actionability, &ev); err != nil {
+				return err
+			}
+			v.Actionability = EventActionability(ev)
+			return nil
+		case schemas.OrganizationEvent_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.OrganizationEvent_arn, v.Arn)
+		case schemas.OrganizationEvent_endTime:
+			v.EndTime = new(time.Time)
+			return d.ReadTime(schemas.OrganizationEvent_endTime, v.EndTime)
+		case schemas.OrganizationEvent_eventScopeCode:
+			var ev string
+			if err := d.ReadString(schemas.OrganizationEvent_eventScopeCode, &ev); err != nil {
+				return err
+			}
+			v.EventScopeCode = EventScopeCode(ev)
+			return nil
+		case schemas.OrganizationEvent_eventTypeCategory:
+			var ev string
+			if err := d.ReadString(schemas.OrganizationEvent_eventTypeCategory, &ev); err != nil {
+				return err
+			}
+			v.EventTypeCategory = EventTypeCategory(ev)
+			return nil
+		case schemas.OrganizationEvent_eventTypeCode:
+			v.EventTypeCode = new(string)
+			return d.ReadString(schemas.OrganizationEvent_eventTypeCode, v.EventTypeCode)
+		case schemas.OrganizationEvent_lastUpdatedTime:
+			v.LastUpdatedTime = new(time.Time)
+			return d.ReadTime(schemas.OrganizationEvent_lastUpdatedTime, v.LastUpdatedTime)
+		case schemas.OrganizationEvent_personas:
+			return deserializeEventPersonaList(d, schemas.OrganizationEvent_personas, &v.Personas)
+		case schemas.OrganizationEvent_region:
+			v.Region = new(string)
+			return d.ReadString(schemas.OrganizationEvent_region, v.Region)
+		case schemas.OrganizationEvent_service:
+			v.Service = new(string)
+			return d.ReadString(schemas.OrganizationEvent_service, v.Service)
+		case schemas.OrganizationEvent_startTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.OrganizationEvent_startTime, v.StartTime)
+		case schemas.OrganizationEvent_statusCode:
+			var ev string
+			if err := d.ReadString(schemas.OrganizationEvent_statusCode, &ev); err != nil {
+				return err
+			}
+			v.StatusCode = EventStatusCode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Detailed information about an event. A combination of an [Event] object, an [EventDescription] object,
 // and additional metadata about the event. Returned by the [DescribeEventDetailsForOrganization]operation.
 //
@@ -679,6 +1919,49 @@ type OrganizationEventDetails struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OrganizationEventDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OrganizationEventDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OrganizationEventDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AwsAccountId != nil {
+		s.WriteString(schemas.OrganizationEventDetails_awsAccountId, *v.AwsAccountId)
+	}
+	if v.Event != nil {
+		s.WriteStruct(schemas.OrganizationEventDetails_event)
+		v.Event.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EventDescription != nil {
+		s.WriteStruct(schemas.OrganizationEventDetails_eventDescription)
+		v.EventDescription.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EventMetadata != nil {
+		serializeeventMetadata(s, schemas.OrganizationEventDetails_eventMetadata, v.EventMetadata)
+	}
+}
+func (v *OrganizationEventDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OrganizationEventDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OrganizationEventDetails_awsAccountId:
+			v.AwsAccountId = new(string)
+			return d.ReadString(schemas.OrganizationEventDetails_awsAccountId, v.AwsAccountId)
+		case schemas.OrganizationEventDetails_event:
+			v.Event = &Event{}
+			return v.Event.Deserialize(d)
+		case schemas.OrganizationEventDetails_eventDescription:
+			v.EventDescription = &EventDescription{}
+			return v.EventDescription.Deserialize(d)
+		case schemas.OrganizationEventDetails_eventMetadata:
+			return deserializeeventMetadata(d, schemas.OrganizationEventDetails_eventMetadata, &v.EventMetadata)
+		}
+		return nil
+	})
+}
+
 // Error information returned when a [DescribeEventDetailsForOrganization] operation can't find a specified event.
 //
 // [DescribeEventDetailsForOrganization]: https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeEventDetailsForOrganization.html
@@ -703,8 +1986,9 @@ type OrganizationEventDetailsErrorItem struct {
 	//   for the Amazon Web Services account ID in the request.
 	//
 	//   - Your Amazon Web Services account doesn't include the Amazon Web Services
-	//   Support plan required to use the Health API. You must have either a Business,
-	//   Enterprise On-Ramp, or Enterprise Support plan.
+	//   Support plan required to use the Health API. You must have either a Amazon Web
+	//   Services Business Support+, Amazon Web Services Enterprise Support, or Amazon
+	//   Web Services Unified Operations plan.
 	ErrorMessage *string
 
 	// The name of the error.
@@ -720,6 +2004,46 @@ type OrganizationEventDetailsErrorItem struct {
 	EventArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *OrganizationEventDetailsErrorItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OrganizationEventDetailsErrorItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OrganizationEventDetailsErrorItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AwsAccountId != nil {
+		s.WriteString(schemas.OrganizationEventDetailsErrorItem_awsAccountId, *v.AwsAccountId)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.OrganizationEventDetailsErrorItem_errorMessage, *v.ErrorMessage)
+	}
+	if v.ErrorName != nil {
+		s.WriteString(schemas.OrganizationEventDetailsErrorItem_errorName, *v.ErrorName)
+	}
+	if v.EventArn != nil {
+		s.WriteString(schemas.OrganizationEventDetailsErrorItem_eventArn, *v.EventArn)
+	}
+}
+func (v *OrganizationEventDetailsErrorItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OrganizationEventDetailsErrorItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OrganizationEventDetailsErrorItem_awsAccountId:
+			v.AwsAccountId = new(string)
+			return d.ReadString(schemas.OrganizationEventDetailsErrorItem_awsAccountId, v.AwsAccountId)
+		case schemas.OrganizationEventDetailsErrorItem_errorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.OrganizationEventDetailsErrorItem_errorMessage, v.ErrorMessage)
+		case schemas.OrganizationEventDetailsErrorItem_errorName:
+			v.ErrorName = new(string)
+			return d.ReadString(schemas.OrganizationEventDetailsErrorItem_errorName, v.ErrorName)
+		case schemas.OrganizationEventDetailsErrorItem_eventArn:
+			v.EventArn = new(string)
+			return d.ReadString(schemas.OrganizationEventDetailsErrorItem_eventArn, v.EventArn)
+		}
+		return nil
+	})
 }
 
 // The values to filter results from the [DescribeEventsForOrganization] operation.
@@ -799,7 +2123,406 @@ type OrganizationEventFilter struct {
 	// [EventFilter]: https://docs.aws.amazon.com/health/latest/APIReference/API_EventFilter.html
 	StartTime *DateTimeRange
 
+	// A map of tag keys to lists of tag values. A tag matches when its key is in the
+	// map and its value is one of the values listed for that key. Matching is case
+	// sensitive, and the filter matches when at least one key in the map matches.
+	//
+	// An event is returned when one of its affected accounts, or one of the entities
+	// of those accounts, has tags that match.
+	Tags map[string][]string
+
 	noSmithyDocumentSerde
+}
+
+func (v *OrganizationEventFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OrganizationEventFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OrganizationEventFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Actionabilities != nil {
+		serializeEventActionabilityList(s, schemas.OrganizationEventFilter_actionabilities, v.Actionabilities)
+	}
+	if v.AwsAccountIds != nil {
+		serializeawsAccountIdsList(s, schemas.OrganizationEventFilter_awsAccountIds, v.AwsAccountIds)
+	}
+	if v.EndTime != nil {
+		s.WriteStruct(schemas.OrganizationEventFilter_endTime)
+		v.EndTime.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EntityArns != nil {
+		serializeentityArnList(s, schemas.OrganizationEventFilter_entityArns, v.EntityArns)
+	}
+	if v.EntityValues != nil {
+		serializeentityValueList(s, schemas.OrganizationEventFilter_entityValues, v.EntityValues)
+	}
+	if v.EventStatusCodes != nil {
+		serializeeventStatusCodeList(s, schemas.OrganizationEventFilter_eventStatusCodes, v.EventStatusCodes)
+	}
+	if v.EventTypeCategories != nil {
+		serializeeventTypeCategoryList2(s, schemas.OrganizationEventFilter_eventTypeCategories, v.EventTypeCategories)
+	}
+	if v.EventTypeCodes != nil {
+		serializeeventTypeList2(s, schemas.OrganizationEventFilter_eventTypeCodes, v.EventTypeCodes)
+	}
+	if v.LastUpdatedTime != nil {
+		s.WriteStruct(schemas.OrganizationEventFilter_lastUpdatedTime)
+		v.LastUpdatedTime.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Personas != nil {
+		serializeEventPersonaList(s, schemas.OrganizationEventFilter_personas, v.Personas)
+	}
+	if v.Regions != nil {
+		serializeregionList(s, schemas.OrganizationEventFilter_regions, v.Regions)
+	}
+	if v.Services != nil {
+		serializeserviceList(s, schemas.OrganizationEventFilter_services, v.Services)
+	}
+	if v.StartTime != nil {
+		s.WriteStruct(schemas.OrganizationEventFilter_startTime)
+		v.StartTime.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeOrganizationEventTagFilter(s, schemas.OrganizationEventFilter_tags, v.Tags)
+	}
+}
+func (v *OrganizationEventFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OrganizationEventFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OrganizationEventFilter_actionabilities:
+			return deserializeEventActionabilityList(d, schemas.OrganizationEventFilter_actionabilities, &v.Actionabilities)
+		case schemas.OrganizationEventFilter_awsAccountIds:
+			return deserializeawsAccountIdsList(d, schemas.OrganizationEventFilter_awsAccountIds, &v.AwsAccountIds)
+		case schemas.OrganizationEventFilter_endTime:
+			v.EndTime = &DateTimeRange{}
+			return v.EndTime.Deserialize(d)
+		case schemas.OrganizationEventFilter_entityArns:
+			return deserializeentityArnList(d, schemas.OrganizationEventFilter_entityArns, &v.EntityArns)
+		case schemas.OrganizationEventFilter_entityValues:
+			return deserializeentityValueList(d, schemas.OrganizationEventFilter_entityValues, &v.EntityValues)
+		case schemas.OrganizationEventFilter_eventStatusCodes:
+			return deserializeeventStatusCodeList(d, schemas.OrganizationEventFilter_eventStatusCodes, &v.EventStatusCodes)
+		case schemas.OrganizationEventFilter_eventTypeCategories:
+			return deserializeeventTypeCategoryList2(d, schemas.OrganizationEventFilter_eventTypeCategories, &v.EventTypeCategories)
+		case schemas.OrganizationEventFilter_eventTypeCodes:
+			return deserializeeventTypeList2(d, schemas.OrganizationEventFilter_eventTypeCodes, &v.EventTypeCodes)
+		case schemas.OrganizationEventFilter_lastUpdatedTime:
+			v.LastUpdatedTime = &DateTimeRange{}
+			return v.LastUpdatedTime.Deserialize(d)
+		case schemas.OrganizationEventFilter_personas:
+			return deserializeEventPersonaList(d, schemas.OrganizationEventFilter_personas, &v.Personas)
+		case schemas.OrganizationEventFilter_regions:
+			return deserializeregionList(d, schemas.OrganizationEventFilter_regions, &v.Regions)
+		case schemas.OrganizationEventFilter_services:
+			return deserializeserviceList(d, schemas.OrganizationEventFilter_services, &v.Services)
+		case schemas.OrganizationEventFilter_startTime:
+			v.StartTime = &DateTimeRange{}
+			return v.StartTime.Deserialize(d)
+		case schemas.OrganizationEventFilter_tags:
+			return deserializeOrganizationEventTagFilter(d, schemas.OrganizationEventFilter_tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
+// A tag key-value pair associated with a resource across an organization.
+type OrganizationTag struct {
+
+	// The tag key.
+	Key *string
+
+	// The type of organization tag.
+	Type OrganizationTagType
+
+	// The tag value.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *OrganizationTag) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OrganizationTag)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OrganizationTag) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.OrganizationTag_key, *v.Key)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.OrganizationTag_type, string(v.Type))
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.OrganizationTag_value, *v.Value)
+	}
+}
+func (v *OrganizationTag) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OrganizationTag, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OrganizationTag_key:
+			v.Key = new(string)
+			return d.ReadString(schemas.OrganizationTag_key, v.Key)
+		case schemas.OrganizationTag_type:
+			var ev string
+			if err := d.ReadString(schemas.OrganizationTag_type, &ev); err != nil {
+				return err
+			}
+			v.Type = OrganizationTagType(ev)
+			return nil
+		case schemas.OrganizationTag_value:
+			v.Value = new(string)
+			return d.ReadString(schemas.OrganizationTag_value, v.Value)
+		}
+		return nil
+	})
+}
+
+// A tag key configured for Health event tracking across an organization.
+type OrganizationTagKey struct {
+
+	// Whether this tag key is enabled for EventBridge notifications.
+	EnabledForEventBridge bool
+
+	// The tag key name.
+	Key *string
+
+	// The current status of the tag key configuration.
+	Status TagKeyStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *OrganizationTagKey) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OrganizationTagKey)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OrganizationTagKey) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EnabledForEventBridge != false {
+		s.WriteBool(schemas.OrganizationTagKey_enabledForEventBridge, v.EnabledForEventBridge)
+	}
+	if v.Key != nil {
+		s.WriteString(schemas.OrganizationTagKey_key, *v.Key)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.OrganizationTagKey_status, string(v.Status))
+	}
+}
+func (v *OrganizationTagKey) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OrganizationTagKey, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OrganizationTagKey_enabledForEventBridge:
+			return d.ReadBool(schemas.OrganizationTagKey_enabledForEventBridge, &v.EnabledForEventBridge)
+		case schemas.OrganizationTagKey_key:
+			v.Key = new(string)
+			return d.ReadString(schemas.OrganizationTagKey_key, v.Key)
+		case schemas.OrganizationTagKey_status:
+			var ev string
+			if err := d.ReadString(schemas.OrganizationTagKey_status, &ev); err != nil {
+				return err
+			}
+			v.Status = TagKeyStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A resource tag key configured for Health event tracking.
+type ResourceTagKey struct {
+
+	// Whether this tag key is enabled for EventBridge notifications.
+	EnabledForEventBridge bool
+
+	// The tag key name.
+	Key *string
+
+	// The current status of the tag key configuration.
+	Status TagKeyStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *ResourceTagKey) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceTagKey)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResourceTagKey) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EnabledForEventBridge != false {
+		s.WriteBool(schemas.ResourceTagKey_enabledForEventBridge, v.EnabledForEventBridge)
+	}
+	if v.Key != nil {
+		s.WriteString(schemas.ResourceTagKey_key, *v.Key)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ResourceTagKey_status, string(v.Status))
+	}
+}
+func (v *ResourceTagKey) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResourceTagKey, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResourceTagKey_enabledForEventBridge:
+			return d.ReadBool(schemas.ResourceTagKey_enabledForEventBridge, &v.EnabledForEventBridge)
+		case schemas.ResourceTagKey_key:
+			v.Key = new(string)
+			return d.ReadString(schemas.ResourceTagKey_key, v.Key)
+		case schemas.ResourceTagKey_status:
+			var ev string
+			if err := d.ReadString(schemas.ResourceTagKey_status, &ev); err != nil {
+				return err
+			}
+			v.Status = TagKeyStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Contains lifecycle information for an Amazon Web Services service version,
+// including lifecycle events and version recommendations.
+type ServiceLifecycle struct {
+
+	// The list of lifecycle events for this service version.
+	LifecycleEvents []LifecycleEvent
+
+	// The recommended version to upgrade to.
+	RecommendedVersion *string
+
+	// The name of the Amazon Web Services service.
+	Service *string
+
+	// A human-readable title for the lifecycle entry.
+	Title *string
+
+	// The version of the service.
+	Version *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ServiceLifecycle) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServiceLifecycle)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServiceLifecycle) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LifecycleEvents != nil {
+		serializeLifecycleEventList(s, schemas.ServiceLifecycle_lifecycleEvents, v.LifecycleEvents)
+	}
+	if v.RecommendedVersion != nil {
+		s.WriteString(schemas.ServiceLifecycle_recommendedVersion, *v.RecommendedVersion)
+	}
+	if v.Service != nil {
+		s.WriteString(schemas.ServiceLifecycle_service, *v.Service)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.ServiceLifecycle_title, *v.Title)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.ServiceLifecycle_version, *v.Version)
+	}
+}
+func (v *ServiceLifecycle) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServiceLifecycle, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServiceLifecycle_lifecycleEvents:
+			return deserializeLifecycleEventList(d, schemas.ServiceLifecycle_lifecycleEvents, &v.LifecycleEvents)
+		case schemas.ServiceLifecycle_recommendedVersion:
+			v.RecommendedVersion = new(string)
+			return d.ReadString(schemas.ServiceLifecycle_recommendedVersion, v.RecommendedVersion)
+		case schemas.ServiceLifecycle_service:
+			v.Service = new(string)
+			return d.ReadString(schemas.ServiceLifecycle_service, v.Service)
+		case schemas.ServiceLifecycle_title:
+			v.Title = new(string)
+			return d.ReadString(schemas.ServiceLifecycle_title, v.Title)
+		case schemas.ServiceLifecycle_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.ServiceLifecycle_version, v.Version)
+		}
+		return nil
+	})
+}
+
+// A filter for narrowing down service lifecycle results.
+type ServiceLifecycleFilter struct {
+
+	// The Amazon Web Services service name to filter by.
+	Service *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ServiceLifecycleFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServiceLifecycleFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServiceLifecycleFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Service != nil {
+		s.WriteString(schemas.ServiceLifecycleFilter_service, *v.Service)
+	}
+}
+func (v *ServiceLifecycleFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServiceLifecycleFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServiceLifecycleFilter_service:
+			v.Service = new(string)
+			return d.ReadString(schemas.ServiceLifecycleFilter_service, v.Service)
+		}
+		return nil
+	})
+}
+
+// A tag key configured for an organization.
+type TagKeyForOrganization struct {
+
+	// The tag key name.
+	//
+	// This member is required.
+	Key *string
+
+	// Whether this tag key is enabled for EventBridge notifications.
+	EnabledForEventBridge bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *TagKeyForOrganization) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TagKeyForOrganization)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TagKeyForOrganization) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EnabledForEventBridge != false {
+		s.WriteBool(schemas.TagKeyForOrganization_enabledForEventBridge, v.EnabledForEventBridge)
+	}
+	if v.Key != nil {
+		s.WriteString(schemas.TagKeyForOrganization_key, *v.Key)
+	}
+}
+func (v *TagKeyForOrganization) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TagKeyForOrganization, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TagKeyForOrganization_enabledForEventBridge:
+			return d.ReadBool(schemas.TagKeyForOrganization_enabledForEventBridge, &v.EnabledForEventBridge)
+		case schemas.TagKeyForOrganization_key:
+			v.Key = new(string)
+			return d.ReadString(schemas.TagKeyForOrganization_key, v.Key)
+		}
+		return nil
+	})
 }
 
 type noSmithyDocumentSerde = smithydocument.NoSerde

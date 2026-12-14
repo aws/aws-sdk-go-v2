@@ -4,11 +4,10 @@ package customerprofiles
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -48,6 +47,24 @@ type GetSegmentMembershipInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetSegmentMembershipInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetSegmentMembershipRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetSegmentMembershipInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainName != nil {
+		s.WriteString(schemas.GetSegmentMembershipRequest_DomainName, *v.DomainName)
+	}
+	if v.ProfileIds != nil {
+		serializeProfileIds(s, schemas.GetSegmentMembershipRequest_ProfileIds, v.ProfileIds)
+	}
+	if v.SegmentDefinitionName != nil {
+		s.WriteString(schemas.GetSegmentMembershipRequest_SegmentDefinitionName, *v.SegmentDefinitionName)
+	}
+}
+
 type GetSegmentMembershipOutput struct {
 
 	// An array of maps where each contains a response per profile failed for the
@@ -70,77 +87,64 @@ type GetSegmentMembershipOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetSegmentMembershipOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetSegmentMembershipResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetSegmentMembershipOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Failures != nil {
+		serializeFailures(s, schemas.GetSegmentMembershipResponse_Failures, v.Failures)
+	}
+	if v.LastComputedAt != nil {
+		s.WriteTime(schemas.GetSegmentMembershipResponse_LastComputedAt, *v.LastComputedAt)
+	}
+	if v.Profiles != nil {
+		serializeProfiles(s, schemas.GetSegmentMembershipResponse_Profiles, v.Profiles)
+	}
+	if v.SegmentDefinitionName != nil {
+		s.WriteString(schemas.GetSegmentMembershipResponse_SegmentDefinitionName, *v.SegmentDefinitionName)
+	}
+}
+func (v *GetSegmentMembershipOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetSegmentMembershipResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetSegmentMembershipResponse_Failures:
+			return deserializeFailures(d, schemas.GetSegmentMembershipResponse_Failures, &v.Failures)
+		case schemas.GetSegmentMembershipResponse_LastComputedAt:
+			v.LastComputedAt = new(time.Time)
+			return d.ReadTime(schemas.GetSegmentMembershipResponse_LastComputedAt, v.LastComputedAt)
+		case schemas.GetSegmentMembershipResponse_Profiles:
+			return deserializeProfiles(d, schemas.GetSegmentMembershipResponse_Profiles, &v.Profiles)
+		case schemas.GetSegmentMembershipResponse_SegmentDefinitionName:
+			v.SegmentDefinitionName = new(string)
+			return d.ReadString(schemas.GetSegmentMembershipResponse_SegmentDefinitionName, v.SegmentDefinitionName)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetSegmentMembershipMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetSegmentMembership, schemas.GetSegmentMembershipRequest, schemas.GetSegmentMembershipResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetSegmentMembership{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetSegmentMembership, schemas.GetSegmentMembershipRequest, schemas.GetSegmentMembershipResponse), output: &GetSegmentMembershipOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetSegmentMembership{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetSegmentMembership"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetSegmentMembershipValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetSegmentMembership(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -155,22 +159,8 @@ func (c *Client) addOperationGetSegmentMembershipMiddlewares(stack *middleware.S
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetSegmentMembership(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetSegmentMembership",
-	}
 }

@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Purchase a reservation with configurations that match those of your Dedicated
@@ -66,6 +65,33 @@ type PurchaseHostReservationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PurchaseHostReservationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PurchaseHostReservationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PurchaseHostReservationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.PurchaseHostReservationRequest_ClientToken, *v.ClientToken)
+	}
+	if v.CurrencyCode != "" {
+		s.WriteString(schemas.PurchaseHostReservationRequest_CurrencyCode, string(v.CurrencyCode))
+	}
+	if v.HostIdSet != nil {
+		serializeRequestHostIdSet(s, schemas.PurchaseHostReservationRequest_HostIdSet, v.HostIdSet)
+	}
+	if v.LimitPrice != nil {
+		s.WriteString(schemas.PurchaseHostReservationRequest_LimitPrice, *v.LimitPrice)
+	}
+	if v.OfferingId != nil {
+		s.WriteString(schemas.PurchaseHostReservationRequest_OfferingId, *v.OfferingId)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.PurchaseHostReservationRequest_TagSpecifications, v.TagSpecifications)
+	}
+}
+
 type PurchaseHostReservationOutput struct {
 
 	// Unique, case-sensitive identifier that you provide to ensure the idempotency of
@@ -93,77 +119,75 @@ type PurchaseHostReservationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PurchaseHostReservationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PurchaseHostReservationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PurchaseHostReservationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.PurchaseHostReservationResult_ClientToken, *v.ClientToken)
+	}
+	if v.CurrencyCode != "" {
+		s.WriteString(schemas.PurchaseHostReservationResult_CurrencyCode, string(v.CurrencyCode))
+	}
+	if v.Purchase != nil {
+		serializePurchaseSet(s, schemas.PurchaseHostReservationResult_Purchase, v.Purchase)
+	}
+	if v.TotalHourlyPrice != nil {
+		s.WriteString(schemas.PurchaseHostReservationResult_TotalHourlyPrice, *v.TotalHourlyPrice)
+	}
+	if v.TotalUpfrontPrice != nil {
+		s.WriteString(schemas.PurchaseHostReservationResult_TotalUpfrontPrice, *v.TotalUpfrontPrice)
+	}
+}
+func (v *PurchaseHostReservationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PurchaseHostReservationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PurchaseHostReservationResult_ClientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.PurchaseHostReservationResult_ClientToken, v.ClientToken)
+		case schemas.PurchaseHostReservationResult_CurrencyCode:
+			var ev string
+			if err := d.ReadString(schemas.PurchaseHostReservationResult_CurrencyCode, &ev); err != nil {
+				return err
+			}
+			v.CurrencyCode = types.CurrencyCodeValues(ev)
+			return nil
+		case schemas.PurchaseHostReservationResult_Purchase:
+			return deserializePurchaseSet(d, schemas.PurchaseHostReservationResult_Purchase, &v.Purchase)
+		case schemas.PurchaseHostReservationResult_TotalHourlyPrice:
+			v.TotalHourlyPrice = new(string)
+			return d.ReadString(schemas.PurchaseHostReservationResult_TotalHourlyPrice, v.TotalHourlyPrice)
+		case schemas.PurchaseHostReservationResult_TotalUpfrontPrice:
+			v.TotalUpfrontPrice = new(string)
+			return d.ReadString(schemas.PurchaseHostReservationResult_TotalUpfrontPrice, v.TotalUpfrontPrice)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationPurchaseHostReservationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PurchaseHostReservation, schemas.PurchaseHostReservationRequest, schemas.PurchaseHostReservationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpPurchaseHostReservation{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PurchaseHostReservation, schemas.PurchaseHostReservationRequest, schemas.PurchaseHostReservationResult), output: &PurchaseHostReservationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpPurchaseHostReservation{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "PurchaseHostReservation"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpPurchaseHostReservationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opPurchaseHostReservation(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -178,22 +202,8 @@ func (c *Client) addOperationPurchaseHostReservationMiddlewares(stack *middlewar
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opPurchaseHostReservation(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "PurchaseHostReservation",
-	}
 }

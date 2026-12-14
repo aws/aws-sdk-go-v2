@@ -1,0 +1,7 @@
+POST /service/Context/operation/ListCurationProposals
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿maccessControlnACL_RESTRICTEDnagentContextIdr__AgentContextId__jmaxResultsinextTokenm__NextToken__fstatusnPENDING_REVIEWÿ

@@ -1,0 +1,7 @@
+POST /service/AWS242ServiceCatalogService/operation/ListPortfolioAccess
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nAcceptLanguager__AcceptLanguage__tOrganizationParentIdx__OrganizationParentId__hPageSizeiPageTokenm__PageToken__kPortfolioIdo__PortfolioId__ÿ

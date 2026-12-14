@@ -1,0 +1,5 @@
+POST /supplychain/policy-exceptions
+
+Content-Type: application/json
+
+{"clientToken":"__ClientToken__","exception":{"expiresAt":"2000-01-01T00:00:00Z","justification":"__Justification__","name":"__Name__","package":{"ecosystem":"__Ecosystem__","name":"__Name__","version":"__Version__","versionRange":"__VersionRange__"},"policyArn":"__PolicyArn__","ruleIds":["__Member__","__Member__"]},"tags":{"key0":"__Value__"}}

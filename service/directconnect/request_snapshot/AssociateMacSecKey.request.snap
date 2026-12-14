@@ -1,0 +1,7 @@
+POST /service/OvertureService/operation/AssociateMacSecKey
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿ccakg__Cak__cckng__Ckn__lconnectionIdp__ConnectionId__isecretARNm__SecretARN__ÿ

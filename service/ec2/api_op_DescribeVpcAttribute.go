@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Describes the specified attribute of the specified VPC. You can specify only
@@ -49,6 +48,24 @@ type DescribeVpcAttributeInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeVpcAttributeInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeVpcAttributeRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeVpcAttributeInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attribute != "" {
+		s.WriteString(schemas.DescribeVpcAttributeRequest_Attribute, string(v.Attribute))
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeVpcAttributeRequest_DryRun, *v.DryRun)
+	}
+	if v.VpcId != nil {
+		s.WriteString(schemas.DescribeVpcAttributeRequest_VpcId, *v.VpcId)
+	}
+}
+
 type DescribeVpcAttributeOutput struct {
 
 	// Indicates whether the instances launched in the VPC get DNS hostnames. If this
@@ -73,77 +90,72 @@ type DescribeVpcAttributeOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeVpcAttributeOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeVpcAttributeResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeVpcAttributeOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EnableDnsHostnames != nil {
+		s.WriteStruct(schemas.DescribeVpcAttributeResult_EnableDnsHostnames)
+		v.EnableDnsHostnames.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EnableDnsSupport != nil {
+		s.WriteStruct(schemas.DescribeVpcAttributeResult_EnableDnsSupport)
+		v.EnableDnsSupport.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EnableNetworkAddressUsageMetrics != nil {
+		s.WriteStruct(schemas.DescribeVpcAttributeResult_EnableNetworkAddressUsageMetrics)
+		v.EnableNetworkAddressUsageMetrics.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VpcId != nil {
+		s.WriteString(schemas.DescribeVpcAttributeResult_VpcId, *v.VpcId)
+	}
+}
+func (v *DescribeVpcAttributeOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeVpcAttributeResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeVpcAttributeResult_EnableDnsHostnames:
+			v.EnableDnsHostnames = &types.AttributeBooleanValue{}
+			return v.EnableDnsHostnames.Deserialize(d)
+		case schemas.DescribeVpcAttributeResult_EnableDnsSupport:
+			v.EnableDnsSupport = &types.AttributeBooleanValue{}
+			return v.EnableDnsSupport.Deserialize(d)
+		case schemas.DescribeVpcAttributeResult_EnableNetworkAddressUsageMetrics:
+			v.EnableNetworkAddressUsageMetrics = &types.AttributeBooleanValue{}
+			return v.EnableNetworkAddressUsageMetrics.Deserialize(d)
+		case schemas.DescribeVpcAttributeResult_VpcId:
+			v.VpcId = new(string)
+			return d.ReadString(schemas.DescribeVpcAttributeResult_VpcId, v.VpcId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeVpcAttributeMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeVpcAttribute, schemas.DescribeVpcAttributeRequest, schemas.DescribeVpcAttributeResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeVpcAttribute{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeVpcAttribute, schemas.DescribeVpcAttributeRequest, schemas.DescribeVpcAttributeResult), output: &DescribeVpcAttributeOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeVpcAttribute{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeVpcAttribute"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeVpcAttributeValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeVpcAttribute(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -158,22 +170,8 @@ func (c *Client) addOperationDescribeVpcAttributeMiddlewares(stack *middleware.S
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDescribeVpcAttribute(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeVpcAttribute",
-	}
 }

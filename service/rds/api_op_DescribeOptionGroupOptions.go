@@ -5,10 +5,10 @@ package rds
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Describes all available options for the specified engine.
@@ -34,6 +34,8 @@ type DescribeOptionGroupOptionsInput struct {
 	// Valid Values:
 	//
 	//   - db2-ae
+	//
+	//   - db2-ce
 	//
 	//   - db2-se
 	//
@@ -86,6 +88,30 @@ type DescribeOptionGroupOptionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeOptionGroupOptionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeOptionGroupOptionsMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeOptionGroupOptionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EngineName != nil {
+		s.WriteString(schemas.DescribeOptionGroupOptionsMessage_EngineName, *v.EngineName)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeOptionGroupOptionsMessage_Filters, v.Filters)
+	}
+	if v.MajorEngineVersion != nil {
+		s.WriteString(schemas.DescribeOptionGroupOptionsMessage_MajorEngineVersion, *v.MajorEngineVersion)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.DescribeOptionGroupOptionsMessage_Marker, *v.Marker)
+	}
+	if v.MaxRecords != nil {
+		s.WriteInt32(schemas.DescribeOptionGroupOptionsMessage_MaxRecords, *v.MaxRecords)
+	}
+}
+
 type DescribeOptionGroupOptionsOutput struct {
 
 	// An optional pagination token provided by a previous request. If this parameter
@@ -102,77 +128,53 @@ type DescribeOptionGroupOptionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeOptionGroupOptionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OptionGroupOptionsMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeOptionGroupOptionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.OptionGroupOptionsMessage_Marker, *v.Marker)
+	}
+	if v.OptionGroupOptions != nil {
+		serializeOptionGroupOptionsList(s, schemas.OptionGroupOptionsMessage_OptionGroupOptions, v.OptionGroupOptions)
+	}
+}
+func (v *DescribeOptionGroupOptionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OptionGroupOptionsMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OptionGroupOptionsMessage_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.OptionGroupOptionsMessage_Marker, v.Marker)
+		case schemas.OptionGroupOptionsMessage_OptionGroupOptions:
+			return deserializeOptionGroupOptionsList(d, schemas.OptionGroupOptionsMessage_OptionGroupOptions, &v.OptionGroupOptions)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeOptionGroupOptionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeOptionGroupOptions, schemas.DescribeOptionGroupOptionsMessage, schemas.OptionGroupOptionsMessage)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeOptionGroupOptions{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeOptionGroupOptions, schemas.DescribeOptionGroupOptionsMessage, schemas.OptionGroupOptionsMessage), output: &DescribeOptionGroupOptionsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeOptionGroupOptions{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeOptionGroupOptions"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeOptionGroupOptionsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeOptionGroupOptions(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -185,12 +187,6 @@ func (c *Client) addOperationDescribeOptionGroupOptionsMiddlewares(stack *middle
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -300,11 +296,3 @@ type DescribeOptionGroupOptionsAPIClient interface {
 }
 
 var _ DescribeOptionGroupOptionsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeOptionGroupOptions(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeOptionGroupOptions",
-	}
-}

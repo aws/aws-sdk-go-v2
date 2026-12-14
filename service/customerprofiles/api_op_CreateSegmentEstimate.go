@@ -4,11 +4,10 @@ package customerprofiles
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a segment estimate query.
@@ -43,6 +42,26 @@ type CreateSegmentEstimateInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateSegmentEstimateInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateSegmentEstimateRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateSegmentEstimateInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainName != nil {
+		s.WriteString(schemas.CreateSegmentEstimateRequest_DomainName, *v.DomainName)
+	}
+	if v.SegmentQuery != nil {
+		s.WriteStruct(schemas.CreateSegmentEstimateRequest_SegmentQuery)
+		v.SegmentQuery.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SegmentSqlQuery != nil {
+		s.WriteString(schemas.CreateSegmentEstimateRequest_SegmentSqlQuery, *v.SegmentSqlQuery)
+	}
+}
+
 type CreateSegmentEstimateOutput struct {
 
 	// The unique name of the domain.
@@ -61,77 +80,59 @@ type CreateSegmentEstimateOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateSegmentEstimateOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateSegmentEstimateResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateSegmentEstimateOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainName != nil {
+		s.WriteString(schemas.CreateSegmentEstimateResponse_DomainName, *v.DomainName)
+	}
+	if v.EstimateId != nil {
+		s.WriteString(schemas.CreateSegmentEstimateResponse_EstimateId, *v.EstimateId)
+	}
+	if v.StatusCode != 0 {
+		s.WriteInt32(schemas.CreateSegmentEstimateResponse_StatusCode, v.StatusCode)
+	}
+}
+func (v *CreateSegmentEstimateOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateSegmentEstimateResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateSegmentEstimateResponse_DomainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.CreateSegmentEstimateResponse_DomainName, v.DomainName)
+		case schemas.CreateSegmentEstimateResponse_EstimateId:
+			v.EstimateId = new(string)
+			return d.ReadString(schemas.CreateSegmentEstimateResponse_EstimateId, v.EstimateId)
+		case schemas.CreateSegmentEstimateResponse_StatusCode:
+			return d.ReadInt32(schemas.CreateSegmentEstimateResponse_StatusCode, &v.StatusCode)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateSegmentEstimateMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateSegmentEstimate, schemas.CreateSegmentEstimateRequest, schemas.CreateSegmentEstimateResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateSegmentEstimate{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateSegmentEstimate, schemas.CreateSegmentEstimateRequest, schemas.CreateSegmentEstimateResponse), output: &CreateSegmentEstimateOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateSegmentEstimate{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateSegmentEstimate"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateSegmentEstimateValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateSegmentEstimate(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -146,22 +147,8 @@ func (c *Client) addOperationCreateSegmentEstimateMiddlewares(stack *middleware.
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateSegmentEstimate(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateSegmentEstimate",
-	}
 }

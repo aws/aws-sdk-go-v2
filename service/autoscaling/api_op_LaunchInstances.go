@@ -5,10 +5,10 @@ package autoscaling
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/autoscaling/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/autoscaling/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 //	Launches a specified number of instances in an Auto Scaling group. Returns
@@ -75,6 +75,36 @@ type LaunchInstancesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *LaunchInstancesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LaunchInstancesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LaunchInstancesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoScalingGroupName != nil {
+		s.WriteString(schemas.LaunchInstancesRequest_AutoScalingGroupName, *v.AutoScalingGroupName)
+	}
+	if v.AvailabilityZoneIds != nil {
+		serializeAvailabilityZoneIdsLimit1(s, schemas.LaunchInstancesRequest_AvailabilityZoneIds, v.AvailabilityZoneIds)
+	}
+	if v.AvailabilityZones != nil {
+		serializeAvailabilityZonesLimit1(s, schemas.LaunchInstancesRequest_AvailabilityZones, v.AvailabilityZones)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.LaunchInstancesRequest_ClientToken, *v.ClientToken)
+	}
+	if v.RequestedCapacity != nil {
+		s.WriteInt32(schemas.LaunchInstancesRequest_RequestedCapacity, *v.RequestedCapacity)
+	}
+	if v.RetryStrategy != "" {
+		s.WriteString(schemas.LaunchInstancesRequest_RetryStrategy, string(v.RetryStrategy))
+	}
+	if v.SubnetIds != nil {
+		serializeSubnetIdsLimit1(s, schemas.LaunchInstancesRequest_SubnetIds, v.SubnetIds)
+	}
+}
+
 type LaunchInstancesOutput struct {
 
 	//  The name of the Auto Scaling group where the instances were launched.
@@ -98,65 +128,58 @@ type LaunchInstancesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *LaunchInstancesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LaunchInstancesResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LaunchInstancesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoScalingGroupName != nil {
+		s.WriteString(schemas.LaunchInstancesResult_AutoScalingGroupName, *v.AutoScalingGroupName)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.LaunchInstancesResult_ClientToken, *v.ClientToken)
+	}
+	if v.Errors != nil {
+		serializeLaunchInstancesErrors(s, schemas.LaunchInstancesResult_Errors, v.Errors)
+	}
+	if v.Instances != nil {
+		serializeInstanceCollections(s, schemas.LaunchInstancesResult_Instances, v.Instances)
+	}
+}
+func (v *LaunchInstancesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LaunchInstancesResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LaunchInstancesResult_AutoScalingGroupName:
+			v.AutoScalingGroupName = new(string)
+			return d.ReadString(schemas.LaunchInstancesResult_AutoScalingGroupName, v.AutoScalingGroupName)
+		case schemas.LaunchInstancesResult_ClientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.LaunchInstancesResult_ClientToken, v.ClientToken)
+		case schemas.LaunchInstancesResult_Errors:
+			return deserializeLaunchInstancesErrors(d, schemas.LaunchInstancesResult_Errors, &v.Errors)
+		case schemas.LaunchInstancesResult_Instances:
+			return deserializeInstanceCollections(d, schemas.LaunchInstancesResult_Instances, &v.Instances)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationLaunchInstancesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.LaunchInstances, schemas.LaunchInstancesRequest, schemas.LaunchInstancesResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpLaunchInstances{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.LaunchInstances, schemas.LaunchInstancesRequest, schemas.LaunchInstancesResult), output: &LaunchInstancesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpLaunchInstances{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "LaunchInstances"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -166,12 +189,6 @@ func (c *Client) addOperationLaunchInstancesMiddlewares(stack *middleware.Stack,
 		return err
 	}
 	if err = addOpLaunchInstancesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opLaunchInstances(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -184,12 +201,6 @@ func (c *Client) addOperationLaunchInstancesMiddlewares(stack *middleware.Stack,
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -229,12 +240,4 @@ func (m *idempotencyToken_initializeOpLaunchInstances) HandleInitialize(ctx cont
 }
 func addIdempotencyToken_opLaunchInstancesMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpLaunchInstances{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opLaunchInstances(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "LaunchInstances",
-	}
 }

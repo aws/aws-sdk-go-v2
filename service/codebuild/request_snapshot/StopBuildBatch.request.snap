@@ -1,0 +1,7 @@
+POST /service/CodeBuild_20161006/operation/StopBuildBatch
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿bidf__Id__ÿ

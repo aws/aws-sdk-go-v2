@@ -4,11 +4,10 @@ package autoscaling
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/autoscaling/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/autoscaling/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -72,6 +71,46 @@ type GetPredictiveScalingForecastInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetPredictiveScalingForecastInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetPredictiveScalingForecastType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetPredictiveScalingForecastInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoScalingGroupName != nil {
+		s.WriteString(schemas.GetPredictiveScalingForecastType_AutoScalingGroupName, *v.AutoScalingGroupName)
+	}
+	if v.EndTime != nil {
+		s.WriteTime(schemas.GetPredictiveScalingForecastType_EndTime, *v.EndTime)
+	}
+	if v.PolicyName != nil {
+		s.WriteString(schemas.GetPredictiveScalingForecastType_PolicyName, *v.PolicyName)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.GetPredictiveScalingForecastType_StartTime, *v.StartTime)
+	}
+}
+func (v *GetPredictiveScalingForecastInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetPredictiveScalingForecastType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetPredictiveScalingForecastType_AutoScalingGroupName:
+			v.AutoScalingGroupName = new(string)
+			return d.ReadString(schemas.GetPredictiveScalingForecastType_AutoScalingGroupName, v.AutoScalingGroupName)
+		case schemas.GetPredictiveScalingForecastType_EndTime:
+			v.EndTime = new(time.Time)
+			return d.ReadTime(schemas.GetPredictiveScalingForecastType_EndTime, v.EndTime)
+		case schemas.GetPredictiveScalingForecastType_PolicyName:
+			v.PolicyName = new(string)
+			return d.ReadString(schemas.GetPredictiveScalingForecastType_PolicyName, v.PolicyName)
+		case schemas.GetPredictiveScalingForecastType_StartTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.GetPredictiveScalingForecastType_StartTime, v.StartTime)
+		}
+		return nil
+	})
+}
+
 type GetPredictiveScalingForecastOutput struct {
 
 	// The capacity forecast.
@@ -95,77 +134,61 @@ type GetPredictiveScalingForecastOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetPredictiveScalingForecastOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetPredictiveScalingForecastAnswer)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetPredictiveScalingForecastOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CapacityForecast != nil {
+		s.WriteStruct(schemas.GetPredictiveScalingForecastAnswer_CapacityForecast)
+		v.CapacityForecast.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LoadForecast != nil {
+		serializeLoadForecasts(s, schemas.GetPredictiveScalingForecastAnswer_LoadForecast, v.LoadForecast)
+	}
+	if v.UpdateTime != nil {
+		s.WriteTime(schemas.GetPredictiveScalingForecastAnswer_UpdateTime, *v.UpdateTime)
+	}
+}
+func (v *GetPredictiveScalingForecastOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetPredictiveScalingForecastAnswer, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetPredictiveScalingForecastAnswer_CapacityForecast:
+			v.CapacityForecast = &types.CapacityForecast{}
+			return v.CapacityForecast.Deserialize(d)
+		case schemas.GetPredictiveScalingForecastAnswer_LoadForecast:
+			return deserializeLoadForecasts(d, schemas.GetPredictiveScalingForecastAnswer_LoadForecast, &v.LoadForecast)
+		case schemas.GetPredictiveScalingForecastAnswer_UpdateTime:
+			v.UpdateTime = new(time.Time)
+			return d.ReadTime(schemas.GetPredictiveScalingForecastAnswer_UpdateTime, v.UpdateTime)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetPredictiveScalingForecastMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetPredictiveScalingForecast, schemas.GetPredictiveScalingForecastType, schemas.GetPredictiveScalingForecastAnswer)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpGetPredictiveScalingForecast{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetPredictiveScalingForecast, schemas.GetPredictiveScalingForecastType, schemas.GetPredictiveScalingForecastAnswer), output: &GetPredictiveScalingForecastOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpGetPredictiveScalingForecast{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetPredictiveScalingForecast"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetPredictiveScalingForecastValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetPredictiveScalingForecast(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -180,22 +203,8 @@ func (c *Client) addOperationGetPredictiveScalingForecastMiddlewares(stack *midd
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetPredictiveScalingForecast(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetPredictiveScalingForecast",
-	}
 }

@@ -5,8 +5,9 @@ package omics
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/omics/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/omics/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
@@ -44,6 +45,21 @@ type PutS3AccessPolicyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PutS3AccessPolicyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PutS3AccessPolicyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutS3AccessPolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.S3AccessPointArn != nil {
+		s.WriteString(schemas.PutS3AccessPolicyRequest_s3AccessPointArn, *v.S3AccessPointArn)
+	}
+	if v.S3AccessPolicy != nil {
+		s.WriteString(schemas.PutS3AccessPolicyRequest_s3AccessPolicy, *v.S3AccessPolicy)
+	}
+}
+
 type PutS3AccessPolicyOutput struct {
 
 	// The S3 access point ARN that now has the access policy.
@@ -61,65 +77,58 @@ type PutS3AccessPolicyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PutS3AccessPolicyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PutS3AccessPolicyResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutS3AccessPolicyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.S3AccessPointArn != nil {
+		s.WriteString(schemas.PutS3AccessPolicyResponse_s3AccessPointArn, *v.S3AccessPointArn)
+	}
+	if v.StoreId != nil {
+		s.WriteString(schemas.PutS3AccessPolicyResponse_storeId, *v.StoreId)
+	}
+	if v.StoreType != "" {
+		s.WriteString(schemas.PutS3AccessPolicyResponse_storeType, string(v.StoreType))
+	}
+}
+func (v *PutS3AccessPolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PutS3AccessPolicyResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PutS3AccessPolicyResponse_s3AccessPointArn:
+			v.S3AccessPointArn = new(string)
+			return d.ReadString(schemas.PutS3AccessPolicyResponse_s3AccessPointArn, v.S3AccessPointArn)
+		case schemas.PutS3AccessPolicyResponse_storeId:
+			v.StoreId = new(string)
+			return d.ReadString(schemas.PutS3AccessPolicyResponse_storeId, v.StoreId)
+		case schemas.PutS3AccessPolicyResponse_storeType:
+			var ev string
+			if err := d.ReadString(schemas.PutS3AccessPolicyResponse_storeType, &ev); err != nil {
+				return err
+			}
+			v.StoreType = types.StoreType(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationPutS3AccessPolicyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PutS3AccessPolicy, schemas.PutS3AccessPolicyRequest, schemas.PutS3AccessPolicyResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpPutS3AccessPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PutS3AccessPolicy, schemas.PutS3AccessPolicyRequest, schemas.PutS3AccessPolicyResponse), output: &PutS3AccessPolicyOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpPutS3AccessPolicy{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "PutS3AccessPolicy"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -129,12 +138,6 @@ func (c *Client) addOperationPutS3AccessPolicyMiddlewares(stack *middleware.Stac
 		return err
 	}
 	if err = addOpPutS3AccessPolicyValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opPutS3AccessPolicy(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -147,12 +150,6 @@ func (c *Client) addOperationPutS3AccessPolicyMiddlewares(stack *middleware.Stac
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -186,12 +183,4 @@ func (m *endpointPrefix_opPutS3AccessPolicyMiddleware) HandleFinalize(ctx contex
 }
 func addEndpointPrefix_opPutS3AccessPolicyMiddleware(stack *middleware.Stack) error {
 	return stack.Finalize.Insert(&endpointPrefix_opPutS3AccessPolicyMiddleware{}, "ResolveEndpointV2", middleware.After)
-}
-
-func newServiceMetadataMiddleware_opPutS3AccessPolicy(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "PutS3AccessPolicy",
-	}
 }

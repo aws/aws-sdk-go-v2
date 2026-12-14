@@ -4,10 +4,9 @@ package customerprofiles
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a recommender filter. A recommender filter specifies which items to
@@ -58,6 +57,33 @@ type CreateRecommenderFilterInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateRecommenderFilterInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateRecommenderFilterRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateRecommenderFilterInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.CreateRecommenderFilterRequest_Description, *v.Description)
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.CreateRecommenderFilterRequest_DomainName, *v.DomainName)
+	}
+	if v.RecommenderFilterExpression != nil {
+		s.WriteString(schemas.CreateRecommenderFilterRequest_RecommenderFilterExpression, *v.RecommenderFilterExpression)
+	}
+	if v.RecommenderFilterName != nil {
+		s.WriteString(schemas.CreateRecommenderFilterRequest_RecommenderFilterName, *v.RecommenderFilterName)
+	}
+	if v.RecommenderSchemaName != nil {
+		s.WriteString(schemas.CreateRecommenderFilterRequest_RecommenderSchemaName, *v.RecommenderSchemaName)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateRecommenderFilterRequest_Tags, v.Tags)
+	}
+}
+
 type CreateRecommenderFilterOutput struct {
 
 	// The Amazon Resource Name (ARN) of the recommender filter.
@@ -74,77 +100,53 @@ type CreateRecommenderFilterOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateRecommenderFilterOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateRecommenderFilterResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateRecommenderFilterOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RecommenderFilterArn != nil {
+		s.WriteString(schemas.CreateRecommenderFilterResponse_RecommenderFilterArn, *v.RecommenderFilterArn)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateRecommenderFilterResponse_Tags, v.Tags)
+	}
+}
+func (v *CreateRecommenderFilterOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateRecommenderFilterResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateRecommenderFilterResponse_RecommenderFilterArn:
+			v.RecommenderFilterArn = new(string)
+			return d.ReadString(schemas.CreateRecommenderFilterResponse_RecommenderFilterArn, v.RecommenderFilterArn)
+		case schemas.CreateRecommenderFilterResponse_Tags:
+			return deserializeTagMap(d, schemas.CreateRecommenderFilterResponse_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateRecommenderFilterMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateRecommenderFilter, schemas.CreateRecommenderFilterRequest, schemas.CreateRecommenderFilterResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateRecommenderFilter{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateRecommenderFilter, schemas.CreateRecommenderFilterRequest, schemas.CreateRecommenderFilterResponse), output: &CreateRecommenderFilterOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateRecommenderFilter{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateRecommenderFilter"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateRecommenderFilterValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateRecommenderFilter(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -159,22 +161,8 @@ func (c *Client) addOperationCreateRecommenderFilterMiddlewares(stack *middlewar
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateRecommenderFilter(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateRecommenderFilter",
-	}
 }

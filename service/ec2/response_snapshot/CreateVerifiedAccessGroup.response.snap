@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateVerifiedAccessGroupResponse><verifiedAccessGroup><creationTime>__CreationTime__</creationTime><deletionTime>__DeletionTime__</deletionTime><description>__Description__</description><lastUpdatedTime>__LastUpdatedTime__</lastUpdatedTime><owner>__Owner__</owner><sseSpecification><customerManagedKeyEnabled>true</customerManagedKeyEnabled><kmsKeyArn>__KmsKeyArn__</kmsKeyArn></sseSpecification><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet><verifiedAccessGroupArn>__VerifiedAccessGroupArn__</verifiedAccessGroupArn><verifiedAccessGroupId>__VerifiedAccessGroupId__</verifiedAccessGroupId><verifiedAccessInstanceId>__VerifiedAccessInstanceId__</verifiedAccessInstanceId></verifiedAccessGroup></CreateVerifiedAccessGroupResponse>

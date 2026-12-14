@@ -1,0 +1,7 @@
+POST /service/NetworkFirewall_20201112/operation/DescribeProxyRule
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿qProxyRuleGroupArnu__ProxyRuleGroupArn__rProxyRuleGroupNamev__ProxyRuleGroupName__mProxyRuleNameq__ProxyRuleName__ÿ

@@ -1,0 +1,5 @@
+POST /network-connectors
+
+Content-Type: application/json
+
+{"NetworkConnectorName":"__NetworkConnectorName__","NetworkConnectorRoleArn":"__NetworkConnectorRoleArn__","SecurityGroupIds":["__Member__","__Member__"],"SubnetIds":["__Member__","__Member__"],"Tags":{"key0":"__Value__"}}

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteTrafficMirrorSessionResponse><trafficMirrorSessionId>__TrafficMirrorSessionId__</trafficMirrorSessionId></DeleteTrafficMirrorSessionResponse>

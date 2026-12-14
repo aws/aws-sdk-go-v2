@@ -1,0 +1,7 @@
+POST /service/AWSShield_20160616/operation/DeleteProtectionGroup
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿qProtectionGroupIdu__ProtectionGroupId__ÿ

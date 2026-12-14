@@ -4,11 +4,10 @@ package iotmanagedintegrations
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/iotmanagedintegrations/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/iotmanagedintegrations/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Get connector destination details linked to a cloud-to-cloud (C2C) connector.
@@ -35,6 +34,18 @@ type GetConnectorDestinationInput struct {
 	Identifier *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetConnectorDestinationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetConnectorDestinationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetConnectorDestinationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Identifier != nil {
+		s.WriteString(schemas.GetConnectorDestinationRequest_Identifier, *v.Identifier)
+	}
 }
 
 type GetConnectorDestinationOutput struct {
@@ -73,77 +84,98 @@ type GetConnectorDestinationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetConnectorDestinationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetConnectorDestinationResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetConnectorDestinationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AuthConfig != nil {
+		s.WriteStruct(schemas.GetConnectorDestinationResponse_AuthConfig)
+		v.AuthConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AuthType != "" {
+		s.WriteString(schemas.GetConnectorDestinationResponse_AuthType, string(v.AuthType))
+	}
+	if v.CloudConnectorId != nil {
+		s.WriteString(schemas.GetConnectorDestinationResponse_CloudConnectorId, *v.CloudConnectorId)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.GetConnectorDestinationResponse_Description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.GetConnectorDestinationResponse_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GetConnectorDestinationResponse_Name, *v.Name)
+	}
+	if v.OAuthCompleteRedirectUrl != nil {
+		s.WriteString(schemas.GetConnectorDestinationResponse_OAuthCompleteRedirectUrl, *v.OAuthCompleteRedirectUrl)
+	}
+	if v.SecretsManager != nil {
+		s.WriteStruct(schemas.GetConnectorDestinationResponse_SecretsManager)
+		v.SecretsManager.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetConnectorDestinationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetConnectorDestinationResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetConnectorDestinationResponse_AuthConfig:
+			v.AuthConfig = &types.AuthConfig{}
+			return v.AuthConfig.Deserialize(d)
+		case schemas.GetConnectorDestinationResponse_AuthType:
+			var ev string
+			if err := d.ReadString(schemas.GetConnectorDestinationResponse_AuthType, &ev); err != nil {
+				return err
+			}
+			v.AuthType = types.AuthType(ev)
+			return nil
+		case schemas.GetConnectorDestinationResponse_CloudConnectorId:
+			v.CloudConnectorId = new(string)
+			return d.ReadString(schemas.GetConnectorDestinationResponse_CloudConnectorId, v.CloudConnectorId)
+		case schemas.GetConnectorDestinationResponse_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.GetConnectorDestinationResponse_Description, v.Description)
+		case schemas.GetConnectorDestinationResponse_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.GetConnectorDestinationResponse_Id, v.Id)
+		case schemas.GetConnectorDestinationResponse_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GetConnectorDestinationResponse_Name, v.Name)
+		case schemas.GetConnectorDestinationResponse_OAuthCompleteRedirectUrl:
+			v.OAuthCompleteRedirectUrl = new(string)
+			return d.ReadString(schemas.GetConnectorDestinationResponse_OAuthCompleteRedirectUrl, v.OAuthCompleteRedirectUrl)
+		case schemas.GetConnectorDestinationResponse_SecretsManager:
+			v.SecretsManager = &types.SecretsManager{}
+			return v.SecretsManager.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetConnectorDestinationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetConnectorDestination, schemas.GetConnectorDestinationRequest, schemas.GetConnectorDestinationResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetConnectorDestination{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetConnectorDestination, schemas.GetConnectorDestinationRequest, schemas.GetConnectorDestinationResponse), output: &GetConnectorDestinationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetConnectorDestination{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetConnectorDestination"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetConnectorDestinationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetConnectorDestination(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -158,22 +190,8 @@ func (c *Client) addOperationGetConnectorDestinationMiddlewares(stack *middlewar
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetConnectorDestination(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetConnectorDestination",
-	}
 }

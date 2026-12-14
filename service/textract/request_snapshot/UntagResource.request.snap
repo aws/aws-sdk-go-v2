@@ -1,0 +1,7 @@
+POST /service/Textract/operation/UntagResource
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kResourceARNo__ResourceARN__gTagKeysŸj__Member__j__Member__ÿÿ

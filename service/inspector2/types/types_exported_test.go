@@ -23,6 +23,9 @@ func ExampleAggregationRequest_outputUsage() {
 	case *types.AggregationRequestMemberCodeRepositoryAggregation:
 		_ = v.Value // Value is types.CodeRepositoryAggregation
 
+	case *types.AggregationRequestMemberContainerImageAggregation:
+		_ = v.Value // Value is types.ContainerImageAggregation
+
 	case *types.AggregationRequestMemberEc2InstanceAggregation:
 		_ = v.Value // Value is types.Ec2InstanceAggregation
 
@@ -44,8 +47,14 @@ func ExampleAggregationRequest_outputUsage() {
 	case *types.AggregationRequestMemberRepositoryAggregation:
 		_ = v.Value // Value is types.RepositoryAggregation
 
+	case *types.AggregationRequestMemberServerlessFunctionAggregation:
+		_ = v.Value // Value is types.ServerlessFunctionAggregation
+
 	case *types.AggregationRequestMemberTitleAggregation:
 		_ = v.Value // Value is types.TitleAggregation
+
+	case *types.AggregationRequestMemberVmInstanceAggregation:
+		_ = v.Value // Value is types.VmInstanceAggregation
 
 	case *types.UnknownUnionMember:
 		fmt.Println("unknown tag:", v.Tag)
@@ -56,18 +65,21 @@ func ExampleAggregationRequest_outputUsage() {
 	}
 }
 
-var _ *types.LambdaFunctionAggregation
-var _ *types.LambdaLayerAggregation
 var _ *types.AwsEcrContainerAggregation
 var _ *types.TitleAggregation
 var _ *types.ImageLayerAggregation
+var _ *types.VmInstanceAggregation
 var _ *types.AmiAggregation
+var _ *types.ContainerImageAggregation
 var _ *types.CodeRepositoryAggregation
 var _ *types.FindingTypeAggregation
 var _ *types.AccountAggregation
 var _ *types.Ec2InstanceAggregation
 var _ *types.PackageAggregation
 var _ *types.RepositoryAggregation
+var _ *types.LambdaFunctionAggregation
+var _ *types.LambdaLayerAggregation
+var _ *types.ServerlessFunctionAggregation
 
 func ExampleAggregationResponse_outputUsage() {
 	var union types.AggregationResponse
@@ -84,6 +96,9 @@ func ExampleAggregationResponse_outputUsage() {
 
 	case *types.AggregationResponseMemberCodeRepositoryAggregation:
 		_ = v.Value // Value is types.CodeRepositoryAggregationResponse
+
+	case *types.AggregationResponseMemberContainerImageAggregation:
+		_ = v.Value // Value is types.ContainerImageAggregationResponse
 
 	case *types.AggregationResponseMemberEc2InstanceAggregation:
 		_ = v.Value // Value is types.Ec2InstanceAggregationResponse
@@ -106,8 +121,14 @@ func ExampleAggregationResponse_outputUsage() {
 	case *types.AggregationResponseMemberRepositoryAggregation:
 		_ = v.Value // Value is types.RepositoryAggregationResponse
 
+	case *types.AggregationResponseMemberServerlessFunctionAggregation:
+		_ = v.Value // Value is types.ServerlessFunctionAggregationResponse
+
 	case *types.AggregationResponseMemberTitleAggregation:
 		_ = v.Value // Value is types.TitleAggregationResponse
+
+	case *types.AggregationResponseMemberVmInstanceAggregation:
+		_ = v.Value // Value is types.VmInstanceAggregationResponse
 
 	case *types.UnknownUnionMember:
 		fmt.Println("unknown tag:", v.Tag)
@@ -120,16 +141,19 @@ func ExampleAggregationResponse_outputUsage() {
 
 var _ *types.AccountAggregationResponse
 var _ *types.AmiAggregationResponse
-var _ *types.PackageAggregationResponse
 var _ *types.RepositoryAggregationResponse
 var _ *types.ImageLayerAggregationResponse
 var _ *types.LambdaLayerAggregationResponse
 var _ *types.TitleAggregationResponse
-var _ *types.FindingTypeAggregationResponse
 var _ *types.LambdaFunctionAggregationResponse
 var _ *types.CodeRepositoryAggregationResponse
 var _ *types.AwsEcrContainerAggregationResponse
+var _ *types.ContainerImageAggregationResponse
 var _ *types.Ec2InstanceAggregationResponse
+var _ *types.PackageAggregationResponse
+var _ *types.FindingTypeAggregationResponse
+var _ *types.ServerlessFunctionAggregationResponse
+var _ *types.VmInstanceAggregationResponse
 
 func ExampleClusterMetadata_outputUsage() {
 	var union types.ClusterMetadata
@@ -175,6 +199,9 @@ func ExampleCreateIntegrationDetail_outputUsage() {
 	var union types.CreateIntegrationDetail
 	// type switches can be used to check the union value
 	switch v := union.(type) {
+	case *types.CreateIntegrationDetailMemberGithubEnterprise:
+		_ = v.Value // Value is types.CreateGitHubEnterpriseIntegrationDetail
+
 	case *types.CreateIntegrationDetailMemberGitlabSelfManaged:
 		_ = v.Value // Value is types.CreateGitLabSelfManagedIntegrationDetail
 
@@ -187,7 +214,52 @@ func ExampleCreateIntegrationDetail_outputUsage() {
 	}
 }
 
+var _ *types.CreateGitHubEnterpriseIntegrationDetail
 var _ *types.CreateGitLabSelfManagedIntegrationDetail
+
+func ExampleProviderDetailCreate_outputUsage() {
+	var union types.ProviderDetailCreate
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ProviderDetailCreateMemberAzure:
+		_ = v.Value // Value is types.AzureProviderDetailCreate
+
+	case *types.ProviderDetailCreateMemberGcp:
+		_ = v.Value // Value is types.GcpProviderDetailCreate
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.AzureProviderDetailCreate
+var _ *types.GcpProviderDetailCreate
+
+func ExampleProviderDetailUpdate_outputUsage() {
+	var union types.ProviderDetailUpdate
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ProviderDetailUpdateMemberAzure:
+		_ = v.Value // Value is types.AzureProviderDetailUpdate
+
+	case *types.ProviderDetailUpdateMemberGcp:
+		_ = v.Value // Value is types.GcpProviderDetailUpdate
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.AzureProviderDetailUpdate
+var _ *types.GcpProviderDetailUpdate
 
 func ExampleSchedule_outputUsage() {
 	var union types.Schedule
@@ -219,12 +291,37 @@ var _ *types.WeeklySchedule
 var _ *types.OneTimeSchedule
 var _ *types.MonthlySchedule
 
+func ExampleUpdateGitHubEnterpriseServerIntegrationDetail_outputUsage() {
+	var union types.UpdateGitHubEnterpriseServerIntegrationDetail
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.UpdateGitHubEnterpriseServerIntegrationDetailMemberAppInstallation:
+		_ = v.Value // Value is types.UpdateGitHubEnterpriseServerAppInstallationDetail
+
+	case *types.UpdateGitHubEnterpriseServerIntegrationDetailMemberAppRegistration:
+		_ = v.Value // Value is types.GitHubEnterpriseServerAppRegistrationDetail
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.GitHubEnterpriseServerAppRegistrationDetail
+var _ *types.UpdateGitHubEnterpriseServerAppInstallationDetail
+
 func ExampleUpdateIntegrationDetails_outputUsage() {
 	var union types.UpdateIntegrationDetails
 	// type switches can be used to check the union value
 	switch v := union.(type) {
 	case *types.UpdateIntegrationDetailsMemberGithub:
 		_ = v.Value // Value is types.UpdateGitHubIntegrationDetail
+
+	case *types.UpdateIntegrationDetailsMemberGithubEnterpriseServer:
+		_ = v.Value // Value is types.UpdateGitHubEnterpriseServerIntegrationDetail
 
 	case *types.UpdateIntegrationDetailsMemberGitlabSelfManaged:
 		_ = v.Value // Value is types.UpdateGitLabSelfManagedIntegrationDetail
@@ -238,5 +335,6 @@ func ExampleUpdateIntegrationDetails_outputUsage() {
 	}
 }
 
+var _ types.UpdateGitHubEnterpriseServerIntegrationDetail
 var _ *types.UpdateGitLabSelfManagedIntegrationDetail
 var _ *types.UpdateGitHubIntegrationDetail

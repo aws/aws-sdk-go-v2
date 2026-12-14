@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetIpamRoutingPolicyRegistrationDeltasResponse><ipamRoutingPolicyRegistrationDeltaSet><item><deltaId>__DeltaId__</deltaId><deltaJson>__DeltaJson__</deltaJson><state>pending</state><stateMessage>__StateMessage__</stateMessage></item><item><deltaId>__DeltaId__</deltaId><deltaJson>__DeltaJson__</deltaJson><state>pending</state><stateMessage>__StateMessage__</stateMessage></item></ipamRoutingPolicyRegistrationDeltaSet><nextToken>__NextToken__</nextToken></GetIpamRoutingPolicyRegistrationDeltasResponse>

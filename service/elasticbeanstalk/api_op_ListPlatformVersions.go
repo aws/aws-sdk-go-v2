@@ -5,19 +5,35 @@ package elasticbeanstalk
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elasticbeanstalk/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elasticbeanstalk/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
-// Lists the platform versions available for your account in an AWS Region.
-// Provides summary information about each platform version. Compare to DescribePlatformVersion, which
-// provides full details about a single platform version.
+// Lists the platform versions available for your account in an Amazon Web
+// Services Region. Provides summary information about each platform version.
+// Compare to DescribePlatformVersion, which provides full details about a single platform version.
 //
-// For definitions of platform version and other platform-related terms, see [AWS Elastic Beanstalk Platforms Glossary].
+// This action only returns information about platform versions that the calling
+// principle has IAM permissions to access. For example, consider a case where a
+// user only has permission to access one of ten platform versions. When the user
+// calls the ListPlatformVersions action, the response will only include the one
+// platform version that the user has permission to access instead of all ten
+// platform versions. If the user doesn’t have access to any of the platform
+// versions an empty result is returned.
 //
-// [AWS Elastic Beanstalk Platforms Glossary]: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-glossary.html
+// The AWSElasticBeanstalkReadOnly managed policy allows operators to view
+// information about resources related to Elastic Beanstalk environments. For more
+// information, see [Managing Elastic Beanstalk user policies]in the Elastic Beanstalk Developer Guide. For detailed
+// instructions to attach a policy to a user or group, see the section [Controlling access with managed policies]in the same
+// topic.
+//
+// For definitions of platform version and other platform-related terms, see [Elastic Beanstalk Platforms Glossary].
+//
+// [Managing Elastic Beanstalk user policies]: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.iam.managed-policies.html
+// [Elastic Beanstalk Platforms Glossary]: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-glossary.html
+// [Controlling access with managed policies]: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.iam.managed-policies.html#iam-userpolicies-managed
 func (c *Client) ListPlatformVersions(ctx context.Context, params *ListPlatformVersionsInput, optFns ...func(*Options)) (*ListPlatformVersionsOutput, error) {
 	if params == nil {
 		params = &ListPlatformVersionsInput{}
@@ -52,6 +68,24 @@ type ListPlatformVersionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListPlatformVersionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListPlatformVersionsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListPlatformVersionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filters != nil {
+		serializePlatformFilters(s, schemas.ListPlatformVersionsRequest_Filters, v.Filters)
+	}
+	if v.MaxRecords != nil {
+		s.WriteInt32(schemas.ListPlatformVersionsRequest_MaxRecords, *v.MaxRecords)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListPlatformVersionsRequest_NextToken, *v.NextToken)
+	}
+}
+
 type ListPlatformVersionsOutput struct {
 
 	// In a paginated request, if this value isn't null , it's the token that you can
@@ -67,74 +101,50 @@ type ListPlatformVersionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListPlatformVersionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListPlatformVersionsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListPlatformVersionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListPlatformVersionsResult_NextToken, *v.NextToken)
+	}
+	if v.PlatformSummaryList != nil {
+		serializePlatformSummaryList(s, schemas.ListPlatformVersionsResult_PlatformSummaryList, v.PlatformSummaryList)
+	}
+}
+func (v *ListPlatformVersionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListPlatformVersionsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListPlatformVersionsResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListPlatformVersionsResult_NextToken, v.NextToken)
+		case schemas.ListPlatformVersionsResult_PlatformSummaryList:
+			return deserializePlatformSummaryList(d, schemas.ListPlatformVersionsResult_PlatformSummaryList, &v.PlatformSummaryList)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListPlatformVersionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListPlatformVersions, schemas.ListPlatformVersionsRequest, schemas.ListPlatformVersionsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpListPlatformVersions{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListPlatformVersions, schemas.ListPlatformVersionsRequest, schemas.ListPlatformVersionsResult), output: &ListPlatformVersionsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpListPlatformVersions{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListPlatformVersions"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListPlatformVersions(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -147,12 +157,6 @@ func (c *Client) addOperationListPlatformVersionsMiddlewares(stack *middleware.S
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -254,11 +258,3 @@ type ListPlatformVersionsAPIClient interface {
 }
 
 var _ ListPlatformVersionsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListPlatformVersions(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListPlatformVersions",
-	}
-}

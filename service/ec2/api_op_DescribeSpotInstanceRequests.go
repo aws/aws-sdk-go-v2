@@ -6,12 +6,11 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithytime "github.com/aws/smithy-go/time"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	smithywaiter "github.com/aws/smithy-go/waiter"
 	"time"
 )
@@ -85,7 +84,8 @@ type DescribeSpotInstanceRequestsInput struct {
 	//   - launch.block-device-mapping.volume-size - The size of the EBS volume, in GiB.
 	//
 	//   - launch.block-device-mapping.volume-type - The type of EBS volume: gp2 or gp3
-	//   for General Purpose SSD, io1 or io2 for Provisioned IOPS SSD, st1 for
+	//   for General Purpose SSD, gp3a for General Purpose Adaptive SSD, io1 or io2 for
+	//   Provisioned IOPS SSD, io2a for Provisioned IOPS Adaptive SSD, st1 for
 	//   Throughput Optimized HDD, sc1 for Cold HDD, or standard for Magnetic.
 	//
 	//   - launch.group-id - The ID of the security group for the instance.
@@ -185,6 +185,30 @@ type DescribeSpotInstanceRequestsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeSpotInstanceRequestsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeSpotInstanceRequestsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeSpotInstanceRequestsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeSpotInstanceRequestsRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeSpotInstanceRequestsRequest_Filters, v.Filters)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeSpotInstanceRequestsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeSpotInstanceRequestsRequest_NextToken, *v.NextToken)
+	}
+	if v.SpotInstanceRequestIds != nil {
+		serializeSpotInstanceRequestIdList(s, schemas.DescribeSpotInstanceRequestsRequest_SpotInstanceRequestIds, v.SpotInstanceRequestIds)
+	}
+}
+
 // Contains the output of DescribeSpotInstanceRequests.
 type DescribeSpotInstanceRequestsOutput struct {
 
@@ -201,74 +225,50 @@ type DescribeSpotInstanceRequestsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeSpotInstanceRequestsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeSpotInstanceRequestsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeSpotInstanceRequestsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeSpotInstanceRequestsResult_NextToken, *v.NextToken)
+	}
+	if v.SpotInstanceRequests != nil {
+		serializeSpotInstanceRequestList(s, schemas.DescribeSpotInstanceRequestsResult_SpotInstanceRequests, v.SpotInstanceRequests)
+	}
+}
+func (v *DescribeSpotInstanceRequestsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeSpotInstanceRequestsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeSpotInstanceRequestsResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeSpotInstanceRequestsResult_NextToken, v.NextToken)
+		case schemas.DescribeSpotInstanceRequestsResult_SpotInstanceRequests:
+			return deserializeSpotInstanceRequestList(d, schemas.DescribeSpotInstanceRequestsResult_SpotInstanceRequests, &v.SpotInstanceRequests)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeSpotInstanceRequestsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeSpotInstanceRequests, schemas.DescribeSpotInstanceRequestsRequest, schemas.DescribeSpotInstanceRequestsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeSpotInstanceRequests{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeSpotInstanceRequests, schemas.DescribeSpotInstanceRequestsRequest, schemas.DescribeSpotInstanceRequestsResult), output: &DescribeSpotInstanceRequestsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeSpotInstanceRequests{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeSpotInstanceRequests"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeSpotInstanceRequests(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -281,12 +281,6 @@ func (c *Client) addOperationDescribeSpotInstanceRequestsMiddlewares(stack *midd
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -743,11 +737,3 @@ type DescribeSpotInstanceRequestsAPIClient interface {
 }
 
 var _ DescribeSpotInstanceRequestsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeSpotInstanceRequests(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeSpotInstanceRequests",
-	}
-}

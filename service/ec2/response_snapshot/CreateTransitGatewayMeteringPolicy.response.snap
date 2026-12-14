@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateTransitGatewayMeteringPolicyResponse><transitGatewayMeteringPolicy><middleboxAttachmentIdSet><item>__Member__</item><item>__Member__</item></middleboxAttachmentIdSet><state>available</state><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet><transitGatewayId>__TransitGatewayId__</transitGatewayId><transitGatewayMeteringPolicyId>__TransitGatewayMeteringPolicyId__</transitGatewayMeteringPolicyId><updateEffectiveAt>2000-01-01T00:00:00Z</updateEffectiveAt></transitGatewayMeteringPolicy></CreateTransitGatewayMeteringPolicyResponse>

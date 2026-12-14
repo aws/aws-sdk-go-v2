@@ -1,0 +1,7 @@
+POST /service/ResourceGroupsTaggingAPI_20170126/operation/UntagResources
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿oResourceARNListŸj__Member__j__Member__ÿgTagKeysŸj__Member__j__Member__ÿÿ

@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/ModifyCertificateBasedAuthProperties
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿xCertificateBasedAuthProperties¿wCertificateAuthorityArnx__CertificateAuthorityArn__fStatushDISABLEDÿrPropertiesToDeleteŸx;CERTIFICATE_BASED_AUTH_PROPERTIES_CERTIFICATE_AUTHORITY_ARNx;CERTIFICATE_BASED_AUTH_PROPERTIES_CERTIFICATE_AUTHORITY_ARNÿjResourceIdn__ResourceId__ÿ

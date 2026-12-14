@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"CapacityReservations":[{"AllocatedDpus":1,"CreationTime":946684800,"LastAllocation":{"RequestCompletionTime":946684800,"RequestTime":946684800,"Status":"PENDING","StatusMessage":"__StatusMessage__"},"LastSuccessfulAllocationTime":946684800,"Name":"__Name__","Status":"PENDING","TargetDpus":1},{"AllocatedDpus":1,"CreationTime":946684800,"LastAllocation":{"RequestCompletionTime":946684800,"RequestTime":946684800,"Status":"PENDING","StatusMessage":"__StatusMessage__"},"LastSuccessfulAllocationTime":946684800,"Name":"__Name__","Status":"PENDING","TargetDpus":1}],"NextToken":"__NextToken__"}

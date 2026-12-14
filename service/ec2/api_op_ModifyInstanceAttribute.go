@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies the specified attribute of the specified instance. You can specify
@@ -102,6 +101,12 @@ type ModifyInstanceAttributeInput struct {
 	// PV instance can make it unreachable.
 	EnaSupport *types.AttributeBooleanValue
 
+	// Enables or disables the instance for Amazon Web Services Nitro Enclaves. For
+	// more information, see the [Amazon Web Services Nitro Enclaves User Guide].
+	//
+	// [Amazon Web Services Nitro Enclaves User Guide]: https://docs.aws.amazon.com/enclaves/latest/user/nitro-enclave.html
+	EnclaveOptions *types.EnclaveOptionsRequest
+
 	// Replaces the security groups of the instance with the specified security
 	// groups. You must specify the ID of at least one security group, even if it's
 	// just the default security group for the VPC.
@@ -153,13 +158,100 @@ type ModifyInstanceAttributeInput struct {
 	// base64-encoding might be performed for you. For more information, see [Work with instance user data].
 	//
 	// [Work with instance user data]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-add-user-data.html
-	UserData *types.BlobAttributeValue
+	UserData *types.SecureBlobAttributeValue
 
 	// A new value for the attribute. Use only with the kernel , ramdisk , userData ,
 	// disableApiTermination , or instanceInitiatedShutdownBehavior attribute.
 	Value *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ModifyInstanceAttributeInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyInstanceAttributeRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyInstanceAttributeInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attribute != "" {
+		s.WriteString(schemas.ModifyInstanceAttributeRequest_Attribute, string(v.Attribute))
+	}
+	if v.BlockDeviceMappings != nil {
+		serializeInstanceBlockDeviceMappingSpecificationList(s, schemas.ModifyInstanceAttributeRequest_BlockDeviceMappings, v.BlockDeviceMappings)
+	}
+	if v.DisableApiStop != nil {
+		s.WriteStruct(schemas.ModifyInstanceAttributeRequest_DisableApiStop)
+		v.DisableApiStop.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DisableApiTermination != nil {
+		s.WriteStruct(schemas.ModifyInstanceAttributeRequest_DisableApiTermination)
+		v.DisableApiTermination.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyInstanceAttributeRequest_DryRun, *v.DryRun)
+	}
+	if v.EbsOptimized != nil {
+		s.WriteStruct(schemas.ModifyInstanceAttributeRequest_EbsOptimized)
+		v.EbsOptimized.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EnaSupport != nil {
+		s.WriteStruct(schemas.ModifyInstanceAttributeRequest_EnaSupport)
+		v.EnaSupport.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EnclaveOptions != nil {
+		s.WriteStruct(schemas.ModifyInstanceAttributeRequest_EnclaveOptions)
+		v.EnclaveOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Groups != nil {
+		serializeGroupIdStringList(s, schemas.ModifyInstanceAttributeRequest_Groups, v.Groups)
+	}
+	if v.InstanceId != nil {
+		s.WriteString(schemas.ModifyInstanceAttributeRequest_InstanceId, *v.InstanceId)
+	}
+	if v.InstanceInitiatedShutdownBehavior != nil {
+		s.WriteStruct(schemas.ModifyInstanceAttributeRequest_InstanceInitiatedShutdownBehavior)
+		v.InstanceInitiatedShutdownBehavior.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.InstanceType != nil {
+		s.WriteStruct(schemas.ModifyInstanceAttributeRequest_InstanceType)
+		v.InstanceType.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Kernel != nil {
+		s.WriteStruct(schemas.ModifyInstanceAttributeRequest_Kernel)
+		v.Kernel.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Ramdisk != nil {
+		s.WriteStruct(schemas.ModifyInstanceAttributeRequest_Ramdisk)
+		v.Ramdisk.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourceDestCheck != nil {
+		s.WriteStruct(schemas.ModifyInstanceAttributeRequest_SourceDestCheck)
+		v.SourceDestCheck.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SriovNetSupport != nil {
+		s.WriteStruct(schemas.ModifyInstanceAttributeRequest_SriovNetSupport)
+		v.SriovNetSupport.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UserData != nil {
+		s.WriteStruct(schemas.ModifyInstanceAttributeRequest_UserData)
+		v.UserData.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.ModifyInstanceAttributeRequest_Value, *v.Value)
+	}
 }
 
 type ModifyInstanceAttributeOutput struct {
@@ -169,77 +261,42 @@ type ModifyInstanceAttributeOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyInstanceAttributeOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyInstanceAttributeOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *ModifyInstanceAttributeOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyInstanceAttributeMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyInstanceAttribute, schemas.ModifyInstanceAttributeRequest, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyInstanceAttribute{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyInstanceAttribute, schemas.ModifyInstanceAttributeRequest, nil), output: &ModifyInstanceAttributeOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyInstanceAttribute{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyInstanceAttribute"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyInstanceAttributeValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyInstanceAttribute(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -254,22 +311,8 @@ func (c *Client) addOperationModifyInstanceAttributeMiddlewares(stack *middlewar
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyInstanceAttribute(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyInstanceAttribute",
-	}
 }

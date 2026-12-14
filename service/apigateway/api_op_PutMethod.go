@@ -4,11 +4,10 @@ package apigateway
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/apigateway/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/apigateway/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Add a method to an existing Resource resource.
@@ -31,8 +30,9 @@ func (c *Client) PutMethod(ctx context.Context, params *PutMethodInput, optFns .
 type PutMethodInput struct {
 
 	// The method's authorization type. Valid values are NONE for open access, AWS_IAM
-	// for using AWS IAM permissions, CUSTOM for using a custom authorizer, or
-	// COGNITO_USER_POOLS for using a Cognito user pool.
+	// for using Amazon Web Services IAM permissions, CUSTOM for using a custom
+	// authorizer, COGNITO_USER_POOLS for using a Cognito user pool, or JWT for using
+	// a JWT authorizer.
 	//
 	// This member is required.
 	AuthorizationType *string
@@ -62,7 +62,9 @@ type PutMethodInput struct {
 	// any method scopes matches a claimed scope in the access token. Otherwise, the
 	// invocation is not authorized. When the method scope is configured, the client
 	// must provide an access token instead of an identity token for authorization
-	// purposes.
+	// purposes. The scopes are also used with a JWT authorizer. When scopes are
+	// configured, the scope (or scp ) claim of the token must contain at least one of
+	// the configured scopes.
 	AuthorizationScopes []string
 
 	// Specifies the identifier of an Authorizer to use on this Method, if the type is
@@ -96,6 +98,48 @@ type PutMethodInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PutMethodInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PutMethodRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutMethodInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApiKeyRequired != false {
+		s.WriteBool(schemas.PutMethodRequest_apiKeyRequired, v.ApiKeyRequired)
+	}
+	if v.AuthorizationScopes != nil {
+		serializeListOfString(s, schemas.PutMethodRequest_authorizationScopes, v.AuthorizationScopes)
+	}
+	if v.AuthorizationType != nil {
+		s.WriteString(schemas.PutMethodRequest_authorizationType, *v.AuthorizationType)
+	}
+	if v.AuthorizerId != nil {
+		s.WriteString(schemas.PutMethodRequest_authorizerId, *v.AuthorizerId)
+	}
+	if v.HttpMethod != nil {
+		s.WriteString(schemas.PutMethodRequest_httpMethod, *v.HttpMethod)
+	}
+	if v.OperationName != nil {
+		s.WriteString(schemas.PutMethodRequest_operationName, *v.OperationName)
+	}
+	if v.RequestModels != nil {
+		serializeMapOfStringToString(s, schemas.PutMethodRequest_requestModels, v.RequestModels)
+	}
+	if v.RequestParameters != nil {
+		serializeMapOfStringToBoolean(s, schemas.PutMethodRequest_requestParameters, v.RequestParameters)
+	}
+	if v.RequestValidatorId != nil {
+		s.WriteString(schemas.PutMethodRequest_requestValidatorId, *v.RequestValidatorId)
+	}
+	if v.ResourceId != nil {
+		s.WriteString(schemas.PutMethodRequest_resourceId, *v.ResourceId)
+	}
+	if v.RestApiId != nil {
+		s.WriteString(schemas.PutMethodRequest_restApiId, *v.RestApiId)
+	}
+}
+
 //	Represents a client-facing interface by which the client calls the API to
 //
 // access back-end resources. A Method resource is integrated with an Integration
@@ -120,12 +164,15 @@ type PutMethodOutput struct {
 	// any method scopes matches a claimed scope in the access token. Otherwise, the
 	// invocation is not authorized. When the method scope is configured, the client
 	// must provide an access token instead of an identity token for authorization
-	// purposes.
+	// purposes. The scopes are also used with a JWT authorizer. When scopes are
+	// configured, the scope (or scp ) claim of the token must contain at least one of
+	// the configured scopes.
 	AuthorizationScopes []string
 
 	// The method's authorization type. Valid values are NONE for open access, AWS_IAM
-	// for using AWS IAM permissions, CUSTOM for using a custom authorizer, or
-	// COGNITO_USER_POOLS for using a Cognito user pool.
+	// for using Amazon Web Services IAM permissions, CUSTOM for using a custom
+	// authorizer, COGNITO_USER_POOLS for using a Cognito user pool, or JWT for using
+	// a JWT authorizer.
 	AuthorizationType *string
 
 	// The identifier of an Authorizer to use on this method. The authorizationType
@@ -172,77 +219,106 @@ type PutMethodOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PutMethodOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Method)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutMethodOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApiKeyRequired != nil {
+		s.WriteBool(schemas.Method_apiKeyRequired, *v.ApiKeyRequired)
+	}
+	if v.AuthorizationScopes != nil {
+		serializeListOfString(s, schemas.Method_authorizationScopes, v.AuthorizationScopes)
+	}
+	if v.AuthorizationType != nil {
+		s.WriteString(schemas.Method_authorizationType, *v.AuthorizationType)
+	}
+	if v.AuthorizerId != nil {
+		s.WriteString(schemas.Method_authorizerId, *v.AuthorizerId)
+	}
+	if v.HttpMethod != nil {
+		s.WriteString(schemas.Method_httpMethod, *v.HttpMethod)
+	}
+	if v.MethodIntegration != nil {
+		s.WriteStruct(schemas.Method_methodIntegration)
+		v.MethodIntegration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MethodResponses != nil {
+		serializeMapOfMethodResponse(s, schemas.Method_methodResponses, v.MethodResponses)
+	}
+	if v.OperationName != nil {
+		s.WriteString(schemas.Method_operationName, *v.OperationName)
+	}
+	if v.RequestModels != nil {
+		serializeMapOfStringToString(s, schemas.Method_requestModels, v.RequestModels)
+	}
+	if v.RequestParameters != nil {
+		serializeMapOfStringToBoolean(s, schemas.Method_requestParameters, v.RequestParameters)
+	}
+	if v.RequestValidatorId != nil {
+		s.WriteString(schemas.Method_requestValidatorId, *v.RequestValidatorId)
+	}
+}
+func (v *PutMethodOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Method, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Method_apiKeyRequired:
+			v.ApiKeyRequired = new(bool)
+			return d.ReadBool(schemas.Method_apiKeyRequired, v.ApiKeyRequired)
+		case schemas.Method_authorizationScopes:
+			return deserializeListOfString(d, schemas.Method_authorizationScopes, &v.AuthorizationScopes)
+		case schemas.Method_authorizationType:
+			v.AuthorizationType = new(string)
+			return d.ReadString(schemas.Method_authorizationType, v.AuthorizationType)
+		case schemas.Method_authorizerId:
+			v.AuthorizerId = new(string)
+			return d.ReadString(schemas.Method_authorizerId, v.AuthorizerId)
+		case schemas.Method_httpMethod:
+			v.HttpMethod = new(string)
+			return d.ReadString(schemas.Method_httpMethod, v.HttpMethod)
+		case schemas.Method_methodIntegration:
+			v.MethodIntegration = &types.Integration{}
+			return v.MethodIntegration.Deserialize(d)
+		case schemas.Method_methodResponses:
+			return deserializeMapOfMethodResponse(d, schemas.Method_methodResponses, &v.MethodResponses)
+		case schemas.Method_operationName:
+			v.OperationName = new(string)
+			return d.ReadString(schemas.Method_operationName, v.OperationName)
+		case schemas.Method_requestModels:
+			return deserializeMapOfStringToString(d, schemas.Method_requestModels, &v.RequestModels)
+		case schemas.Method_requestParameters:
+			return deserializeMapOfStringToBoolean(d, schemas.Method_requestParameters, &v.RequestParameters)
+		case schemas.Method_requestValidatorId:
+			v.RequestValidatorId = new(string)
+			return d.ReadString(schemas.Method_requestValidatorId, v.RequestValidatorId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationPutMethodMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PutMethod, schemas.PutMethodRequest, schemas.Method)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpPutMethod{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PutMethod, schemas.PutMethodRequest, schemas.Method), output: &PutMethodOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpPutMethod{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "PutMethod"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpPutMethodValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opPutMethod(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -260,22 +336,8 @@ func (c *Client) addOperationPutMethodMiddlewares(stack *middleware.Stack, optio
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opPutMethod(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "PutMethod",
-	}
 }

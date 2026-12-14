@@ -590,6 +590,26 @@ func (m *validateOpTagResource) HandleInitialize(ctx context.Context, in middlew
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpTranscribeAudio struct {
+}
+
+func (*validateOpTranscribeAudio) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpTranscribeAudio) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*TranscribeAudioInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpTranscribeAudioInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUntagResource struct {
 }
 
@@ -625,6 +645,26 @@ func (m *validateOpUpdateCallAnalyticsCategory) HandleInitialize(ctx context.Con
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpUpdateCallAnalyticsCategoryInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateLanguageModel struct {
+}
+
+func (*validateOpUpdateLanguageModel) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateLanguageModel) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateLanguageModelInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateLanguageModelInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -806,12 +846,20 @@ func addOpTagResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpTagResource{}, middleware.After)
 }
 
+func addOpTranscribeAudioValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpTranscribeAudio{}, middleware.After)
+}
+
 func addOpUntagResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUntagResource{}, middleware.After)
 }
 
 func addOpUpdateCallAnalyticsCategoryValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateCallAnalyticsCategory{}, middleware.After)
+}
+
+func addOpUpdateLanguageModelValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateLanguageModel{}, middleware.After)
 }
 
 func addOpUpdateMedicalVocabularyValidationMiddleware(stack *middleware.Stack) error {
@@ -858,6 +906,21 @@ func validateContentRedaction(v *types.ContentRedaction) error {
 	}
 	if len(v.RedactionOutput) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("RedactionOutput"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateEncryptionConfiguration(v *types.EncryptionConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EncryptionConfiguration"}
+	if v.KMSKey == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("KMSKey"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -987,6 +1050,21 @@ func validateSummarization(v *types.Summarization) error {
 	}
 }
 
+func validateSyncOutputConfiguration(v *types.SyncOutputConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SyncOutputConfiguration"}
+	if v.OutputMediaFileUri == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("OutputMediaFileUri"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateTag(v *types.Tag) error {
 	if v == nil {
 		return nil
@@ -1072,6 +1150,129 @@ func validateTranscriptFilter(v *types.TranscriptFilter) error {
 	}
 }
 
+func validateVocabularyFilterEntry(v *types.VocabularyFilterEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VocabularyFilterEntry"}
+	if len(v.Language) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Language"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateVocabularyFilterEntryList(v []types.VocabularyFilterEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VocabularyFilterEntryList"}
+	for i := range v {
+		if err := validateVocabularyFilterEntry(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateVocabularyFilterSettings(v *types.VocabularyFilterSettings) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VocabularyFilterSettings"}
+	if len(v.VocabularyFilterMethod) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("VocabularyFilterMethod"))
+	}
+	if v.Filters == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Filters"))
+	} else if v.Filters != nil {
+		if err := validateVocabularyFilterEntryList(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateVocabularyPhrase(v *types.VocabularyPhrase) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VocabularyPhrase"}
+	if v.Text == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Text"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateVocabularyPhraseList(v []types.VocabularyPhrase) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VocabularyPhraseList"}
+	for i := range v {
+		if err := validateVocabularyPhrase(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateVocabularySettingsEntry(v *types.VocabularySettingsEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VocabularySettingsEntry"}
+	if len(v.Language) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Language"))
+	}
+	if v.Phrases != nil {
+		if err := validateVocabularyPhraseList(v.Phrases); err != nil {
+			invalidParams.AddNested("Phrases", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateVocabularySettingsList(v []types.VocabularySettingsEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VocabularySettingsList"}
+	for i := range v {
+		if err := validateVocabularySettingsEntry(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateCallAnalyticsCategoryInput(v *CreateCallAnalyticsCategoryInput) error {
 	if v == nil {
 		return nil
@@ -1118,6 +1319,11 @@ func validateOpCreateLanguageModelInput(v *CreateLanguageModelInput) error {
 	} else if v.InputDataConfig != nil {
 		if err := validateInputDataConfig(v.InputDataConfig); err != nil {
 			invalidParams.AddNested("InputDataConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.EncryptionConfiguration != nil {
+		if err := validateEncryptionConfiguration(v.EncryptionConfiguration); err != nil {
+			invalidParams.AddNested("EncryptionConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.Tags != nil {
@@ -1174,6 +1380,11 @@ func validateOpCreateVocabularyFilterInput(v *CreateVocabularyFilterInput) error
 			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.EncryptionConfiguration != nil {
+		if err := validateEncryptionConfiguration(v.EncryptionConfiguration); err != nil {
+			invalidParams.AddNested("EncryptionConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -1195,6 +1406,11 @@ func validateOpCreateVocabularyInput(v *CreateVocabularyInput) error {
 	if v.Tags != nil {
 		if err := validateTagList(v.Tags); err != nil {
 			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.EncryptionConfiguration != nil {
+		if err := validateEncryptionConfiguration(v.EncryptionConfiguration); err != nil {
+			invalidParams.AddNested("EncryptionConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -1644,6 +1860,41 @@ func validateOpTagResourceInput(v *TagResourceInput) error {
 	}
 }
 
+func validateOpTranscribeAudioInput(v *TranscribeAudioInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TranscribeAudioInput"}
+	if v.Media == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Media"))
+	}
+	if v.VocabularySettings != nil {
+		if err := validateVocabularySettingsList(v.VocabularySettings); err != nil {
+			invalidParams.AddNested("VocabularySettings", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.VocabularyFilterSettings != nil {
+		if err := validateVocabularyFilterSettings(v.VocabularyFilterSettings); err != nil {
+			invalidParams.AddNested("VocabularyFilterSettings", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.ContentRedaction != nil {
+		if err := validateContentRedaction(v.ContentRedaction); err != nil {
+			invalidParams.AddNested("ContentRedaction", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.OutputConfiguration != nil {
+		if err := validateSyncOutputConfiguration(v.OutputConfiguration); err != nil {
+			invalidParams.AddNested("OutputConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUntagResourceInput(v *UntagResourceInput) error {
 	if v == nil {
 		return nil
@@ -1684,6 +1935,26 @@ func validateOpUpdateCallAnalyticsCategoryInput(v *UpdateCallAnalyticsCategoryIn
 	}
 }
 
+func validateOpUpdateLanguageModelInput(v *UpdateLanguageModelInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateLanguageModelInput"}
+	if v.ModelName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ModelName"))
+	}
+	if v.EncryptionConfiguration != nil {
+		if err := validateEncryptionConfiguration(v.EncryptionConfiguration); err != nil {
+			invalidParams.AddNested("EncryptionConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUpdateMedicalVocabularyInput(v *UpdateMedicalVocabularyInput) error {
 	if v == nil {
 		return nil
@@ -1713,6 +1984,11 @@ func validateOpUpdateVocabularyFilterInput(v *UpdateVocabularyFilterInput) error
 	if v.VocabularyFilterName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("VocabularyFilterName"))
 	}
+	if v.EncryptionConfiguration != nil {
+		if err := validateEncryptionConfiguration(v.EncryptionConfiguration); err != nil {
+			invalidParams.AddNested("EncryptionConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -1730,6 +2006,11 @@ func validateOpUpdateVocabularyInput(v *UpdateVocabularyInput) error {
 	}
 	if len(v.LanguageCode) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("LanguageCode"))
+	}
+	if v.EncryptionConfiguration != nil {
+		if err := validateEncryptionConfiguration(v.EncryptionConfiguration); err != nil {
+			invalidParams.AddNested("EncryptionConfiguration", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

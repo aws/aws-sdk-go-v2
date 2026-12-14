@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Starts analyzing the specified Network Access Scope.
@@ -54,6 +54,27 @@ type StartNetworkInsightsAccessScopeAnalysisInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartNetworkInsightsAccessScopeAnalysisInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartNetworkInsightsAccessScopeAnalysisRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartNetworkInsightsAccessScopeAnalysisInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.StartNetworkInsightsAccessScopeAnalysisRequest_ClientToken, *v.ClientToken)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.StartNetworkInsightsAccessScopeAnalysisRequest_DryRun, *v.DryRun)
+	}
+	if v.NetworkInsightsAccessScopeId != nil {
+		s.WriteString(schemas.StartNetworkInsightsAccessScopeAnalysisRequest_NetworkInsightsAccessScopeId, *v.NetworkInsightsAccessScopeId)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.StartNetworkInsightsAccessScopeAnalysisRequest_TagSpecifications, v.TagSpecifications)
+	}
+}
+
 type StartNetworkInsightsAccessScopeAnalysisOutput struct {
 
 	// The Network Access Scope analysis.
@@ -65,65 +86,44 @@ type StartNetworkInsightsAccessScopeAnalysisOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartNetworkInsightsAccessScopeAnalysisOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartNetworkInsightsAccessScopeAnalysisResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartNetworkInsightsAccessScopeAnalysisOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NetworkInsightsAccessScopeAnalysis != nil {
+		s.WriteStruct(schemas.StartNetworkInsightsAccessScopeAnalysisResult_NetworkInsightsAccessScopeAnalysis)
+		v.NetworkInsightsAccessScopeAnalysis.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *StartNetworkInsightsAccessScopeAnalysisOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StartNetworkInsightsAccessScopeAnalysisResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StartNetworkInsightsAccessScopeAnalysisResult_NetworkInsightsAccessScopeAnalysis:
+			v.NetworkInsightsAccessScopeAnalysis = &types.NetworkInsightsAccessScopeAnalysis{}
+			return v.NetworkInsightsAccessScopeAnalysis.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationStartNetworkInsightsAccessScopeAnalysisMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartNetworkInsightsAccessScopeAnalysis, schemas.StartNetworkInsightsAccessScopeAnalysisRequest, schemas.StartNetworkInsightsAccessScopeAnalysisResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpStartNetworkInsightsAccessScopeAnalysis{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartNetworkInsightsAccessScopeAnalysis, schemas.StartNetworkInsightsAccessScopeAnalysisRequest, schemas.StartNetworkInsightsAccessScopeAnalysisResult), output: &StartNetworkInsightsAccessScopeAnalysisOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpStartNetworkInsightsAccessScopeAnalysis{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "StartNetworkInsightsAccessScopeAnalysis"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -133,12 +133,6 @@ func (c *Client) addOperationStartNetworkInsightsAccessScopeAnalysisMiddlewares(
 		return err
 	}
 	if err = addOpStartNetworkInsightsAccessScopeAnalysisValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opStartNetworkInsightsAccessScopeAnalysis(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -151,12 +145,6 @@ func (c *Client) addOperationStartNetworkInsightsAccessScopeAnalysisMiddlewares(
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -196,12 +184,4 @@ func (m *idempotencyToken_initializeOpStartNetworkInsightsAccessScopeAnalysis) H
 }
 func addIdempotencyToken_opStartNetworkInsightsAccessScopeAnalysisMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpStartNetworkInsightsAccessScopeAnalysis{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opStartNetworkInsightsAccessScopeAnalysis(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "StartNetworkInsightsAccessScopeAnalysis",
-	}
 }

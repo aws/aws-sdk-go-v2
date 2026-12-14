@@ -5,10 +5,10 @@ package macie2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/macie2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/macie2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates and defines the settings for a classification job.
@@ -148,6 +148,58 @@ type CreateClassificationJobInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateClassificationJobInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateClassificationJobRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateClassificationJobInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllowListIds != nil {
+		serialize__listOf__string(s, schemas.CreateClassificationJobRequest_allowListIds, v.AllowListIds)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateClassificationJobRequest_clientToken, *v.ClientToken)
+	}
+	if v.CustomDataIdentifierIds != nil {
+		serialize__listOf__string(s, schemas.CreateClassificationJobRequest_customDataIdentifierIds, v.CustomDataIdentifierIds)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateClassificationJobRequest_description, *v.Description)
+	}
+	if v.InitialRun != nil {
+		s.WriteBool(schemas.CreateClassificationJobRequest_initialRun, *v.InitialRun)
+	}
+	if v.JobType != "" {
+		s.WriteString(schemas.CreateClassificationJobRequest_jobType, string(v.JobType))
+	}
+	if v.ManagedDataIdentifierIds != nil {
+		serialize__listOf__string(s, schemas.CreateClassificationJobRequest_managedDataIdentifierIds, v.ManagedDataIdentifierIds)
+	}
+	if v.ManagedDataIdentifierSelector != "" {
+		s.WriteString(schemas.CreateClassificationJobRequest_managedDataIdentifierSelector, string(v.ManagedDataIdentifierSelector))
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateClassificationJobRequest_name, *v.Name)
+	}
+	if v.S3JobDefinition != nil {
+		s.WriteStruct(schemas.CreateClassificationJobRequest_s3JobDefinition)
+		v.S3JobDefinition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SamplingPercentage != nil {
+		s.WriteInt32(schemas.CreateClassificationJobRequest_samplingPercentage, *v.SamplingPercentage)
+	}
+	if v.ScheduleFrequency != nil {
+		s.WriteStruct(schemas.CreateClassificationJobRequest_scheduleFrequency)
+		v.ScheduleFrequency.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateClassificationJobRequest_tags, v.Tags)
+	}
+}
+
 type CreateClassificationJobOutput struct {
 
 	// The Amazon Resource Name (ARN) of the job.
@@ -162,65 +214,48 @@ type CreateClassificationJobOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateClassificationJobOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateClassificationJobResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateClassificationJobOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.JobArn != nil {
+		s.WriteString(schemas.CreateClassificationJobResponse_jobArn, *v.JobArn)
+	}
+	if v.JobId != nil {
+		s.WriteString(schemas.CreateClassificationJobResponse_jobId, *v.JobId)
+	}
+}
+func (v *CreateClassificationJobOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateClassificationJobResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateClassificationJobResponse_jobArn:
+			v.JobArn = new(string)
+			return d.ReadString(schemas.CreateClassificationJobResponse_jobArn, v.JobArn)
+		case schemas.CreateClassificationJobResponse_jobId:
+			v.JobId = new(string)
+			return d.ReadString(schemas.CreateClassificationJobResponse_jobId, v.JobId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateClassificationJobMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateClassificationJob, schemas.CreateClassificationJobRequest, schemas.CreateClassificationJobResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateClassificationJob{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateClassificationJob, schemas.CreateClassificationJobRequest, schemas.CreateClassificationJobResponse), output: &CreateClassificationJobOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateClassificationJob{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateClassificationJob"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -230,12 +265,6 @@ func (c *Client) addOperationCreateClassificationJobMiddlewares(stack *middlewar
 		return err
 	}
 	if err = addOpCreateClassificationJobValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateClassificationJob(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -248,12 +277,6 @@ func (c *Client) addOperationCreateClassificationJobMiddlewares(stack *middlewar
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -293,12 +316,4 @@ func (m *idempotencyToken_initializeOpCreateClassificationJob) HandleInitialize(
 }
 func addIdempotencyToken_opCreateClassificationJobMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateClassificationJob{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateClassificationJob(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateClassificationJob",
-	}
 }

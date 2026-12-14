@@ -4,11 +4,10 @@ package redshift
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/redshift/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/redshift/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -47,11 +46,15 @@ type EnableLoggingInput struct {
 	//   - The cluster must have read bucket and put object permissions
 	BucketName *string
 
-	// The log destination type. An enum with possible values of s3 and cloudwatch .
+	// The log destination type. An enum with possible values of s3 , cloudwatch , and
+	// s3table .
 	LogDestinationType types.LogDestinationType
 
-	// The collection of exported log types. Possible values are connectionlog ,
-	// useractivitylog , and userlog .
+	// The collection of exported log types. When LogDestinationType is s3 or
+	// cloudwatch , possible values are connectionlog , useractivitylog , and userlog .
+	// When LogDestinationType is s3table , the values are the names of the system
+	// tables to publish. Omitting this parameter, passing an empty list, or including
+	// the value all publishes all current and future system tables.
 	LogExports []string
 
 	// The prefix applied to the log file names.
@@ -62,7 +65,47 @@ type EnableLoggingInput struct {
 	// ), at symbol ( @ ).
 	S3KeyPrefix *string
 
+	// The scope of system table publishing. Valid values are cluster and account . A
+	// value of cluster scopes publishing to the individual cluster. A value of account
+	// scopes publishing to the Amazon Web Services account. This parameter is valid
+	// only when LogDestinationType is s3table .
+	S3TableGranularity *string
+
+	// The identifier of a customer managed KMS key used to encrypt the S3 tables.
+	// This parameter is valid only when LogDestinationType is s3table .
+	S3TableKmsKeyId *string
+
 	noSmithyDocumentSerde
+}
+
+func (v *EnableLoggingInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EnableLoggingMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EnableLoggingInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BucketName != nil {
+		s.WriteString(schemas.EnableLoggingMessage_BucketName, *v.BucketName)
+	}
+	if v.ClusterIdentifier != nil {
+		s.WriteString(schemas.EnableLoggingMessage_ClusterIdentifier, *v.ClusterIdentifier)
+	}
+	if v.LogDestinationType != "" {
+		s.WriteString(schemas.EnableLoggingMessage_LogDestinationType, string(v.LogDestinationType))
+	}
+	if v.LogExports != nil {
+		serializeLogTypeList(s, schemas.EnableLoggingMessage_LogExports, v.LogExports)
+	}
+	if v.S3KeyPrefix != nil {
+		s.WriteString(schemas.EnableLoggingMessage_S3KeyPrefix, *v.S3KeyPrefix)
+	}
+	if v.S3TableGranularity != nil {
+		s.WriteString(schemas.EnableLoggingMessage_S3TableGranularity, *v.S3TableGranularity)
+	}
+	if v.S3TableKmsKeyId != nil {
+		s.WriteString(schemas.EnableLoggingMessage_S3TableKmsKeyId, *v.S3TableKmsKeyId)
+	}
 }
 
 // Describes the status of logging for a cluster.
@@ -80,11 +123,14 @@ type EnableLoggingOutput struct {
 	// The last time that logs were delivered.
 	LastSuccessfulDeliveryTime *time.Time
 
-	// The log destination type. An enum with possible values of s3 and cloudwatch .
+	// The log destination type. An enum with possible values of s3 , cloudwatch , and
+	// s3table .
 	LogDestinationType types.LogDestinationType
 
-	// The collection of exported log types. Possible values are connectionlog ,
-	// useractivitylog , and userlog .
+	// The collection of exported log types. When LogDestinationType is s3 or
+	// cloudwatch , possible values are connectionlog , useractivitylog , and userlog .
+	// When LogDestinationType is s3table , the values are the names of the system
+	// tables being published.
 	LogExports []string
 
 	// true if logging is on, false if logging is off.
@@ -93,83 +139,111 @@ type EnableLoggingOutput struct {
 	// The prefix applied to the log file names.
 	S3KeyPrefix *string
 
+	// The status of system table publishing to S3 Tables. This field is populated
+	// only when system table publishing is active.
+	S3Tables *types.S3TablePublishStatus
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
 	noSmithyDocumentSerde
 }
 
+func (v *EnableLoggingOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LoggingStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EnableLoggingOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BucketName != nil {
+		s.WriteString(schemas.LoggingStatus_BucketName, *v.BucketName)
+	}
+	if v.LastFailureMessage != nil {
+		s.WriteString(schemas.LoggingStatus_LastFailureMessage, *v.LastFailureMessage)
+	}
+	if v.LastFailureTime != nil {
+		s.WriteTime(schemas.LoggingStatus_LastFailureTime, *v.LastFailureTime)
+	}
+	if v.LastSuccessfulDeliveryTime != nil {
+		s.WriteTime(schemas.LoggingStatus_LastSuccessfulDeliveryTime, *v.LastSuccessfulDeliveryTime)
+	}
+	if v.LogDestinationType != "" {
+		s.WriteString(schemas.LoggingStatus_LogDestinationType, string(v.LogDestinationType))
+	}
+	if v.LogExports != nil {
+		serializeLogTypeList(s, schemas.LoggingStatus_LogExports, v.LogExports)
+	}
+	if v.LoggingEnabled != nil {
+		s.WriteBool(schemas.LoggingStatus_LoggingEnabled, *v.LoggingEnabled)
+	}
+	if v.S3KeyPrefix != nil {
+		s.WriteString(schemas.LoggingStatus_S3KeyPrefix, *v.S3KeyPrefix)
+	}
+	if v.S3Tables != nil {
+		s.WriteStruct(schemas.LoggingStatus_S3Tables)
+		v.S3Tables.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *EnableLoggingOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LoggingStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LoggingStatus_BucketName:
+			v.BucketName = new(string)
+			return d.ReadString(schemas.LoggingStatus_BucketName, v.BucketName)
+		case schemas.LoggingStatus_LastFailureMessage:
+			v.LastFailureMessage = new(string)
+			return d.ReadString(schemas.LoggingStatus_LastFailureMessage, v.LastFailureMessage)
+		case schemas.LoggingStatus_LastFailureTime:
+			v.LastFailureTime = new(time.Time)
+			return d.ReadTime(schemas.LoggingStatus_LastFailureTime, v.LastFailureTime)
+		case schemas.LoggingStatus_LastSuccessfulDeliveryTime:
+			v.LastSuccessfulDeliveryTime = new(time.Time)
+			return d.ReadTime(schemas.LoggingStatus_LastSuccessfulDeliveryTime, v.LastSuccessfulDeliveryTime)
+		case schemas.LoggingStatus_LogDestinationType:
+			var ev string
+			if err := d.ReadString(schemas.LoggingStatus_LogDestinationType, &ev); err != nil {
+				return err
+			}
+			v.LogDestinationType = types.LogDestinationType(ev)
+			return nil
+		case schemas.LoggingStatus_LogExports:
+			return deserializeLogTypeList(d, schemas.LoggingStatus_LogExports, &v.LogExports)
+		case schemas.LoggingStatus_LoggingEnabled:
+			v.LoggingEnabled = new(bool)
+			return d.ReadBool(schemas.LoggingStatus_LoggingEnabled, v.LoggingEnabled)
+		case schemas.LoggingStatus_S3KeyPrefix:
+			v.S3KeyPrefix = new(string)
+			return d.ReadString(schemas.LoggingStatus_S3KeyPrefix, v.S3KeyPrefix)
+		case schemas.LoggingStatus_S3Tables:
+			v.S3Tables = &types.S3TablePublishStatus{}
+			return v.S3Tables.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationEnableLoggingMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.EnableLogging, schemas.EnableLoggingMessage, schemas.LoggingStatus)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpEnableLogging{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.EnableLogging, schemas.EnableLoggingMessage, schemas.LoggingStatus), output: &EnableLoggingOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpEnableLogging{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "EnableLogging"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpEnableLoggingValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opEnableLogging(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -184,22 +258,8 @@ func (c *Client) addOperationEnableLoggingMiddlewares(stack *middleware.Stack, o
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opEnableLogging(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "EnableLogging",
-	}
 }

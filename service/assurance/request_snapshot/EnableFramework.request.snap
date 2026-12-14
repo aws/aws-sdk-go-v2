@@ -1,0 +1,7 @@
+POST /service/Assurance/operation/EnableFramework
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nassessmentModeiSCHEDULEDnenvironmentArnr__EnvironmentArn__iframeworkm__Framework__pframeworkVersiont__FrameworkVersion__gprojectk__Project__ÿ

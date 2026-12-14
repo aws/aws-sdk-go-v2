@@ -1,0 +1,7 @@
+POST /service/BaldrApiService/operation/UntagResource
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿jResourceIdn__ResourceId__jTagKeyListŸj__Member__j__Member__ÿÿ

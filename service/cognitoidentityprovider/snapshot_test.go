@@ -122,6 +122,18 @@ func TestCheckSnapshot_AdminCreateUser(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_AdminDeleteSoftwareToken(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AdminDeleteSoftwareToken(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AdminDeleteSoftwareToken")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_AdminDeleteUser(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AdminDeleteUser(context.Background(), nil, func(o *Options) {
@@ -218,6 +230,18 @@ func TestCheckSnapshot_AdminGetUser(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_AdminGetUserAuthFactors(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AdminGetUserAuthFactors(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AdminGetUserAuthFactors")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_AdminInitiateAuth(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AdminInitiateAuth(context.Background(), nil, func(o *Options) {
@@ -278,6 +302,18 @@ func TestCheckSnapshot_AdminListUserAuthEvents(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_AdminListUserSessions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AdminListUserSessions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AdminListUserSessions")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_AdminRemoveUserFromGroup(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AdminRemoveUserFromGroup(context.Background(), nil, func(o *Options) {
@@ -307,6 +343,18 @@ func TestCheckSnapshot_AdminRespondToAuthChallenge(t *testing.T) {
 	_, err := svc.AdminRespondToAuthChallenge(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "AdminRespondToAuthChallenge")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_AdminRevokeUserSession(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AdminRevokeUserSession(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AdminRevokeUserSession")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -410,6 +458,18 @@ func TestCheckSnapshot_AssociateSoftwareToken(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CancelPointInTimeRecovery(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CancelPointInTimeRecovery(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CancelPointInTimeRecovery")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ChangePassword(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ChangePassword(context.Background(), nil, func(o *Options) {
@@ -463,6 +523,18 @@ func TestCheckSnapshot_ConfirmSignUp(t *testing.T) {
 	_, err := svc.ConfirmSignUp(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ConfirmSignUp")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateCIMDPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateCIMDPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateCIMDPolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -571,6 +643,30 @@ func TestCheckSnapshot_CreateUserPoolDomain(t *testing.T) {
 	_, err := svc.CreateUserPoolDomain(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "CreateUserPoolDomain")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateUserPoolReplica(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateUserPoolReplica(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateUserPoolReplica")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteCIMDPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteCIMDPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteCIMDPolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -710,11 +806,35 @@ func TestCheckSnapshot_DeleteUserPoolDomain(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteUserPoolReplica(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteUserPoolReplica(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteUserPoolReplica")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteWebAuthnCredential(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteWebAuthnCredential(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteWebAuthnCredential")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeCIMDPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeCIMDPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeCIMDPolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -758,6 +878,18 @@ func TestCheckSnapshot_DescribeManagedLoginBrandingByClient(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DescribePointInTimeRecovery(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribePointInTimeRecovery(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribePointInTimeRecovery")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DescribeResourceServer(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DescribeResourceServer(context.Background(), nil, func(o *Options) {
@@ -787,6 +919,18 @@ func TestCheckSnapshot_DescribeTerms(t *testing.T) {
 	_, err := svc.DescribeTerms(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DescribeTerms")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeTermsByClient(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeTermsByClient(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeTermsByClient")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -866,11 +1010,35 @@ func TestCheckSnapshot_ForgotPassword(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetClientToken(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetClientToken(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetClientToken")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetCSVHeader(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetCSVHeader(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetCSVHeader")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetDerivedToken(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDerivedToken(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetDerivedToken")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -919,6 +1087,18 @@ func TestCheckSnapshot_GetLogDeliveryConfiguration(t *testing.T) {
 	_, err := svc.GetLogDeliveryConfiguration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetLogDeliveryConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetProvisionedLimit(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetProvisionedLimit(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetProvisionedLimit")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -998,11 +1178,35 @@ func TestCheckSnapshot_GetUserAuthFactors(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetUserPoolClientSessionConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetUserPoolClientSessionConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetUserPoolClientSessionConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetUserPoolMfaConfig(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetUserPoolMfaConfig(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetUserPoolMfaConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetUserPoolSessionConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetUserPoolSessionConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetUserPoolSessionConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1027,6 +1231,42 @@ func TestCheckSnapshot_InitiateAuth(t *testing.T) {
 	_, err := svc.InitiateAuth(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "InitiateAuth")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_InitiatePointInTimeRecovery(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.InitiatePointInTimeRecovery(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "InitiatePointInTimeRecovery")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListCIMDPolicies(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListCIMDPolicies(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListCIMDPolicies")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListClientMetadataURLs(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListClientMetadataURLs(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListClientMetadataURLs")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1063,6 +1303,18 @@ func TestCheckSnapshot_ListIdentityProviders(t *testing.T) {
 	_, err := svc.ListIdentityProviders(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListIdentityProviders")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListPointInTimeRecoveries(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPointInTimeRecoveries(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListPointInTimeRecoveries")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1142,6 +1394,18 @@ func TestCheckSnapshot_ListUserPoolClientSecrets(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListUserPoolReplicas(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListUserPoolReplicas(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListUserPoolReplicas")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListUserPools(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListUserPools(context.Background(), nil, func(o *Options) {
@@ -1159,6 +1423,18 @@ func TestCheckSnapshot_ListUsers(t *testing.T) {
 	_, err := svc.ListUsers(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListUsers")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListUserSessions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListUserSessions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListUserSessions")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1226,6 +1502,18 @@ func TestCheckSnapshot_RevokeToken(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_RevokeUserSession(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RevokeUserSession(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "RevokeUserSession")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_SetLogDeliveryConfiguration(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.SetLogDeliveryConfiguration(context.Background(), nil, func(o *Options) {
@@ -1274,11 +1562,35 @@ func TestCheckSnapshot_SetUserMFAPreference(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_SetUserPoolClientSessionConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SetUserPoolClientSessionConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "SetUserPoolClientSessionConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_SetUserPoolMfaConfig(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.SetUserPoolMfaConfig(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "SetUserPoolMfaConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_SetUserPoolSessionConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SetUserPoolSessionConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "SetUserPoolSessionConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1303,6 +1615,18 @@ func TestCheckSnapshot_SignUp(t *testing.T) {
 	_, err := svc.SignUp(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "SignUp")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_StartPointInTimeRecovery(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartPointInTimeRecovery(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StartPointInTimeRecovery")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1382,6 +1706,30 @@ func TestCheckSnapshot_UpdateAuthEventFeedback(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateCIMDPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateCIMDPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateCIMDPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateClientMetadataURLState(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateClientMetadataURLState(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateClientMetadataURLState")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateDeviceStatus(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateDeviceStatus(context.Background(), nil, func(o *Options) {
@@ -1423,6 +1771,18 @@ func TestCheckSnapshot_UpdateManagedLoginBranding(t *testing.T) {
 	_, err := svc.UpdateManagedLoginBranding(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "UpdateManagedLoginBranding")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateProvisionedLimit(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateProvisionedLimit(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateProvisionedLimit")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1495,6 +1855,18 @@ func TestCheckSnapshot_UpdateUserPoolDomain(t *testing.T) {
 	_, err := svc.UpdateUserPoolDomain(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "UpdateUserPoolDomain")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateUserPoolReplica(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateUserPoolReplica(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateUserPoolReplica")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1578,6 +1950,18 @@ func TestUpdateSnapshot_AdminCreateUser(t *testing.T) {
 	_, err := svc.AdminCreateUser(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "AdminCreateUser")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_AdminDeleteSoftwareToken(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AdminDeleteSoftwareToken(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AdminDeleteSoftwareToken")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1681,6 +2065,18 @@ func TestUpdateSnapshot_AdminGetUser(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_AdminGetUserAuthFactors(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AdminGetUserAuthFactors(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AdminGetUserAuthFactors")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_AdminInitiateAuth(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AdminInitiateAuth(context.Background(), nil, func(o *Options) {
@@ -1741,6 +2137,18 @@ func TestUpdateSnapshot_AdminListUserAuthEvents(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_AdminListUserSessions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AdminListUserSessions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AdminListUserSessions")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_AdminRemoveUserFromGroup(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AdminRemoveUserFromGroup(context.Background(), nil, func(o *Options) {
@@ -1770,6 +2178,18 @@ func TestUpdateSnapshot_AdminRespondToAuthChallenge(t *testing.T) {
 	_, err := svc.AdminRespondToAuthChallenge(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "AdminRespondToAuthChallenge")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_AdminRevokeUserSession(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AdminRevokeUserSession(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AdminRevokeUserSession")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1873,6 +2293,18 @@ func TestUpdateSnapshot_AssociateSoftwareToken(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CancelPointInTimeRecovery(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CancelPointInTimeRecovery(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CancelPointInTimeRecovery")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ChangePassword(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ChangePassword(context.Background(), nil, func(o *Options) {
@@ -1926,6 +2358,18 @@ func TestUpdateSnapshot_ConfirmSignUp(t *testing.T) {
 	_, err := svc.ConfirmSignUp(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ConfirmSignUp")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateCIMDPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateCIMDPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateCIMDPolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2034,6 +2478,30 @@ func TestUpdateSnapshot_CreateUserPoolDomain(t *testing.T) {
 	_, err := svc.CreateUserPoolDomain(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreateUserPoolDomain")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateUserPoolReplica(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateUserPoolReplica(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateUserPoolReplica")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteCIMDPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteCIMDPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteCIMDPolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2173,11 +2641,35 @@ func TestUpdateSnapshot_DeleteUserPoolDomain(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteUserPoolReplica(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteUserPoolReplica(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteUserPoolReplica")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteWebAuthnCredential(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteWebAuthnCredential(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteWebAuthnCredential")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeCIMDPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeCIMDPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeCIMDPolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2221,6 +2713,18 @@ func TestUpdateSnapshot_DescribeManagedLoginBrandingByClient(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DescribePointInTimeRecovery(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribePointInTimeRecovery(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribePointInTimeRecovery")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DescribeResourceServer(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DescribeResourceServer(context.Background(), nil, func(o *Options) {
@@ -2250,6 +2754,18 @@ func TestUpdateSnapshot_DescribeTerms(t *testing.T) {
 	_, err := svc.DescribeTerms(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DescribeTerms")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeTermsByClient(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeTermsByClient(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeTermsByClient")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2329,11 +2845,35 @@ func TestUpdateSnapshot_ForgotPassword(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetClientToken(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetClientToken(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetClientToken")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetCSVHeader(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetCSVHeader(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetCSVHeader")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetDerivedToken(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDerivedToken(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetDerivedToken")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2382,6 +2922,18 @@ func TestUpdateSnapshot_GetLogDeliveryConfiguration(t *testing.T) {
 	_, err := svc.GetLogDeliveryConfiguration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetLogDeliveryConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetProvisionedLimit(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetProvisionedLimit(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetProvisionedLimit")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2461,11 +3013,35 @@ func TestUpdateSnapshot_GetUserAuthFactors(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetUserPoolClientSessionConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetUserPoolClientSessionConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetUserPoolClientSessionConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetUserPoolMfaConfig(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetUserPoolMfaConfig(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetUserPoolMfaConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetUserPoolSessionConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetUserPoolSessionConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetUserPoolSessionConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2490,6 +3066,42 @@ func TestUpdateSnapshot_InitiateAuth(t *testing.T) {
 	_, err := svc.InitiateAuth(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "InitiateAuth")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_InitiatePointInTimeRecovery(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.InitiatePointInTimeRecovery(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "InitiatePointInTimeRecovery")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListCIMDPolicies(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListCIMDPolicies(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListCIMDPolicies")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListClientMetadataURLs(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListClientMetadataURLs(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListClientMetadataURLs")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2526,6 +3138,18 @@ func TestUpdateSnapshot_ListIdentityProviders(t *testing.T) {
 	_, err := svc.ListIdentityProviders(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListIdentityProviders")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListPointInTimeRecoveries(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPointInTimeRecoveries(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListPointInTimeRecoveries")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2605,6 +3229,18 @@ func TestUpdateSnapshot_ListUserPoolClientSecrets(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListUserPoolReplicas(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListUserPoolReplicas(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListUserPoolReplicas")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListUserPools(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListUserPools(context.Background(), nil, func(o *Options) {
@@ -2622,6 +3258,18 @@ func TestUpdateSnapshot_ListUsers(t *testing.T) {
 	_, err := svc.ListUsers(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListUsers")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListUserSessions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListUserSessions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListUserSessions")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2689,6 +3337,18 @@ func TestUpdateSnapshot_RevokeToken(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_RevokeUserSession(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RevokeUserSession(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "RevokeUserSession")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_SetLogDeliveryConfiguration(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.SetLogDeliveryConfiguration(context.Background(), nil, func(o *Options) {
@@ -2737,11 +3397,35 @@ func TestUpdateSnapshot_SetUserMFAPreference(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_SetUserPoolClientSessionConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SetUserPoolClientSessionConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "SetUserPoolClientSessionConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_SetUserPoolMfaConfig(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.SetUserPoolMfaConfig(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "SetUserPoolMfaConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_SetUserPoolSessionConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SetUserPoolSessionConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "SetUserPoolSessionConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2766,6 +3450,18 @@ func TestUpdateSnapshot_SignUp(t *testing.T) {
 	_, err := svc.SignUp(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "SignUp")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_StartPointInTimeRecovery(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartPointInTimeRecovery(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StartPointInTimeRecovery")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2845,6 +3541,30 @@ func TestUpdateSnapshot_UpdateAuthEventFeedback(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_UpdateCIMDPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateCIMDPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateCIMDPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateClientMetadataURLState(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateClientMetadataURLState(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateClientMetadataURLState")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_UpdateDeviceStatus(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateDeviceStatus(context.Background(), nil, func(o *Options) {
@@ -2886,6 +3606,18 @@ func TestUpdateSnapshot_UpdateManagedLoginBranding(t *testing.T) {
 	_, err := svc.UpdateManagedLoginBranding(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateManagedLoginBranding")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateProvisionedLimit(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateProvisionedLimit(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateProvisionedLimit")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2958,6 +3690,18 @@ func TestUpdateSnapshot_UpdateUserPoolDomain(t *testing.T) {
 	_, err := svc.UpdateUserPoolDomain(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateUserPoolDomain")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateUserPoolReplica(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateUserPoolReplica(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateUserPoolReplica")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

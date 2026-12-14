@@ -4,10 +4,9 @@ package autoscaling
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/autoscaling/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Cancels an instance refresh that is in progress and rolls back any changes that
@@ -61,6 +60,28 @@ type RollbackInstanceRefreshInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RollbackInstanceRefreshInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RollbackInstanceRefreshType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RollbackInstanceRefreshInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoScalingGroupName != nil {
+		s.WriteString(schemas.RollbackInstanceRefreshType_AutoScalingGroupName, *v.AutoScalingGroupName)
+	}
+}
+func (v *RollbackInstanceRefreshInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RollbackInstanceRefreshType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RollbackInstanceRefreshType_AutoScalingGroupName:
+			v.AutoScalingGroupName = new(string)
+			return d.ReadString(schemas.RollbackInstanceRefreshType_AutoScalingGroupName, v.AutoScalingGroupName)
+		}
+		return nil
+	})
+}
+
 type RollbackInstanceRefreshOutput struct {
 
 	// The instance refresh ID associated with the request. This is the unique ID
@@ -73,77 +94,48 @@ type RollbackInstanceRefreshOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RollbackInstanceRefreshOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RollbackInstanceRefreshAnswer)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RollbackInstanceRefreshOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InstanceRefreshId != nil {
+		s.WriteString(schemas.RollbackInstanceRefreshAnswer_InstanceRefreshId, *v.InstanceRefreshId)
+	}
+}
+func (v *RollbackInstanceRefreshOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RollbackInstanceRefreshAnswer, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RollbackInstanceRefreshAnswer_InstanceRefreshId:
+			v.InstanceRefreshId = new(string)
+			return d.ReadString(schemas.RollbackInstanceRefreshAnswer_InstanceRefreshId, v.InstanceRefreshId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationRollbackInstanceRefreshMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RollbackInstanceRefresh, schemas.RollbackInstanceRefreshType, schemas.RollbackInstanceRefreshAnswer)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpRollbackInstanceRefresh{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RollbackInstanceRefresh, schemas.RollbackInstanceRefreshType, schemas.RollbackInstanceRefreshAnswer), output: &RollbackInstanceRefreshOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpRollbackInstanceRefresh{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "RollbackInstanceRefresh"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpRollbackInstanceRefreshValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opRollbackInstanceRefresh(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -158,22 +150,8 @@ func (c *Client) addOperationRollbackInstanceRefreshMiddlewares(stack *middlewar
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opRollbackInstanceRefresh(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "RollbackInstanceRefresh",
-	}
 }

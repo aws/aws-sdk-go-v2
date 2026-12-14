@@ -4,11 +4,10 @@ package redshift
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/redshift/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/redshift/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies the settings for a set of cluster snapshots.
@@ -52,6 +51,24 @@ type BatchModifyClusterSnapshotsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchModifyClusterSnapshotsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchModifyClusterSnapshotsMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchModifyClusterSnapshotsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Force != nil {
+		s.WriteBool(schemas.BatchModifyClusterSnapshotsMessage_Force, *v.Force)
+	}
+	if v.ManualSnapshotRetentionPeriod != nil {
+		s.WriteInt32(schemas.BatchModifyClusterSnapshotsMessage_ManualSnapshotRetentionPeriod, *v.ManualSnapshotRetentionPeriod)
+	}
+	if v.SnapshotIdentifierList != nil {
+		serializeSnapshotIdentifierList(s, schemas.BatchModifyClusterSnapshotsMessage_SnapshotIdentifierList, v.SnapshotIdentifierList)
+	}
+}
+
 type BatchModifyClusterSnapshotsOutput struct {
 
 	// A list of any errors returned.
@@ -66,77 +83,52 @@ type BatchModifyClusterSnapshotsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchModifyClusterSnapshotsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchModifyClusterSnapshotsOutputMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchModifyClusterSnapshotsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Errors != nil {
+		serializeBatchSnapshotOperationErrors(s, schemas.BatchModifyClusterSnapshotsOutputMessage_Errors, v.Errors)
+	}
+	if v.Resources != nil {
+		serializeSnapshotIdentifierList(s, schemas.BatchModifyClusterSnapshotsOutputMessage_Resources, v.Resources)
+	}
+}
+func (v *BatchModifyClusterSnapshotsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchModifyClusterSnapshotsOutputMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchModifyClusterSnapshotsOutputMessage_Errors:
+			return deserializeBatchSnapshotOperationErrors(d, schemas.BatchModifyClusterSnapshotsOutputMessage_Errors, &v.Errors)
+		case schemas.BatchModifyClusterSnapshotsOutputMessage_Resources:
+			return deserializeSnapshotIdentifierList(d, schemas.BatchModifyClusterSnapshotsOutputMessage_Resources, &v.Resources)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationBatchModifyClusterSnapshotsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.BatchModifyClusterSnapshots, schemas.BatchModifyClusterSnapshotsMessage, schemas.BatchModifyClusterSnapshotsOutputMessage)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpBatchModifyClusterSnapshots{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.BatchModifyClusterSnapshots, schemas.BatchModifyClusterSnapshotsMessage, schemas.BatchModifyClusterSnapshotsOutputMessage), output: &BatchModifyClusterSnapshotsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpBatchModifyClusterSnapshots{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "BatchModifyClusterSnapshots"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpBatchModifyClusterSnapshotsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opBatchModifyClusterSnapshots(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -151,22 +143,8 @@ func (c *Client) addOperationBatchModifyClusterSnapshotsMiddlewares(stack *middl
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opBatchModifyClusterSnapshots(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "BatchModifyClusterSnapshots",
-	}
 }

@@ -5,8 +5,9 @@ package location
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/location/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/location/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithytime "github.com/aws/smithy-go/time"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
@@ -43,6 +44,18 @@ type GetJobInput struct {
 	JobId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetJobInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetJobRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetJobInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.JobId != nil {
+		s.WriteString(schemas.GetJobRequest_JobId, *v.JobId)
+	}
 }
 
 type GetJobOutput struct {
@@ -120,65 +133,135 @@ type GetJobOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetJobOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetJobResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetJobOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.GetJobResponse_Action, string(v.Action))
+	}
+	if v.ActionOptions != nil {
+		s.WriteStruct(schemas.GetJobResponse_ActionOptions)
+		v.ActionOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GetJobResponse_CreatedAt, *v.CreatedAt)
+	}
+	if v.EndedAt != nil {
+		s.WriteTime(schemas.GetJobResponse_EndedAt, *v.EndedAt)
+	}
+	if v.Error != nil {
+		s.WriteStruct(schemas.GetJobResponse_Error)
+		v.Error.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ExecutionRoleArn != nil {
+		s.WriteString(schemas.GetJobResponse_ExecutionRoleArn, *v.ExecutionRoleArn)
+	}
+	if v.InputOptions != nil {
+		s.WriteStruct(schemas.GetJobResponse_InputOptions)
+		v.InputOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.JobArn != nil {
+		s.WriteString(schemas.GetJobResponse_JobArn, *v.JobArn)
+	}
+	if v.JobId != nil {
+		s.WriteString(schemas.GetJobResponse_JobId, *v.JobId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GetJobResponse_Name, *v.Name)
+	}
+	if v.OutputOptions != nil {
+		s.WriteStruct(schemas.GetJobResponse_OutputOptions)
+		v.OutputOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GetJobResponse_Status, string(v.Status))
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.GetJobResponse_Tags, v.Tags)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.GetJobResponse_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *GetJobOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetJobResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetJobResponse_Action:
+			var ev string
+			if err := d.ReadString(schemas.GetJobResponse_Action, &ev); err != nil {
+				return err
+			}
+			v.Action = types.JobAction(ev)
+			return nil
+		case schemas.GetJobResponse_ActionOptions:
+			v.ActionOptions = &types.JobActionOptions{}
+			return v.ActionOptions.Deserialize(d)
+		case schemas.GetJobResponse_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetJobResponse_CreatedAt, v.CreatedAt)
+		case schemas.GetJobResponse_EndedAt:
+			v.EndedAt = new(time.Time)
+			return d.ReadTime(schemas.GetJobResponse_EndedAt, v.EndedAt)
+		case schemas.GetJobResponse_Error:
+			v.Error = &types.JobError{}
+			return v.Error.Deserialize(d)
+		case schemas.GetJobResponse_ExecutionRoleArn:
+			v.ExecutionRoleArn = new(string)
+			return d.ReadString(schemas.GetJobResponse_ExecutionRoleArn, v.ExecutionRoleArn)
+		case schemas.GetJobResponse_InputOptions:
+			v.InputOptions = &types.JobInputOptions{}
+			return v.InputOptions.Deserialize(d)
+		case schemas.GetJobResponse_JobArn:
+			v.JobArn = new(string)
+			return d.ReadString(schemas.GetJobResponse_JobArn, v.JobArn)
+		case schemas.GetJobResponse_JobId:
+			v.JobId = new(string)
+			return d.ReadString(schemas.GetJobResponse_JobId, v.JobId)
+		case schemas.GetJobResponse_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GetJobResponse_Name, v.Name)
+		case schemas.GetJobResponse_OutputOptions:
+			v.OutputOptions = &types.JobOutputOptions{}
+			return v.OutputOptions.Deserialize(d)
+		case schemas.GetJobResponse_Status:
+			var ev string
+			if err := d.ReadString(schemas.GetJobResponse_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.JobStatus(ev)
+			return nil
+		case schemas.GetJobResponse_Tags:
+			return deserializeTagMap(d, schemas.GetJobResponse_Tags, &v.Tags)
+		case schemas.GetJobResponse_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetJobResponse_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetJobMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetJob, schemas.GetJobRequest, schemas.GetJobResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetJob{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetJob, schemas.GetJobRequest, schemas.GetJobResponse), output: &GetJobOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetJob{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetJob"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -188,12 +271,6 @@ func (c *Client) addOperationGetJobMiddlewares(stack *middleware.Stack, options 
 		return err
 	}
 	if err = addOpGetJobValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetJob(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -206,12 +283,6 @@ func (c *Client) addOperationGetJobMiddlewares(stack *middleware.Stack, options 
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -447,11 +518,3 @@ type GetJobAPIClient interface {
 }
 
 var _ GetJobAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opGetJob(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetJob",
-	}
-}

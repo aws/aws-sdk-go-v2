@@ -7,15 +7,15 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/elementalinference/types"
 )
 
-func ExampleOutputConfig_outputUsage() {
-	var union types.OutputConfig
+func ExampleFunctionTarget_outputUsage() {
+	var union types.FunctionTarget
 	// type switches can be used to check the union value
 	switch v := union.(type) {
-	case *types.OutputConfigMemberClipping:
-		_ = v.Value // Value is types.ClippingConfig
+	case *types.FunctionTargetMemberBedrock:
+		_ = v.Value // Value is types.BedrockFunctionTarget
 
-	case *types.OutputConfigMemberCropping:
-		_ = v.Value // Value is types.CroppingConfig
+	case *types.FunctionTargetMemberPassthrough:
+		_ = v.Value // Value is types.PassthroughFunctionTarget
 
 	case *types.UnknownUnionMember:
 		fmt.Println("unknown tag:", v.Tag)
@@ -26,5 +26,113 @@ func ExampleOutputConfig_outputUsage() {
 	}
 }
 
+var _ *types.BedrockFunctionTarget
+var _ *types.PassthroughFunctionTarget
+
+func ExampleOutputConfig_outputUsage() {
+	var union types.OutputConfig
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.OutputConfigMemberClipping:
+		_ = v.Value // Value is types.ClippingConfig
+
+	case *types.OutputConfigMemberContextualMetadata:
+		_ = v.Value // Value is types.ContextualMetadataConfig
+
+	case *types.OutputConfigMemberCropping:
+		_ = v.Value // Value is types.CroppingConfig
+
+	case *types.OutputConfigMemberFunction:
+		_ = v.Value // Value is types.FunctionConfig
+
+	case *types.OutputConfigMemberSubtitling:
+		_ = v.Value // Value is types.SubtitlingConfig
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.FunctionConfig
+var _ *types.SubtitlingConfig
+var _ *types.ContextualMetadataConfig
 var _ *types.ClippingConfig
 var _ *types.CroppingConfig
+
+func ExampleScheduleActionOperation_outputUsage() {
+	var union types.ScheduleActionOperation
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ScheduleActionOperationMemberRemoveClippingDataSourceConfiguration:
+		_ = v.Value // Value is types.RemoveClippingDataSourceConfiguration
+
+	case *types.ScheduleActionOperationMemberUpdateClippingDataSourceConfiguration:
+		_ = v.Value // Value is types.UpdateClippingDataSourceConfiguration
+
+	case *types.ScheduleActionOperationMemberUpdateOutputStatus:
+		_ = v.Value // Value is types.UpdateOutputStatus
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.UpdateClippingDataSourceConfiguration
+var _ *types.RemoveClippingDataSourceConfiguration
+var _ *types.UpdateOutputStatus
+
+func ExampleScheduleActionStartConfiguration_outputUsage() {
+	var union types.ScheduleActionStartConfiguration
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ScheduleActionStartConfigurationMemberFixedModeScheduleActionStartSettings:
+		_ = v.Value // Value is types.FixedModeScheduleActionStartSettings
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.FixedModeScheduleActionStartSettings
+
+func ExampleTrigger_outputUsage() {
+	var union types.Trigger
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.TriggerMemberFixedInterval:
+		_ = v.Value // Value is types.FixedIntervalTrigger
+
+	case *types.TriggerMemberPerClip:
+		_ = v.Value // Value is types.ClipTrigger
+
+	case *types.TriggerMemberPerScene:
+		_ = v.Value // Value is types.SceneTrigger
+
+	case *types.TriggerMemberPerShot:
+		_ = v.Value // Value is types.ShotTrigger
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.ShotTrigger
+var _ *types.FixedIntervalTrigger
+var _ *types.ClipTrigger
+var _ *types.SceneTrigger

@@ -4,11 +4,10 @@ package snowdevicemanagement
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/snowdevicemanagement/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/snowdevicemanagement/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -37,6 +36,28 @@ type DescribeDeviceInput struct {
 	ManagedDeviceId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DescribeDeviceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeDeviceInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeDeviceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ManagedDeviceId != nil {
+		s.WriteString(schemas.DescribeDeviceInput_managedDeviceId, *v.ManagedDeviceId)
+	}
+}
+func (v *DescribeDeviceInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeDeviceInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeDeviceInput_managedDeviceId:
+			v.ManagedDeviceId = new(string)
+			return d.ReadString(schemas.DescribeDeviceInput_managedDeviceId, v.ManagedDeviceId)
+		}
+		return nil
+	})
 }
 
 type DescribeDeviceOutput struct {
@@ -83,77 +104,111 @@ type DescribeDeviceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeDeviceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeDeviceOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeDeviceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociatedWithJob != nil {
+		s.WriteString(schemas.DescribeDeviceOutput_associatedWithJob, *v.AssociatedWithJob)
+	}
+	if v.DeviceCapacities != nil {
+		serializeCapacityList(s, schemas.DescribeDeviceOutput_deviceCapacities, v.DeviceCapacities)
+	}
+	if v.DeviceState != "" {
+		s.WriteString(schemas.DescribeDeviceOutput_deviceState, string(v.DeviceState))
+	}
+	if v.DeviceType != nil {
+		s.WriteString(schemas.DescribeDeviceOutput_deviceType, *v.DeviceType)
+	}
+	if v.LastReachedOutAt != nil {
+		s.WriteTime(schemas.DescribeDeviceOutput_lastReachedOutAt, *v.LastReachedOutAt)
+	}
+	if v.LastUpdatedAt != nil {
+		s.WriteTime(schemas.DescribeDeviceOutput_lastUpdatedAt, *v.LastUpdatedAt)
+	}
+	if v.ManagedDeviceArn != nil {
+		s.WriteString(schemas.DescribeDeviceOutput_managedDeviceArn, *v.ManagedDeviceArn)
+	}
+	if v.ManagedDeviceId != nil {
+		s.WriteString(schemas.DescribeDeviceOutput_managedDeviceId, *v.ManagedDeviceId)
+	}
+	if v.PhysicalNetworkInterfaces != nil {
+		serializePhysicalNetworkInterfaceList(s, schemas.DescribeDeviceOutput_physicalNetworkInterfaces, v.PhysicalNetworkInterfaces)
+	}
+	if v.Software != nil {
+		s.WriteStruct(schemas.DescribeDeviceOutput_software)
+		v.Software.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.DescribeDeviceOutput_tags, v.Tags)
+	}
+}
+func (v *DescribeDeviceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeDeviceOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeDeviceOutput_associatedWithJob:
+			v.AssociatedWithJob = new(string)
+			return d.ReadString(schemas.DescribeDeviceOutput_associatedWithJob, v.AssociatedWithJob)
+		case schemas.DescribeDeviceOutput_deviceCapacities:
+			return deserializeCapacityList(d, schemas.DescribeDeviceOutput_deviceCapacities, &v.DeviceCapacities)
+		case schemas.DescribeDeviceOutput_deviceState:
+			var ev string
+			if err := d.ReadString(schemas.DescribeDeviceOutput_deviceState, &ev); err != nil {
+				return err
+			}
+			v.DeviceState = types.UnlockState(ev)
+			return nil
+		case schemas.DescribeDeviceOutput_deviceType:
+			v.DeviceType = new(string)
+			return d.ReadString(schemas.DescribeDeviceOutput_deviceType, v.DeviceType)
+		case schemas.DescribeDeviceOutput_lastReachedOutAt:
+			v.LastReachedOutAt = new(time.Time)
+			return d.ReadTime(schemas.DescribeDeviceOutput_lastReachedOutAt, v.LastReachedOutAt)
+		case schemas.DescribeDeviceOutput_lastUpdatedAt:
+			v.LastUpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.DescribeDeviceOutput_lastUpdatedAt, v.LastUpdatedAt)
+		case schemas.DescribeDeviceOutput_managedDeviceArn:
+			v.ManagedDeviceArn = new(string)
+			return d.ReadString(schemas.DescribeDeviceOutput_managedDeviceArn, v.ManagedDeviceArn)
+		case schemas.DescribeDeviceOutput_managedDeviceId:
+			v.ManagedDeviceId = new(string)
+			return d.ReadString(schemas.DescribeDeviceOutput_managedDeviceId, v.ManagedDeviceId)
+		case schemas.DescribeDeviceOutput_physicalNetworkInterfaces:
+			return deserializePhysicalNetworkInterfaceList(d, schemas.DescribeDeviceOutput_physicalNetworkInterfaces, &v.PhysicalNetworkInterfaces)
+		case schemas.DescribeDeviceOutput_software:
+			v.Software = &types.SoftwareInformation{}
+			return v.Software.Deserialize(d)
+		case schemas.DescribeDeviceOutput_tags:
+			return deserializeTagMap(d, schemas.DescribeDeviceOutput_tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeDeviceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeDevice, schemas.DescribeDeviceInput, schemas.DescribeDeviceOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpDescribeDevice{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeDevice, schemas.DescribeDeviceInput, schemas.DescribeDeviceOutput), output: &DescribeDeviceOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpDescribeDevice{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeDevice"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeDeviceValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeDevice(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -168,22 +223,8 @@ func (c *Client) addOperationDescribeDeviceMiddlewares(stack *middleware.Stack, 
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDescribeDevice(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeDevice",
-	}
 }

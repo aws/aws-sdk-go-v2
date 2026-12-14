@@ -1,0 +1,7 @@
+POST /service/CodeDeploy_20141006/operation/ListOnPremisesInstances
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿inextTokenm__NextToken__rregistrationStatusjRegisteredjtagFiltersŸ¿cKeyg__Key__dTypehKEY_ONLYeValuei__Value__ÿ¿cKeyg__Key__dTypehKEY_ONLYeValuei__Value__ÿÿÿ

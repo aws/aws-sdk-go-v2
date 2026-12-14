@@ -1276,6 +1276,36 @@ func validateAddHeaderAction(v *types.AddHeaderAction) error {
 	}
 }
 
+func validateAgentCoreHarnessReplyEngine(v *types.AgentCoreHarnessReplyEngine) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AgentCoreHarnessReplyEngine"}
+	if v.AgentHarnessArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgentHarnessArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAgentCoreRuntimeReplyEngine(v *types.AgentCoreRuntimeReplyEngine) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AgentCoreRuntimeReplyEngine"}
+	if v.AgentRuntimeArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgentRuntimeArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateAnalysis(v *types.Analysis) error {
 	if v == nil {
 		return nil
@@ -1721,6 +1751,21 @@ func validateInvokeLambdaAction(v *types.InvokeLambdaAction) error {
 	}
 }
 
+func validateLambdaReplyEngine(v *types.LambdaReplyEngine) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LambdaReplyEngine"}
+	if v.FunctionArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FunctionArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateNetworkConfiguration(v types.NetworkConfiguration) error {
 	if v == nil {
 		return nil
@@ -1885,6 +1930,60 @@ func validateRelayAction(v *types.RelayAction) error {
 	}
 }
 
+func validateReplyAction(v *types.ReplyAction) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ReplyAction"}
+	if v.RoleArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RoleArn"))
+	}
+	if v.Engine == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Engine"))
+	} else if v.Engine != nil {
+		if err := validateReplyEngine(v.Engine); err != nil {
+			invalidParams.AddNested("Engine", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.FromEmailAddress == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FromEmailAddress"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateReplyEngine(v types.ReplyEngine) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ReplyEngine"}
+	switch uv := v.(type) {
+	case *types.ReplyEngineMemberAgentCoreHarness:
+		if err := validateAgentCoreHarnessReplyEngine(&uv.Value); err != nil {
+			invalidParams.AddNested("[AgentCoreHarness]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.ReplyEngineMemberAgentCoreRuntime:
+		if err := validateAgentCoreRuntimeReplyEngine(&uv.Value); err != nil {
+			invalidParams.AddNested("[AgentCoreRuntime]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.ReplyEngineMemberLambda:
+		if err := validateLambdaReplyEngine(&uv.Value); err != nil {
+			invalidParams.AddNested("[Lambda]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateRule(v *types.Rule) error {
 	if v == nil {
 		return nil
@@ -1958,6 +2057,11 @@ func validateRuleAction(v types.RuleAction) error {
 	case *types.RuleActionMemberRelay:
 		if err := validateRelayAction(&uv.Value); err != nil {
 			invalidParams.AddNested("[Relay]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.RuleActionMemberReply:
+		if err := validateReplyAction(&uv.Value); err != nil {
+			invalidParams.AddNested("[Reply]", err.(smithy.InvalidParamsError))
 		}
 
 	case *types.RuleActionMemberSend:

@@ -4,11 +4,10 @@ package costexplorer
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/costexplorer/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/costexplorer/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Retrieves cost and usage metrics with resources for your account. You can
@@ -52,15 +51,20 @@ type GetCostAndUsageWithResourcesInput struct {
 	// any combination of dimension filters. For more information, see [Expression].
 	//
 	// The GetCostAndUsageWithResources operation requires that you either group by or
-	// filter by a ResourceId . It requires the [Expression]"SERVICE = Amazon Elastic Compute
-	// Cloud - Compute" in the filter.
+	// filter by a ResourceId . Resource-level data is available for the services that
+	// you opt in to in Cost Management Console preferences.
 	//
 	// Valid values for MatchOptions for Dimensions are EQUALS and CASE_SENSITIVE .
 	//
-	// Valid values for MatchOptions for CostCategories and Tags are EQUALS , ABSENT ,
-	// and CASE_SENSITIVE . Default values are EQUALS and CASE_SENSITIVE .
+	// Valid values for MatchOptions for CostCategories , Tags , and ProductAttributes
+	// are EQUALS , ABSENT , and CASE_SENSITIVE . Default values are EQUALS and
+	// CASE_SENSITIVE .
+	//
+	// If you filter or group by product attributes, the SERVICE filter rules are the
+	// same as for [GetCostAndUsage].
 	//
 	// [Expression]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html
+	// [GetCostAndUsage]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetCostAndUsage.html
 	//
 	// This member is required.
 	Filter *types.Expression
@@ -90,14 +94,26 @@ type GetCostAndUsageWithResourcesInput struct {
 	BillingViewArn *string
 
 	// You can group Amazon Web Services costs using up to two different groups:
-	// DIMENSION , TAG , COST_CATEGORY .
+	// DIMENSION , TAG , COST_CATEGORY , and PRODUCT_ATTRIBUTE .
+	//
+	// PRODUCT_ATTRIBUTE groups work the same way as in [GetCostAndUsage]. A PRODUCT_ATTRIBUTE group or
+	// a ProductAttributes filter doesn't meet the requirement to group by or filter
+	// by a ResourceId .
+	//
+	// [GetCostAndUsage]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetCostAndUsage.html
 	GroupBy []types.GroupDefinition
 
 	// Which metrics are returned in the query. For more information about blended and
 	// unblended rates, see [Why does the "blended" annotation appear on some line items in my bill?].
 	//
 	// Valid values are AmortizedCost , BlendedCost , NetAmortizedCost ,
-	// NetUnblendedCost , NormalizedUsageAmount , UnblendedCost , and UsageQuantity .
+	// NetUnblendedCost , NormalizedUsageAmount , UnblendedCost , UsageQuantity ,
+	// BilledCost , ContractedCost , ListCost , PublicEquivalentBilledCost , and
+	// PublicOnDemandCost .
+	//
+	// BilledCost , ContractedCost , ListCost , PublicEquivalentBilledCost , and
+	// PublicOnDemandCost are cost analytics metrics. They use the same definitions as
+	// the cost analytics columns in Cost and Usage Report (CUR) 2.0.
 	//
 	// If you return the UsageQuantity metric, the service aggregates all usage
 	// numbers without taking the units into account. For example, if you aggregate
@@ -117,6 +133,40 @@ type GetCostAndUsageWithResourcesInput struct {
 	NextPageToken *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetCostAndUsageWithResourcesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetCostAndUsageWithResourcesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetCostAndUsageWithResourcesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BillingViewArn != nil {
+		s.WriteString(schemas.GetCostAndUsageWithResourcesRequest_BillingViewArn, *v.BillingViewArn)
+	}
+	if v.Filter != nil {
+		s.WriteStruct(schemas.GetCostAndUsageWithResourcesRequest_Filter)
+		v.Filter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Granularity != "" {
+		s.WriteString(schemas.GetCostAndUsageWithResourcesRequest_Granularity, string(v.Granularity))
+	}
+	if v.GroupBy != nil {
+		serializeGroupDefinitions(s, schemas.GetCostAndUsageWithResourcesRequest_GroupBy, v.GroupBy)
+	}
+	if v.Metrics != nil {
+		serializeMetricNames(s, schemas.GetCostAndUsageWithResourcesRequest_Metrics, v.Metrics)
+	}
+	if v.NextPageToken != nil {
+		s.WriteString(schemas.GetCostAndUsageWithResourcesRequest_NextPageToken, *v.NextPageToken)
+	}
+	if v.TimePeriod != nil {
+		s.WriteStruct(schemas.GetCostAndUsageWithResourcesRequest_TimePeriod)
+		v.TimePeriod.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 
 type GetCostAndUsageWithResourcesOutput struct {
@@ -143,77 +193,63 @@ type GetCostAndUsageWithResourcesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetCostAndUsageWithResourcesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetCostAndUsageWithResourcesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetCostAndUsageWithResourcesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DimensionValueAttributes != nil {
+		serializeDimensionValuesWithAttributesList(s, schemas.GetCostAndUsageWithResourcesResponse_DimensionValueAttributes, v.DimensionValueAttributes)
+	}
+	if v.GroupDefinitions != nil {
+		serializeGroupDefinitions(s, schemas.GetCostAndUsageWithResourcesResponse_GroupDefinitions, v.GroupDefinitions)
+	}
+	if v.NextPageToken != nil {
+		s.WriteString(schemas.GetCostAndUsageWithResourcesResponse_NextPageToken, *v.NextPageToken)
+	}
+	if v.ResultsByTime != nil {
+		serializeResultsByTime(s, schemas.GetCostAndUsageWithResourcesResponse_ResultsByTime, v.ResultsByTime)
+	}
+}
+func (v *GetCostAndUsageWithResourcesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetCostAndUsageWithResourcesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetCostAndUsageWithResourcesResponse_DimensionValueAttributes:
+			return deserializeDimensionValuesWithAttributesList(d, schemas.GetCostAndUsageWithResourcesResponse_DimensionValueAttributes, &v.DimensionValueAttributes)
+		case schemas.GetCostAndUsageWithResourcesResponse_GroupDefinitions:
+			return deserializeGroupDefinitions(d, schemas.GetCostAndUsageWithResourcesResponse_GroupDefinitions, &v.GroupDefinitions)
+		case schemas.GetCostAndUsageWithResourcesResponse_NextPageToken:
+			v.NextPageToken = new(string)
+			return d.ReadString(schemas.GetCostAndUsageWithResourcesResponse_NextPageToken, v.NextPageToken)
+		case schemas.GetCostAndUsageWithResourcesResponse_ResultsByTime:
+			return deserializeResultsByTime(d, schemas.GetCostAndUsageWithResourcesResponse_ResultsByTime, &v.ResultsByTime)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetCostAndUsageWithResourcesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetCostAndUsageWithResources, schemas.GetCostAndUsageWithResourcesRequest, schemas.GetCostAndUsageWithResourcesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpGetCostAndUsageWithResources{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetCostAndUsageWithResources, schemas.GetCostAndUsageWithResourcesRequest, schemas.GetCostAndUsageWithResourcesResponse), output: &GetCostAndUsageWithResourcesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpGetCostAndUsageWithResources{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetCostAndUsageWithResources"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetCostAndUsageWithResourcesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetCostAndUsageWithResources(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -228,22 +264,8 @@ func (c *Client) addOperationGetCostAndUsageWithResourcesMiddlewares(stack *midd
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetCostAndUsageWithResources(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetCostAndUsageWithResources",
-	}
 }

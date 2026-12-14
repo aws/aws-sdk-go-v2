@@ -1,0 +1,7 @@
+POST /service/Assurance/operation/RegisterOrganizationDelegatedAdmin
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿iaccountIdm__AccountId__ÿ

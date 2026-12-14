@@ -1,0 +1,7 @@
+POST /service/OvertureService/operation/StartBgpFailoverTest
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿hbgpPeersŸj__Member__j__Member__ÿutestDurationInMinutesrvirtualInterfaceIdv__VirtualInterfaceId__ÿ

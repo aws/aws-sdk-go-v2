@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateWorkloadIdentityTemplateResponse><CreateWorkloadIdentityTemplateResult><Arn>__Arn__</Arn><AttestationPolicy>__AttestationPolicy__</AttestationPolicy><CreateDate>2000-01-01T00:00:00Z</CreateDate><Description>__Description__</Description><Name>__Name__</Name><PathPattern>__PathPattern__</PathPattern><PathPrefix>__PathPrefix__</PathPrefix><ResourceScope>ACCOUNT</ResourceScope><Tags><member><Key>__Key__</Key><Value>__Value__</Value></member><member><Key>__Key__</Key><Value>__Value__</Value></member></Tags><TemplateId>__TemplateId__</TemplateId><WorkloadIdentityProviderArn>__WorkloadIdentityProviderArn__</WorkloadIdentityProviderArn></CreateWorkloadIdentityTemplateResult></CreateWorkloadIdentityTemplateResponse>

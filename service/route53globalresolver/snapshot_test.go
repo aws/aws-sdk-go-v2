@@ -134,6 +134,18 @@ func TestCheckSnapshot_CreateAccessToken(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateCoreNetworkEndpoint(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateCoreNetworkEndpoint(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateCoreNetworkEndpoint")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateDNSView(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateDNSView(context.Background(), nil, func(o *Options) {
@@ -199,6 +211,18 @@ func TestCheckSnapshot_DeleteAccessToken(t *testing.T) {
 	_, err := svc.DeleteAccessToken(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteAccessToken")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteCoreNetworkEndpoint(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteCoreNetworkEndpoint(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteCoreNetworkEndpoint")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -314,6 +338,18 @@ func TestCheckSnapshot_GetAccessToken(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetCoreNetworkEndpoint(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetCoreNetworkEndpoint(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetCoreNetworkEndpoint")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetDNSView(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetDNSView(context.Background(), nil, func(o *Options) {
@@ -422,6 +458,18 @@ func TestCheckSnapshot_ListAccessTokens(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListCoreNetworkEndpoints(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListCoreNetworkEndpoints(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListCoreNetworkEndpoints")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListDNSViews(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListDNSViews(context.Background(), nil, func(o *Options) {
@@ -506,6 +554,18 @@ func TestCheckSnapshot_ListManagedFirewallDomainLists(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListSharedDNSViews(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListSharedDNSViews(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListSharedDNSViews")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListTagsForResource(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListTagsForResource(context.Background(), nil, func(o *Options) {
@@ -559,6 +619,18 @@ func TestCheckSnapshot_UpdateAccessToken(t *testing.T) {
 	_, err := svc.UpdateAccessToken(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "UpdateAccessToken")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateCoreNetworkEndpoint(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateCoreNetworkEndpoint(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateCoreNetworkEndpoint")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -697,6 +769,18 @@ func TestUpdateSnapshot_CreateAccessToken(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreateCoreNetworkEndpoint(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateCoreNetworkEndpoint(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateCoreNetworkEndpoint")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateDNSView(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateDNSView(context.Background(), nil, func(o *Options) {
@@ -762,6 +846,18 @@ func TestUpdateSnapshot_DeleteAccessToken(t *testing.T) {
 	_, err := svc.DeleteAccessToken(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteAccessToken")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteCoreNetworkEndpoint(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteCoreNetworkEndpoint(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteCoreNetworkEndpoint")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -877,6 +973,18 @@ func TestUpdateSnapshot_GetAccessToken(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetCoreNetworkEndpoint(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetCoreNetworkEndpoint(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetCoreNetworkEndpoint")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetDNSView(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetDNSView(context.Background(), nil, func(o *Options) {
@@ -985,6 +1093,18 @@ func TestUpdateSnapshot_ListAccessTokens(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListCoreNetworkEndpoints(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListCoreNetworkEndpoints(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListCoreNetworkEndpoints")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListDNSViews(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListDNSViews(context.Background(), nil, func(o *Options) {
@@ -1069,6 +1189,18 @@ func TestUpdateSnapshot_ListManagedFirewallDomainLists(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListSharedDNSViews(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListSharedDNSViews(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListSharedDNSViews")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListTagsForResource(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListTagsForResource(context.Background(), nil, func(o *Options) {
@@ -1122,6 +1254,18 @@ func TestUpdateSnapshot_UpdateAccessToken(t *testing.T) {
 	_, err := svc.UpdateAccessToken(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateAccessToken")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateCoreNetworkEndpoint(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateCoreNetworkEndpoint(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateCoreNetworkEndpoint")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

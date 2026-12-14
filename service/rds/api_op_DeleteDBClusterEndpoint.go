@@ -4,10 +4,9 @@ package rds
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Deletes a custom endpoint and removes it from an Amazon Aurora DB cluster.
@@ -37,6 +36,18 @@ type DeleteDBClusterEndpointInput struct {
 	DBClusterEndpointIdentifier *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DeleteDBClusterEndpointInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteDBClusterEndpointMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteDBClusterEndpointInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DBClusterEndpointIdentifier != nil {
+		s.WriteString(schemas.DeleteDBClusterEndpointMessage_DBClusterEndpointIdentifier, *v.DBClusterEndpointIdentifier)
+	}
 }
 
 // This data type represents the information you need to connect to an Amazon
@@ -99,77 +110,100 @@ type DeleteDBClusterEndpointOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteDBClusterEndpointOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterEndpoint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteDBClusterEndpointOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomEndpointType != nil {
+		s.WriteString(schemas.DBClusterEndpoint_CustomEndpointType, *v.CustomEndpointType)
+	}
+	if v.DBClusterEndpointArn != nil {
+		s.WriteString(schemas.DBClusterEndpoint_DBClusterEndpointArn, *v.DBClusterEndpointArn)
+	}
+	if v.DBClusterEndpointIdentifier != nil {
+		s.WriteString(schemas.DBClusterEndpoint_DBClusterEndpointIdentifier, *v.DBClusterEndpointIdentifier)
+	}
+	if v.DBClusterEndpointResourceIdentifier != nil {
+		s.WriteString(schemas.DBClusterEndpoint_DBClusterEndpointResourceIdentifier, *v.DBClusterEndpointResourceIdentifier)
+	}
+	if v.DBClusterIdentifier != nil {
+		s.WriteString(schemas.DBClusterEndpoint_DBClusterIdentifier, *v.DBClusterIdentifier)
+	}
+	if v.Endpoint != nil {
+		s.WriteString(schemas.DBClusterEndpoint_Endpoint, *v.Endpoint)
+	}
+	if v.EndpointType != nil {
+		s.WriteString(schemas.DBClusterEndpoint_EndpointType, *v.EndpointType)
+	}
+	if v.ExcludedMembers != nil {
+		serializeStringList(s, schemas.DBClusterEndpoint_ExcludedMembers, v.ExcludedMembers)
+	}
+	if v.StaticMembers != nil {
+		serializeStringList(s, schemas.DBClusterEndpoint_StaticMembers, v.StaticMembers)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.DBClusterEndpoint_Status, *v.Status)
+	}
+}
+func (v *DeleteDBClusterEndpointOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterEndpoint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterEndpoint_CustomEndpointType:
+			v.CustomEndpointType = new(string)
+			return d.ReadString(schemas.DBClusterEndpoint_CustomEndpointType, v.CustomEndpointType)
+		case schemas.DBClusterEndpoint_DBClusterEndpointArn:
+			v.DBClusterEndpointArn = new(string)
+			return d.ReadString(schemas.DBClusterEndpoint_DBClusterEndpointArn, v.DBClusterEndpointArn)
+		case schemas.DBClusterEndpoint_DBClusterEndpointIdentifier:
+			v.DBClusterEndpointIdentifier = new(string)
+			return d.ReadString(schemas.DBClusterEndpoint_DBClusterEndpointIdentifier, v.DBClusterEndpointIdentifier)
+		case schemas.DBClusterEndpoint_DBClusterEndpointResourceIdentifier:
+			v.DBClusterEndpointResourceIdentifier = new(string)
+			return d.ReadString(schemas.DBClusterEndpoint_DBClusterEndpointResourceIdentifier, v.DBClusterEndpointResourceIdentifier)
+		case schemas.DBClusterEndpoint_DBClusterIdentifier:
+			v.DBClusterIdentifier = new(string)
+			return d.ReadString(schemas.DBClusterEndpoint_DBClusterIdentifier, v.DBClusterIdentifier)
+		case schemas.DBClusterEndpoint_Endpoint:
+			v.Endpoint = new(string)
+			return d.ReadString(schemas.DBClusterEndpoint_Endpoint, v.Endpoint)
+		case schemas.DBClusterEndpoint_EndpointType:
+			v.EndpointType = new(string)
+			return d.ReadString(schemas.DBClusterEndpoint_EndpointType, v.EndpointType)
+		case schemas.DBClusterEndpoint_ExcludedMembers:
+			return deserializeStringList(d, schemas.DBClusterEndpoint_ExcludedMembers, &v.ExcludedMembers)
+		case schemas.DBClusterEndpoint_StaticMembers:
+			return deserializeStringList(d, schemas.DBClusterEndpoint_StaticMembers, &v.StaticMembers)
+		case schemas.DBClusterEndpoint_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.DBClusterEndpoint_Status, v.Status)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteDBClusterEndpointMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteDBClusterEndpoint, schemas.DeleteDBClusterEndpointMessage, schemas.DBClusterEndpoint)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDeleteDBClusterEndpoint{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteDBClusterEndpoint, schemas.DeleteDBClusterEndpointMessage, schemas.DBClusterEndpoint), output: &DeleteDBClusterEndpointOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDeleteDBClusterEndpoint{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DeleteDBClusterEndpoint"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDeleteDBClusterEndpointValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDeleteDBClusterEndpoint(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -184,22 +218,8 @@ func (c *Client) addOperationDeleteDBClusterEndpointMiddlewares(stack *middlewar
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDeleteDBClusterEndpoint(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DeleteDBClusterEndpoint",
-	}
 }

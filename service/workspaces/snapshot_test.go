@@ -74,6 +74,30 @@ func TestCheckSnapshot_AcceptAccountLinkInvitation(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_AssociateAccountModels(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateAccountModels(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AssociateAccountModels")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_AssociateAgentEnforcedPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateAgentEnforcedPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AssociateAgentEnforcedPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_AssociateConnectionAlias(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AssociateConnectionAlias(context.Background(), nil, func(o *Options) {
@@ -98,6 +122,30 @@ func TestCheckSnapshot_AssociateIpGroups(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_AssociateWorkspaceAgenticConnectors(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateWorkspaceAgenticConnectors(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AssociateWorkspaceAgenticConnectors")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_AssociateWorkspaceAgenticContexts(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateWorkspaceAgenticContexts(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AssociateWorkspaceAgenticContexts")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_AssociateWorkspaceApplication(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AssociateWorkspaceApplication(context.Background(), nil, func(o *Options) {
@@ -110,11 +158,119 @@ func TestCheckSnapshot_AssociateWorkspaceApplication(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_AssociateWorkspaceEnforcedPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateWorkspaceEnforcedPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AssociateWorkspaceEnforcedPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_AssociateWorkspaceModels(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateWorkspaceModels(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AssociateWorkspaceModels")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_AuthorizeIpRules(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AuthorizeIpRules(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "AuthorizeIpRules")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_BatchGetAgentEnforcedPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetAgentEnforcedPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetAgentEnforcedPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_BatchGetAgenticConnector(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetAgenticConnector(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetAgenticConnector")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_BatchGetAgenticContextMetadata(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetAgenticContextMetadata(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetAgenticContextMetadata")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_BatchGetAgenticPersonaConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetAgenticPersonaConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetAgenticPersonaConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_BatchGetAgentRuntime(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetAgentRuntime(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetAgentRuntime")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_BatchGetModel(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetModel(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetModel")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_BatchGetWorkspaceEnforcedPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetWorkspaceEnforcedPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetWorkspaceEnforcedPolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -139,6 +295,42 @@ func TestCheckSnapshot_CreateAccountLinkInvitation(t *testing.T) {
 	_, err := svc.CreateAccountLinkInvitation(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "CreateAccountLinkInvitation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateAgentEnforcedPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateAgentEnforcedPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateAgentEnforcedPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateAgenticContext(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateAgenticContext(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateAgenticContext")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateAgenticPersonaConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateAgenticPersonaConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateAgenticPersonaConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -230,6 +422,18 @@ func TestCheckSnapshot_CreateWorkspaceBundle(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateWorkspaceEnforcedPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateWorkspaceEnforcedPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateWorkspaceEnforcedPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateWorkspaceImage(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateWorkspaceImage(context.Background(), nil, func(o *Options) {
@@ -271,6 +475,42 @@ func TestCheckSnapshot_DeleteAccountLinkInvitation(t *testing.T) {
 	_, err := svc.DeleteAccountLinkInvitation(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteAccountLinkInvitation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteAgentEnforcedPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteAgentEnforcedPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteAgentEnforcedPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteAgenticContext(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteAgenticContext(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteAgenticContext")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteAgenticPersonaConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteAgenticPersonaConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteAgenticPersonaConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -343,6 +583,18 @@ func TestCheckSnapshot_DeleteWorkspaceBundle(t *testing.T) {
 	_, err := svc.DeleteWorkspaceBundle(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteWorkspaceBundle")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteWorkspaceEnforcedPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteWorkspaceEnforcedPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteWorkspaceEnforcedPolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -674,6 +926,18 @@ func TestCheckSnapshot_DescribeWorkspacesPoolSessions(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DisassociateAccountModels(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateAccountModels(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DisassociateAccountModels")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DisassociateConnectionAlias(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DisassociateConnectionAlias(context.Background(), nil, func(o *Options) {
@@ -698,6 +962,30 @@ func TestCheckSnapshot_DisassociateIpGroups(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DisassociateWorkspaceAgenticConnectors(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateWorkspaceAgenticConnectors(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DisassociateWorkspaceAgenticConnectors")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DisassociateWorkspaceAgenticContexts(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateWorkspaceAgenticContexts(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DisassociateWorkspaceAgenticContexts")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DisassociateWorkspaceApplication(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DisassociateWorkspaceApplication(context.Background(), nil, func(o *Options) {
@@ -710,11 +998,59 @@ func TestCheckSnapshot_DisassociateWorkspaceApplication(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DisassociateWorkspaceModels(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateWorkspaceModels(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DisassociateWorkspaceModels")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetAccountLink(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetAccountLink(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetAccountLink")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetAgenticAccountSetup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetAgenticAccountSetup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetAgenticAccountSetup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetAgenticContext(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetAgenticContext(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetAgenticContext")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetAgenticWorkspaceConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetAgenticWorkspaceConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetAgenticWorkspaceConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -770,11 +1106,95 @@ func TestCheckSnapshot_ListAccountLinks(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListAccountModels(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAccountModels(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListAccountModels")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListAgentEnforcedPolicies(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAgentEnforcedPolicies(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListAgentEnforcedPolicies")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListAgenticConnectors(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAgenticConnectors(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListAgenticConnectors")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListAgenticContexts(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAgenticContexts(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListAgenticContexts")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListAgenticPersonaConfigurations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAgenticPersonaConfigurations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListAgenticPersonaConfigurations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListAvailableManagementCidrRanges(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListAvailableManagementCidrRanges(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListAvailableManagementCidrRanges")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListSupportedModels(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListSupportedModels(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListSupportedModels")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListWorkspaceEnforcedPolicies(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListWorkspaceEnforcedPolicies(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListWorkspaceEnforcedPolicies")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -998,6 +1418,18 @@ func TestCheckSnapshot_RevokeIpRules(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_StartAgenticAccountSetup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartAgenticAccountSetup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StartAgenticAccountSetup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_StartWorkspaces(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StartWorkspaces(context.Background(), nil, func(o *Options) {
@@ -1075,6 +1507,18 @@ func TestCheckSnapshot_TerminateWorkspacesPoolSession(t *testing.T) {
 	_, err := svc.TerminateWorkspacesPoolSession(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "TerminateWorkspacesPoolSession")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateAgenticConnectorActivationStatus(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateAgenticConnectorActivationStatus(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateAgenticConnectorActivationStatus")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1165,6 +1609,30 @@ func TestUpdateSnapshot_AcceptAccountLinkInvitation(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_AssociateAccountModels(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateAccountModels(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AssociateAccountModels")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_AssociateAgentEnforcedPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateAgentEnforcedPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AssociateAgentEnforcedPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_AssociateConnectionAlias(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AssociateConnectionAlias(context.Background(), nil, func(o *Options) {
@@ -1189,6 +1657,30 @@ func TestUpdateSnapshot_AssociateIpGroups(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_AssociateWorkspaceAgenticConnectors(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateWorkspaceAgenticConnectors(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AssociateWorkspaceAgenticConnectors")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_AssociateWorkspaceAgenticContexts(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateWorkspaceAgenticContexts(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AssociateWorkspaceAgenticContexts")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_AssociateWorkspaceApplication(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AssociateWorkspaceApplication(context.Background(), nil, func(o *Options) {
@@ -1201,11 +1693,119 @@ func TestUpdateSnapshot_AssociateWorkspaceApplication(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_AssociateWorkspaceEnforcedPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateWorkspaceEnforcedPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AssociateWorkspaceEnforcedPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_AssociateWorkspaceModels(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateWorkspaceModels(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AssociateWorkspaceModels")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_AuthorizeIpRules(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AuthorizeIpRules(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "AuthorizeIpRules")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_BatchGetAgentEnforcedPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetAgentEnforcedPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetAgentEnforcedPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_BatchGetAgenticConnector(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetAgenticConnector(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetAgenticConnector")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_BatchGetAgenticContextMetadata(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetAgenticContextMetadata(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetAgenticContextMetadata")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_BatchGetAgenticPersonaConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetAgenticPersonaConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetAgenticPersonaConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_BatchGetAgentRuntime(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetAgentRuntime(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetAgentRuntime")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_BatchGetModel(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetModel(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetModel")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_BatchGetWorkspaceEnforcedPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetWorkspaceEnforcedPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetWorkspaceEnforcedPolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1230,6 +1830,42 @@ func TestUpdateSnapshot_CreateAccountLinkInvitation(t *testing.T) {
 	_, err := svc.CreateAccountLinkInvitation(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreateAccountLinkInvitation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateAgentEnforcedPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateAgentEnforcedPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateAgentEnforcedPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateAgenticContext(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateAgenticContext(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateAgenticContext")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateAgenticPersonaConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateAgenticPersonaConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateAgenticPersonaConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1321,6 +1957,18 @@ func TestUpdateSnapshot_CreateWorkspaceBundle(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreateWorkspaceEnforcedPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateWorkspaceEnforcedPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateWorkspaceEnforcedPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateWorkspaceImage(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateWorkspaceImage(context.Background(), nil, func(o *Options) {
@@ -1362,6 +2010,42 @@ func TestUpdateSnapshot_DeleteAccountLinkInvitation(t *testing.T) {
 	_, err := svc.DeleteAccountLinkInvitation(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteAccountLinkInvitation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteAgentEnforcedPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteAgentEnforcedPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteAgentEnforcedPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteAgenticContext(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteAgenticContext(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteAgenticContext")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteAgenticPersonaConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteAgenticPersonaConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteAgenticPersonaConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1434,6 +2118,18 @@ func TestUpdateSnapshot_DeleteWorkspaceBundle(t *testing.T) {
 	_, err := svc.DeleteWorkspaceBundle(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteWorkspaceBundle")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteWorkspaceEnforcedPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteWorkspaceEnforcedPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteWorkspaceEnforcedPolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1765,6 +2461,18 @@ func TestUpdateSnapshot_DescribeWorkspacesPoolSessions(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DisassociateAccountModels(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateAccountModels(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DisassociateAccountModels")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DisassociateConnectionAlias(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DisassociateConnectionAlias(context.Background(), nil, func(o *Options) {
@@ -1789,6 +2497,30 @@ func TestUpdateSnapshot_DisassociateIpGroups(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DisassociateWorkspaceAgenticConnectors(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateWorkspaceAgenticConnectors(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DisassociateWorkspaceAgenticConnectors")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DisassociateWorkspaceAgenticContexts(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateWorkspaceAgenticContexts(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DisassociateWorkspaceAgenticContexts")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DisassociateWorkspaceApplication(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DisassociateWorkspaceApplication(context.Background(), nil, func(o *Options) {
@@ -1801,11 +2533,59 @@ func TestUpdateSnapshot_DisassociateWorkspaceApplication(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DisassociateWorkspaceModels(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateWorkspaceModels(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DisassociateWorkspaceModels")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetAccountLink(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetAccountLink(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetAccountLink")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetAgenticAccountSetup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetAgenticAccountSetup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetAgenticAccountSetup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetAgenticContext(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetAgenticContext(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetAgenticContext")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetAgenticWorkspaceConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetAgenticWorkspaceConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetAgenticWorkspaceConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1861,11 +2641,95 @@ func TestUpdateSnapshot_ListAccountLinks(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListAccountModels(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAccountModels(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListAccountModels")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListAgentEnforcedPolicies(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAgentEnforcedPolicies(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListAgentEnforcedPolicies")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListAgenticConnectors(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAgenticConnectors(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListAgenticConnectors")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListAgenticContexts(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAgenticContexts(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListAgenticContexts")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListAgenticPersonaConfigurations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAgenticPersonaConfigurations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListAgenticPersonaConfigurations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListAvailableManagementCidrRanges(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListAvailableManagementCidrRanges(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListAvailableManagementCidrRanges")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListSupportedModels(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListSupportedModels(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListSupportedModels")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListWorkspaceEnforcedPolicies(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListWorkspaceEnforcedPolicies(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListWorkspaceEnforcedPolicies")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2089,6 +2953,18 @@ func TestUpdateSnapshot_RevokeIpRules(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_StartAgenticAccountSetup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartAgenticAccountSetup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StartAgenticAccountSetup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_StartWorkspaces(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StartWorkspaces(context.Background(), nil, func(o *Options) {
@@ -2166,6 +3042,18 @@ func TestUpdateSnapshot_TerminateWorkspacesPoolSession(t *testing.T) {
 	_, err := svc.TerminateWorkspacesPoolSession(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "TerminateWorkspacesPoolSession")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateAgenticConnectorActivationStatus(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateAgenticConnectorActivationStatus(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateAgenticConnectorActivationStatus")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"Projections":[{"DataStorageSizeTiBPerNode":1,"MetadataStorageSizeTiBPerNode":1,"RequiredNodeCount":1,"Year":1},{"DataStorageSizeTiBPerNode":1,"MetadataStorageSizeTiBPerNode":1,"RequiredNodeCount":1,"Year":1}]}

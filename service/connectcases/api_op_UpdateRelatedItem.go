@@ -4,11 +4,10 @@ package connectcases
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/connectcases/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/connectcases/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -19,7 +18,12 @@ import (
 //
 //   - Custom - Update the fields of a custom related item. You can add, modify,
 //     and remove fields from a custom related item. There's a quota for the number of
-//     fields allowed in a Custom type related item. See [Amazon Connect Cases quotas].
+//     fields allowed in a Custom type related item. See [Connect Customer Cases quotas].
+//
+//   - Sla - Update the target duration ( targetSlaMinutes ) of an SLA. The new
+//     deadline is counted from when the SLA was created. The SLA status is
+//     recalculated against the new deadline: an open SLA becomes Active or Overdue,
+//     and a completed SLA becomes Met or NotMet.
 //
 // Important things to know
 //
@@ -27,18 +31,23 @@ import (
 //     associated values should be included in the request. Fields not included as part
 //     of this request will be removed.
 //
-//   - If you provide a value for performedBy.userArn you must also have [DescribeUser]
+//   - If you provide a value for performedBy.userArn , you must also have [DescribeUser]
 //     permission on the ARN of the user that you provide.
 //
 // [System case fields]
+//
 //   - cannot be used in a custom related item.
 //
-// Endpoints: See [Amazon Connect endpoints and quotas].
+//   - If the case is the secondary case of a merge that is running, the request
+//     fails with a ConflictException . For more information, see [StartMergeCases].
+//
+// Endpoints: See [Connect Customer endpoints and quotas].
 //
 // [DescribeUser]: https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html
-// [Amazon Connect Cases quotas]: https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas
+// [Connect Customer Cases quotas]: https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas
 // [System case fields]: https://docs.aws.amazon.com/connect/latest/adminguide/case-fields.html#system-case-fields
-// [Amazon Connect endpoints and quotas]: https://docs.aws.amazon.com/general/latest/gr/connect_region.html
+// [StartMergeCases]: https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html
+// [Connect Customer endpoints and quotas]: https://docs.aws.amazon.com/general/latest/gr/connect_region.html
 func (c *Client) UpdateRelatedItem(ctx context.Context, params *UpdateRelatedItemInput, optFns ...func(*Options)) (*UpdateRelatedItemOutput, error) {
 	if params == nil {
 		params = &UpdateRelatedItemInput{}
@@ -82,6 +91,30 @@ type UpdateRelatedItemInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateRelatedItemInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateRelatedItemRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateRelatedItemInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CaseId != nil {
+		s.WriteString(schemas.UpdateRelatedItemRequest_caseId, *v.CaseId)
+	}
+	if v.Content != nil {
+		serializeRelatedItemUpdateContent(s, schemas.UpdateRelatedItemRequest_content, v.Content)
+	}
+	if v.DomainId != nil {
+		s.WriteString(schemas.UpdateRelatedItemRequest_domainId, *v.DomainId)
+	}
+	if v.PerformedBy != nil {
+		serializeUserUnion(s, schemas.UpdateRelatedItemRequest_performedBy, v.PerformedBy)
+	}
+	if v.RelatedItemId != nil {
+		s.WriteString(schemas.UpdateRelatedItemRequest_relatedItemId, *v.RelatedItemId)
+	}
+}
+
 type UpdateRelatedItemOutput struct {
 
 	// Time at which the related item was associated with the case.
@@ -115,7 +148,7 @@ type UpdateRelatedItemOutput struct {
 	// Represents the last user that updated the related item.
 	LastUpdatedUser types.UserUnion
 
-	// A map of of key-value pairs that represent tags on a resource. Tags are used to
+	// A map of key-value pairs that represent tags on a resource. Tags are used to
 	// organize, track, or control access for this resource.
 	Tags map[string]*string
 
@@ -125,77 +158,90 @@ type UpdateRelatedItemOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateRelatedItemOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateRelatedItemResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateRelatedItemOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociationTime != nil {
+		s.WriteTime(schemas.UpdateRelatedItemResponse_associationTime, *v.AssociationTime)
+	}
+	if v.Content != nil {
+		serializeRelatedItemContent(s, schemas.UpdateRelatedItemResponse_content, v.Content)
+	}
+	if v.CreatedBy != nil {
+		serializeUserUnion(s, schemas.UpdateRelatedItemResponse_createdBy, v.CreatedBy)
+	}
+	if v.LastUpdatedUser != nil {
+		serializeUserUnion(s, schemas.UpdateRelatedItemResponse_lastUpdatedUser, v.LastUpdatedUser)
+	}
+	if v.RelatedItemArn != nil {
+		s.WriteString(schemas.UpdateRelatedItemResponse_relatedItemArn, *v.RelatedItemArn)
+	}
+	if v.RelatedItemId != nil {
+		s.WriteString(schemas.UpdateRelatedItemResponse_relatedItemId, *v.RelatedItemId)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.UpdateRelatedItemResponse_tags, v.Tags)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.UpdateRelatedItemResponse_type, string(v.Type))
+	}
+}
+func (v *UpdateRelatedItemOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateRelatedItemResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateRelatedItemResponse_associationTime:
+			v.AssociationTime = new(time.Time)
+			return d.ReadTime(schemas.UpdateRelatedItemResponse_associationTime, v.AssociationTime)
+		case schemas.UpdateRelatedItemResponse_content:
+			return deserializeRelatedItemContent(d, schemas.UpdateRelatedItemResponse_content, &v.Content)
+		case schemas.UpdateRelatedItemResponse_createdBy:
+			return deserializeUserUnion(d, schemas.UpdateRelatedItemResponse_createdBy, &v.CreatedBy)
+		case schemas.UpdateRelatedItemResponse_lastUpdatedUser:
+			return deserializeUserUnion(d, schemas.UpdateRelatedItemResponse_lastUpdatedUser, &v.LastUpdatedUser)
+		case schemas.UpdateRelatedItemResponse_relatedItemArn:
+			v.RelatedItemArn = new(string)
+			return d.ReadString(schemas.UpdateRelatedItemResponse_relatedItemArn, v.RelatedItemArn)
+		case schemas.UpdateRelatedItemResponse_relatedItemId:
+			v.RelatedItemId = new(string)
+			return d.ReadString(schemas.UpdateRelatedItemResponse_relatedItemId, v.RelatedItemId)
+		case schemas.UpdateRelatedItemResponse_tags:
+			return deserializeTags(d, schemas.UpdateRelatedItemResponse_tags, &v.Tags)
+		case schemas.UpdateRelatedItemResponse_type:
+			var ev string
+			if err := d.ReadString(schemas.UpdateRelatedItemResponse_type, &ev); err != nil {
+				return err
+			}
+			v.Type = types.RelatedItemType(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateRelatedItemMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateRelatedItem, schemas.UpdateRelatedItemRequest, schemas.UpdateRelatedItemResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpUpdateRelatedItem{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateRelatedItem, schemas.UpdateRelatedItemRequest, schemas.UpdateRelatedItemResponse), output: &UpdateRelatedItemOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpUpdateRelatedItem{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateRelatedItem"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateRelatedItemValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateRelatedItem(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -210,22 +256,8 @@ func (c *Client) addOperationUpdateRelatedItemMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateRelatedItem(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateRelatedItem",
-	}
 }

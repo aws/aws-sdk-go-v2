@@ -1,0 +1,7 @@
+POST /service/AWS242ServiceCatalogService/operation/DescribeProductAsAdmin
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nAcceptLanguager__AcceptLanguage__bIdf__Id__dNameh__Name__qSourcePortfolioIdu__SourcePortfolioId__ÿ

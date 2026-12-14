@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Imports a disk into an EBS snapshot.
@@ -99,6 +98,46 @@ type ImportSnapshotInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ImportSnapshotInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ImportSnapshotRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ImportSnapshotInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientData != nil {
+		s.WriteStruct(schemas.ImportSnapshotRequest_ClientData)
+		v.ClientData.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.ImportSnapshotRequest_ClientToken, *v.ClientToken)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ImportSnapshotRequest_Description, *v.Description)
+	}
+	if v.DiskContainer != nil {
+		s.WriteStruct(schemas.ImportSnapshotRequest_DiskContainer)
+		v.DiskContainer.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ImportSnapshotRequest_DryRun, *v.DryRun)
+	}
+	if v.Encrypted != nil {
+		s.WriteBool(schemas.ImportSnapshotRequest_Encrypted, *v.Encrypted)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.ImportSnapshotRequest_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.RoleName != nil {
+		s.WriteString(schemas.ImportSnapshotRequest_RoleName, *v.RoleName)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.ImportSnapshotRequest_TagSpecifications, v.TagSpecifications)
+	}
+}
+
 type ImportSnapshotOutput struct {
 
 	// A description of the import snapshot task.
@@ -119,74 +158,64 @@ type ImportSnapshotOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ImportSnapshotOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ImportSnapshotResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ImportSnapshotOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.ImportSnapshotResult_Description, *v.Description)
+	}
+	if v.ImportTaskId != nil {
+		s.WriteString(schemas.ImportSnapshotResult_ImportTaskId, *v.ImportTaskId)
+	}
+	if v.SnapshotTaskDetail != nil {
+		s.WriteStruct(schemas.ImportSnapshotResult_SnapshotTaskDetail)
+		v.SnapshotTaskDetail.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.ImportSnapshotResult_Tags, v.Tags)
+	}
+}
+func (v *ImportSnapshotOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ImportSnapshotResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ImportSnapshotResult_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ImportSnapshotResult_Description, v.Description)
+		case schemas.ImportSnapshotResult_ImportTaskId:
+			v.ImportTaskId = new(string)
+			return d.ReadString(schemas.ImportSnapshotResult_ImportTaskId, v.ImportTaskId)
+		case schemas.ImportSnapshotResult_SnapshotTaskDetail:
+			v.SnapshotTaskDetail = &types.SnapshotTaskDetail{}
+			return v.SnapshotTaskDetail.Deserialize(d)
+		case schemas.ImportSnapshotResult_Tags:
+			return deserializeTagList(d, schemas.ImportSnapshotResult_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationImportSnapshotMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ImportSnapshot, schemas.ImportSnapshotRequest, schemas.ImportSnapshotResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpImportSnapshot{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ImportSnapshot, schemas.ImportSnapshotRequest, schemas.ImportSnapshotResult), output: &ImportSnapshotOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpImportSnapshot{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ImportSnapshot"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opImportSnapshot(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -201,22 +230,8 @@ func (c *Client) addOperationImportSnapshotMiddlewares(stack *middleware.Stack, 
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opImportSnapshot(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ImportSnapshot",
-	}
 }

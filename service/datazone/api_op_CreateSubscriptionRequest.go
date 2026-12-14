@@ -5,10 +5,10 @@ package datazone
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/datazone/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/datazone/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -61,10 +61,53 @@ type CreateSubscriptionRequestInput struct {
 	// of the request.
 	ClientToken *string
 
+	// The default location in which subscription grants for this subscription request
+	// are fulfilled. If you don't specify a location, grants are fulfilled in place,
+	// in the same account and Region as the published resource.
+	DefaultSubscribedLocation *types.SubscribedLocation
+
 	// The metadata form included in the subscription request.
 	MetadataForms []types.FormInput
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateSubscriptionRequestInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateSubscriptionRequestInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateSubscriptionRequestInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssetPermissions != nil {
+		serializeAssetPermissions(s, schemas.CreateSubscriptionRequestInput_assetPermissions, v.AssetPermissions)
+	}
+	if v.AssetScopes != nil {
+		serializeAcceptedAssetScopes(s, schemas.CreateSubscriptionRequestInput_assetScopes, v.AssetScopes)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateSubscriptionRequestInput_clientToken, *v.ClientToken)
+	}
+	if v.DefaultSubscribedLocation != nil {
+		s.WriteStruct(schemas.CreateSubscriptionRequestInput_defaultSubscribedLocation)
+		v.DefaultSubscribedLocation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DomainIdentifier != nil {
+		s.WriteString(schemas.CreateSubscriptionRequestInput_domainIdentifier, *v.DomainIdentifier)
+	}
+	if v.MetadataForms != nil {
+		serializeMetadataFormInputs(s, schemas.CreateSubscriptionRequestInput_metadataForms, v.MetadataForms)
+	}
+	if v.RequestReason != nil {
+		s.WriteString(schemas.CreateSubscriptionRequestInput_requestReason, *v.RequestReason)
+	}
+	if v.SubscribedListings != nil {
+		serializeSubscribedListingInputs(s, schemas.CreateSubscriptionRequestInput_subscribedListings, v.SubscribedListings)
+	}
+	if v.SubscribedPrincipals != nil {
+		serializeSubscribedPrincipalInputs(s, schemas.CreateSubscriptionRequestInput_subscribedPrincipals, v.SubscribedPrincipals)
+	}
 }
 
 type CreateSubscriptionRequestOutput struct {
@@ -118,6 +161,10 @@ type CreateSubscriptionRequestOutput struct {
 	// The decision comment of the subscription request.
 	DecisionComment *string
 
+	// The default location in which subscription grants for this subscription request
+	// are fulfilled.
+	DefaultSubscribedLocation *types.SubscribedLocation
+
 	// The ID of the existing subscription.
 	ExistingSubscriptionId *string
 
@@ -136,65 +183,129 @@ type CreateSubscriptionRequestOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateSubscriptionRequestOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateSubscriptionRequestOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateSubscriptionRequestOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.CreateSubscriptionRequestOutput_createdAt, *v.CreatedAt)
+	}
+	if v.CreatedBy != nil {
+		s.WriteString(schemas.CreateSubscriptionRequestOutput_createdBy, *v.CreatedBy)
+	}
+	if v.DecisionComment != nil {
+		s.WriteString(schemas.CreateSubscriptionRequestOutput_decisionComment, *v.DecisionComment)
+	}
+	if v.DefaultSubscribedLocation != nil {
+		s.WriteStruct(schemas.CreateSubscriptionRequestOutput_defaultSubscribedLocation)
+		v.DefaultSubscribedLocation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DomainId != nil {
+		s.WriteString(schemas.CreateSubscriptionRequestOutput_domainId, *v.DomainId)
+	}
+	if v.ExistingSubscriptionId != nil {
+		s.WriteString(schemas.CreateSubscriptionRequestOutput_existingSubscriptionId, *v.ExistingSubscriptionId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.CreateSubscriptionRequestOutput_id, *v.Id)
+	}
+	if v.MetadataForms != nil {
+		serializeMetadataForms(s, schemas.CreateSubscriptionRequestOutput_metadataForms, v.MetadataForms)
+	}
+	if v.RequestReason != nil {
+		s.WriteString(schemas.CreateSubscriptionRequestOutput_requestReason, *v.RequestReason)
+	}
+	if v.ReviewerId != nil {
+		s.WriteString(schemas.CreateSubscriptionRequestOutput_reviewerId, *v.ReviewerId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CreateSubscriptionRequestOutput_status, string(v.Status))
+	}
+	if v.SubscribedListings != nil {
+		serializeSubscribedListings(s, schemas.CreateSubscriptionRequestOutput_subscribedListings, v.SubscribedListings)
+	}
+	if v.SubscribedPrincipals != nil {
+		serializeSubscribedPrincipals(s, schemas.CreateSubscriptionRequestOutput_subscribedPrincipals, v.SubscribedPrincipals)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.CreateSubscriptionRequestOutput_updatedAt, *v.UpdatedAt)
+	}
+	if v.UpdatedBy != nil {
+		s.WriteString(schemas.CreateSubscriptionRequestOutput_updatedBy, *v.UpdatedBy)
+	}
+}
+func (v *CreateSubscriptionRequestOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateSubscriptionRequestOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateSubscriptionRequestOutput_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateSubscriptionRequestOutput_createdAt, v.CreatedAt)
+		case schemas.CreateSubscriptionRequestOutput_createdBy:
+			v.CreatedBy = new(string)
+			return d.ReadString(schemas.CreateSubscriptionRequestOutput_createdBy, v.CreatedBy)
+		case schemas.CreateSubscriptionRequestOutput_decisionComment:
+			v.DecisionComment = new(string)
+			return d.ReadString(schemas.CreateSubscriptionRequestOutput_decisionComment, v.DecisionComment)
+		case schemas.CreateSubscriptionRequestOutput_defaultSubscribedLocation:
+			v.DefaultSubscribedLocation = &types.SubscribedLocation{}
+			return v.DefaultSubscribedLocation.Deserialize(d)
+		case schemas.CreateSubscriptionRequestOutput_domainId:
+			v.DomainId = new(string)
+			return d.ReadString(schemas.CreateSubscriptionRequestOutput_domainId, v.DomainId)
+		case schemas.CreateSubscriptionRequestOutput_existingSubscriptionId:
+			v.ExistingSubscriptionId = new(string)
+			return d.ReadString(schemas.CreateSubscriptionRequestOutput_existingSubscriptionId, v.ExistingSubscriptionId)
+		case schemas.CreateSubscriptionRequestOutput_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CreateSubscriptionRequestOutput_id, v.Id)
+		case schemas.CreateSubscriptionRequestOutput_metadataForms:
+			return deserializeMetadataForms(d, schemas.CreateSubscriptionRequestOutput_metadataForms, &v.MetadataForms)
+		case schemas.CreateSubscriptionRequestOutput_requestReason:
+			v.RequestReason = new(string)
+			return d.ReadString(schemas.CreateSubscriptionRequestOutput_requestReason, v.RequestReason)
+		case schemas.CreateSubscriptionRequestOutput_reviewerId:
+			v.ReviewerId = new(string)
+			return d.ReadString(schemas.CreateSubscriptionRequestOutput_reviewerId, v.ReviewerId)
+		case schemas.CreateSubscriptionRequestOutput_status:
+			var ev string
+			if err := d.ReadString(schemas.CreateSubscriptionRequestOutput_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.SubscriptionRequestStatus(ev)
+			return nil
+		case schemas.CreateSubscriptionRequestOutput_subscribedListings:
+			return deserializeSubscribedListings(d, schemas.CreateSubscriptionRequestOutput_subscribedListings, &v.SubscribedListings)
+		case schemas.CreateSubscriptionRequestOutput_subscribedPrincipals:
+			return deserializeSubscribedPrincipals(d, schemas.CreateSubscriptionRequestOutput_subscribedPrincipals, &v.SubscribedPrincipals)
+		case schemas.CreateSubscriptionRequestOutput_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateSubscriptionRequestOutput_updatedAt, v.UpdatedAt)
+		case schemas.CreateSubscriptionRequestOutput_updatedBy:
+			v.UpdatedBy = new(string)
+			return d.ReadString(schemas.CreateSubscriptionRequestOutput_updatedBy, v.UpdatedBy)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateSubscriptionRequestMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateSubscriptionRequest, schemas.CreateSubscriptionRequestInput, schemas.CreateSubscriptionRequestOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateSubscriptionRequest{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateSubscriptionRequest, schemas.CreateSubscriptionRequestInput, schemas.CreateSubscriptionRequestOutput), output: &CreateSubscriptionRequestOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateSubscriptionRequest{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateSubscriptionRequest"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -204,12 +315,6 @@ func (c *Client) addOperationCreateSubscriptionRequestMiddlewares(stack *middlew
 		return err
 	}
 	if err = addOpCreateSubscriptionRequestValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateSubscriptionRequest(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -222,12 +327,6 @@ func (c *Client) addOperationCreateSubscriptionRequestMiddlewares(stack *middlew
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -267,12 +366,4 @@ func (m *idempotencyToken_initializeOpCreateSubscriptionRequest) HandleInitializ
 }
 func addIdempotencyToken_opCreateSubscriptionRequestMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateSubscriptionRequest{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateSubscriptionRequest(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateSubscriptionRequest",
-	}
 }

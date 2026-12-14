@@ -2,6 +2,35 @@
 
 package types
 
+type BadRequestExceptionReason string
+
+// Enum values for BadRequestExceptionReason
+const (
+	BadRequestExceptionReasonAudioTooLong            BadRequestExceptionReason = "audioTooLong"
+	BadRequestExceptionReasonAudioTooShort           BadRequestExceptionReason = "audioTooShort"
+	BadRequestExceptionReasonUnsupportedAudioFormat  BadRequestExceptionReason = "unsupportedAudioFormat"
+	BadRequestExceptionReasonUnsupportedChannelCount BadRequestExceptionReason = "unsupportedChannelCount"
+	BadRequestExceptionReasonInvalidAudio            BadRequestExceptionReason = "invalidAudio"
+	BadRequestExceptionReasonAudioFileTooLarge       BadRequestExceptionReason = "audioFileTooLarge"
+	BadRequestExceptionReasonMediaDownloadFailed     BadRequestExceptionReason = "mediaDownloadFailed"
+)
+
+// Values returns all known values for BadRequestExceptionReason. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BadRequestExceptionReason) Values() []BadRequestExceptionReason {
+	return []BadRequestExceptionReason{
+		"audioTooLong",
+		"audioTooShort",
+		"unsupportedAudioFormat",
+		"unsupportedChannelCount",
+		"invalidAudio",
+		"audioFileTooLarge",
+		"mediaDownloadFailed",
+	}
+}
+
 type BaseModelName string
 
 // Enum values for BaseModelName
@@ -136,6 +165,8 @@ const (
 	LanguageCodeAfZa  LanguageCode = "af-ZA"
 	LanguageCodeArAe  LanguageCode = "ar-AE"
 	LanguageCodeArSa  LanguageCode = "ar-SA"
+	LanguageCodeAmEt  LanguageCode = "am-ET"
+	LanguageCodeCyGb  LanguageCode = "cy-GB"
 	LanguageCodeDaDk  LanguageCode = "da-DK"
 	LanguageCodeDeCh  LanguageCode = "de-CH"
 	LanguageCodeDeDe  LanguageCode = "de-DE"
@@ -147,16 +178,24 @@ const (
 	LanguageCodeEnUs  LanguageCode = "en-US"
 	LanguageCodeEnWl  LanguageCode = "en-WL"
 	LanguageCodeEsEs  LanguageCode = "es-ES"
+	LanguageCodeEsMx  LanguageCode = "es-MX"
 	LanguageCodeEsUs  LanguageCode = "es-US"
+	LanguageCodeFaAf  LanguageCode = "fa-AF"
 	LanguageCodeFaIr  LanguageCode = "fa-IR"
 	LanguageCodeFrCa  LanguageCode = "fr-CA"
 	LanguageCodeFrFr  LanguageCode = "fr-FR"
+	LanguageCodeGaIe  LanguageCode = "ga-IE"
+	LanguageCodeGdGb  LanguageCode = "gd-GB"
 	LanguageCodeHeIl  LanguageCode = "he-IL"
 	LanguageCodeHiIn  LanguageCode = "hi-IN"
+	LanguageCodeHtHt  LanguageCode = "ht-HT"
 	LanguageCodeIdId  LanguageCode = "id-ID"
 	LanguageCodeItIt  LanguageCode = "it-IT"
 	LanguageCodeJaJp  LanguageCode = "ja-JP"
+	LanguageCodeJvId  LanguageCode = "jv-ID"
+	LanguageCodeKmKh  LanguageCode = "km-KH"
 	LanguageCodeKoKr  LanguageCode = "ko-KR"
+	LanguageCodeMyMm  LanguageCode = "my-MM"
 	LanguageCodeMsMy  LanguageCode = "ms-MY"
 	LanguageCodeNlNl  LanguageCode = "nl-NL"
 	LanguageCodePtBr  LanguageCode = "pt-BR"
@@ -213,6 +252,7 @@ const (
 	LanguageCodeMrIn  LanguageCode = "mr-IN"
 	LanguageCodeMtMt  LanguageCode = "mt-MT"
 	LanguageCodeNoNo  LanguageCode = "no-NO"
+	LanguageCodeNeNp  LanguageCode = "ne-NP"
 	LanguageCodeOrIn  LanguageCode = "or-IN"
 	LanguageCodePaIn  LanguageCode = "pa-IN"
 	LanguageCodePlPl  LanguageCode = "pl-PL"
@@ -223,6 +263,7 @@ const (
 	LanguageCodeSkSk  LanguageCode = "sk-SK"
 	LanguageCodeSlSi  LanguageCode = "sl-SI"
 	LanguageCodeSoSo  LanguageCode = "so-SO"
+	LanguageCodeSqAl  LanguageCode = "sq-AL"
 	LanguageCodeSrRs  LanguageCode = "sr-RS"
 	LanguageCodeSuId  LanguageCode = "su-ID"
 	LanguageCodeSwBi  LanguageCode = "sw-BI"
@@ -249,6 +290,8 @@ func (LanguageCode) Values() []LanguageCode {
 		"af-ZA",
 		"ar-AE",
 		"ar-SA",
+		"am-ET",
+		"cy-GB",
 		"da-DK",
 		"de-CH",
 		"de-DE",
@@ -260,16 +303,24 @@ func (LanguageCode) Values() []LanguageCode {
 		"en-US",
 		"en-WL",
 		"es-ES",
+		"es-MX",
 		"es-US",
+		"fa-AF",
 		"fa-IR",
 		"fr-CA",
 		"fr-FR",
+		"ga-IE",
+		"gd-GB",
 		"he-IL",
 		"hi-IN",
+		"ht-HT",
 		"id-ID",
 		"it-IT",
 		"ja-JP",
+		"jv-ID",
+		"km-KH",
 		"ko-KR",
+		"my-MM",
 		"ms-MY",
 		"nl-NL",
 		"pt-BR",
@@ -326,6 +377,7 @@ func (LanguageCode) Values() []LanguageCode {
 		"mr-IN",
 		"mt-MT",
 		"no-NO",
+		"ne-NP",
 		"or-IN",
 		"pa-IN",
 		"pl-PL",
@@ -336,6 +388,7 @@ func (LanguageCode) Values() []LanguageCode {
 		"sk-SK",
 		"sl-SI",
 		"so-SO",
+		"sq-AL",
 		"sr-RS",
 		"su-ID",
 		"sw-BI",
@@ -351,6 +404,23 @@ func (LanguageCode) Values() []LanguageCode {
 		"wo-SN",
 		"zh-HK",
 		"zu-ZA",
+	}
+}
+
+type LanguageDetectionMode string
+
+// Enum values for LanguageDetectionMode
+const (
+	LanguageDetectionModeIdentifyLanguage LanguageDetectionMode = "IDENTIFY_LANGUAGE"
+)
+
+// Values returns all known values for LanguageDetectionMode. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LanguageDetectionMode) Values() []LanguageDetectionMode {
+	return []LanguageDetectionMode{
+		"IDENTIFY_LANGUAGE",
 	}
 }
 
@@ -555,18 +625,36 @@ type PiiEntityType string
 
 // Enum values for PiiEntityType
 const (
-	PiiEntityTypeBankAccountNumber PiiEntityType = "BANK_ACCOUNT_NUMBER"
-	PiiEntityTypeBankRouting       PiiEntityType = "BANK_ROUTING"
-	PiiEntityTypeCreditDebitNumber PiiEntityType = "CREDIT_DEBIT_NUMBER"
-	PiiEntityTypeCreditDebitCvv    PiiEntityType = "CREDIT_DEBIT_CVV"
-	PiiEntityTypeCreditDebitExpiry PiiEntityType = "CREDIT_DEBIT_EXPIRY"
-	PiiEntityTypePin               PiiEntityType = "PIN"
-	PiiEntityTypeEmail             PiiEntityType = "EMAIL"
-	PiiEntityTypeAddress           PiiEntityType = "ADDRESS"
-	PiiEntityTypeName              PiiEntityType = "NAME"
-	PiiEntityTypePhone             PiiEntityType = "PHONE"
-	PiiEntityTypeSsn               PiiEntityType = "SSN"
-	PiiEntityTypeAll               PiiEntityType = "ALL"
+	PiiEntityTypeBankAccountNumber                   PiiEntityType = "BANK_ACCOUNT_NUMBER"
+	PiiEntityTypeBankRouting                         PiiEntityType = "BANK_ROUTING"
+	PiiEntityTypeCreditDebitNumber                   PiiEntityType = "CREDIT_DEBIT_NUMBER"
+	PiiEntityTypeCreditDebitCvv                      PiiEntityType = "CREDIT_DEBIT_CVV"
+	PiiEntityTypeCreditDebitExpiry                   PiiEntityType = "CREDIT_DEBIT_EXPIRY"
+	PiiEntityTypePin                                 PiiEntityType = "PIN"
+	PiiEntityTypeEmail                               PiiEntityType = "EMAIL"
+	PiiEntityTypeAddress                             PiiEntityType = "ADDRESS"
+	PiiEntityTypeName                                PiiEntityType = "NAME"
+	PiiEntityTypePhone                               PiiEntityType = "PHONE"
+	PiiEntityTypeSsn                                 PiiEntityType = "SSN"
+	PiiEntityTypeDateTime                            PiiEntityType = "DATE_TIME"
+	PiiEntityTypePassportNumber                      PiiEntityType = "PASSPORT_NUMBER"
+	PiiEntityTypeDriverId                            PiiEntityType = "DRIVER_ID"
+	PiiEntityTypeUrl                                 PiiEntityType = "URL"
+	PiiEntityTypeAge                                 PiiEntityType = "AGE"
+	PiiEntityTypeUsername                            PiiEntityType = "USERNAME"
+	PiiEntityTypePassword                            PiiEntityType = "PASSWORD"
+	PiiEntityTypeAwsAccessKey                        PiiEntityType = "AWS_ACCESS_KEY"
+	PiiEntityTypeAwsSecretKey                        PiiEntityType = "AWS_SECRET_KEY"
+	PiiEntityTypeIpAddress                           PiiEntityType = "IP_ADDRESS"
+	PiiEntityTypeMacAddress                          PiiEntityType = "MAC_ADDRESS"
+	PiiEntityTypeLicensePlate                        PiiEntityType = "LICENSE_PLATE"
+	PiiEntityTypeVehicleIdentificationNumber         PiiEntityType = "VEHICLE_IDENTIFICATION_NUMBER"
+	PiiEntityTypeUsIndividualTaxIdentificationNumber PiiEntityType = "US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER"
+	PiiEntityTypeCaHealthNumber                      PiiEntityType = "CA_HEALTH_NUMBER"
+	PiiEntityTypeCaSocialInsuranceNumber             PiiEntityType = "CA_SOCIAL_INSURANCE_NUMBER"
+	PiiEntityTypeInternationalBankAccountNumber      PiiEntityType = "INTERNATIONAL_BANK_ACCOUNT_NUMBER"
+	PiiEntityTypeSwiftCode                           PiiEntityType = "SWIFT_CODE"
+	PiiEntityTypeAll                                 PiiEntityType = "ALL"
 )
 
 // Values returns all known values for PiiEntityType. Note that this can be
@@ -586,6 +674,24 @@ func (PiiEntityType) Values() []PiiEntityType {
 		"NAME",
 		"PHONE",
 		"SSN",
+		"DATE_TIME",
+		"PASSPORT_NUMBER",
+		"DRIVER_ID",
+		"URL",
+		"AGE",
+		"USERNAME",
+		"PASSWORD",
+		"AWS_ACCESS_KEY",
+		"AWS_SECRET_KEY",
+		"IP_ADDRESS",
+		"MAC_ADDRESS",
+		"LICENSE_PLATE",
+		"VEHICLE_IDENTIFICATION_NUMBER",
+		"US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER",
+		"CA_HEALTH_NUMBER",
+		"CA_SOCIAL_INSURANCE_NUMBER",
+		"INTERNATIONAL_BANK_ACCOUNT_NUMBER",
+		"SWIFT_CODE",
 		"ALL",
 	}
 }
@@ -703,6 +809,106 @@ func (SubtitleFormat) Values() []SubtitleFormat {
 	return []SubtitleFormat{
 		"vtt",
 		"srt",
+	}
+}
+
+type SyncLanguage string
+
+// Enum values for SyncLanguage
+const (
+	SyncLanguageEn   SyncLanguage = "en"
+	SyncLanguageEs   SyncLanguage = "es"
+	SyncLanguageFr   SyncLanguage = "fr"
+	SyncLanguageIt   SyncLanguage = "it"
+	SyncLanguageDe   SyncLanguage = "de"
+	SyncLanguageJa   SyncLanguage = "ja"
+	SyncLanguagePt   SyncLanguage = "pt"
+	SyncLanguageKo   SyncLanguage = "ko"
+	SyncLanguageZhCn SyncLanguage = "zh-CN"
+	SyncLanguageZhTw SyncLanguage = "zh-TW"
+	SyncLanguageZhHk SyncLanguage = "zh-HK"
+)
+
+// Values returns all known values for SyncLanguage. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SyncLanguage) Values() []SyncLanguage {
+	return []SyncLanguage{
+		"en",
+		"es",
+		"fr",
+		"it",
+		"de",
+		"ja",
+		"pt",
+		"ko",
+		"zh-CN",
+		"zh-TW",
+		"zh-HK",
+	}
+}
+
+type SyncLanguageCode string
+
+// Enum values for SyncLanguageCode
+const (
+	SyncLanguageCodeEnUs SyncLanguageCode = "en-US"
+	SyncLanguageCodeEnAb SyncLanguageCode = "en-AB"
+	SyncLanguageCodeEnAu SyncLanguageCode = "en-AU"
+	SyncLanguageCodeEnGb SyncLanguageCode = "en-GB"
+	SyncLanguageCodeEnIe SyncLanguageCode = "en-IE"
+	SyncLanguageCodeEnIn SyncLanguageCode = "en-IN"
+	SyncLanguageCodeEnWl SyncLanguageCode = "en-WL"
+	SyncLanguageCodeEnZa SyncLanguageCode = "en-ZA"
+	SyncLanguageCodeEnNz SyncLanguageCode = "en-NZ"
+	SyncLanguageCodeEsUs SyncLanguageCode = "es-US"
+	SyncLanguageCodeEsEs SyncLanguageCode = "es-ES"
+	SyncLanguageCodeEsMx SyncLanguageCode = "es-MX"
+	SyncLanguageCodeFrFr SyncLanguageCode = "fr-FR"
+	SyncLanguageCodeFrCa SyncLanguageCode = "fr-CA"
+	SyncLanguageCodeItIt SyncLanguageCode = "it-IT"
+	SyncLanguageCodeDeDe SyncLanguageCode = "de-DE"
+	SyncLanguageCodeDeCh SyncLanguageCode = "de-CH"
+	SyncLanguageCodeJaJp SyncLanguageCode = "ja-JP"
+	SyncLanguageCodePtBr SyncLanguageCode = "pt-BR"
+	SyncLanguageCodePtPt SyncLanguageCode = "pt-PT"
+	SyncLanguageCodeZhCn SyncLanguageCode = "zh-CN"
+	SyncLanguageCodeZhTw SyncLanguageCode = "zh-TW"
+	SyncLanguageCodeZhHk SyncLanguageCode = "zh-HK"
+	SyncLanguageCodeKoKr SyncLanguageCode = "ko-KR"
+)
+
+// Values returns all known values for SyncLanguageCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SyncLanguageCode) Values() []SyncLanguageCode {
+	return []SyncLanguageCode{
+		"en-US",
+		"en-AB",
+		"en-AU",
+		"en-GB",
+		"en-IE",
+		"en-IN",
+		"en-WL",
+		"en-ZA",
+		"en-NZ",
+		"es-US",
+		"es-ES",
+		"es-MX",
+		"fr-FR",
+		"fr-CA",
+		"it-IT",
+		"de-DE",
+		"de-CH",
+		"ja-JP",
+		"pt-BR",
+		"pt-PT",
+		"zh-CN",
+		"zh-TW",
+		"zh-HK",
+		"ko-KR",
 	}
 }
 

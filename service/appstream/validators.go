@@ -1430,6 +1430,26 @@ func (m *validateOpUpdateFleet) HandleInitialize(ctx context.Context, in middlew
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateImageBuilder struct {
+}
+
+func (*validateOpUpdateImageBuilder) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateImageBuilder) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateImageBuilderInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateImageBuilderInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateImagePermissions struct {
 }
 
@@ -1774,6 +1794,10 @@ func addOpUpdateFleetValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateFleet{}, middleware.After)
 }
 
+func addOpUpdateImageBuilderValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateImageBuilder{}, middleware.After)
+}
+
 func addOpUpdateImagePermissionsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateImagePermissions{}, middleware.After)
 }
@@ -2032,6 +2056,48 @@ func validateFilters(v []types.Filter) error {
 	}
 }
 
+func validateImageBuilderAgentAccessConfig(v *types.ImageBuilderAgentAccessConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ImageBuilderAgentAccessConfig"}
+	if v.Settings == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Settings"))
+	} else if v.Settings != nil {
+		if err := validateAgentAccessSettingList(v.Settings); err != nil {
+			invalidParams.AddNested("Settings", err.(smithy.InvalidParamsError))
+		}
+	}
+	if len(v.ScreenResolution) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ScreenResolution"))
+	}
+	if len(v.ScreenImageFormat) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ScreenImageFormat"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateImageBuilderAgentAccessConfigForUpdate(v *types.ImageBuilderAgentAccessConfigForUpdate) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ImageBuilderAgentAccessConfigForUpdate"}
+	if v.Settings != nil {
+		if err := validateAgentAccessSettingList(v.Settings); err != nil {
+			invalidParams.AddNested("Settings", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateS3Location(v *types.S3Location) error {
 	if v == nil {
 		return nil
@@ -2202,6 +2268,21 @@ func validateUserStackAssociationList(v []types.UserStackAssociation) error {
 		if err := validateUserStackAssociation(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateWebAuthnRedirection(v *types.WebAuthnRedirection) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "WebAuthnRedirection"}
+	if v.Enabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Enabled"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2583,6 +2664,11 @@ func validateOpCreateImageBuilderInput(v *CreateImageBuilderInput) error {
 			invalidParams.AddNested("AccessEndpoints", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.AgentAccessConfig != nil {
+		if err := validateImageBuilderAgentAccessConfig(v.AgentAccessConfig); err != nil {
+			invalidParams.AddNested("AgentAccessConfig", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -2612,12 +2698,6 @@ func validateOpCreateImportedImageInput(v *CreateImportedImageInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "CreateImportedImageInput"}
 	if v.Name == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Name"))
-	}
-	if v.SourceAmiId == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("SourceAmiId"))
-	}
-	if v.IamRoleArn == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("IamRoleArn"))
 	}
 	if v.AppCatalogConfig != nil {
 		if err := validateAppCatalogConfig(v.AppCatalogConfig); err != nil {
@@ -2662,6 +2742,11 @@ func validateOpCreateStackInput(v *CreateStackInput) error {
 	if v.ContentRedirection != nil {
 		if err := validateContentRedirection(v.ContentRedirection); err != nil {
 			invalidParams.AddNested("ContentRedirection", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.WebAuthnRedirection != nil {
+		if err := validateWebAuthnRedirection(v.WebAuthnRedirection); err != nil {
+			invalidParams.AddNested("WebAuthnRedirection", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.AgentAccessConfig != nil {
@@ -3545,6 +3630,26 @@ func validateOpUpdateFleetInput(v *UpdateFleetInput) error {
 	}
 }
 
+func validateOpUpdateImageBuilderInput(v *UpdateImageBuilderInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateImageBuilderInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.AgentAccessConfig != nil {
+		if err := validateImageBuilderAgentAccessConfigForUpdate(v.AgentAccessConfig); err != nil {
+			invalidParams.AddNested("AgentAccessConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUpdateImagePermissionsInput(v *UpdateImagePermissionsInput) error {
 	if v == nil {
 		return nil
@@ -3597,6 +3702,11 @@ func validateOpUpdateStackInput(v *UpdateStackInput) error {
 	if v.ContentRedirection != nil {
 		if err := validateContentRedirection(v.ContentRedirection); err != nil {
 			invalidParams.AddNested("ContentRedirection", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.WebAuthnRedirection != nil {
+		if err := validateWebAuthnRedirection(v.WebAuthnRedirection); err != nil {
+			invalidParams.AddNested("WebAuthnRedirection", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.AgentAccessConfig != nil {

@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates an ED25519 or 2048-bit RSA key pair with the specified name and in the
@@ -74,6 +73,30 @@ type CreateKeyPairInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateKeyPairInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateKeyPairRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateKeyPairInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateKeyPairRequest_DryRun, *v.DryRun)
+	}
+	if v.KeyFormat != "" {
+		s.WriteString(schemas.CreateKeyPairRequest_KeyFormat, string(v.KeyFormat))
+	}
+	if v.KeyName != nil {
+		s.WriteString(schemas.CreateKeyPairRequest_KeyName, *v.KeyName)
+	}
+	if v.KeyType != "" {
+		s.WriteString(schemas.CreateKeyPairRequest_KeyType, string(v.KeyType))
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateKeyPairRequest_TagSpecifications, v.TagSpecifications)
+	}
+}
+
 // Describes a key pair.
 type CreateKeyPairOutput struct {
 
@@ -102,77 +125,71 @@ type CreateKeyPairOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateKeyPairOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KeyPair)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateKeyPairOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KeyFingerprint != nil {
+		s.WriteString(schemas.KeyPair_KeyFingerprint, *v.KeyFingerprint)
+	}
+	if v.KeyMaterial != nil {
+		s.WriteString(schemas.KeyPair_KeyMaterial, *v.KeyMaterial)
+	}
+	if v.KeyName != nil {
+		s.WriteString(schemas.KeyPair_KeyName, *v.KeyName)
+	}
+	if v.KeyPairId != nil {
+		s.WriteString(schemas.KeyPair_KeyPairId, *v.KeyPairId)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.KeyPair_Tags, v.Tags)
+	}
+}
+func (v *CreateKeyPairOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KeyPair, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KeyPair_KeyFingerprint:
+			v.KeyFingerprint = new(string)
+			return d.ReadString(schemas.KeyPair_KeyFingerprint, v.KeyFingerprint)
+		case schemas.KeyPair_KeyMaterial:
+			v.KeyMaterial = new(string)
+			return d.ReadString(schemas.KeyPair_KeyMaterial, v.KeyMaterial)
+		case schemas.KeyPair_KeyName:
+			v.KeyName = new(string)
+			return d.ReadString(schemas.KeyPair_KeyName, v.KeyName)
+		case schemas.KeyPair_KeyPairId:
+			v.KeyPairId = new(string)
+			return d.ReadString(schemas.KeyPair_KeyPairId, v.KeyPairId)
+		case schemas.KeyPair_Tags:
+			return deserializeTagList(d, schemas.KeyPair_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateKeyPairMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateKeyPair, schemas.CreateKeyPairRequest, schemas.KeyPair)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateKeyPair{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateKeyPair, schemas.CreateKeyPairRequest, schemas.KeyPair), output: &CreateKeyPairOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateKeyPair{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateKeyPair"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateKeyPairValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateKeyPair(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -187,22 +204,8 @@ func (c *Client) addOperationCreateKeyPairMiddlewares(stack *middleware.Stack, o
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateKeyPair(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateKeyPair",
-	}
 }

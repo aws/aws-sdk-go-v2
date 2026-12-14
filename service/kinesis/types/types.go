@@ -3,9 +3,819 @@
 package types
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/kinesis/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
 	"time"
 )
+
+// A dead-letter record that was not acknowledged, and why.
+type AcknowledgeDeadLetterQueueRecordsErrorEntry struct {
+
+	// A code identifying the type of failure. One of ResourceNotFoundException ,
+	// InvalidArgumentException , ThrottlingException , or InternalFailureException .
+	//
+	// This member is required.
+	ErrorCode *string
+
+	// The receipt handle of the record that was not acknowledged.
+	//
+	// This member is required.
+	ReceiptHandle *string
+
+	// A description of the cause of the failure.
+	ErrorMessage *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AcknowledgeDeadLetterQueueRecordsErrorEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcknowledgeDeadLetterQueueRecordsErrorEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AcknowledgeDeadLetterQueueRecordsErrorEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != nil {
+		s.WriteString(schemas.AcknowledgeDeadLetterQueueRecordsErrorEntry_ErrorCode, *v.ErrorCode)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.AcknowledgeDeadLetterQueueRecordsErrorEntry_ErrorMessage, *v.ErrorMessage)
+	}
+	if v.ReceiptHandle != nil {
+		s.WriteString(schemas.AcknowledgeDeadLetterQueueRecordsErrorEntry_ReceiptHandle, *v.ReceiptHandle)
+	}
+}
+func (v *AcknowledgeDeadLetterQueueRecordsErrorEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AcknowledgeDeadLetterQueueRecordsErrorEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AcknowledgeDeadLetterQueueRecordsErrorEntry_ErrorCode:
+			v.ErrorCode = new(string)
+			return d.ReadString(schemas.AcknowledgeDeadLetterQueueRecordsErrorEntry_ErrorCode, v.ErrorCode)
+		case schemas.AcknowledgeDeadLetterQueueRecordsErrorEntry_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.AcknowledgeDeadLetterQueueRecordsErrorEntry_ErrorMessage, v.ErrorMessage)
+		case schemas.AcknowledgeDeadLetterQueueRecordsErrorEntry_ReceiptHandle:
+			v.ReceiptHandle = new(string)
+			return d.ReadString(schemas.AcknowledgeDeadLetterQueueRecordsErrorEntry_ReceiptHandle, v.ReceiptHandle)
+		}
+		return nil
+	})
+}
+
+// A dead-letter record to acknowledge, identified by its receipt handle.
+type AcknowledgeDeadLetterQueueRecordsRequestEntry struct {
+
+	// The receipt handle of the record to acknowledge, as returned by ReceiveDeadLetterQueueRecords.
+	//
+	// This member is required.
+	ReceiptHandle *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AcknowledgeDeadLetterQueueRecordsRequestEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcknowledgeDeadLetterQueueRecordsRequestEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AcknowledgeDeadLetterQueueRecordsRequestEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReceiptHandle != nil {
+		s.WriteString(schemas.AcknowledgeDeadLetterQueueRecordsRequestEntry_ReceiptHandle, *v.ReceiptHandle)
+	}
+}
+func (v *AcknowledgeDeadLetterQueueRecordsRequestEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AcknowledgeDeadLetterQueueRecordsRequestEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AcknowledgeDeadLetterQueueRecordsRequestEntry_ReceiptHandle:
+			v.ReceiptHandle = new(string)
+			return d.ReadString(schemas.AcknowledgeDeadLetterQueueRecordsRequestEntry_ReceiptHandle, v.ReceiptHandle)
+		}
+		return nil
+	})
+}
+
+// A dead-letter record that was acknowledged.
+type AcknowledgeDeadLetterQueueRecordsResultEntry struct {
+
+	// The receipt handle of the record that was acknowledged.
+	//
+	// This member is required.
+	ReceiptHandle *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AcknowledgeDeadLetterQueueRecordsResultEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcknowledgeDeadLetterQueueRecordsResultEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AcknowledgeDeadLetterQueueRecordsResultEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReceiptHandle != nil {
+		s.WriteString(schemas.AcknowledgeDeadLetterQueueRecordsResultEntry_ReceiptHandle, *v.ReceiptHandle)
+	}
+}
+func (v *AcknowledgeDeadLetterQueueRecordsResultEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AcknowledgeDeadLetterQueueRecordsResultEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AcknowledgeDeadLetterQueueRecordsResultEntry_ReceiptHandle:
+			v.ReceiptHandle = new(string)
+			return d.ReadString(schemas.AcknowledgeDeadLetterQueueRecordsResultEntry_ReceiptHandle, v.ReceiptHandle)
+		}
+		return nil
+	})
+}
+
+// A record that was not acknowledged, and why.
+type AcknowledgeQueueRecordsErrorEntry struct {
+
+	// A code identifying the type of failure. One of ResourceNotFoundException ,
+	// InvalidArgumentException , ThrottlingException , or InternalFailureException .
+	//
+	// This member is required.
+	ErrorCode *string
+
+	// The receipt handle of the record that was not acknowledged.
+	//
+	// This member is required.
+	ReceiptHandle *string
+
+	// A description of the cause of the failure.
+	ErrorMessage *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AcknowledgeQueueRecordsErrorEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcknowledgeQueueRecordsErrorEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AcknowledgeQueueRecordsErrorEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != nil {
+		s.WriteString(schemas.AcknowledgeQueueRecordsErrorEntry_ErrorCode, *v.ErrorCode)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.AcknowledgeQueueRecordsErrorEntry_ErrorMessage, *v.ErrorMessage)
+	}
+	if v.ReceiptHandle != nil {
+		s.WriteString(schemas.AcknowledgeQueueRecordsErrorEntry_ReceiptHandle, *v.ReceiptHandle)
+	}
+}
+func (v *AcknowledgeQueueRecordsErrorEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AcknowledgeQueueRecordsErrorEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AcknowledgeQueueRecordsErrorEntry_ErrorCode:
+			v.ErrorCode = new(string)
+			return d.ReadString(schemas.AcknowledgeQueueRecordsErrorEntry_ErrorCode, v.ErrorCode)
+		case schemas.AcknowledgeQueueRecordsErrorEntry_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.AcknowledgeQueueRecordsErrorEntry_ErrorMessage, v.ErrorMessage)
+		case schemas.AcknowledgeQueueRecordsErrorEntry_ReceiptHandle:
+			v.ReceiptHandle = new(string)
+			return d.ReadString(schemas.AcknowledgeQueueRecordsErrorEntry_ReceiptHandle, v.ReceiptHandle)
+		}
+		return nil
+	})
+}
+
+// A record to acknowledge, identified by its receipt handle.
+type AcknowledgeQueueRecordsRequestEntry struct {
+
+	// The receipt handle of the record to acknowledge, as returned by ReceiveQueueRecords.
+	//
+	// This member is required.
+	ReceiptHandle *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AcknowledgeQueueRecordsRequestEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcknowledgeQueueRecordsRequestEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AcknowledgeQueueRecordsRequestEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReceiptHandle != nil {
+		s.WriteString(schemas.AcknowledgeQueueRecordsRequestEntry_ReceiptHandle, *v.ReceiptHandle)
+	}
+}
+func (v *AcknowledgeQueueRecordsRequestEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AcknowledgeQueueRecordsRequestEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AcknowledgeQueueRecordsRequestEntry_ReceiptHandle:
+			v.ReceiptHandle = new(string)
+			return d.ReadString(schemas.AcknowledgeQueueRecordsRequestEntry_ReceiptHandle, v.ReceiptHandle)
+		}
+		return nil
+	})
+}
+
+// A record that was acknowledged.
+type AcknowledgeQueueRecordsResultEntry struct {
+
+	// The receipt handle of the record that was acknowledged.
+	//
+	// This member is required.
+	ReceiptHandle *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AcknowledgeQueueRecordsResultEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcknowledgeQueueRecordsResultEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AcknowledgeQueueRecordsResultEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReceiptHandle != nil {
+		s.WriteString(schemas.AcknowledgeQueueRecordsResultEntry_ReceiptHandle, *v.ReceiptHandle)
+	}
+}
+func (v *AcknowledgeQueueRecordsResultEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AcknowledgeQueueRecordsResultEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AcknowledgeQueueRecordsResultEntry_ReceiptHandle:
+			v.ReceiptHandle = new(string)
+			return d.ReadString(schemas.AcknowledgeQueueRecordsResultEntry_ReceiptHandle, v.ReceiptHandle)
+		}
+		return nil
+	})
+}
+
+// Describes the configuration and current status of a channel.
+type ChannelDescription struct {
+
+	// The Amazon Resource Name (ARN) of the channel.
+	//
+	// This member is required.
+	ChannelARN *string
+
+	// The time at which the channel was created.
+	//
+	// This member is required.
+	ChannelCreationTimestamp *time.Time
+
+	// The unique identifier of the channel.
+	//
+	// This member is required.
+	ChannelId *string
+
+	// The name of the channel.
+	//
+	// This member is required.
+	ChannelName *string
+
+	// The current status of the channel. Valid values:
+	//
+	//   - CREATING - The channel is being created.
+	//
+	//   - ACTIVE - The channel is ready to deliver records.
+	//
+	//   - UPDATING - The channel configuration is being updated.
+	//
+	//   - DELETING - The channel is being deleted.
+	//
+	//   - FAILED - See ChannelStatusReason for the failure cause.
+	//
+	// This member is required.
+	ChannelStatus ChannelStatus
+
+	// The Amazon CloudWatch Logs configuration for the channel.
+	//
+	// This member is required.
+	LoggingConfiguration *ChannelLoggingConfiguration
+
+	// The Amazon Resource Name (ARN) of the IAM role that Amazon Kinesis Data Streams
+	// assumes to write records to the destination.
+	//
+	// This member is required.
+	ServiceExecutionRoleARN *string
+
+	// The source stream configuration for the channel.
+	//
+	// This member is required.
+	StreamConfigurationList []ChannelStreamDescription
+
+	// A message describing the reason for a FAILED status.
+	ChannelStatusReason *string
+
+	// The Amazon Web Services KMS key configuration that Amazon Kinesis Data Streams
+	// uses to encrypt data delivered to the channel's destination.
+	EncryptionConfiguration *ChannelEncryptionConfiguration
+
+	// The configuration for delivery to a general purpose Amazon S3 bucket. Present
+	// only when the channel destination is a general purpose Amazon S3 bucket.
+	S3DestinationConfiguration *S3DestinationDescription
+
+	// The configuration for delivery to streaming tables on Apache Iceberg in Amazon
+	// S3 Tables. Present only when the channel destination is a streaming table.
+	S3TablesDestinationConfiguration *S3TablesDestinationDescription
+
+	noSmithyDocumentSerde
+}
+
+func (v *ChannelDescription) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChannelDescription)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChannelDescription) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChannelARN != nil {
+		s.WriteString(schemas.ChannelDescription_ChannelARN, *v.ChannelARN)
+	}
+	if v.ChannelCreationTimestamp != nil {
+		s.WriteTime(schemas.ChannelDescription_ChannelCreationTimestamp, *v.ChannelCreationTimestamp)
+	}
+	if v.ChannelId != nil {
+		s.WriteString(schemas.ChannelDescription_ChannelId, *v.ChannelId)
+	}
+	if v.ChannelName != nil {
+		s.WriteString(schemas.ChannelDescription_ChannelName, *v.ChannelName)
+	}
+	if v.ChannelStatus != "" {
+		s.WriteString(schemas.ChannelDescription_ChannelStatus, string(v.ChannelStatus))
+	}
+	if v.ChannelStatusReason != nil {
+		s.WriteString(schemas.ChannelDescription_ChannelStatusReason, *v.ChannelStatusReason)
+	}
+	if v.EncryptionConfiguration != nil {
+		s.WriteStruct(schemas.ChannelDescription_EncryptionConfiguration)
+		v.EncryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LoggingConfiguration != nil {
+		s.WriteStruct(schemas.ChannelDescription_LoggingConfiguration)
+		v.LoggingConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.S3DestinationConfiguration != nil {
+		s.WriteStruct(schemas.ChannelDescription_S3DestinationConfiguration)
+		v.S3DestinationConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.S3TablesDestinationConfiguration != nil {
+		s.WriteStruct(schemas.ChannelDescription_S3TablesDestinationConfiguration)
+		v.S3TablesDestinationConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ServiceExecutionRoleARN != nil {
+		s.WriteString(schemas.ChannelDescription_ServiceExecutionRoleARN, *v.ServiceExecutionRoleARN)
+	}
+	if v.StreamConfigurationList != nil {
+		serializeChannelStreamDescriptionList(s, schemas.ChannelDescription_StreamConfigurationList, v.StreamConfigurationList)
+	}
+}
+func (v *ChannelDescription) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChannelDescription, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChannelDescription_ChannelARN:
+			v.ChannelARN = new(string)
+			return d.ReadString(schemas.ChannelDescription_ChannelARN, v.ChannelARN)
+		case schemas.ChannelDescription_ChannelCreationTimestamp:
+			v.ChannelCreationTimestamp = new(time.Time)
+			return d.ReadTime(schemas.ChannelDescription_ChannelCreationTimestamp, v.ChannelCreationTimestamp)
+		case schemas.ChannelDescription_ChannelId:
+			v.ChannelId = new(string)
+			return d.ReadString(schemas.ChannelDescription_ChannelId, v.ChannelId)
+		case schemas.ChannelDescription_ChannelName:
+			v.ChannelName = new(string)
+			return d.ReadString(schemas.ChannelDescription_ChannelName, v.ChannelName)
+		case schemas.ChannelDescription_ChannelStatus:
+			var ev string
+			if err := d.ReadString(schemas.ChannelDescription_ChannelStatus, &ev); err != nil {
+				return err
+			}
+			v.ChannelStatus = ChannelStatus(ev)
+			return nil
+		case schemas.ChannelDescription_ChannelStatusReason:
+			v.ChannelStatusReason = new(string)
+			return d.ReadString(schemas.ChannelDescription_ChannelStatusReason, v.ChannelStatusReason)
+		case schemas.ChannelDescription_EncryptionConfiguration:
+			v.EncryptionConfiguration = &ChannelEncryptionConfiguration{}
+			return v.EncryptionConfiguration.Deserialize(d)
+		case schemas.ChannelDescription_LoggingConfiguration:
+			v.LoggingConfiguration = &ChannelLoggingConfiguration{}
+			return v.LoggingConfiguration.Deserialize(d)
+		case schemas.ChannelDescription_S3DestinationConfiguration:
+			v.S3DestinationConfiguration = &S3DestinationDescription{}
+			return v.S3DestinationConfiguration.Deserialize(d)
+		case schemas.ChannelDescription_S3TablesDestinationConfiguration:
+			v.S3TablesDestinationConfiguration = &S3TablesDestinationDescription{}
+			return v.S3TablesDestinationConfiguration.Deserialize(d)
+		case schemas.ChannelDescription_ServiceExecutionRoleARN:
+			v.ServiceExecutionRoleARN = new(string)
+			return d.ReadString(schemas.ChannelDescription_ServiceExecutionRoleARN, v.ServiceExecutionRoleARN)
+		case schemas.ChannelDescription_StreamConfigurationList:
+			return deserializeChannelStreamDescriptionList(d, schemas.ChannelDescription_StreamConfigurationList, &v.StreamConfigurationList)
+		}
+		return nil
+	})
+}
+
+// Specifies the Amazon Web Services KMS key that Amazon Kinesis Data Streams uses
+// to encrypt data delivered to the channel's destination.
+type ChannelEncryptionConfiguration struct {
+
+	// The encryption type. The only valid value is KMS .
+	//
+	// This member is required.
+	EncryptionType ChannelEncryptionType
+
+	// The identifier of the customer managed Amazon Web Services KMS key. You cannot
+	// use the Amazon Kinesis Data Streams service key ( aws/kinesis ).
+	//
+	// This member is required.
+	KeyId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ChannelEncryptionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChannelEncryptionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChannelEncryptionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionType != "" {
+		s.WriteString(schemas.ChannelEncryptionConfiguration_EncryptionType, string(v.EncryptionType))
+	}
+	if v.KeyId != nil {
+		s.WriteString(schemas.ChannelEncryptionConfiguration_KeyId, *v.KeyId)
+	}
+}
+func (v *ChannelEncryptionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChannelEncryptionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChannelEncryptionConfiguration_EncryptionType:
+			var ev string
+			if err := d.ReadString(schemas.ChannelEncryptionConfiguration_EncryptionType, &ev); err != nil {
+				return err
+			}
+			v.EncryptionType = ChannelEncryptionType(ev)
+			return nil
+		case schemas.ChannelEncryptionConfiguration_KeyId:
+			v.KeyId = new(string)
+			return d.ReadString(schemas.ChannelEncryptionConfiguration_KeyId, v.KeyId)
+		}
+		return nil
+	})
+}
+
+// The Amazon CloudWatch Logs configuration for a channel.
+type ChannelLoggingConfiguration struct {
+
+	// The Amazon CloudWatch Logs settings for the channel.
+	//
+	// This member is required.
+	CloudWatchLogs *CloudWatchLogs
+
+	noSmithyDocumentSerde
+}
+
+func (v *ChannelLoggingConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChannelLoggingConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChannelLoggingConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CloudWatchLogs != nil {
+		s.WriteStruct(schemas.ChannelLoggingConfiguration_CloudWatchLogs)
+		v.CloudWatchLogs.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ChannelLoggingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChannelLoggingConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChannelLoggingConfiguration_CloudWatchLogs:
+			v.CloudWatchLogs = &CloudWatchLogs{}
+			return v.CloudWatchLogs.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The updated Amazon CloudWatch Logs configuration for a channel. Used in UpdateChannel.
+type ChannelLoggingUpdateInput struct {
+
+	// The updated Amazon CloudWatch Logs settings, including whether logging is
+	// enabled and the target log group and log stream.
+	//
+	// This member is required.
+	CloudWatchLogs *CloudWatchLogsUpdateInput
+
+	noSmithyDocumentSerde
+}
+
+func (v *ChannelLoggingUpdateInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChannelLoggingUpdateInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChannelLoggingUpdateInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CloudWatchLogs != nil {
+		s.WriteStruct(schemas.ChannelLoggingUpdateInput_CloudWatchLogs)
+		v.CloudWatchLogs.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ChannelLoggingUpdateInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChannelLoggingUpdateInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChannelLoggingUpdateInput_CloudWatchLogs:
+			v.CloudWatchLogs = &CloudWatchLogsUpdateInput{}
+			return v.CloudWatchLogs.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Specifies the source stream and record configuration when creating a channel.
+type ChannelStreamConfiguration struct {
+
+	// The record format configuration for the source stream.
+	//
+	// This member is required.
+	RecordConfiguration *RecordConfiguration
+
+	// The Amazon Resource Name (ARN) of the source Kinesis data stream.
+	//
+	// This member is required.
+	StreamARN *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ChannelStreamConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChannelStreamConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChannelStreamConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RecordConfiguration != nil {
+		s.WriteStruct(schemas.ChannelStreamConfiguration_RecordConfiguration)
+		v.RecordConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StreamARN != nil {
+		s.WriteString(schemas.ChannelStreamConfiguration_StreamARN, *v.StreamARN)
+	}
+}
+func (v *ChannelStreamConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChannelStreamConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChannelStreamConfiguration_RecordConfiguration:
+			v.RecordConfiguration = &RecordConfiguration{}
+			return v.RecordConfiguration.Deserialize(d)
+		case schemas.ChannelStreamConfiguration_StreamARN:
+			v.StreamARN = new(string)
+			return d.ReadString(schemas.ChannelStreamConfiguration_StreamARN, v.StreamARN)
+		}
+		return nil
+	})
+}
+
+// Describes the source stream of a channel.
+type ChannelStreamDescription struct {
+
+	// The record format configuration for the source stream.
+	//
+	// This member is required.
+	RecordConfiguration *RecordConfiguration
+
+	// The Amazon Resource Name (ARN) of the source Kinesis data stream.
+	//
+	// This member is required.
+	StreamARN *string
+
+	// The time at which the source stream was created.
+	//
+	// This member is required.
+	StreamCreationTimestamp *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *ChannelStreamDescription) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChannelStreamDescription)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChannelStreamDescription) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RecordConfiguration != nil {
+		s.WriteStruct(schemas.ChannelStreamDescription_RecordConfiguration)
+		v.RecordConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StreamARN != nil {
+		s.WriteString(schemas.ChannelStreamDescription_StreamARN, *v.StreamARN)
+	}
+	if v.StreamCreationTimestamp != nil {
+		s.WriteTime(schemas.ChannelStreamDescription_StreamCreationTimestamp, *v.StreamCreationTimestamp)
+	}
+}
+func (v *ChannelStreamDescription) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChannelStreamDescription, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChannelStreamDescription_RecordConfiguration:
+			v.RecordConfiguration = &RecordConfiguration{}
+			return v.RecordConfiguration.Deserialize(d)
+		case schemas.ChannelStreamDescription_StreamARN:
+			v.StreamARN = new(string)
+			return d.ReadString(schemas.ChannelStreamDescription_StreamARN, v.StreamARN)
+		case schemas.ChannelStreamDescription_StreamCreationTimestamp:
+			v.StreamCreationTimestamp = new(time.Time)
+			return d.ReadTime(schemas.ChannelStreamDescription_StreamCreationTimestamp, v.StreamCreationTimestamp)
+		}
+		return nil
+	})
+}
+
+// Identifies a source stream associated with a channel.
+type ChannelStreamIdentifier struct {
+
+	// The Amazon Resource Name (ARN) of the source Kinesis data stream.
+	//
+	// This member is required.
+	StreamARN *string
+
+	// The time at which the source stream was created.
+	//
+	// This member is required.
+	StreamCreationTimestamp *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *ChannelStreamIdentifier) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChannelStreamIdentifier)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChannelStreamIdentifier) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StreamARN != nil {
+		s.WriteString(schemas.ChannelStreamIdentifier_StreamARN, *v.StreamARN)
+	}
+	if v.StreamCreationTimestamp != nil {
+		s.WriteTime(schemas.ChannelStreamIdentifier_StreamCreationTimestamp, *v.StreamCreationTimestamp)
+	}
+}
+func (v *ChannelStreamIdentifier) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChannelStreamIdentifier, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChannelStreamIdentifier_StreamARN:
+			v.StreamARN = new(string)
+			return d.ReadString(schemas.ChannelStreamIdentifier_StreamARN, v.StreamARN)
+		case schemas.ChannelStreamIdentifier_StreamCreationTimestamp:
+			v.StreamCreationTimestamp = new(time.Time)
+			return d.ReadTime(schemas.ChannelStreamIdentifier_StreamCreationTimestamp, v.StreamCreationTimestamp)
+		}
+		return nil
+	})
+}
+
+// A summary of a channel, returned by ListChannels.
+type ChannelSummary struct {
+
+	// The Amazon Resource Name (ARN) of the channel.
+	//
+	// This member is required.
+	ChannelARN *string
+
+	// The time at which the channel was created.
+	//
+	// This member is required.
+	ChannelCreationTimestamp *time.Time
+
+	// The destination type of the channel. Valid values:
+	//
+	//   - S3 - Delivery to a general purpose Amazon S3 bucket.
+	//
+	//   - S3_TABLES - Delivery to streaming tables on Apache Iceberg.
+	//
+	// This member is required.
+	ChannelDestinationType ChannelDestinationType
+
+	// The unique identifier of the channel.
+	//
+	// This member is required.
+	ChannelId *string
+
+	// The name of the channel.
+	//
+	// This member is required.
+	ChannelName *string
+
+	// The current status of the channel. Valid values:
+	//
+	//   - CREATING - The channel is being created.
+	//
+	//   - ACTIVE - The channel is ready to deliver records.
+	//
+	//   - UPDATING - The channel configuration is being updated.
+	//
+	//   - DELETING - The channel is being deleted.
+	//
+	//   - FAILED - See ChannelStatusReason for the failure cause.
+	//
+	// This member is required.
+	ChannelStatus ChannelStatus
+
+	// The source streams associated with the channel.
+	//
+	// This member is required.
+	Streams []ChannelStreamIdentifier
+
+	// A message describing the reason for a FAILED status.
+	ChannelStatusReason *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ChannelSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChannelSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChannelSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChannelARN != nil {
+		s.WriteString(schemas.ChannelSummary_ChannelARN, *v.ChannelARN)
+	}
+	if v.ChannelCreationTimestamp != nil {
+		s.WriteTime(schemas.ChannelSummary_ChannelCreationTimestamp, *v.ChannelCreationTimestamp)
+	}
+	if v.ChannelDestinationType != "" {
+		s.WriteString(schemas.ChannelSummary_ChannelDestinationType, string(v.ChannelDestinationType))
+	}
+	if v.ChannelId != nil {
+		s.WriteString(schemas.ChannelSummary_ChannelId, *v.ChannelId)
+	}
+	if v.ChannelName != nil {
+		s.WriteString(schemas.ChannelSummary_ChannelName, *v.ChannelName)
+	}
+	if v.ChannelStatus != "" {
+		s.WriteString(schemas.ChannelSummary_ChannelStatus, string(v.ChannelStatus))
+	}
+	if v.ChannelStatusReason != nil {
+		s.WriteString(schemas.ChannelSummary_ChannelStatusReason, *v.ChannelStatusReason)
+	}
+	if v.Streams != nil {
+		serializeChannelStreamIdentifierList(s, schemas.ChannelSummary_Streams, v.Streams)
+	}
+}
+func (v *ChannelSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChannelSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChannelSummary_ChannelARN:
+			v.ChannelARN = new(string)
+			return d.ReadString(schemas.ChannelSummary_ChannelARN, v.ChannelARN)
+		case schemas.ChannelSummary_ChannelCreationTimestamp:
+			v.ChannelCreationTimestamp = new(time.Time)
+			return d.ReadTime(schemas.ChannelSummary_ChannelCreationTimestamp, v.ChannelCreationTimestamp)
+		case schemas.ChannelSummary_ChannelDestinationType:
+			var ev string
+			if err := d.ReadString(schemas.ChannelSummary_ChannelDestinationType, &ev); err != nil {
+				return err
+			}
+			v.ChannelDestinationType = ChannelDestinationType(ev)
+			return nil
+		case schemas.ChannelSummary_ChannelId:
+			v.ChannelId = new(string)
+			return d.ReadString(schemas.ChannelSummary_ChannelId, v.ChannelId)
+		case schemas.ChannelSummary_ChannelName:
+			v.ChannelName = new(string)
+			return d.ReadString(schemas.ChannelSummary_ChannelName, v.ChannelName)
+		case schemas.ChannelSummary_ChannelStatus:
+			var ev string
+			if err := d.ReadString(schemas.ChannelSummary_ChannelStatus, &ev); err != nil {
+				return err
+			}
+			v.ChannelStatus = ChannelStatus(ev)
+			return nil
+		case schemas.ChannelSummary_ChannelStatusReason:
+			v.ChannelStatusReason = new(string)
+			return d.ReadString(schemas.ChannelSummary_ChannelStatusReason, v.ChannelStatusReason)
+		case schemas.ChannelSummary_Streams:
+			return deserializeChannelStreamIdentifierList(d, schemas.ChannelSummary_Streams, &v.Streams)
+		}
+		return nil
+	})
+}
 
 // Output parameter of the GetRecords API. The existing child shard of the current
 // shard.
@@ -28,6 +838,145 @@ type ChildShard struct {
 	ShardId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ChildShard) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChildShard)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChildShard) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HashKeyRange != nil {
+		s.WriteStruct(schemas.ChildShard_HashKeyRange)
+		v.HashKeyRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ParentShards != nil {
+		serializeShardIdList(s, schemas.ChildShard_ParentShards, v.ParentShards)
+	}
+	if v.ShardId != nil {
+		s.WriteString(schemas.ChildShard_ShardId, *v.ShardId)
+	}
+}
+func (v *ChildShard) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChildShard, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChildShard_HashKeyRange:
+			v.HashKeyRange = &HashKeyRange{}
+			return v.HashKeyRange.Deserialize(d)
+		case schemas.ChildShard_ParentShards:
+			return deserializeShardIdList(d, schemas.ChildShard_ParentShards, &v.ParentShards)
+		case schemas.ChildShard_ShardId:
+			v.ShardId = new(string)
+			return d.ReadString(schemas.ChildShard_ShardId, v.ShardId)
+		}
+		return nil
+	})
+}
+
+// The Amazon CloudWatch Logs settings for channel logging.
+type CloudWatchLogs struct {
+
+	// Specifies whether logging to Amazon CloudWatch Logs is enabled.
+	//
+	// This member is required.
+	Enabled *bool
+
+	// The name of the Amazon CloudWatch Logs log group. Defaults to
+	// /aws/kinesis/{channelName}/{channelId} .
+	LogGroupName *string
+
+	// The name of the Amazon CloudWatch Logs log stream. Defaults to
+	// DestinationDelivery .
+	LogStreamName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CloudWatchLogs) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CloudWatchLogs)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CloudWatchLogs) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.CloudWatchLogs_Enabled, *v.Enabled)
+	}
+	if v.LogGroupName != nil {
+		s.WriteString(schemas.CloudWatchLogs_LogGroupName, *v.LogGroupName)
+	}
+	if v.LogStreamName != nil {
+		s.WriteString(schemas.CloudWatchLogs_LogStreamName, *v.LogStreamName)
+	}
+}
+func (v *CloudWatchLogs) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CloudWatchLogs, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CloudWatchLogs_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.CloudWatchLogs_Enabled, v.Enabled)
+		case schemas.CloudWatchLogs_LogGroupName:
+			v.LogGroupName = new(string)
+			return d.ReadString(schemas.CloudWatchLogs_LogGroupName, v.LogGroupName)
+		case schemas.CloudWatchLogs_LogStreamName:
+			v.LogStreamName = new(string)
+			return d.ReadString(schemas.CloudWatchLogs_LogStreamName, v.LogStreamName)
+		}
+		return nil
+	})
+}
+
+// The updated Amazon CloudWatch Logs settings for a channel.
+type CloudWatchLogsUpdateInput struct {
+
+	// Specifies whether logging to Amazon CloudWatch Logs is enabled.
+	//
+	// This member is required.
+	Enabled *bool
+
+	// The name of the Amazon CloudWatch Logs log group.
+	LogGroupName *string
+
+	// The name of the Amazon CloudWatch Logs log stream.
+	LogStreamName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CloudWatchLogsUpdateInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CloudWatchLogsUpdateInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CloudWatchLogsUpdateInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.CloudWatchLogsUpdateInput_Enabled, *v.Enabled)
+	}
+	if v.LogGroupName != nil {
+		s.WriteString(schemas.CloudWatchLogsUpdateInput_LogGroupName, *v.LogGroupName)
+	}
+	if v.LogStreamName != nil {
+		s.WriteString(schemas.CloudWatchLogsUpdateInput_LogStreamName, *v.LogStreamName)
+	}
+}
+func (v *CloudWatchLogsUpdateInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CloudWatchLogsUpdateInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CloudWatchLogsUpdateInput_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.CloudWatchLogsUpdateInput_Enabled, v.Enabled)
+		case schemas.CloudWatchLogsUpdateInput_LogGroupName:
+			v.LogGroupName = new(string)
+			return d.ReadString(schemas.CloudWatchLogsUpdateInput_LogGroupName, v.LogGroupName)
+		case schemas.CloudWatchLogsUpdateInput_LogStreamName:
+			v.LogStreamName = new(string)
+			return d.ReadString(schemas.CloudWatchLogsUpdateInput_LogStreamName, v.LogStreamName)
+		}
+		return nil
+	})
 }
 
 // An object that represents the details of the consumer you registered. This type
@@ -61,6 +1010,50 @@ type Consumer struct {
 	ConsumerStatus ConsumerStatus
 
 	noSmithyDocumentSerde
+}
+
+func (v *Consumer) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Consumer)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Consumer) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConsumerARN != nil {
+		s.WriteString(schemas.Consumer_ConsumerARN, *v.ConsumerARN)
+	}
+	if v.ConsumerCreationTimestamp != nil {
+		s.WriteTime(schemas.Consumer_ConsumerCreationTimestamp, *v.ConsumerCreationTimestamp)
+	}
+	if v.ConsumerName != nil {
+		s.WriteString(schemas.Consumer_ConsumerName, *v.ConsumerName)
+	}
+	if v.ConsumerStatus != "" {
+		s.WriteString(schemas.Consumer_ConsumerStatus, string(v.ConsumerStatus))
+	}
+}
+func (v *Consumer) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Consumer, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Consumer_ConsumerARN:
+			v.ConsumerARN = new(string)
+			return d.ReadString(schemas.Consumer_ConsumerARN, v.ConsumerARN)
+		case schemas.Consumer_ConsumerCreationTimestamp:
+			v.ConsumerCreationTimestamp = new(time.Time)
+			return d.ReadTime(schemas.Consumer_ConsumerCreationTimestamp, v.ConsumerCreationTimestamp)
+		case schemas.Consumer_ConsumerName:
+			v.ConsumerName = new(string)
+			return d.ReadString(schemas.Consumer_ConsumerName, v.ConsumerName)
+		case schemas.Consumer_ConsumerStatus:
+			var ev string
+			if err := d.ReadString(schemas.Consumer_ConsumerStatus, &ev); err != nil {
+				return err
+			}
+			v.ConsumerStatus = ConsumerStatus(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // An object that represents the details of a registered consumer. This type of
@@ -101,6 +1094,171 @@ type ConsumerDescription struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ConsumerDescription) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConsumerDescription)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConsumerDescription) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConsumerARN != nil {
+		s.WriteString(schemas.ConsumerDescription_ConsumerARN, *v.ConsumerARN)
+	}
+	if v.ConsumerCreationTimestamp != nil {
+		s.WriteTime(schemas.ConsumerDescription_ConsumerCreationTimestamp, *v.ConsumerCreationTimestamp)
+	}
+	if v.ConsumerName != nil {
+		s.WriteString(schemas.ConsumerDescription_ConsumerName, *v.ConsumerName)
+	}
+	if v.ConsumerStatus != "" {
+		s.WriteString(schemas.ConsumerDescription_ConsumerStatus, string(v.ConsumerStatus))
+	}
+	if v.StreamARN != nil {
+		s.WriteString(schemas.ConsumerDescription_StreamARN, *v.StreamARN)
+	}
+}
+func (v *ConsumerDescription) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConsumerDescription, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConsumerDescription_ConsumerARN:
+			v.ConsumerARN = new(string)
+			return d.ReadString(schemas.ConsumerDescription_ConsumerARN, v.ConsumerARN)
+		case schemas.ConsumerDescription_ConsumerCreationTimestamp:
+			v.ConsumerCreationTimestamp = new(time.Time)
+			return d.ReadTime(schemas.ConsumerDescription_ConsumerCreationTimestamp, v.ConsumerCreationTimestamp)
+		case schemas.ConsumerDescription_ConsumerName:
+			v.ConsumerName = new(string)
+			return d.ReadString(schemas.ConsumerDescription_ConsumerName, v.ConsumerName)
+		case schemas.ConsumerDescription_ConsumerStatus:
+			var ev string
+			if err := d.ReadString(schemas.ConsumerDescription_ConsumerStatus, &ev); err != nil {
+				return err
+			}
+			v.ConsumerStatus = ConsumerStatus(ev)
+			return nil
+		case schemas.ConsumerDescription_StreamARN:
+			v.StreamARN = new(string)
+			return d.ReadString(schemas.ConsumerDescription_StreamARN, v.StreamARN)
+		}
+		return nil
+	})
+}
+
+// The dead-letter handling configuration for a queue. Each queue has built-in
+// dead-letter handling. When a record has been received MaxReceiveCount times
+// without being acknowledged, it becomes a dead-letter record, and ReceiveQueueRecordsno longer
+// returns it. The dead-letter record stays in the same queue, and you work with it
+// through ReceiveDeadLetterQueueRecords, AcknowledgeDeadLetterQueueRecords, UpdateDeadLetterQueueRecordsVisibility, and RestoreDeadLetterQueueRecords, which use the same queue ARN.
+//
+// Dead-letter handling is enabled by default, with a MaxReceiveCount of 6. To use
+// a different value, or to turn dead-letter handling off, specify this
+// configuration in QueueAttributes .
+type DeadLetterConfiguration struct {
+
+	// Whether dead-letter handling is enabled for the queue. BUILT_IN enables it:
+	// when a record has been received MaxReceiveCount times without being
+	// acknowledged, it becomes a dead-letter record and ReceiveQueueRecordsno longer returns it. NONE
+	// disables it, and an unacknowledged record continues to be redelivered until it
+	// is acknowledged or its retention period ends.
+	//
+	// This member is required.
+	TargetType TargetType
+
+	// The number of times a record can be received without being acknowledged before
+	// it becomes a dead-letter record. Required when TargetType is BUILT_IN . A queue
+	// that you create without DeadLetterConfiguration gets a MaxReceiveCount of 6.
+	MaxReceiveCount *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *DeadLetterConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeadLetterConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeadLetterConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxReceiveCount != nil {
+		s.WriteInt32(schemas.DeadLetterConfiguration_MaxReceiveCount, *v.MaxReceiveCount)
+	}
+	if v.TargetType != "" {
+		s.WriteString(schemas.DeadLetterConfiguration_TargetType, string(v.TargetType))
+	}
+}
+func (v *DeadLetterConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeadLetterConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeadLetterConfiguration_MaxReceiveCount:
+			v.MaxReceiveCount = new(int32)
+			return d.ReadInt32(schemas.DeadLetterConfiguration_MaxReceiveCount, v.MaxReceiveCount)
+		case schemas.DeadLetterConfiguration_TargetType:
+			var ev string
+			if err := d.ReadString(schemas.DeadLetterConfiguration_TargetType, &ev); err != nil {
+				return err
+			}
+			v.TargetType = TargetType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The Amazon S3 dead-letter queue configuration for records that cannot be
+// delivered.
+type DeadLetterQueueS3Configuration struct {
+
+	// The Amazon Resource Name (ARN) of the dead-letter queue Amazon S3 bucket.
+	//
+	// This member is required.
+	BucketARN *string
+
+	// The Amazon Web Services account ID of the expected owner of the dead-letter
+	// queue bucket.
+	//
+	// This member is required.
+	ExpectedBucketOwner *string
+
+	// The Amazon S3 key prefix for error records.
+	ErrorOutputPrefix *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DeadLetterQueueS3Configuration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeadLetterQueueS3Configuration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeadLetterQueueS3Configuration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BucketARN != nil {
+		s.WriteString(schemas.DeadLetterQueueS3Configuration_BucketARN, *v.BucketARN)
+	}
+	if v.ErrorOutputPrefix != nil {
+		s.WriteString(schemas.DeadLetterQueueS3Configuration_ErrorOutputPrefix, *v.ErrorOutputPrefix)
+	}
+	if v.ExpectedBucketOwner != nil {
+		s.WriteString(schemas.DeadLetterQueueS3Configuration_ExpectedBucketOwner, *v.ExpectedBucketOwner)
+	}
+}
+func (v *DeadLetterQueueS3Configuration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeadLetterQueueS3Configuration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeadLetterQueueS3Configuration_BucketARN:
+			v.BucketARN = new(string)
+			return d.ReadString(schemas.DeadLetterQueueS3Configuration_BucketARN, v.BucketARN)
+		case schemas.DeadLetterQueueS3Configuration_ErrorOutputPrefix:
+			v.ErrorOutputPrefix = new(string)
+			return d.ReadString(schemas.DeadLetterQueueS3Configuration_ErrorOutputPrefix, v.ErrorOutputPrefix)
+		case schemas.DeadLetterQueueS3Configuration_ExpectedBucketOwner:
+			v.ExpectedBucketOwner = new(string)
+			return d.ReadString(schemas.DeadLetterQueueS3Configuration_ExpectedBucketOwner, v.ExpectedBucketOwner)
+		}
+		return nil
+	})
+}
+
 // Represents enhanced metrics types.
 type EnhancedMetrics struct {
 
@@ -133,6 +1291,27 @@ type EnhancedMetrics struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EnhancedMetrics) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EnhancedMetrics)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EnhancedMetrics) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ShardLevelMetrics != nil {
+		serializeMetricsNameList(s, schemas.EnhancedMetrics_ShardLevelMetrics, v.ShardLevelMetrics)
+	}
+}
+func (v *EnhancedMetrics) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EnhancedMetrics, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EnhancedMetrics_ShardLevelMetrics:
+			return deserializeMetricsNameList(d, schemas.EnhancedMetrics_ShardLevelMetrics, &v.ShardLevelMetrics)
+		}
+		return nil
+	})
+}
+
 // The range of possible hash key values for the shard, which is a set of ordered
 // contiguous positive integers.
 type HashKeyRange struct {
@@ -148,6 +1327,34 @@ type HashKeyRange struct {
 	StartingHashKey *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *HashKeyRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HashKeyRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HashKeyRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndingHashKey != nil {
+		s.WriteString(schemas.HashKeyRange_EndingHashKey, *v.EndingHashKey)
+	}
+	if v.StartingHashKey != nil {
+		s.WriteString(schemas.HashKeyRange_StartingHashKey, *v.StartingHashKey)
+	}
+}
+func (v *HashKeyRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HashKeyRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HashKeyRange_EndingHashKey:
+			v.EndingHashKey = new(string)
+			return d.ReadString(schemas.HashKeyRange_EndingHashKey, v.EndingHashKey)
+		case schemas.HashKeyRange_StartingHashKey:
+			v.StartingHashKey = new(string)
+			return d.ReadString(schemas.HashKeyRange_StartingHashKey, v.StartingHashKey)
+		}
+		return nil
+	})
 }
 
 // Represents the request parameters for configuring minimum throughput billing
@@ -175,6 +1382,32 @@ type MinimumThroughputBillingCommitmentInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MinimumThroughputBillingCommitmentInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MinimumThroughputBillingCommitmentInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MinimumThroughputBillingCommitmentInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.MinimumThroughputBillingCommitmentInput_Status, string(v.Status))
+	}
+}
+func (v *MinimumThroughputBillingCommitmentInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MinimumThroughputBillingCommitmentInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MinimumThroughputBillingCommitmentInput_Status:
+			var ev string
+			if err := d.ReadString(schemas.MinimumThroughputBillingCommitmentInput_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = MinimumThroughputBillingCommitmentInputStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Represents the current status of minimum throughput billing commitment for an
 // account.
 type MinimumThroughputBillingCommitmentOutput struct {
@@ -196,6 +1429,131 @@ type MinimumThroughputBillingCommitmentOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MinimumThroughputBillingCommitmentOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MinimumThroughputBillingCommitmentOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MinimumThroughputBillingCommitmentOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EarliestAllowedEndAt != nil {
+		s.WriteTime(schemas.MinimumThroughputBillingCommitmentOutput_EarliestAllowedEndAt, *v.EarliestAllowedEndAt)
+	}
+	if v.EndedAt != nil {
+		s.WriteTime(schemas.MinimumThroughputBillingCommitmentOutput_EndedAt, *v.EndedAt)
+	}
+	if v.StartedAt != nil {
+		s.WriteTime(schemas.MinimumThroughputBillingCommitmentOutput_StartedAt, *v.StartedAt)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.MinimumThroughputBillingCommitmentOutput_Status, string(v.Status))
+	}
+}
+func (v *MinimumThroughputBillingCommitmentOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MinimumThroughputBillingCommitmentOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MinimumThroughputBillingCommitmentOutput_EarliestAllowedEndAt:
+			v.EarliestAllowedEndAt = new(time.Time)
+			return d.ReadTime(schemas.MinimumThroughputBillingCommitmentOutput_EarliestAllowedEndAt, v.EarliestAllowedEndAt)
+		case schemas.MinimumThroughputBillingCommitmentOutput_EndedAt:
+			v.EndedAt = new(time.Time)
+			return d.ReadTime(schemas.MinimumThroughputBillingCommitmentOutput_EndedAt, v.EndedAt)
+		case schemas.MinimumThroughputBillingCommitmentOutput_StartedAt:
+			v.StartedAt = new(time.Time)
+			return d.ReadTime(schemas.MinimumThroughputBillingCommitmentOutput_StartedAt, v.StartedAt)
+		case schemas.MinimumThroughputBillingCommitmentOutput_Status:
+			var ev string
+			if err := d.ReadString(schemas.MinimumThroughputBillingCommitmentOutput_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = MinimumThroughputBillingCommitmentOutputStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Specifies a single partition field.
+type PartitionField struct {
+
+	// The name of the source column used for partitioning. This column must be of the
+	// timestamptz type.
+	//
+	// This member is required.
+	SourceName *string
+
+	// The partition transform to apply. The only valid value is TIME_HOUR .
+	//
+	// This member is required.
+	Transform PartitionTransform
+
+	noSmithyDocumentSerde
+}
+
+func (v *PartitionField) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PartitionField)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PartitionField) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SourceName != nil {
+		s.WriteString(schemas.PartitionField_SourceName, *v.SourceName)
+	}
+	if v.Transform != "" {
+		s.WriteString(schemas.PartitionField_Transform, string(v.Transform))
+	}
+}
+func (v *PartitionField) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PartitionField, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PartitionField_SourceName:
+			v.SourceName = new(string)
+			return d.ReadString(schemas.PartitionField_SourceName, v.SourceName)
+		case schemas.PartitionField_Transform:
+			var ev string
+			if err := d.ReadString(schemas.PartitionField_Transform, &ev); err != nil {
+				return err
+			}
+			v.Transform = PartitionTransform(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Specifies how the destination table is partitioned.
+type PartitionSpec struct {
+
+	// The list of partition fields.
+	//
+	// This member is required.
+	PartitionFields []PartitionField
+
+	noSmithyDocumentSerde
+}
+
+func (v *PartitionSpec) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PartitionSpec)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PartitionSpec) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PartitionFields != nil {
+		serializePartitionFieldList(s, schemas.PartitionSpec_PartitionFields, v.PartitionFields)
+	}
+}
+func (v *PartitionSpec) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PartitionSpec, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PartitionSpec_PartitionFields:
+			return deserializePartitionFieldList(d, schemas.PartitionSpec_PartitionFields, &v.PartitionFields)
+		}
+		return nil
+	})
+}
+
 // Represents the output for PutRecords .
 type PutRecordsRequestEntry struct {
 
@@ -207,6 +1565,10 @@ type PutRecordsRequestEntry struct {
 	// This member is required.
 	Data []byte
 
+	// The hash value used to determine explicitly the shard that the data record is
+	// assigned to by overriding the partition key hash.
+	ExplicitHashKey *string
+
 	// Determines which shard in the stream the data record is assigned to. Partition
 	// keys are Unicode strings with a maximum length limit of 256 characters for each
 	// key. Amazon Kinesis Data Streams uses the partition key as input to a hash
@@ -216,14 +1578,49 @@ type PutRecordsRequestEntry struct {
 	// hashing mechanism, all data records with the same partition key map to the same
 	// shard within the stream.
 	//
-	// This member is required.
+	// If the stream uses the USER_PARTITION_KEY record distribution strategy (the
+	// default), a partition key is required for each record. If the stream uses the
+	// AUTO record distribution strategy, the partition key is optional and any value
+	// you provide is ignored, along with any ExplicitHashKey you provide. In that
+	// case, Amazon Kinesis Data Streams distributes records across shards using
+	// service-managed algorithms. For more information, see
+	// UpdateStreamRecordDistributionStrategy .
 	PartitionKey *string
 
-	// The hash value used to determine explicitly the shard that the data record is
-	// assigned to by overriding the partition key hash.
-	ExplicitHashKey *string
-
 	noSmithyDocumentSerde
+}
+
+func (v *PutRecordsRequestEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PutRecordsRequestEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutRecordsRequestEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Data != nil {
+		s.WriteBlob(schemas.PutRecordsRequestEntry_Data, v.Data)
+	}
+	if v.ExplicitHashKey != nil {
+		s.WriteString(schemas.PutRecordsRequestEntry_ExplicitHashKey, *v.ExplicitHashKey)
+	}
+	if v.PartitionKey != nil {
+		s.WriteString(schemas.PutRecordsRequestEntry_PartitionKey, *v.PartitionKey)
+	}
+}
+func (v *PutRecordsRequestEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PutRecordsRequestEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PutRecordsRequestEntry_Data:
+			return d.ReadBlob(schemas.PutRecordsRequestEntry_Data, &v.Data)
+		case schemas.PutRecordsRequestEntry_ExplicitHashKey:
+			v.ExplicitHashKey = new(string)
+			return d.ReadString(schemas.PutRecordsRequestEntry_ExplicitHashKey, v.ExplicitHashKey)
+		case schemas.PutRecordsRequestEntry_PartitionKey:
+			v.PartitionKey = new(string)
+			return d.ReadString(schemas.PutRecordsRequestEntry_PartitionKey, v.PartitionKey)
+		}
+		return nil
+	})
 }
 
 // Represents the result of an individual record from a PutRecords request. A
@@ -251,6 +1648,575 @@ type PutRecordsResultEntry struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PutRecordsResultEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PutRecordsResultEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutRecordsResultEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != nil {
+		s.WriteString(schemas.PutRecordsResultEntry_ErrorCode, *v.ErrorCode)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.PutRecordsResultEntry_ErrorMessage, *v.ErrorMessage)
+	}
+	if v.SequenceNumber != nil {
+		s.WriteString(schemas.PutRecordsResultEntry_SequenceNumber, *v.SequenceNumber)
+	}
+	if v.ShardId != nil {
+		s.WriteString(schemas.PutRecordsResultEntry_ShardId, *v.ShardId)
+	}
+}
+func (v *PutRecordsResultEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PutRecordsResultEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PutRecordsResultEntry_ErrorCode:
+			v.ErrorCode = new(string)
+			return d.ReadString(schemas.PutRecordsResultEntry_ErrorCode, v.ErrorCode)
+		case schemas.PutRecordsResultEntry_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.PutRecordsResultEntry_ErrorMessage, v.ErrorMessage)
+		case schemas.PutRecordsResultEntry_SequenceNumber:
+			v.SequenceNumber = new(string)
+			return d.ReadString(schemas.PutRecordsResultEntry_SequenceNumber, v.SequenceNumber)
+		case schemas.PutRecordsResultEntry_ShardId:
+			v.ShardId = new(string)
+			return d.ReadString(schemas.PutRecordsResultEntry_ShardId, v.ShardId)
+		}
+		return nil
+	})
+}
+
+// The configuration attributes for a queue.
+type QueueAttributes struct {
+
+	// The dead-letter handling configuration for the queue. If you omit this
+	// attribute, dead-letter handling is enabled with a MaxReceiveCount of 6. If you
+	// specify it with a TargetType of BUILT_IN , you must also specify MaxReceiveCount
+	// .
+	DeadLetterConfiguration *DeadLetterConfiguration
+
+	// The duration, in seconds, that a record is in flight and not visible to any
+	// consumer instance after it is received. A record that is not acknowledged before
+	// this duration elapses becomes visible in the queue again and can be received by
+	// any consumer instance. If you omit this attribute when you create a queue, the
+	// queue uses 30 seconds.
+	VisibilityTimeoutSeconds *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *QueueAttributes) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueueAttributes)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueueAttributes) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeadLetterConfiguration != nil {
+		s.WriteStruct(schemas.QueueAttributes_DeadLetterConfiguration)
+		v.DeadLetterConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VisibilityTimeoutSeconds != nil {
+		s.WriteInt32(schemas.QueueAttributes_VisibilityTimeoutSeconds, *v.VisibilityTimeoutSeconds)
+	}
+}
+func (v *QueueAttributes) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueueAttributes, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueueAttributes_DeadLetterConfiguration:
+			v.DeadLetterConfiguration = &DeadLetterConfiguration{}
+			return v.DeadLetterConfiguration.Deserialize(d)
+		case schemas.QueueAttributes_VisibilityTimeoutSeconds:
+			v.VisibilityTimeoutSeconds = new(int32)
+			return d.ReadInt32(schemas.QueueAttributes_VisibilityTimeoutSeconds, v.VisibilityTimeoutSeconds)
+		}
+		return nil
+	})
+}
+
+// A description of a queue. Returned by CreateQueue, UpdateQueue, and DescribeQueue.
+type QueueDescription struct {
+
+	// The ARN of the queue. The resource identifier in the ARN is generated when the
+	// queue is created and is not derived from QueueName . Use the returned QueueARN
+	// to identify the queue in subsequent requests.
+	//
+	// This member is required.
+	QueueARN *string
+
+	// The time the queue was created.
+	//
+	// This member is required.
+	QueueCreationTimestamp *time.Time
+
+	// The name of the queue.
+	//
+	// This member is required.
+	QueueName *string
+
+	// The current status of the queue.
+	//
+	// This member is required.
+	QueueStatus QueueStatus
+
+	// The data stream the queue delivers records from, and the position in that
+	// stream where delivery begins. The list contains exactly one entry, because a
+	// queue delivers records from a single data stream.
+	//
+	// This member is required.
+	StreamConfigurationList []QueueStreamConfiguration
+
+	// The configuration attributes of the queue.
+	QueueAttributes *QueueAttributes
+
+	noSmithyDocumentSerde
+}
+
+func (v *QueueDescription) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueueDescription)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueueDescription) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.QueueARN != nil {
+		s.WriteString(schemas.QueueDescription_QueueARN, *v.QueueARN)
+	}
+	if v.QueueAttributes != nil {
+		s.WriteStruct(schemas.QueueDescription_QueueAttributes)
+		v.QueueAttributes.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.QueueCreationTimestamp != nil {
+		s.WriteTime(schemas.QueueDescription_QueueCreationTimestamp, *v.QueueCreationTimestamp)
+	}
+	if v.QueueName != nil {
+		s.WriteString(schemas.QueueDescription_QueueName, *v.QueueName)
+	}
+	if v.QueueStatus != "" {
+		s.WriteString(schemas.QueueDescription_QueueStatus, string(v.QueueStatus))
+	}
+	if v.StreamConfigurationList != nil {
+		serializeQueueStreamConfigurationList(s, schemas.QueueDescription_StreamConfigurationList, v.StreamConfigurationList)
+	}
+}
+func (v *QueueDescription) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueueDescription, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueueDescription_QueueARN:
+			v.QueueARN = new(string)
+			return d.ReadString(schemas.QueueDescription_QueueARN, v.QueueARN)
+		case schemas.QueueDescription_QueueAttributes:
+			v.QueueAttributes = &QueueAttributes{}
+			return v.QueueAttributes.Deserialize(d)
+		case schemas.QueueDescription_QueueCreationTimestamp:
+			v.QueueCreationTimestamp = new(time.Time)
+			return d.ReadTime(schemas.QueueDescription_QueueCreationTimestamp, v.QueueCreationTimestamp)
+		case schemas.QueueDescription_QueueName:
+			v.QueueName = new(string)
+			return d.ReadString(schemas.QueueDescription_QueueName, v.QueueName)
+		case schemas.QueueDescription_QueueStatus:
+			var ev string
+			if err := d.ReadString(schemas.QueueDescription_QueueStatus, &ev); err != nil {
+				return err
+			}
+			v.QueueStatus = QueueStatus(ev)
+			return nil
+		case schemas.QueueDescription_StreamConfigurationList:
+			return deserializeQueueStreamConfigurationList(d, schemas.QueueDescription_StreamConfigurationList, &v.StreamConfigurationList)
+		}
+		return nil
+	})
+}
+
+// A data stream record, as delivered through a queue.
+type QueueRecord struct {
+
+	// The approximate time the record arrived in the data stream. The difference
+	// between this value and the current time is how long the record took to reach
+	// your queue consumer.
+	//
+	// This member is required.
+	ApproximateArrivalTimestamp *time.Time
+
+	// The data blob of the record. Amazon Kinesis Data Streams does not inspect,
+	// interpret, or change the data.
+	//
+	// This member is required.
+	Data []byte
+
+	// The approximate time the record was first received from the queue.
+	//
+	// This member is required.
+	FirstReceiveTimestamp *time.Time
+
+	// The identifier you use to acknowledge this record, change its visibility, or
+	// restore it after it becomes a dead-letter record. A new receipt handle is issued
+	// each time the record is received.
+	//
+	// This member is required.
+	ReceiptHandle *string
+
+	// The number of times this record has been received without being acknowledged.
+	//
+	// This member is required.
+	ReceiveCount *int32
+
+	// The unique identifier of the record. This value stays the same across every
+	// delivery of the record, and it is the same in every queue on the stream that
+	// delivers the record. To identify a single delivery, use ReceiptHandle instead.
+	//
+	// This member is required.
+	RecordId *string
+
+	// The partition key the record was written to the data stream with.
+	PartitionKey *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *QueueRecord) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueueRecord)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueueRecord) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApproximateArrivalTimestamp != nil {
+		s.WriteTime(schemas.QueueRecord_ApproximateArrivalTimestamp, *v.ApproximateArrivalTimestamp)
+	}
+	if v.Data != nil {
+		s.WriteBlob(schemas.QueueRecord_Data, v.Data)
+	}
+	if v.FirstReceiveTimestamp != nil {
+		s.WriteTime(schemas.QueueRecord_FirstReceiveTimestamp, *v.FirstReceiveTimestamp)
+	}
+	if v.PartitionKey != nil {
+		s.WriteString(schemas.QueueRecord_PartitionKey, *v.PartitionKey)
+	}
+	if v.ReceiptHandle != nil {
+		s.WriteString(schemas.QueueRecord_ReceiptHandle, *v.ReceiptHandle)
+	}
+	if v.ReceiveCount != nil {
+		s.WriteInt32(schemas.QueueRecord_ReceiveCount, *v.ReceiveCount)
+	}
+	if v.RecordId != nil {
+		s.WriteString(schemas.QueueRecord_RecordId, *v.RecordId)
+	}
+}
+func (v *QueueRecord) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueueRecord, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueueRecord_ApproximateArrivalTimestamp:
+			v.ApproximateArrivalTimestamp = new(time.Time)
+			return d.ReadTime(schemas.QueueRecord_ApproximateArrivalTimestamp, v.ApproximateArrivalTimestamp)
+		case schemas.QueueRecord_Data:
+			return d.ReadBlob(schemas.QueueRecord_Data, &v.Data)
+		case schemas.QueueRecord_FirstReceiveTimestamp:
+			v.FirstReceiveTimestamp = new(time.Time)
+			return d.ReadTime(schemas.QueueRecord_FirstReceiveTimestamp, v.FirstReceiveTimestamp)
+		case schemas.QueueRecord_PartitionKey:
+			v.PartitionKey = new(string)
+			return d.ReadString(schemas.QueueRecord_PartitionKey, v.PartitionKey)
+		case schemas.QueueRecord_ReceiptHandle:
+			v.ReceiptHandle = new(string)
+			return d.ReadString(schemas.QueueRecord_ReceiptHandle, v.ReceiptHandle)
+		case schemas.QueueRecord_ReceiveCount:
+			v.ReceiveCount = new(int32)
+			return d.ReadInt32(schemas.QueueRecord_ReceiveCount, v.ReceiveCount)
+		case schemas.QueueRecord_RecordId:
+			v.RecordId = new(string)
+			return d.ReadString(schemas.QueueRecord_RecordId, v.RecordId)
+		}
+		return nil
+	})
+}
+
+// The position in a data stream from which a queue begins delivering records.
+type QueueStartingPosition struct {
+
+	// You can set the starting position to one of the following values:
+	//
+	// LATEST : Delivers records that arrive after you create the queue. This is the
+	// default.
+	//
+	// TRIM_HORIZON : Start delivering at the last untrimmed record in the stream,
+	// which is the oldest record the stream still retains.
+	//
+	// AT_TIMESTAMP : Delivers records that arrive at or after a time stamp that you
+	// provide.
+	//
+	// This member is required.
+	Type QueueStartingPositionType
+
+	// The approximate time from which the queue begins delivering records. Records
+	// that arrive at approximately this time or later are delivered.
+	//
+	// In a request, specify this value only when Type is AT_TIMESTAMP . It is required
+	// in that case, and specifying it for any other type returns a ValidationException
+	// .
+	//
+	// In a response, this value is approximate and reflects the queue's effective
+	// starting position. While the queue is CREATING , the response echoes what you
+	// configured: for AT_TIMESTAMP , the timestamp you provided, and for TRIM_HORIZON
+	// and LATEST , this member is absent because the effective position is not yet
+	// determined. Once the queue is ACTIVE , the response always includes this member.
+	// For AT_TIMESTAMP , it is the timestamp you provided or the earliest time the
+	// stream can be read from, whichever is later.
+	Timestamp *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *QueueStartingPosition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueueStartingPosition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueueStartingPosition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.QueueStartingPosition_Timestamp, *v.Timestamp)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.QueueStartingPosition_Type, string(v.Type))
+	}
+}
+func (v *QueueStartingPosition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueueStartingPosition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueueStartingPosition_Timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.QueueStartingPosition_Timestamp, v.Timestamp)
+		case schemas.QueueStartingPosition_Type:
+			var ev string
+			if err := d.ReadString(schemas.QueueStartingPosition_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = QueueStartingPositionType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The data stream a queue delivers records from, and the position in that stream
+// where delivery begins.
+type QueueStreamConfiguration struct {
+
+	// The ARN of the data stream.
+	//
+	// This member is required.
+	StreamARN *string
+
+	// The position in the stream from which the queue begins delivering records. The
+	// default is LATEST .
+	StartingPosition *QueueStartingPosition
+
+	noSmithyDocumentSerde
+}
+
+func (v *QueueStreamConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueueStreamConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueueStreamConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StartingPosition != nil {
+		s.WriteStruct(schemas.QueueStreamConfiguration_StartingPosition)
+		v.StartingPosition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StreamARN != nil {
+		s.WriteString(schemas.QueueStreamConfiguration_StreamARN, *v.StreamARN)
+	}
+}
+func (v *QueueStreamConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueueStreamConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueueStreamConfiguration_StartingPosition:
+			v.StartingPosition = &QueueStartingPosition{}
+			return v.StartingPosition.Deserialize(d)
+		case schemas.QueueStreamConfiguration_StreamARN:
+			v.StreamARN = new(string)
+			return d.ReadString(schemas.QueueStreamConfiguration_StreamARN, v.StreamARN)
+		}
+		return nil
+	})
+}
+
+// Filters the queues returned by ListQueues to those created on a particular data stream.
+type QueueStreamFilter struct {
+
+	// The ARN of the data stream to filter on.
+	//
+	// This member is required.
+	StreamARN *string
+
+	// The time the data stream was created. Specify this value to distinguish between
+	// a deleted stream and a stream that was recreated with the same name.
+	StreamCreationTimestamp *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *QueueStreamFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueueStreamFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueueStreamFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StreamARN != nil {
+		s.WriteString(schemas.QueueStreamFilter_StreamARN, *v.StreamARN)
+	}
+	if v.StreamCreationTimestamp != nil {
+		s.WriteTime(schemas.QueueStreamFilter_StreamCreationTimestamp, *v.StreamCreationTimestamp)
+	}
+}
+func (v *QueueStreamFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueueStreamFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueueStreamFilter_StreamARN:
+			v.StreamARN = new(string)
+			return d.ReadString(schemas.QueueStreamFilter_StreamARN, v.StreamARN)
+		case schemas.QueueStreamFilter_StreamCreationTimestamp:
+			v.StreamCreationTimestamp = new(time.Time)
+			return d.ReadTime(schemas.QueueStreamFilter_StreamCreationTimestamp, v.StreamCreationTimestamp)
+		}
+		return nil
+	})
+}
+
+// Identifies a data stream associated with a queue.
+type QueueStreamIdentifier struct {
+
+	// The ARN of the data stream.
+	//
+	// This member is required.
+	StreamARN *string
+
+	// The time the data stream was created.
+	//
+	// This member is required.
+	StreamCreationTimestamp *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *QueueStreamIdentifier) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueueStreamIdentifier)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueueStreamIdentifier) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StreamARN != nil {
+		s.WriteString(schemas.QueueStreamIdentifier_StreamARN, *v.StreamARN)
+	}
+	if v.StreamCreationTimestamp != nil {
+		s.WriteTime(schemas.QueueStreamIdentifier_StreamCreationTimestamp, *v.StreamCreationTimestamp)
+	}
+}
+func (v *QueueStreamIdentifier) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueueStreamIdentifier, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueueStreamIdentifier_StreamARN:
+			v.StreamARN = new(string)
+			return d.ReadString(schemas.QueueStreamIdentifier_StreamARN, v.StreamARN)
+		case schemas.QueueStreamIdentifier_StreamCreationTimestamp:
+			v.StreamCreationTimestamp = new(time.Time)
+			return d.ReadTime(schemas.QueueStreamIdentifier_StreamCreationTimestamp, v.StreamCreationTimestamp)
+		}
+		return nil
+	})
+}
+
+// A summary of a queue. Returned by ListQueues. To retrieve a queue's configuration
+// attributes, use DescribeQueue.
+type QueueSummary struct {
+
+	// The ARN of the queue.
+	//
+	// This member is required.
+	QueueARN *string
+
+	// The time the queue was created.
+	//
+	// This member is required.
+	QueueCreationTimestamp *time.Time
+
+	// The name of the queue.
+	//
+	// This member is required.
+	QueueName *string
+
+	// The current status of the queue.
+	//
+	// This member is required.
+	QueueStatus QueueStatus
+
+	// The data stream the queue delivers records from.
+	//
+	// This member is required.
+	Streams []QueueStreamIdentifier
+
+	noSmithyDocumentSerde
+}
+
+func (v *QueueSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueueSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueueSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.QueueARN != nil {
+		s.WriteString(schemas.QueueSummary_QueueARN, *v.QueueARN)
+	}
+	if v.QueueCreationTimestamp != nil {
+		s.WriteTime(schemas.QueueSummary_QueueCreationTimestamp, *v.QueueCreationTimestamp)
+	}
+	if v.QueueName != nil {
+		s.WriteString(schemas.QueueSummary_QueueName, *v.QueueName)
+	}
+	if v.QueueStatus != "" {
+		s.WriteString(schemas.QueueSummary_QueueStatus, string(v.QueueStatus))
+	}
+	if v.Streams != nil {
+		serializeQueueStreamIdentifierList(s, schemas.QueueSummary_Streams, v.Streams)
+	}
+}
+func (v *QueueSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueueSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueueSummary_QueueARN:
+			v.QueueARN = new(string)
+			return d.ReadString(schemas.QueueSummary_QueueARN, v.QueueARN)
+		case schemas.QueueSummary_QueueCreationTimestamp:
+			v.QueueCreationTimestamp = new(time.Time)
+			return d.ReadTime(schemas.QueueSummary_QueueCreationTimestamp, v.QueueCreationTimestamp)
+		case schemas.QueueSummary_QueueName:
+			v.QueueName = new(string)
+			return d.ReadString(schemas.QueueSummary_QueueName, v.QueueName)
+		case schemas.QueueSummary_QueueStatus:
+			var ev string
+			if err := d.ReadString(schemas.QueueSummary_QueueStatus, &ev); err != nil {
+				return err
+			}
+			v.QueueStatus = QueueStatus(ev)
+			return nil
+		case schemas.QueueSummary_Streams:
+			return deserializeQueueStreamIdentifierList(d, schemas.QueueSummary_Streams, &v.Streams)
+		}
+		return nil
+	})
+}
+
 // The unit of data of the Kinesis data stream, which is composed of a sequence
 // number, a partition key, and a data blob.
 type Record struct {
@@ -259,15 +2225,10 @@ type Record struct {
 	// Data Streams, which does not inspect, interpret, or change the data in the blob
 	// in any way. When the data blob (the payload before base64-encoding) is added to
 	// the partition key size, the total size must not exceed the maximum record size
-	// (1 MiB).
+	// (10 MiB).
 	//
 	// This member is required.
 	Data []byte
-
-	// Identifies which shard in the stream the data record is assigned to.
-	//
-	// This member is required.
-	PartitionKey *string
 
 	// The unique identifier of the record within its shard.
 	//
@@ -286,7 +2247,730 @@ type Record struct {
 	//   customer-managed Amazon Web Services KMS key.
 	EncryptionType EncryptionType
 
+	// Identifies which shard in the stream the data record is assigned to.
+	//
+	// For a stream that uses the AUTO record distribution strategy, this value is not
+	// returned if the producer did not provide a partition key when writing the
+	// record. If the producer provided a partition key, the original value is returned
+	// even though it was not used to determine shard placement.
+	PartitionKey *string
+
 	noSmithyDocumentSerde
+}
+
+func (v *Record) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Record)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Record) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApproximateArrivalTimestamp != nil {
+		s.WriteTime(schemas.Record_ApproximateArrivalTimestamp, *v.ApproximateArrivalTimestamp)
+	}
+	if v.Data != nil {
+		s.WriteBlob(schemas.Record_Data, v.Data)
+	}
+	if v.EncryptionType != "" {
+		s.WriteString(schemas.Record_EncryptionType, string(v.EncryptionType))
+	}
+	if v.PartitionKey != nil {
+		s.WriteString(schemas.Record_PartitionKey, *v.PartitionKey)
+	}
+	if v.SequenceNumber != nil {
+		s.WriteString(schemas.Record_SequenceNumber, *v.SequenceNumber)
+	}
+}
+func (v *Record) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Record, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Record_ApproximateArrivalTimestamp:
+			v.ApproximateArrivalTimestamp = new(time.Time)
+			return d.ReadTime(schemas.Record_ApproximateArrivalTimestamp, v.ApproximateArrivalTimestamp)
+		case schemas.Record_Data:
+			return d.ReadBlob(schemas.Record_Data, &v.Data)
+		case schemas.Record_EncryptionType:
+			var ev string
+			if err := d.ReadString(schemas.Record_EncryptionType, &ev); err != nil {
+				return err
+			}
+			v.EncryptionType = EncryptionType(ev)
+			return nil
+		case schemas.Record_PartitionKey:
+			v.PartitionKey = new(string)
+			return d.ReadString(schemas.Record_PartitionKey, v.PartitionKey)
+		case schemas.Record_SequenceNumber:
+			v.SequenceNumber = new(string)
+			return d.ReadString(schemas.Record_SequenceNumber, v.SequenceNumber)
+		}
+		return nil
+	})
+}
+
+// Specifies the format of records read from the source stream.
+type RecordConfiguration struct {
+
+	// The format of records on the source stream. Valid values:
+	//
+	//   - GSR_JSON - Supported only for streaming table (Amazon S3 Tables)
+	//   destinations.
+	//
+	//   - JSON - Supported for both general purpose Amazon S3 and streaming table
+	//   destinations.
+	//
+	//   - STRING - Supported only for general purpose Amazon S3 destinations.
+	//
+	//   - BYTE_ARRAY - Supported only for general purpose Amazon S3 destinations.
+	//
+	// This member is required.
+	RecordFormatType RecordFormatType
+
+	// The Amazon Resource Name (ARN) of the Amazon Web Services Glue Schema Registry
+	// schema used to validate records. Required when the channel destination is a
+	// streaming table.
+	GSRSchemaARN *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RecordConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecordConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecordConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GSRSchemaARN != nil {
+		s.WriteString(schemas.RecordConfiguration_GSRSchemaARN, *v.GSRSchemaARN)
+	}
+	if v.RecordFormatType != "" {
+		s.WriteString(schemas.RecordConfiguration_RecordFormatType, string(v.RecordFormatType))
+	}
+}
+func (v *RecordConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RecordConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RecordConfiguration_GSRSchemaARN:
+			v.GSRSchemaARN = new(string)
+			return d.ReadString(schemas.RecordConfiguration_GSRSchemaARN, v.GSRSchemaARN)
+		case schemas.RecordConfiguration_RecordFormatType:
+			var ev string
+			if err := d.ReadString(schemas.RecordConfiguration_RecordFormatType, &ev); err != nil {
+				return err
+			}
+			v.RecordFormatType = RecordFormatType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A dead-letter record that was not restored, and why.
+type RestoreDeadLetterQueueRecordsErrorEntry struct {
+
+	// A code identifying the type of failure. One of ResourceNotFoundException ,
+	// InvalidArgumentException , ThrottlingException , or InternalFailureException .
+	//
+	// This member is required.
+	ErrorCode *string
+
+	// The receipt handle of the record that was not restored.
+	//
+	// This member is required.
+	ReceiptHandle *string
+
+	// A description of the cause of the failure.
+	ErrorMessage *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RestoreDeadLetterQueueRecordsErrorEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RestoreDeadLetterQueueRecordsErrorEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RestoreDeadLetterQueueRecordsErrorEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != nil {
+		s.WriteString(schemas.RestoreDeadLetterQueueRecordsErrorEntry_ErrorCode, *v.ErrorCode)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.RestoreDeadLetterQueueRecordsErrorEntry_ErrorMessage, *v.ErrorMessage)
+	}
+	if v.ReceiptHandle != nil {
+		s.WriteString(schemas.RestoreDeadLetterQueueRecordsErrorEntry_ReceiptHandle, *v.ReceiptHandle)
+	}
+}
+func (v *RestoreDeadLetterQueueRecordsErrorEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RestoreDeadLetterQueueRecordsErrorEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RestoreDeadLetterQueueRecordsErrorEntry_ErrorCode:
+			v.ErrorCode = new(string)
+			return d.ReadString(schemas.RestoreDeadLetterQueueRecordsErrorEntry_ErrorCode, v.ErrorCode)
+		case schemas.RestoreDeadLetterQueueRecordsErrorEntry_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.RestoreDeadLetterQueueRecordsErrorEntry_ErrorMessage, v.ErrorMessage)
+		case schemas.RestoreDeadLetterQueueRecordsErrorEntry_ReceiptHandle:
+			v.ReceiptHandle = new(string)
+			return d.ReadString(schemas.RestoreDeadLetterQueueRecordsErrorEntry_ReceiptHandle, v.ReceiptHandle)
+		}
+		return nil
+	})
+}
+
+// A dead-letter record to restore, identified by its receipt handle.
+type RestoreDeadLetterQueueRecordsRequestEntry struct {
+
+	// The receipt handle of the record to restore, as returned by ReceiveDeadLetterQueueRecords.
+	//
+	// This member is required.
+	ReceiptHandle *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RestoreDeadLetterQueueRecordsRequestEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RestoreDeadLetterQueueRecordsRequestEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RestoreDeadLetterQueueRecordsRequestEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReceiptHandle != nil {
+		s.WriteString(schemas.RestoreDeadLetterQueueRecordsRequestEntry_ReceiptHandle, *v.ReceiptHandle)
+	}
+}
+func (v *RestoreDeadLetterQueueRecordsRequestEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RestoreDeadLetterQueueRecordsRequestEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RestoreDeadLetterQueueRecordsRequestEntry_ReceiptHandle:
+			v.ReceiptHandle = new(string)
+			return d.ReadString(schemas.RestoreDeadLetterQueueRecordsRequestEntry_ReceiptHandle, v.ReceiptHandle)
+		}
+		return nil
+	})
+}
+
+// A dead-letter record that was restored.
+type RestoreDeadLetterQueueRecordsResultEntry struct {
+
+	// The receipt handle of the record that was restored.
+	//
+	// This member is required.
+	ReceiptHandle *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RestoreDeadLetterQueueRecordsResultEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RestoreDeadLetterQueueRecordsResultEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RestoreDeadLetterQueueRecordsResultEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReceiptHandle != nil {
+		s.WriteString(schemas.RestoreDeadLetterQueueRecordsResultEntry_ReceiptHandle, *v.ReceiptHandle)
+	}
+}
+func (v *RestoreDeadLetterQueueRecordsResultEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RestoreDeadLetterQueueRecordsResultEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RestoreDeadLetterQueueRecordsResultEntry_ReceiptHandle:
+			v.ReceiptHandle = new(string)
+			return d.ReadString(schemas.RestoreDeadLetterQueueRecordsResultEntry_ReceiptHandle, v.ReceiptHandle)
+		}
+		return nil
+	})
+}
+
+// The configuration for delivery to a general purpose Amazon S3 bucket. Used in CreateChannel.
+type S3DestinationConfiguration struct {
+
+	// The Amazon S3 storage configuration for the channel.
+	//
+	// This member is required.
+	StorageConfiguration *S3StorageConfiguration
+
+	// The maximum age, in seconds, of undelivered data before the channel delivers it
+	// to the destination. The default value is 300 seconds.
+	DataFreshnessInSeconds *int32
+
+	// The dead-letter queue configuration for records that cannot be delivered.
+	// Optional for general purpose Amazon S3 destinations. If not specified, it
+	// defaults to the destination bucket with an error prefix.
+	DeadLetterQueueS3Configuration *DeadLetterQueueS3Configuration
+
+	noSmithyDocumentSerde
+}
+
+func (v *S3DestinationConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.S3DestinationConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *S3DestinationConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataFreshnessInSeconds != nil {
+		s.WriteInt32(schemas.S3DestinationConfiguration_DataFreshnessInSeconds, *v.DataFreshnessInSeconds)
+	}
+	if v.DeadLetterQueueS3Configuration != nil {
+		s.WriteStruct(schemas.S3DestinationConfiguration_DeadLetterQueueS3Configuration)
+		v.DeadLetterQueueS3Configuration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StorageConfiguration != nil {
+		s.WriteStruct(schemas.S3DestinationConfiguration_StorageConfiguration)
+		v.StorageConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *S3DestinationConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.S3DestinationConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.S3DestinationConfiguration_DataFreshnessInSeconds:
+			v.DataFreshnessInSeconds = new(int32)
+			return d.ReadInt32(schemas.S3DestinationConfiguration_DataFreshnessInSeconds, v.DataFreshnessInSeconds)
+		case schemas.S3DestinationConfiguration_DeadLetterQueueS3Configuration:
+			v.DeadLetterQueueS3Configuration = &DeadLetterQueueS3Configuration{}
+			return v.DeadLetterQueueS3Configuration.Deserialize(d)
+		case schemas.S3DestinationConfiguration_StorageConfiguration:
+			v.StorageConfiguration = &S3StorageConfiguration{}
+			return v.StorageConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The configuration for delivery to a general purpose Amazon S3 bucket. Returned
+// in ChannelDescription.
+type S3DestinationDescription struct {
+
+	// The maximum age, in seconds, of undelivered data.
+	//
+	// This member is required.
+	DataFreshnessInSeconds *int32
+
+	// The dead-letter queue configuration for records that cannot be delivered.
+	//
+	// This member is required.
+	DeadLetterQueueS3Configuration *DeadLetterQueueS3Configuration
+
+	// The Amazon S3 storage configuration for the channel.
+	//
+	// This member is required.
+	StorageConfiguration *S3StorageConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *S3DestinationDescription) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.S3DestinationDescription)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *S3DestinationDescription) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataFreshnessInSeconds != nil {
+		s.WriteInt32(schemas.S3DestinationDescription_DataFreshnessInSeconds, *v.DataFreshnessInSeconds)
+	}
+	if v.DeadLetterQueueS3Configuration != nil {
+		s.WriteStruct(schemas.S3DestinationDescription_DeadLetterQueueS3Configuration)
+		v.DeadLetterQueueS3Configuration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StorageConfiguration != nil {
+		s.WriteStruct(schemas.S3DestinationDescription_StorageConfiguration)
+		v.StorageConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *S3DestinationDescription) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.S3DestinationDescription, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.S3DestinationDescription_DataFreshnessInSeconds:
+			v.DataFreshnessInSeconds = new(int32)
+			return d.ReadInt32(schemas.S3DestinationDescription_DataFreshnessInSeconds, v.DataFreshnessInSeconds)
+		case schemas.S3DestinationDescription_DeadLetterQueueS3Configuration:
+			v.DeadLetterQueueS3Configuration = &DeadLetterQueueS3Configuration{}
+			return v.DeadLetterQueueS3Configuration.Deserialize(d)
+		case schemas.S3DestinationDescription_StorageConfiguration:
+			v.StorageConfiguration = &S3StorageConfiguration{}
+			return v.StorageConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The updated configuration for a general purpose Amazon S3 destination. Used in UpdateChannel
+// . Only DataFreshnessInSeconds can be updated.
+type S3DestinationUpdateInput struct {
+
+	// The maximum age, in seconds, of undelivered data before the channel delivers it
+	// to the destination.
+	//
+	// This member is required.
+	DataFreshnessInSeconds *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *S3DestinationUpdateInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.S3DestinationUpdateInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *S3DestinationUpdateInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataFreshnessInSeconds != nil {
+		s.WriteInt32(schemas.S3DestinationUpdateInput_DataFreshnessInSeconds, *v.DataFreshnessInSeconds)
+	}
+}
+func (v *S3DestinationUpdateInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.S3DestinationUpdateInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.S3DestinationUpdateInput_DataFreshnessInSeconds:
+			v.DataFreshnessInSeconds = new(int32)
+			return d.ReadInt32(schemas.S3DestinationUpdateInput_DataFreshnessInSeconds, v.DataFreshnessInSeconds)
+		}
+		return nil
+	})
+}
+
+// The Amazon S3 storage settings for a general purpose Amazon S3 destination.
+type S3StorageConfiguration struct {
+
+	// The Amazon Resource Name (ARN) of the destination Amazon S3 bucket.
+	//
+	// This member is required.
+	BucketARN *string
+
+	// The compression applied to delivered objects. Valid values:
+	//
+	//   - NONE - No compression.
+	//
+	//   - GZIP - gzip compression.
+	//
+	//   - ZSTD - Zstandard compression.
+	//
+	// This member is required.
+	CompressionType S3CompressionType
+
+	// The Amazon Web Services account ID of the expected owner of the destination
+	// bucket. This value helps prevent delivery to an unintended bucket if ownership
+	// changes.
+	//
+	// This member is required.
+	ExpectedBucketOwner *string
+
+	// The template used to construct the Amazon S3 object key for delivered objects.
+	// If not specified, a default template is used.
+	OutputKeyTemplate *string
+
+	// The Amazon S3 storage class for delivered objects. Valid values:
+	//
+	//   - STANDARD - The default storage class, for frequently accessed data.
+	//
+	//   - INTELLIGENT_TIERING - Automatically moves objects to the most cost-effective
+	//   access tier based on usage patterns.
+	//
+	//   - GLACIER_IR - Low-cost storage for rarely accessed data that requires
+	//   millisecond retrieval.
+	StorageClass S3StorageClass
+
+	noSmithyDocumentSerde
+}
+
+func (v *S3StorageConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.S3StorageConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *S3StorageConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BucketARN != nil {
+		s.WriteString(schemas.S3StorageConfiguration_BucketARN, *v.BucketARN)
+	}
+	if v.CompressionType != "" {
+		s.WriteString(schemas.S3StorageConfiguration_CompressionType, string(v.CompressionType))
+	}
+	if v.ExpectedBucketOwner != nil {
+		s.WriteString(schemas.S3StorageConfiguration_ExpectedBucketOwner, *v.ExpectedBucketOwner)
+	}
+	if v.OutputKeyTemplate != nil {
+		s.WriteString(schemas.S3StorageConfiguration_OutputKeyTemplate, *v.OutputKeyTemplate)
+	}
+	if v.StorageClass != "" {
+		s.WriteString(schemas.S3StorageConfiguration_StorageClass, string(v.StorageClass))
+	}
+}
+func (v *S3StorageConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.S3StorageConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.S3StorageConfiguration_BucketARN:
+			v.BucketARN = new(string)
+			return d.ReadString(schemas.S3StorageConfiguration_BucketARN, v.BucketARN)
+		case schemas.S3StorageConfiguration_CompressionType:
+			var ev string
+			if err := d.ReadString(schemas.S3StorageConfiguration_CompressionType, &ev); err != nil {
+				return err
+			}
+			v.CompressionType = S3CompressionType(ev)
+			return nil
+		case schemas.S3StorageConfiguration_ExpectedBucketOwner:
+			v.ExpectedBucketOwner = new(string)
+			return d.ReadString(schemas.S3StorageConfiguration_ExpectedBucketOwner, v.ExpectedBucketOwner)
+		case schemas.S3StorageConfiguration_OutputKeyTemplate:
+			v.OutputKeyTemplate = new(string)
+			return d.ReadString(schemas.S3StorageConfiguration_OutputKeyTemplate, v.OutputKeyTemplate)
+		case schemas.S3StorageConfiguration_StorageClass:
+			var ev string
+			if err := d.ReadString(schemas.S3StorageConfiguration_StorageClass, &ev); err != nil {
+				return err
+			}
+			v.StorageClass = S3StorageClass(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Specifies a destination streaming table on Apache Iceberg.
+type S3TablesConfiguration struct {
+
+	// The compression applied to Parquet data files. Valid values:
+	//
+	//   - NONE - No compression.
+	//
+	//   - ZSTD - Zstandard compression.
+	//
+	//   - SNAPPY - Snappy compression.
+	//
+	// This member is required.
+	CompressionType S3TablesCompressionType
+
+	// The namespace (database) of the destination table.
+	//
+	// This member is required.
+	Namespace *string
+
+	// The Amazon Resource Name (ARN) of the Amazon S3 table bucket.
+	//
+	// This member is required.
+	TableBucketARN *string
+
+	// The name of the destination table. Amazon Kinesis Data Streams creates this
+	// table in the specified table bucket.
+	//
+	// This member is required.
+	TableName *string
+
+	// The partitioning specification for the destination table.
+	PartitionSpec *PartitionSpec
+
+	noSmithyDocumentSerde
+}
+
+func (v *S3TablesConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.S3TablesConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *S3TablesConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CompressionType != "" {
+		s.WriteString(schemas.S3TablesConfiguration_CompressionType, string(v.CompressionType))
+	}
+	if v.Namespace != nil {
+		s.WriteString(schemas.S3TablesConfiguration_Namespace, *v.Namespace)
+	}
+	if v.PartitionSpec != nil {
+		s.WriteStruct(schemas.S3TablesConfiguration_PartitionSpec)
+		v.PartitionSpec.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TableBucketARN != nil {
+		s.WriteString(schemas.S3TablesConfiguration_TableBucketARN, *v.TableBucketARN)
+	}
+	if v.TableName != nil {
+		s.WriteString(schemas.S3TablesConfiguration_TableName, *v.TableName)
+	}
+}
+func (v *S3TablesConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.S3TablesConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.S3TablesConfiguration_CompressionType:
+			var ev string
+			if err := d.ReadString(schemas.S3TablesConfiguration_CompressionType, &ev); err != nil {
+				return err
+			}
+			v.CompressionType = S3TablesCompressionType(ev)
+			return nil
+		case schemas.S3TablesConfiguration_Namespace:
+			v.Namespace = new(string)
+			return d.ReadString(schemas.S3TablesConfiguration_Namespace, v.Namespace)
+		case schemas.S3TablesConfiguration_PartitionSpec:
+			v.PartitionSpec = &PartitionSpec{}
+			return v.PartitionSpec.Deserialize(d)
+		case schemas.S3TablesConfiguration_TableBucketARN:
+			v.TableBucketARN = new(string)
+			return d.ReadString(schemas.S3TablesConfiguration_TableBucketARN, v.TableBucketARN)
+		case schemas.S3TablesConfiguration_TableName:
+			v.TableName = new(string)
+			return d.ReadString(schemas.S3TablesConfiguration_TableName, v.TableName)
+		}
+		return nil
+	})
+}
+
+// The configuration for delivery to streaming tables on Apache Iceberg. Used in CreateChannel.
+type S3TablesDestinationConfiguration struct {
+
+	// The dead-letter queue configuration for records that cannot be delivered.
+	// Required for streaming table destinations.
+	//
+	// This member is required.
+	DeadLetterQueueS3Configuration *DeadLetterQueueS3Configuration
+
+	// The list of streaming table configurations. Currently, one table is supported
+	// per channel.
+	//
+	// This member is required.
+	S3TablesConfigurationList []S3TablesConfiguration
+
+	// The maximum age, in seconds, of undelivered data before the channel delivers it
+	// to the destination. The default value is 300 seconds.
+	DataFreshnessInSeconds *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *S3TablesDestinationConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.S3TablesDestinationConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *S3TablesDestinationConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataFreshnessInSeconds != nil {
+		s.WriteInt32(schemas.S3TablesDestinationConfiguration_DataFreshnessInSeconds, *v.DataFreshnessInSeconds)
+	}
+	if v.DeadLetterQueueS3Configuration != nil {
+		s.WriteStruct(schemas.S3TablesDestinationConfiguration_DeadLetterQueueS3Configuration)
+		v.DeadLetterQueueS3Configuration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.S3TablesConfigurationList != nil {
+		serializeS3TablesConfigurationList(s, schemas.S3TablesDestinationConfiguration_S3TablesConfigurationList, v.S3TablesConfigurationList)
+	}
+}
+func (v *S3TablesDestinationConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.S3TablesDestinationConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.S3TablesDestinationConfiguration_DataFreshnessInSeconds:
+			v.DataFreshnessInSeconds = new(int32)
+			return d.ReadInt32(schemas.S3TablesDestinationConfiguration_DataFreshnessInSeconds, v.DataFreshnessInSeconds)
+		case schemas.S3TablesDestinationConfiguration_DeadLetterQueueS3Configuration:
+			v.DeadLetterQueueS3Configuration = &DeadLetterQueueS3Configuration{}
+			return v.DeadLetterQueueS3Configuration.Deserialize(d)
+		case schemas.S3TablesDestinationConfiguration_S3TablesConfigurationList:
+			return deserializeS3TablesConfigurationList(d, schemas.S3TablesDestinationConfiguration_S3TablesConfigurationList, &v.S3TablesConfigurationList)
+		}
+		return nil
+	})
+}
+
+// The configuration for delivery to streaming tables on Apache Iceberg. Returned
+// in ChannelDescription.
+type S3TablesDestinationDescription struct {
+
+	// The maximum age, in seconds, of undelivered data.
+	//
+	// This member is required.
+	DataFreshnessInSeconds *int32
+
+	// The dead-letter queue configuration for records that cannot be delivered.
+	//
+	// This member is required.
+	DeadLetterQueueS3Configuration *DeadLetterQueueS3Configuration
+
+	// The list of streaming table configurations.
+	//
+	// This member is required.
+	S3TablesConfigurationList []S3TablesConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *S3TablesDestinationDescription) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.S3TablesDestinationDescription)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *S3TablesDestinationDescription) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataFreshnessInSeconds != nil {
+		s.WriteInt32(schemas.S3TablesDestinationDescription_DataFreshnessInSeconds, *v.DataFreshnessInSeconds)
+	}
+	if v.DeadLetterQueueS3Configuration != nil {
+		s.WriteStruct(schemas.S3TablesDestinationDescription_DeadLetterQueueS3Configuration)
+		v.DeadLetterQueueS3Configuration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.S3TablesConfigurationList != nil {
+		serializeS3TablesConfigurationList(s, schemas.S3TablesDestinationDescription_S3TablesConfigurationList, v.S3TablesConfigurationList)
+	}
+}
+func (v *S3TablesDestinationDescription) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.S3TablesDestinationDescription, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.S3TablesDestinationDescription_DataFreshnessInSeconds:
+			v.DataFreshnessInSeconds = new(int32)
+			return d.ReadInt32(schemas.S3TablesDestinationDescription_DataFreshnessInSeconds, v.DataFreshnessInSeconds)
+		case schemas.S3TablesDestinationDescription_DeadLetterQueueS3Configuration:
+			v.DeadLetterQueueS3Configuration = &DeadLetterQueueS3Configuration{}
+			return v.DeadLetterQueueS3Configuration.Deserialize(d)
+		case schemas.S3TablesDestinationDescription_S3TablesConfigurationList:
+			return deserializeS3TablesConfigurationList(d, schemas.S3TablesDestinationDescription_S3TablesConfigurationList, &v.S3TablesConfigurationList)
+		}
+		return nil
+	})
+}
+
+// The updated configuration for a streaming table destination. Used in UpdateChannel. Only
+// DataFreshnessInSeconds can be updated.
+type S3TablesDestinationUpdateInput struct {
+
+	// The maximum age, in seconds, of undelivered data before the channel delivers it
+	// to the destination.
+	//
+	// This member is required.
+	DataFreshnessInSeconds *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *S3TablesDestinationUpdateInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.S3TablesDestinationUpdateInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *S3TablesDestinationUpdateInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataFreshnessInSeconds != nil {
+		s.WriteInt32(schemas.S3TablesDestinationUpdateInput_DataFreshnessInSeconds, *v.DataFreshnessInSeconds)
+	}
+}
+func (v *S3TablesDestinationUpdateInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.S3TablesDestinationUpdateInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.S3TablesDestinationUpdateInput_DataFreshnessInSeconds:
+			v.DataFreshnessInSeconds = new(int32)
+			return d.ReadInt32(schemas.S3TablesDestinationUpdateInput_DataFreshnessInSeconds, v.DataFreshnessInSeconds)
+		}
+		return nil
+	})
 }
 
 // The range of possible sequence numbers for the shard.
@@ -302,6 +2986,34 @@ type SequenceNumberRange struct {
 	EndingSequenceNumber *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *SequenceNumberRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SequenceNumberRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SequenceNumberRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndingSequenceNumber != nil {
+		s.WriteString(schemas.SequenceNumberRange_EndingSequenceNumber, *v.EndingSequenceNumber)
+	}
+	if v.StartingSequenceNumber != nil {
+		s.WriteString(schemas.SequenceNumberRange_StartingSequenceNumber, *v.StartingSequenceNumber)
+	}
+}
+func (v *SequenceNumberRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SequenceNumberRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SequenceNumberRange_EndingSequenceNumber:
+			v.EndingSequenceNumber = new(string)
+			return d.ReadString(schemas.SequenceNumberRange_EndingSequenceNumber, v.EndingSequenceNumber)
+		case schemas.SequenceNumberRange_StartingSequenceNumber:
+			v.StartingSequenceNumber = new(string)
+			return d.ReadString(schemas.SequenceNumberRange_StartingSequenceNumber, v.StartingSequenceNumber)
+		}
+		return nil
+	})
 }
 
 // A uniquely identified group of data records in a Kinesis data stream.
@@ -330,6 +3042,56 @@ type Shard struct {
 	ParentShardId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Shard) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Shard)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Shard) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdjacentParentShardId != nil {
+		s.WriteString(schemas.Shard_AdjacentParentShardId, *v.AdjacentParentShardId)
+	}
+	if v.HashKeyRange != nil {
+		s.WriteStruct(schemas.Shard_HashKeyRange)
+		v.HashKeyRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ParentShardId != nil {
+		s.WriteString(schemas.Shard_ParentShardId, *v.ParentShardId)
+	}
+	if v.SequenceNumberRange != nil {
+		s.WriteStruct(schemas.Shard_SequenceNumberRange)
+		v.SequenceNumberRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ShardId != nil {
+		s.WriteString(schemas.Shard_ShardId, *v.ShardId)
+	}
+}
+func (v *Shard) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Shard, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Shard_AdjacentParentShardId:
+			v.AdjacentParentShardId = new(string)
+			return d.ReadString(schemas.Shard_AdjacentParentShardId, v.AdjacentParentShardId)
+		case schemas.Shard_HashKeyRange:
+			v.HashKeyRange = &HashKeyRange{}
+			return v.HashKeyRange.Deserialize(d)
+		case schemas.Shard_ParentShardId:
+			v.ParentShardId = new(string)
+			return d.ReadString(schemas.Shard_ParentShardId, v.ParentShardId)
+		case schemas.Shard_SequenceNumberRange:
+			v.SequenceNumberRange = &SequenceNumberRange{}
+			return v.SequenceNumberRange.Deserialize(d)
+		case schemas.Shard_ShardId:
+			v.ShardId = new(string)
+			return d.ReadString(schemas.Shard_ShardId, v.ShardId)
+		}
+		return nil
+	})
 }
 
 // The request parameter used to filter out the response of the ListShards API.
@@ -377,6 +3139,44 @@ type ShardFilter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ShardFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ShardFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ShardFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ShardId != nil {
+		s.WriteString(schemas.ShardFilter_ShardId, *v.ShardId)
+	}
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.ShardFilter_Timestamp, *v.Timestamp)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.ShardFilter_Type, string(v.Type))
+	}
+}
+func (v *ShardFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ShardFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ShardFilter_ShardId:
+			v.ShardId = new(string)
+			return d.ReadString(schemas.ShardFilter_ShardId, v.ShardId)
+		case schemas.ShardFilter_Timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.ShardFilter_Timestamp, v.Timestamp)
+		case schemas.ShardFilter_Type:
+			var ev string
+			if err := d.ReadString(schemas.ShardFilter_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = ShardFilterType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The starting position in the data stream from which to start streaming.
 type StartingPosition struct {
 
@@ -415,6 +3215,44 @@ type StartingPosition struct {
 	Timestamp *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *StartingPosition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartingPosition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartingPosition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SequenceNumber != nil {
+		s.WriteString(schemas.StartingPosition_SequenceNumber, *v.SequenceNumber)
+	}
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.StartingPosition_Timestamp, *v.Timestamp)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.StartingPosition_Type, string(v.Type))
+	}
+}
+func (v *StartingPosition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StartingPosition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StartingPosition_SequenceNumber:
+			v.SequenceNumber = new(string)
+			return d.ReadString(schemas.StartingPosition_SequenceNumber, v.SequenceNumber)
+		case schemas.StartingPosition_Timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.StartingPosition_Timestamp, v.Timestamp)
+		case schemas.StartingPosition_Type:
+			var ev string
+			if err := d.ReadString(schemas.StartingPosition_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = ShardIteratorType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Represents the output for DescribeStream.
@@ -510,6 +3348,96 @@ type StreamDescription struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StreamDescription) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StreamDescription)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StreamDescription) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionType != "" {
+		s.WriteString(schemas.StreamDescription_EncryptionType, string(v.EncryptionType))
+	}
+	if v.EnhancedMonitoring != nil {
+		serializeEnhancedMonitoringList(s, schemas.StreamDescription_EnhancedMonitoring, v.EnhancedMonitoring)
+	}
+	if v.HasMoreShards != nil {
+		s.WriteBool(schemas.StreamDescription_HasMoreShards, *v.HasMoreShards)
+	}
+	if v.KeyId != nil {
+		s.WriteString(schemas.StreamDescription_KeyId, *v.KeyId)
+	}
+	if v.RetentionPeriodHours != nil {
+		s.WriteInt32(schemas.StreamDescription_RetentionPeriodHours, *v.RetentionPeriodHours)
+	}
+	if v.Shards != nil {
+		serializeShardList(s, schemas.StreamDescription_Shards, v.Shards)
+	}
+	if v.StreamARN != nil {
+		s.WriteString(schemas.StreamDescription_StreamARN, *v.StreamARN)
+	}
+	if v.StreamCreationTimestamp != nil {
+		s.WriteTime(schemas.StreamDescription_StreamCreationTimestamp, *v.StreamCreationTimestamp)
+	}
+	if v.StreamModeDetails != nil {
+		s.WriteStruct(schemas.StreamDescription_StreamModeDetails)
+		v.StreamModeDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StreamName != nil {
+		s.WriteString(schemas.StreamDescription_StreamName, *v.StreamName)
+	}
+	if v.StreamStatus != "" {
+		s.WriteString(schemas.StreamDescription_StreamStatus, string(v.StreamStatus))
+	}
+}
+func (v *StreamDescription) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StreamDescription, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StreamDescription_EncryptionType:
+			var ev string
+			if err := d.ReadString(schemas.StreamDescription_EncryptionType, &ev); err != nil {
+				return err
+			}
+			v.EncryptionType = EncryptionType(ev)
+			return nil
+		case schemas.StreamDescription_EnhancedMonitoring:
+			return deserializeEnhancedMonitoringList(d, schemas.StreamDescription_EnhancedMonitoring, &v.EnhancedMonitoring)
+		case schemas.StreamDescription_HasMoreShards:
+			v.HasMoreShards = new(bool)
+			return d.ReadBool(schemas.StreamDescription_HasMoreShards, v.HasMoreShards)
+		case schemas.StreamDescription_KeyId:
+			v.KeyId = new(string)
+			return d.ReadString(schemas.StreamDescription_KeyId, v.KeyId)
+		case schemas.StreamDescription_RetentionPeriodHours:
+			v.RetentionPeriodHours = new(int32)
+			return d.ReadInt32(schemas.StreamDescription_RetentionPeriodHours, v.RetentionPeriodHours)
+		case schemas.StreamDescription_Shards:
+			return deserializeShardList(d, schemas.StreamDescription_Shards, &v.Shards)
+		case schemas.StreamDescription_StreamARN:
+			v.StreamARN = new(string)
+			return d.ReadString(schemas.StreamDescription_StreamARN, v.StreamARN)
+		case schemas.StreamDescription_StreamCreationTimestamp:
+			v.StreamCreationTimestamp = new(time.Time)
+			return d.ReadTime(schemas.StreamDescription_StreamCreationTimestamp, v.StreamCreationTimestamp)
+		case schemas.StreamDescription_StreamModeDetails:
+			v.StreamModeDetails = &StreamModeDetails{}
+			return v.StreamModeDetails.Deserialize(d)
+		case schemas.StreamDescription_StreamName:
+			v.StreamName = new(string)
+			return d.ReadString(schemas.StreamDescription_StreamName, v.StreamName)
+		case schemas.StreamDescription_StreamStatus:
+			var ev string
+			if err := d.ReadString(schemas.StreamDescription_StreamStatus, &ev); err != nil {
+				return err
+			}
+			v.StreamStatus = StreamStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Represents the output for DescribeStreamSummary
 type StreamDescriptionSummary struct {
 
@@ -562,7 +3490,13 @@ type StreamDescriptionSummary struct {
 	// This member is required.
 	StreamStatus StreamStatus
 
-	// The number of enhanced fan-out consumers registered with the stream.
+	// The number of channels associated with the stream.
+	ChannelCount *int32
+
+	// The number of enhanced fan-out consumers registered with the stream. Queues are
+	// not included in this count, even though they share the stream's registered
+	// consumer limit with enhanced fan-out consumers. QueueCount reports the number
+	// of queues.
 	ConsumerCount *int32
 
 	// The encryption type used. This value is one of the following:
@@ -594,12 +3528,22 @@ type StreamDescriptionSummary struct {
 	// to, and read from a stream.
 	MaxRecordSizeInKiB *int32
 
+	// The number of queues created on the data stream.
+	QueueCount *int32
+
+	// The record distribution strategy that the stream currently uses. A value of AUTO
+	// indicates that Amazon Kinesis Data Streams distributes records across shards
+	// using service-managed algorithms. A value of USER_PARTITION_KEY indicates that
+	// shard placement is determined by the partition key that producers supply. This
+	// field is only present for streams that use the on-demand capacity mode.
+	RecordDistributionStrategy RecordDistributionStrategy
+
 	// Not Implemented. Reserved for future use.
 	StreamId *string
 
 	//  Specifies the capacity mode to which you want to set your data stream.
-	// Currently, in Kinesis Data Streams, you can choose between an on-demand
-	// ycapacity mode and a provisioned capacity mode for your data streams.
+	// Currently, in Kinesis Data Streams, you can choose between an on-demand capacity
+	// mode and a provisioned capacity mode for your data streams.
 	StreamModeDetails *StreamModeDetails
 
 	// The warm throughput in MB/s for the stream. This represents the throughput
@@ -607,6 +3551,181 @@ type StreamDescriptionSummary struct {
 	WarmThroughput *WarmThroughputObject
 
 	noSmithyDocumentSerde
+}
+
+func (v *StreamDescriptionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StreamDescriptionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StreamDescriptionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChannelCount != nil {
+		s.WriteInt32(schemas.StreamDescriptionSummary_ChannelCount, *v.ChannelCount)
+	}
+	if v.ConsumerCount != nil {
+		s.WriteInt32(schemas.StreamDescriptionSummary_ConsumerCount, *v.ConsumerCount)
+	}
+	if v.EncryptionType != "" {
+		s.WriteString(schemas.StreamDescriptionSummary_EncryptionType, string(v.EncryptionType))
+	}
+	if v.EnhancedMonitoring != nil {
+		serializeEnhancedMonitoringList(s, schemas.StreamDescriptionSummary_EnhancedMonitoring, v.EnhancedMonitoring)
+	}
+	if v.KeyId != nil {
+		s.WriteString(schemas.StreamDescriptionSummary_KeyId, *v.KeyId)
+	}
+	if v.MaxRecordSizeInKiB != nil {
+		s.WriteInt32(schemas.StreamDescriptionSummary_MaxRecordSizeInKiB, *v.MaxRecordSizeInKiB)
+	}
+	if v.OpenShardCount != nil {
+		s.WriteInt32(schemas.StreamDescriptionSummary_OpenShardCount, *v.OpenShardCount)
+	}
+	if v.QueueCount != nil {
+		s.WriteInt32(schemas.StreamDescriptionSummary_QueueCount, *v.QueueCount)
+	}
+	if v.RecordDistributionStrategy != "" {
+		s.WriteString(schemas.StreamDescriptionSummary_RecordDistributionStrategy, string(v.RecordDistributionStrategy))
+	}
+	if v.RetentionPeriodHours != nil {
+		s.WriteInt32(schemas.StreamDescriptionSummary_RetentionPeriodHours, *v.RetentionPeriodHours)
+	}
+	if v.StreamARN != nil {
+		s.WriteString(schemas.StreamDescriptionSummary_StreamARN, *v.StreamARN)
+	}
+	if v.StreamCreationTimestamp != nil {
+		s.WriteTime(schemas.StreamDescriptionSummary_StreamCreationTimestamp, *v.StreamCreationTimestamp)
+	}
+	if v.StreamId != nil {
+		s.WriteString(schemas.StreamDescriptionSummary_StreamId, *v.StreamId)
+	}
+	if v.StreamModeDetails != nil {
+		s.WriteStruct(schemas.StreamDescriptionSummary_StreamModeDetails)
+		v.StreamModeDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StreamName != nil {
+		s.WriteString(schemas.StreamDescriptionSummary_StreamName, *v.StreamName)
+	}
+	if v.StreamStatus != "" {
+		s.WriteString(schemas.StreamDescriptionSummary_StreamStatus, string(v.StreamStatus))
+	}
+	if v.WarmThroughput != nil {
+		s.WriteStruct(schemas.StreamDescriptionSummary_WarmThroughput)
+		v.WarmThroughput.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *StreamDescriptionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StreamDescriptionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StreamDescriptionSummary_ChannelCount:
+			v.ChannelCount = new(int32)
+			return d.ReadInt32(schemas.StreamDescriptionSummary_ChannelCount, v.ChannelCount)
+		case schemas.StreamDescriptionSummary_ConsumerCount:
+			v.ConsumerCount = new(int32)
+			return d.ReadInt32(schemas.StreamDescriptionSummary_ConsumerCount, v.ConsumerCount)
+		case schemas.StreamDescriptionSummary_EncryptionType:
+			var ev string
+			if err := d.ReadString(schemas.StreamDescriptionSummary_EncryptionType, &ev); err != nil {
+				return err
+			}
+			v.EncryptionType = EncryptionType(ev)
+			return nil
+		case schemas.StreamDescriptionSummary_EnhancedMonitoring:
+			return deserializeEnhancedMonitoringList(d, schemas.StreamDescriptionSummary_EnhancedMonitoring, &v.EnhancedMonitoring)
+		case schemas.StreamDescriptionSummary_KeyId:
+			v.KeyId = new(string)
+			return d.ReadString(schemas.StreamDescriptionSummary_KeyId, v.KeyId)
+		case schemas.StreamDescriptionSummary_MaxRecordSizeInKiB:
+			v.MaxRecordSizeInKiB = new(int32)
+			return d.ReadInt32(schemas.StreamDescriptionSummary_MaxRecordSizeInKiB, v.MaxRecordSizeInKiB)
+		case schemas.StreamDescriptionSummary_OpenShardCount:
+			v.OpenShardCount = new(int32)
+			return d.ReadInt32(schemas.StreamDescriptionSummary_OpenShardCount, v.OpenShardCount)
+		case schemas.StreamDescriptionSummary_QueueCount:
+			v.QueueCount = new(int32)
+			return d.ReadInt32(schemas.StreamDescriptionSummary_QueueCount, v.QueueCount)
+		case schemas.StreamDescriptionSummary_RecordDistributionStrategy:
+			var ev string
+			if err := d.ReadString(schemas.StreamDescriptionSummary_RecordDistributionStrategy, &ev); err != nil {
+				return err
+			}
+			v.RecordDistributionStrategy = RecordDistributionStrategy(ev)
+			return nil
+		case schemas.StreamDescriptionSummary_RetentionPeriodHours:
+			v.RetentionPeriodHours = new(int32)
+			return d.ReadInt32(schemas.StreamDescriptionSummary_RetentionPeriodHours, v.RetentionPeriodHours)
+		case schemas.StreamDescriptionSummary_StreamARN:
+			v.StreamARN = new(string)
+			return d.ReadString(schemas.StreamDescriptionSummary_StreamARN, v.StreamARN)
+		case schemas.StreamDescriptionSummary_StreamCreationTimestamp:
+			v.StreamCreationTimestamp = new(time.Time)
+			return d.ReadTime(schemas.StreamDescriptionSummary_StreamCreationTimestamp, v.StreamCreationTimestamp)
+		case schemas.StreamDescriptionSummary_StreamId:
+			v.StreamId = new(string)
+			return d.ReadString(schemas.StreamDescriptionSummary_StreamId, v.StreamId)
+		case schemas.StreamDescriptionSummary_StreamModeDetails:
+			v.StreamModeDetails = &StreamModeDetails{}
+			return v.StreamModeDetails.Deserialize(d)
+		case schemas.StreamDescriptionSummary_StreamName:
+			v.StreamName = new(string)
+			return d.ReadString(schemas.StreamDescriptionSummary_StreamName, v.StreamName)
+		case schemas.StreamDescriptionSummary_StreamStatus:
+			var ev string
+			if err := d.ReadString(schemas.StreamDescriptionSummary_StreamStatus, &ev); err != nil {
+				return err
+			}
+			v.StreamStatus = StreamStatus(ev)
+			return nil
+		case schemas.StreamDescriptionSummary_WarmThroughput:
+			v.WarmThroughput = &WarmThroughputObject{}
+			return v.WarmThroughput.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Filters ListChannels results by source stream.
+type StreamFilter struct {
+
+	// The Amazon Resource Name (ARN) of the source stream to filter by.
+	//
+	// This member is required.
+	StreamARN *string
+
+	// The creation timestamp of the source stream.
+	StreamCreationTimestamp *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *StreamFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StreamFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StreamFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StreamARN != nil {
+		s.WriteString(schemas.StreamFilter_StreamARN, *v.StreamARN)
+	}
+	if v.StreamCreationTimestamp != nil {
+		s.WriteTime(schemas.StreamFilter_StreamCreationTimestamp, *v.StreamCreationTimestamp)
+	}
+}
+func (v *StreamFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StreamFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StreamFilter_StreamARN:
+			v.StreamARN = new(string)
+			return d.ReadString(schemas.StreamFilter_StreamARN, v.StreamARN)
+		case schemas.StreamFilter_StreamCreationTimestamp:
+			v.StreamCreationTimestamp = new(time.Time)
+			return d.ReadTime(schemas.StreamFilter_StreamCreationTimestamp, v.StreamCreationTimestamp)
+		}
+		return nil
+	})
 }
 
 //	Specifies the capacity mode to which you want to set your data stream.
@@ -623,6 +3742,32 @@ type StreamModeDetails struct {
 	StreamMode StreamMode
 
 	noSmithyDocumentSerde
+}
+
+func (v *StreamModeDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StreamModeDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StreamModeDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StreamMode != "" {
+		s.WriteString(schemas.StreamModeDetails_StreamMode, string(v.StreamMode))
+	}
+}
+func (v *StreamModeDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StreamModeDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StreamModeDetails_StreamMode:
+			var ev string
+			if err := d.ReadString(schemas.StreamModeDetails_StreamMode, &ev); err != nil {
+				return err
+			}
+			v.StreamMode = StreamMode(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // The summary of a stream.
@@ -652,6 +3797,58 @@ type StreamSummary struct {
 	StreamModeDetails *StreamModeDetails
 
 	noSmithyDocumentSerde
+}
+
+func (v *StreamSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StreamSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StreamSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StreamARN != nil {
+		s.WriteString(schemas.StreamSummary_StreamARN, *v.StreamARN)
+	}
+	if v.StreamCreationTimestamp != nil {
+		s.WriteTime(schemas.StreamSummary_StreamCreationTimestamp, *v.StreamCreationTimestamp)
+	}
+	if v.StreamModeDetails != nil {
+		s.WriteStruct(schemas.StreamSummary_StreamModeDetails)
+		v.StreamModeDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StreamName != nil {
+		s.WriteString(schemas.StreamSummary_StreamName, *v.StreamName)
+	}
+	if v.StreamStatus != "" {
+		s.WriteString(schemas.StreamSummary_StreamStatus, string(v.StreamStatus))
+	}
+}
+func (v *StreamSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StreamSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StreamSummary_StreamARN:
+			v.StreamARN = new(string)
+			return d.ReadString(schemas.StreamSummary_StreamARN, v.StreamARN)
+		case schemas.StreamSummary_StreamCreationTimestamp:
+			v.StreamCreationTimestamp = new(time.Time)
+			return d.ReadTime(schemas.StreamSummary_StreamCreationTimestamp, v.StreamCreationTimestamp)
+		case schemas.StreamSummary_StreamModeDetails:
+			v.StreamModeDetails = &StreamModeDetails{}
+			return v.StreamModeDetails.Deserialize(d)
+		case schemas.StreamSummary_StreamName:
+			v.StreamName = new(string)
+			return d.ReadString(schemas.StreamSummary_StreamName, v.StreamName)
+		case schemas.StreamSummary_StreamStatus:
+			var ev string
+			if err := d.ReadString(schemas.StreamSummary_StreamStatus, &ev); err != nil {
+				return err
+			}
+			v.StreamStatus = StreamStatus(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // After you call SubscribeToShard, Kinesis Data Streams sends events of this type over an HTTP/2
@@ -686,6 +3883,44 @@ type SubscribeToShardEvent struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SubscribeToShardEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubscribeToShardEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubscribeToShardEvent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChildShards != nil {
+		serializeChildShardList(s, schemas.SubscribeToShardEvent_ChildShards, v.ChildShards)
+	}
+	if v.ContinuationSequenceNumber != nil {
+		s.WriteString(schemas.SubscribeToShardEvent_ContinuationSequenceNumber, *v.ContinuationSequenceNumber)
+	}
+	if v.MillisBehindLatest != nil {
+		s.WriteInt64(schemas.SubscribeToShardEvent_MillisBehindLatest, *v.MillisBehindLatest)
+	}
+	if v.Records != nil {
+		serializeRecordList(s, schemas.SubscribeToShardEvent_Records, v.Records)
+	}
+}
+func (v *SubscribeToShardEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubscribeToShardEvent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubscribeToShardEvent_ChildShards:
+			return deserializeChildShardList(d, schemas.SubscribeToShardEvent_ChildShards, &v.ChildShards)
+		case schemas.SubscribeToShardEvent_ContinuationSequenceNumber:
+			v.ContinuationSequenceNumber = new(string)
+			return d.ReadString(schemas.SubscribeToShardEvent_ContinuationSequenceNumber, v.ContinuationSequenceNumber)
+		case schemas.SubscribeToShardEvent_MillisBehindLatest:
+			v.MillisBehindLatest = new(int64)
+			return d.ReadInt64(schemas.SubscribeToShardEvent_MillisBehindLatest, v.MillisBehindLatest)
+		case schemas.SubscribeToShardEvent_Records:
+			return deserializeRecordList(d, schemas.SubscribeToShardEvent_Records, &v.Records)
+		}
+		return nil
+	})
+}
+
 // This is a tagged union for all of the types of events an enhanced fan-out
 // consumer can receive over HTTP/2 after a call to SubscribeToShard.
 //
@@ -697,7 +3932,7 @@ type SubscribeToShardEventStream interface {
 }
 
 // After you call SubscribeToShard, Kinesis Data Streams sends events of this type to your
-// consumer. For an example of how to handle these events, see Enhanced Fan-Out Using the Kinesis Data Streams API.
+// consumer. For an example of how to handle these events, see Develop enhanced fan-out consumers with the Amazon Web Services SDK for Java.
 type SubscribeToShardEventStreamMemberSubscribeToShardEvent struct {
 	Value SubscribeToShardEvent
 
@@ -705,6 +3940,14 @@ type SubscribeToShardEventStreamMemberSubscribeToShardEvent struct {
 }
 
 func (*SubscribeToShardEventStreamMemberSubscribeToShardEvent) isSubscribeToShardEventStream() {}
+func (v *SubscribeToShardEventStreamMemberSubscribeToShardEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubscribeToShardEventStream_SubscribeToShardEvent)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *SubscribeToShardEventStreamMemberSubscribeToShardEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Metadata assigned to the stream or consumer, consisting of a key-value pair.
 type Tag struct {
@@ -723,6 +3966,301 @@ type Tag struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Tag) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Tag)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Tag) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.Tag_Key, *v.Key)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.Tag_Value, *v.Value)
+	}
+}
+func (v *Tag) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Tag, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Tag_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.Tag_Key, v.Key)
+		case schemas.Tag_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.Tag_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// A dead-letter record whose visibility timeout was not changed, and why.
+type UpdateDeadLetterQueueRecordsVisibilityErrorEntry struct {
+
+	// A code identifying the type of failure. One of ResourceNotFoundException ,
+	// InvalidArgumentException , ThrottlingException , or InternalFailureException .
+	//
+	// This member is required.
+	ErrorCode *string
+
+	// The receipt handle of the record whose visibility timeout was not changed.
+	//
+	// This member is required.
+	ReceiptHandle *string
+
+	// A description of the cause of the failure.
+	ErrorMessage *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *UpdateDeadLetterQueueRecordsVisibilityErrorEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateDeadLetterQueueRecordsVisibilityErrorEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateDeadLetterQueueRecordsVisibilityErrorEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != nil {
+		s.WriteString(schemas.UpdateDeadLetterQueueRecordsVisibilityErrorEntry_ErrorCode, *v.ErrorCode)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.UpdateDeadLetterQueueRecordsVisibilityErrorEntry_ErrorMessage, *v.ErrorMessage)
+	}
+	if v.ReceiptHandle != nil {
+		s.WriteString(schemas.UpdateDeadLetterQueueRecordsVisibilityErrorEntry_ReceiptHandle, *v.ReceiptHandle)
+	}
+}
+func (v *UpdateDeadLetterQueueRecordsVisibilityErrorEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateDeadLetterQueueRecordsVisibilityErrorEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateDeadLetterQueueRecordsVisibilityErrorEntry_ErrorCode:
+			v.ErrorCode = new(string)
+			return d.ReadString(schemas.UpdateDeadLetterQueueRecordsVisibilityErrorEntry_ErrorCode, v.ErrorCode)
+		case schemas.UpdateDeadLetterQueueRecordsVisibilityErrorEntry_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.UpdateDeadLetterQueueRecordsVisibilityErrorEntry_ErrorMessage, v.ErrorMessage)
+		case schemas.UpdateDeadLetterQueueRecordsVisibilityErrorEntry_ReceiptHandle:
+			v.ReceiptHandle = new(string)
+			return d.ReadString(schemas.UpdateDeadLetterQueueRecordsVisibilityErrorEntry_ReceiptHandle, v.ReceiptHandle)
+		}
+		return nil
+	})
+}
+
+// A dead-letter record whose visibility timeout is changed, and the new
+// visibility timeout.
+type UpdateDeadLetterQueueRecordsVisibilityRequestEntry struct {
+
+	// The receipt handle of the record, as returned by ReceiveDeadLetterQueueRecords.
+	//
+	// This member is required.
+	ReceiptHandle *string
+
+	// The new duration, in seconds, that the record is in flight and not visible to
+	// any consumer instance, measured from when this request is processed. Specify 0
+	// to make the record visible immediately.
+	//
+	// This member is required.
+	VisibilityTimeoutSeconds *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *UpdateDeadLetterQueueRecordsVisibilityRequestEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateDeadLetterQueueRecordsVisibilityRequestEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateDeadLetterQueueRecordsVisibilityRequestEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReceiptHandle != nil {
+		s.WriteString(schemas.UpdateDeadLetterQueueRecordsVisibilityRequestEntry_ReceiptHandle, *v.ReceiptHandle)
+	}
+	if v.VisibilityTimeoutSeconds != nil {
+		s.WriteInt32(schemas.UpdateDeadLetterQueueRecordsVisibilityRequestEntry_VisibilityTimeoutSeconds, *v.VisibilityTimeoutSeconds)
+	}
+}
+func (v *UpdateDeadLetterQueueRecordsVisibilityRequestEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateDeadLetterQueueRecordsVisibilityRequestEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateDeadLetterQueueRecordsVisibilityRequestEntry_ReceiptHandle:
+			v.ReceiptHandle = new(string)
+			return d.ReadString(schemas.UpdateDeadLetterQueueRecordsVisibilityRequestEntry_ReceiptHandle, v.ReceiptHandle)
+		case schemas.UpdateDeadLetterQueueRecordsVisibilityRequestEntry_VisibilityTimeoutSeconds:
+			v.VisibilityTimeoutSeconds = new(int32)
+			return d.ReadInt32(schemas.UpdateDeadLetterQueueRecordsVisibilityRequestEntry_VisibilityTimeoutSeconds, v.VisibilityTimeoutSeconds)
+		}
+		return nil
+	})
+}
+
+// A dead-letter record whose visibility timeout was changed.
+type UpdateDeadLetterQueueRecordsVisibilityResultEntry struct {
+
+	// The receipt handle of the record whose visibility timeout was changed.
+	//
+	// This member is required.
+	ReceiptHandle *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *UpdateDeadLetterQueueRecordsVisibilityResultEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateDeadLetterQueueRecordsVisibilityResultEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateDeadLetterQueueRecordsVisibilityResultEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReceiptHandle != nil {
+		s.WriteString(schemas.UpdateDeadLetterQueueRecordsVisibilityResultEntry_ReceiptHandle, *v.ReceiptHandle)
+	}
+}
+func (v *UpdateDeadLetterQueueRecordsVisibilityResultEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateDeadLetterQueueRecordsVisibilityResultEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateDeadLetterQueueRecordsVisibilityResultEntry_ReceiptHandle:
+			v.ReceiptHandle = new(string)
+			return d.ReadString(schemas.UpdateDeadLetterQueueRecordsVisibilityResultEntry_ReceiptHandle, v.ReceiptHandle)
+		}
+		return nil
+	})
+}
+
+// A record whose visibility timeout was not changed, and why.
+type UpdateQueueRecordsVisibilityErrorEntry struct {
+
+	// A code identifying the type of failure. One of ResourceNotFoundException ,
+	// InvalidArgumentException , ThrottlingException , or InternalFailureException .
+	//
+	// This member is required.
+	ErrorCode *string
+
+	// The receipt handle of the record whose visibility timeout was not changed.
+	//
+	// This member is required.
+	ReceiptHandle *string
+
+	// A description of the cause of the failure.
+	ErrorMessage *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *UpdateQueueRecordsVisibilityErrorEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateQueueRecordsVisibilityErrorEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateQueueRecordsVisibilityErrorEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != nil {
+		s.WriteString(schemas.UpdateQueueRecordsVisibilityErrorEntry_ErrorCode, *v.ErrorCode)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.UpdateQueueRecordsVisibilityErrorEntry_ErrorMessage, *v.ErrorMessage)
+	}
+	if v.ReceiptHandle != nil {
+		s.WriteString(schemas.UpdateQueueRecordsVisibilityErrorEntry_ReceiptHandle, *v.ReceiptHandle)
+	}
+}
+func (v *UpdateQueueRecordsVisibilityErrorEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateQueueRecordsVisibilityErrorEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateQueueRecordsVisibilityErrorEntry_ErrorCode:
+			v.ErrorCode = new(string)
+			return d.ReadString(schemas.UpdateQueueRecordsVisibilityErrorEntry_ErrorCode, v.ErrorCode)
+		case schemas.UpdateQueueRecordsVisibilityErrorEntry_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.UpdateQueueRecordsVisibilityErrorEntry_ErrorMessage, v.ErrorMessage)
+		case schemas.UpdateQueueRecordsVisibilityErrorEntry_ReceiptHandle:
+			v.ReceiptHandle = new(string)
+			return d.ReadString(schemas.UpdateQueueRecordsVisibilityErrorEntry_ReceiptHandle, v.ReceiptHandle)
+		}
+		return nil
+	})
+}
+
+// A record whose visibility timeout is changed, and the new visibility timeout.
+type UpdateQueueRecordsVisibilityRequestEntry struct {
+
+	// The receipt handle of the record, as returned by ReceiveQueueRecords.
+	//
+	// This member is required.
+	ReceiptHandle *string
+
+	// The new duration, in seconds, that the record is in flight and not visible to
+	// any consumer instance, measured from when this request is processed. Specify 0
+	// to make the record visible in the queue immediately.
+	//
+	// This member is required.
+	VisibilityTimeoutSeconds *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *UpdateQueueRecordsVisibilityRequestEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateQueueRecordsVisibilityRequestEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateQueueRecordsVisibilityRequestEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReceiptHandle != nil {
+		s.WriteString(schemas.UpdateQueueRecordsVisibilityRequestEntry_ReceiptHandle, *v.ReceiptHandle)
+	}
+	if v.VisibilityTimeoutSeconds != nil {
+		s.WriteInt32(schemas.UpdateQueueRecordsVisibilityRequestEntry_VisibilityTimeoutSeconds, *v.VisibilityTimeoutSeconds)
+	}
+}
+func (v *UpdateQueueRecordsVisibilityRequestEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateQueueRecordsVisibilityRequestEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateQueueRecordsVisibilityRequestEntry_ReceiptHandle:
+			v.ReceiptHandle = new(string)
+			return d.ReadString(schemas.UpdateQueueRecordsVisibilityRequestEntry_ReceiptHandle, v.ReceiptHandle)
+		case schemas.UpdateQueueRecordsVisibilityRequestEntry_VisibilityTimeoutSeconds:
+			v.VisibilityTimeoutSeconds = new(int32)
+			return d.ReadInt32(schemas.UpdateQueueRecordsVisibilityRequestEntry_VisibilityTimeoutSeconds, v.VisibilityTimeoutSeconds)
+		}
+		return nil
+	})
+}
+
+// A record whose visibility timeout was changed.
+type UpdateQueueRecordsVisibilityResultEntry struct {
+
+	// The receipt handle of the record whose visibility timeout was changed.
+	//
+	// This member is required.
+	ReceiptHandle *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *UpdateQueueRecordsVisibilityResultEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateQueueRecordsVisibilityResultEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateQueueRecordsVisibilityResultEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReceiptHandle != nil {
+		s.WriteString(schemas.UpdateQueueRecordsVisibilityResultEntry_ReceiptHandle, *v.ReceiptHandle)
+	}
+}
+func (v *UpdateQueueRecordsVisibilityResultEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateQueueRecordsVisibilityResultEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateQueueRecordsVisibilityResultEntry_ReceiptHandle:
+			v.ReceiptHandle = new(string)
+			return d.ReadString(schemas.UpdateQueueRecordsVisibilityResultEntry_ReceiptHandle, v.ReceiptHandle)
+		}
+		return nil
+	})
+}
+
 // Represents the warm throughput configuration on the stream. This is only
 // present for On-Demand Kinesis Data Streams in accounts that have
 // MinimumThroughputBillingCommitment enabled.
@@ -737,6 +4275,34 @@ type WarmThroughputObject struct {
 	TargetMiBps *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *WarmThroughputObject) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WarmThroughputObject)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WarmThroughputObject) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CurrentMiBps != nil {
+		s.WriteInt32(schemas.WarmThroughputObject_CurrentMiBps, *v.CurrentMiBps)
+	}
+	if v.TargetMiBps != nil {
+		s.WriteInt32(schemas.WarmThroughputObject_TargetMiBps, *v.TargetMiBps)
+	}
+}
+func (v *WarmThroughputObject) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WarmThroughputObject, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WarmThroughputObject_CurrentMiBps:
+			v.CurrentMiBps = new(int32)
+			return d.ReadInt32(schemas.WarmThroughputObject_CurrentMiBps, v.CurrentMiBps)
+		case schemas.WarmThroughputObject_TargetMiBps:
+			v.TargetMiBps = new(int32)
+			return d.ReadInt32(schemas.WarmThroughputObject_TargetMiBps, v.TargetMiBps)
+		}
+		return nil
+	})
 }
 
 type noSmithyDocumentSerde = smithydocument.NoSerde

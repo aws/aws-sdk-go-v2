@@ -4,19 +4,41 @@ package route53profiles
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/route53profiles/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53profiles/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
-//	Associates a Route 53 Profiles profile with a VPC. A VPC can have only one
+//	Associates a Route 53 Profiles profile with a VPC. A VPC can have up to two
 //
-// Profile associated with it, but a Profile can be associated with 1000 of VPCs
-// (and you can request a higher quota). For more information, see [https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html#limits-api-entities].
+// Profile associations. A Profile can be associated with up to 1,000 VPCs, and you
+// can request a higher quota for the number of VPCs. For more information, see [Quotas on Route 53 Profiles].
 //
-// [https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html#limits-api-entities]: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html#limits-api-entities
+// Route 53 VPC Resolver evaluates the Profile associations for a VPC in priority
+// order, starting with the lowest Priority value. If the VPC has no other Profile
+// associations, you can omit Priority , and the association gets priority 100.
+// When the VPC already has a Profile association, you must specify a Priority ,
+// and each Profile association for the VPC must have a unique priority. To change
+// the priority of an existing association, use UpdateProfileAssociation .
+//
+// The request fails with a ValidationException in these cases:
+//
+//   - You omit Priority , and the VPC already has a Profile association.
+//
+//   - Another Profile association for the VPC already uses the priority that you
+//     specify.
+//
+//   - The priority is outside the range 100–9900.
+//
+//   - The Profile is already associated with the VPC, and you specify a different
+//     Name or Priority . To change the priority, use [UpdateProfileAssociation].
+//
+// The request fails with a LimitExceededException if the VPC already has the
+// maximum number of Profile associations.
+//
+// [UpdateProfileAssociation]: https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53profiles_UpdateProfileAssociation.html
+// [Quotas on Route 53 Profiles]: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html#limits-api-entities-route53-profiles
 func (c *Client) AssociateProfile(ctx context.Context, params *AssociateProfileInput, optFns ...func(*Options)) (*AssociateProfileOutput, error) {
 	if params == nil {
 		params = &AssociateProfileInput{}
@@ -49,6 +71,15 @@ type AssociateProfileInput struct {
 	// This member is required.
 	ResourceId *string
 
+	//  The priority of the Profile association. Route 53 VPC Resolver evaluates the
+	// Profile associations for a VPC in priority order, starting with the lowest
+	// value.
+	//
+	// When the VPC already has a Profile association, you must specify a priority
+	// that no other Profile association for the VPC uses. If you omit the priority for
+	// the first association with a VPC, the association gets priority 100.
+	Priority *int32
+
 	//  A list of the tag keys and values that you want to identify the Profile
 	// association.
 	Tags []types.Tag
@@ -56,10 +87,34 @@ type AssociateProfileInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateProfileInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociateProfileRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateProfileInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.AssociateProfileRequest_Name, *v.Name)
+	}
+	if v.Priority != nil {
+		s.WriteInt32(schemas.AssociateProfileRequest_Priority, *v.Priority)
+	}
+	if v.ProfileId != nil {
+		s.WriteString(schemas.AssociateProfileRequest_ProfileId, *v.ProfileId)
+	}
+	if v.ResourceId != nil {
+		s.WriteString(schemas.AssociateProfileRequest_ResourceId, *v.ResourceId)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.AssociateProfileRequest_Tags, v.Tags)
+	}
+}
+
 type AssociateProfileOutput struct {
 
 	//  The association that you just created. The association has an ID that you can
-	// use to identify it in other requests, like update and delete.
+	// use to identify it in other requests, such as update and delete.
 	ProfileAssociation *types.ProfileAssociation
 
 	// Metadata pertaining to the operation's result.
@@ -68,77 +123,50 @@ type AssociateProfileOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateProfileOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociateProfileResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateProfileOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ProfileAssociation != nil {
+		s.WriteStruct(schemas.AssociateProfileResponse_ProfileAssociation)
+		v.ProfileAssociation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AssociateProfileOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AssociateProfileResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AssociateProfileResponse_ProfileAssociation:
+			v.ProfileAssociation = &types.ProfileAssociation{}
+			return v.ProfileAssociation.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationAssociateProfileMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateProfile, schemas.AssociateProfileRequest, schemas.AssociateProfileResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpAssociateProfile{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateProfile, schemas.AssociateProfileRequest, schemas.AssociateProfileResponse), output: &AssociateProfileOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpAssociateProfile{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "AssociateProfile"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpAssociateProfileValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opAssociateProfile(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -153,22 +181,8 @@ func (c *Client) addOperationAssociateProfileMiddlewares(stack *middleware.Stack
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opAssociateProfile(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "AssociateProfile",
-	}
 }

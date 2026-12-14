@@ -1,0 +1,7 @@
+POST /service/DirectoryService_20150416/operation/StartSchemaExtension
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿x#CreateSnapshotBeforeSchemaExtensionõkDescriptiono__Description__kDirectoryIdo__DirectoryId__kLdifContento__LdifContent__ÿ

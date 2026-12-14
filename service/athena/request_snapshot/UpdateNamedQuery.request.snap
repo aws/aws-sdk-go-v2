@@ -1,0 +1,5 @@
+PATCH /named-queries/__NamedQueryId__
+
+Content-Type: application/json
+
+{"Description":"__Description__","Name":"__Name__","QueryString":"__QueryString__"}

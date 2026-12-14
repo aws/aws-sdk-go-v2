@@ -5,18 +5,25 @@ package s3vectors
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
 	"github.com/aws/aws-sdk-go-v2/service/s3vectors/document"
+	"github.com/aws/aws-sdk-go-v2/service/s3vectors/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3vectors/types"
+	smithy "github.com/aws/smithy-go"
+	smithydocument "github.com/aws/smithy-go/document"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
-// Performs an approximate nearest neighbor search query in a vector index using a
-// query vector. By default, it returns the keys of approximate nearest neighbors.
-// You can optionally include the computed distance (between the query vector and
-// each vector in the response), the vector data, and metadata of each vector in
-// the response.
+// Returns matching vector keys from a vector index ranked by vector similarity,
+// full-text relevance, or both. Specify queryVector to perform a vector search,
+// specify queryTexts to perform a full-text search, or specify both to perform a
+// hybrid search. Full-text search ranks results using BM25. Hybrid search combines
+// the vector and full-text rankings using Reciprocal Rank Fusion (RRF).
+//
+// Amazon S3 Vectors ranks results by distance for a vector-only search, by BM25
+// score for a full-text-only search, and by RRF score for a hybrid search. You can
+// optionally include computed distances, relevance scores, and vector metadata in
+// the response. Full-text and hybrid searches require a vector index in ENHANCED
+// mode.
 //
 // To specify the vector index, you can either use both the vector bucket name and
 // the vector index name, or use the vector index Amazon Resource Name (ARN).
@@ -27,14 +34,15 @@ import (
 //
 //   - With only s3vectors:QueryVectors permission, you can retrieve vector keys of
 //     approximate nearest neighbors and computed distances between these vectors. This
-//     permission is sufficient only when you don't set any metadata filters and don't
-//     request vector data or metadata (by keeping the returnMetadata parameter set
-//     to false or not specified).
+//     permission is sufficient only when you don't set queryTexts , don't set any
+//     metadata filters, and don't request metadata (by keeping the returnMetadata
+//     parameter set to false or not specified).
 //
-//   - If you specify a metadata filter or set returnMetadata to true, you must
-//     have both s3vectors:QueryVectors and s3vectors:GetVectors permissions. The
-//     request fails with a 403 Forbidden error if you request metadata filtering,
-//     vector data, or metadata without the s3vectors:GetVectors permission.
+//   - To use queryTexts , a metadata filter, or returnMetadata set to true with
+//     this operation, you must have both the s3vectors:QueryVectors and
+//     s3vectors:GetVectors permissions. If you use any of these options without the
+//     s3vectors:GetVectors permission, Amazon S3 Vectors returns an
+//     AccessDeniedException .
 func (c *Client) QueryVectors(ctx context.Context, params *QueryVectorsInput, optFns ...func(*Options)) (*QueryVectorsOutput, error) {
 	if params == nil {
 		params = &QueryVectorsInput{}
@@ -51,14 +59,6 @@ func (c *Client) QueryVectors(ctx context.Context, params *QueryVectorsInput, op
 }
 
 type QueryVectorsInput struct {
-
-	// The query vector. Ensure that the query vector has the same dimension as the
-	// dimension of the vector index that's being queried. For example, if your vector
-	// index contains vectors with 384 dimensions, your query vector must also have 384
-	// dimensions.
-	//
-	// This member is required.
-	QueryVector types.VectorData
 
 	// The number of results to return for each query.
 	//
@@ -77,6 +77,33 @@ type QueryVectorsInput struct {
 	// The name of the vector index that you want to query.
 	IndexName *string
 
+	// Pagination token from a previous request. The value of this field is empty for
+	// an initial request.
+	NextToken *string
+
+	// The mode to use to process the query. If you don't specify a query mode, the
+	// operation uses the mode that's currently configured for the vector index.
+	//
+	// Valid values:
+	//
+	//   - CLASSIC - Applies metadata filters during the vector search. You can't
+	//   specify CLASSIC for an ENHANCED index.
+	//
+	//   - ENHANCED - Applies metadata filters before the vector search.
+	QueryMode types.IndexMode
+
+	// Full-text queries for searchable metadata keys. Omit queryVector to run a
+	// full-text-only search, or provide both fields to run a hybrid search. Each entry
+	// must target a distinct searchable metadata key.
+	QueryTexts []types.QueryText
+
+	// The query vector for vector similarity search. The query vector must have the
+	// same dimension as the vector index. For example, if the vector index has 384
+	// dimensions, the query vector must also have 384 dimensions. You can omit this
+	// parameter when you supply queryTexts to perform a full-text-only search. A
+	// request must include queryVector , queryTexts , or both.
+	QueryVector types.VectorData
+
 	// Indicates whether to include the computed distance in the response. The default
 	// value is false .
 	ReturnDistance bool
@@ -85,10 +112,61 @@ type QueryVectorsInput struct {
 	// false .
 	ReturnMetadata bool
 
+	// Indicates whether to include relevance scores in the response. Full-text-only
+	// results can include BM25 scores. Hybrid results can also include a Reciprocal
+	// Rank Fusion (RRF) score and vector distance. This setting doesn't add scores to
+	// vector-only requests. The default value is false .
+	ReturnScores bool
+
 	// The name of the vector bucket that contains the vector index.
 	VectorBucketName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *QueryVectorsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueryVectorsInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueryVectorsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filter != nil {
+		s.WriteDocument(schemas.QueryVectorsInput_filter, &smithydocument.Opaque{Value: v.Filter})
+	}
+	if v.IndexArn != nil {
+		s.WriteString(schemas.QueryVectorsInput_indexArn, *v.IndexArn)
+	}
+	if v.IndexName != nil {
+		s.WriteString(schemas.QueryVectorsInput_indexName, *v.IndexName)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.QueryVectorsInput_nextToken, *v.NextToken)
+	}
+	if v.QueryMode != "" {
+		s.WriteString(schemas.QueryVectorsInput_queryMode, string(v.QueryMode))
+	}
+	if v.QueryTexts != nil {
+		serializeQueryTextList(s, schemas.QueryVectorsInput_queryTexts, v.QueryTexts)
+	}
+	if v.QueryVector != nil {
+		serializeVectorData(s, schemas.QueryVectorsInput_queryVector, v.QueryVector)
+	}
+	if v.ReturnDistance != false {
+		s.WriteBool(schemas.QueryVectorsInput_returnDistance, v.ReturnDistance)
+	}
+	if v.ReturnMetadata != false {
+		s.WriteBool(schemas.QueryVectorsInput_returnMetadata, v.ReturnMetadata)
+	}
+	if v.ReturnScores != false {
+		s.WriteBool(schemas.QueryVectorsInput_returnScores, v.ReturnScores)
+	}
+	if v.TopK != nil {
+		s.WriteInt32(schemas.QueryVectorsInput_topK, *v.TopK)
+	}
+	if v.VectorBucketName != nil {
+		s.WriteString(schemas.QueryVectorsInput_vectorBucketName, *v.VectorBucketName)
+	}
 }
 
 type QueryVectorsOutput struct {
@@ -100,10 +178,16 @@ type QueryVectorsOutput struct {
 	// This member is required.
 	DistanceMetric types.DistanceMetric
 
-	// The vectors in the approximate nearest neighbor search.
+	// The matching vector results in ranked order. Results are ranked by vector
+	// distance for a vector-only search, by BM25 relevance for a full-text-only
+	// search, and by RRF score for a hybrid search.
 	//
 	// This member is required.
 	Vectors []types.QueryOutputVector
+
+	// Pagination token to be used in the subsequent page request. The field is empty
+	// if no further pagination is required.
+	NextToken *string
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -111,77 +195,63 @@ type QueryVectorsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *QueryVectorsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueryVectorsOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueryVectorsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistanceMetric != "" {
+		s.WriteString(schemas.QueryVectorsOutput_distanceMetric, string(v.DistanceMetric))
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.QueryVectorsOutput_nextToken, *v.NextToken)
+	}
+	if v.Vectors != nil {
+		serializeQueryVectorsOutputList(s, schemas.QueryVectorsOutput_vectors, v.Vectors)
+	}
+}
+func (v *QueryVectorsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueryVectorsOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueryVectorsOutput_distanceMetric:
+			var ev string
+			if err := d.ReadString(schemas.QueryVectorsOutput_distanceMetric, &ev); err != nil {
+				return err
+			}
+			v.DistanceMetric = types.DistanceMetric(ev)
+			return nil
+		case schemas.QueryVectorsOutput_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.QueryVectorsOutput_nextToken, v.NextToken)
+		case schemas.QueryVectorsOutput_vectors:
+			return deserializeQueryVectorsOutputList(d, schemas.QueryVectorsOutput_vectors, &v.Vectors)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationQueryVectorsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.QueryVectors, schemas.QueryVectorsInput, schemas.QueryVectorsOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpQueryVectors{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.QueryVectors, schemas.QueryVectorsInput, schemas.QueryVectorsOutput), output: &QueryVectorsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpQueryVectors{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "QueryVectors"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpQueryVectorsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opQueryVectors(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -196,22 +266,88 @@ func (c *Client) addOperationQueryVectorsMiddlewares(stack *middleware.Stack, op
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
 }
 
-func newServiceMetadataMiddleware_opQueryVectors(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "QueryVectors",
+// QueryVectorsPaginatorOptions is the paginator options for QueryVectors
+type QueryVectorsPaginatorOptions struct {
+	// Set to true if pagination should stop if the service returns a pagination token
+	// that matches the most recent token provided to the service.
+	StopOnDuplicateToken bool
+}
+
+// QueryVectorsPaginator is a paginator for QueryVectors
+type QueryVectorsPaginator struct {
+	options   QueryVectorsPaginatorOptions
+	client    QueryVectorsAPIClient
+	params    *QueryVectorsInput
+	nextToken *string
+	firstPage bool
+}
+
+// NewQueryVectorsPaginator returns a new QueryVectorsPaginator
+func NewQueryVectorsPaginator(client QueryVectorsAPIClient, params *QueryVectorsInput, optFns ...func(*QueryVectorsPaginatorOptions)) *QueryVectorsPaginator {
+	if params == nil {
+		params = &QueryVectorsInput{}
+	}
+
+	options := QueryVectorsPaginatorOptions{}
+
+	for _, fn := range optFns {
+		fn(&options)
+	}
+
+	return &QueryVectorsPaginator{
+		options:   options,
+		client:    client,
+		params:    params,
+		firstPage: true,
+		nextToken: params.NextToken,
 	}
 }
+
+// HasMorePages returns a boolean indicating whether more pages are available
+func (p *QueryVectorsPaginator) HasMorePages() bool {
+	return p.firstPage || (p.nextToken != nil && len(*p.nextToken) != 0)
+}
+
+// NextPage retrieves the next QueryVectors page.
+func (p *QueryVectorsPaginator) NextPage(ctx context.Context, optFns ...func(*Options)) (*QueryVectorsOutput, error) {
+	if !p.HasMorePages() {
+		return nil, fmt.Errorf("no more pages available")
+	}
+
+	params := *p.params
+	params.NextToken = p.nextToken
+
+	optFns = append([]func(*Options){
+		addIsPaginatorUserAgent,
+	}, optFns...)
+	result, err := p.client.QueryVectors(ctx, &params, optFns...)
+	if err != nil {
+		return nil, err
+	}
+	p.firstPage = false
+
+	prevToken := p.nextToken
+	p.nextToken = result.NextToken
+
+	if p.options.StopOnDuplicateToken &&
+		prevToken != nil &&
+		p.nextToken != nil &&
+		*prevToken == *p.nextToken {
+		p.nextToken = nil
+	}
+
+	return result, nil
+}
+
+// QueryVectorsAPIClient is a client that implements the QueryVectors operation.
+type QueryVectorsAPIClient interface {
+	QueryVectors(context.Context, *QueryVectorsInput, ...func(*Options)) (*QueryVectorsOutput, error)
+}
+
+var _ QueryVectorsAPIClient = (*Client)(nil)

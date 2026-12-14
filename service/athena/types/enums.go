@@ -119,6 +119,46 @@ func (ColumnNullable) Values() []ColumnNullable {
 	}
 }
 
+type CompatibilityConfidence string
+
+// Enum values for CompatibilityConfidence
+const (
+	CompatibilityConfidenceNoTranslationNeeded         CompatibilityConfidence = "NO_TRANSLATION_NEEDED"
+	CompatibilityConfidenceTranslatedToTargetDialect   CompatibilityConfidence = "TRANSLATED_TO_TARGET_DIALECT"
+	CompatibilityConfidenceTranslationNeedsHumanReview CompatibilityConfidence = "TRANSLATION_NEEDS_HUMAN_REVIEW"
+)
+
+// Values returns all known values for CompatibilityConfidence. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CompatibilityConfidence) Values() []CompatibilityConfidence {
+	return []CompatibilityConfidence{
+		"NO_TRANSLATION_NEEDED",
+		"TRANSLATED_TO_TARGET_DIALECT",
+		"TRANSLATION_NEEDS_HUMAN_REVIEW",
+	}
+}
+
+type CompatibilityStatus string
+
+// Enum values for CompatibilityStatus
+const (
+	CompatibilityStatusSucceeded CompatibilityStatus = "SUCCEEDED"
+	CompatibilityStatusFailed    CompatibilityStatus = "FAILED"
+)
+
+// Values returns all known values for CompatibilityStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CompatibilityStatus) Values() []CompatibilityStatus {
+	return []CompatibilityStatus{
+		"SUCCEEDED",
+		"FAILED",
+	}
+}
+
 type ConnectionType string
 
 // Enum values for ConnectionType
@@ -171,6 +211,23 @@ func (ConnectionType) Values() []ConnectionType {
 		"SNOWFLAKE",
 		"DATALAKEGEN2",
 		"DB2AS400",
+	}
+}
+
+type DatabaseAttributes string
+
+// Enum values for DatabaseAttributes
+const (
+	DatabaseAttributesName DatabaseAttributes = "NAME"
+)
+
+// Values returns all known values for DatabaseAttributes. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DatabaseAttributes) Values() []DatabaseAttributes {
+	return []DatabaseAttributes{
+		"NAME",
 	}
 }
 
@@ -426,6 +483,59 @@ func (StatementType) Values() []StatementType {
 		"DDL",
 		"DML",
 		"UTILITY",
+	}
+}
+
+type SystemTableName string
+
+// Enum values for SystemTableName
+const (
+	SystemTableNameAll SystemTableName = "ALL"
+)
+
+// Values returns all known values for SystemTableName. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SystemTableName) Values() []SystemTableName {
+	return []SystemTableName{
+		"ALL",
+	}
+}
+
+type SystemTableType string
+
+// Enum values for SystemTableType
+const (
+	SystemTableTypeQueryExecutions SystemTableType = "QUERY_EXECUTIONS"
+)
+
+// Values returns all known values for SystemTableType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SystemTableType) Values() []SystemTableType {
+	return []SystemTableType{
+		"QUERY_EXECUTIONS",
+	}
+}
+
+type TableAttributes string
+
+// Enum values for TableAttributes
+const (
+	TableAttributesName      TableAttributes = "NAME"
+	TableAttributesTableType TableAttributes = "TABLE_TYPE"
+)
+
+// Values returns all known values for TableAttributes. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TableAttributes) Values() []TableAttributes {
+	return []TableAttributes{
+		"NAME",
+		"TABLE_TYPE",
 	}
 }
 

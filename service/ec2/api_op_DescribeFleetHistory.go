@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -72,6 +71,33 @@ type DescribeFleetHistoryInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeFleetHistoryInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeFleetHistoryRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeFleetHistoryInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeFleetHistoryRequest_DryRun, *v.DryRun)
+	}
+	if v.EventType != "" {
+		s.WriteString(schemas.DescribeFleetHistoryRequest_EventType, string(v.EventType))
+	}
+	if v.FleetId != nil {
+		s.WriteString(schemas.DescribeFleetHistoryRequest_FleetId, *v.FleetId)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeFleetHistoryRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeFleetHistoryRequest_NextToken, *v.NextToken)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.DescribeFleetHistoryRequest_StartTime, *v.StartTime)
+	}
+}
+
 type DescribeFleetHistoryOutput struct {
 
 	// The ID of the EC Fleet.
@@ -100,77 +126,71 @@ type DescribeFleetHistoryOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeFleetHistoryOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeFleetHistoryResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeFleetHistoryOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FleetId != nil {
+		s.WriteString(schemas.DescribeFleetHistoryResult_FleetId, *v.FleetId)
+	}
+	if v.HistoryRecords != nil {
+		serializeHistoryRecordSet(s, schemas.DescribeFleetHistoryResult_HistoryRecords, v.HistoryRecords)
+	}
+	if v.LastEvaluatedTime != nil {
+		s.WriteTime(schemas.DescribeFleetHistoryResult_LastEvaluatedTime, *v.LastEvaluatedTime)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeFleetHistoryResult_NextToken, *v.NextToken)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.DescribeFleetHistoryResult_StartTime, *v.StartTime)
+	}
+}
+func (v *DescribeFleetHistoryOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeFleetHistoryResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeFleetHistoryResult_FleetId:
+			v.FleetId = new(string)
+			return d.ReadString(schemas.DescribeFleetHistoryResult_FleetId, v.FleetId)
+		case schemas.DescribeFleetHistoryResult_HistoryRecords:
+			return deserializeHistoryRecordSet(d, schemas.DescribeFleetHistoryResult_HistoryRecords, &v.HistoryRecords)
+		case schemas.DescribeFleetHistoryResult_LastEvaluatedTime:
+			v.LastEvaluatedTime = new(time.Time)
+			return d.ReadTime(schemas.DescribeFleetHistoryResult_LastEvaluatedTime, v.LastEvaluatedTime)
+		case schemas.DescribeFleetHistoryResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeFleetHistoryResult_NextToken, v.NextToken)
+		case schemas.DescribeFleetHistoryResult_StartTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.DescribeFleetHistoryResult_StartTime, v.StartTime)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeFleetHistoryMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeFleetHistory, schemas.DescribeFleetHistoryRequest, schemas.DescribeFleetHistoryResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeFleetHistory{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeFleetHistory, schemas.DescribeFleetHistoryRequest, schemas.DescribeFleetHistoryResult), output: &DescribeFleetHistoryOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeFleetHistory{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeFleetHistory"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeFleetHistoryValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeFleetHistory(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -185,22 +205,8 @@ func (c *Client) addOperationDescribeFleetHistoryMiddlewares(stack *middleware.S
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDescribeFleetHistory(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeFleetHistory",
-	}
 }

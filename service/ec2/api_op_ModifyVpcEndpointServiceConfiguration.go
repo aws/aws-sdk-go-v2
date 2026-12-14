@@ -4,10 +4,9 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies the attributes of the specified VPC endpoint service configuration.
@@ -85,6 +84,54 @@ type ModifyVpcEndpointServiceConfigurationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyVpcEndpointServiceConfigurationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyVpcEndpointServiceConfigurationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyVpcEndpointServiceConfigurationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceptanceRequired != nil {
+		s.WriteBool(schemas.ModifyVpcEndpointServiceConfigurationRequest_AcceptanceRequired, *v.AcceptanceRequired)
+	}
+	if v.AddGatewayLoadBalancerArns != nil {
+		serializeValueStringList(s, schemas.ModifyVpcEndpointServiceConfigurationRequest_AddGatewayLoadBalancerArns, v.AddGatewayLoadBalancerArns)
+	}
+	if v.AddNetworkLoadBalancerArns != nil {
+		serializeValueStringList(s, schemas.ModifyVpcEndpointServiceConfigurationRequest_AddNetworkLoadBalancerArns, v.AddNetworkLoadBalancerArns)
+	}
+	if v.AddSupportedIpAddressTypes != nil {
+		serializeValueStringList(s, schemas.ModifyVpcEndpointServiceConfigurationRequest_AddSupportedIpAddressTypes, v.AddSupportedIpAddressTypes)
+	}
+	if v.AddSupportedRegions != nil {
+		serializeValueStringList(s, schemas.ModifyVpcEndpointServiceConfigurationRequest_AddSupportedRegions, v.AddSupportedRegions)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyVpcEndpointServiceConfigurationRequest_DryRun, *v.DryRun)
+	}
+	if v.PrivateDnsName != nil {
+		s.WriteString(schemas.ModifyVpcEndpointServiceConfigurationRequest_PrivateDnsName, *v.PrivateDnsName)
+	}
+	if v.RemoveGatewayLoadBalancerArns != nil {
+		serializeValueStringList(s, schemas.ModifyVpcEndpointServiceConfigurationRequest_RemoveGatewayLoadBalancerArns, v.RemoveGatewayLoadBalancerArns)
+	}
+	if v.RemoveNetworkLoadBalancerArns != nil {
+		serializeValueStringList(s, schemas.ModifyVpcEndpointServiceConfigurationRequest_RemoveNetworkLoadBalancerArns, v.RemoveNetworkLoadBalancerArns)
+	}
+	if v.RemovePrivateDnsName != nil {
+		s.WriteBool(schemas.ModifyVpcEndpointServiceConfigurationRequest_RemovePrivateDnsName, *v.RemovePrivateDnsName)
+	}
+	if v.RemoveSupportedIpAddressTypes != nil {
+		serializeValueStringList(s, schemas.ModifyVpcEndpointServiceConfigurationRequest_RemoveSupportedIpAddressTypes, v.RemoveSupportedIpAddressTypes)
+	}
+	if v.RemoveSupportedRegions != nil {
+		serializeValueStringList(s, schemas.ModifyVpcEndpointServiceConfigurationRequest_RemoveSupportedRegions, v.RemoveSupportedRegions)
+	}
+	if v.ServiceId != nil {
+		s.WriteString(schemas.ModifyVpcEndpointServiceConfigurationRequest_ServiceId, *v.ServiceId)
+	}
+}
+
 type ModifyVpcEndpointServiceConfigurationOutput struct {
 
 	// Returns true if the request succeeds; otherwise, it returns an error.
@@ -96,77 +143,48 @@ type ModifyVpcEndpointServiceConfigurationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyVpcEndpointServiceConfigurationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyVpcEndpointServiceConfigurationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyVpcEndpointServiceConfigurationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Return != nil {
+		s.WriteBool(schemas.ModifyVpcEndpointServiceConfigurationResult_Return, *v.Return)
+	}
+}
+func (v *ModifyVpcEndpointServiceConfigurationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyVpcEndpointServiceConfigurationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyVpcEndpointServiceConfigurationResult_Return:
+			v.Return = new(bool)
+			return d.ReadBool(schemas.ModifyVpcEndpointServiceConfigurationResult_Return, v.Return)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyVpcEndpointServiceConfigurationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyVpcEndpointServiceConfiguration, schemas.ModifyVpcEndpointServiceConfigurationRequest, schemas.ModifyVpcEndpointServiceConfigurationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyVpcEndpointServiceConfiguration{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyVpcEndpointServiceConfiguration, schemas.ModifyVpcEndpointServiceConfigurationRequest, schemas.ModifyVpcEndpointServiceConfigurationResult), output: &ModifyVpcEndpointServiceConfigurationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyVpcEndpointServiceConfiguration{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyVpcEndpointServiceConfiguration"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyVpcEndpointServiceConfigurationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyVpcEndpointServiceConfiguration(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -181,22 +199,8 @@ func (c *Client) addOperationModifyVpcEndpointServiceConfigurationMiddlewares(st
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyVpcEndpointServiceConfiguration(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyVpcEndpointServiceConfiguration",
-	}
 }

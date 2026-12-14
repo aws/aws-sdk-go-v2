@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: ElasticMapReduce.GetSystemTablesConfiguration
+
+{"Configurations":[{"EncryptionConfiguration":{"KmsKeyArn":"__KmsKeyArn__"},"Platform":"EMR_EC2","SystemTables":{"Mode":"ALL"},"Tables":[{"Status":"DISABLED","StatusReason":"__StatusReason__","TableType":"JOB_RUNS"},{"Status":"DISABLED","StatusReason":"__StatusReason__","TableType":"JOB_RUNS"}]},{"EncryptionConfiguration":{"KmsKeyArn":"__KmsKeyArn__"},"Platform":"EMR_EC2","SystemTables":{"Mode":"ALL"},"Tables":[{"Status":"DISABLED","StatusReason":"__StatusReason__","TableType":"JOB_RUNS"},{"Status":"DISABLED","StatusReason":"__StatusReason__","TableType":"JOB_RUNS"}]}]}

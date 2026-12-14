@@ -4,11 +4,10 @@ package autoscaling
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/autoscaling/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/autoscaling/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Moves the specified instances into the standby state.
@@ -59,6 +58,39 @@ type EnterStandbyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EnterStandbyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EnterStandbyQuery)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EnterStandbyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoScalingGroupName != nil {
+		s.WriteString(schemas.EnterStandbyQuery_AutoScalingGroupName, *v.AutoScalingGroupName)
+	}
+	if v.InstanceIds != nil {
+		serializeInstanceIds(s, schemas.EnterStandbyQuery_InstanceIds, v.InstanceIds)
+	}
+	if v.ShouldDecrementDesiredCapacity != nil {
+		s.WriteBool(schemas.EnterStandbyQuery_ShouldDecrementDesiredCapacity, *v.ShouldDecrementDesiredCapacity)
+	}
+}
+func (v *EnterStandbyInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EnterStandbyQuery, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EnterStandbyQuery_AutoScalingGroupName:
+			v.AutoScalingGroupName = new(string)
+			return d.ReadString(schemas.EnterStandbyQuery_AutoScalingGroupName, v.AutoScalingGroupName)
+		case schemas.EnterStandbyQuery_InstanceIds:
+			return deserializeInstanceIds(d, schemas.EnterStandbyQuery_InstanceIds, &v.InstanceIds)
+		case schemas.EnterStandbyQuery_ShouldDecrementDesiredCapacity:
+			v.ShouldDecrementDesiredCapacity = new(bool)
+			return d.ReadBool(schemas.EnterStandbyQuery_ShouldDecrementDesiredCapacity, v.ShouldDecrementDesiredCapacity)
+		}
+		return nil
+	})
+}
+
 type EnterStandbyOutput struct {
 
 	// The activities related to moving instances into Standby mode.
@@ -70,77 +102,47 @@ type EnterStandbyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EnterStandbyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EnterStandbyAnswer)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EnterStandbyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Activities != nil {
+		serializeActivities(s, schemas.EnterStandbyAnswer_Activities, v.Activities)
+	}
+}
+func (v *EnterStandbyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EnterStandbyAnswer, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EnterStandbyAnswer_Activities:
+			return deserializeActivities(d, schemas.EnterStandbyAnswer_Activities, &v.Activities)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationEnterStandbyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.EnterStandby, schemas.EnterStandbyQuery, schemas.EnterStandbyAnswer)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpEnterStandby{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.EnterStandby, schemas.EnterStandbyQuery, schemas.EnterStandbyAnswer), output: &EnterStandbyOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpEnterStandby{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "EnterStandby"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpEnterStandbyValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opEnterStandby(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -155,22 +157,8 @@ func (c *Client) addOperationEnterStandbyMiddlewares(stack *middleware.Stack, op
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opEnterStandby(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "EnterStandby",
-	}
 }

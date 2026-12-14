@@ -1,0 +1,7 @@
+POST /service/CodePipeline_20150709/operation/StopPipelineExecution
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿gabandonõspipelineExecutionIdw__PipelineExecutionId__lpipelineNamep__PipelineName__freasonj__Reason__ÿ

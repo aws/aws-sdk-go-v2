@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/MigrateWorkspace
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿hBundleIdl__BundleId__qSourceWorkspaceIdu__SourceWorkspaceId__ÿ

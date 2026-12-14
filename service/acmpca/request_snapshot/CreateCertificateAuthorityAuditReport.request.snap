@@ -1,0 +1,7 @@
+POST /service/ACMPrivateCA/operation/CreateCertificateAuthorityAuditReport
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿xAuditReportResponseFormatdJSONwCertificateAuthorityArnx__CertificateAuthorityArn__lS3BucketNamep__S3BucketName__ÿ

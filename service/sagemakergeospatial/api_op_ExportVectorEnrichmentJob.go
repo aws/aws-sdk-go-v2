@@ -5,10 +5,10 @@ package sagemakergeospatial
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/sagemakergeospatial/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/sagemakergeospatial/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -53,6 +53,29 @@ type ExportVectorEnrichmentJobInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ExportVectorEnrichmentJobInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExportVectorEnrichmentJobInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExportVectorEnrichmentJobInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.ExportVectorEnrichmentJobInput_Arn, *v.Arn)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.ExportVectorEnrichmentJobInput_ClientToken, *v.ClientToken)
+	}
+	if v.ExecutionRoleArn != nil {
+		s.WriteString(schemas.ExportVectorEnrichmentJobInput_ExecutionRoleArn, *v.ExecutionRoleArn)
+	}
+	if v.OutputConfig != nil {
+		s.WriteStruct(schemas.ExportVectorEnrichmentJobInput_OutputConfig)
+		v.OutputConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type ExportVectorEnrichmentJobOutput struct {
 
 	// The Amazon Resource Name (ARN) of the Vector Enrichment job being exported.
@@ -87,65 +110,72 @@ type ExportVectorEnrichmentJobOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ExportVectorEnrichmentJobOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExportVectorEnrichmentJobOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExportVectorEnrichmentJobOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.ExportVectorEnrichmentJobOutput_Arn, *v.Arn)
+	}
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.ExportVectorEnrichmentJobOutput_CreationTime, *v.CreationTime)
+	}
+	if v.ExecutionRoleArn != nil {
+		s.WriteString(schemas.ExportVectorEnrichmentJobOutput_ExecutionRoleArn, *v.ExecutionRoleArn)
+	}
+	if v.ExportStatus != "" {
+		s.WriteString(schemas.ExportVectorEnrichmentJobOutput_ExportStatus, string(v.ExportStatus))
+	}
+	if v.OutputConfig != nil {
+		s.WriteStruct(schemas.ExportVectorEnrichmentJobOutput_OutputConfig)
+		v.OutputConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ExportVectorEnrichmentJobOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExportVectorEnrichmentJobOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExportVectorEnrichmentJobOutput_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ExportVectorEnrichmentJobOutput_Arn, v.Arn)
+		case schemas.ExportVectorEnrichmentJobOutput_CreationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.ExportVectorEnrichmentJobOutput_CreationTime, v.CreationTime)
+		case schemas.ExportVectorEnrichmentJobOutput_ExecutionRoleArn:
+			v.ExecutionRoleArn = new(string)
+			return d.ReadString(schemas.ExportVectorEnrichmentJobOutput_ExecutionRoleArn, v.ExecutionRoleArn)
+		case schemas.ExportVectorEnrichmentJobOutput_ExportStatus:
+			var ev string
+			if err := d.ReadString(schemas.ExportVectorEnrichmentJobOutput_ExportStatus, &ev); err != nil {
+				return err
+			}
+			v.ExportStatus = types.VectorEnrichmentJobExportStatus(ev)
+			return nil
+		case schemas.ExportVectorEnrichmentJobOutput_OutputConfig:
+			v.OutputConfig = &types.ExportVectorEnrichmentJobOutputConfig{}
+			return v.OutputConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationExportVectorEnrichmentJobMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ExportVectorEnrichmentJob, schemas.ExportVectorEnrichmentJobInput, schemas.ExportVectorEnrichmentJobOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpExportVectorEnrichmentJob{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ExportVectorEnrichmentJob, schemas.ExportVectorEnrichmentJobInput, schemas.ExportVectorEnrichmentJobOutput), output: &ExportVectorEnrichmentJobOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpExportVectorEnrichmentJob{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ExportVectorEnrichmentJob"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -155,12 +185,6 @@ func (c *Client) addOperationExportVectorEnrichmentJobMiddlewares(stack *middlew
 		return err
 	}
 	if err = addOpExportVectorEnrichmentJobValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opExportVectorEnrichmentJob(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -173,12 +197,6 @@ func (c *Client) addOperationExportVectorEnrichmentJobMiddlewares(stack *middlew
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -218,12 +236,4 @@ func (m *idempotencyToken_initializeOpExportVectorEnrichmentJob) HandleInitializ
 }
 func addIdempotencyToken_opExportVectorEnrichmentJobMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpExportVectorEnrichmentJob{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opExportVectorEnrichmentJob(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ExportVectorEnrichmentJob",
-	}
 }

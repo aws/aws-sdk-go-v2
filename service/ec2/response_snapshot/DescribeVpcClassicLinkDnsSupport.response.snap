@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeVpcClassicLinkDnsSupportResponse><nextToken>__NextToken__</nextToken><vpcs><item><classicLinkDnsSupported>true</classicLinkDnsSupported><vpcId>__VpcId__</vpcId></item><item><classicLinkDnsSupported>true</classicLinkDnsSupported><vpcId>__VpcId__</vpcId></item></vpcs></DescribeVpcClassicLinkDnsSupportResponse>

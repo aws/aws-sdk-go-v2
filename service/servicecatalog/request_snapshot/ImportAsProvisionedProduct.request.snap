@@ -1,0 +1,7 @@
+POST /service/AWS242ServiceCatalogService/operation/ImportAsProvisionedProduct
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nAcceptLanguager__AcceptLanguage__pIdempotencyTokent__IdempotencyToken__jPhysicalIdn__PhysicalId__iProductIdm__ProductId__vProvisionedProductNamex__ProvisionedProductName__vProvisioningArtifactIdx__ProvisioningArtifactId__ÿ

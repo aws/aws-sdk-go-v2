@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Disables the specified resource attachment from propagating routes to the
@@ -50,6 +49,27 @@ type DisableTransitGatewayRouteTablePropagationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisableTransitGatewayRouteTablePropagationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisableTransitGatewayRouteTablePropagationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisableTransitGatewayRouteTablePropagationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DisableTransitGatewayRouteTablePropagationRequest_DryRun, *v.DryRun)
+	}
+	if v.TransitGatewayAttachmentId != nil {
+		s.WriteString(schemas.DisableTransitGatewayRouteTablePropagationRequest_TransitGatewayAttachmentId, *v.TransitGatewayAttachmentId)
+	}
+	if v.TransitGatewayRouteTableAnnouncementId != nil {
+		s.WriteString(schemas.DisableTransitGatewayRouteTablePropagationRequest_TransitGatewayRouteTableAnnouncementId, *v.TransitGatewayRouteTableAnnouncementId)
+	}
+	if v.TransitGatewayRouteTableId != nil {
+		s.WriteString(schemas.DisableTransitGatewayRouteTablePropagationRequest_TransitGatewayRouteTableId, *v.TransitGatewayRouteTableId)
+	}
+}
+
 type DisableTransitGatewayRouteTablePropagationOutput struct {
 
 	// Information about route propagation.
@@ -61,77 +81,50 @@ type DisableTransitGatewayRouteTablePropagationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisableTransitGatewayRouteTablePropagationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisableTransitGatewayRouteTablePropagationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisableTransitGatewayRouteTablePropagationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Propagation != nil {
+		s.WriteStruct(schemas.DisableTransitGatewayRouteTablePropagationResult_Propagation)
+		v.Propagation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DisableTransitGatewayRouteTablePropagationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DisableTransitGatewayRouteTablePropagationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DisableTransitGatewayRouteTablePropagationResult_Propagation:
+			v.Propagation = &types.TransitGatewayPropagation{}
+			return v.Propagation.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDisableTransitGatewayRouteTablePropagationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisableTransitGatewayRouteTablePropagation, schemas.DisableTransitGatewayRouteTablePropagationRequest, schemas.DisableTransitGatewayRouteTablePropagationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDisableTransitGatewayRouteTablePropagation{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisableTransitGatewayRouteTablePropagation, schemas.DisableTransitGatewayRouteTablePropagationRequest, schemas.DisableTransitGatewayRouteTablePropagationResult), output: &DisableTransitGatewayRouteTablePropagationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDisableTransitGatewayRouteTablePropagation{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DisableTransitGatewayRouteTablePropagation"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDisableTransitGatewayRouteTablePropagationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDisableTransitGatewayRouteTablePropagation(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -146,22 +139,8 @@ func (c *Client) addOperationDisableTransitGatewayRouteTablePropagationMiddlewar
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDisableTransitGatewayRouteTablePropagation(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DisableTransitGatewayRouteTablePropagation",
-	}
 }

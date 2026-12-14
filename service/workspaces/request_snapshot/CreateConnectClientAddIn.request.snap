@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/CreateConnectClientAddIn
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿dNameh__Name__jResourceIdn__ResourceId__cURLg__URL__ÿ

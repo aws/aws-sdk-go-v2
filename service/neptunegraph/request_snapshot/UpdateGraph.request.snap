@@ -1,0 +1,5 @@
+PATCH /graphs/__GraphIdentifier__
+
+Content-Type: application/json
+
+{"computeConfiguration":{"provisionedGraph":{"memory":1}},"deletionProtection":true,"provisionedMemory":1,"publicConnectivity":true}

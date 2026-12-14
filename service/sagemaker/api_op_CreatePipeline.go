@@ -5,10 +5,10 @@ package sagemaker
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/sagemaker/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/sagemaker/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a pipeline using a JSON pipeline definition.
@@ -65,10 +65,61 @@ type CreatePipelineInput struct {
 	// The display name of the pipeline.
 	PipelineDisplayName *string
 
+	// The aliases to assign to the first version of the pipeline. You can use an
+	// alias instead of a pipeline version ID to start an execution, describe the
+	// pipeline, or list its executions. Each alias can contain 1-128 letters, numbers,
+	// periods (.), hyphens (-), and underscores (_), and can't consist of numbers
+	// only. An alias must be unique within the pipeline, and a version can have up to
+	// 10 aliases.
+	PipelineVersionAliases []string
+
 	// A list of tags to apply to the created pipeline.
 	Tags []types.Tag
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreatePipelineInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreatePipelineRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreatePipelineInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientRequestToken != nil {
+		s.WriteString(schemas.CreatePipelineRequest_ClientRequestToken, *v.ClientRequestToken)
+	}
+	if v.ParallelismConfiguration != nil {
+		s.WriteStruct(schemas.CreatePipelineRequest_ParallelismConfiguration)
+		v.ParallelismConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PipelineDefinition != nil {
+		s.WriteString(schemas.CreatePipelineRequest_PipelineDefinition, *v.PipelineDefinition)
+	}
+	if v.PipelineDefinitionS3Location != nil {
+		s.WriteStruct(schemas.CreatePipelineRequest_PipelineDefinitionS3Location)
+		v.PipelineDefinitionS3Location.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PipelineDescription != nil {
+		s.WriteString(schemas.CreatePipelineRequest_PipelineDescription, *v.PipelineDescription)
+	}
+	if v.PipelineDisplayName != nil {
+		s.WriteString(schemas.CreatePipelineRequest_PipelineDisplayName, *v.PipelineDisplayName)
+	}
+	if v.PipelineName != nil {
+		s.WriteString(schemas.CreatePipelineRequest_PipelineName, *v.PipelineName)
+	}
+	if v.PipelineVersionAliases != nil {
+		serializePipelineVersionAliasList(s, schemas.CreatePipelineRequest_PipelineVersionAliases, v.PipelineVersionAliases)
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.CreatePipelineRequest_RoleArn, *v.RoleArn)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreatePipelineRequest_Tags, v.Tags)
+	}
 }
 
 type CreatePipelineOutput struct {
@@ -82,65 +133,42 @@ type CreatePipelineOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreatePipelineOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreatePipelineResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreatePipelineOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PipelineArn != nil {
+		s.WriteString(schemas.CreatePipelineResponse_PipelineArn, *v.PipelineArn)
+	}
+}
+func (v *CreatePipelineOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreatePipelineResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreatePipelineResponse_PipelineArn:
+			v.PipelineArn = new(string)
+			return d.ReadString(schemas.CreatePipelineResponse_PipelineArn, v.PipelineArn)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreatePipelineMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreatePipeline, schemas.CreatePipelineRequest, schemas.CreatePipelineResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpCreatePipeline{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreatePipeline, schemas.CreatePipelineRequest, schemas.CreatePipelineResponse), output: &CreatePipelineOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpCreatePipeline{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreatePipeline"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -150,12 +178,6 @@ func (c *Client) addOperationCreatePipelineMiddlewares(stack *middleware.Stack, 
 		return err
 	}
 	if err = addOpCreatePipelineValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreatePipeline(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -168,12 +190,6 @@ func (c *Client) addOperationCreatePipelineMiddlewares(stack *middleware.Stack, 
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -213,12 +229,4 @@ func (m *idempotencyToken_initializeOpCreatePipeline) HandleInitialize(ctx conte
 }
 func addIdempotencyToken_opCreatePipelineMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreatePipeline{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreatePipeline(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreatePipeline",
-	}
 }

@@ -30,6 +30,26 @@ func (m *validateOpAddProfileKey) HandleInitialize(ctx context.Context, in middl
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpAssociateStreamForSegments struct {
+}
+
+func (*validateOpAssociateStreamForSegments) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAssociateStreamForSegments) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AssociateStreamForSegmentsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAssociateStreamForSegmentsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpBatchGetCalculatedAttributeForProfile struct {
 }
 
@@ -50,6 +70,26 @@ func (m *validateOpBatchGetCalculatedAttributeForProfile) HandleInitialize(ctx c
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpBatchGetIntentForProfile struct {
+}
+
+func (*validateOpBatchGetIntentForProfile) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetIntentForProfile) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetIntentForProfileInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetIntentForProfileInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpBatchGetProfile struct {
 }
 
@@ -65,6 +105,26 @@ func (m *validateOpBatchGetProfile) HandleInitialize(ctx context.Context, in mid
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpBatchGetProfileInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpBatchPutProfileObject struct {
+}
+
+func (*validateOpBatchPutProfileObject) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchPutProfileObject) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchPutProfileObjectInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchPutProfileObjectInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -125,6 +185,26 @@ func (m *validateOpCreateDomainLayout) HandleInitialize(ctx context.Context, in 
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpCreateDomainLayoutInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateDomainReplicaDefinition struct {
+}
+
+func (*validateOpCreateDomainReplicaDefinition) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateDomainReplicaDefinition) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateDomainReplicaDefinitionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateDomainReplicaDefinitionInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -490,6 +570,26 @@ func (m *validateOpDeleteIntegration) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteIntentDefinition struct {
+}
+
+func (*validateOpDeleteIntentDefinition) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteIntentDefinition) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteIntentDefinitionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteIntentDefinitionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteProfile struct {
 }
 
@@ -650,6 +750,26 @@ func (m *validateOpDeleteSegmentDefinition) HandleInitialize(ctx context.Context
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteSegmentSubscription struct {
+}
+
+func (*validateOpDeleteSegmentSubscription) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteSegmentSubscription) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteSegmentSubscriptionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteSegmentSubscriptionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteWorkflow struct {
 }
 
@@ -685,6 +805,26 @@ func (m *validateOpDetectProfileObjectType) HandleInitialize(ctx context.Context
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDetectProfileObjectTypeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDisassociateStreamForSegments struct {
+}
+
+func (*validateOpDisassociateStreamForSegments) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDisassociateStreamForSegments) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DisassociateStreamForSegmentsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDisassociateStreamForSegmentsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -810,6 +950,26 @@ func (m *validateOpGetDomainObjectType) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetDomainReplicaDefinition struct {
+}
+
+func (*validateOpGetDomainReplicaDefinition) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetDomainReplicaDefinition) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetDomainReplicaDefinitionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetDomainReplicaDefinitionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetEventStream struct {
 }
 
@@ -885,6 +1045,26 @@ func (m *validateOpGetIntegration) HandleInitialize(ctx context.Context, in midd
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetIntegrationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetIntentDefinition struct {
+}
+
+func (*validateOpGetIntentDefinition) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetIntentDefinition) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetIntentDefinitionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetIntentDefinitionInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1150,6 +1330,26 @@ func (m *validateOpGetSegmentSnapshot) HandleInitialize(ctx context.Context, in 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetSegmentSubscription struct {
+}
+
+func (*validateOpGetSegmentSubscription) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetSegmentSubscription) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetSegmentSubscriptionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetSegmentSubscriptionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetSimilarProfiles struct {
 }
 
@@ -1165,6 +1365,26 @@ func (m *validateOpGetSimilarProfiles) HandleInitialize(ctx context.Context, in 
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetSimilarProfilesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetStreamForSegments struct {
+}
+
+func (*validateOpGetStreamForSegments) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetStreamForSegments) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetStreamForSegmentsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetStreamForSegmentsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1345,6 +1565,26 @@ func (m *validateOpListDomainObjectTypes) HandleInitialize(ctx context.Context, 
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListDomainObjectTypesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListDomainReplicaDefinitions struct {
+}
+
+func (*validateOpListDomainReplicaDefinitions) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListDomainReplicaDefinitions) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListDomainReplicaDefinitionsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListDomainReplicaDefinitionsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1650,6 +1890,26 @@ func (m *validateOpListSegmentDefinitions) HandleInitialize(ctx context.Context,
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpListSegmentSubscriptionEvents struct {
+}
+
+func (*validateOpListSegmentSubscriptionEvents) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListSegmentSubscriptionEvents) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListSegmentSubscriptionEventsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListSegmentSubscriptionEventsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListTagsForResource struct {
 }
 
@@ -1770,6 +2030,26 @@ func (m *validateOpPutIntegration) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpPutIntentDefinition struct {
+}
+
+func (*validateOpPutIntentDefinition) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutIntentDefinition) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutIntentDefinitionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutIntentDefinitionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpPutProfileObject struct {
 }
 
@@ -1810,6 +2090,26 @@ func (m *validateOpPutProfileObjectType) HandleInitialize(ctx context.Context, i
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpPutSegmentSubscription struct {
+}
+
+func (*validateOpPutSegmentSubscription) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutSegmentSubscription) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutSegmentSubscriptionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutSegmentSubscriptionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpSearchProfiles struct {
 }
 
@@ -1825,6 +2125,26 @@ func (m *validateOpSearchProfiles) HandleInitialize(ctx context.Context, in midd
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpSearchProfilesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpSearchRecommendations struct {
+}
+
+func (*validateOpSearchRecommendations) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpSearchRecommendations) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*SearchRecommendationsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpSearchRecommendationsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -2010,6 +2330,26 @@ func (m *validateOpUpdateDomainLayout) HandleInitialize(ctx context.Context, in 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateDomainReplicaDefinition struct {
+}
+
+func (*validateOpUpdateDomainReplicaDefinition) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateDomainReplicaDefinition) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateDomainReplicaDefinitionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateDomainReplicaDefinitionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateEventTrigger struct {
 }
 
@@ -2074,12 +2414,24 @@ func addOpAddProfileKeyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAddProfileKey{}, middleware.After)
 }
 
+func addOpAssociateStreamForSegmentsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAssociateStreamForSegments{}, middleware.After)
+}
+
 func addOpBatchGetCalculatedAttributeForProfileValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpBatchGetCalculatedAttributeForProfile{}, middleware.After)
 }
 
+func addOpBatchGetIntentForProfileValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetIntentForProfile{}, middleware.After)
+}
+
 func addOpBatchGetProfileValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpBatchGetProfile{}, middleware.After)
+}
+
+func addOpBatchPutProfileObjectValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchPutProfileObject{}, middleware.After)
 }
 
 func addOpCreateCalculatedAttributeDefinitionValidationMiddleware(stack *middleware.Stack) error {
@@ -2092,6 +2444,10 @@ func addOpCreateDomainValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpCreateDomainLayoutValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateDomainLayout{}, middleware.After)
+}
+
+func addOpCreateDomainReplicaDefinitionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateDomainReplicaDefinition{}, middleware.After)
 }
 
 func addOpCreateEventStreamValidationMiddleware(stack *middleware.Stack) error {
@@ -2166,6 +2522,10 @@ func addOpDeleteIntegrationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteIntegration{}, middleware.After)
 }
 
+func addOpDeleteIntentDefinitionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteIntentDefinition{}, middleware.After)
+}
+
 func addOpDeleteProfileValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteProfile{}, middleware.After)
 }
@@ -2198,12 +2558,20 @@ func addOpDeleteSegmentDefinitionValidationMiddleware(stack *middleware.Stack) e
 	return stack.Initialize.Add(&validateOpDeleteSegmentDefinition{}, middleware.After)
 }
 
+func addOpDeleteSegmentSubscriptionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteSegmentSubscription{}, middleware.After)
+}
+
 func addOpDeleteWorkflowValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteWorkflow{}, middleware.After)
 }
 
 func addOpDetectProfileObjectTypeValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDetectProfileObjectType{}, middleware.After)
+}
+
+func addOpDisassociateStreamForSegmentsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDisassociateStreamForSegments{}, middleware.After)
 }
 
 func addOpGetAutoMergingPreviewValidationMiddleware(stack *middleware.Stack) error {
@@ -2230,6 +2598,10 @@ func addOpGetDomainObjectTypeValidationMiddleware(stack *middleware.Stack) error
 	return stack.Initialize.Add(&validateOpGetDomainObjectType{}, middleware.After)
 }
 
+func addOpGetDomainReplicaDefinitionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetDomainReplicaDefinition{}, middleware.After)
+}
+
 func addOpGetEventStreamValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetEventStream{}, middleware.After)
 }
@@ -2244,6 +2616,10 @@ func addOpGetIdentityResolutionJobValidationMiddleware(stack *middleware.Stack) 
 
 func addOpGetIntegrationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetIntegration{}, middleware.After)
+}
+
+func addOpGetIntentDefinitionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetIntentDefinition{}, middleware.After)
 }
 
 func addOpGetMatchesValidationMiddleware(stack *middleware.Stack) error {
@@ -2298,8 +2674,16 @@ func addOpGetSegmentSnapshotValidationMiddleware(stack *middleware.Stack) error 
 	return stack.Initialize.Add(&validateOpGetSegmentSnapshot{}, middleware.After)
 }
 
+func addOpGetSegmentSubscriptionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetSegmentSubscription{}, middleware.After)
+}
+
 func addOpGetSimilarProfilesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetSimilarProfiles{}, middleware.After)
+}
+
+func addOpGetStreamForSegmentsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetStreamForSegments{}, middleware.After)
 }
 
 func addOpGetUploadJobValidationMiddleware(stack *middleware.Stack) error {
@@ -2336,6 +2720,10 @@ func addOpListDomainLayoutsValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpListDomainObjectTypesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListDomainObjectTypes{}, middleware.After)
+}
+
+func addOpListDomainReplicaDefinitionsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListDomainReplicaDefinitions{}, middleware.After)
 }
 
 func addOpListEventStreamsValidationMiddleware(stack *middleware.Stack) error {
@@ -2398,6 +2786,10 @@ func addOpListSegmentDefinitionsValidationMiddleware(stack *middleware.Stack) er
 	return stack.Initialize.Add(&validateOpListSegmentDefinitions{}, middleware.After)
 }
 
+func addOpListSegmentSubscriptionEventsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListSegmentSubscriptionEvents{}, middleware.After)
+}
+
 func addOpListTagsForResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListTagsForResource{}, middleware.After)
 }
@@ -2422,6 +2814,10 @@ func addOpPutIntegrationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpPutIntegration{}, middleware.After)
 }
 
+func addOpPutIntentDefinitionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutIntentDefinition{}, middleware.After)
+}
+
 func addOpPutProfileObjectValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpPutProfileObject{}, middleware.After)
 }
@@ -2430,8 +2826,16 @@ func addOpPutProfileObjectTypeValidationMiddleware(stack *middleware.Stack) erro
 	return stack.Initialize.Add(&validateOpPutProfileObjectType{}, middleware.After)
 }
 
+func addOpPutSegmentSubscriptionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutSegmentSubscription{}, middleware.After)
+}
+
 func addOpSearchProfilesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpSearchProfiles{}, middleware.After)
+}
+
+func addOpSearchRecommendationsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpSearchRecommendations{}, middleware.After)
 }
 
 func addOpStartRecommenderValidationMiddleware(stack *middleware.Stack) error {
@@ -2468,6 +2872,10 @@ func addOpUpdateDomainValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpUpdateDomainLayoutValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateDomainLayout{}, middleware.After)
+}
+
+func addOpUpdateDomainReplicaDefinitionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateDomainReplicaDefinition{}, middleware.After)
 }
 
 func addOpUpdateEventTriggerValidationMiddleware(stack *middleware.Stack) error {
@@ -2748,6 +3156,41 @@ func validateBatches(v []types.Batch) error {
 	}
 }
 
+func validateBatchPutProfileObjectRequestItem(v *types.BatchPutProfileObjectRequestItem) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchPutProfileObjectRequestItem"}
+	if v.Id == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Id"))
+	}
+	if v.Object == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Object"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateBatchPutProfileObjectRequestItemList(v []types.BatchPutProfileObjectRequestItem) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchPutProfileObjectRequestItemList"}
+	for i := range v {
+		if err := validateBatchPutProfileObjectRequestItem(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateCalculatedAttributeDimension(v *types.CalculatedAttributeDimension) error {
 	if v == nil {
 		return nil
@@ -2926,6 +3369,61 @@ func validateDimensionList(v []types.Dimension) error {
 	for i := range v {
 		if err := validateDimension(v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDiversityColumn(v *types.DiversityColumn) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DiversityColumn"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if len(v.CapType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("CapType"))
+	}
+	if v.Target == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Target"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDiversityColumnsList(v []types.DiversityColumn) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DiversityColumnsList"}
+	for i := range v {
+		if err := validateDiversityColumn(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDiversityConfig(v *types.DiversityConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DiversityConfig"}
+	if v.DiversityColumns != nil {
+		if err := validateDiversityColumnsList(v.DiversityColumns); err != nil {
+			invalidParams.AddNested("DiversityColumns", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -3337,6 +3835,178 @@ func validateIntegrationConfig(v *types.IntegrationConfig) error {
 	}
 }
 
+func validateIntent(v *types.Intent) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Intent"}
+	if len(v.IntentDomain) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("IntentDomain"))
+	}
+	if len(v.Type) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Type"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIntentConfig(v types.IntentConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IntentConfig"}
+	switch uv := v.(type) {
+	case *types.IntentConfigMemberLastSearchIntentConfig:
+		if err := validateLastSearchIntentConfig(&uv.Value); err != nil {
+			invalidParams.AddNested("[LastSearchIntentConfig]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.IntentConfigMemberPriceSensitivityConfig:
+		if err := validatePriceSensitivityConfig(&uv.Value); err != nil {
+			invalidParams.AddNested("[PriceSensitivityConfig]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.IntentConfigMemberUpgradeUpsellPropensityConfig:
+		if err := validateUpgradeUpsellPropensityConfig(&uv.Value); err != nil {
+			invalidParams.AddNested("[UpgradeUpsellPropensityConfig]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.IntentConfigMemberWebSessionSummaryConfig:
+		if err := validateWebSessionSummaryConfig(&uv.Value); err != nil {
+			invalidParams.AddNested("[WebSessionSummaryConfig]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIntentConfigList(v []types.IntentConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IntentConfigList"}
+	for i := range v {
+		if err := validateIntentConfig(v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIntentFilterCondition(v *types.IntentFilterCondition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IntentFilterCondition"}
+	if v.Intent == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Intent"))
+	} else if v.Intent != nil {
+		if err := validateIntent(v.Intent); err != nil {
+			invalidParams.AddNested("Intent", err.(smithy.InvalidParamsError))
+		}
+	}
+	if len(v.ComparisonOperator) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ComparisonOperator"))
+	}
+	if v.Values == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Values"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIntentFilterConditions(v []types.IntentFilterCondition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IntentFilterConditions"}
+	for i := range v {
+		if err := validateIntentFilterCondition(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIntentFilterDefinition(v *types.IntentFilterDefinition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IntentFilterDefinition"}
+	if v.Groups == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Groups"))
+	} else if v.Groups != nil {
+		if err := validateIntentFilterGroups(v.Groups); err != nil {
+			invalidParams.AddNested("Groups", err.(smithy.InvalidParamsError))
+		}
+	}
+	if len(v.LogicalOperator) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("LogicalOperator"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIntentFilterGroup(v *types.IntentFilterGroup) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IntentFilterGroup"}
+	if v.Conditions == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Conditions"))
+	} else if v.Conditions != nil {
+		if err := validateIntentFilterConditions(v.Conditions); err != nil {
+			invalidParams.AddNested("Conditions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if len(v.LogicalOperator) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("LogicalOperator"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIntentFilterGroups(v []types.IntentFilterGroup) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IntentFilterGroups"}
+	for i := range v {
+		if err := validateIntentFilterGroup(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateJobSchedule(v *types.JobSchedule) error {
 	if v == nil {
 		return nil
@@ -3347,6 +4017,21 @@ func validateJobSchedule(v *types.JobSchedule) error {
 	}
 	if v.Time == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Time"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateLastSearchIntentConfig(v *types.LastSearchIntentConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LastSearchIntentConfig"}
+	if v.Enabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Enabled"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3512,6 +4197,21 @@ func validatePeriods(v []types.Period) error {
 		if err := validatePeriod(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePriceSensitivityConfig(v *types.PriceSensitivityConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PriceSensitivityConfig"}
+	if v.Enabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Enabled"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3713,6 +4413,36 @@ func validateRangeOverride(v *types.RangeOverride) error {
 	}
 }
 
+func validateRecommendationDiversityConfig(v *types.RecommendationDiversityConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RecommendationDiversityConfig"}
+	if v.Enabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Enabled"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRecommender(v *types.Recommender) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Recommender"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateRecommenderConfig(v *types.RecommenderConfig) error {
 	if v == nil {
 		return nil
@@ -3721,6 +4451,11 @@ func validateRecommenderConfig(v *types.RecommenderConfig) error {
 	if v.EventsConfig != nil {
 		if err := validateEventsConfig(v.EventsConfig); err != nil {
 			invalidParams.AddNested("EventsConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.DiversityConfig != nil {
+		if err := validateDiversityConfig(v.DiversityConfig); err != nil {
+			invalidParams.AddNested("DiversityConfig", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -3851,6 +4586,21 @@ func validateSalesforceSourceProperties(v *types.SalesforceSourceProperties) err
 	invalidParams := smithy.InvalidParamsError{Context: "SalesforceSourceProperties"}
 	if v.Object == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Object"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateScheduleConfiguration(v *types.ScheduleConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ScheduleConfiguration"}
+	if v.Interval == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Interval"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4143,6 +4893,21 @@ func validateTriggerProperties(v *types.TriggerProperties) error {
 	}
 }
 
+func validateUpgradeUpsellPropensityConfig(v *types.UpgradeUpsellPropensityConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpgradeUpsellPropensityConfig"}
+	if v.Enabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Enabled"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateValueRange(v *types.ValueRange) error {
 	if v == nil {
 		return nil
@@ -4153,6 +4918,21 @@ func validateValueRange(v *types.ValueRange) error {
 	}
 	if v.End == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("End"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateWebSessionSummaryConfig(v *types.WebSessionSummaryConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "WebSessionSummaryConfig"}
+	if v.Enabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Enabled"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4200,6 +4980,27 @@ func validateOpAddProfileKeyInput(v *AddProfileKeyInput) error {
 	}
 }
 
+func validateOpAssociateStreamForSegmentsInput(v *AssociateStreamForSegmentsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AssociateStreamForSegmentsInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if v.DestinationArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DestinationArn"))
+	}
+	if v.DestinationRoleArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DestinationRoleArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpBatchGetCalculatedAttributeForProfileInput(v *BatchGetCalculatedAttributeForProfileInput) error {
 	if v == nil {
 		return nil
@@ -4226,6 +5027,33 @@ func validateOpBatchGetCalculatedAttributeForProfileInput(v *BatchGetCalculatedA
 	}
 }
 
+func validateOpBatchGetIntentForProfileInput(v *BatchGetIntentForProfileInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetIntentForProfileInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if len(v.IntentDomain) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("IntentDomain"))
+	}
+	if v.Intents == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Intents"))
+	}
+	if v.KeyName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("KeyName"))
+	}
+	if v.KeyValues == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("KeyValues"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpBatchGetProfileInput(v *BatchGetProfileInput) error {
 	if v == nil {
 		return nil
@@ -4236,6 +5064,31 @@ func validateOpBatchGetProfileInput(v *BatchGetProfileInput) error {
 	}
 	if v.ProfileIds == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ProfileIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchPutProfileObjectInput(v *BatchPutProfileObjectInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchPutProfileObjectInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if v.ObjectTypeName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ObjectTypeName"))
+	}
+	if v.Items == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Items"))
+	} else if v.Items != nil {
+		if err := validateBatchPutProfileObjectRequestItemList(v.Items); err != nil {
+			invalidParams.AddNested("Items", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4340,6 +5193,27 @@ func validateOpCreateDomainLayoutInput(v *CreateDomainLayoutInput) error {
 	}
 }
 
+func validateOpCreateDomainReplicaDefinitionInput(v *CreateDomainReplicaDefinitionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateDomainReplicaDefinitionInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if v.Region == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Region"))
+	}
+	if v.KmsKey == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("KmsKey"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateEventStreamInput(v *CreateEventStreamInput) error {
 	if v == nil {
 		return nil
@@ -4380,6 +5254,11 @@ func validateOpCreateEventTriggerInput(v *CreateEventTriggerInput) error {
 	} else if v.EventTriggerConditions != nil {
 		if err := validateEventTriggerConditions(v.EventTriggerConditions); err != nil {
 			invalidParams.AddNested("EventTriggerConditions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.IntentFilterDefinition != nil {
+		if err := validateIntentFilterDefinition(v.IntentFilterDefinition); err != nil {
+			invalidParams.AddNested("IntentFilterDefinition", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.EventTriggerLimits != nil {
@@ -4731,6 +5610,24 @@ func validateOpDeleteIntegrationInput(v *DeleteIntegrationInput) error {
 	}
 }
 
+func validateOpDeleteIntentDefinitionInput(v *DeleteIntentDefinitionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteIntentDefinitionInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if len(v.IntentDomain) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("IntentDomain"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteProfileInput(v *DeleteProfileInput) error {
 	if v == nil {
 		return nil
@@ -4887,6 +5784,24 @@ func validateOpDeleteSegmentDefinitionInput(v *DeleteSegmentDefinitionInput) err
 	}
 }
 
+func validateOpDeleteSegmentSubscriptionInput(v *DeleteSegmentSubscriptionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteSegmentSubscriptionInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if v.SegmentDefinitionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SegmentDefinitionName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteWorkflowInput(v *DeleteWorkflowInput) error {
 	if v == nil {
 		return nil
@@ -4913,6 +5828,21 @@ func validateOpDetectProfileObjectTypeInput(v *DetectProfileObjectTypeInput) err
 	if v.Objects == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Objects"))
 	}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDisassociateStreamForSegmentsInput(v *DisassociateStreamForSegmentsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DisassociateStreamForSegmentsInput"}
 	if v.DomainName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
 	}
@@ -5042,6 +5972,24 @@ func validateOpGetDomainObjectTypeInput(v *GetDomainObjectTypeInput) error {
 	}
 }
 
+func validateOpGetDomainReplicaDefinitionInput(v *GetDomainReplicaDefinitionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetDomainReplicaDefinitionInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if v.Region == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Region"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetEventStreamInput(v *GetEventStreamInput) error {
 	if v == nil {
 		return nil
@@ -5106,6 +6054,24 @@ func validateOpGetIntegrationInput(v *GetIntegrationInput) error {
 	}
 	if v.Uri == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Uri"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetIntentDefinitionInput(v *GetIntentDefinitionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetIntentDefinitionInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if len(v.IntentDomain) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("IntentDomain"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -5217,6 +6183,11 @@ func validateOpGetProfileRecommendationsInput(v *GetProfileRecommendationsInput)
 	}
 	if v.RecommenderName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("RecommenderName"))
+	}
+	if v.DiversityConfig != nil {
+		if err := validateRecommendationDiversityConfig(v.DiversityConfig); err != nil {
+			invalidParams.AddNested("DiversityConfig", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -5357,6 +6328,24 @@ func validateOpGetSegmentSnapshotInput(v *GetSegmentSnapshotInput) error {
 	}
 }
 
+func validateOpGetSegmentSubscriptionInput(v *GetSegmentSubscriptionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetSegmentSubscriptionInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if v.SegmentDefinitionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SegmentDefinitionName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetSimilarProfilesInput(v *GetSimilarProfilesInput) error {
 	if v == nil {
 		return nil
@@ -5373,6 +6362,21 @@ func validateOpGetSimilarProfilesInput(v *GetSimilarProfilesInput) error {
 	}
 	if v.SearchValue == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SearchValue"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetStreamForSegmentsInput(v *GetStreamForSegmentsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetStreamForSegmentsInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -5521,6 +6525,21 @@ func validateOpListDomainObjectTypesInput(v *ListDomainObjectTypesInput) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "ListDomainObjectTypesInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListDomainReplicaDefinitionsInput(v *ListDomainReplicaDefinitionsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListDomainReplicaDefinitionsInput"}
 	if v.DomainName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
 	}
@@ -5782,6 +6801,24 @@ func validateOpListSegmentDefinitionsInput(v *ListSegmentDefinitionsInput) error
 	}
 }
 
+func validateOpListSegmentSubscriptionEventsInput(v *ListSegmentSubscriptionEventsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListSegmentSubscriptionEventsInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if v.SegmentDefinitionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SegmentDefinitionName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListTagsForResourceInput(v *ListTagsForResourceInput) error {
 	if v == nil {
 		return nil
@@ -5893,6 +6930,31 @@ func validateOpPutIntegrationInput(v *PutIntegrationInput) error {
 	}
 }
 
+func validateOpPutIntentDefinitionInput(v *PutIntentDefinitionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutIntentDefinitionInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if len(v.IntentDomain) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("IntentDomain"))
+	}
+	if v.Intents == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Intents"))
+	} else if v.Intents != nil {
+		if err := validateIntentConfigList(v.Intents); err != nil {
+			invalidParams.AddNested("Intents", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpPutProfileObjectInput(v *PutProfileObjectInput) error {
 	if v == nil {
 		return nil
@@ -5935,6 +6997,29 @@ func validateOpPutProfileObjectTypeInput(v *PutProfileObjectTypeInput) error {
 	}
 }
 
+func validateOpPutSegmentSubscriptionInput(v *PutSegmentSubscriptionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutSegmentSubscriptionInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if v.SegmentDefinitionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SegmentDefinitionName"))
+	}
+	if v.ScheduleConfiguration != nil {
+		if err := validateScheduleConfiguration(v.ScheduleConfiguration); err != nil {
+			invalidParams.AddNested("ScheduleConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpSearchProfilesInput(v *SearchProfilesInput) error {
 	if v == nil {
 		return nil
@@ -5952,6 +7037,39 @@ func validateOpSearchProfilesInput(v *SearchProfilesInput) error {
 	if v.AdditionalSearchKeys != nil {
 		if err := validateAdditionalSearchKeysList(v.AdditionalSearchKeys); err != nil {
 			invalidParams.AddNested("AdditionalSearchKeys", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpSearchRecommendationsInput(v *SearchRecommendationsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SearchRecommendationsInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if v.KeyName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("KeyName"))
+	}
+	if v.KeyValues == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("KeyValues"))
+	}
+	if v.Recommender == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Recommender"))
+	} else if v.Recommender != nil {
+		if err := validateRecommender(v.Recommender); err != nil {
+			invalidParams.AddNested("Recommender", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Diversity != nil {
+		if err := validateRecommendationDiversityConfig(v.Diversity); err != nil {
+			invalidParams.AddNested("Diversity", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -6135,6 +7253,27 @@ func validateOpUpdateDomainLayoutInput(v *UpdateDomainLayoutInput) error {
 	}
 }
 
+func validateOpUpdateDomainReplicaDefinitionInput(v *UpdateDomainReplicaDefinitionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateDomainReplicaDefinitionInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if v.Region == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Region"))
+	}
+	if v.DeadLetterQueueUrl == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DeadLetterQueueUrl"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUpdateEventTriggerInput(v *UpdateEventTriggerInput) error {
 	if v == nil {
 		return nil
@@ -6149,6 +7288,11 @@ func validateOpUpdateEventTriggerInput(v *UpdateEventTriggerInput) error {
 	if v.EventTriggerConditions != nil {
 		if err := validateEventTriggerConditions(v.EventTriggerConditions); err != nil {
 			invalidParams.AddNested("EventTriggerConditions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.IntentFilterDefinition != nil {
+		if err := validateIntentFilterDefinition(v.IntentFilterDefinition); err != nil {
+			invalidParams.AddNested("IntentFilterDefinition", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.EventTriggerLimits != nil {

@@ -5,18 +5,18 @@ package eks
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/eks/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/eks/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Updates a EKS Pod Identity association. In an update, you can change the IAM
-// role, the target IAM role, or disableSessionTags . You must change at least one
-// of these in an update. An association can't be moved between clusters,
-// namespaces, or service accounts. If you need to edit the namespace or service
-// account, you need to delete the association and then create a new association
-// with your desired settings.
+// role, the target IAM role, disableSessionTags , or workloadIdentityConfig . You
+// must change at least one of these in an update. An association can't be moved
+// between clusters, namespaces, or service accounts. If you need to edit the
+// namespace or service account, you need to delete the association and then create
+// a new association with your desired settings.
 //
 // Similar to Amazon Web Services IAM behavior, EKS Pod Identity associations are
 // eventually consistent, and may take several seconds to be effective after the
@@ -120,7 +120,69 @@ type UpdatePodIdentityAssociationInput struct {
 	// in the target account.
 	TargetRoleArn *string
 
+	// The workload identity configuration to change on the association. Omit a member
+	// to keep its current value. To change the template or provider, provide both
+	// ARNs, even if only one changes. Changing the ARNs doesn't change enabled .
+	//
+	//   - Enable: Set enabled to true . Provide templateArn and providerArn unless the
+	//   association already has them. The trust policy of the IAM role must allow
+	//   sts:SetContext . Workload identity applies only to Pods that are created after
+	//   it's enabled. Recreate existing Pods to have them receive the identity.
+	//
+	//   - Disable: Set enabled to false . The association keeps its ARNs, so you can
+	//   enable workload identity again without providing them.
+	//
+	//   - Clear the ARNs: Set templateArn and providerArn to an empty string. You can
+	//   do this only while workload identity is disabled, or in the same request that
+	//   disables it.
+	//
+	// You can't use targetRoleArn while workload identity is enabled. To switch to
+	// workload identity, set enabled to true and clear targetRoleArn in the same
+	// request. To switch back, set enabled to false and set targetRoleArn in the same
+	// request.
+	//
+	// Changes to workload identity can take several hours to take effect. Workloads
+	// that are already running might continue to receive new workload identities until
+	// their current session expires, and identities that were already issued remain
+	// valid until they expire.
+	WorkloadIdentityConfig *types.WorkloadIdentityConfigRequest
+
 	noSmithyDocumentSerde
+}
+
+func (v *UpdatePodIdentityAssociationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdatePodIdentityAssociationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdatePodIdentityAssociationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociationId != nil {
+		s.WriteString(schemas.UpdatePodIdentityAssociationRequest_associationId, *v.AssociationId)
+	}
+	if v.ClientRequestToken != nil {
+		s.WriteString(schemas.UpdatePodIdentityAssociationRequest_clientRequestToken, *v.ClientRequestToken)
+	}
+	if v.ClusterName != nil {
+		s.WriteString(schemas.UpdatePodIdentityAssociationRequest_clusterName, *v.ClusterName)
+	}
+	if v.DisableSessionTags != nil {
+		s.WriteBool(schemas.UpdatePodIdentityAssociationRequest_disableSessionTags, *v.DisableSessionTags)
+	}
+	if v.Policy != nil {
+		s.WriteString(schemas.UpdatePodIdentityAssociationRequest_policy, *v.Policy)
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.UpdatePodIdentityAssociationRequest_roleArn, *v.RoleArn)
+	}
+	if v.TargetRoleArn != nil {
+		s.WriteString(schemas.UpdatePodIdentityAssociationRequest_targetRoleArn, *v.TargetRoleArn)
+	}
+	if v.WorkloadIdentityConfig != nil {
+		s.WriteStruct(schemas.UpdatePodIdentityAssociationRequest_workloadIdentityConfig)
+		v.WorkloadIdentityConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 
 type UpdatePodIdentityAssociationOutput struct {
@@ -134,65 +196,44 @@ type UpdatePodIdentityAssociationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdatePodIdentityAssociationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdatePodIdentityAssociationResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdatePodIdentityAssociationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Association != nil {
+		s.WriteStruct(schemas.UpdatePodIdentityAssociationResponse_association)
+		v.Association.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdatePodIdentityAssociationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdatePodIdentityAssociationResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdatePodIdentityAssociationResponse_association:
+			v.Association = &types.PodIdentityAssociation{}
+			return v.Association.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdatePodIdentityAssociationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdatePodIdentityAssociation, schemas.UpdatePodIdentityAssociationRequest, schemas.UpdatePodIdentityAssociationResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpUpdatePodIdentityAssociation{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdatePodIdentityAssociation, schemas.UpdatePodIdentityAssociationRequest, schemas.UpdatePodIdentityAssociationResponse), output: &UpdatePodIdentityAssociationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpUpdatePodIdentityAssociation{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdatePodIdentityAssociation"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -202,12 +243,6 @@ func (c *Client) addOperationUpdatePodIdentityAssociationMiddlewares(stack *midd
 		return err
 	}
 	if err = addOpUpdatePodIdentityAssociationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdatePodIdentityAssociation(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -220,12 +255,6 @@ func (c *Client) addOperationUpdatePodIdentityAssociationMiddlewares(stack *midd
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -265,12 +294,4 @@ func (m *idempotencyToken_initializeOpUpdatePodIdentityAssociation) HandleInitia
 }
 func addIdempotencyToken_opUpdatePodIdentityAssociationMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpUpdatePodIdentityAssociation{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opUpdatePodIdentityAssociation(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdatePodIdentityAssociation",
-	}
 }

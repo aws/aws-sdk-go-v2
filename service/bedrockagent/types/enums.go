@@ -2,6 +2,42 @@
 
 package types
 
+type AccessControlAccess string
+
+// Enum values for AccessControlAccess
+const (
+	AccessControlAccessAllow AccessControlAccess = "ALLOW"
+	AccessControlAccessDeny  AccessControlAccess = "DENY"
+)
+
+// Values returns all known values for AccessControlAccess. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AccessControlAccess) Values() []AccessControlAccess {
+	return []AccessControlAccess{
+		"ALLOW",
+		"DENY",
+	}
+}
+
+type AccessControlPrincipalType string
+
+// Enum values for AccessControlPrincipalType
+const (
+	AccessControlPrincipalTypeUser AccessControlPrincipalType = "USER"
+)
+
+// Values returns all known values for AccessControlPrincipalType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AccessControlPrincipalType) Values() []AccessControlPrincipalType {
+	return []AccessControlPrincipalType{
+		"USER",
+	}
+}
+
 type ActionGroupSignature string
 
 // Enum values for ActionGroupSignature
@@ -395,6 +431,9 @@ const (
 	DataSourceStatusAvailable          DataSourceStatus = "AVAILABLE"
 	DataSourceStatusDeleting           DataSourceStatus = "DELETING"
 	DataSourceStatusDeleteUnsuccessful DataSourceStatus = "DELETE_UNSUCCESSFUL"
+	DataSourceStatusCreating           DataSourceStatus = "CREATING"
+	DataSourceStatusUpdating           DataSourceStatus = "UPDATING"
+	DataSourceStatusFailed             DataSourceStatus = "FAILED"
 )
 
 // Values returns all known values for DataSourceStatus. Note that this can be
@@ -406,6 +445,9 @@ func (DataSourceStatus) Values() []DataSourceStatus {
 		"AVAILABLE",
 		"DELETING",
 		"DELETE_UNSUCCESSFUL",
+		"CREATING",
+		"UPDATING",
+		"FAILED",
 	}
 }
 
@@ -413,13 +455,14 @@ type DataSourceType string
 
 // Enum values for DataSourceType
 const (
-	DataSourceTypeS3               DataSourceType = "S3"
-	DataSourceTypeWeb              DataSourceType = "WEB"
-	DataSourceTypeConfluence       DataSourceType = "CONFLUENCE"
-	DataSourceTypeSalesforce       DataSourceType = "SALESFORCE"
-	DataSourceTypeSharepoint       DataSourceType = "SHAREPOINT"
-	DataSourceTypeCustom           DataSourceType = "CUSTOM"
-	DataSourceTypeRedshiftMetadata DataSourceType = "REDSHIFT_METADATA"
+	DataSourceTypeS3                            DataSourceType = "S3"
+	DataSourceTypeWeb                           DataSourceType = "WEB"
+	DataSourceTypeConfluence                    DataSourceType = "CONFLUENCE"
+	DataSourceTypeSalesforce                    DataSourceType = "SALESFORCE"
+	DataSourceTypeSharepoint                    DataSourceType = "SHAREPOINT"
+	DataSourceTypeCustom                        DataSourceType = "CUSTOM"
+	DataSourceTypeRedshiftMetadata              DataSourceType = "REDSHIFT_METADATA"
+	DataSourceTypeManagedKnowledgeBaseConnector DataSourceType = "MANAGED_KNOWLEDGE_BASE_CONNECTOR"
 )
 
 // Values returns all known values for DataSourceType. Note that this can be
@@ -435,6 +478,36 @@ func (DataSourceType) Values() []DataSourceType {
 		"SHAREPOINT",
 		"CUSTOM",
 		"REDSHIFT_METADATA",
+		"MANAGED_KNOWLEDGE_BASE_CONNECTOR",
+	}
+}
+
+type DayOfWeek string
+
+// Enum values for DayOfWeek
+const (
+	DayOfWeekSunday    DayOfWeek = "SUNDAY"
+	DayOfWeekMonday    DayOfWeek = "MONDAY"
+	DayOfWeekTuesday   DayOfWeek = "TUESDAY"
+	DayOfWeekWednesday DayOfWeek = "WEDNESDAY"
+	DayOfWeekThursday  DayOfWeek = "THURSDAY"
+	DayOfWeekFriday    DayOfWeek = "FRIDAY"
+	DayOfWeekSaturday  DayOfWeek = "SATURDAY"
+)
+
+// Values returns all known values for DayOfWeek. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DayOfWeek) Values() []DayOfWeek {
+	return []DayOfWeek{
+		"SUNDAY",
+		"MONDAY",
+		"TUESDAY",
+		"WEDNESDAY",
+		"THURSDAY",
+		"FRIDAY",
+		"SATURDAY",
 	}
 }
 
@@ -496,6 +569,44 @@ func (EmbeddingDataType) Values() []EmbeddingDataType {
 	}
 }
 
+type EmbeddingModelType string
+
+// Enum values for EmbeddingModelType
+const (
+	EmbeddingModelTypeCustom  EmbeddingModelType = "CUSTOM"
+	EmbeddingModelTypeManaged EmbeddingModelType = "MANAGED"
+)
+
+// Values returns all known values for EmbeddingModelType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EmbeddingModelType) Values() []EmbeddingModelType {
+	return []EmbeddingModelType{
+		"CUSTOM",
+		"MANAGED",
+	}
+}
+
+type EnabledOrDisabledState string
+
+// Enum values for EnabledOrDisabledState
+const (
+	EnabledOrDisabledStateEnabled  EnabledOrDisabledState = "ENABLED"
+	EnabledOrDisabledStateDisabled EnabledOrDisabledState = "DISABLED"
+)
+
+// Values returns all known values for EnabledOrDisabledState. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EnabledOrDisabledState) Values() []EnabledOrDisabledState {
+	return []EnabledOrDisabledState{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
 type EnrichmentStrategyMethod string
 
 // Enum values for EnrichmentStrategyMethod
@@ -510,6 +621,25 @@ const (
 func (EnrichmentStrategyMethod) Values() []EnrichmentStrategyMethod {
 	return []EnrichmentStrategyMethod{
 		"CHUNK_ENTITY_EXTRACTION",
+	}
+}
+
+type FieldType string
+
+// Enum values for FieldType
+const (
+	FieldTypeString     FieldType = "STRING"
+	FieldTypeStringList FieldType = "STRING_LIST"
+)
+
+// Values returns all known values for FieldType. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FieldType) Values() []FieldType {
+	return []FieldType{
+		"STRING",
+		"STRING_LIST",
 	}
 }
 
@@ -748,6 +878,25 @@ func (FlowValidationType) Values() []FlowValidationType {
 	}
 }
 
+type IncludedData string
+
+// Enum values for IncludedData
+const (
+	IncludedDataAllData      IncludedData = "ALL_DATA"
+	IncludedDataMetadataOnly IncludedData = "METADATA_ONLY"
+)
+
+// Values returns all known values for IncludedData. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IncludedData) Values() []IncludedData {
+	return []IncludedData{
+		"ALL_DATA",
+		"METADATA_ONLY",
+	}
+}
+
 type IncludeExclude string
 
 // Enum values for IncludeExclude
@@ -918,6 +1067,7 @@ const (
 	KnowledgeBaseStatusUpdating           KnowledgeBaseStatus = "UPDATING"
 	KnowledgeBaseStatusFailed             KnowledgeBaseStatus = "FAILED"
 	KnowledgeBaseStatusDeleteUnsuccessful KnowledgeBaseStatus = "DELETE_UNSUCCESSFUL"
+	KnowledgeBaseStatusUpdateUnsuccessful KnowledgeBaseStatus = "UPDATE_UNSUCCESSFUL"
 )
 
 // Values returns all known values for KnowledgeBaseStatus. Note that this can be
@@ -932,6 +1082,7 @@ func (KnowledgeBaseStatus) Values() []KnowledgeBaseStatus {
 		"UPDATING",
 		"FAILED",
 		"DELETE_UNSUCCESSFUL",
+		"UPDATE_UNSUCCESSFUL",
 	}
 }
 
@@ -970,9 +1121,10 @@ type KnowledgeBaseType string
 
 // Enum values for KnowledgeBaseType
 const (
-	KnowledgeBaseTypeVector KnowledgeBaseType = "VECTOR"
-	KnowledgeBaseTypeKendra KnowledgeBaseType = "KENDRA"
-	KnowledgeBaseTypeSql    KnowledgeBaseType = "SQL"
+	KnowledgeBaseTypeVector  KnowledgeBaseType = "VECTOR"
+	KnowledgeBaseTypeKendra  KnowledgeBaseType = "KENDRA"
+	KnowledgeBaseTypeSql     KnowledgeBaseType = "SQL"
+	KnowledgeBaseTypeManaged KnowledgeBaseType = "MANAGED"
 )
 
 // Values returns all known values for KnowledgeBaseType. Note that this can be
@@ -984,6 +1136,7 @@ func (KnowledgeBaseType) Values() []KnowledgeBaseType {
 		"VECTOR",
 		"KENDRA",
 		"SQL",
+		"MANAGED",
 	}
 }
 
@@ -1088,6 +1241,8 @@ type ParsingStrategy string
 const (
 	ParsingStrategyBedrockFoundationModel ParsingStrategy = "BEDROCK_FOUNDATION_MODEL"
 	ParsingStrategyBedrockDataAutomation  ParsingStrategy = "BEDROCK_DATA_AUTOMATION"
+	ParsingStrategySmartParsing           ParsingStrategy = "SMART_PARSING"
+	ParsingStrategyMultiModalEmbeddings   ParsingStrategy = "MULTI_MODAL_EMBEDDINGS"
 )
 
 // Values returns all known values for ParsingStrategy. Note that this can be
@@ -1098,6 +1253,8 @@ func (ParsingStrategy) Values() []ParsingStrategy {
 	return []ParsingStrategy{
 		"BEDROCK_FOUNDATION_MODEL",
 		"BEDROCK_DATA_AUTOMATION",
+		"SMART_PARSING",
+		"MULTI_MODAL_EMBEDDINGS",
 	}
 }
 
@@ -1337,6 +1494,99 @@ func (RerankingMetadataSelectionMode) Values() []RerankingMetadataSelectionMode 
 	}
 }
 
+type RetrievalInstructionFailureReasonCode string
+
+// Enum values for RetrievalInstructionFailureReasonCode
+const (
+	RetrievalInstructionFailureReasonCodeContentRejected RetrievalInstructionFailureReasonCode = "CONTENT_REJECTED"
+	RetrievalInstructionFailureReasonCodeClientError     RetrievalInstructionFailureReasonCode = "CLIENT_ERROR"
+	RetrievalInstructionFailureReasonCodeInternalError   RetrievalInstructionFailureReasonCode = "INTERNAL_ERROR"
+)
+
+// Values returns all known values for RetrievalInstructionFailureReasonCode. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RetrievalInstructionFailureReasonCode) Values() []RetrievalInstructionFailureReasonCode {
+	return []RetrievalInstructionFailureReasonCode{
+		"CONTENT_REJECTED",
+		"CLIENT_ERROR",
+		"INTERNAL_ERROR",
+	}
+}
+
+type RetrievalInstructionFieldName string
+
+// Enum values for RetrievalInstructionFieldName
+const (
+	RetrievalInstructionFieldNameRetrievalGuidance RetrievalInstructionFieldName = "RETRIEVAL_GUIDANCE"
+	RetrievalInstructionFieldNamePersona           RetrievalInstructionFieldName = "PERSONA"
+	RetrievalInstructionFieldNameAnswerFormat      RetrievalInstructionFieldName = "ANSWER_FORMAT"
+	RetrievalInstructionFieldNameAnswerPolicy      RetrievalInstructionFieldName = "ANSWER_POLICY"
+)
+
+// Values returns all known values for RetrievalInstructionFieldName. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RetrievalInstructionFieldName) Values() []RetrievalInstructionFieldName {
+	return []RetrievalInstructionFieldName{
+		"RETRIEVAL_GUIDANCE",
+		"PERSONA",
+		"ANSWER_FORMAT",
+		"ANSWER_POLICY",
+	}
+}
+
+type RetrievalInstructionLastTransitionStatus string
+
+// Enum values for RetrievalInstructionLastTransitionStatus
+const (
+	RetrievalInstructionLastTransitionStatusCreating         RetrievalInstructionLastTransitionStatus = "CREATING"
+	RetrievalInstructionLastTransitionStatusUpdating         RetrievalInstructionLastTransitionStatus = "UPDATING"
+	RetrievalInstructionLastTransitionStatusCreateSuccessful RetrievalInstructionLastTransitionStatus = "CREATE_SUCCESSFUL"
+	RetrievalInstructionLastTransitionStatusCreateFailed     RetrievalInstructionLastTransitionStatus = "CREATE_FAILED"
+	RetrievalInstructionLastTransitionStatusUpdateSuccessful RetrievalInstructionLastTransitionStatus = "UPDATE_SUCCESSFUL"
+	RetrievalInstructionLastTransitionStatusUpdateFailed     RetrievalInstructionLastTransitionStatus = "UPDATE_FAILED"
+)
+
+// Values returns all known values for RetrievalInstructionLastTransitionStatus.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RetrievalInstructionLastTransitionStatus) Values() []RetrievalInstructionLastTransitionStatus {
+	return []RetrievalInstructionLastTransitionStatus{
+		"CREATING",
+		"UPDATING",
+		"CREATE_SUCCESSFUL",
+		"CREATE_FAILED",
+		"UPDATE_SUCCESSFUL",
+		"UPDATE_FAILED",
+	}
+}
+
+type RetrievalInstructionStatus string
+
+// Enum values for RetrievalInstructionStatus
+const (
+	RetrievalInstructionStatusActive   RetrievalInstructionStatus = "ACTIVE"
+	RetrievalInstructionStatusInactive RetrievalInstructionStatus = "INACTIVE"
+)
+
+// Values returns all known values for RetrievalInstructionStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RetrievalInstructionStatus) Values() []RetrievalInstructionStatus {
+	return []RetrievalInstructionStatus{
+		"ACTIVE",
+		"INACTIVE",
+	}
+}
+
 type SalesforceAuthType string
 
 // Enum values for SalesforceAuthType
@@ -1351,6 +1601,25 @@ const (
 func (SalesforceAuthType) Values() []SalesforceAuthType {
 	return []SalesforceAuthType{
 		"OAUTH2_CLIENT_CREDENTIALS",
+	}
+}
+
+type SearchableStatus string
+
+// Enum values for SearchableStatus
+const (
+	SearchableStatusEnabled  SearchableStatus = "ENABLED"
+	SearchableStatusDisabled SearchableStatus = "DISABLED"
+)
+
+// Values returns all known values for SearchableStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SearchableStatus) Values() []SearchableStatus {
+	return []SearchableStatus{
+		"ENABLED",
+		"DISABLED",
 	}
 }
 
@@ -1486,6 +1755,27 @@ func (Type) Values() []Type {
 	}
 }
 
+type UserContextModeForRetrieval string
+
+// Enum values for UserContextModeForRetrieval
+const (
+	UserContextModeForRetrievalApiInputOnly                        UserContextModeForRetrieval = "API_INPUT_ONLY"
+	UserContextModeForRetrievalIdentityEnhancedSessionElseApiInput UserContextModeForRetrieval = "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT"
+	UserContextModeForRetrievalIdentityEnhancedSession             UserContextModeForRetrieval = "IDENTITY_ENHANCED_SESSION"
+)
+
+// Values returns all known values for UserContextModeForRetrieval. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (UserContextModeForRetrieval) Values() []UserContextModeForRetrieval {
+	return []UserContextModeForRetrieval{
+		"API_INPUT_ONLY",
+		"IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT",
+		"IDENTITY_ENHANCED_SESSION",
+	}
+}
+
 type VectorSearchRerankingConfigurationType string
 
 // Enum values for VectorSearchRerankingConfigurationType
@@ -1501,6 +1791,69 @@ const (
 func (VectorSearchRerankingConfigurationType) Values() []VectorSearchRerankingConfigurationType {
 	return []VectorSearchRerankingConfigurationType{
 		"BEDROCK_RERANKING_MODEL",
+	}
+}
+
+type VpcConfigurationStatus string
+
+// Enum values for VpcConfigurationStatus
+const (
+	VpcConfigurationStatusCreating     VpcConfigurationStatus = "CREATING"
+	VpcConfigurationStatusCreated      VpcConfigurationStatus = "CREATED"
+	VpcConfigurationStatusDeleting     VpcConfigurationStatus = "DELETING"
+	VpcConfigurationStatusCreateFailed VpcConfigurationStatus = "CREATE_FAILED"
+	VpcConfigurationStatusDeleteFailed VpcConfigurationStatus = "DELETE_FAILED"
+)
+
+// Values returns all known values for VpcConfigurationStatus. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VpcConfigurationStatus) Values() []VpcConfigurationStatus {
+	return []VpcConfigurationStatus{
+		"CREATING",
+		"CREATED",
+		"DELETING",
+		"CREATE_FAILED",
+		"DELETE_FAILED",
+	}
+}
+
+type VpcProtocol string
+
+// Enum values for VpcProtocol
+const (
+	VpcProtocolHttp  VpcProtocol = "HTTP"
+	VpcProtocolHttps VpcProtocol = "HTTPS"
+)
+
+// Values returns all known values for VpcProtocol. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VpcProtocol) Values() []VpcProtocol {
+	return []VpcProtocol{
+		"HTTP",
+		"HTTPS",
+	}
+}
+
+type VpcResolutionMode string
+
+// Enum values for VpcResolutionMode
+const (
+	VpcResolutionModePublic VpcResolutionMode = "PUBLIC"
+	VpcResolutionModeInVpc  VpcResolutionMode = "IN_VPC"
+)
+
+// Values returns all known values for VpcResolutionMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VpcResolutionMode) Values() []VpcResolutionMode {
+	return []VpcResolutionMode{
+		"PUBLIC",
+		"IN_VPC",
 	}
 }
 

@@ -1,0 +1,3 @@
+POST /apps/__AppId__/metrics/__MetricId__/archive
+
+

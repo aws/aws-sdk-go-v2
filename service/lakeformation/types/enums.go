@@ -2,6 +2,25 @@
 
 package types
 
+type AnyResourceSupportedTypes string
+
+// Enum values for AnyResourceSupportedTypes
+const (
+	AnyResourceSupportedTypesTable AnyResourceSupportedTypes = "TABLE"
+	AnyResourceSupportedTypesAll   AnyResourceSupportedTypes = "ALL"
+)
+
+// Values returns all known values for AnyResourceSupportedTypes. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AnyResourceSupportedTypes) Values() []AnyResourceSupportedTypes {
+	return []AnyResourceSupportedTypes{
+		"TABLE",
+		"ALL",
+	}
+}
+
 type ApplicationStatus string
 
 // Enum values for ApplicationStatus
@@ -58,6 +77,26 @@ func (ComparisonOperator) Values() []ComparisonOperator {
 	}
 }
 
+type ContextAttributeProviderType string
+
+// Enum values for ContextAttributeProviderType
+const (
+	ContextAttributeProviderTypeIam ContextAttributeProviderType = "IAM"
+	ContextAttributeProviderTypeIdp ContextAttributeProviderType = "IDP"
+)
+
+// Values returns all known values for ContextAttributeProviderType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContextAttributeProviderType) Values() []ContextAttributeProviderType {
+	return []ContextAttributeProviderType{
+		"IAM",
+		"IDP",
+	}
+}
+
 type CredentialsScope string
 
 // Enum values for CredentialsScope
@@ -81,6 +120,7 @@ type DataLakeResourceType string
 
 // Enum values for DataLakeResourceType
 const (
+	DataLakeResourceTypeAnyResource          DataLakeResourceType = "ANY_RESOURCE"
 	DataLakeResourceTypeCatalog              DataLakeResourceType = "CATALOG"
 	DataLakeResourceTypeDatabase             DataLakeResourceType = "DATABASE"
 	DataLakeResourceTypeTable                DataLakeResourceType = "TABLE"
@@ -90,6 +130,7 @@ const (
 	DataLakeResourceTypeLfTagPolicyDatabase  DataLakeResourceType = "LF_TAG_POLICY_DATABASE"
 	DataLakeResourceTypeLfTagPolicyTable     DataLakeResourceType = "LF_TAG_POLICY_TABLE"
 	DataLakeResourceTypeLfNamedTagExpression DataLakeResourceType = "LF_NAMED_TAG_EXPRESSION"
+	DataLakeResourceTypeUserDefinedFunction  DataLakeResourceType = "USER_DEFINED_FUNCTION"
 )
 
 // Values returns all known values for DataLakeResourceType. Note that this can be
@@ -98,6 +139,7 @@ const (
 // The ordering of this slice is not guaranteed to be stable across updates.
 func (DataLakeResourceType) Values() []DataLakeResourceType {
 	return []DataLakeResourceType{
+		"ANY_RESOURCE",
 		"CATALOG",
 		"DATABASE",
 		"TABLE",
@@ -107,6 +149,7 @@ func (DataLakeResourceType) Values() []DataLakeResourceType {
 		"LF_TAG_POLICY_DATABASE",
 		"LF_TAG_POLICY_TABLE",
 		"LF_NAMED_TAG_EXPRESSION",
+		"USER_DEFINED_FUNCTION",
 	}
 }
 
@@ -126,6 +169,35 @@ func (EnableStatus) Values() []EnableStatus {
 	return []EnableStatus{
 		"ENABLED",
 		"DISABLED",
+	}
+}
+
+type FederationSourceErrorCode string
+
+// Enum values for FederationSourceErrorCode
+const (
+	FederationSourceErrorCodeAccessDeniedException          FederationSourceErrorCode = "AccessDeniedException"
+	FederationSourceErrorCodeThrottlingException            FederationSourceErrorCode = "ThrottlingException"
+	FederationSourceErrorCodeInvalidInputException          FederationSourceErrorCode = "InvalidInputException"
+	FederationSourceErrorCodeInvalidResponseException       FederationSourceErrorCode = "InvalidResponseException"
+	FederationSourceErrorCodeEntityNotFoundException        FederationSourceErrorCode = "EntityNotFoundException"
+	FederationSourceErrorCodeOperationNotSupportedException FederationSourceErrorCode = "OperationNotSupportedException"
+	FederationSourceErrorCodeInternalServiceException       FederationSourceErrorCode = "InternalServiceException"
+)
+
+// Values returns all known values for FederationSourceErrorCode. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FederationSourceErrorCode) Values() []FederationSourceErrorCode {
+	return []FederationSourceErrorCode{
+		"AccessDeniedException",
+		"ThrottlingException",
+		"InvalidInputException",
+		"InvalidResponseException",
+		"EntityNotFoundException",
+		"OperationNotSupportedException",
+		"InternalServiceException",
 	}
 }
 
@@ -191,6 +263,7 @@ const (
 	PermissionCreateLfTagExpression    Permission = "CREATE_LF_TAG_EXPRESSION"
 	PermissionCreateCatalog            Permission = "CREATE_CATALOG"
 	PermissionSuperUser                Permission = "SUPER_USER"
+	PermissionExecute                  Permission = "EXECUTE"
 )
 
 // Values returns all known values for Permission. Note that this can be expanded
@@ -215,6 +288,7 @@ func (Permission) Values() []Permission {
 		"CREATE_LF_TAG_EXPRESSION",
 		"CREATE_CATALOG",
 		"SUPER_USER",
+		"EXECUTE",
 	}
 }
 
@@ -301,6 +375,44 @@ func (ResourceType) Values() []ResourceType {
 	return []ResourceType{
 		"DATABASE",
 		"TABLE",
+	}
+}
+
+type RLSPolicyStatus string
+
+// Enum values for RLSPolicyStatus
+const (
+	RLSPolicyStatusValid   RLSPolicyStatus = "VALID"
+	RLSPolicyStatusInvalid RLSPolicyStatus = "INVALID"
+)
+
+// Values returns all known values for RLSPolicyStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RLSPolicyStatus) Values() []RLSPolicyStatus {
+	return []RLSPolicyStatus{
+		"VALID",
+		"INVALID",
+	}
+}
+
+type RLSPolicyStatusReason string
+
+// Enum values for RLSPolicyStatusReason
+const (
+	RLSPolicyStatusReasonReferencedUdfDeleted         RLSPolicyStatusReason = "REFERENCED_UDF_DELETED"
+	RLSPolicyStatusReasonReferencedLookupTableDeleted RLSPolicyStatusReason = "REFERENCED_LOOKUP_TABLE_DELETED"
+)
+
+// Values returns all known values for RLSPolicyStatusReason. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RLSPolicyStatusReason) Values() []RLSPolicyStatusReason {
+	return []RLSPolicyStatusReason{
+		"REFERENCED_UDF_DELETED",
+		"REFERENCED_LOOKUP_TABLE_DELETED",
 	}
 }
 

@@ -2,6 +2,45 @@
 
 package types
 
+type ActionPriority string
+
+// Enum values for ActionPriority
+const (
+	ActionPriorityImmediate ActionPriority = "IMMEDIATE"
+	ActionPriorityShortTerm ActionPriority = "SHORT_TERM"
+	ActionPriorityStrategic ActionPriority = "STRATEGIC"
+)
+
+// Values returns all known values for ActionPriority. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ActionPriority) Values() []ActionPriority {
+	return []ActionPriority{
+		"IMMEDIATE",
+		"SHORT_TERM",
+		"STRATEGIC",
+	}
+}
+
+type ActivityType string
+
+// Enum values for ActivityType
+const (
+	// The observed activity is an API call.
+	ActivityTypeApiCall ActivityType = "API_CALL"
+)
+
+// Values returns all known values for ActivityType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ActivityType) Values() []ActivityType {
+	return []ActivityType{
+		"API_CALL",
+	}
+}
+
 type AdminStatus string
 
 // Enum values for AdminStatus
@@ -18,6 +57,103 @@ func (AdminStatus) Values() []AdminStatus {
 	return []AdminStatus{
 		"ENABLED",
 		"DISABLE_IN_PROGRESS",
+	}
+}
+
+type AnalysisType string
+
+// Enum values for AnalysisType
+const (
+	AnalysisTypeReputation                AnalysisType = "REPUTATION"
+	AnalysisTypeThreatAssessment          AnalysisType = "THREAT_ASSESSMENT"
+	AnalysisTypeRdsThreatAssessment       AnalysisType = "RDS_THREAT_ASSESSMENT"
+	AnalysisTypeKubernetesPolicyViolation AnalysisType = "KUBERNETES_POLICY_VIOLATION"
+	AnalysisTypeS3Exposure                AnalysisType = "S3_EXPOSURE"
+	AnalysisTypeS3ActorContext            AnalysisType = "S3_ACTOR_CONTEXT"
+	AnalysisTypeS3PenTest                 AnalysisType = "S3_PEN_TEST"
+	AnalysisTypeProcessLineage            AnalysisType = "PROCESS_LINEAGE"
+	AnalysisTypeTrend                     AnalysisType = "TREND"
+	AnalysisTypeBaseline                  AnalysisType = "BASELINE"
+)
+
+// Values returns all known values for AnalysisType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AnalysisType) Values() []AnalysisType {
+	return []AnalysisType{
+		"REPUTATION",
+		"THREAT_ASSESSMENT",
+		"RDS_THREAT_ASSESSMENT",
+		"KUBERNETES_POLICY_VIOLATION",
+		"S3_EXPOSURE",
+		"S3_ACTOR_CONTEXT",
+		"S3_PEN_TEST",
+		"PROCESS_LINEAGE",
+		"TREND",
+		"BASELINE",
+	}
+}
+
+type AssociationMode string
+
+// Enum values for AssociationMode
+const (
+	AssociationModeLive   AssociationMode = "LIVE"
+	AssociationModeDryRun AssociationMode = "DRY_RUN"
+)
+
+// Values returns all known values for AssociationMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AssociationMode) Values() []AssociationMode {
+	return []AssociationMode{
+		"LIVE",
+		"DRY_RUN",
+	}
+}
+
+type AttackPhaseName string
+
+// Enum values for AttackPhaseName
+const (
+	AttackPhaseNameReconnaissance      AttackPhaseName = "Reconnaissance"
+	AttackPhaseNameResourceDevelopment AttackPhaseName = "Resource Development"
+	AttackPhaseNameInitialAccess       AttackPhaseName = "Initial Access"
+	AttackPhaseNameExecution           AttackPhaseName = "Execution"
+	AttackPhaseNamePersistence         AttackPhaseName = "Persistence"
+	AttackPhaseNamePrivilegeEscalation AttackPhaseName = "Privilege Escalation"
+	AttackPhaseNameDefenseEvasion      AttackPhaseName = "Defense Evasion"
+	AttackPhaseNameCredentialAccess    AttackPhaseName = "Credential Access"
+	AttackPhaseNameDiscovery           AttackPhaseName = "Discovery"
+	AttackPhaseNameLateralMovement     AttackPhaseName = "Lateral Movement"
+	AttackPhaseNameCollection          AttackPhaseName = "Collection"
+	AttackPhaseNameCommandAndControl   AttackPhaseName = "Command and Control"
+	AttackPhaseNameExfiltration        AttackPhaseName = "Exfiltration"
+	AttackPhaseNameImpact              AttackPhaseName = "Impact"
+)
+
+// Values returns all known values for AttackPhaseName. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AttackPhaseName) Values() []AttackPhaseName {
+	return []AttackPhaseName{
+		"Reconnaissance",
+		"Resource Development",
+		"Initial Access",
+		"Execution",
+		"Persistence",
+		"Privilege Escalation",
+		"Defense Evasion",
+		"Credential Access",
+		"Discovery",
+		"Lateral Movement",
+		"Collection",
+		"Command and Control",
+		"Exfiltration",
+		"Impact",
 	}
 }
 
@@ -39,6 +175,23 @@ func (AutoEnableMembers) Values() []AutoEnableMembers {
 		"NEW",
 		"ALL",
 		"NONE",
+	}
+}
+
+type CloudProvider string
+
+// Enum values for CloudProvider
+const (
+	CloudProviderAws CloudProvider = "AWS"
+)
+
+// Values returns all known values for CloudProvider. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CloudProvider) Values() []CloudProvider {
+	return []CloudProvider{
+		"AWS",
 	}
 }
 
@@ -66,6 +219,121 @@ func (ClusterStatus) Values() []ClusterStatus {
 		"FAILED",
 		"UPDATING",
 		"PENDING",
+	}
+}
+
+type Confidence string
+
+// Enum values for Confidence
+const (
+	ConfidenceUnknown Confidence = "Unknown"
+	ConfidenceLow     Confidence = "Low"
+	ConfidenceMedium  Confidence = "Medium"
+	ConfidenceHigh    Confidence = "High"
+)
+
+// Values returns all known values for Confidence. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (Confidence) Values() []Confidence {
+	return []Confidence{
+		"Unknown",
+		"Low",
+		"Medium",
+		"High",
+	}
+}
+
+type ConfidenceLevel string
+
+// Enum values for ConfidenceLevel
+const (
+	ConfidenceLevelHigh   ConfidenceLevel = "HIGH"
+	ConfidenceLevelMedium ConfidenceLevel = "MEDIUM"
+	ConfidenceLevelLow    ConfidenceLevel = "LOW"
+	ConfidenceLevelNone   ConfidenceLevel = "NONE"
+)
+
+// Values returns all known values for ConfidenceLevel. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ConfidenceLevel) Values() []ConfidenceLevel {
+	return []ConfidenceLevel{
+		"HIGH",
+		"MEDIUM",
+		"LOW",
+		"NONE",
+	}
+}
+
+type ContentPolicyFilterAction string
+
+// Enum values for ContentPolicyFilterAction
+const (
+	ContentPolicyFilterActionBlocked ContentPolicyFilterAction = "BLOCKED"
+	ContentPolicyFilterActionNone    ContentPolicyFilterAction = "NONE"
+)
+
+// Values returns all known values for ContentPolicyFilterAction. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContentPolicyFilterAction) Values() []ContentPolicyFilterAction {
+	return []ContentPolicyFilterAction{
+		"BLOCKED",
+		"NONE",
+	}
+}
+
+type ContentPolicyFilterType string
+
+// Enum values for ContentPolicyFilterType
+const (
+	ContentPolicyFilterTypePromptAttack ContentPolicyFilterType = "PROMPT_ATTACK"
+	ContentPolicyFilterTypeJailbreak    ContentPolicyFilterType = "JAILBREAK"
+	ContentPolicyFilterTypeHate         ContentPolicyFilterType = "HATE"
+	ContentPolicyFilterTypeInsults      ContentPolicyFilterType = "INSULTS"
+	ContentPolicyFilterTypeSexual       ContentPolicyFilterType = "SEXUAL"
+	ContentPolicyFilterTypeViolence     ContentPolicyFilterType = "VIOLENCE"
+	ContentPolicyFilterTypeMisconduct   ContentPolicyFilterType = "MISCONDUCT"
+)
+
+// Values returns all known values for ContentPolicyFilterType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContentPolicyFilterType) Values() []ContentPolicyFilterType {
+	return []ContentPolicyFilterType{
+		"PROMPT_ATTACK",
+		"JAILBREAK",
+		"HATE",
+		"INSULTS",
+		"SEXUAL",
+		"VIOLENCE",
+		"MISCONDUCT",
+	}
+}
+
+type CorrelationReason string
+
+// Enum values for CorrelationReason
+const (
+	CorrelationReasonHighSeverity CorrelationReason = "HIGH_SEVERITY"
+	CorrelationReasonSameResource CorrelationReason = "SAME_RESOURCE"
+	CorrelationReasonSameBehavior CorrelationReason = "SAME_BEHAVIOR"
+)
+
+// Values returns all known values for CorrelationReason. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CorrelationReason) Values() []CorrelationReason {
+	return []CorrelationReason{
+		"HIGH_SEVERITY",
+		"SAME_RESOURCE",
+		"SAME_BEHAVIOR",
 	}
 }
 
@@ -252,6 +520,31 @@ func (DataSourceStatus) Values() []DataSourceStatus {
 	}
 }
 
+type DefenseTactic string
+
+// Enum values for DefenseTactic
+const (
+	DefenseTacticIsolate DefenseTactic = "Isolate"
+	DefenseTacticEvict   DefenseTactic = "Evict"
+	DefenseTacticRestore DefenseTactic = "Restore"
+	DefenseTacticHarden  DefenseTactic = "Harden"
+	DefenseTacticDetect  DefenseTactic = "Detect"
+)
+
+// Values returns all known values for DefenseTactic. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DefenseTactic) Values() []DefenseTactic {
+	return []DefenseTactic{
+		"Isolate",
+		"Evict",
+		"Restore",
+		"Harden",
+		"Detect",
+	}
+}
+
 type DestinationType string
 
 // Enum values for DestinationType
@@ -266,6 +559,90 @@ const (
 func (DestinationType) Values() []DestinationType {
 	return []DestinationType{
 		"S3",
+	}
+}
+
+type DetectionRuleConfigurationStatus string
+
+// Enum values for DetectionRuleConfigurationStatus
+const (
+	DetectionRuleConfigurationStatusActive     DetectionRuleConfigurationStatus = "ACTIVE"
+	DetectionRuleConfigurationStatusProcessing DetectionRuleConfigurationStatus = "PROCESSING"
+	DetectionRuleConfigurationStatusFailed     DetectionRuleConfigurationStatus = "FAILED"
+)
+
+// Values returns all known values for DetectionRuleConfigurationStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DetectionRuleConfigurationStatus) Values() []DetectionRuleConfigurationStatus {
+	return []DetectionRuleConfigurationStatus{
+		"ACTIVE",
+		"PROCESSING",
+		"FAILED",
+	}
+}
+
+type DetectionRuleDataSource string
+
+// Enum values for DetectionRuleDataSource
+const (
+	DetectionRuleDataSourceCloudtrailManagementEvent DetectionRuleDataSource = "CloudTrailManagementEvent"
+	DetectionRuleDataSourceRuntimeMonitoring         DetectionRuleDataSource = "RuntimeMonitoring"
+)
+
+// Values returns all known values for DetectionRuleDataSource. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DetectionRuleDataSource) Values() []DetectionRuleDataSource {
+	return []DetectionRuleDataSource{
+		"CloudTrailManagementEvent",
+		"RuntimeMonitoring",
+	}
+}
+
+type DetectionRuleFilterCondition string
+
+// Enum values for DetectionRuleFilterCondition
+const (
+	DetectionRuleFilterConditionEquals   DetectionRuleFilterCondition = "EQUALS"
+	DetectionRuleFilterConditionContains DetectionRuleFilterCondition = "CONTAINS"
+)
+
+// Values returns all known values for DetectionRuleFilterCondition. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DetectionRuleFilterCondition) Values() []DetectionRuleFilterCondition {
+	return []DetectionRuleFilterCondition{
+		"EQUALS",
+		"CONTAINS",
+	}
+}
+
+type DetectionRuleSeverity string
+
+// Enum values for DetectionRuleSeverity
+const (
+	DetectionRuleSeverityCritical DetectionRuleSeverity = "CRITICAL"
+	DetectionRuleSeverityHigh     DetectionRuleSeverity = "HIGH"
+	DetectionRuleSeverityMedium   DetectionRuleSeverity = "MEDIUM"
+	DetectionRuleSeverityLow      DetectionRuleSeverity = "LOW"
+)
+
+// Values returns all known values for DetectionRuleSeverity. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DetectionRuleSeverity) Values() []DetectionRuleSeverity {
+	return []DetectionRuleSeverity{
+		"CRITICAL",
+		"HIGH",
+		"MEDIUM",
+		"LOW",
 	}
 }
 
@@ -299,6 +676,8 @@ const (
 	DetectorFeatureLambdaNetworkLogs    DetectorFeature = "LAMBDA_NETWORK_LOGS"
 	DetectorFeatureEksRuntimeMonitoring DetectorFeature = "EKS_RUNTIME_MONITORING"
 	DetectorFeatureRuntimeMonitoring    DetectorFeature = "RUNTIME_MONITORING"
+	DetectorFeatureAiProtection         DetectorFeature = "AI_PROTECTION"
+	DetectorFeatureAiAnalyst            DetectorFeature = "AI_ANALYST"
 )
 
 // Values returns all known values for DetectorFeature. Note that this can be
@@ -314,6 +693,8 @@ func (DetectorFeature) Values() []DetectorFeature {
 		"LAMBDA_NETWORK_LOGS",
 		"EKS_RUNTIME_MONITORING",
 		"RUNTIME_MONITORING",
+		"AI_PROTECTION",
+		"AI_ANALYST",
 	}
 }
 
@@ -331,6 +712,8 @@ const (
 	DetectorFeatureResultLambdaNetworkLogs    DetectorFeatureResult = "LAMBDA_NETWORK_LOGS"
 	DetectorFeatureResultEksRuntimeMonitoring DetectorFeatureResult = "EKS_RUNTIME_MONITORING"
 	DetectorFeatureResultRuntimeMonitoring    DetectorFeatureResult = "RUNTIME_MONITORING"
+	DetectorFeatureResultAiProtection         DetectorFeatureResult = "AI_PROTECTION"
+	DetectorFeatureResultAiAnalyst            DetectorFeatureResult = "AI_ANALYST"
 )
 
 // Values returns all known values for DetectorFeatureResult. Note that this can
@@ -349,6 +732,8 @@ func (DetectorFeatureResult) Values() []DetectorFeatureResult {
 		"LAMBDA_NETWORK_LOGS",
 		"EKS_RUNTIME_MONITORING",
 		"RUNTIME_MONITORING",
+		"AI_PROTECTION",
+		"AI_ANALYST",
 	}
 }
 
@@ -368,6 +753,56 @@ func (DetectorStatus) Values() []DetectorStatus {
 	return []DetectorStatus{
 		"ENABLED",
 		"DISABLED",
+	}
+}
+
+type Disposition string
+
+// Enum values for Disposition
+const (
+	DispositionIsolated      Disposition = "Isolated"
+	DispositionBlocked       Disposition = "Blocked"
+	DispositionDeleted       Disposition = "Deleted"
+	DispositionAccessRevoked Disposition = "Access Revoked"
+	DispositionLogged        Disposition = "Logged"
+)
+
+// Values returns all known values for Disposition. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (Disposition) Values() []Disposition {
+	return []Disposition{
+		"Isolated",
+		"Blocked",
+		"Deleted",
+		"Access Revoked",
+		"Logged",
+	}
+}
+
+type DistributionDimension string
+
+// Enum values for DistributionDimension
+const (
+	DistributionDimensionSeverity     DistributionDimension = "SEVERITY"
+	DistributionDimensionType         DistributionDimension = "TYPE"
+	DistributionDimensionResource     DistributionDimension = "RESOURCE"
+	DistributionDimensionAttackVector DistributionDimension = "ATTACK_VECTOR"
+	DistributionDimensionArchive      DistributionDimension = "ARCHIVE"
+)
+
+// Values returns all known values for DistributionDimension. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DistributionDimension) Values() []DistributionDimension {
+	return []DistributionDimension{
+		"SEVERITY",
+		"TYPE",
+		"RESOURCE",
+		"ATTACK_VECTOR",
+		"ARCHIVE",
 	}
 }
 
@@ -441,6 +876,9 @@ const (
 	FeatureAdditionalConfigurationEksAddonManagement        FeatureAdditionalConfiguration = "EKS_ADDON_MANAGEMENT"
 	FeatureAdditionalConfigurationEcsFargateAgentManagement FeatureAdditionalConfiguration = "ECS_FARGATE_AGENT_MANAGEMENT"
 	FeatureAdditionalConfigurationEc2AgentManagement        FeatureAdditionalConfiguration = "EC2_AGENT_MANAGEMENT"
+	// RDS Data Activity Monitoring, which monitors data activity on supported Amazon
+	// RDS database engines to detect potentially unauthorized access to your data.
+	FeatureAdditionalConfigurationRdsDataRisk FeatureAdditionalConfiguration = "RDS_DATA_RISK"
 )
 
 // Values returns all known values for FeatureAdditionalConfiguration. Note that
@@ -453,6 +891,7 @@ func (FeatureAdditionalConfiguration) Values() []FeatureAdditionalConfiguration 
 		"EKS_ADDON_MANAGEMENT",
 		"ECS_FARGATE_AGENT_MANAGEMENT",
 		"EC2_AGENT_MANAGEMENT",
+		"RDS_DATA_RISK",
 	}
 }
 
@@ -494,6 +933,83 @@ func (Feedback) Values() []Feedback {
 	}
 }
 
+type FetchCriterionCondition string
+
+// Enum values for FetchCriterionCondition
+const (
+	FetchCriterionConditionEquals             FetchCriterionCondition = "EQUALS"
+	FetchCriterionConditionNotEquals          FetchCriterionCondition = "NOT_EQUALS"
+	FetchCriterionConditionGreaterThan        FetchCriterionCondition = "GREATER_THAN"
+	FetchCriterionConditionGreaterThanOrEqual FetchCriterionCondition = "GREATER_THAN_OR_EQUAL"
+	FetchCriterionConditionLessThan           FetchCriterionCondition = "LESS_THAN"
+	FetchCriterionConditionLessThanOrEqual    FetchCriterionCondition = "LESS_THAN_OR_EQUAL"
+)
+
+// Values returns all known values for FetchCriterionCondition. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FetchCriterionCondition) Values() []FetchCriterionCondition {
+	return []FetchCriterionCondition{
+		"EQUALS",
+		"NOT_EQUALS",
+		"GREATER_THAN",
+		"GREATER_THAN_OR_EQUAL",
+		"LESS_THAN",
+		"LESS_THAN_OR_EQUAL",
+	}
+}
+
+type FetchType string
+
+// Enum values for FetchType
+const (
+	FetchTypeFindings                 FetchType = "FINDINGS"
+	FetchTypeDetector                 FetchType = "DETECTOR"
+	FetchTypeReputation               FetchType = "REPUTATION"
+	FetchTypeFindingTypeDocumentation FetchType = "FINDING_TYPE_DOCUMENTATION"
+	FetchTypeCloudTrailRawEvents      FetchType = "CLOUD_TRAIL_RAW_EVENTS"
+	FetchTypeRuntimeSignals           FetchType = "RUNTIME_SIGNALS"
+	FetchTypeMemberAccounts           FetchType = "MEMBER_ACCOUNTS"
+)
+
+// Values returns all known values for FetchType. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FetchType) Values() []FetchType {
+	return []FetchType{
+		"FINDINGS",
+		"DETECTOR",
+		"REPUTATION",
+		"FINDING_TYPE_DOCUMENTATION",
+		"CLOUD_TRAIL_RAW_EVENTS",
+		"RUNTIME_SIGNALS",
+		"MEMBER_ACCOUNTS",
+	}
+}
+
+type FetchVerdict string
+
+// Enum values for FetchVerdict
+const (
+	FetchVerdictThreat  FetchVerdict = "THREAT"
+	FetchVerdictBenign  FetchVerdict = "BENIGN"
+	FetchVerdictNeutral FetchVerdict = "NEUTRAL"
+)
+
+// Values returns all known values for FetchVerdict. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FetchVerdict) Values() []FetchVerdict {
+	return []FetchVerdict{
+		"THREAT",
+		"BENIGN",
+		"NEUTRAL",
+	}
+}
+
 type FilterAction string
 
 // Enum values for FilterAction
@@ -510,6 +1026,35 @@ func (FilterAction) Values() []FilterAction {
 	return []FilterAction{
 		"NOOP",
 		"ARCHIVE",
+	}
+}
+
+type FilterFieldName string
+
+// Enum values for FilterFieldName
+const (
+	FilterFieldNameName        FilterFieldName = "name"
+	FilterFieldNameDescription FilterFieldName = "description"
+	FilterFieldNameDataSource  FilterFieldName = "dataSource"
+	FilterFieldNameSeverity    FilterFieldName = "severity"
+	FilterFieldNameTactic      FilterFieldName = "tactic"
+	FilterFieldNameTechnique   FilterFieldName = "technique"
+	FilterFieldNameService     FilterFieldName = "service"
+)
+
+// Values returns all known values for FilterFieldName. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FilterFieldName) Values() []FilterFieldName {
+	return []FilterFieldName{
+		"name",
+		"description",
+		"dataSource",
+		"severity",
+		"tactic",
+		"technique",
+		"service",
 	}
 }
 
@@ -554,6 +1099,28 @@ const (
 	FindingResourceTypeEc2LaunchTemplate           FindingResourceType = "EC2_LAUNCH_TEMPLATE"
 	FindingResourceTypeEc2Vpc                      FindingResourceType = "EC2_VPC"
 	FindingResourceTypeEc2Image                    FindingResourceType = "EC2_IMAGE"
+	// An Amazon Bedrock custom model fine-tuned by the customer.
+	FindingResourceTypeBedrockCustomModel FindingResourceType = "BEDROCK_CUSTOM_MODEL"
+	// An Amazon Bedrock imported model brought in from an external source.
+	FindingResourceTypeBedrockImportedModel FindingResourceType = "BEDROCK_IMPORTED_MODEL"
+	// An Amazon Bedrock model with provisioned throughput.
+	FindingResourceTypeBedrockProvisionedModel FindingResourceType = "BEDROCK_PROVISIONED_MODEL"
+	// A deployment of an Amazon Bedrock custom model.
+	FindingResourceTypeBedrockCustomModelDeployment FindingResourceType = "BEDROCK_CUSTOM_MODEL_DEPLOYMENT"
+	// An Amazon Bedrock inference profile that routes model invocations across
+	// Regions.
+	FindingResourceTypeBedrockInferenceProfile FindingResourceType = "BEDROCK_INFERENCE_PROFILE"
+	// An application-scoped Amazon Bedrock inference profile used to track invocation
+	// usage.
+	FindingResourceTypeBedrockApplicationInferenceProfile FindingResourceType = "BEDROCK_APPLICATION_INFERENCE_PROFILE"
+	// A managed prompt stored in Amazon Bedrock Prompt Management.
+	FindingResourceTypeBedrockPrompt FindingResourceType = "BEDROCK_PROMPT"
+	// An Amazon Bedrock prompt router that selects a model per request.
+	FindingResourceTypeBedrockPromptRouter FindingResourceType = "BEDROCK_PROMPT_ROUTER"
+	// An Amazon Bedrock guardrail evaluated during a model invocation.
+	FindingResourceTypeBedrockGuardrail FindingResourceType = "BEDROCK_GUARDRAIL"
+	// An Amazon SageMaker inference endpoint.
+	FindingResourceTypeSagemakerEndpoint FindingResourceType = "SAGEMAKER_ENDPOINT"
 )
 
 // Values returns all known values for FindingResourceType. Note that this can be
@@ -578,6 +1145,16 @@ func (FindingResourceType) Values() []FindingResourceType {
 		"EC2_LAUNCH_TEMPLATE",
 		"EC2_VPC",
 		"EC2_IMAGE",
+		"BEDROCK_CUSTOM_MODEL",
+		"BEDROCK_IMPORTED_MODEL",
+		"BEDROCK_PROVISIONED_MODEL",
+		"BEDROCK_CUSTOM_MODEL_DEPLOYMENT",
+		"BEDROCK_INFERENCE_PROFILE",
+		"BEDROCK_APPLICATION_INFERENCE_PROFILE",
+		"BEDROCK_PROMPT",
+		"BEDROCK_PROMPT_ROUTER",
+		"BEDROCK_GUARDRAIL",
+		"SAGEMAKER_ENDPOINT",
 	}
 }
 
@@ -613,6 +1190,7 @@ const (
 	FreeTrialFeatureResultEksRuntimeMonitoring     FreeTrialFeatureResult = "EKS_RUNTIME_MONITORING"
 	FreeTrialFeatureResultEc2RuntimeMonitoring     FreeTrialFeatureResult = "EC2_RUNTIME_MONITORING"
 	FreeTrialFeatureResultFargateRuntimeMonitoring FreeTrialFeatureResult = "FARGATE_RUNTIME_MONITORING"
+	FreeTrialFeatureResultAiProtection             FreeTrialFeatureResult = "AI_PROTECTION"
 )
 
 // Values returns all known values for FreeTrialFeatureResult. Note that this can
@@ -632,6 +1210,7 @@ func (FreeTrialFeatureResult) Values() []FreeTrialFeatureResult {
 		"EKS_RUNTIME_MONITORING",
 		"EC2_RUNTIME_MONITORING",
 		"FARGATE_RUNTIME_MONITORING",
+		"AI_PROTECTION",
 	}
 }
 
@@ -660,6 +1239,44 @@ func (GroupByType) Values() []GroupByType {
 	}
 }
 
+type GuardrailAction string
+
+// Enum values for GuardrailAction
+const (
+	GuardrailActionGuardrailIntervened GuardrailAction = "GUARDRAIL_INTERVENED"
+	GuardrailActionNone                GuardrailAction = "NONE"
+)
+
+// Values returns all known values for GuardrailAction. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (GuardrailAction) Values() []GuardrailAction {
+	return []GuardrailAction{
+		"GUARDRAIL_INTERVENED",
+		"NONE",
+	}
+}
+
+type GuardrailSource string
+
+// Enum values for GuardrailSource
+const (
+	GuardrailSourceInput  GuardrailSource = "INPUT"
+	GuardrailSourceOutput GuardrailSource = "OUTPUT"
+)
+
+// Values returns all known values for GuardrailSource. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (GuardrailSource) Values() []GuardrailSource {
+	return []GuardrailSource{
+		"INPUT",
+		"OUTPUT",
+	}
+}
+
 type IndicatorType string
 
 // Enum values for IndicatorType
@@ -681,6 +1298,11 @@ const (
 	IndicatorTypeCryptominingDomain   IndicatorType = "CRYPTOMINING_DOMAIN"
 	IndicatorTypeCryptominingProcess  IndicatorType = "CRYPTOMINING_PROCESS"
 	IndicatorTypeMaliciousFile        IndicatorType = "MALICIOUS_FILE"
+	IndicatorTypeVulnerability        IndicatorType = "VULNERABILITY"
+	IndicatorTypeMaliciousPackage     IndicatorType = "MALICIOUS_PACKAGE"
+	IndicatorTypeMisconfiguration     IndicatorType = "MISCONFIGURATION"
+	IndicatorTypeReachability         IndicatorType = "REACHABILITY"
+	IndicatorTypeSensitiveData        IndicatorType = "SENSITIVE_DATA"
 )
 
 // Values returns all known values for IndicatorType. Note that this can be
@@ -706,6 +1328,208 @@ func (IndicatorType) Values() []IndicatorType {
 		"CRYPTOMINING_DOMAIN",
 		"CRYPTOMINING_PROCESS",
 		"MALICIOUS_FILE",
+		"VULNERABILITY",
+		"MALICIOUS_PACKAGE",
+		"MISCONFIGURATION",
+		"REACHABILITY",
+		"SENSITIVE_DATA",
+	}
+}
+
+type InvestigationDetectorFeature string
+
+// Enum values for InvestigationDetectorFeature
+const (
+	InvestigationDetectorFeatureCloudTrail                InvestigationDetectorFeature = "CLOUD_TRAIL"
+	InvestigationDetectorFeatureDnsLogs                   InvestigationDetectorFeature = "DNS_LOGS"
+	InvestigationDetectorFeatureFlowLogs                  InvestigationDetectorFeature = "FLOW_LOGS"
+	InvestigationDetectorFeatureS3DataEvents              InvestigationDetectorFeature = "S3_DATA_EVENTS"
+	InvestigationDetectorFeatureEksAuditLogs              InvestigationDetectorFeature = "EKS_AUDIT_LOGS"
+	InvestigationDetectorFeatureEbsMalwareProtection      InvestigationDetectorFeature = "EBS_MALWARE_PROTECTION"
+	InvestigationDetectorFeatureRdsLoginEvents            InvestigationDetectorFeature = "RDS_LOGIN_EVENTS"
+	InvestigationDetectorFeatureEksRuntimeMonitoring      InvestigationDetectorFeature = "EKS_RUNTIME_MONITORING"
+	InvestigationDetectorFeatureEksAddonManagement        InvestigationDetectorFeature = "EKS_ADDON_MANAGEMENT"
+	InvestigationDetectorFeatureLambdaNetworkLogs         InvestigationDetectorFeature = "LAMBDA_NETWORK_LOGS"
+	InvestigationDetectorFeatureRuntimeMonitoring         InvestigationDetectorFeature = "RUNTIME_MONITORING"
+	InvestigationDetectorFeatureEcsFargateAgentManagement InvestigationDetectorFeature = "ECS_FARGATE_AGENT_MANAGEMENT"
+	InvestigationDetectorFeatureEc2AgentManagement        InvestigationDetectorFeature = "EC2_AGENT_MANAGEMENT"
+)
+
+// Values returns all known values for InvestigationDetectorFeature. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InvestigationDetectorFeature) Values() []InvestigationDetectorFeature {
+	return []InvestigationDetectorFeature{
+		"CLOUD_TRAIL",
+		"DNS_LOGS",
+		"FLOW_LOGS",
+		"S3_DATA_EVENTS",
+		"EKS_AUDIT_LOGS",
+		"EBS_MALWARE_PROTECTION",
+		"RDS_LOGIN_EVENTS",
+		"EKS_RUNTIME_MONITORING",
+		"EKS_ADDON_MANAGEMENT",
+		"LAMBDA_NETWORK_LOGS",
+		"RUNTIME_MONITORING",
+		"ECS_FARGATE_AGENT_MANAGEMENT",
+		"EC2_AGENT_MANAGEMENT",
+	}
+}
+
+type InvestigationFilterCriterionKey string
+
+// Enum values for InvestigationFilterCriterionKey
+const (
+	InvestigationFilterCriterionKeyStatus            InvestigationFilterCriterionKey = "STATUS"
+	InvestigationFilterCriterionKeyRiskLevel         InvestigationFilterCriterionKey = "RISK_LEVEL"
+	InvestigationFilterCriterionKeyConfidence        InvestigationFilterCriterionKey = "CONFIDENCE"
+	InvestigationFilterCriterionKeyFindingId         InvestigationFilterCriterionKey = "FINDING_ID"
+	InvestigationFilterCriterionKeyInvestigationType InvestigationFilterCriterionKey = "INVESTIGATION_TYPE"
+)
+
+// Values returns all known values for InvestigationFilterCriterionKey. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InvestigationFilterCriterionKey) Values() []InvestigationFilterCriterionKey {
+	return []InvestigationFilterCriterionKey{
+		"STATUS",
+		"RISK_LEVEL",
+		"CONFIDENCE",
+		"FINDING_ID",
+		"INVESTIGATION_TYPE",
+	}
+}
+
+type InvestigationIndicatorType string
+
+// Enum values for InvestigationIndicatorType
+const (
+	InvestigationIndicatorTypeIp     InvestigationIndicatorType = "IP"
+	InvestigationIndicatorTypeDomain InvestigationIndicatorType = "DOMAIN"
+	InvestigationIndicatorTypeFile   InvestigationIndicatorType = "FILE"
+)
+
+// Values returns all known values for InvestigationIndicatorType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InvestigationIndicatorType) Values() []InvestigationIndicatorType {
+	return []InvestigationIndicatorType{
+		"IP",
+		"DOMAIN",
+		"FILE",
+	}
+}
+
+type InvestigationResourceType string
+
+// Enum values for InvestigationResourceType
+const (
+	InvestigationResourceTypeEc2Instance        InvestigationResourceType = "EC2_INSTANCE"
+	InvestigationResourceTypeEbsVolume          InvestigationResourceType = "EBS_VOLUME"
+	InvestigationResourceTypeS3Bucket           InvestigationResourceType = "S3_BUCKET"
+	InvestigationResourceTypeIamRole            InvestigationResourceType = "IAM_ROLE"
+	InvestigationResourceTypeIamUser            InvestigationResourceType = "IAM_USER"
+	InvestigationResourceTypeIamAccessKey       InvestigationResourceType = "IAM_ACCESS_KEY"
+	InvestigationResourceTypeLambdaFunction     InvestigationResourceType = "LAMBDA_FUNCTION"
+	InvestigationResourceTypeEksCluster         InvestigationResourceType = "EKS_CLUSTER"
+	InvestigationResourceTypeEcsCluster         InvestigationResourceType = "ECS_CLUSTER"
+	InvestigationResourceTypeKubernetesWorkload InvestigationResourceType = "KUBERNETES_WORKLOAD"
+	InvestigationResourceTypeRdsInstance        InvestigationResourceType = "RDS_INSTANCE"
+	InvestigationResourceTypeRdsDbUser          InvestigationResourceType = "RDS_DB_USER"
+	InvestigationResourceTypeEc2SecurityGroup   InvestigationResourceType = "EC2_SECURITY_GROUP"
+)
+
+// Values returns all known values for InvestigationResourceType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InvestigationResourceType) Values() []InvestigationResourceType {
+	return []InvestigationResourceType{
+		"EC2_INSTANCE",
+		"EBS_VOLUME",
+		"S3_BUCKET",
+		"IAM_ROLE",
+		"IAM_USER",
+		"IAM_ACCESS_KEY",
+		"LAMBDA_FUNCTION",
+		"EKS_CLUSTER",
+		"ECS_CLUSTER",
+		"KUBERNETES_WORKLOAD",
+		"RDS_INSTANCE",
+		"RDS_DB_USER",
+		"EC2_SECURITY_GROUP",
+	}
+}
+
+type InvestigationSortField string
+
+// Enum values for InvestigationSortField
+const (
+	InvestigationSortFieldStartTime  InvestigationSortField = "START_TIME"
+	InvestigationSortFieldEndTime    InvestigationSortField = "END_TIME"
+	InvestigationSortFieldStatus     InvestigationSortField = "STATUS"
+	InvestigationSortFieldRiskLevel  InvestigationSortField = "RISK_LEVEL"
+	InvestigationSortFieldConfidence InvestigationSortField = "CONFIDENCE"
+)
+
+// Values returns all known values for InvestigationSortField. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InvestigationSortField) Values() []InvestigationSortField {
+	return []InvestigationSortField{
+		"START_TIME",
+		"END_TIME",
+		"STATUS",
+		"RISK_LEVEL",
+		"CONFIDENCE",
+	}
+}
+
+type InvestigationStatus string
+
+// Enum values for InvestigationStatus
+const (
+	InvestigationStatusRunning   InvestigationStatus = "RUNNING"
+	InvestigationStatusCompleted InvestigationStatus = "COMPLETED"
+	InvestigationStatusFailed    InvestigationStatus = "FAILED"
+)
+
+// Values returns all known values for InvestigationStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InvestigationStatus) Values() []InvestigationStatus {
+	return []InvestigationStatus{
+		"RUNNING",
+		"COMPLETED",
+		"FAILED",
+	}
+}
+
+type InvestigationType string
+
+// Enum values for InvestigationType
+const (
+	InvestigationTypeFinding      InvestigationType = "FINDING"
+	InvestigationTypeAccount      InvestigationType = "ACCOUNT"
+	InvestigationTypeOrganization InvestigationType = "ORGANIZATION"
+)
+
+// Values returns all known values for InvestigationType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InvestigationType) Values() []InvestigationType {
+	return []InvestigationType{
+		"FINDING",
+		"ACCOUNT",
+		"ORGANIZATION",
 	}
 }
 
@@ -873,14 +1697,15 @@ type MalwareProtectionResourceType string
 
 // Enum values for MalwareProtectionResourceType
 const (
-	MalwareProtectionResourceTypeEbsRecoveryPoint MalwareProtectionResourceType = "EBS_RECOVERY_POINT"
-	MalwareProtectionResourceTypeEbsSnapshot      MalwareProtectionResourceType = "EBS_SNAPSHOT"
-	MalwareProtectionResourceTypeEbsVolume        MalwareProtectionResourceType = "EBS_VOLUME"
-	MalwareProtectionResourceTypeEc2Ami           MalwareProtectionResourceType = "EC2_AMI"
-	MalwareProtectionResourceTypeEc2Instance      MalwareProtectionResourceType = "EC2_INSTANCE"
-	MalwareProtectionResourceTypeEc2RecoveryPoint MalwareProtectionResourceType = "EC2_RECOVERY_POINT"
-	MalwareProtectionResourceTypeS3RecoveryPoint  MalwareProtectionResourceType = "S3_RECOVERY_POINT"
-	MalwareProtectionResourceTypeS3Bucket         MalwareProtectionResourceType = "S3_BUCKET"
+	MalwareProtectionResourceTypeEbsRecoveryPoint      MalwareProtectionResourceType = "EBS_RECOVERY_POINT"
+	MalwareProtectionResourceTypeEbsSnapshot           MalwareProtectionResourceType = "EBS_SNAPSHOT"
+	MalwareProtectionResourceTypeEbsVolume             MalwareProtectionResourceType = "EBS_VOLUME"
+	MalwareProtectionResourceTypeEc2Ami                MalwareProtectionResourceType = "EC2_AMI"
+	MalwareProtectionResourceTypeEc2Instance           MalwareProtectionResourceType = "EC2_INSTANCE"
+	MalwareProtectionResourceTypeEc2RecoveryPoint      MalwareProtectionResourceType = "EC2_RECOVERY_POINT"
+	MalwareProtectionResourceTypeS3RecoveryPoint       MalwareProtectionResourceType = "S3_RECOVERY_POINT"
+	MalwareProtectionResourceTypeS3Bucket              MalwareProtectionResourceType = "S3_BUCKET"
+	MalwareProtectionResourceTypeS3PointInTimeRecovery MalwareProtectionResourceType = "S3_POINT_IN_TIME_RECOVERY"
 )
 
 // Values returns all known values for MalwareProtectionResourceType. Note that
@@ -898,6 +1723,7 @@ func (MalwareProtectionResourceType) Values() []MalwareProtectionResourceType {
 		"EC2_RECOVERY_POINT",
 		"S3_RECOVERY_POINT",
 		"S3_BUCKET",
+		"S3_POINT_IN_TIME_RECOVERY",
 	}
 }
 
@@ -944,6 +1770,23 @@ func (MalwareProtectionScanType) Values() []MalwareProtectionScanType {
 		"BACKUP_INITIATED",
 		"ON_DEMAND",
 		"GUARDDUTY_INITIATED",
+	}
+}
+
+type ManagedBy string
+
+// Enum values for ManagedBy
+const (
+	ManagedByGuarddutyPolicy ManagedBy = "GUARDDUTY_POLICY"
+)
+
+// Values returns all known values for ManagedBy. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ManagedBy) Values() []ManagedBy {
+	return []ManagedBy{
+		"GUARDDUTY_POLICY",
 	}
 }
 
@@ -1006,6 +1849,49 @@ func (NetworkDirection) Values() []NetworkDirection {
 	}
 }
 
+type ObservationType string
+
+// Enum values for ObservationType
+const (
+	ObservationTypeFindingDetail          ObservationType = "FINDING_DETAIL"
+	ObservationTypeResource               ObservationType = "RESOURCE"
+	ObservationTypeNetworkActivity        ObservationType = "NETWORK_ACTIVITY"
+	ObservationTypeRdsLoginActivity       ObservationType = "RDS_LOGIN_ACTIVITY"
+	ObservationTypeS3Activity             ObservationType = "S3_ACTIVITY"
+	ObservationTypeKubernetesActivity     ObservationType = "KUBERNETES_ACTIVITY"
+	ObservationTypeMalwareScan            ObservationType = "MALWARE_SCAN"
+	ObservationTypeRelatedFindings        ObservationType = "RELATED_FINDINGS"
+	ObservationTypeDetectionCoverage      ObservationType = "DETECTION_COVERAGE"
+	ObservationTypeAccountOverview        ObservationType = "ACCOUNT_OVERVIEW"
+	ObservationTypeRecommendation         ObservationType = "RECOMMENDATION"
+	ObservationTypeRuntimeSignals         ObservationType = "RUNTIME_SIGNALS"
+	ObservationTypeDistribution           ObservationType = "DISTRIBUTION"
+	ObservationTypeRepresentativeResource ObservationType = "REPRESENTATIVE_RESOURCE"
+)
+
+// Values returns all known values for ObservationType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ObservationType) Values() []ObservationType {
+	return []ObservationType{
+		"FINDING_DETAIL",
+		"RESOURCE",
+		"NETWORK_ACTIVITY",
+		"RDS_LOGIN_ACTIVITY",
+		"S3_ACTIVITY",
+		"KUBERNETES_ACTIVITY",
+		"MALWARE_SCAN",
+		"RELATED_FINDINGS",
+		"DETECTION_COVERAGE",
+		"ACCOUNT_OVERVIEW",
+		"RECOMMENDATION",
+		"RUNTIME_SIGNALS",
+		"DISTRIBUTION",
+		"REPRESENTATIVE_RESOURCE",
+	}
+}
+
 type OrderBy string
 
 // Enum values for OrderBy
@@ -1036,6 +1922,7 @@ const (
 	OrgFeatureLambdaNetworkLogs    OrgFeature = "LAMBDA_NETWORK_LOGS"
 	OrgFeatureEksRuntimeMonitoring OrgFeature = "EKS_RUNTIME_MONITORING"
 	OrgFeatureRuntimeMonitoring    OrgFeature = "RUNTIME_MONITORING"
+	OrgFeatureAiProtection         OrgFeature = "AI_PROTECTION"
 )
 
 // Values returns all known values for OrgFeature. Note that this can be expanded
@@ -1051,6 +1938,7 @@ func (OrgFeature) Values() []OrgFeature {
 		"LAMBDA_NETWORK_LOGS",
 		"EKS_RUNTIME_MONITORING",
 		"RUNTIME_MONITORING",
+		"AI_PROTECTION",
 	}
 }
 
@@ -1061,6 +1949,9 @@ const (
 	OrgFeatureAdditionalConfigurationEksAddonManagement        OrgFeatureAdditionalConfiguration = "EKS_ADDON_MANAGEMENT"
 	OrgFeatureAdditionalConfigurationEcsFargateAgentManagement OrgFeatureAdditionalConfiguration = "ECS_FARGATE_AGENT_MANAGEMENT"
 	OrgFeatureAdditionalConfigurationEc2AgentManagement        OrgFeatureAdditionalConfiguration = "EC2_AGENT_MANAGEMENT"
+	// RDS Data Activity Monitoring, which monitors data activity on supported Amazon
+	// RDS database engines to detect potentially unauthorized access to your data.
+	OrgFeatureAdditionalConfigurationRdsDataRisk OrgFeatureAdditionalConfiguration = "RDS_DATA_RISK"
 )
 
 // Values returns all known values for OrgFeatureAdditionalConfiguration. Note
@@ -1073,6 +1964,7 @@ func (OrgFeatureAdditionalConfiguration) Values() []OrgFeatureAdditionalConfigur
 		"EKS_ADDON_MANAGEMENT",
 		"ECS_FARGATE_AGENT_MANAGEMENT",
 		"EC2_AGENT_MANAGEMENT",
+		"RDS_DATA_RISK",
 	}
 }
 
@@ -1105,6 +1997,8 @@ const (
 	ProfileSubtypeInfrequent ProfileSubtype = "INFREQUENT"
 	ProfileSubtypeUnseen     ProfileSubtype = "UNSEEN"
 	ProfileSubtypeRare       ProfileSubtype = "RARE"
+	ProfileSubtypeCount      ProfileSubtype = "COUNT"
+	ProfileSubtypeAverage    ProfileSubtype = "AVERAGE"
 )
 
 // Values returns all known values for ProfileSubtype. Note that this can be
@@ -1117,6 +2011,8 @@ func (ProfileSubtype) Values() []ProfileSubtype {
 		"INFREQUENT",
 		"UNSEEN",
 		"RARE",
+		"COUNT",
+		"AVERAGE",
 	}
 }
 
@@ -1125,6 +2021,7 @@ type ProfileType string
 // Enum values for ProfileType
 const (
 	ProfileTypeFrequency ProfileType = "FREQUENCY"
+	ProfileTypeVolume    ProfileType = "VOLUME"
 )
 
 // Values returns all known values for ProfileType. Note that this can be expanded
@@ -1134,6 +2031,7 @@ const (
 func (ProfileType) Values() []ProfileType {
 	return []ProfileType{
 		"FREQUENCY",
+		"VOLUME",
 	}
 }
 
@@ -1218,6 +2116,56 @@ func (PublishingStatus) Values() []PublishingStatus {
 	}
 }
 
+type RecommendationCategory string
+
+// Enum values for RecommendationCategory
+const (
+	RecommendationCategoryEnableProtection     RecommendationCategory = "ENABLE_PROTECTION"
+	RecommendationCategoryFurtherInvestigation RecommendationCategory = "FURTHER_INVESTIGATION"
+	RecommendationCategorySuppressionRule      RecommendationCategory = "SUPPRESSION_RULE"
+	RecommendationCategoryHardening            RecommendationCategory = "HARDENING"
+	RecommendationCategoryMonitoring           RecommendationCategory = "MONITORING"
+)
+
+// Values returns all known values for RecommendationCategory. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RecommendationCategory) Values() []RecommendationCategory {
+	return []RecommendationCategory{
+		"ENABLE_PROTECTION",
+		"FURTHER_INVESTIGATION",
+		"SUPPRESSION_RULE",
+		"HARDENING",
+		"MONITORING",
+	}
+}
+
+type RecordType string
+
+// Enum values for RecordType
+const (
+	RecordTypeObservation RecordType = "OBSERVATION"
+	RecordTypeAnalysis    RecordType = "ANALYSIS"
+	RecordTypeUpdate      RecordType = "UPDATE"
+	RecordTypeFetch       RecordType = "FETCH"
+	RecordTypeMetadata    RecordType = "METADATA"
+)
+
+// Values returns all known values for RecordType. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RecordType) Values() []RecordType {
+	return []RecordType{
+		"OBSERVATION",
+		"ANALYSIS",
+		"UPDATE",
+		"FETCH",
+		"METADATA",
+	}
+}
+
 type ResourceType string
 
 // Enum values for ResourceType
@@ -1236,6 +2184,65 @@ func (ResourceType) Values() []ResourceType {
 		"EKS",
 		"ECS",
 		"EC2",
+	}
+}
+
+type RiskLevel string
+
+// Enum values for RiskLevel
+const (
+	RiskLevelInfo     RiskLevel = "Info"
+	RiskLevelLow      RiskLevel = "Low"
+	RiskLevelMedium   RiskLevel = "Medium"
+	RiskLevelHigh     RiskLevel = "High"
+	RiskLevelCritical RiskLevel = "Critical"
+)
+
+// Values returns all known values for RiskLevel. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RiskLevel) Values() []RiskLevel {
+	return []RiskLevel{
+		"Info",
+		"Low",
+		"Medium",
+		"High",
+		"Critical",
+	}
+}
+
+type RuleLanguage string
+
+// Enum values for RuleLanguage
+const (
+	RuleLanguageSql RuleLanguage = "SQL"
+)
+
+// Values returns all known values for RuleLanguage. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RuleLanguage) Values() []RuleLanguage {
+	return []RuleLanguage{
+		"SQL",
+	}
+}
+
+type RuleSchema string
+
+// Enum values for RuleSchema
+const (
+	RuleSchemaCloudTrail RuleSchema = "CloudTrail"
+)
+
+// Values returns all known values for RuleSchema. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RuleSchema) Values() []RuleSchema {
+	return []RuleSchema{
+		"CloudTrail",
 	}
 }
 
@@ -1433,6 +2440,48 @@ func (SignalType) Values() []SignalType {
 	}
 }
 
+type SummaryFormat string
+
+// Enum values for SummaryFormat
+const (
+	SummaryFormatString     SummaryFormat = "STRING"
+	SummaryFormatStructured SummaryFormat = "STRUCTURED"
+)
+
+// Values returns all known values for SummaryFormat. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SummaryFormat) Values() []SummaryFormat {
+	return []SummaryFormat{
+		"STRING",
+		"STRUCTURED",
+	}
+}
+
+type ThreatConfidence string
+
+// Enum values for ThreatConfidence
+const (
+	ThreatConfidenceVeryHigh ThreatConfidence = "VERY_HIGH"
+	ThreatConfidenceHigh     ThreatConfidence = "HIGH"
+	ThreatConfidenceMedium   ThreatConfidence = "MEDIUM"
+	ThreatConfidenceLow      ThreatConfidence = "LOW"
+)
+
+// Values returns all known values for ThreatConfidence. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ThreatConfidence) Values() []ThreatConfidence {
+	return []ThreatConfidence{
+		"VERY_HIGH",
+		"HIGH",
+		"MEDIUM",
+		"LOW",
+	}
+}
+
 type ThreatEntitySetFormat string
 
 // Enum values for ThreatEntitySetFormat
@@ -1545,6 +2594,27 @@ func (ThreatIntelSetStatus) Values() []ThreatIntelSetStatus {
 	}
 }
 
+type TimeGranularity string
+
+// Enum values for TimeGranularity
+const (
+	TimeGranularityDay   TimeGranularity = "DAY"
+	TimeGranularityWeek  TimeGranularity = "WEEK"
+	TimeGranularityMonth TimeGranularity = "MONTH"
+)
+
+// Values returns all known values for TimeGranularity. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TimeGranularity) Values() []TimeGranularity {
+	return []TimeGranularity{
+		"DAY",
+		"WEEK",
+		"MONTH",
+	}
+}
+
 type TriggerType string
 
 // Enum values for TriggerType
@@ -1637,6 +2707,19 @@ const (
 	UsageFeatureFargateRuntimeMonitoring    UsageFeature = "FARGATE_RUNTIME_MONITORING"
 	UsageFeatureRdsDbiProtectionProvisioned UsageFeature = "RDS_DBI_PROTECTION_PROVISIONED"
 	UsageFeatureRdsDbiProtectionServerless  UsageFeature = "RDS_DBI_PROTECTION_SERVERLESS"
+	// Usage attributed to RDS Protection database infrastructure monitoring for
+	// Amazon Aurora DSQL Limitless databases.
+	UsageFeatureRdsDbiProtectionLimitless UsageFeature = "RDS_DBI_PROTECTION_LIMITLESS"
+	// Usage attributed to RDS Data Activity Monitoring for provisioned Amazon RDS
+	// databases.
+	UsageFeatureRdsDataActivityDbiProtectionProvisioned UsageFeature = "RDS_DATA_ACTIVITY_DBI_PROTECTION_PROVISIONED"
+	// Usage attributed to RDS Data Activity Monitoring for Amazon Aurora Serverless
+	// databases.
+	UsageFeatureRdsDataActivityDbiProtectionServerless UsageFeature = "RDS_DATA_ACTIVITY_DBI_PROTECTION_SERVERLESS"
+	// Usage attributed to RDS Data Activity Monitoring for Amazon Aurora DSQL
+	// Limitless databases.
+	UsageFeatureRdsDataActivityDbiProtectionLimitless UsageFeature = "RDS_DATA_ACTIVITY_DBI_PROTECTION_LIMITLESS"
+	UsageFeatureAiProtection                          UsageFeature = "AI_PROTECTION"
 )
 
 // Values returns all known values for UsageFeature. Note that this can be
@@ -1658,6 +2741,11 @@ func (UsageFeature) Values() []UsageFeature {
 		"FARGATE_RUNTIME_MONITORING",
 		"RDS_DBI_PROTECTION_PROVISIONED",
 		"RDS_DBI_PROTECTION_SERVERLESS",
+		"RDS_DBI_PROTECTION_LIMITLESS",
+		"RDS_DATA_ACTIVITY_DBI_PROTECTION_PROVISIONED",
+		"RDS_DATA_ACTIVITY_DBI_PROTECTION_SERVERLESS",
+		"RDS_DATA_ACTIVITY_DBI_PROTECTION_LIMITLESS",
+		"AI_PROTECTION",
 	}
 }
 

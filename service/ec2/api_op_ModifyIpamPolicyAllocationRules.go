@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies the allocation rules in an IPAM policy.
@@ -59,6 +58,16 @@ type ModifyIpamPolicyAllocationRulesInput struct {
 	//
 	//   - Elastic IP addresses
 	//
+	//   - Application Load Balancers
+	//
+	//   - Amazon RDS
+	//
+	//   - NAT gateways in regional availability mode
+	//
+	//   - Lambda Network Connector
+	//
+	//   - Automated Internet Firewall
+	//
 	// This member is required.
 	ResourceType types.IpamPolicyResourceType
 
@@ -78,6 +87,30 @@ type ModifyIpamPolicyAllocationRulesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyIpamPolicyAllocationRulesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyIpamPolicyAllocationRulesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyIpamPolicyAllocationRulesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllocationRules != nil {
+		serializeIpamPolicyAllocationRuleListRequest(s, schemas.ModifyIpamPolicyAllocationRulesRequest_AllocationRules, v.AllocationRules)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyIpamPolicyAllocationRulesRequest_DryRun, *v.DryRun)
+	}
+	if v.IpamPolicyId != nil {
+		s.WriteString(schemas.ModifyIpamPolicyAllocationRulesRequest_IpamPolicyId, *v.IpamPolicyId)
+	}
+	if v.Locale != nil {
+		s.WriteString(schemas.ModifyIpamPolicyAllocationRulesRequest_Locale, *v.Locale)
+	}
+	if v.ResourceType != "" {
+		s.WriteString(schemas.ModifyIpamPolicyAllocationRulesRequest_ResourceType, string(v.ResourceType))
+	}
+}
+
 type ModifyIpamPolicyAllocationRulesOutput struct {
 
 	// The modified IPAM policy containing the updated allocation rules.
@@ -89,77 +122,50 @@ type ModifyIpamPolicyAllocationRulesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyIpamPolicyAllocationRulesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyIpamPolicyAllocationRulesResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyIpamPolicyAllocationRulesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IpamPolicyDocument != nil {
+		s.WriteStruct(schemas.ModifyIpamPolicyAllocationRulesResult_IpamPolicyDocument)
+		v.IpamPolicyDocument.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ModifyIpamPolicyAllocationRulesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyIpamPolicyAllocationRulesResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyIpamPolicyAllocationRulesResult_IpamPolicyDocument:
+			v.IpamPolicyDocument = &types.IpamPolicyDocument{}
+			return v.IpamPolicyDocument.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyIpamPolicyAllocationRulesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyIpamPolicyAllocationRules, schemas.ModifyIpamPolicyAllocationRulesRequest, schemas.ModifyIpamPolicyAllocationRulesResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyIpamPolicyAllocationRules{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyIpamPolicyAllocationRules, schemas.ModifyIpamPolicyAllocationRulesRequest, schemas.ModifyIpamPolicyAllocationRulesResult), output: &ModifyIpamPolicyAllocationRulesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyIpamPolicyAllocationRules{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyIpamPolicyAllocationRules"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyIpamPolicyAllocationRulesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyIpamPolicyAllocationRules(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -174,22 +180,8 @@ func (c *Client) addOperationModifyIpamPolicyAllocationRulesMiddlewares(stack *m
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyIpamPolicyAllocationRules(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyIpamPolicyAllocationRules",
-	}
 }

@@ -4,11 +4,10 @@ package costexplorer
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/costexplorer/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/costexplorer/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Retrieves the reservation utilization for your account. Management account in
@@ -46,15 +45,11 @@ type GetReservationUtilizationInput struct {
 	//
 	//   - AZ
 	//
-	//   - CACHE_ENGINE
-	//
-	//   - DEPLOYMENT_OPTION
-	//
 	//   - INSTANCE_TYPE
 	//
-	//   - LINKED_ACCOUNT
+	//   - INSTANCE_TYPE_FAMILY
 	//
-	//   - OPERATING_SYSTEM
+	//   - LINKED_ACCOUNT
 	//
 	//   - PLATFORM
 	//
@@ -65,17 +60,33 @@ type GetReservationUtilizationInput struct {
 	// If not specified, the SERVICE filter defaults to Amazon Elastic Compute Cloud -
 	//   Compute. Supported values for SERVICE are Amazon Elastic Compute Cloud -
 	//   Compute, Amazon Relational Database Service, Amazon ElastiCache, Amazon
-	//   Redshift, and Amazon Elasticsearch Service. The value for the SERVICE filter
-	//   should not exceed "1".
+	//   MemoryDB, Amazon Redshift, Amazon Elasticsearch Service, and Amazon OpenSearch
+	//   Service.
 	//
 	//   - SCOPE
 	//
+	// The valid values for SCOPE are the following. Use them exactly as shown,
+	//   including capitalization.
+	//
+	//   - Region - Matches reservations that aren't tied to an Availability Zone.
+	//
+	//   - Availability Zone - Matches reservations for a specific Availability Zone.
+	//
+	//   - SUBSCRIPTION_ID
+	//
+	// Values for SUBSCRIPTION_ID must contain only digits.
+	//
 	//   - TENANCY
 	//
-	// GetReservationUtilization uses the same [Expression] object as the other operations, but
-	// only AND is supported among each dimension, and nesting is supported up to only
-	// one level deep. If there are multiple values for a dimension, they are OR'd
-	// together.
+	// GetReservationUtilization uses the same [Expression] object as the other operations, with
+	// the following limits. Filter accepts one Dimensions expression, a Not of one
+	// Dimensions expression, or one And of two or more of these. The operation
+	// doesn't support Or , an And inside an And , a Not around any other expression,
+	// Tags , or CostCategories .
+	//
+	// Each dimension can appear only once in a filter, including inside a Not . To
+	// filter on several values of a dimension, put them in one expression. The
+	// operation ORs multiple values for a dimension together.
 	//
 	// [Expression]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html
 	Filter *types.Expression
@@ -140,10 +151,50 @@ type GetReservationUtilizationInput struct {
 	//
 	//   - UnrealizedSavings
 	//
-	// The supported values for SortOrder are ASCENDING and DESCENDING .
+	// SortBy applies only when you set GroupBy . If you don't set GroupBy , the
+	// operation ignores SortBy , including its Key .
+	//
+	// If you specify SortBy with GroupBy , you must also specify SortOrder . There is
+	// no default. The supported values for SortOrder are ASCENDING and DESCENDING .
 	SortBy *types.SortDefinition
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetReservationUtilizationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetReservationUtilizationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetReservationUtilizationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filter != nil {
+		s.WriteStruct(schemas.GetReservationUtilizationRequest_Filter)
+		v.Filter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Granularity != "" {
+		s.WriteString(schemas.GetReservationUtilizationRequest_Granularity, string(v.Granularity))
+	}
+	if v.GroupBy != nil {
+		serializeGroupDefinitions(s, schemas.GetReservationUtilizationRequest_GroupBy, v.GroupBy)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.GetReservationUtilizationRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextPageToken != nil {
+		s.WriteString(schemas.GetReservationUtilizationRequest_NextPageToken, *v.NextPageToken)
+	}
+	if v.SortBy != nil {
+		s.WriteStruct(schemas.GetReservationUtilizationRequest_SortBy)
+		v.SortBy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TimePeriod != nil {
+		s.WriteStruct(schemas.GetReservationUtilizationRequest_TimePeriod)
+		v.TimePeriod.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 
 type GetReservationUtilizationOutput struct {
@@ -167,77 +218,61 @@ type GetReservationUtilizationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetReservationUtilizationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetReservationUtilizationResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetReservationUtilizationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextPageToken != nil {
+		s.WriteString(schemas.GetReservationUtilizationResponse_NextPageToken, *v.NextPageToken)
+	}
+	if v.Total != nil {
+		s.WriteStruct(schemas.GetReservationUtilizationResponse_Total)
+		v.Total.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UtilizationsByTime != nil {
+		serializeUtilizationsByTime(s, schemas.GetReservationUtilizationResponse_UtilizationsByTime, v.UtilizationsByTime)
+	}
+}
+func (v *GetReservationUtilizationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetReservationUtilizationResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetReservationUtilizationResponse_NextPageToken:
+			v.NextPageToken = new(string)
+			return d.ReadString(schemas.GetReservationUtilizationResponse_NextPageToken, v.NextPageToken)
+		case schemas.GetReservationUtilizationResponse_Total:
+			v.Total = &types.ReservationAggregates{}
+			return v.Total.Deserialize(d)
+		case schemas.GetReservationUtilizationResponse_UtilizationsByTime:
+			return deserializeUtilizationsByTime(d, schemas.GetReservationUtilizationResponse_UtilizationsByTime, &v.UtilizationsByTime)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetReservationUtilizationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetReservationUtilization, schemas.GetReservationUtilizationRequest, schemas.GetReservationUtilizationResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpGetReservationUtilization{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetReservationUtilization, schemas.GetReservationUtilizationRequest, schemas.GetReservationUtilizationResponse), output: &GetReservationUtilizationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpGetReservationUtilization{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetReservationUtilization"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetReservationUtilizationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetReservationUtilization(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -252,22 +287,8 @@ func (c *Client) addOperationGetReservationUtilizationMiddlewares(stack *middlew
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetReservationUtilization(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetReservationUtilization",
-	}
 }

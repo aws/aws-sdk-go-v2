@@ -5,10 +5,10 @@ package rekognition
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rekognition/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rekognition/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Gets the celebrity recognition results for a Amazon Rekognition Video analysis
@@ -99,6 +99,27 @@ type GetCelebrityRecognitionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetCelebrityRecognitionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetCelebrityRecognitionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetCelebrityRecognitionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.JobId != nil {
+		s.WriteString(schemas.GetCelebrityRecognitionRequest_JobId, *v.JobId)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.GetCelebrityRecognitionRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetCelebrityRecognitionRequest_NextToken, *v.NextToken)
+	}
+	if v.SortBy != "" {
+		s.WriteString(schemas.GetCelebrityRecognitionRequest_SortBy, string(v.SortBy))
+	}
+}
+
 type GetCelebrityRecognitionOutput struct {
 
 	// Array of celebrities recognized in the video.
@@ -140,77 +161,97 @@ type GetCelebrityRecognitionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetCelebrityRecognitionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetCelebrityRecognitionResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetCelebrityRecognitionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Celebrities != nil {
+		serializeCelebrityRecognitions(s, schemas.GetCelebrityRecognitionResponse_Celebrities, v.Celebrities)
+	}
+	if v.JobId != nil {
+		s.WriteString(schemas.GetCelebrityRecognitionResponse_JobId, *v.JobId)
+	}
+	if v.JobStatus != "" {
+		s.WriteString(schemas.GetCelebrityRecognitionResponse_JobStatus, string(v.JobStatus))
+	}
+	if v.JobTag != nil {
+		s.WriteString(schemas.GetCelebrityRecognitionResponse_JobTag, *v.JobTag)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetCelebrityRecognitionResponse_NextToken, *v.NextToken)
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.GetCelebrityRecognitionResponse_StatusMessage, *v.StatusMessage)
+	}
+	if v.Video != nil {
+		s.WriteStruct(schemas.GetCelebrityRecognitionResponse_Video)
+		v.Video.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VideoMetadata != nil {
+		s.WriteStruct(schemas.GetCelebrityRecognitionResponse_VideoMetadata)
+		v.VideoMetadata.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetCelebrityRecognitionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetCelebrityRecognitionResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetCelebrityRecognitionResponse_Celebrities:
+			return deserializeCelebrityRecognitions(d, schemas.GetCelebrityRecognitionResponse_Celebrities, &v.Celebrities)
+		case schemas.GetCelebrityRecognitionResponse_JobId:
+			v.JobId = new(string)
+			return d.ReadString(schemas.GetCelebrityRecognitionResponse_JobId, v.JobId)
+		case schemas.GetCelebrityRecognitionResponse_JobStatus:
+			var ev string
+			if err := d.ReadString(schemas.GetCelebrityRecognitionResponse_JobStatus, &ev); err != nil {
+				return err
+			}
+			v.JobStatus = types.VideoJobStatus(ev)
+			return nil
+		case schemas.GetCelebrityRecognitionResponse_JobTag:
+			v.JobTag = new(string)
+			return d.ReadString(schemas.GetCelebrityRecognitionResponse_JobTag, v.JobTag)
+		case schemas.GetCelebrityRecognitionResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.GetCelebrityRecognitionResponse_NextToken, v.NextToken)
+		case schemas.GetCelebrityRecognitionResponse_StatusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.GetCelebrityRecognitionResponse_StatusMessage, v.StatusMessage)
+		case schemas.GetCelebrityRecognitionResponse_Video:
+			v.Video = &types.Video{}
+			return v.Video.Deserialize(d)
+		case schemas.GetCelebrityRecognitionResponse_VideoMetadata:
+			v.VideoMetadata = &types.VideoMetadata{}
+			return v.VideoMetadata.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetCelebrityRecognitionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetCelebrityRecognition, schemas.GetCelebrityRecognitionRequest, schemas.GetCelebrityRecognitionResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpGetCelebrityRecognition{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetCelebrityRecognition, schemas.GetCelebrityRecognitionRequest, schemas.GetCelebrityRecognitionResponse), output: &GetCelebrityRecognitionOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpGetCelebrityRecognition{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetCelebrityRecognition"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetCelebrityRecognitionValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetCelebrityRecognition(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -223,12 +264,6 @@ func (c *Client) addOperationGetCelebrityRecognitionMiddlewares(stack *middlewar
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -333,11 +368,3 @@ type GetCelebrityRecognitionAPIClient interface {
 }
 
 var _ GetCelebrityRecognitionAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opGetCelebrityRecognition(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetCelebrityRecognition",
-	}
-}

@@ -4,11 +4,10 @@ package route53recoveryreadiness
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/route53recoveryreadiness/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53recoveryreadiness/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a resource set. A resource set is a set of resources of one type that
@@ -63,6 +62,27 @@ type CreateResourceSetInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateResourceSetInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateResourceSetRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateResourceSetInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ResourceSetName != nil {
+		s.WriteString(schemas.CreateResourceSetRequest_ResourceSetName, *v.ResourceSetName)
+	}
+	if v.ResourceSetType != nil {
+		s.WriteString(schemas.CreateResourceSetRequest_ResourceSetType, *v.ResourceSetType)
+	}
+	if v.Resources != nil {
+		serialize__listOfResource(s, schemas.CreateResourceSetRequest_Resources, v.Resources)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateResourceSetRequest_Tags, v.Tags)
+	}
+}
+
 type CreateResourceSetOutput struct {
 
 	// The Amazon Resource Name (ARN) for the resource set.
@@ -97,77 +117,70 @@ type CreateResourceSetOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateResourceSetOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateResourceSetResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateResourceSetOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ResourceSetArn != nil {
+		s.WriteString(schemas.CreateResourceSetResponse_ResourceSetArn, *v.ResourceSetArn)
+	}
+	if v.ResourceSetName != nil {
+		s.WriteString(schemas.CreateResourceSetResponse_ResourceSetName, *v.ResourceSetName)
+	}
+	if v.ResourceSetType != nil {
+		s.WriteString(schemas.CreateResourceSetResponse_ResourceSetType, *v.ResourceSetType)
+	}
+	if v.Resources != nil {
+		serialize__listOfResource(s, schemas.CreateResourceSetResponse_Resources, v.Resources)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateResourceSetResponse_Tags, v.Tags)
+	}
+}
+func (v *CreateResourceSetOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateResourceSetResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateResourceSetResponse_ResourceSetArn:
+			v.ResourceSetArn = new(string)
+			return d.ReadString(schemas.CreateResourceSetResponse_ResourceSetArn, v.ResourceSetArn)
+		case schemas.CreateResourceSetResponse_ResourceSetName:
+			v.ResourceSetName = new(string)
+			return d.ReadString(schemas.CreateResourceSetResponse_ResourceSetName, v.ResourceSetName)
+		case schemas.CreateResourceSetResponse_ResourceSetType:
+			v.ResourceSetType = new(string)
+			return d.ReadString(schemas.CreateResourceSetResponse_ResourceSetType, v.ResourceSetType)
+		case schemas.CreateResourceSetResponse_Resources:
+			return deserialize__listOfResource(d, schemas.CreateResourceSetResponse_Resources, &v.Resources)
+		case schemas.CreateResourceSetResponse_Tags:
+			return deserializeTags(d, schemas.CreateResourceSetResponse_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateResourceSetMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateResourceSet, schemas.CreateResourceSetRequest, schemas.CreateResourceSetResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateResourceSet{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateResourceSet, schemas.CreateResourceSetRequest, schemas.CreateResourceSetResponse), output: &CreateResourceSetOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateResourceSet{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateResourceSet"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateResourceSetValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateResourceSet(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -182,22 +195,8 @@ func (c *Client) addOperationCreateResourceSetMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateResourceSet(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateResourceSet",
-	}
 }

@@ -3,6 +3,8 @@
 package types
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/elasticsearchservice/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
 	"time"
 )
@@ -28,6 +30,36 @@ type AccessPoliciesStatus struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AccessPoliciesStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccessPoliciesStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccessPoliciesStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Options != nil {
+		s.WriteString(schemas.AccessPoliciesStatus_Options, *v.Options)
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.AccessPoliciesStatus_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AccessPoliciesStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccessPoliciesStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccessPoliciesStatus_Options:
+			v.Options = new(string)
+			return d.ReadString(schemas.AccessPoliciesStatus_Options, v.Options)
+		case schemas.AccessPoliciesStatus_Status:
+			v.Status = &OptionStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 //	List of limits that are specific to a given InstanceType and for each of it's InstanceRole
 //
 // .
@@ -50,6 +82,33 @@ type AdditionalLimit struct {
 	LimitValues []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *AdditionalLimit) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AdditionalLimit)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AdditionalLimit) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LimitName != nil {
+		s.WriteString(schemas.AdditionalLimit_LimitName, *v.LimitName)
+	}
+	if v.LimitValues != nil {
+		serializeLimitValueList(s, schemas.AdditionalLimit_LimitValues, v.LimitValues)
+	}
+}
+func (v *AdditionalLimit) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AdditionalLimit, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AdditionalLimit_LimitName:
+			v.LimitName = new(string)
+			return d.ReadString(schemas.AdditionalLimit_LimitName, v.LimitName)
+		case schemas.AdditionalLimit_LimitValues:
+			return deserializeLimitValueList(d, schemas.AdditionalLimit_LimitValues, &v.LimitValues)
+		}
+		return nil
+	})
 }
 
 //	Status of the advanced options for the specified Elasticsearch domain.
@@ -83,6 +142,35 @@ type AdvancedOptionsStatus struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AdvancedOptionsStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AdvancedOptionsStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AdvancedOptionsStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Options != nil {
+		serializeAdvancedOptions(s, schemas.AdvancedOptionsStatus_Options, v.Options)
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.AdvancedOptionsStatus_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AdvancedOptionsStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AdvancedOptionsStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AdvancedOptionsStatus_Options:
+			return deserializeAdvancedOptions(d, schemas.AdvancedOptionsStatus_Options, &v.Options)
+		case schemas.AdvancedOptionsStatus_Status:
+			v.Status = &OptionStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Specifies the advanced security configuration: whether advanced security is
 // enabled, whether the internal database option is enabled.
 type AdvancedSecurityOptions struct {
@@ -104,6 +192,54 @@ type AdvancedSecurityOptions struct {
 	SAMLOptions *SAMLOptionsOutput
 
 	noSmithyDocumentSerde
+}
+
+func (v *AdvancedSecurityOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AdvancedSecurityOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AdvancedSecurityOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnonymousAuthDisableDate != nil {
+		s.WriteTime(schemas.AdvancedSecurityOptions_AnonymousAuthDisableDate, *v.AnonymousAuthDisableDate)
+	}
+	if v.AnonymousAuthEnabled != nil {
+		s.WriteBool(schemas.AdvancedSecurityOptions_AnonymousAuthEnabled, *v.AnonymousAuthEnabled)
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.AdvancedSecurityOptions_Enabled, *v.Enabled)
+	}
+	if v.InternalUserDatabaseEnabled != nil {
+		s.WriteBool(schemas.AdvancedSecurityOptions_InternalUserDatabaseEnabled, *v.InternalUserDatabaseEnabled)
+	}
+	if v.SAMLOptions != nil {
+		s.WriteStruct(schemas.AdvancedSecurityOptions_SAMLOptions)
+		v.SAMLOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AdvancedSecurityOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AdvancedSecurityOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AdvancedSecurityOptions_AnonymousAuthDisableDate:
+			v.AnonymousAuthDisableDate = new(time.Time)
+			return d.ReadTime(schemas.AdvancedSecurityOptions_AnonymousAuthDisableDate, v.AnonymousAuthDisableDate)
+		case schemas.AdvancedSecurityOptions_AnonymousAuthEnabled:
+			v.AnonymousAuthEnabled = new(bool)
+			return d.ReadBool(schemas.AdvancedSecurityOptions_AnonymousAuthEnabled, v.AnonymousAuthEnabled)
+		case schemas.AdvancedSecurityOptions_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.AdvancedSecurityOptions_Enabled, v.Enabled)
+		case schemas.AdvancedSecurityOptions_InternalUserDatabaseEnabled:
+			v.InternalUserDatabaseEnabled = new(bool)
+			return d.ReadBool(schemas.AdvancedSecurityOptions_InternalUserDatabaseEnabled, v.InternalUserDatabaseEnabled)
+		case schemas.AdvancedSecurityOptions_SAMLOptions:
+			v.SAMLOptions = &SAMLOptionsOutput{}
+			return v.SAMLOptions.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Specifies the advanced security configuration: whether advanced security is
@@ -131,6 +267,56 @@ type AdvancedSecurityOptionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AdvancedSecurityOptionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AdvancedSecurityOptionsInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AdvancedSecurityOptionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnonymousAuthEnabled != nil {
+		s.WriteBool(schemas.AdvancedSecurityOptionsInput_AnonymousAuthEnabled, *v.AnonymousAuthEnabled)
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.AdvancedSecurityOptionsInput_Enabled, *v.Enabled)
+	}
+	if v.InternalUserDatabaseEnabled != nil {
+		s.WriteBool(schemas.AdvancedSecurityOptionsInput_InternalUserDatabaseEnabled, *v.InternalUserDatabaseEnabled)
+	}
+	if v.MasterUserOptions != nil {
+		s.WriteStruct(schemas.AdvancedSecurityOptionsInput_MasterUserOptions)
+		v.MasterUserOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SAMLOptions != nil {
+		s.WriteStruct(schemas.AdvancedSecurityOptionsInput_SAMLOptions)
+		v.SAMLOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AdvancedSecurityOptionsInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AdvancedSecurityOptionsInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AdvancedSecurityOptionsInput_AnonymousAuthEnabled:
+			v.AnonymousAuthEnabled = new(bool)
+			return d.ReadBool(schemas.AdvancedSecurityOptionsInput_AnonymousAuthEnabled, v.AnonymousAuthEnabled)
+		case schemas.AdvancedSecurityOptionsInput_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.AdvancedSecurityOptionsInput_Enabled, v.Enabled)
+		case schemas.AdvancedSecurityOptionsInput_InternalUserDatabaseEnabled:
+			v.InternalUserDatabaseEnabled = new(bool)
+			return d.ReadBool(schemas.AdvancedSecurityOptionsInput_InternalUserDatabaseEnabled, v.InternalUserDatabaseEnabled)
+		case schemas.AdvancedSecurityOptionsInput_MasterUserOptions:
+			v.MasterUserOptions = &MasterUserOptions{}
+			return v.MasterUserOptions.Deserialize(d)
+		case schemas.AdvancedSecurityOptionsInput_SAMLOptions:
+			v.SAMLOptions = &SAMLOptionsInput{}
+			return v.SAMLOptions.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 //	Specifies the status of advanced security options for the specified
 //
 // Elasticsearch domain.
@@ -149,6 +335,38 @@ type AdvancedSecurityOptionsStatus struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AdvancedSecurityOptionsStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AdvancedSecurityOptionsStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AdvancedSecurityOptionsStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Options != nil {
+		s.WriteStruct(schemas.AdvancedSecurityOptionsStatus_Options)
+		v.Options.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.AdvancedSecurityOptionsStatus_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AdvancedSecurityOptionsStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AdvancedSecurityOptionsStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AdvancedSecurityOptionsStatus_Options:
+			v.Options = &AdvancedSecurityOptions{}
+			return v.Options.Deserialize(d)
+		case schemas.AdvancedSecurityOptionsStatus_Status:
+			v.Status = &OptionStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Information about an account or service that has access to an Amazon OpenSearch
 // Service domain through the use of an interface VPC endpoint.
 type AuthorizedPrincipal struct {
@@ -160,6 +378,38 @@ type AuthorizedPrincipal struct {
 	PrincipalType PrincipalType
 
 	noSmithyDocumentSerde
+}
+
+func (v *AuthorizedPrincipal) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AuthorizedPrincipal)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AuthorizedPrincipal) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Principal != nil {
+		s.WriteString(schemas.AuthorizedPrincipal_Principal, *v.Principal)
+	}
+	if v.PrincipalType != "" {
+		s.WriteString(schemas.AuthorizedPrincipal_PrincipalType, string(v.PrincipalType))
+	}
+}
+func (v *AuthorizedPrincipal) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AuthorizedPrincipal, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AuthorizedPrincipal_Principal:
+			v.Principal = new(string)
+			return d.ReadString(schemas.AuthorizedPrincipal_Principal, v.Principal)
+		case schemas.AuthorizedPrincipal_PrincipalType:
+			var ev string
+			if err := d.ReadString(schemas.AuthorizedPrincipal_PrincipalType, &ev); err != nil {
+				return err
+			}
+			v.PrincipalType = PrincipalType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Specifies the automated snapshot pause options for the domain. These options
@@ -184,6 +434,50 @@ type AutomatedSnapshotPauseOptions struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AutomatedSnapshotPauseOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutomatedSnapshotPauseOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutomatedSnapshotPauseOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.AutomatedSnapshotPauseOptions_Enabled, *v.Enabled)
+	}
+	if v.EndTime != nil {
+		s.WriteTime(schemas.AutomatedSnapshotPauseOptions_EndTime, *v.EndTime)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.AutomatedSnapshotPauseOptions_StartTime, *v.StartTime)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.AutomatedSnapshotPauseOptions_State, string(v.State))
+	}
+}
+func (v *AutomatedSnapshotPauseOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutomatedSnapshotPauseOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AutomatedSnapshotPauseOptions_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.AutomatedSnapshotPauseOptions_Enabled, v.Enabled)
+		case schemas.AutomatedSnapshotPauseOptions_EndTime:
+			v.EndTime = new(time.Time)
+			return d.ReadTime(schemas.AutomatedSnapshotPauseOptions_EndTime, v.EndTime)
+		case schemas.AutomatedSnapshotPauseOptions_StartTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.AutomatedSnapshotPauseOptions_StartTime, v.StartTime)
+		case schemas.AutomatedSnapshotPauseOptions_State:
+			var ev string
+			if err := d.ReadString(schemas.AutomatedSnapshotPauseOptions_State, &ev); err != nil {
+				return err
+			}
+			v.State = PauseState(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The status of automated snapshot pause options for the specified Elasticsearch
 // domain.
 type AutomatedSnapshotPauseOptionsStatus struct {
@@ -200,6 +494,38 @@ type AutomatedSnapshotPauseOptionsStatus struct {
 	Status *OptionStatus
 
 	noSmithyDocumentSerde
+}
+
+func (v *AutomatedSnapshotPauseOptionsStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutomatedSnapshotPauseOptionsStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutomatedSnapshotPauseOptionsStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Options != nil {
+		s.WriteStruct(schemas.AutomatedSnapshotPauseOptionsStatus_Options)
+		v.Options.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.AutomatedSnapshotPauseOptionsStatus_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AutomatedSnapshotPauseOptionsStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutomatedSnapshotPauseOptionsStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AutomatedSnapshotPauseOptionsStatus_Options:
+			v.Options = &AutomatedSnapshotPauseOptions{}
+			return v.Options.Deserialize(d)
+		case schemas.AutomatedSnapshotPauseOptionsStatus_Status:
+			v.Status = &OptionStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Specifies the automated snapshot pause request options for the domain.
@@ -226,6 +552,40 @@ type AutomatedSnapshotPauseRequestOptions struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AutomatedSnapshotPauseRequestOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutomatedSnapshotPauseRequestOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutomatedSnapshotPauseRequestOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.AutomatedSnapshotPauseRequestOptions_Enabled, *v.Enabled)
+	}
+	if v.EndTime != nil {
+		s.WriteTime(schemas.AutomatedSnapshotPauseRequestOptions_EndTime, *v.EndTime)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.AutomatedSnapshotPauseRequestOptions_StartTime, *v.StartTime)
+	}
+}
+func (v *AutomatedSnapshotPauseRequestOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutomatedSnapshotPauseRequestOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AutomatedSnapshotPauseRequestOptions_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.AutomatedSnapshotPauseRequestOptions_Enabled, v.Enabled)
+		case schemas.AutomatedSnapshotPauseRequestOptions_EndTime:
+			v.EndTime = new(time.Time)
+			return d.ReadTime(schemas.AutomatedSnapshotPauseRequestOptions_EndTime, v.EndTime)
+		case schemas.AutomatedSnapshotPauseRequestOptions_StartTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.AutomatedSnapshotPauseRequestOptions_StartTime, v.StartTime)
+		}
+		return nil
+	})
+}
+
 // Specifies Auto-Tune type and Auto-Tune action details.
 type AutoTune struct {
 
@@ -240,6 +600,40 @@ type AutoTune struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AutoTune) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutoTune)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutoTune) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoTuneDetails != nil {
+		s.WriteStruct(schemas.AutoTune_AutoTuneDetails)
+		v.AutoTuneDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AutoTuneType != "" {
+		s.WriteString(schemas.AutoTune_AutoTuneType, string(v.AutoTuneType))
+	}
+}
+func (v *AutoTune) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutoTune, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AutoTune_AutoTuneDetails:
+			v.AutoTuneDetails = &AutoTuneDetails{}
+			return v.AutoTuneDetails.Deserialize(d)
+		case schemas.AutoTune_AutoTuneType:
+			var ev string
+			if err := d.ReadString(schemas.AutoTune_AutoTuneType, &ev); err != nil {
+				return err
+			}
+			v.AutoTuneType = AutoTuneType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Specifies details of the Auto-Tune action. See the [Developer Guide] for more information.
 //
 // [Developer Guide]: https://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/auto-tune.html
@@ -252,6 +646,30 @@ type AutoTuneDetails struct {
 	ScheduledAutoTuneDetails *ScheduledAutoTuneDetails
 
 	noSmithyDocumentSerde
+}
+
+func (v *AutoTuneDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutoTuneDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutoTuneDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ScheduledAutoTuneDetails != nil {
+		s.WriteStruct(schemas.AutoTuneDetails_ScheduledAutoTuneDetails)
+		v.ScheduledAutoTuneDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AutoTuneDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutoTuneDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AutoTuneDetails_ScheduledAutoTuneDetails:
+			v.ScheduledAutoTuneDetails = &ScheduledAutoTuneDetails{}
+			return v.ScheduledAutoTuneDetails.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Specifies Auto-Tune maitenance schedule. See the [Developer Guide] for more information.
@@ -277,6 +695,42 @@ type AutoTuneMaintenanceSchedule struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AutoTuneMaintenanceSchedule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutoTuneMaintenanceSchedule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutoTuneMaintenanceSchedule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CronExpressionForRecurrence != nil {
+		s.WriteString(schemas.AutoTuneMaintenanceSchedule_CronExpressionForRecurrence, *v.CronExpressionForRecurrence)
+	}
+	if v.Duration != nil {
+		s.WriteStruct(schemas.AutoTuneMaintenanceSchedule_Duration)
+		v.Duration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StartAt != nil {
+		s.WriteTime(schemas.AutoTuneMaintenanceSchedule_StartAt, *v.StartAt)
+	}
+}
+func (v *AutoTuneMaintenanceSchedule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutoTuneMaintenanceSchedule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AutoTuneMaintenanceSchedule_CronExpressionForRecurrence:
+			v.CronExpressionForRecurrence = new(string)
+			return d.ReadString(schemas.AutoTuneMaintenanceSchedule_CronExpressionForRecurrence, v.CronExpressionForRecurrence)
+		case schemas.AutoTuneMaintenanceSchedule_Duration:
+			v.Duration = &Duration{}
+			return v.Duration.Deserialize(d)
+		case schemas.AutoTuneMaintenanceSchedule_StartAt:
+			v.StartAt = new(time.Time)
+			return d.ReadTime(schemas.AutoTuneMaintenanceSchedule_StartAt, v.StartAt)
+		}
+		return nil
+	})
+}
+
 // Specifies the Auto-Tune options: the Auto-Tune desired state for the domain,
 // rollback state when disabling Auto-Tune options and list of maintenance
 // schedules.
@@ -297,6 +751,47 @@ type AutoTuneOptions struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AutoTuneOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutoTuneOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutoTuneOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DesiredState != "" {
+		s.WriteString(schemas.AutoTuneOptions_DesiredState, string(v.DesiredState))
+	}
+	if v.MaintenanceSchedules != nil {
+		serializeAutoTuneMaintenanceScheduleList(s, schemas.AutoTuneOptions_MaintenanceSchedules, v.MaintenanceSchedules)
+	}
+	if v.RollbackOnDisable != "" {
+		s.WriteString(schemas.AutoTuneOptions_RollbackOnDisable, string(v.RollbackOnDisable))
+	}
+}
+func (v *AutoTuneOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutoTuneOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AutoTuneOptions_DesiredState:
+			var ev string
+			if err := d.ReadString(schemas.AutoTuneOptions_DesiredState, &ev); err != nil {
+				return err
+			}
+			v.DesiredState = AutoTuneDesiredState(ev)
+			return nil
+		case schemas.AutoTuneOptions_MaintenanceSchedules:
+			return deserializeAutoTuneMaintenanceScheduleList(d, schemas.AutoTuneOptions_MaintenanceSchedules, &v.MaintenanceSchedules)
+		case schemas.AutoTuneOptions_RollbackOnDisable:
+			var ev string
+			if err := d.ReadString(schemas.AutoTuneOptions_RollbackOnDisable, &ev); err != nil {
+				return err
+			}
+			v.RollbackOnDisable = RollbackOnDisable(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Specifies the Auto-Tune options: the Auto-Tune desired state for the domain and
 // list of maintenance schedules.
 type AutoTuneOptionsInput struct {
@@ -312,6 +807,37 @@ type AutoTuneOptionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AutoTuneOptionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutoTuneOptionsInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutoTuneOptionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DesiredState != "" {
+		s.WriteString(schemas.AutoTuneOptionsInput_DesiredState, string(v.DesiredState))
+	}
+	if v.MaintenanceSchedules != nil {
+		serializeAutoTuneMaintenanceScheduleList(s, schemas.AutoTuneOptionsInput_MaintenanceSchedules, v.MaintenanceSchedules)
+	}
+}
+func (v *AutoTuneOptionsInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutoTuneOptionsInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AutoTuneOptionsInput_DesiredState:
+			var ev string
+			if err := d.ReadString(schemas.AutoTuneOptionsInput_DesiredState, &ev); err != nil {
+				return err
+			}
+			v.DesiredState = AutoTuneDesiredState(ev)
+			return nil
+		case schemas.AutoTuneOptionsInput_MaintenanceSchedules:
+			return deserializeAutoTuneMaintenanceScheduleList(d, schemas.AutoTuneOptionsInput_MaintenanceSchedules, &v.MaintenanceSchedules)
+		}
+		return nil
+	})
+}
+
 // Specifies the Auto-Tune options: the Auto-Tune desired state for the domain and
 // list of maintenance schedules.
 type AutoTuneOptionsOutput struct {
@@ -323,6 +849,38 @@ type AutoTuneOptionsOutput struct {
 	State AutoTuneState
 
 	noSmithyDocumentSerde
+}
+
+func (v *AutoTuneOptionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutoTuneOptionsOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutoTuneOptionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.AutoTuneOptionsOutput_ErrorMessage, *v.ErrorMessage)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.AutoTuneOptionsOutput_State, string(v.State))
+	}
+}
+func (v *AutoTuneOptionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutoTuneOptionsOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AutoTuneOptionsOutput_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.AutoTuneOptionsOutput_ErrorMessage, v.ErrorMessage)
+		case schemas.AutoTuneOptionsOutput_State:
+			var ev string
+			if err := d.ReadString(schemas.AutoTuneOptionsOutput_State, &ev); err != nil {
+				return err
+			}
+			v.State = AutoTuneState(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 //	Specifies the status of Auto-Tune options for the specified Elasticsearch
@@ -338,6 +896,38 @@ type AutoTuneOptionsStatus struct {
 	Status *AutoTuneStatus
 
 	noSmithyDocumentSerde
+}
+
+func (v *AutoTuneOptionsStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutoTuneOptionsStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutoTuneOptionsStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Options != nil {
+		s.WriteStruct(schemas.AutoTuneOptionsStatus_Options)
+		v.Options.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.AutoTuneOptionsStatus_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AutoTuneOptionsStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutoTuneOptionsStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AutoTuneOptionsStatus_Options:
+			v.Options = &AutoTuneOptions{}
+			return v.Options.Deserialize(d)
+		case schemas.AutoTuneOptionsStatus_Status:
+			v.Status = &AutoTuneStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Provides the current status of the Auto-Tune options.
@@ -370,6 +960,61 @@ type AutoTuneStatus struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AutoTuneStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutoTuneStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutoTuneStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreationDate != nil {
+		s.WriteTime(schemas.AutoTuneStatus_CreationDate, *v.CreationDate)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.AutoTuneStatus_ErrorMessage, *v.ErrorMessage)
+	}
+	if v.PendingDeletion != nil {
+		s.WriteBool(schemas.AutoTuneStatus_PendingDeletion, *v.PendingDeletion)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.AutoTuneStatus_State, string(v.State))
+	}
+	if v.UpdateDate != nil {
+		s.WriteTime(schemas.AutoTuneStatus_UpdateDate, *v.UpdateDate)
+	}
+	if v.UpdateVersion != 0 {
+		s.WriteInt32(schemas.AutoTuneStatus_UpdateVersion, v.UpdateVersion)
+	}
+}
+func (v *AutoTuneStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutoTuneStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AutoTuneStatus_CreationDate:
+			v.CreationDate = new(time.Time)
+			return d.ReadTime(schemas.AutoTuneStatus_CreationDate, v.CreationDate)
+		case schemas.AutoTuneStatus_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.AutoTuneStatus_ErrorMessage, v.ErrorMessage)
+		case schemas.AutoTuneStatus_PendingDeletion:
+			v.PendingDeletion = new(bool)
+			return d.ReadBool(schemas.AutoTuneStatus_PendingDeletion, v.PendingDeletion)
+		case schemas.AutoTuneStatus_State:
+			var ev string
+			if err := d.ReadString(schemas.AutoTuneStatus_State, &ev); err != nil {
+				return err
+			}
+			v.State = AutoTuneState(ev)
+			return nil
+		case schemas.AutoTuneStatus_UpdateDate:
+			v.UpdateDate = new(time.Time)
+			return d.ReadTime(schemas.AutoTuneStatus_UpdateDate, v.UpdateDate)
+		case schemas.AutoTuneStatus_UpdateVersion:
+			return d.ReadInt32(schemas.AutoTuneStatus_UpdateVersion, &v.UpdateVersion)
+		}
+		return nil
+	})
+}
+
 // A property change that was cancelled for an Amazon OpenSearch Service domain.
 type CancelledChangeProperty struct {
 
@@ -384,6 +1029,153 @@ type CancelledChangeProperty struct {
 	PropertyName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CancelledChangeProperty) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CancelledChangeProperty)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CancelledChangeProperty) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActiveValue != nil {
+		s.WriteString(schemas.CancelledChangeProperty_ActiveValue, *v.ActiveValue)
+	}
+	if v.CancelledValue != nil {
+		s.WriteString(schemas.CancelledChangeProperty_CancelledValue, *v.CancelledValue)
+	}
+	if v.PropertyName != nil {
+		s.WriteString(schemas.CancelledChangeProperty_PropertyName, *v.PropertyName)
+	}
+}
+func (v *CancelledChangeProperty) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CancelledChangeProperty, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CancelledChangeProperty_ActiveValue:
+			v.ActiveValue = new(string)
+			return d.ReadString(schemas.CancelledChangeProperty_ActiveValue, v.ActiveValue)
+		case schemas.CancelledChangeProperty_CancelledValue:
+			v.CancelledValue = new(string)
+			return d.ReadString(schemas.CancelledChangeProperty_CancelledValue, v.CancelledValue)
+		case schemas.CancelledChangeProperty_PropertyName:
+			v.PropertyName = new(string)
+			return d.ReadString(schemas.CancelledChangeProperty_PropertyName, v.PropertyName)
+		}
+		return nil
+	})
+}
+
+// The catalog that a domain publishes to. Specify exactly one catalog type.
+//
+// The following types satisfy this interface:
+//
+//	CatalogConfigurationMemberServiceManagedS3Tables
+type CatalogConfiguration interface {
+	isCatalogConfiguration()
+}
+
+// An Amazon S3 Tables catalog that the service creates and manages for the domain.
+type CatalogConfigurationMemberServiceManagedS3Tables struct {
+	Value ServiceManagedS3TablesCatalog
+
+	noSmithyDocumentSerde
+}
+
+func (*CatalogConfigurationMemberServiceManagedS3Tables) isCatalogConfiguration() {}
+func (v *CatalogConfigurationMemberServiceManagedS3Tables) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CatalogConfiguration_ServiceManagedS3Tables)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *CatalogConfigurationMemberServiceManagedS3Tables) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Specifies the configuration for integrating the domain with a data catalog, so
+// that the domain can publish its data as tables. The only supported catalog is an
+// Amazon S3 Tables catalog that the service creates and manages for the domain.
+type CatalogOptions struct {
+
+	// Whether the domain publishes data to the catalog. Accepted values true or false
+	//
+	// This member is required.
+	Enabled *bool
+
+	// The catalog that the domain publishes to.
+	Catalog CatalogConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *CatalogOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CatalogOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CatalogOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Catalog != nil {
+		serializeCatalogConfiguration(s, schemas.CatalogOptions_Catalog, v.Catalog)
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.CatalogOptions_Enabled, *v.Enabled)
+	}
+}
+func (v *CatalogOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CatalogOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CatalogOptions_Catalog:
+			return deserializeCatalogConfiguration(d, schemas.CatalogOptions_Catalog, &v.Catalog)
+		case schemas.CatalogOptions_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.CatalogOptions_Enabled, v.Enabled)
+		}
+		return nil
+	})
+}
+
+// The configured catalog options for the domain and their current status.
+type CatalogOptionsStatus struct {
+
+	// The catalog options configured for the domain.
+	Options *CatalogOptions
+
+	// The status of the catalog options for the domain.
+	Status *OptionStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *CatalogOptionsStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CatalogOptionsStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CatalogOptionsStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Options != nil {
+		s.WriteStruct(schemas.CatalogOptionsStatus_Options)
+		v.Options.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.CatalogOptionsStatus_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CatalogOptionsStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CatalogOptionsStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CatalogOptionsStatus_Options:
+			v.Options = &CatalogOptions{}
+			return v.Options.Deserialize(d)
+		case schemas.CatalogOptionsStatus_Status:
+			v.Status = &OptionStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Specifies change details of the domain configuration change.
@@ -412,6 +1204,66 @@ type ChangeProgressDetails struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ChangeProgressDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChangeProgressDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChangeProgressDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeId != nil {
+		s.WriteString(schemas.ChangeProgressDetails_ChangeId, *v.ChangeId)
+	}
+	if v.ConfigChangeStatus != "" {
+		s.WriteString(schemas.ChangeProgressDetails_ConfigChangeStatus, string(v.ConfigChangeStatus))
+	}
+	if v.InitiatedBy != "" {
+		s.WriteString(schemas.ChangeProgressDetails_InitiatedBy, string(v.InitiatedBy))
+	}
+	if v.LastUpdatedTime != nil {
+		s.WriteTime(schemas.ChangeProgressDetails_LastUpdatedTime, *v.LastUpdatedTime)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.ChangeProgressDetails_Message, *v.Message)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.ChangeProgressDetails_StartTime, *v.StartTime)
+	}
+}
+func (v *ChangeProgressDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChangeProgressDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChangeProgressDetails_ChangeId:
+			v.ChangeId = new(string)
+			return d.ReadString(schemas.ChangeProgressDetails_ChangeId, v.ChangeId)
+		case schemas.ChangeProgressDetails_ConfigChangeStatus:
+			var ev string
+			if err := d.ReadString(schemas.ChangeProgressDetails_ConfigChangeStatus, &ev); err != nil {
+				return err
+			}
+			v.ConfigChangeStatus = ConfigChangeStatus(ev)
+			return nil
+		case schemas.ChangeProgressDetails_InitiatedBy:
+			var ev string
+			if err := d.ReadString(schemas.ChangeProgressDetails_InitiatedBy, &ev); err != nil {
+				return err
+			}
+			v.InitiatedBy = InitiatedBy(ev)
+			return nil
+		case schemas.ChangeProgressDetails_LastUpdatedTime:
+			v.LastUpdatedTime = new(time.Time)
+			return d.ReadTime(schemas.ChangeProgressDetails_LastUpdatedTime, v.LastUpdatedTime)
+		case schemas.ChangeProgressDetails_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ChangeProgressDetails_Message, v.Message)
+		case schemas.ChangeProgressDetails_StartTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.ChangeProgressDetails_StartTime, v.StartTime)
+		}
+		return nil
+	})
+}
+
 // A progress stage details of a specific domain configuration change.
 type ChangeProgressStage struct {
 
@@ -430,6 +1282,46 @@ type ChangeProgressStage struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ChangeProgressStage) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChangeProgressStage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChangeProgressStage) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.ChangeProgressStage_Description, *v.Description)
+	}
+	if v.LastUpdated != nil {
+		s.WriteTime(schemas.ChangeProgressStage_LastUpdated, *v.LastUpdated)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ChangeProgressStage_Name, *v.Name)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.ChangeProgressStage_Status, *v.Status)
+	}
+}
+func (v *ChangeProgressStage) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChangeProgressStage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChangeProgressStage_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ChangeProgressStage_Description, v.Description)
+		case schemas.ChangeProgressStage_LastUpdated:
+			v.LastUpdated = new(time.Time)
+			return d.ReadTime(schemas.ChangeProgressStage_LastUpdated, v.LastUpdated)
+		case schemas.ChangeProgressStage_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ChangeProgressStage_Name, v.Name)
+		case schemas.ChangeProgressStage_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.ChangeProgressStage_Status, v.Status)
+		}
+		return nil
+	})
+}
+
 // The progress details of a specific domain configuration change.
 type ChangeProgressStatusDetails struct {
 
@@ -440,6 +1332,9 @@ type ChangeProgressStatusDetails struct {
 	// The specific stages that the domain is going through to perform the
 	// configuration change.
 	ChangeProgressStages []ChangeProgressStage
+
+	// Details about a cloned blue/green upgrade, when the change is one.
+	ClonedBlueGreenUpgradeDetails *ClonedBlueGreenUpgradeDetails
 
 	// The list of properties involved in the domain configuration change that are
 	// completed.
@@ -471,6 +1366,228 @@ type ChangeProgressStatusDetails struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ChangeProgressStatusDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChangeProgressStatusDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChangeProgressStatusDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeId != nil {
+		s.WriteString(schemas.ChangeProgressStatusDetails_ChangeId, *v.ChangeId)
+	}
+	if v.ChangeProgressStages != nil {
+		serializeChangeProgressStageList(s, schemas.ChangeProgressStatusDetails_ChangeProgressStages, v.ChangeProgressStages)
+	}
+	if v.ClonedBlueGreenUpgradeDetails != nil {
+		s.WriteStruct(schemas.ChangeProgressStatusDetails_ClonedBlueGreenUpgradeDetails)
+		v.ClonedBlueGreenUpgradeDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CompletedProperties != nil {
+		serializeStringList(s, schemas.ChangeProgressStatusDetails_CompletedProperties, v.CompletedProperties)
+	}
+	if v.ConfigChangeStatus != "" {
+		s.WriteString(schemas.ChangeProgressStatusDetails_ConfigChangeStatus, string(v.ConfigChangeStatus))
+	}
+	if v.InitiatedBy != "" {
+		s.WriteString(schemas.ChangeProgressStatusDetails_InitiatedBy, string(v.InitiatedBy))
+	}
+	if v.LastUpdatedTime != nil {
+		s.WriteTime(schemas.ChangeProgressStatusDetails_LastUpdatedTime, *v.LastUpdatedTime)
+	}
+	if v.PendingProperties != nil {
+		serializeStringList(s, schemas.ChangeProgressStatusDetails_PendingProperties, v.PendingProperties)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.ChangeProgressStatusDetails_StartTime, *v.StartTime)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ChangeProgressStatusDetails_Status, string(v.Status))
+	}
+	if v.TotalNumberOfStages != 0 {
+		s.WriteInt32(schemas.ChangeProgressStatusDetails_TotalNumberOfStages, v.TotalNumberOfStages)
+	}
+}
+func (v *ChangeProgressStatusDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChangeProgressStatusDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChangeProgressStatusDetails_ChangeId:
+			v.ChangeId = new(string)
+			return d.ReadString(schemas.ChangeProgressStatusDetails_ChangeId, v.ChangeId)
+		case schemas.ChangeProgressStatusDetails_ChangeProgressStages:
+			return deserializeChangeProgressStageList(d, schemas.ChangeProgressStatusDetails_ChangeProgressStages, &v.ChangeProgressStages)
+		case schemas.ChangeProgressStatusDetails_ClonedBlueGreenUpgradeDetails:
+			v.ClonedBlueGreenUpgradeDetails = &ClonedBlueGreenUpgradeDetails{}
+			return v.ClonedBlueGreenUpgradeDetails.Deserialize(d)
+		case schemas.ChangeProgressStatusDetails_CompletedProperties:
+			return deserializeStringList(d, schemas.ChangeProgressStatusDetails_CompletedProperties, &v.CompletedProperties)
+		case schemas.ChangeProgressStatusDetails_ConfigChangeStatus:
+			var ev string
+			if err := d.ReadString(schemas.ChangeProgressStatusDetails_ConfigChangeStatus, &ev); err != nil {
+				return err
+			}
+			v.ConfigChangeStatus = ConfigChangeStatus(ev)
+			return nil
+		case schemas.ChangeProgressStatusDetails_InitiatedBy:
+			var ev string
+			if err := d.ReadString(schemas.ChangeProgressStatusDetails_InitiatedBy, &ev); err != nil {
+				return err
+			}
+			v.InitiatedBy = InitiatedBy(ev)
+			return nil
+		case schemas.ChangeProgressStatusDetails_LastUpdatedTime:
+			v.LastUpdatedTime = new(time.Time)
+			return d.ReadTime(schemas.ChangeProgressStatusDetails_LastUpdatedTime, v.LastUpdatedTime)
+		case schemas.ChangeProgressStatusDetails_PendingProperties:
+			return deserializeStringList(d, schemas.ChangeProgressStatusDetails_PendingProperties, &v.PendingProperties)
+		case schemas.ChangeProgressStatusDetails_StartTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.ChangeProgressStatusDetails_StartTime, v.StartTime)
+		case schemas.ChangeProgressStatusDetails_Status:
+			var ev string
+			if err := d.ReadString(schemas.ChangeProgressStatusDetails_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = OverallChangeStatus(ev)
+			return nil
+		case schemas.ChangeProgressStatusDetails_TotalNumberOfStages:
+			return d.ReadInt32(schemas.ChangeProgressStatusDetails_TotalNumberOfStages, &v.TotalNumberOfStages)
+		}
+		return nil
+	})
+}
+
+// Options for a cloned blue/green upgrade.
+type ClonedBlueGreenOptions struct {
+
+	// How long to keep the cluster that you cut over from after cutover completes.
+	// When you start the upgrade, only RetentionInHours is accepted.
+	RetentionOptions RetentionOptions
+
+	noSmithyDocumentSerde
+}
+
+func (v *ClonedBlueGreenOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClonedBlueGreenOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClonedBlueGreenOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RetentionOptions != nil {
+		serializeRetentionOptions(s, schemas.ClonedBlueGreenOptions_RetentionOptions, v.RetentionOptions)
+	}
+}
+func (v *ClonedBlueGreenOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClonedBlueGreenOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClonedBlueGreenOptions_RetentionOptions:
+			return deserializeRetentionOptions(d, schemas.ClonedBlueGreenOptions_RetentionOptions, &v.RetentionOptions)
+		}
+		return nil
+	})
+}
+
+// An action that the service takes automatically at a scheduled time during a
+// cloned blue/green upgrade.
+type ClonedBlueGreenScheduledAction struct {
+
+	// The action that the service takes.
+	Action ClonedBlueGreenScheduledActionType
+
+	// The time at which the service takes the action.
+	ScheduledTime *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *ClonedBlueGreenScheduledAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClonedBlueGreenScheduledAction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClonedBlueGreenScheduledAction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.ClonedBlueGreenScheduledAction_Action, string(v.Action))
+	}
+	if v.ScheduledTime != nil {
+		s.WriteTime(schemas.ClonedBlueGreenScheduledAction_ScheduledTime, *v.ScheduledTime)
+	}
+}
+func (v *ClonedBlueGreenScheduledAction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClonedBlueGreenScheduledAction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClonedBlueGreenScheduledAction_Action:
+			var ev string
+			if err := d.ReadString(schemas.ClonedBlueGreenScheduledAction_Action, &ev); err != nil {
+				return err
+			}
+			v.Action = ClonedBlueGreenScheduledActionType(ev)
+			return nil
+		case schemas.ClonedBlueGreenScheduledAction_ScheduledTime:
+			v.ScheduledTime = new(time.Time)
+			return d.ReadTime(schemas.ClonedBlueGreenScheduledAction_ScheduledTime, v.ScheduledTime)
+		}
+		return nil
+	})
+}
+
+// The state of a cloned blue/green upgrade. Members that don't apply are omitted.
+type ClonedBlueGreenUpgradeDetails struct {
+
+	// The retention period, in hours, for the cluster that you cut over from.
+	RetentionInHours *int32
+
+	// The action that the service takes automatically if you don't act before the
+	// scheduled time.
+	ScheduledAction *ClonedBlueGreenScheduledAction
+
+	// The current split of search traffic between the primary and cloned clusters.
+	TrafficSplit *TrafficPercents
+
+	noSmithyDocumentSerde
+}
+
+func (v *ClonedBlueGreenUpgradeDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClonedBlueGreenUpgradeDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClonedBlueGreenUpgradeDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RetentionInHours != nil {
+		s.WriteInt32(schemas.ClonedBlueGreenUpgradeDetails_RetentionInHours, *v.RetentionInHours)
+	}
+	if v.ScheduledAction != nil {
+		s.WriteStruct(schemas.ClonedBlueGreenUpgradeDetails_ScheduledAction)
+		v.ScheduledAction.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TrafficSplit != nil {
+		s.WriteStruct(schemas.ClonedBlueGreenUpgradeDetails_TrafficSplit)
+		v.TrafficSplit.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ClonedBlueGreenUpgradeDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClonedBlueGreenUpgradeDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClonedBlueGreenUpgradeDetails_RetentionInHours:
+			v.RetentionInHours = new(int32)
+			return d.ReadInt32(schemas.ClonedBlueGreenUpgradeDetails_RetentionInHours, v.RetentionInHours)
+		case schemas.ClonedBlueGreenUpgradeDetails_ScheduledAction:
+			v.ScheduledAction = &ClonedBlueGreenScheduledAction{}
+			return v.ScheduledAction.Deserialize(d)
+		case schemas.ClonedBlueGreenUpgradeDetails_TrafficSplit:
+			v.TrafficSplit = &TrafficPercents{}
+			return v.TrafficSplit.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Options to specify the Cognito user and identity pools for Kibana
 // authentication. For more information, see [Amazon Cognito Authentication for Kibana].
 //
@@ -493,6 +1610,46 @@ type CognitoOptions struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CognitoOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CognitoOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CognitoOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.CognitoOptions_Enabled, *v.Enabled)
+	}
+	if v.IdentityPoolId != nil {
+		s.WriteString(schemas.CognitoOptions_IdentityPoolId, *v.IdentityPoolId)
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.CognitoOptions_RoleArn, *v.RoleArn)
+	}
+	if v.UserPoolId != nil {
+		s.WriteString(schemas.CognitoOptions_UserPoolId, *v.UserPoolId)
+	}
+}
+func (v *CognitoOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CognitoOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CognitoOptions_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.CognitoOptions_Enabled, v.Enabled)
+		case schemas.CognitoOptions_IdentityPoolId:
+			v.IdentityPoolId = new(string)
+			return d.ReadString(schemas.CognitoOptions_IdentityPoolId, v.IdentityPoolId)
+		case schemas.CognitoOptions_RoleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.CognitoOptions_RoleArn, v.RoleArn)
+		case schemas.CognitoOptions_UserPoolId:
+			v.UserPoolId = new(string)
+			return d.ReadString(schemas.CognitoOptions_UserPoolId, v.UserPoolId)
+		}
+		return nil
+	})
+}
+
 // Status of the Cognito options for the specified Elasticsearch domain.
 type CognitoOptionsStatus struct {
 
@@ -510,6 +1667,38 @@ type CognitoOptionsStatus struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CognitoOptionsStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CognitoOptionsStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CognitoOptionsStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Options != nil {
+		s.WriteStruct(schemas.CognitoOptionsStatus_Options)
+		v.Options.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.CognitoOptionsStatus_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CognitoOptionsStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CognitoOptionsStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CognitoOptionsStatus_Options:
+			v.Options = &CognitoOptions{}
+			return v.Options.Deserialize(d)
+		case schemas.CognitoOptionsStatus_Status:
+			v.Status = &OptionStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Specifies the configuration for cold storage options such as enabled
 type ColdStorageOptions struct {
 
@@ -519,6 +1708,28 @@ type ColdStorageOptions struct {
 	Enabled *bool
 
 	noSmithyDocumentSerde
+}
+
+func (v *ColdStorageOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ColdStorageOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ColdStorageOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.ColdStorageOptions_Enabled, *v.Enabled)
+	}
+}
+func (v *ColdStorageOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ColdStorageOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ColdStorageOptions_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.ColdStorageOptions_Enabled, v.Enabled)
+		}
+		return nil
+	})
 }
 
 // A map from an ElasticsearchVersion to a list of compatible ElasticsearchVersion s to which the domain can be upgraded.
@@ -533,6 +1744,123 @@ type CompatibleVersionsMap struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CompatibleVersionsMap) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CompatibleVersionsMap)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CompatibleVersionsMap) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SourceVersion != nil {
+		s.WriteString(schemas.CompatibleVersionsMap_SourceVersion, *v.SourceVersion)
+	}
+	if v.TargetVersions != nil {
+		serializeElasticsearchVersionList(s, schemas.CompatibleVersionsMap_TargetVersions, v.TargetVersions)
+	}
+}
+func (v *CompatibleVersionsMap) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CompatibleVersionsMap, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CompatibleVersionsMap_SourceVersion:
+			v.SourceVersion = new(string)
+			return d.ReadString(schemas.CompatibleVersionsMap_SourceVersion, v.SourceVersion)
+		case schemas.CompatibleVersionsMap_TargetVersions:
+			return deserializeElasticsearchVersionList(d, schemas.CompatibleVersionsMap_TargetVersions, &v.TargetVersions)
+		}
+		return nil
+	})
+}
+
+// The cutover target and status for a cloned blue/green upgrade.
+type CutoverOptions struct {
+
+	// The status of the cutover.
+	//
+	// This member is required.
+	Status CutoverStatus
+
+	// The cluster that the domain is cutting over to.
+	//
+	// This member is required.
+	Target CutoverTarget
+
+	noSmithyDocumentSerde
+}
+
+func (v *CutoverOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CutoverOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CutoverOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.CutoverOptions_Status, string(v.Status))
+	}
+	if v.Target != "" {
+		s.WriteString(schemas.CutoverOptions_Target, string(v.Target))
+	}
+}
+func (v *CutoverOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CutoverOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CutoverOptions_Status:
+			var ev string
+			if err := d.ReadString(schemas.CutoverOptions_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = CutoverStatus(ev)
+			return nil
+		case schemas.CutoverOptions_Target:
+			var ev string
+			if err := d.ReadString(schemas.CutoverOptions_Target, &ev); err != nil {
+				return err
+			}
+			v.Target = CutoverTarget(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The cutover to perform for a cloned blue/green upgrade.
+type CutoverRequestOptions struct {
+
+	// The cluster to cut over to. ClonedCluster makes the cloned cluster serve the
+	// domain. PrimaryCluster keeps the primary cluster and ends the upgrade.
+	//
+	// This member is required.
+	Target CutoverTarget
+
+	noSmithyDocumentSerde
+}
+
+func (v *CutoverRequestOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CutoverRequestOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CutoverRequestOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Target != "" {
+		s.WriteString(schemas.CutoverRequestOptions_Target, string(v.Target))
+	}
+}
+func (v *CutoverRequestOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CutoverRequestOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CutoverRequestOptions_Target:
+			var ev string
+			if err := d.ReadString(schemas.CutoverRequestOptions_Target, &ev); err != nil {
+				return err
+			}
+			v.Target = CutoverTarget(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Specifies the deployment strategy options for the domain.
 type DeploymentStrategyOptions struct {
 
@@ -543,6 +1871,32 @@ type DeploymentStrategyOptions struct {
 	DeploymentStrategy DeploymentStrategy
 
 	noSmithyDocumentSerde
+}
+
+func (v *DeploymentStrategyOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeploymentStrategyOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeploymentStrategyOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeploymentStrategy != "" {
+		s.WriteString(schemas.DeploymentStrategyOptions_DeploymentStrategy, string(v.DeploymentStrategy))
+	}
+}
+func (v *DeploymentStrategyOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeploymentStrategyOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeploymentStrategyOptions_DeploymentStrategy:
+			var ev string
+			if err := d.ReadString(schemas.DeploymentStrategyOptions_DeploymentStrategy, &ev); err != nil {
+				return err
+			}
+			v.DeploymentStrategy = DeploymentStrategy(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Specifies the status of deployment strategy options for the specified
@@ -563,6 +1917,90 @@ type DeploymentStrategyOptionsStatus struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeploymentStrategyOptionsStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeploymentStrategyOptionsStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeploymentStrategyOptionsStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Options != nil {
+		s.WriteStruct(schemas.DeploymentStrategyOptionsStatus_Options)
+		v.Options.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.DeploymentStrategyOptionsStatus_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DeploymentStrategyOptionsStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeploymentStrategyOptionsStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeploymentStrategyOptionsStatus_Options:
+			v.Options = &DeploymentStrategyOptions{}
+			return v.Options.Deserialize(d)
+		case schemas.DeploymentStrategyOptionsStatus_Status:
+			v.Status = &OptionStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Overrides the deployment strategy for a single operation, such as a version
+// upgrade.
+type DeploymentStrategyOverrideOptions struct {
+
+	// The deployment strategy to use for this operation. The only valid value is
+	// ClonedBlueGreen , which creates a cloned cluster on the target version next to
+	// the primary cluster so that you can validate it and shift traffic to it before
+	// you cut over.
+	//
+	// This member is required.
+	DeploymentStrategy DeploymentStrategyOverride
+
+	// Options that apply when DeploymentStrategy is ClonedBlueGreen .
+	ClonedBlueGreenOptions *ClonedBlueGreenOptions
+
+	noSmithyDocumentSerde
+}
+
+func (v *DeploymentStrategyOverrideOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeploymentStrategyOverrideOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeploymentStrategyOverrideOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClonedBlueGreenOptions != nil {
+		s.WriteStruct(schemas.DeploymentStrategyOverrideOptions_ClonedBlueGreenOptions)
+		v.ClonedBlueGreenOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DeploymentStrategy != "" {
+		s.WriteString(schemas.DeploymentStrategyOverrideOptions_DeploymentStrategy, string(v.DeploymentStrategy))
+	}
+}
+func (v *DeploymentStrategyOverrideOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeploymentStrategyOverrideOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeploymentStrategyOverrideOptions_ClonedBlueGreenOptions:
+			v.ClonedBlueGreenOptions = &ClonedBlueGreenOptions{}
+			return v.ClonedBlueGreenOptions.Deserialize(d)
+		case schemas.DeploymentStrategyOverrideOptions_DeploymentStrategy:
+			var ev string
+			if err := d.ReadString(schemas.DeploymentStrategyOverrideOptions_DeploymentStrategy, &ev); err != nil {
+				return err
+			}
+			v.DeploymentStrategy = DeploymentStrategyOverride(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Filter to apply in DescribePackage response.
 type DescribePackagesFilter struct {
 
@@ -573,6 +2011,37 @@ type DescribePackagesFilter struct {
 	Value []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DescribePackagesFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribePackagesFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribePackagesFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != "" {
+		s.WriteString(schemas.DescribePackagesFilter_Name, string(v.Name))
+	}
+	if v.Value != nil {
+		serializeDescribePackagesFilterValues(s, schemas.DescribePackagesFilter_Value, v.Value)
+	}
+}
+func (v *DescribePackagesFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribePackagesFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribePackagesFilter_Name:
+			var ev string
+			if err := d.ReadString(schemas.DescribePackagesFilter_Name, &ev); err != nil {
+				return err
+			}
+			v.Name = DescribePackagesFilterName(ev)
+			return nil
+		case schemas.DescribePackagesFilter_Value:
+			return deserializeDescribePackagesFilterValues(d, schemas.DescribePackagesFilter_Value, &v.Value)
+		}
+		return nil
+	})
 }
 
 // Options to configure endpoint for the Elasticsearch domain.
@@ -608,6 +2077,56 @@ type DomainEndpointOptions struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DomainEndpointOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DomainEndpointOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DomainEndpointOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomEndpoint != nil {
+		s.WriteString(schemas.DomainEndpointOptions_CustomEndpoint, *v.CustomEndpoint)
+	}
+	if v.CustomEndpointCertificateArn != nil {
+		s.WriteString(schemas.DomainEndpointOptions_CustomEndpointCertificateArn, *v.CustomEndpointCertificateArn)
+	}
+	if v.CustomEndpointEnabled != nil {
+		s.WriteBool(schemas.DomainEndpointOptions_CustomEndpointEnabled, *v.CustomEndpointEnabled)
+	}
+	if v.EnforceHTTPS != nil {
+		s.WriteBool(schemas.DomainEndpointOptions_EnforceHTTPS, *v.EnforceHTTPS)
+	}
+	if v.TLSSecurityPolicy != "" {
+		s.WriteString(schemas.DomainEndpointOptions_TLSSecurityPolicy, string(v.TLSSecurityPolicy))
+	}
+}
+func (v *DomainEndpointOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DomainEndpointOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DomainEndpointOptions_CustomEndpoint:
+			v.CustomEndpoint = new(string)
+			return d.ReadString(schemas.DomainEndpointOptions_CustomEndpoint, v.CustomEndpoint)
+		case schemas.DomainEndpointOptions_CustomEndpointCertificateArn:
+			v.CustomEndpointCertificateArn = new(string)
+			return d.ReadString(schemas.DomainEndpointOptions_CustomEndpointCertificateArn, v.CustomEndpointCertificateArn)
+		case schemas.DomainEndpointOptions_CustomEndpointEnabled:
+			v.CustomEndpointEnabled = new(bool)
+			return d.ReadBool(schemas.DomainEndpointOptions_CustomEndpointEnabled, v.CustomEndpointEnabled)
+		case schemas.DomainEndpointOptions_EnforceHTTPS:
+			v.EnforceHTTPS = new(bool)
+			return d.ReadBool(schemas.DomainEndpointOptions_EnforceHTTPS, v.EnforceHTTPS)
+		case schemas.DomainEndpointOptions_TLSSecurityPolicy:
+			var ev string
+			if err := d.ReadString(schemas.DomainEndpointOptions_TLSSecurityPolicy, &ev); err != nil {
+				return err
+			}
+			v.TLSSecurityPolicy = TLSSecurityPolicy(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The configured endpoint options for the domain and their current status.
 type DomainEndpointOptionsStatus struct {
 
@@ -625,6 +2144,38 @@ type DomainEndpointOptionsStatus struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DomainEndpointOptionsStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DomainEndpointOptionsStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DomainEndpointOptionsStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Options != nil {
+		s.WriteStruct(schemas.DomainEndpointOptionsStatus_Options)
+		v.Options.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.DomainEndpointOptionsStatus_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DomainEndpointOptionsStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DomainEndpointOptionsStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DomainEndpointOptionsStatus_Options:
+			v.Options = &DomainEndpointOptions{}
+			return v.Options.Deserialize(d)
+		case schemas.DomainEndpointOptionsStatus_Status:
+			v.Status = &OptionStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 type DomainInfo struct {
 
 	//  Specifies the DomainName .
@@ -634,6 +2185,38 @@ type DomainInfo struct {
 	EngineType EngineType
 
 	noSmithyDocumentSerde
+}
+
+func (v *DomainInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DomainInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DomainInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainName != nil {
+		s.WriteString(schemas.DomainInfo_DomainName, *v.DomainName)
+	}
+	if v.EngineType != "" {
+		s.WriteString(schemas.DomainInfo_EngineType, string(v.EngineType))
+	}
+}
+func (v *DomainInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DomainInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DomainInfo_DomainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.DomainInfo_DomainName, v.DomainName)
+		case schemas.DomainInfo_EngineType:
+			var ev string
+			if err := d.ReadString(schemas.DomainInfo_EngineType, &ev); err != nil {
+				return err
+			}
+			v.EngineType = EngineType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 type DomainInformation struct {
@@ -651,6 +2234,40 @@ type DomainInformation struct {
 	Region *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DomainInformation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DomainInformation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DomainInformation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainName != nil {
+		s.WriteString(schemas.DomainInformation_DomainName, *v.DomainName)
+	}
+	if v.OwnerId != nil {
+		s.WriteString(schemas.DomainInformation_OwnerId, *v.OwnerId)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.DomainInformation_Region, *v.Region)
+	}
+}
+func (v *DomainInformation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DomainInformation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DomainInformation_DomainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.DomainInformation_DomainName, v.DomainName)
+		case schemas.DomainInformation_OwnerId:
+			v.OwnerId = new(string)
+			return d.ReadString(schemas.DomainInformation_OwnerId, v.OwnerId)
+		case schemas.DomainInformation_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.DomainInformation_Region, v.Region)
+		}
+		return nil
+	})
 }
 
 // Information on a package that is associated with a domain.
@@ -687,6 +2304,86 @@ type DomainPackageDetails struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DomainPackageDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DomainPackageDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DomainPackageDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainName != nil {
+		s.WriteString(schemas.DomainPackageDetails_DomainName, *v.DomainName)
+	}
+	if v.DomainPackageStatus != "" {
+		s.WriteString(schemas.DomainPackageDetails_DomainPackageStatus, string(v.DomainPackageStatus))
+	}
+	if v.ErrorDetails != nil {
+		s.WriteStruct(schemas.DomainPackageDetails_ErrorDetails)
+		v.ErrorDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastUpdated != nil {
+		s.WriteTime(schemas.DomainPackageDetails_LastUpdated, *v.LastUpdated)
+	}
+	if v.PackageID != nil {
+		s.WriteString(schemas.DomainPackageDetails_PackageID, *v.PackageID)
+	}
+	if v.PackageName != nil {
+		s.WriteString(schemas.DomainPackageDetails_PackageName, *v.PackageName)
+	}
+	if v.PackageType != "" {
+		s.WriteString(schemas.DomainPackageDetails_PackageType, string(v.PackageType))
+	}
+	if v.PackageVersion != nil {
+		s.WriteString(schemas.DomainPackageDetails_PackageVersion, *v.PackageVersion)
+	}
+	if v.ReferencePath != nil {
+		s.WriteString(schemas.DomainPackageDetails_ReferencePath, *v.ReferencePath)
+	}
+}
+func (v *DomainPackageDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DomainPackageDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DomainPackageDetails_DomainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.DomainPackageDetails_DomainName, v.DomainName)
+		case schemas.DomainPackageDetails_DomainPackageStatus:
+			var ev string
+			if err := d.ReadString(schemas.DomainPackageDetails_DomainPackageStatus, &ev); err != nil {
+				return err
+			}
+			v.DomainPackageStatus = DomainPackageStatus(ev)
+			return nil
+		case schemas.DomainPackageDetails_ErrorDetails:
+			v.ErrorDetails = &ErrorDetails{}
+			return v.ErrorDetails.Deserialize(d)
+		case schemas.DomainPackageDetails_LastUpdated:
+			v.LastUpdated = new(time.Time)
+			return d.ReadTime(schemas.DomainPackageDetails_LastUpdated, v.LastUpdated)
+		case schemas.DomainPackageDetails_PackageID:
+			v.PackageID = new(string)
+			return d.ReadString(schemas.DomainPackageDetails_PackageID, v.PackageID)
+		case schemas.DomainPackageDetails_PackageName:
+			v.PackageName = new(string)
+			return d.ReadString(schemas.DomainPackageDetails_PackageName, v.PackageName)
+		case schemas.DomainPackageDetails_PackageType:
+			var ev string
+			if err := d.ReadString(schemas.DomainPackageDetails_PackageType, &ev); err != nil {
+				return err
+			}
+			v.PackageType = PackageType(ev)
+			return nil
+		case schemas.DomainPackageDetails_PackageVersion:
+			v.PackageVersion = new(string)
+			return d.ReadString(schemas.DomainPackageDetails_PackageVersion, v.PackageVersion)
+		case schemas.DomainPackageDetails_ReferencePath:
+			v.ReferencePath = new(string)
+			return d.ReadString(schemas.DomainPackageDetails_ReferencePath, v.ReferencePath)
+		}
+		return nil
+	})
+}
+
 type DryRunResults struct {
 
 	//  Specifies the deployment mechanism through which the update shall be applied
@@ -702,6 +2399,34 @@ type DryRunResults struct {
 	Message *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DryRunResults) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DryRunResults)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DryRunResults) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeploymentType != nil {
+		s.WriteString(schemas.DryRunResults_DeploymentType, *v.DeploymentType)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.DryRunResults_Message, *v.Message)
+	}
+}
+func (v *DryRunResults) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DryRunResults, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DryRunResults_DeploymentType:
+			v.DeploymentType = new(string)
+			return d.ReadString(schemas.DryRunResults_DeploymentType, v.DeploymentType)
+		case schemas.DryRunResults_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DryRunResults_Message, v.Message)
+		}
+		return nil
+	})
 }
 
 // Specifies maintenance schedule duration: duration value and duration unit. See
@@ -723,6 +2448,38 @@ type Duration struct {
 	Value *int64
 
 	noSmithyDocumentSerde
+}
+
+func (v *Duration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Duration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Duration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Unit != "" {
+		s.WriteString(schemas.Duration_Unit, string(v.Unit))
+	}
+	if v.Value != nil {
+		s.WriteInt64(schemas.Duration_Value, *v.Value)
+	}
+}
+func (v *Duration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Duration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Duration_Unit:
+			var ev string
+			if err := d.ReadString(schemas.Duration_Unit, &ev); err != nil {
+				return err
+			}
+			v.Unit = TimeUnit(ev)
+			return nil
+		case schemas.Duration_Value:
+			v.Value = new(int64)
+			return d.ReadInt64(schemas.Duration_Value, v.Value)
+		}
+		return nil
+	})
 }
 
 // Options to enable, disable, and specify the properties of EBS storage volumes.
@@ -749,6 +2506,56 @@ type EBSOptions struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EBSOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EBSOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EBSOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EBSEnabled != nil {
+		s.WriteBool(schemas.EBSOptions_EBSEnabled, *v.EBSEnabled)
+	}
+	if v.Iops != nil {
+		s.WriteInt32(schemas.EBSOptions_Iops, *v.Iops)
+	}
+	if v.Throughput != nil {
+		s.WriteInt32(schemas.EBSOptions_Throughput, *v.Throughput)
+	}
+	if v.VolumeSize != nil {
+		s.WriteInt32(schemas.EBSOptions_VolumeSize, *v.VolumeSize)
+	}
+	if v.VolumeType != "" {
+		s.WriteString(schemas.EBSOptions_VolumeType, string(v.VolumeType))
+	}
+}
+func (v *EBSOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EBSOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EBSOptions_EBSEnabled:
+			v.EBSEnabled = new(bool)
+			return d.ReadBool(schemas.EBSOptions_EBSEnabled, v.EBSEnabled)
+		case schemas.EBSOptions_Iops:
+			v.Iops = new(int32)
+			return d.ReadInt32(schemas.EBSOptions_Iops, v.Iops)
+		case schemas.EBSOptions_Throughput:
+			v.Throughput = new(int32)
+			return d.ReadInt32(schemas.EBSOptions_Throughput, v.Throughput)
+		case schemas.EBSOptions_VolumeSize:
+			v.VolumeSize = new(int32)
+			return d.ReadInt32(schemas.EBSOptions_VolumeSize, v.VolumeSize)
+		case schemas.EBSOptions_VolumeType:
+			var ev string
+			if err := d.ReadString(schemas.EBSOptions_VolumeType, &ev); err != nil {
+				return err
+			}
+			v.VolumeType = VolumeType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Status of the EBS options for the specified Elasticsearch domain.
 type EBSOptionsStatus struct {
 
@@ -763,6 +2570,38 @@ type EBSOptionsStatus struct {
 	Status *OptionStatus
 
 	noSmithyDocumentSerde
+}
+
+func (v *EBSOptionsStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EBSOptionsStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EBSOptionsStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Options != nil {
+		s.WriteStruct(schemas.EBSOptionsStatus_Options)
+		v.Options.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.EBSOptionsStatus_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *EBSOptionsStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EBSOptionsStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EBSOptionsStatus_Options:
+			v.Options = &EBSOptions{}
+			return v.Options.Deserialize(d)
+		case schemas.EBSOptionsStatus_Status:
+			v.Status = &OptionStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Specifies the configuration for the domain cluster, such as the type and number
@@ -813,6 +2652,104 @@ type ElasticsearchClusterConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ElasticsearchClusterConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ElasticsearchClusterConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ElasticsearchClusterConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ColdStorageOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchClusterConfig_ColdStorageOptions)
+		v.ColdStorageOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DedicatedMasterCount != nil {
+		s.WriteInt32(schemas.ElasticsearchClusterConfig_DedicatedMasterCount, *v.DedicatedMasterCount)
+	}
+	if v.DedicatedMasterEnabled != nil {
+		s.WriteBool(schemas.ElasticsearchClusterConfig_DedicatedMasterEnabled, *v.DedicatedMasterEnabled)
+	}
+	if v.DedicatedMasterType != "" {
+		s.WriteString(schemas.ElasticsearchClusterConfig_DedicatedMasterType, string(v.DedicatedMasterType))
+	}
+	if v.InstanceCount != nil {
+		s.WriteInt32(schemas.ElasticsearchClusterConfig_InstanceCount, *v.InstanceCount)
+	}
+	if v.InstanceType != "" {
+		s.WriteString(schemas.ElasticsearchClusterConfig_InstanceType, string(v.InstanceType))
+	}
+	if v.WarmCount != nil {
+		s.WriteInt32(schemas.ElasticsearchClusterConfig_WarmCount, *v.WarmCount)
+	}
+	if v.WarmEnabled != nil {
+		s.WriteBool(schemas.ElasticsearchClusterConfig_WarmEnabled, *v.WarmEnabled)
+	}
+	if v.WarmType != "" {
+		s.WriteString(schemas.ElasticsearchClusterConfig_WarmType, string(v.WarmType))
+	}
+	if v.ZoneAwarenessConfig != nil {
+		s.WriteStruct(schemas.ElasticsearchClusterConfig_ZoneAwarenessConfig)
+		v.ZoneAwarenessConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ZoneAwarenessEnabled != nil {
+		s.WriteBool(schemas.ElasticsearchClusterConfig_ZoneAwarenessEnabled, *v.ZoneAwarenessEnabled)
+	}
+}
+func (v *ElasticsearchClusterConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ElasticsearchClusterConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ElasticsearchClusterConfig_ColdStorageOptions:
+			v.ColdStorageOptions = &ColdStorageOptions{}
+			return v.ColdStorageOptions.Deserialize(d)
+		case schemas.ElasticsearchClusterConfig_DedicatedMasterCount:
+			v.DedicatedMasterCount = new(int32)
+			return d.ReadInt32(schemas.ElasticsearchClusterConfig_DedicatedMasterCount, v.DedicatedMasterCount)
+		case schemas.ElasticsearchClusterConfig_DedicatedMasterEnabled:
+			v.DedicatedMasterEnabled = new(bool)
+			return d.ReadBool(schemas.ElasticsearchClusterConfig_DedicatedMasterEnabled, v.DedicatedMasterEnabled)
+		case schemas.ElasticsearchClusterConfig_DedicatedMasterType:
+			var ev string
+			if err := d.ReadString(schemas.ElasticsearchClusterConfig_DedicatedMasterType, &ev); err != nil {
+				return err
+			}
+			v.DedicatedMasterType = ESPartitionInstanceType(ev)
+			return nil
+		case schemas.ElasticsearchClusterConfig_InstanceCount:
+			v.InstanceCount = new(int32)
+			return d.ReadInt32(schemas.ElasticsearchClusterConfig_InstanceCount, v.InstanceCount)
+		case schemas.ElasticsearchClusterConfig_InstanceType:
+			var ev string
+			if err := d.ReadString(schemas.ElasticsearchClusterConfig_InstanceType, &ev); err != nil {
+				return err
+			}
+			v.InstanceType = ESPartitionInstanceType(ev)
+			return nil
+		case schemas.ElasticsearchClusterConfig_WarmCount:
+			v.WarmCount = new(int32)
+			return d.ReadInt32(schemas.ElasticsearchClusterConfig_WarmCount, v.WarmCount)
+		case schemas.ElasticsearchClusterConfig_WarmEnabled:
+			v.WarmEnabled = new(bool)
+			return d.ReadBool(schemas.ElasticsearchClusterConfig_WarmEnabled, v.WarmEnabled)
+		case schemas.ElasticsearchClusterConfig_WarmType:
+			var ev string
+			if err := d.ReadString(schemas.ElasticsearchClusterConfig_WarmType, &ev); err != nil {
+				return err
+			}
+			v.WarmType = ESWarmPartitionInstanceType(ev)
+			return nil
+		case schemas.ElasticsearchClusterConfig_ZoneAwarenessConfig:
+			v.ZoneAwarenessConfig = &ZoneAwarenessConfig{}
+			return v.ZoneAwarenessConfig.Deserialize(d)
+		case schemas.ElasticsearchClusterConfig_ZoneAwarenessEnabled:
+			v.ZoneAwarenessEnabled = new(bool)
+			return d.ReadBool(schemas.ElasticsearchClusterConfig_ZoneAwarenessEnabled, v.ZoneAwarenessEnabled)
+		}
+		return nil
+	})
+}
+
 // Specifies the configuration status for the specified Elasticsearch domain.
 type ElasticsearchClusterConfigStatus struct {
 
@@ -828,6 +2765,38 @@ type ElasticsearchClusterConfigStatus struct {
 	Status *OptionStatus
 
 	noSmithyDocumentSerde
+}
+
+func (v *ElasticsearchClusterConfigStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ElasticsearchClusterConfigStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ElasticsearchClusterConfigStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Options != nil {
+		s.WriteStruct(schemas.ElasticsearchClusterConfigStatus_Options)
+		v.Options.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.ElasticsearchClusterConfigStatus_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ElasticsearchClusterConfigStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ElasticsearchClusterConfigStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ElasticsearchClusterConfigStatus_Options:
+			v.Options = &ElasticsearchClusterConfig{}
+			return v.Options.Deserialize(d)
+		case schemas.ElasticsearchClusterConfigStatus_Status:
+			v.Status = &OptionStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // The configuration of an Elasticsearch domain.
@@ -849,6 +2818,9 @@ type ElasticsearchDomainConfig struct {
 
 	// Specifies AutomatedSnapshotPauseOptions for the domain.
 	AutomatedSnapshotPauseOptions *AutomatedSnapshotPauseOptionsStatus
+
+	// The catalog options configured for the given domain and their current status.
+	CatalogOptions *CatalogOptionsStatus
 
 	// Specifies change details of the domain configuration change.
 	ChangeProgressDetails *ChangeProgressDetails
@@ -876,6 +2848,9 @@ type ElasticsearchDomainConfig struct {
 	// Specifies the EncryptionAtRestOptions for the Elasticsearch domain.
 	EncryptionAtRestOptions *EncryptionAtRestOptionsStatus
 
+	// The engine mode configured for the domain.
+	EngineMode *EngineModeStatus
+
 	// Log publishing options for the given domain.
 	LogPublishingOptions *LogPublishingOptionsStatus
 
@@ -888,12 +2863,196 @@ type ElasticsearchDomainConfig struct {
 	// Specifies the SnapshotOptions for the Elasticsearch domain.
 	SnapshotOptions *SnapshotOptionsStatus
 
+	// The use case configured for the domain.
+	UseCase *UseCaseStatus
+
 	// The VPCOptions for the specified domain. For more information, see [VPC Endpoints for Amazon Elasticsearch Service Domains].
 	//
 	// [VPC Endpoints for Amazon Elasticsearch Service Domains]: http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-vpc.html
 	VPCOptions *VPCDerivedInfoStatus
 
 	noSmithyDocumentSerde
+}
+
+func (v *ElasticsearchDomainConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ElasticsearchDomainConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ElasticsearchDomainConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessPolicies != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainConfig_AccessPolicies)
+		v.AccessPolicies.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AdvancedOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainConfig_AdvancedOptions)
+		v.AdvancedOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AdvancedSecurityOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainConfig_AdvancedSecurityOptions)
+		v.AdvancedSecurityOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AutoTuneOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainConfig_AutoTuneOptions)
+		v.AutoTuneOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AutomatedSnapshotPauseOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainConfig_AutomatedSnapshotPauseOptions)
+		v.AutomatedSnapshotPauseOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CatalogOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainConfig_CatalogOptions)
+		v.CatalogOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ChangeProgressDetails != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainConfig_ChangeProgressDetails)
+		v.ChangeProgressDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CognitoOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainConfig_CognitoOptions)
+		v.CognitoOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DeploymentStrategyOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainConfig_DeploymentStrategyOptions)
+		v.DeploymentStrategyOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DomainEndpointOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainConfig_DomainEndpointOptions)
+		v.DomainEndpointOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EBSOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainConfig_EBSOptions)
+		v.EBSOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ElasticsearchClusterConfig != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainConfig_ElasticsearchClusterConfig)
+		v.ElasticsearchClusterConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ElasticsearchVersion != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainConfig_ElasticsearchVersion)
+		v.ElasticsearchVersion.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EncryptionAtRestOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainConfig_EncryptionAtRestOptions)
+		v.EncryptionAtRestOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EngineMode != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainConfig_EngineMode)
+		v.EngineMode.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LogPublishingOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainConfig_LogPublishingOptions)
+		v.LogPublishingOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ModifyingProperties != nil {
+		serializeModifyingPropertiesList(s, schemas.ElasticsearchDomainConfig_ModifyingProperties, v.ModifyingProperties)
+	}
+	if v.NodeToNodeEncryptionOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainConfig_NodeToNodeEncryptionOptions)
+		v.NodeToNodeEncryptionOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SnapshotOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainConfig_SnapshotOptions)
+		v.SnapshotOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UseCase != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainConfig_UseCase)
+		v.UseCase.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VPCOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainConfig_VPCOptions)
+		v.VPCOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ElasticsearchDomainConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ElasticsearchDomainConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ElasticsearchDomainConfig_AccessPolicies:
+			v.AccessPolicies = &AccessPoliciesStatus{}
+			return v.AccessPolicies.Deserialize(d)
+		case schemas.ElasticsearchDomainConfig_AdvancedOptions:
+			v.AdvancedOptions = &AdvancedOptionsStatus{}
+			return v.AdvancedOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainConfig_AdvancedSecurityOptions:
+			v.AdvancedSecurityOptions = &AdvancedSecurityOptionsStatus{}
+			return v.AdvancedSecurityOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainConfig_AutoTuneOptions:
+			v.AutoTuneOptions = &AutoTuneOptionsStatus{}
+			return v.AutoTuneOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainConfig_AutomatedSnapshotPauseOptions:
+			v.AutomatedSnapshotPauseOptions = &AutomatedSnapshotPauseOptionsStatus{}
+			return v.AutomatedSnapshotPauseOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainConfig_CatalogOptions:
+			v.CatalogOptions = &CatalogOptionsStatus{}
+			return v.CatalogOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainConfig_ChangeProgressDetails:
+			v.ChangeProgressDetails = &ChangeProgressDetails{}
+			return v.ChangeProgressDetails.Deserialize(d)
+		case schemas.ElasticsearchDomainConfig_CognitoOptions:
+			v.CognitoOptions = &CognitoOptionsStatus{}
+			return v.CognitoOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainConfig_DeploymentStrategyOptions:
+			v.DeploymentStrategyOptions = &DeploymentStrategyOptionsStatus{}
+			return v.DeploymentStrategyOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainConfig_DomainEndpointOptions:
+			v.DomainEndpointOptions = &DomainEndpointOptionsStatus{}
+			return v.DomainEndpointOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainConfig_EBSOptions:
+			v.EBSOptions = &EBSOptionsStatus{}
+			return v.EBSOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainConfig_ElasticsearchClusterConfig:
+			v.ElasticsearchClusterConfig = &ElasticsearchClusterConfigStatus{}
+			return v.ElasticsearchClusterConfig.Deserialize(d)
+		case schemas.ElasticsearchDomainConfig_ElasticsearchVersion:
+			v.ElasticsearchVersion = &ElasticsearchVersionStatus{}
+			return v.ElasticsearchVersion.Deserialize(d)
+		case schemas.ElasticsearchDomainConfig_EncryptionAtRestOptions:
+			v.EncryptionAtRestOptions = &EncryptionAtRestOptionsStatus{}
+			return v.EncryptionAtRestOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainConfig_EngineMode:
+			v.EngineMode = &EngineModeStatus{}
+			return v.EngineMode.Deserialize(d)
+		case schemas.ElasticsearchDomainConfig_LogPublishingOptions:
+			v.LogPublishingOptions = &LogPublishingOptionsStatus{}
+			return v.LogPublishingOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainConfig_ModifyingProperties:
+			return deserializeModifyingPropertiesList(d, schemas.ElasticsearchDomainConfig_ModifyingProperties, &v.ModifyingProperties)
+		case schemas.ElasticsearchDomainConfig_NodeToNodeEncryptionOptions:
+			v.NodeToNodeEncryptionOptions = &NodeToNodeEncryptionOptionsStatus{}
+			return v.NodeToNodeEncryptionOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainConfig_SnapshotOptions:
+			v.SnapshotOptions = &SnapshotOptionsStatus{}
+			return v.SnapshotOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainConfig_UseCase:
+			v.UseCase = &UseCaseStatus{}
+			return v.UseCase.Deserialize(d)
+		case schemas.ElasticsearchDomainConfig_VPCOptions:
+			v.VPCOptions = &VPCDerivedInfoStatus{}
+			return v.VPCOptions.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // The current status of an Elasticsearch domain.
@@ -941,6 +3100,9 @@ type ElasticsearchDomainStatus struct {
 	// options.
 	AutomatedSnapshotPauseOptions *AutomatedSnapshotPauseOptions
 
+	// The catalog options for the given domain.
+	CatalogOptions *CatalogOptions
+
 	// Specifies change details of the domain configuration change.
 	ChangeProgressDetails *ChangeProgressDetails
 
@@ -987,6 +3149,9 @@ type ElasticsearchDomainStatus struct {
 	// 'vpc','vpc-endpoint-h2dsd34efgyghrtguk5gt6j2foh4.us-east-1.es.amazonaws.com' .
 	Endpoints map[string]string
 
+	// The engine mode for the domain.
+	EngineMode DomainEngineMode
+
 	// Log publishing options for the given domain.
 	LogPublishingOptions map[string]LogPublishingOption
 
@@ -1012,12 +3177,261 @@ type ElasticsearchDomainStatus struct {
 	// configuration is active.
 	UpgradeProcessing *bool
 
+	// The primary use case for the domain.
+	UseCase DomainUseCase
+
 	// The VPCOptions for the specified domain. For more information, see [VPC Endpoints for Amazon Elasticsearch Service Domains].
 	//
 	// [VPC Endpoints for Amazon Elasticsearch Service Domains]: http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-vpc.html
 	VPCOptions *VPCDerivedInfo
 
 	noSmithyDocumentSerde
+}
+
+func (v *ElasticsearchDomainStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ElasticsearchDomainStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ElasticsearchDomainStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.ElasticsearchDomainStatus_ARN, *v.ARN)
+	}
+	if v.AccessPolicies != nil {
+		s.WriteString(schemas.ElasticsearchDomainStatus_AccessPolicies, *v.AccessPolicies)
+	}
+	if v.AdvancedOptions != nil {
+		serializeAdvancedOptions(s, schemas.ElasticsearchDomainStatus_AdvancedOptions, v.AdvancedOptions)
+	}
+	if v.AdvancedSecurityOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainStatus_AdvancedSecurityOptions)
+		v.AdvancedSecurityOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AutoTuneOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainStatus_AutoTuneOptions)
+		v.AutoTuneOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AutomatedSnapshotPauseOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainStatus_AutomatedSnapshotPauseOptions)
+		v.AutomatedSnapshotPauseOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CatalogOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainStatus_CatalogOptions)
+		v.CatalogOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ChangeProgressDetails != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainStatus_ChangeProgressDetails)
+		v.ChangeProgressDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CognitoOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainStatus_CognitoOptions)
+		v.CognitoOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Created != nil {
+		s.WriteBool(schemas.ElasticsearchDomainStatus_Created, *v.Created)
+	}
+	if v.Deleted != nil {
+		s.WriteBool(schemas.ElasticsearchDomainStatus_Deleted, *v.Deleted)
+	}
+	if v.DeploymentStrategyOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainStatus_DeploymentStrategyOptions)
+		v.DeploymentStrategyOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DomainEndpointOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainStatus_DomainEndpointOptions)
+		v.DomainEndpointOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DomainId != nil {
+		s.WriteString(schemas.ElasticsearchDomainStatus_DomainId, *v.DomainId)
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.ElasticsearchDomainStatus_DomainName, *v.DomainName)
+	}
+	if v.DomainProcessingStatus != "" {
+		s.WriteString(schemas.ElasticsearchDomainStatus_DomainProcessingStatus, string(v.DomainProcessingStatus))
+	}
+	if v.EBSOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainStatus_EBSOptions)
+		v.EBSOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ElasticsearchClusterConfig != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainStatus_ElasticsearchClusterConfig)
+		v.ElasticsearchClusterConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ElasticsearchVersion != nil {
+		s.WriteString(schemas.ElasticsearchDomainStatus_ElasticsearchVersion, *v.ElasticsearchVersion)
+	}
+	if v.EncryptionAtRestOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainStatus_EncryptionAtRestOptions)
+		v.EncryptionAtRestOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Endpoint != nil {
+		s.WriteString(schemas.ElasticsearchDomainStatus_Endpoint, *v.Endpoint)
+	}
+	if v.Endpoints != nil {
+		serializeEndpointsMap(s, schemas.ElasticsearchDomainStatus_Endpoints, v.Endpoints)
+	}
+	if v.EngineMode != "" {
+		s.WriteString(schemas.ElasticsearchDomainStatus_EngineMode, string(v.EngineMode))
+	}
+	if v.LogPublishingOptions != nil {
+		serializeLogPublishingOptions(s, schemas.ElasticsearchDomainStatus_LogPublishingOptions, v.LogPublishingOptions)
+	}
+	if v.ModifyingProperties != nil {
+		serializeModifyingPropertiesList(s, schemas.ElasticsearchDomainStatus_ModifyingProperties, v.ModifyingProperties)
+	}
+	if v.NodeToNodeEncryptionOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainStatus_NodeToNodeEncryptionOptions)
+		v.NodeToNodeEncryptionOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Processing != nil {
+		s.WriteBool(schemas.ElasticsearchDomainStatus_Processing, *v.Processing)
+	}
+	if v.ServiceSoftwareOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainStatus_ServiceSoftwareOptions)
+		v.ServiceSoftwareOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SnapshotOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainStatus_SnapshotOptions)
+		v.SnapshotOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UpgradeProcessing != nil {
+		s.WriteBool(schemas.ElasticsearchDomainStatus_UpgradeProcessing, *v.UpgradeProcessing)
+	}
+	if v.UseCase != "" {
+		s.WriteString(schemas.ElasticsearchDomainStatus_UseCase, string(v.UseCase))
+	}
+	if v.VPCOptions != nil {
+		s.WriteStruct(schemas.ElasticsearchDomainStatus_VPCOptions)
+		v.VPCOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ElasticsearchDomainStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ElasticsearchDomainStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ElasticsearchDomainStatus_ARN:
+			v.ARN = new(string)
+			return d.ReadString(schemas.ElasticsearchDomainStatus_ARN, v.ARN)
+		case schemas.ElasticsearchDomainStatus_AccessPolicies:
+			v.AccessPolicies = new(string)
+			return d.ReadString(schemas.ElasticsearchDomainStatus_AccessPolicies, v.AccessPolicies)
+		case schemas.ElasticsearchDomainStatus_AdvancedOptions:
+			return deserializeAdvancedOptions(d, schemas.ElasticsearchDomainStatus_AdvancedOptions, &v.AdvancedOptions)
+		case schemas.ElasticsearchDomainStatus_AdvancedSecurityOptions:
+			v.AdvancedSecurityOptions = &AdvancedSecurityOptions{}
+			return v.AdvancedSecurityOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainStatus_AutoTuneOptions:
+			v.AutoTuneOptions = &AutoTuneOptionsOutput{}
+			return v.AutoTuneOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainStatus_AutomatedSnapshotPauseOptions:
+			v.AutomatedSnapshotPauseOptions = &AutomatedSnapshotPauseOptions{}
+			return v.AutomatedSnapshotPauseOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainStatus_CatalogOptions:
+			v.CatalogOptions = &CatalogOptions{}
+			return v.CatalogOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainStatus_ChangeProgressDetails:
+			v.ChangeProgressDetails = &ChangeProgressDetails{}
+			return v.ChangeProgressDetails.Deserialize(d)
+		case schemas.ElasticsearchDomainStatus_CognitoOptions:
+			v.CognitoOptions = &CognitoOptions{}
+			return v.CognitoOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainStatus_Created:
+			v.Created = new(bool)
+			return d.ReadBool(schemas.ElasticsearchDomainStatus_Created, v.Created)
+		case schemas.ElasticsearchDomainStatus_Deleted:
+			v.Deleted = new(bool)
+			return d.ReadBool(schemas.ElasticsearchDomainStatus_Deleted, v.Deleted)
+		case schemas.ElasticsearchDomainStatus_DeploymentStrategyOptions:
+			v.DeploymentStrategyOptions = &DeploymentStrategyOptions{}
+			return v.DeploymentStrategyOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainStatus_DomainEndpointOptions:
+			v.DomainEndpointOptions = &DomainEndpointOptions{}
+			return v.DomainEndpointOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainStatus_DomainId:
+			v.DomainId = new(string)
+			return d.ReadString(schemas.ElasticsearchDomainStatus_DomainId, v.DomainId)
+		case schemas.ElasticsearchDomainStatus_DomainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.ElasticsearchDomainStatus_DomainName, v.DomainName)
+		case schemas.ElasticsearchDomainStatus_DomainProcessingStatus:
+			var ev string
+			if err := d.ReadString(schemas.ElasticsearchDomainStatus_DomainProcessingStatus, &ev); err != nil {
+				return err
+			}
+			v.DomainProcessingStatus = DomainProcessingStatusType(ev)
+			return nil
+		case schemas.ElasticsearchDomainStatus_EBSOptions:
+			v.EBSOptions = &EBSOptions{}
+			return v.EBSOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainStatus_ElasticsearchClusterConfig:
+			v.ElasticsearchClusterConfig = &ElasticsearchClusterConfig{}
+			return v.ElasticsearchClusterConfig.Deserialize(d)
+		case schemas.ElasticsearchDomainStatus_ElasticsearchVersion:
+			v.ElasticsearchVersion = new(string)
+			return d.ReadString(schemas.ElasticsearchDomainStatus_ElasticsearchVersion, v.ElasticsearchVersion)
+		case schemas.ElasticsearchDomainStatus_EncryptionAtRestOptions:
+			v.EncryptionAtRestOptions = &EncryptionAtRestOptions{}
+			return v.EncryptionAtRestOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainStatus_Endpoint:
+			v.Endpoint = new(string)
+			return d.ReadString(schemas.ElasticsearchDomainStatus_Endpoint, v.Endpoint)
+		case schemas.ElasticsearchDomainStatus_Endpoints:
+			return deserializeEndpointsMap(d, schemas.ElasticsearchDomainStatus_Endpoints, &v.Endpoints)
+		case schemas.ElasticsearchDomainStatus_EngineMode:
+			var ev string
+			if err := d.ReadString(schemas.ElasticsearchDomainStatus_EngineMode, &ev); err != nil {
+				return err
+			}
+			v.EngineMode = DomainEngineMode(ev)
+			return nil
+		case schemas.ElasticsearchDomainStatus_LogPublishingOptions:
+			return deserializeLogPublishingOptions(d, schemas.ElasticsearchDomainStatus_LogPublishingOptions, &v.LogPublishingOptions)
+		case schemas.ElasticsearchDomainStatus_ModifyingProperties:
+			return deserializeModifyingPropertiesList(d, schemas.ElasticsearchDomainStatus_ModifyingProperties, &v.ModifyingProperties)
+		case schemas.ElasticsearchDomainStatus_NodeToNodeEncryptionOptions:
+			v.NodeToNodeEncryptionOptions = &NodeToNodeEncryptionOptions{}
+			return v.NodeToNodeEncryptionOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainStatus_Processing:
+			v.Processing = new(bool)
+			return d.ReadBool(schemas.ElasticsearchDomainStatus_Processing, v.Processing)
+		case schemas.ElasticsearchDomainStatus_ServiceSoftwareOptions:
+			v.ServiceSoftwareOptions = &ServiceSoftwareOptions{}
+			return v.ServiceSoftwareOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainStatus_SnapshotOptions:
+			v.SnapshotOptions = &SnapshotOptions{}
+			return v.SnapshotOptions.Deserialize(d)
+		case schemas.ElasticsearchDomainStatus_UpgradeProcessing:
+			v.UpgradeProcessing = new(bool)
+			return d.ReadBool(schemas.ElasticsearchDomainStatus_UpgradeProcessing, v.UpgradeProcessing)
+		case schemas.ElasticsearchDomainStatus_UseCase:
+			var ev string
+			if err := d.ReadString(schemas.ElasticsearchDomainStatus_UseCase, &ev); err != nil {
+				return err
+			}
+			v.UseCase = DomainUseCase(ev)
+			return nil
+		case schemas.ElasticsearchDomainStatus_VPCOptions:
+			v.VPCOptions = &VPCDerivedInfo{}
+			return v.VPCOptions.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 //	Status of the Elasticsearch version options for the specified Elasticsearch
@@ -1039,6 +3453,36 @@ type ElasticsearchVersionStatus struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ElasticsearchVersionStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ElasticsearchVersionStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ElasticsearchVersionStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Options != nil {
+		s.WriteString(schemas.ElasticsearchVersionStatus_Options, *v.Options)
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.ElasticsearchVersionStatus_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ElasticsearchVersionStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ElasticsearchVersionStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ElasticsearchVersionStatus_Options:
+			v.Options = new(string)
+			return d.ReadString(schemas.ElasticsearchVersionStatus_Options, v.Options)
+		case schemas.ElasticsearchVersionStatus_Status:
+			v.Status = &OptionStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Specifies the Encryption At Rest Options.
 type EncryptionAtRestOptions struct {
 
@@ -1049,6 +3493,34 @@ type EncryptionAtRestOptions struct {
 	KmsKeyId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *EncryptionAtRestOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EncryptionAtRestOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EncryptionAtRestOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.EncryptionAtRestOptions_Enabled, *v.Enabled)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.EncryptionAtRestOptions_KmsKeyId, *v.KmsKeyId)
+	}
+}
+func (v *EncryptionAtRestOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EncryptionAtRestOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EncryptionAtRestOptions_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.EncryptionAtRestOptions_Enabled, v.Enabled)
+		case schemas.EncryptionAtRestOptions_KmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.EncryptionAtRestOptions_KmsKeyId, v.KmsKeyId)
+		}
+		return nil
+	})
 }
 
 //	Status of the Encryption At Rest options for the specified Elasticsearch
@@ -1071,12 +3543,122 @@ type EncryptionAtRestOptionsStatus struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EncryptionAtRestOptionsStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EncryptionAtRestOptionsStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EncryptionAtRestOptionsStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Options != nil {
+		s.WriteStruct(schemas.EncryptionAtRestOptionsStatus_Options)
+		v.Options.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.EncryptionAtRestOptionsStatus_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *EncryptionAtRestOptionsStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EncryptionAtRestOptionsStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EncryptionAtRestOptionsStatus_Options:
+			v.Options = &EncryptionAtRestOptions{}
+			return v.Options.Deserialize(d)
+		case schemas.EncryptionAtRestOptionsStatus_Status:
+			v.Status = &OptionStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The status of the engine mode for the domain.
+type EngineModeStatus struct {
+
+	// The engine mode configured for the domain.
+	//
+	// This member is required.
+	Options DomainEngineMode
+
+	// The current status of the engine mode for the domain.
+	//
+	// This member is required.
+	Status *OptionStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *EngineModeStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EngineModeStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EngineModeStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Options != "" {
+		s.WriteString(schemas.EngineModeStatus_Options, string(v.Options))
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.EngineModeStatus_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *EngineModeStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EngineModeStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EngineModeStatus_Options:
+			var ev string
+			if err := d.ReadString(schemas.EngineModeStatus_Options, &ev); err != nil {
+				return err
+			}
+			v.Options = DomainEngineMode(ev)
+			return nil
+		case schemas.EngineModeStatus_Status:
+			v.Status = &OptionStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 type ErrorDetails struct {
 	ErrorMessage *string
 
 	ErrorType *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ErrorDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ErrorDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ErrorDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.ErrorDetails_ErrorMessage, *v.ErrorMessage)
+	}
+	if v.ErrorType != nil {
+		s.WriteString(schemas.ErrorDetails_ErrorType, *v.ErrorType)
+	}
+}
+func (v *ErrorDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ErrorDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ErrorDetails_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.ErrorDetails_ErrorMessage, v.ErrorMessage)
+		case schemas.ErrorDetails_ErrorType:
+			v.ErrorType = new(string)
+			return d.ReadString(schemas.ErrorDetails_ErrorType, v.ErrorType)
+		}
+		return nil
+	})
 }
 
 //	A filter used to limit results when describing inbound or outbound
@@ -1095,6 +3677,33 @@ type Filter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Filter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Filter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Filter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.Filter_Name, *v.Name)
+	}
+	if v.Values != nil {
+		serializeValueStringList(s, schemas.Filter_Values, v.Values)
+	}
+}
+func (v *Filter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Filter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Filter_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Filter_Name, v.Name)
+		case schemas.Filter_Values:
+			return deserializeValueStringList(d, schemas.Filter_Values, &v.Values)
+		}
+		return nil
+	})
+}
+
 // Specifies details of an inbound connection.
 type InboundCrossClusterSearchConnection struct {
 
@@ -1111,6 +3720,52 @@ type InboundCrossClusterSearchConnection struct {
 	SourceDomainInfo *DomainInformation
 
 	noSmithyDocumentSerde
+}
+
+func (v *InboundCrossClusterSearchConnection) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InboundCrossClusterSearchConnection)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InboundCrossClusterSearchConnection) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectionStatus != nil {
+		s.WriteStruct(schemas.InboundCrossClusterSearchConnection_ConnectionStatus)
+		v.ConnectionStatus.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CrossClusterSearchConnectionId != nil {
+		s.WriteString(schemas.InboundCrossClusterSearchConnection_CrossClusterSearchConnectionId, *v.CrossClusterSearchConnectionId)
+	}
+	if v.DestinationDomainInfo != nil {
+		s.WriteStruct(schemas.InboundCrossClusterSearchConnection_DestinationDomainInfo)
+		v.DestinationDomainInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourceDomainInfo != nil {
+		s.WriteStruct(schemas.InboundCrossClusterSearchConnection_SourceDomainInfo)
+		v.SourceDomainInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *InboundCrossClusterSearchConnection) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InboundCrossClusterSearchConnection, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InboundCrossClusterSearchConnection_ConnectionStatus:
+			v.ConnectionStatus = &InboundCrossClusterSearchConnectionStatus{}
+			return v.ConnectionStatus.Deserialize(d)
+		case schemas.InboundCrossClusterSearchConnection_CrossClusterSearchConnectionId:
+			v.CrossClusterSearchConnectionId = new(string)
+			return d.ReadString(schemas.InboundCrossClusterSearchConnection_CrossClusterSearchConnectionId, v.CrossClusterSearchConnectionId)
+		case schemas.InboundCrossClusterSearchConnection_DestinationDomainInfo:
+			v.DestinationDomainInfo = &DomainInformation{}
+			return v.DestinationDomainInfo.Deserialize(d)
+		case schemas.InboundCrossClusterSearchConnection_SourceDomainInfo:
+			v.SourceDomainInfo = &DomainInformation{}
+			return v.SourceDomainInfo.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Specifies the coonection status of an inbound cross-cluster search connection.
@@ -1134,6 +3789,38 @@ type InboundCrossClusterSearchConnectionStatus struct {
 	noSmithyDocumentSerde
 }
 
+func (v *InboundCrossClusterSearchConnectionStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InboundCrossClusterSearchConnectionStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InboundCrossClusterSearchConnectionStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InboundCrossClusterSearchConnectionStatus_Message, *v.Message)
+	}
+	if v.StatusCode != "" {
+		s.WriteString(schemas.InboundCrossClusterSearchConnectionStatus_StatusCode, string(v.StatusCode))
+	}
+}
+func (v *InboundCrossClusterSearchConnectionStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InboundCrossClusterSearchConnectionStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InboundCrossClusterSearchConnectionStatus_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InboundCrossClusterSearchConnectionStatus_Message, v.Message)
+		case schemas.InboundCrossClusterSearchConnectionStatus_StatusCode:
+			var ev string
+			if err := d.ReadString(schemas.InboundCrossClusterSearchConnectionStatus_StatusCode, &ev); err != nil {
+				return err
+			}
+			v.StatusCode = InboundCrossClusterSearchConnectionStatusCode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 //	InstanceCountLimits represents the limits on number of instances that be
 //
 // created in Amazon Elasticsearch for given InstanceType.
@@ -1148,6 +3835,32 @@ type InstanceCountLimits struct {
 	noSmithyDocumentSerde
 }
 
+func (v *InstanceCountLimits) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InstanceCountLimits)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InstanceCountLimits) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaximumInstanceCount != 0 {
+		s.WriteInt32(schemas.InstanceCountLimits_MaximumInstanceCount, v.MaximumInstanceCount)
+	}
+	if v.MinimumInstanceCount != 0 {
+		s.WriteInt32(schemas.InstanceCountLimits_MinimumInstanceCount, v.MinimumInstanceCount)
+	}
+}
+func (v *InstanceCountLimits) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InstanceCountLimits, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InstanceCountLimits_MaximumInstanceCount:
+			return d.ReadInt32(schemas.InstanceCountLimits_MaximumInstanceCount, &v.MaximumInstanceCount)
+		case schemas.InstanceCountLimits_MinimumInstanceCount:
+			return d.ReadInt32(schemas.InstanceCountLimits_MinimumInstanceCount, &v.MinimumInstanceCount)
+		}
+		return nil
+	})
+}
+
 // InstanceLimits represents the list of instance related attributes that are
 // available for given InstanceType.
 type InstanceLimits struct {
@@ -1157,6 +3870,30 @@ type InstanceLimits struct {
 	InstanceCountLimits *InstanceCountLimits
 
 	noSmithyDocumentSerde
+}
+
+func (v *InstanceLimits) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InstanceLimits)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InstanceLimits) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InstanceCountLimits != nil {
+		s.WriteStruct(schemas.InstanceLimits_InstanceCountLimits)
+		v.InstanceCountLimits.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *InstanceLimits) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InstanceLimits, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InstanceLimits_InstanceCountLimits:
+			v.InstanceCountLimits = &InstanceCountLimits{}
+			return v.InstanceCountLimits.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 //	Limits for given InstanceType and for each of it's role.
@@ -1179,6 +3916,40 @@ type Limits struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Limits) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Limits)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Limits) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdditionalLimits != nil {
+		serializeAdditionalLimitList(s, schemas.Limits_AdditionalLimits, v.AdditionalLimits)
+	}
+	if v.InstanceLimits != nil {
+		s.WriteStruct(schemas.Limits_InstanceLimits)
+		v.InstanceLimits.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StorageTypes != nil {
+		serializeStorageTypeList(s, schemas.Limits_StorageTypes, v.StorageTypes)
+	}
+}
+func (v *Limits) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Limits, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Limits_AdditionalLimits:
+			return deserializeAdditionalLimitList(d, schemas.Limits_AdditionalLimits, &v.AdditionalLimits)
+		case schemas.Limits_InstanceLimits:
+			v.InstanceLimits = &InstanceLimits{}
+			return v.InstanceLimits.Deserialize(d)
+		case schemas.Limits_StorageTypes:
+			return deserializeStorageTypeList(d, schemas.Limits_StorageTypes, &v.StorageTypes)
+		}
+		return nil
+	})
+}
+
 // Log Publishing option that is set for given domain.
 //
 // Attributes and their details:
@@ -1197,6 +3968,34 @@ type LogPublishingOption struct {
 	noSmithyDocumentSerde
 }
 
+func (v *LogPublishingOption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LogPublishingOption)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LogPublishingOption) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CloudWatchLogsLogGroupArn != nil {
+		s.WriteString(schemas.LogPublishingOption_CloudWatchLogsLogGroupArn, *v.CloudWatchLogsLogGroupArn)
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.LogPublishingOption_Enabled, *v.Enabled)
+	}
+}
+func (v *LogPublishingOption) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LogPublishingOption, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LogPublishingOption_CloudWatchLogsLogGroupArn:
+			v.CloudWatchLogsLogGroupArn = new(string)
+			return d.ReadString(schemas.LogPublishingOption_CloudWatchLogsLogGroupArn, v.CloudWatchLogsLogGroupArn)
+		case schemas.LogPublishingOption_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.LogPublishingOption_Enabled, v.Enabled)
+		}
+		return nil
+	})
+}
+
 // The configured log publishing options for the domain and their current status.
 type LogPublishingOptionsStatus struct {
 
@@ -1208,6 +4007,35 @@ type LogPublishingOptionsStatus struct {
 	Status *OptionStatus
 
 	noSmithyDocumentSerde
+}
+
+func (v *LogPublishingOptionsStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LogPublishingOptionsStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LogPublishingOptionsStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Options != nil {
+		serializeLogPublishingOptions(s, schemas.LogPublishingOptionsStatus_Options, v.Options)
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.LogPublishingOptionsStatus_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *LogPublishingOptionsStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LogPublishingOptionsStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LogPublishingOptionsStatus_Options:
+			return deserializeLogPublishingOptions(d, schemas.LogPublishingOptionsStatus_Options, &v.Options)
+		case schemas.LogPublishingOptionsStatus_Status:
+			v.Status = &OptionStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Credentials for the master user: username and password, ARN, or both.
@@ -1225,6 +4053,40 @@ type MasterUserOptions struct {
 	MasterUserPassword *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *MasterUserOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MasterUserOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MasterUserOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MasterUserARN != nil {
+		s.WriteString(schemas.MasterUserOptions_MasterUserARN, *v.MasterUserARN)
+	}
+	if v.MasterUserName != nil {
+		s.WriteString(schemas.MasterUserOptions_MasterUserName, *v.MasterUserName)
+	}
+	if v.MasterUserPassword != nil {
+		s.WriteString(schemas.MasterUserOptions_MasterUserPassword, *v.MasterUserPassword)
+	}
+}
+func (v *MasterUserOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MasterUserOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MasterUserOptions_MasterUserARN:
+			v.MasterUserARN = new(string)
+			return d.ReadString(schemas.MasterUserOptions_MasterUserARN, v.MasterUserARN)
+		case schemas.MasterUserOptions_MasterUserName:
+			v.MasterUserName = new(string)
+			return d.ReadString(schemas.MasterUserOptions_MasterUserName, v.MasterUserName)
+		case schemas.MasterUserOptions_MasterUserPassword:
+			v.MasterUserPassword = new(string)
+			return d.ReadString(schemas.MasterUserOptions_MasterUserPassword, v.MasterUserPassword)
+		}
+		return nil
+	})
 }
 
 // Information about the domain properties that are currently being modified.
@@ -1251,6 +4113,50 @@ type ModifyingProperties struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyingProperties) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyingProperties)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyingProperties) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActiveValue != nil {
+		s.WriteString(schemas.ModifyingProperties_ActiveValue, *v.ActiveValue)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ModifyingProperties_Name, *v.Name)
+	}
+	if v.PendingValue != nil {
+		s.WriteString(schemas.ModifyingProperties_PendingValue, *v.PendingValue)
+	}
+	if v.ValueType != "" {
+		s.WriteString(schemas.ModifyingProperties_ValueType, string(v.ValueType))
+	}
+}
+func (v *ModifyingProperties) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyingProperties, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyingProperties_ActiveValue:
+			v.ActiveValue = new(string)
+			return d.ReadString(schemas.ModifyingProperties_ActiveValue, v.ActiveValue)
+		case schemas.ModifyingProperties_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ModifyingProperties_Name, v.Name)
+		case schemas.ModifyingProperties_PendingValue:
+			v.PendingValue = new(string)
+			return d.ReadString(schemas.ModifyingProperties_PendingValue, v.PendingValue)
+		case schemas.ModifyingProperties_ValueType:
+			var ev string
+			if err := d.ReadString(schemas.ModifyingProperties_ValueType, &ev); err != nil {
+				return err
+			}
+			v.ValueType = PropertyValueType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Specifies the node-to-node encryption options.
 type NodeToNodeEncryptionOptions struct {
 
@@ -1258,6 +4164,28 @@ type NodeToNodeEncryptionOptions struct {
 	Enabled *bool
 
 	noSmithyDocumentSerde
+}
+
+func (v *NodeToNodeEncryptionOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NodeToNodeEncryptionOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NodeToNodeEncryptionOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.NodeToNodeEncryptionOptions_Enabled, *v.Enabled)
+	}
+}
+func (v *NodeToNodeEncryptionOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NodeToNodeEncryptionOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NodeToNodeEncryptionOptions_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.NodeToNodeEncryptionOptions_Enabled, v.Enabled)
+		}
+		return nil
+	})
 }
 
 // Status of the node-to-node encryption options for the specified Elasticsearch
@@ -1277,6 +4205,38 @@ type NodeToNodeEncryptionOptionsStatus struct {
 	Status *OptionStatus
 
 	noSmithyDocumentSerde
+}
+
+func (v *NodeToNodeEncryptionOptionsStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NodeToNodeEncryptionOptionsStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NodeToNodeEncryptionOptionsStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Options != nil {
+		s.WriteStruct(schemas.NodeToNodeEncryptionOptionsStatus_Options)
+		v.Options.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.NodeToNodeEncryptionOptionsStatus_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *NodeToNodeEncryptionOptionsStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NodeToNodeEncryptionOptionsStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NodeToNodeEncryptionOptionsStatus_Options:
+			v.Options = &NodeToNodeEncryptionOptions{}
+			return v.Options.Deserialize(d)
+		case schemas.NodeToNodeEncryptionOptionsStatus_Status:
+			v.Status = &OptionStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Provides the current status of the entity.
@@ -1306,6 +4266,55 @@ type OptionStatus struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OptionStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OptionStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OptionStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreationDate != nil {
+		s.WriteTime(schemas.OptionStatus_CreationDate, *v.CreationDate)
+	}
+	if v.PendingDeletion != nil {
+		s.WriteBool(schemas.OptionStatus_PendingDeletion, *v.PendingDeletion)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.OptionStatus_State, string(v.State))
+	}
+	if v.UpdateDate != nil {
+		s.WriteTime(schemas.OptionStatus_UpdateDate, *v.UpdateDate)
+	}
+	if v.UpdateVersion != 0 {
+		s.WriteInt32(schemas.OptionStatus_UpdateVersion, v.UpdateVersion)
+	}
+}
+func (v *OptionStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OptionStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OptionStatus_CreationDate:
+			v.CreationDate = new(time.Time)
+			return d.ReadTime(schemas.OptionStatus_CreationDate, v.CreationDate)
+		case schemas.OptionStatus_PendingDeletion:
+			v.PendingDeletion = new(bool)
+			return d.ReadBool(schemas.OptionStatus_PendingDeletion, v.PendingDeletion)
+		case schemas.OptionStatus_State:
+			var ev string
+			if err := d.ReadString(schemas.OptionStatus_State, &ev); err != nil {
+				return err
+			}
+			v.State = OptionState(ev)
+			return nil
+		case schemas.OptionStatus_UpdateDate:
+			v.UpdateDate = new(time.Time)
+			return d.ReadTime(schemas.OptionStatus_UpdateDate, v.UpdateDate)
+		case schemas.OptionStatus_UpdateVersion:
+			return d.ReadInt32(schemas.OptionStatus_UpdateVersion, &v.UpdateVersion)
+		}
+		return nil
+	})
+}
+
 // Specifies details of an outbound connection.
 type OutboundCrossClusterSearchConnection struct {
 
@@ -1325,6 +4334,58 @@ type OutboundCrossClusterSearchConnection struct {
 	SourceDomainInfo *DomainInformation
 
 	noSmithyDocumentSerde
+}
+
+func (v *OutboundCrossClusterSearchConnection) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OutboundCrossClusterSearchConnection)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OutboundCrossClusterSearchConnection) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectionAlias != nil {
+		s.WriteString(schemas.OutboundCrossClusterSearchConnection_ConnectionAlias, *v.ConnectionAlias)
+	}
+	if v.ConnectionStatus != nil {
+		s.WriteStruct(schemas.OutboundCrossClusterSearchConnection_ConnectionStatus)
+		v.ConnectionStatus.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CrossClusterSearchConnectionId != nil {
+		s.WriteString(schemas.OutboundCrossClusterSearchConnection_CrossClusterSearchConnectionId, *v.CrossClusterSearchConnectionId)
+	}
+	if v.DestinationDomainInfo != nil {
+		s.WriteStruct(schemas.OutboundCrossClusterSearchConnection_DestinationDomainInfo)
+		v.DestinationDomainInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourceDomainInfo != nil {
+		s.WriteStruct(schemas.OutboundCrossClusterSearchConnection_SourceDomainInfo)
+		v.SourceDomainInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *OutboundCrossClusterSearchConnection) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OutboundCrossClusterSearchConnection, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OutboundCrossClusterSearchConnection_ConnectionAlias:
+			v.ConnectionAlias = new(string)
+			return d.ReadString(schemas.OutboundCrossClusterSearchConnection_ConnectionAlias, v.ConnectionAlias)
+		case schemas.OutboundCrossClusterSearchConnection_ConnectionStatus:
+			v.ConnectionStatus = &OutboundCrossClusterSearchConnectionStatus{}
+			return v.ConnectionStatus.Deserialize(d)
+		case schemas.OutboundCrossClusterSearchConnection_CrossClusterSearchConnectionId:
+			v.CrossClusterSearchConnectionId = new(string)
+			return d.ReadString(schemas.OutboundCrossClusterSearchConnection_CrossClusterSearchConnectionId, v.CrossClusterSearchConnectionId)
+		case schemas.OutboundCrossClusterSearchConnection_DestinationDomainInfo:
+			v.DestinationDomainInfo = &DomainInformation{}
+			return v.DestinationDomainInfo.Deserialize(d)
+		case schemas.OutboundCrossClusterSearchConnection_SourceDomainInfo:
+			v.SourceDomainInfo = &DomainInformation{}
+			return v.SourceDomainInfo.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Specifies the connection status of an outbound cross-cluster search connection.
@@ -1348,6 +4409,38 @@ type OutboundCrossClusterSearchConnectionStatus struct {
 	StatusCode OutboundCrossClusterSearchConnectionStatusCode
 
 	noSmithyDocumentSerde
+}
+
+func (v *OutboundCrossClusterSearchConnectionStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OutboundCrossClusterSearchConnectionStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OutboundCrossClusterSearchConnectionStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.OutboundCrossClusterSearchConnectionStatus_Message, *v.Message)
+	}
+	if v.StatusCode != "" {
+		s.WriteString(schemas.OutboundCrossClusterSearchConnectionStatus_StatusCode, string(v.StatusCode))
+	}
+}
+func (v *OutboundCrossClusterSearchConnectionStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OutboundCrossClusterSearchConnectionStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OutboundCrossClusterSearchConnectionStatus_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.OutboundCrossClusterSearchConnectionStatus_Message, v.Message)
+		case schemas.OutboundCrossClusterSearchConnectionStatus_StatusCode:
+			var ev string
+			if err := d.ReadString(schemas.OutboundCrossClusterSearchConnectionStatus_StatusCode, &ev); err != nil {
+				return err
+			}
+			v.StatusCode = OutboundCrossClusterSearchConnectionStatusCode(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Basic information about a package.
@@ -1381,6 +4474,86 @@ type PackageDetails struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PackageDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PackageDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PackageDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailablePackageVersion != nil {
+		s.WriteString(schemas.PackageDetails_AvailablePackageVersion, *v.AvailablePackageVersion)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PackageDetails_CreatedAt, *v.CreatedAt)
+	}
+	if v.ErrorDetails != nil {
+		s.WriteStruct(schemas.PackageDetails_ErrorDetails)
+		v.ErrorDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastUpdatedAt != nil {
+		s.WriteTime(schemas.PackageDetails_LastUpdatedAt, *v.LastUpdatedAt)
+	}
+	if v.PackageDescription != nil {
+		s.WriteString(schemas.PackageDetails_PackageDescription, *v.PackageDescription)
+	}
+	if v.PackageID != nil {
+		s.WriteString(schemas.PackageDetails_PackageID, *v.PackageID)
+	}
+	if v.PackageName != nil {
+		s.WriteString(schemas.PackageDetails_PackageName, *v.PackageName)
+	}
+	if v.PackageStatus != "" {
+		s.WriteString(schemas.PackageDetails_PackageStatus, string(v.PackageStatus))
+	}
+	if v.PackageType != "" {
+		s.WriteString(schemas.PackageDetails_PackageType, string(v.PackageType))
+	}
+}
+func (v *PackageDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PackageDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PackageDetails_AvailablePackageVersion:
+			v.AvailablePackageVersion = new(string)
+			return d.ReadString(schemas.PackageDetails_AvailablePackageVersion, v.AvailablePackageVersion)
+		case schemas.PackageDetails_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PackageDetails_CreatedAt, v.CreatedAt)
+		case schemas.PackageDetails_ErrorDetails:
+			v.ErrorDetails = &ErrorDetails{}
+			return v.ErrorDetails.Deserialize(d)
+		case schemas.PackageDetails_LastUpdatedAt:
+			v.LastUpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PackageDetails_LastUpdatedAt, v.LastUpdatedAt)
+		case schemas.PackageDetails_PackageDescription:
+			v.PackageDescription = new(string)
+			return d.ReadString(schemas.PackageDetails_PackageDescription, v.PackageDescription)
+		case schemas.PackageDetails_PackageID:
+			v.PackageID = new(string)
+			return d.ReadString(schemas.PackageDetails_PackageID, v.PackageID)
+		case schemas.PackageDetails_PackageName:
+			v.PackageName = new(string)
+			return d.ReadString(schemas.PackageDetails_PackageName, v.PackageName)
+		case schemas.PackageDetails_PackageStatus:
+			var ev string
+			if err := d.ReadString(schemas.PackageDetails_PackageStatus, &ev); err != nil {
+				return err
+			}
+			v.PackageStatus = PackageStatus(ev)
+			return nil
+		case schemas.PackageDetails_PackageType:
+			var ev string
+			if err := d.ReadString(schemas.PackageDetails_PackageType, &ev); err != nil {
+				return err
+			}
+			v.PackageType = PackageType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The S3 location for importing the package specified as S3BucketName and S3Key
 type PackageSource struct {
 
@@ -1391,6 +4564,34 @@ type PackageSource struct {
 	S3Key *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *PackageSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PackageSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PackageSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.S3BucketName != nil {
+		s.WriteString(schemas.PackageSource_S3BucketName, *v.S3BucketName)
+	}
+	if v.S3Key != nil {
+		s.WriteString(schemas.PackageSource_S3Key, *v.S3Key)
+	}
+}
+func (v *PackageSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PackageSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PackageSource_S3BucketName:
+			v.S3BucketName = new(string)
+			return d.ReadString(schemas.PackageSource_S3BucketName, v.S3BucketName)
+		case schemas.PackageSource_S3Key:
+			v.S3Key = new(string)
+			return d.ReadString(schemas.PackageSource_S3Key, v.S3Key)
+		}
+		return nil
+	})
 }
 
 // Details of a package version.
@@ -1408,6 +4609,40 @@ type PackageVersionHistory struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PackageVersionHistory) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PackageVersionHistory)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PackageVersionHistory) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CommitMessage != nil {
+		s.WriteString(schemas.PackageVersionHistory_CommitMessage, *v.CommitMessage)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PackageVersionHistory_CreatedAt, *v.CreatedAt)
+	}
+	if v.PackageVersion != nil {
+		s.WriteString(schemas.PackageVersionHistory_PackageVersion, *v.PackageVersion)
+	}
+}
+func (v *PackageVersionHistory) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PackageVersionHistory, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PackageVersionHistory_CommitMessage:
+			v.CommitMessage = new(string)
+			return d.ReadString(schemas.PackageVersionHistory_CommitMessage, v.CommitMessage)
+		case schemas.PackageVersionHistory_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PackageVersionHistory_CreatedAt, v.CreatedAt)
+		case schemas.PackageVersionHistory_PackageVersion:
+			v.PackageVersion = new(string)
+			return d.ReadString(schemas.PackageVersionHistory_PackageVersion, v.PackageVersion)
+		}
+		return nil
+	})
+}
+
 // Contains the specific price and frequency of a recurring charges for a reserved
 // Elasticsearch instance, or for a reserved Elasticsearch instance offering.
 type RecurringCharge struct {
@@ -1419,6 +4654,34 @@ type RecurringCharge struct {
 	RecurringChargeFrequency *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *RecurringCharge) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecurringCharge)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecurringCharge) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RecurringChargeAmount != nil {
+		s.WriteFloat64(schemas.RecurringCharge_RecurringChargeAmount, *v.RecurringChargeAmount)
+	}
+	if v.RecurringChargeFrequency != nil {
+		s.WriteString(schemas.RecurringCharge_RecurringChargeFrequency, *v.RecurringChargeFrequency)
+	}
+}
+func (v *RecurringCharge) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RecurringCharge, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RecurringCharge_RecurringChargeAmount:
+			v.RecurringChargeAmount = new(float64)
+			return d.ReadFloat64(schemas.RecurringCharge_RecurringChargeAmount, v.RecurringChargeAmount)
+		case schemas.RecurringCharge_RecurringChargeFrequency:
+			v.RecurringChargeFrequency = new(string)
+			return d.ReadString(schemas.RecurringCharge_RecurringChargeFrequency, v.RecurringChargeFrequency)
+		}
+		return nil
+	})
 }
 
 // Details of a reserved Elasticsearch instance.
@@ -1469,6 +4732,105 @@ type ReservedElasticsearchInstance struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ReservedElasticsearchInstance) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ReservedElasticsearchInstance)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ReservedElasticsearchInstance) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CurrencyCode != nil {
+		s.WriteString(schemas.ReservedElasticsearchInstance_CurrencyCode, *v.CurrencyCode)
+	}
+	if v.Duration != 0 {
+		s.WriteInt32(schemas.ReservedElasticsearchInstance_Duration, v.Duration)
+	}
+	if v.ElasticsearchInstanceCount != 0 {
+		s.WriteInt32(schemas.ReservedElasticsearchInstance_ElasticsearchInstanceCount, v.ElasticsearchInstanceCount)
+	}
+	if v.ElasticsearchInstanceType != "" {
+		s.WriteString(schemas.ReservedElasticsearchInstance_ElasticsearchInstanceType, string(v.ElasticsearchInstanceType))
+	}
+	if v.FixedPrice != nil {
+		s.WriteFloat64(schemas.ReservedElasticsearchInstance_FixedPrice, *v.FixedPrice)
+	}
+	if v.PaymentOption != "" {
+		s.WriteString(schemas.ReservedElasticsearchInstance_PaymentOption, string(v.PaymentOption))
+	}
+	if v.RecurringCharges != nil {
+		serializeRecurringChargeList(s, schemas.ReservedElasticsearchInstance_RecurringCharges, v.RecurringCharges)
+	}
+	if v.ReservationName != nil {
+		s.WriteString(schemas.ReservedElasticsearchInstance_ReservationName, *v.ReservationName)
+	}
+	if v.ReservedElasticsearchInstanceId != nil {
+		s.WriteString(schemas.ReservedElasticsearchInstance_ReservedElasticsearchInstanceId, *v.ReservedElasticsearchInstanceId)
+	}
+	if v.ReservedElasticsearchInstanceOfferingId != nil {
+		s.WriteString(schemas.ReservedElasticsearchInstance_ReservedElasticsearchInstanceOfferingId, *v.ReservedElasticsearchInstanceOfferingId)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.ReservedElasticsearchInstance_StartTime, *v.StartTime)
+	}
+	if v.State != nil {
+		s.WriteString(schemas.ReservedElasticsearchInstance_State, *v.State)
+	}
+	if v.UsagePrice != nil {
+		s.WriteFloat64(schemas.ReservedElasticsearchInstance_UsagePrice, *v.UsagePrice)
+	}
+}
+func (v *ReservedElasticsearchInstance) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ReservedElasticsearchInstance, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ReservedElasticsearchInstance_CurrencyCode:
+			v.CurrencyCode = new(string)
+			return d.ReadString(schemas.ReservedElasticsearchInstance_CurrencyCode, v.CurrencyCode)
+		case schemas.ReservedElasticsearchInstance_Duration:
+			return d.ReadInt32(schemas.ReservedElasticsearchInstance_Duration, &v.Duration)
+		case schemas.ReservedElasticsearchInstance_ElasticsearchInstanceCount:
+			return d.ReadInt32(schemas.ReservedElasticsearchInstance_ElasticsearchInstanceCount, &v.ElasticsearchInstanceCount)
+		case schemas.ReservedElasticsearchInstance_ElasticsearchInstanceType:
+			var ev string
+			if err := d.ReadString(schemas.ReservedElasticsearchInstance_ElasticsearchInstanceType, &ev); err != nil {
+				return err
+			}
+			v.ElasticsearchInstanceType = ESPartitionInstanceType(ev)
+			return nil
+		case schemas.ReservedElasticsearchInstance_FixedPrice:
+			v.FixedPrice = new(float64)
+			return d.ReadFloat64(schemas.ReservedElasticsearchInstance_FixedPrice, v.FixedPrice)
+		case schemas.ReservedElasticsearchInstance_PaymentOption:
+			var ev string
+			if err := d.ReadString(schemas.ReservedElasticsearchInstance_PaymentOption, &ev); err != nil {
+				return err
+			}
+			v.PaymentOption = ReservedElasticsearchInstancePaymentOption(ev)
+			return nil
+		case schemas.ReservedElasticsearchInstance_RecurringCharges:
+			return deserializeRecurringChargeList(d, schemas.ReservedElasticsearchInstance_RecurringCharges, &v.RecurringCharges)
+		case schemas.ReservedElasticsearchInstance_ReservationName:
+			v.ReservationName = new(string)
+			return d.ReadString(schemas.ReservedElasticsearchInstance_ReservationName, v.ReservationName)
+		case schemas.ReservedElasticsearchInstance_ReservedElasticsearchInstanceId:
+			v.ReservedElasticsearchInstanceId = new(string)
+			return d.ReadString(schemas.ReservedElasticsearchInstance_ReservedElasticsearchInstanceId, v.ReservedElasticsearchInstanceId)
+		case schemas.ReservedElasticsearchInstance_ReservedElasticsearchInstanceOfferingId:
+			v.ReservedElasticsearchInstanceOfferingId = new(string)
+			return d.ReadString(schemas.ReservedElasticsearchInstance_ReservedElasticsearchInstanceOfferingId, v.ReservedElasticsearchInstanceOfferingId)
+		case schemas.ReservedElasticsearchInstance_StartTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.ReservedElasticsearchInstance_StartTime, v.StartTime)
+		case schemas.ReservedElasticsearchInstance_State:
+			v.State = new(string)
+			return d.ReadString(schemas.ReservedElasticsearchInstance_State, v.State)
+		case schemas.ReservedElasticsearchInstance_UsagePrice:
+			v.UsagePrice = new(float64)
+			return d.ReadFloat64(schemas.ReservedElasticsearchInstance_UsagePrice, v.UsagePrice)
+		}
+		return nil
+	})
+}
+
 // Details of a reserved Elasticsearch instance offering.
 type ReservedElasticsearchInstanceOffering struct {
 
@@ -1503,6 +4865,168 @@ type ReservedElasticsearchInstanceOffering struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ReservedElasticsearchInstanceOffering) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ReservedElasticsearchInstanceOffering)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ReservedElasticsearchInstanceOffering) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CurrencyCode != nil {
+		s.WriteString(schemas.ReservedElasticsearchInstanceOffering_CurrencyCode, *v.CurrencyCode)
+	}
+	if v.Duration != 0 {
+		s.WriteInt32(schemas.ReservedElasticsearchInstanceOffering_Duration, v.Duration)
+	}
+	if v.ElasticsearchInstanceType != "" {
+		s.WriteString(schemas.ReservedElasticsearchInstanceOffering_ElasticsearchInstanceType, string(v.ElasticsearchInstanceType))
+	}
+	if v.FixedPrice != nil {
+		s.WriteFloat64(schemas.ReservedElasticsearchInstanceOffering_FixedPrice, *v.FixedPrice)
+	}
+	if v.PaymentOption != "" {
+		s.WriteString(schemas.ReservedElasticsearchInstanceOffering_PaymentOption, string(v.PaymentOption))
+	}
+	if v.RecurringCharges != nil {
+		serializeRecurringChargeList(s, schemas.ReservedElasticsearchInstanceOffering_RecurringCharges, v.RecurringCharges)
+	}
+	if v.ReservedElasticsearchInstanceOfferingId != nil {
+		s.WriteString(schemas.ReservedElasticsearchInstanceOffering_ReservedElasticsearchInstanceOfferingId, *v.ReservedElasticsearchInstanceOfferingId)
+	}
+	if v.UsagePrice != nil {
+		s.WriteFloat64(schemas.ReservedElasticsearchInstanceOffering_UsagePrice, *v.UsagePrice)
+	}
+}
+func (v *ReservedElasticsearchInstanceOffering) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ReservedElasticsearchInstanceOffering, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ReservedElasticsearchInstanceOffering_CurrencyCode:
+			v.CurrencyCode = new(string)
+			return d.ReadString(schemas.ReservedElasticsearchInstanceOffering_CurrencyCode, v.CurrencyCode)
+		case schemas.ReservedElasticsearchInstanceOffering_Duration:
+			return d.ReadInt32(schemas.ReservedElasticsearchInstanceOffering_Duration, &v.Duration)
+		case schemas.ReservedElasticsearchInstanceOffering_ElasticsearchInstanceType:
+			var ev string
+			if err := d.ReadString(schemas.ReservedElasticsearchInstanceOffering_ElasticsearchInstanceType, &ev); err != nil {
+				return err
+			}
+			v.ElasticsearchInstanceType = ESPartitionInstanceType(ev)
+			return nil
+		case schemas.ReservedElasticsearchInstanceOffering_FixedPrice:
+			v.FixedPrice = new(float64)
+			return d.ReadFloat64(schemas.ReservedElasticsearchInstanceOffering_FixedPrice, v.FixedPrice)
+		case schemas.ReservedElasticsearchInstanceOffering_PaymentOption:
+			var ev string
+			if err := d.ReadString(schemas.ReservedElasticsearchInstanceOffering_PaymentOption, &ev); err != nil {
+				return err
+			}
+			v.PaymentOption = ReservedElasticsearchInstancePaymentOption(ev)
+			return nil
+		case schemas.ReservedElasticsearchInstanceOffering_RecurringCharges:
+			return deserializeRecurringChargeList(d, schemas.ReservedElasticsearchInstanceOffering_RecurringCharges, &v.RecurringCharges)
+		case schemas.ReservedElasticsearchInstanceOffering_ReservedElasticsearchInstanceOfferingId:
+			v.ReservedElasticsearchInstanceOfferingId = new(string)
+			return d.ReadString(schemas.ReservedElasticsearchInstanceOffering_ReservedElasticsearchInstanceOfferingId, v.ReservedElasticsearchInstanceOfferingId)
+		case schemas.ReservedElasticsearchInstanceOffering_UsagePrice:
+			v.UsagePrice = new(float64)
+			return d.ReadFloat64(schemas.ReservedElasticsearchInstanceOffering_UsagePrice, v.UsagePrice)
+		}
+		return nil
+	})
+}
+
+// Controls how long the cluster that you cut over from is kept after cutover
+// completes. Specify exactly one of RetentionInHours or RetentionAction .
+//
+// The following types satisfy this interface:
+//
+//	RetentionOptionsMemberRetentionAction
+//	RetentionOptionsMemberRetentionInHours
+type RetentionOptions interface {
+	isRetentionOptions()
+}
+
+// Ends the retention period now. Valid only after cutover completes.
+type RetentionOptionsMemberRetentionAction struct {
+	Value RetentionAction
+
+	noSmithyDocumentSerde
+}
+
+func (*RetentionOptionsMemberRetentionAction) isRetentionOptions() {}
+func (v *RetentionOptionsMemberRetentionAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.RetentionOptions_RetentionAction, string(v.Value))
+}
+func (v *RetentionOptionsMemberRetentionAction) Deserialize(d smithy.ShapeDeserializer) error {
+	var s string
+	if err := d.ReadString(schemas.RetentionOptions_RetentionAction, &s); err != nil {
+		return err
+	}
+	v.Value = RetentionAction(s)
+	return nil
+}
+
+// The number of hours to keep the cluster that you cut over from. The retention
+// period starts when cutover completes. The minimum is 1 hour. In an UpdateClone
+// response after cutover completes, this value is the number of hours remaining in
+// the retention period, rounded up.
+type RetentionOptionsMemberRetentionInHours struct {
+	Value int32
+
+	noSmithyDocumentSerde
+}
+
+func (*RetentionOptionsMemberRetentionInHours) isRetentionOptions() {}
+func (v *RetentionOptionsMemberRetentionInHours) Serialize(s smithy.ShapeSerializer) {
+	s.WriteInt32(schemas.RetentionOptions_RetentionInHours, v.Value)
+}
+func (v *RetentionOptionsMemberRetentionInHours) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadInt32(schemas.RetentionOptions_RetentionInHours, &v.Value)
+}
+
+// Specifies the encryption settings for the tables in a service-managed Amazon S3
+// Tables catalog.
+type S3TablesEncryptionConfiguration struct {
+
+	// Whether to encrypt the tables with the AWS KMS key specified in KmsKeyArn .
+	// Accepted values true or false
+	Enabled *bool
+
+	// The ARN of the AWS KMS key to encrypt the tables with. Takes the form
+	// arn:aws:kms:region:account-id:key/key-id .
+	KmsKeyArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *S3TablesEncryptionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.S3TablesEncryptionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *S3TablesEncryptionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.S3TablesEncryptionConfiguration_Enabled, *v.Enabled)
+	}
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.S3TablesEncryptionConfiguration_KmsKeyArn, *v.KmsKeyArn)
+	}
+}
+func (v *S3TablesEncryptionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.S3TablesEncryptionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.S3TablesEncryptionConfiguration_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.S3TablesEncryptionConfiguration_Enabled, v.Enabled)
+		case schemas.S3TablesEncryptionConfiguration_KmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.S3TablesEncryptionConfiguration_KmsKeyArn, v.KmsKeyArn)
+		}
+		return nil
+	})
+}
+
 // Specifies the SAML Identity Provider's information.
 type SAMLIdp struct {
 
@@ -1517,6 +5041,34 @@ type SAMLIdp struct {
 	MetadataContent *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *SAMLIdp) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SAMLIdp)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SAMLIdp) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EntityId != nil {
+		s.WriteString(schemas.SAMLIdp_EntityId, *v.EntityId)
+	}
+	if v.MetadataContent != nil {
+		s.WriteString(schemas.SAMLIdp_MetadataContent, *v.MetadataContent)
+	}
+}
+func (v *SAMLIdp) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SAMLIdp, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SAMLIdp_EntityId:
+			v.EntityId = new(string)
+			return d.ReadString(schemas.SAMLIdp_EntityId, v.EntityId)
+		case schemas.SAMLIdp_MetadataContent:
+			v.MetadataContent = new(string)
+			return d.ReadString(schemas.SAMLIdp_MetadataContent, v.MetadataContent)
+		}
+		return nil
+	})
 }
 
 // Specifies the SAML application configuration for the domain.
@@ -1548,6 +5100,66 @@ type SAMLOptionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SAMLOptionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SAMLOptionsInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SAMLOptionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.SAMLOptionsInput_Enabled, *v.Enabled)
+	}
+	if v.Idp != nil {
+		s.WriteStruct(schemas.SAMLOptionsInput_Idp)
+		v.Idp.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MasterBackendRole != nil {
+		s.WriteString(schemas.SAMLOptionsInput_MasterBackendRole, *v.MasterBackendRole)
+	}
+	if v.MasterUserName != nil {
+		s.WriteString(schemas.SAMLOptionsInput_MasterUserName, *v.MasterUserName)
+	}
+	if v.RolesKey != nil {
+		s.WriteString(schemas.SAMLOptionsInput_RolesKey, *v.RolesKey)
+	}
+	if v.SessionTimeoutMinutes != nil {
+		s.WriteInt32(schemas.SAMLOptionsInput_SessionTimeoutMinutes, *v.SessionTimeoutMinutes)
+	}
+	if v.SubjectKey != nil {
+		s.WriteString(schemas.SAMLOptionsInput_SubjectKey, *v.SubjectKey)
+	}
+}
+func (v *SAMLOptionsInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SAMLOptionsInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SAMLOptionsInput_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.SAMLOptionsInput_Enabled, v.Enabled)
+		case schemas.SAMLOptionsInput_Idp:
+			v.Idp = &SAMLIdp{}
+			return v.Idp.Deserialize(d)
+		case schemas.SAMLOptionsInput_MasterBackendRole:
+			v.MasterBackendRole = new(string)
+			return d.ReadString(schemas.SAMLOptionsInput_MasterBackendRole, v.MasterBackendRole)
+		case schemas.SAMLOptionsInput_MasterUserName:
+			v.MasterUserName = new(string)
+			return d.ReadString(schemas.SAMLOptionsInput_MasterUserName, v.MasterUserName)
+		case schemas.SAMLOptionsInput_RolesKey:
+			v.RolesKey = new(string)
+			return d.ReadString(schemas.SAMLOptionsInput_RolesKey, v.RolesKey)
+		case schemas.SAMLOptionsInput_SessionTimeoutMinutes:
+			v.SessionTimeoutMinutes = new(int32)
+			return d.ReadInt32(schemas.SAMLOptionsInput_SessionTimeoutMinutes, v.SessionTimeoutMinutes)
+		case schemas.SAMLOptionsInput_SubjectKey:
+			v.SubjectKey = new(string)
+			return d.ReadString(schemas.SAMLOptionsInput_SubjectKey, v.SubjectKey)
+		}
+		return nil
+	})
+}
+
 // Describes the SAML application configured for the domain.
 type SAMLOptionsOutput struct {
 
@@ -1567,6 +5179,54 @@ type SAMLOptionsOutput struct {
 	SubjectKey *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *SAMLOptionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SAMLOptionsOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SAMLOptionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.SAMLOptionsOutput_Enabled, *v.Enabled)
+	}
+	if v.Idp != nil {
+		s.WriteStruct(schemas.SAMLOptionsOutput_Idp)
+		v.Idp.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RolesKey != nil {
+		s.WriteString(schemas.SAMLOptionsOutput_RolesKey, *v.RolesKey)
+	}
+	if v.SessionTimeoutMinutes != nil {
+		s.WriteInt32(schemas.SAMLOptionsOutput_SessionTimeoutMinutes, *v.SessionTimeoutMinutes)
+	}
+	if v.SubjectKey != nil {
+		s.WriteString(schemas.SAMLOptionsOutput_SubjectKey, *v.SubjectKey)
+	}
+}
+func (v *SAMLOptionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SAMLOptionsOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SAMLOptionsOutput_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.SAMLOptionsOutput_Enabled, v.Enabled)
+		case schemas.SAMLOptionsOutput_Idp:
+			v.Idp = &SAMLIdp{}
+			return v.Idp.Deserialize(d)
+		case schemas.SAMLOptionsOutput_RolesKey:
+			v.RolesKey = new(string)
+			return d.ReadString(schemas.SAMLOptionsOutput_RolesKey, v.RolesKey)
+		case schemas.SAMLOptionsOutput_SessionTimeoutMinutes:
+			v.SessionTimeoutMinutes = new(int32)
+			return d.ReadInt32(schemas.SAMLOptionsOutput_SessionTimeoutMinutes, v.SessionTimeoutMinutes)
+		case schemas.SAMLOptionsOutput_SubjectKey:
+			v.SubjectKey = new(string)
+			return d.ReadString(schemas.SAMLOptionsOutput_SubjectKey, v.SubjectKey)
+		}
+		return nil
+	})
 }
 
 // Specifies details of the scheduled Auto-Tune action. See the [Developer Guide] for more
@@ -1589,6 +5249,88 @@ type ScheduledAutoTuneDetails struct {
 	Severity ScheduledAutoTuneSeverityType
 
 	noSmithyDocumentSerde
+}
+
+func (v *ScheduledAutoTuneDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScheduledAutoTuneDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScheduledAutoTuneDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != nil {
+		s.WriteString(schemas.ScheduledAutoTuneDetails_Action, *v.Action)
+	}
+	if v.ActionType != "" {
+		s.WriteString(schemas.ScheduledAutoTuneDetails_ActionType, string(v.ActionType))
+	}
+	if v.Date != nil {
+		s.WriteTime(schemas.ScheduledAutoTuneDetails_Date, *v.Date)
+	}
+	if v.Severity != "" {
+		s.WriteString(schemas.ScheduledAutoTuneDetails_Severity, string(v.Severity))
+	}
+}
+func (v *ScheduledAutoTuneDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScheduledAutoTuneDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScheduledAutoTuneDetails_Action:
+			v.Action = new(string)
+			return d.ReadString(schemas.ScheduledAutoTuneDetails_Action, v.Action)
+		case schemas.ScheduledAutoTuneDetails_ActionType:
+			var ev string
+			if err := d.ReadString(schemas.ScheduledAutoTuneDetails_ActionType, &ev); err != nil {
+				return err
+			}
+			v.ActionType = ScheduledAutoTuneActionType(ev)
+			return nil
+		case schemas.ScheduledAutoTuneDetails_Date:
+			v.Date = new(time.Time)
+			return d.ReadTime(schemas.ScheduledAutoTuneDetails_Date, v.Date)
+		case schemas.ScheduledAutoTuneDetails_Severity:
+			var ev string
+			if err := d.ReadString(schemas.ScheduledAutoTuneDetails_Severity, &ev); err != nil {
+				return err
+			}
+			v.Severity = ScheduledAutoTuneSeverityType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Specifies the configuration for an Amazon S3 Tables catalog that the service
+// creates and manages for the domain.
+type ServiceManagedS3TablesCatalog struct {
+
+	// Encryption settings for the tables in the catalog.
+	EncryptionConfiguration *S3TablesEncryptionConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *ServiceManagedS3TablesCatalog) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServiceManagedS3TablesCatalog)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServiceManagedS3TablesCatalog) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionConfiguration != nil {
+		s.WriteStruct(schemas.ServiceManagedS3TablesCatalog_EncryptionConfiguration)
+		v.EncryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ServiceManagedS3TablesCatalog) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServiceManagedS3TablesCatalog, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServiceManagedS3TablesCatalog_EncryptionConfiguration:
+			v.EncryptionConfiguration = &S3TablesEncryptionConfiguration{}
+			return v.EncryptionConfiguration.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // The current options of an Elasticsearch domain service software options.
@@ -1626,6 +5368,74 @@ type ServiceSoftwareOptions struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ServiceSoftwareOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServiceSoftwareOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServiceSoftwareOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutomatedUpdateDate != nil {
+		s.WriteTime(schemas.ServiceSoftwareOptions_AutomatedUpdateDate, *v.AutomatedUpdateDate)
+	}
+	if v.Cancellable != nil {
+		s.WriteBool(schemas.ServiceSoftwareOptions_Cancellable, *v.Cancellable)
+	}
+	if v.CurrentVersion != nil {
+		s.WriteString(schemas.ServiceSoftwareOptions_CurrentVersion, *v.CurrentVersion)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ServiceSoftwareOptions_Description, *v.Description)
+	}
+	if v.NewVersion != nil {
+		s.WriteString(schemas.ServiceSoftwareOptions_NewVersion, *v.NewVersion)
+	}
+	if v.OptionalDeployment != nil {
+		s.WriteBool(schemas.ServiceSoftwareOptions_OptionalDeployment, *v.OptionalDeployment)
+	}
+	if v.UpdateAvailable != nil {
+		s.WriteBool(schemas.ServiceSoftwareOptions_UpdateAvailable, *v.UpdateAvailable)
+	}
+	if v.UpdateStatus != "" {
+		s.WriteString(schemas.ServiceSoftwareOptions_UpdateStatus, string(v.UpdateStatus))
+	}
+}
+func (v *ServiceSoftwareOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServiceSoftwareOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServiceSoftwareOptions_AutomatedUpdateDate:
+			v.AutomatedUpdateDate = new(time.Time)
+			return d.ReadTime(schemas.ServiceSoftwareOptions_AutomatedUpdateDate, v.AutomatedUpdateDate)
+		case schemas.ServiceSoftwareOptions_Cancellable:
+			v.Cancellable = new(bool)
+			return d.ReadBool(schemas.ServiceSoftwareOptions_Cancellable, v.Cancellable)
+		case schemas.ServiceSoftwareOptions_CurrentVersion:
+			v.CurrentVersion = new(string)
+			return d.ReadString(schemas.ServiceSoftwareOptions_CurrentVersion, v.CurrentVersion)
+		case schemas.ServiceSoftwareOptions_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ServiceSoftwareOptions_Description, v.Description)
+		case schemas.ServiceSoftwareOptions_NewVersion:
+			v.NewVersion = new(string)
+			return d.ReadString(schemas.ServiceSoftwareOptions_NewVersion, v.NewVersion)
+		case schemas.ServiceSoftwareOptions_OptionalDeployment:
+			v.OptionalDeployment = new(bool)
+			return d.ReadBool(schemas.ServiceSoftwareOptions_OptionalDeployment, v.OptionalDeployment)
+		case schemas.ServiceSoftwareOptions_UpdateAvailable:
+			v.UpdateAvailable = new(bool)
+			return d.ReadBool(schemas.ServiceSoftwareOptions_UpdateAvailable, v.UpdateAvailable)
+		case schemas.ServiceSoftwareOptions_UpdateStatus:
+			var ev string
+			if err := d.ReadString(schemas.ServiceSoftwareOptions_UpdateStatus, &ev); err != nil {
+				return err
+			}
+			v.UpdateStatus = DeploymentStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Specifies the time, in UTC format, when the service takes a daily automated
 // snapshot of the specified Elasticsearch domain. Default value is 0 hours.
 type SnapshotOptions struct {
@@ -1635,6 +5445,28 @@ type SnapshotOptions struct {
 	AutomatedSnapshotStartHour *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *SnapshotOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SnapshotOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SnapshotOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutomatedSnapshotStartHour != nil {
+		s.WriteInt32(schemas.SnapshotOptions_AutomatedSnapshotStartHour, *v.AutomatedSnapshotStartHour)
+	}
+}
+func (v *SnapshotOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SnapshotOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SnapshotOptions_AutomatedSnapshotStartHour:
+			v.AutomatedSnapshotStartHour = new(int32)
+			return d.ReadInt32(schemas.SnapshotOptions_AutomatedSnapshotStartHour, v.AutomatedSnapshotStartHour)
+		}
+		return nil
+	})
 }
 
 // Status of a daily automated snapshot.
@@ -1651,6 +5483,38 @@ type SnapshotOptionsStatus struct {
 	Status *OptionStatus
 
 	noSmithyDocumentSerde
+}
+
+func (v *SnapshotOptionsStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SnapshotOptionsStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SnapshotOptionsStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Options != nil {
+		s.WriteStruct(schemas.SnapshotOptionsStatus_Options)
+		v.Options.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.SnapshotOptionsStatus_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SnapshotOptionsStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SnapshotOptionsStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SnapshotOptionsStatus_Options:
+			v.Options = &SnapshotOptions{}
+			return v.Options.Deserialize(d)
+		case schemas.SnapshotOptionsStatus_Status:
+			v.Status = &OptionStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // StorageTypes represents the list of storage related types and their attributes
@@ -1680,6 +5544,39 @@ type StorageType struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StorageType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StorageType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StorageType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StorageSubTypeName != nil {
+		s.WriteString(schemas.StorageType_StorageSubTypeName, *v.StorageSubTypeName)
+	}
+	if v.StorageTypeLimits != nil {
+		serializeStorageTypeLimitList(s, schemas.StorageType_StorageTypeLimits, v.StorageTypeLimits)
+	}
+	if v.StorageTypeName != nil {
+		s.WriteString(schemas.StorageType_StorageTypeName, *v.StorageTypeName)
+	}
+}
+func (v *StorageType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StorageType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StorageType_StorageSubTypeName:
+			v.StorageSubTypeName = new(string)
+			return d.ReadString(schemas.StorageType_StorageSubTypeName, v.StorageSubTypeName)
+		case schemas.StorageType_StorageTypeLimits:
+			return deserializeStorageTypeLimitList(d, schemas.StorageType_StorageTypeLimits, &v.StorageTypeLimits)
+		case schemas.StorageType_StorageTypeName:
+			v.StorageTypeName = new(string)
+			return d.ReadString(schemas.StorageType_StorageTypeName, v.StorageTypeName)
+		}
+		return nil
+	})
+}
+
 // Limits that are applicable for given storage type.
 type StorageTypeLimit struct {
 
@@ -1706,6 +5603,33 @@ type StorageTypeLimit struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StorageTypeLimit) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StorageTypeLimit)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StorageTypeLimit) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LimitName != nil {
+		s.WriteString(schemas.StorageTypeLimit_LimitName, *v.LimitName)
+	}
+	if v.LimitValues != nil {
+		serializeLimitValueList(s, schemas.StorageTypeLimit_LimitValues, v.LimitValues)
+	}
+}
+func (v *StorageTypeLimit) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StorageTypeLimit, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StorageTypeLimit_LimitName:
+			v.LimitName = new(string)
+			return d.ReadString(schemas.StorageTypeLimit_LimitName, v.LimitName)
+		case schemas.StorageTypeLimit_LimitValues:
+			return deserializeLimitValueList(d, schemas.StorageTypeLimit_LimitValues, &v.LimitValues)
+		}
+		return nil
+	})
+}
+
 // Specifies a key value pair for a resource tag.
 type Tag struct {
 
@@ -1724,6 +5648,181 @@ type Tag struct {
 	Value *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Tag) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Tag)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Tag) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.Tag_Key, *v.Key)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.Tag_Value, *v.Value)
+	}
+}
+func (v *Tag) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Tag, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Tag_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.Tag_Key, v.Key)
+		case schemas.Tag_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.Tag_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// The split of search traffic between the primary and cloned clusters.
+type TrafficPercents struct {
+
+	// The percentage of search traffic sent to the cloned cluster.
+	//
+	// This member is required.
+	CloneReadTrafficPercent int32
+
+	// The percentage of search traffic sent to the primary cluster.
+	//
+	// This member is required.
+	PrimaryReadTrafficPercent int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *TrafficPercents) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrafficPercents)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrafficPercents) SerializeMembers(s smithy.ShapeSerializer) {
+	s.WriteInt32(schemas.TrafficPercents_CloneReadTrafficPercent, v.CloneReadTrafficPercent)
+	s.WriteInt32(schemas.TrafficPercents_PrimaryReadTrafficPercent, v.PrimaryReadTrafficPercent)
+}
+func (v *TrafficPercents) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrafficPercents, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrafficPercents_CloneReadTrafficPercent:
+			return d.ReadInt32(schemas.TrafficPercents_CloneReadTrafficPercent, &v.CloneReadTrafficPercent)
+		case schemas.TrafficPercents_PrimaryReadTrafficPercent:
+			return d.ReadInt32(schemas.TrafficPercents_PrimaryReadTrafficPercent, &v.PrimaryReadTrafficPercent)
+		}
+		return nil
+	})
+}
+
+// The traffic split and status for a cloned blue/green upgrade.
+type TrafficSplitOptions struct {
+
+	// The traffic split currently in effect.
+	//
+	// This member is required.
+	Current *TrafficPercents
+
+	// The status of the traffic shift.
+	//
+	// This member is required.
+	Status TrafficSplitStatus
+
+	// The requested traffic split.
+	//
+	// This member is required.
+	Target *TrafficPercents
+
+	noSmithyDocumentSerde
+}
+
+func (v *TrafficSplitOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrafficSplitOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrafficSplitOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Current != nil {
+		s.WriteStruct(schemas.TrafficSplitOptions_Current)
+		v.Current.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.TrafficSplitOptions_Status, string(v.Status))
+	}
+	if v.Target != nil {
+		s.WriteStruct(schemas.TrafficSplitOptions_Target)
+		v.Target.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *TrafficSplitOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrafficSplitOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrafficSplitOptions_Current:
+			v.Current = &TrafficPercents{}
+			return v.Current.Deserialize(d)
+		case schemas.TrafficSplitOptions_Status:
+			var ev string
+			if err := d.ReadString(schemas.TrafficSplitOptions_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = TrafficSplitStatus(ev)
+			return nil
+		case schemas.TrafficSplitOptions_Target:
+			v.Target = &TrafficPercents{}
+			return v.Target.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The traffic shift to perform for a cloned blue/green upgrade.
+type TrafficSplitRequestOptions struct {
+
+	// The percentage of search traffic, from 0 to 100, to send to the cloned cluster.
+	// The rest goes to the primary cluster.
+	//
+	// This member is required.
+	CloneReadTrafficPercent int32
+
+	// The traffic shifting strategy. The only valid value is ShiftReadTrafficPercent .
+	//
+	// This member is required.
+	Strategy TrafficStrategy
+
+	noSmithyDocumentSerde
+}
+
+func (v *TrafficSplitRequestOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrafficSplitRequestOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrafficSplitRequestOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	s.WriteInt32(schemas.TrafficSplitRequestOptions_CloneReadTrafficPercent, v.CloneReadTrafficPercent)
+	if v.Strategy != "" {
+		s.WriteString(schemas.TrafficSplitRequestOptions_Strategy, string(v.Strategy))
+	}
+}
+func (v *TrafficSplitRequestOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrafficSplitRequestOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrafficSplitRequestOptions_CloneReadTrafficPercent:
+			return d.ReadInt32(schemas.TrafficSplitRequestOptions_CloneReadTrafficPercent, &v.CloneReadTrafficPercent)
+		case schemas.TrafficSplitRequestOptions_Strategy:
+			var ev string
+			if err := d.ReadString(schemas.TrafficSplitRequestOptions_Strategy, &ev); err != nil {
+				return err
+			}
+			v.Strategy = TrafficStrategy(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // History of the last 10 Upgrades and Upgrade Eligibility Checks.
@@ -1750,6 +5849,49 @@ type UpgradeHistory struct {
 	UpgradeStatus UpgradeStatus
 
 	noSmithyDocumentSerde
+}
+
+func (v *UpgradeHistory) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpgradeHistory)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpgradeHistory) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StartTimestamp != nil {
+		s.WriteTime(schemas.UpgradeHistory_StartTimestamp, *v.StartTimestamp)
+	}
+	if v.StepsList != nil {
+		serializeUpgradeStepsList(s, schemas.UpgradeHistory_StepsList, v.StepsList)
+	}
+	if v.UpgradeName != nil {
+		s.WriteString(schemas.UpgradeHistory_UpgradeName, *v.UpgradeName)
+	}
+	if v.UpgradeStatus != "" {
+		s.WriteString(schemas.UpgradeHistory_UpgradeStatus, string(v.UpgradeStatus))
+	}
+}
+func (v *UpgradeHistory) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpgradeHistory, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpgradeHistory_StartTimestamp:
+			v.StartTimestamp = new(time.Time)
+			return d.ReadTime(schemas.UpgradeHistory_StartTimestamp, v.StartTimestamp)
+		case schemas.UpgradeHistory_StepsList:
+			return deserializeUpgradeStepsList(d, schemas.UpgradeHistory_StepsList, &v.StepsList)
+		case schemas.UpgradeHistory_UpgradeName:
+			v.UpgradeName = new(string)
+			return d.ReadString(schemas.UpgradeHistory_UpgradeName, v.UpgradeName)
+		case schemas.UpgradeHistory_UpgradeStatus:
+			var ev string
+			if err := d.ReadString(schemas.UpgradeHistory_UpgradeStatus, &ev); err != nil {
+				return err
+			}
+			v.UpgradeStatus = UpgradeStatus(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Represents a single step of the Upgrade or Upgrade Eligibility Check workflow.
@@ -1782,6 +5924,103 @@ type UpgradeStepItem struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpgradeStepItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpgradeStepItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpgradeStepItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Issues != nil {
+		serializeIssues(s, schemas.UpgradeStepItem_Issues, v.Issues)
+	}
+	if v.ProgressPercent != nil {
+		s.WriteFloat64(schemas.UpgradeStepItem_ProgressPercent, *v.ProgressPercent)
+	}
+	if v.UpgradeStep != "" {
+		s.WriteString(schemas.UpgradeStepItem_UpgradeStep, string(v.UpgradeStep))
+	}
+	if v.UpgradeStepStatus != "" {
+		s.WriteString(schemas.UpgradeStepItem_UpgradeStepStatus, string(v.UpgradeStepStatus))
+	}
+}
+func (v *UpgradeStepItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpgradeStepItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpgradeStepItem_Issues:
+			return deserializeIssues(d, schemas.UpgradeStepItem_Issues, &v.Issues)
+		case schemas.UpgradeStepItem_ProgressPercent:
+			v.ProgressPercent = new(float64)
+			return d.ReadFloat64(schemas.UpgradeStepItem_ProgressPercent, v.ProgressPercent)
+		case schemas.UpgradeStepItem_UpgradeStep:
+			var ev string
+			if err := d.ReadString(schemas.UpgradeStepItem_UpgradeStep, &ev); err != nil {
+				return err
+			}
+			v.UpgradeStep = UpgradeStep(ev)
+			return nil
+		case schemas.UpgradeStepItem_UpgradeStepStatus:
+			var ev string
+			if err := d.ReadString(schemas.UpgradeStepItem_UpgradeStepStatus, &ev); err != nil {
+				return err
+			}
+			v.UpgradeStepStatus = UpgradeStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The status of the use case for the domain.
+type UseCaseStatus struct {
+
+	// The use case configured for the domain.
+	//
+	// This member is required.
+	Options DomainUseCase
+
+	// The current status of the use case for the domain.
+	//
+	// This member is required.
+	Status *OptionStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *UseCaseStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UseCaseStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UseCaseStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Options != "" {
+		s.WriteString(schemas.UseCaseStatus_Options, string(v.Options))
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.UseCaseStatus_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UseCaseStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UseCaseStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UseCaseStatus_Options:
+			var ev string
+			if err := d.ReadString(schemas.UseCaseStatus_Options, &ev); err != nil {
+				return err
+			}
+			v.Options = DomainUseCase(ev)
+			return nil
+		case schemas.UseCaseStatus_Status:
+			v.Status = &OptionStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Options to specify the subnets and security groups for VPC endpoint. For more
 // information, see [VPC Endpoints for Amazon Elasticsearch Service Domains].
 //
@@ -1805,6 +6044,43 @@ type VPCDerivedInfo struct {
 	noSmithyDocumentSerde
 }
 
+func (v *VPCDerivedInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VPCDerivedInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VPCDerivedInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZones != nil {
+		serializeStringList(s, schemas.VPCDerivedInfo_AvailabilityZones, v.AvailabilityZones)
+	}
+	if v.SecurityGroupIds != nil {
+		serializeStringList(s, schemas.VPCDerivedInfo_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetIds != nil {
+		serializeStringList(s, schemas.VPCDerivedInfo_SubnetIds, v.SubnetIds)
+	}
+	if v.VPCId != nil {
+		s.WriteString(schemas.VPCDerivedInfo_VPCId, *v.VPCId)
+	}
+}
+func (v *VPCDerivedInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VPCDerivedInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VPCDerivedInfo_AvailabilityZones:
+			return deserializeStringList(d, schemas.VPCDerivedInfo_AvailabilityZones, &v.AvailabilityZones)
+		case schemas.VPCDerivedInfo_SecurityGroupIds:
+			return deserializeStringList(d, schemas.VPCDerivedInfo_SecurityGroupIds, &v.SecurityGroupIds)
+		case schemas.VPCDerivedInfo_SubnetIds:
+			return deserializeStringList(d, schemas.VPCDerivedInfo_SubnetIds, &v.SubnetIds)
+		case schemas.VPCDerivedInfo_VPCId:
+			v.VPCId = new(string)
+			return d.ReadString(schemas.VPCDerivedInfo_VPCId, v.VPCId)
+		}
+		return nil
+	})
+}
+
 // Status of the VPC options for the specified Elasticsearch domain.
 type VPCDerivedInfoStatus struct {
 
@@ -1819,6 +6095,38 @@ type VPCDerivedInfoStatus struct {
 	Status *OptionStatus
 
 	noSmithyDocumentSerde
+}
+
+func (v *VPCDerivedInfoStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VPCDerivedInfoStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VPCDerivedInfoStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Options != nil {
+		s.WriteStruct(schemas.VPCDerivedInfoStatus_Options)
+		v.Options.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.VPCDerivedInfoStatus_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *VPCDerivedInfoStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VPCDerivedInfoStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VPCDerivedInfoStatus_Options:
+			v.Options = &VPCDerivedInfo{}
+			return v.Options.Deserialize(d)
+		case schemas.VPCDerivedInfoStatus_Status:
+			v.Status = &OptionStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // The connection endpoint for connecting to an Amazon OpenSearch Service domain
@@ -1847,6 +6155,64 @@ type VpcEndpoint struct {
 	noSmithyDocumentSerde
 }
 
+func (v *VpcEndpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcEndpoint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcEndpoint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainArn != nil {
+		s.WriteString(schemas.VpcEndpoint_DomainArn, *v.DomainArn)
+	}
+	if v.Endpoint != nil {
+		s.WriteString(schemas.VpcEndpoint_Endpoint, *v.Endpoint)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.VpcEndpoint_Status, string(v.Status))
+	}
+	if v.VpcEndpointId != nil {
+		s.WriteString(schemas.VpcEndpoint_VpcEndpointId, *v.VpcEndpointId)
+	}
+	if v.VpcEndpointOwner != nil {
+		s.WriteString(schemas.VpcEndpoint_VpcEndpointOwner, *v.VpcEndpointOwner)
+	}
+	if v.VpcOptions != nil {
+		s.WriteStruct(schemas.VpcEndpoint_VpcOptions)
+		v.VpcOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *VpcEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcEndpoint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcEndpoint_DomainArn:
+			v.DomainArn = new(string)
+			return d.ReadString(schemas.VpcEndpoint_DomainArn, v.DomainArn)
+		case schemas.VpcEndpoint_Endpoint:
+			v.Endpoint = new(string)
+			return d.ReadString(schemas.VpcEndpoint_Endpoint, v.Endpoint)
+		case schemas.VpcEndpoint_Status:
+			var ev string
+			if err := d.ReadString(schemas.VpcEndpoint_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = VpcEndpointStatus(ev)
+			return nil
+		case schemas.VpcEndpoint_VpcEndpointId:
+			v.VpcEndpointId = new(string)
+			return d.ReadString(schemas.VpcEndpoint_VpcEndpointId, v.VpcEndpointId)
+		case schemas.VpcEndpoint_VpcEndpointOwner:
+			v.VpcEndpointOwner = new(string)
+			return d.ReadString(schemas.VpcEndpoint_VpcEndpointOwner, v.VpcEndpointOwner)
+		case schemas.VpcEndpoint_VpcOptions:
+			v.VpcOptions = &VPCDerivedInfo{}
+			return v.VpcOptions.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Error information when attempting to describe an Amazon OpenSearch
 // Service-managed VPC endpoint.
 type VpcEndpointError struct {
@@ -1861,6 +6227,44 @@ type VpcEndpointError struct {
 	VpcEndpointId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *VpcEndpointError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcEndpointError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcEndpointError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != "" {
+		s.WriteString(schemas.VpcEndpointError_ErrorCode, string(v.ErrorCode))
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.VpcEndpointError_ErrorMessage, *v.ErrorMessage)
+	}
+	if v.VpcEndpointId != nil {
+		s.WriteString(schemas.VpcEndpointError_VpcEndpointId, *v.VpcEndpointId)
+	}
+}
+func (v *VpcEndpointError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcEndpointError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcEndpointError_ErrorCode:
+			var ev string
+			if err := d.ReadString(schemas.VpcEndpointError_ErrorCode, &ev); err != nil {
+				return err
+			}
+			v.ErrorCode = VpcEndpointErrorCode(ev)
+			return nil
+		case schemas.VpcEndpointError_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.VpcEndpointError_ErrorMessage, v.ErrorMessage)
+		case schemas.VpcEndpointError_VpcEndpointId:
+			v.VpcEndpointId = new(string)
+			return d.ReadString(schemas.VpcEndpointError_VpcEndpointId, v.VpcEndpointId)
+		}
+		return nil
+	})
 }
 
 // Summary information for an Amazon OpenSearch Service-managed VPC endpoint.
@@ -1881,6 +6285,50 @@ type VpcEndpointSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *VpcEndpointSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcEndpointSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcEndpointSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainArn != nil {
+		s.WriteString(schemas.VpcEndpointSummary_DomainArn, *v.DomainArn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.VpcEndpointSummary_Status, string(v.Status))
+	}
+	if v.VpcEndpointId != nil {
+		s.WriteString(schemas.VpcEndpointSummary_VpcEndpointId, *v.VpcEndpointId)
+	}
+	if v.VpcEndpointOwner != nil {
+		s.WriteString(schemas.VpcEndpointSummary_VpcEndpointOwner, *v.VpcEndpointOwner)
+	}
+}
+func (v *VpcEndpointSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcEndpointSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcEndpointSummary_DomainArn:
+			v.DomainArn = new(string)
+			return d.ReadString(schemas.VpcEndpointSummary_DomainArn, v.DomainArn)
+		case schemas.VpcEndpointSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.VpcEndpointSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = VpcEndpointStatus(ev)
+			return nil
+		case schemas.VpcEndpointSummary_VpcEndpointId:
+			v.VpcEndpointId = new(string)
+			return d.ReadString(schemas.VpcEndpointSummary_VpcEndpointId, v.VpcEndpointId)
+		case schemas.VpcEndpointSummary_VpcEndpointOwner:
+			v.VpcEndpointOwner = new(string)
+			return d.ReadString(schemas.VpcEndpointSummary_VpcEndpointOwner, v.VpcEndpointOwner)
+		}
+		return nil
+	})
+}
+
 // Options to specify the subnets and security groups for VPC endpoint. For more
 // information, see [VPC Endpoints for Amazon Elasticsearch Service Domains].
 //
@@ -1896,6 +6344,32 @@ type VPCOptions struct {
 	noSmithyDocumentSerde
 }
 
+func (v *VPCOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VPCOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VPCOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SecurityGroupIds != nil {
+		serializeStringList(s, schemas.VPCOptions_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetIds != nil {
+		serializeStringList(s, schemas.VPCOptions_SubnetIds, v.SubnetIds)
+	}
+}
+func (v *VPCOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VPCOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VPCOptions_SecurityGroupIds:
+			return deserializeStringList(d, schemas.VPCOptions_SecurityGroupIds, &v.SecurityGroupIds)
+		case schemas.VPCOptions_SubnetIds:
+			return deserializeStringList(d, schemas.VPCOptions_SubnetIds, &v.SubnetIds)
+		}
+		return nil
+	})
+}
+
 // Specifies the zone awareness configuration for the domain cluster, such as the
 // number of availability zones.
 type ZoneAwarenessConfig struct {
@@ -1908,4 +6382,38 @@ type ZoneAwarenessConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ZoneAwarenessConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ZoneAwarenessConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ZoneAwarenessConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZoneCount != nil {
+		s.WriteInt32(schemas.ZoneAwarenessConfig_AvailabilityZoneCount, *v.AvailabilityZoneCount)
+	}
+}
+func (v *ZoneAwarenessConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ZoneAwarenessConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ZoneAwarenessConfig_AvailabilityZoneCount:
+			v.AvailabilityZoneCount = new(int32)
+			return d.ReadInt32(schemas.ZoneAwarenessConfig_AvailabilityZoneCount, v.AvailabilityZoneCount)
+		}
+		return nil
+	})
+}
+
 type noSmithyDocumentSerde = smithydocument.NoSerde
+
+// UnknownUnionMember is returned when a union member is returned over the wire,
+// but has an unknown tag.
+type UnknownUnionMember struct {
+	Tag   string
+	Value []byte
+
+	noSmithyDocumentSerde
+}
+
+func (*UnknownUnionMember) isCatalogConfiguration() {}
+func (*UnknownUnionMember) isRetentionOptions()     {}

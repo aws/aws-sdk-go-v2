@@ -1,0 +1,5 @@
+POST /InsertAdBreak
+
+Content-Type: application/json
+
+{"adBreakId":"__AdBreakId__","channelArn":"__ChannelArn__","durationSeconds":1,"targetStartAt":"2000-01-01T00:00:00Z"}

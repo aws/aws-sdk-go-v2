@@ -1,0 +1,7 @@
+POST /service/OvertureService/operation/DescribeConnections
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿lconnectionIdp__ConnectionId__jmaxResultsinextTokenm__NextToken__ÿ

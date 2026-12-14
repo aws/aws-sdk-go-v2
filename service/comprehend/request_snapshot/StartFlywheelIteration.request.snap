@@ -1,0 +1,7 @@
+POST /service/Comprehend_20171127/operation/StartFlywheelIteration
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿rClientRequestTokenv__ClientRequestToken__kFlywheelArno__FlywheelArn__ÿ

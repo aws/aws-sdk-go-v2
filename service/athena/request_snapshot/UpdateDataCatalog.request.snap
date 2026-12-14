@@ -1,0 +1,5 @@
+PATCH /data-catalogs/__Name__
+
+Content-Type: application/json
+
+{"Description":"__Description__","Parameters":{"key0":"__Value__"},"Type":"LAMBDA"}

@@ -278,6 +278,18 @@ func TestCheckSnapshot_DeleteStackSet(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteTypePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteTypePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteTypePolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeregisterType(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeregisterType(context.Background(), nil, func(o *Options) {
@@ -662,6 +674,18 @@ func TestCheckSnapshot_GetTemplateSummary(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetTypePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetTypePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetTypePolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ImportStacksToStackSet(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ImportStacksToStackSet(context.Background(), nil, func(o *Options) {
@@ -938,6 +962,18 @@ func TestCheckSnapshot_PublishType(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_PutTypePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutTypePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutTypePolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_RecordHandlerProgress(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.RecordHandlerProgress(context.Background(), nil, func(o *Options) {
@@ -974,11 +1010,35 @@ func TestCheckSnapshot_RegisterType(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_RemoveAlias(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RemoveAlias(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "RemoveAlias")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_RollbackStack(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.RollbackStack(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "RollbackStack")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_SetAlias(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SetAlias(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "SetAlias")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1350,6 +1410,18 @@ func TestUpdateSnapshot_DeleteStackSet(t *testing.T) {
 	_, err := svc.DeleteStackSet(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteStackSet")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteTypePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteTypePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteTypePolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1741,6 +1813,18 @@ func TestUpdateSnapshot_GetTemplateSummary(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetTypePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetTypePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetTypePolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ImportStacksToStackSet(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ImportStacksToStackSet(context.Background(), nil, func(o *Options) {
@@ -2017,6 +2101,18 @@ func TestUpdateSnapshot_PublishType(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_PutTypePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutTypePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutTypePolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_RecordHandlerProgress(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.RecordHandlerProgress(context.Background(), nil, func(o *Options) {
@@ -2053,11 +2149,35 @@ func TestUpdateSnapshot_RegisterType(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_RemoveAlias(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RemoveAlias(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "RemoveAlias")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_RollbackStack(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.RollbackStack(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "RollbackStack")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_SetAlias(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SetAlias(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "SetAlias")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

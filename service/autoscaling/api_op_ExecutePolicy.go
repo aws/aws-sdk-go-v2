@@ -4,10 +4,9 @@ package autoscaling
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/autoscaling/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Executes the specified policy. This can be useful for testing the design of
@@ -66,6 +65,52 @@ type ExecutePolicyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ExecutePolicyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExecutePolicyType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExecutePolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoScalingGroupName != nil {
+		s.WriteString(schemas.ExecutePolicyType_AutoScalingGroupName, *v.AutoScalingGroupName)
+	}
+	if v.BreachThreshold != nil {
+		s.WriteFloat64(schemas.ExecutePolicyType_BreachThreshold, *v.BreachThreshold)
+	}
+	if v.HonorCooldown != nil {
+		s.WriteBool(schemas.ExecutePolicyType_HonorCooldown, *v.HonorCooldown)
+	}
+	if v.MetricValue != nil {
+		s.WriteFloat64(schemas.ExecutePolicyType_MetricValue, *v.MetricValue)
+	}
+	if v.PolicyName != nil {
+		s.WriteString(schemas.ExecutePolicyType_PolicyName, *v.PolicyName)
+	}
+}
+func (v *ExecutePolicyInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExecutePolicyType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExecutePolicyType_AutoScalingGroupName:
+			v.AutoScalingGroupName = new(string)
+			return d.ReadString(schemas.ExecutePolicyType_AutoScalingGroupName, v.AutoScalingGroupName)
+		case schemas.ExecutePolicyType_BreachThreshold:
+			v.BreachThreshold = new(float64)
+			return d.ReadFloat64(schemas.ExecutePolicyType_BreachThreshold, v.BreachThreshold)
+		case schemas.ExecutePolicyType_HonorCooldown:
+			v.HonorCooldown = new(bool)
+			return d.ReadBool(schemas.ExecutePolicyType_HonorCooldown, v.HonorCooldown)
+		case schemas.ExecutePolicyType_MetricValue:
+			v.MetricValue = new(float64)
+			return d.ReadFloat64(schemas.ExecutePolicyType_MetricValue, v.MetricValue)
+		case schemas.ExecutePolicyType_PolicyName:
+			v.PolicyName = new(string)
+			return d.ReadString(schemas.ExecutePolicyType_PolicyName, v.PolicyName)
+		}
+		return nil
+	})
+}
+
 type ExecutePolicyOutput struct {
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -73,77 +118,42 @@ type ExecutePolicyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ExecutePolicyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExecutePolicyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *ExecutePolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationExecutePolicyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ExecutePolicy, schemas.ExecutePolicyType, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpExecutePolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ExecutePolicy, schemas.ExecutePolicyType, nil), output: &ExecutePolicyOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpExecutePolicy{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ExecutePolicy"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpExecutePolicyValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opExecutePolicy(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -158,22 +168,8 @@ func (c *Client) addOperationExecutePolicyMiddlewares(stack *middleware.Stack, o
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opExecutePolicy(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ExecutePolicy",
-	}
 }

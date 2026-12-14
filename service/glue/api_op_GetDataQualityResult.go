@@ -4,11 +4,10 @@ package glue
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/glue/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/glue/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -38,6 +37,18 @@ type GetDataQualityResultInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetDataQualityResultInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetDataQualityResultRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetDataQualityResultInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ResultId != nil {
+		s.WriteString(schemas.GetDataQualityResultRequest_ResultId, *v.ResultId)
+	}
+}
+
 // The response for the data quality result.
 type GetDataQualityResultOutput struct {
 
@@ -53,6 +64,10 @@ type GetDataQualityResultOutput struct {
 	// The date and time when the run for this data quality result was completed.
 	CompletedOn *time.Time
 
+	// The name of the data quality evaluation configuration that started the
+	// evaluation run, returned when EvaluationRunMode is EVALUATION_CONFIG .
+	DataQualityEvaluationConfig *string
+
 	// The table associated with the data quality result, if any.
 	DataSource *types.DataSource
 
@@ -61,14 +76,20 @@ type GetDataQualityResultOutput struct {
 	// of multiple nodes, the evaluationContext can differentiate the nodes.
 	EvaluationContext *string
 
+	// How the evaluation run that produced the result started: ON_DEMAND for a run
+	// started by StartDataQualityRulesetEvaluationRun , or EVALUATION_CONFIG for a
+	// run started by a data quality evaluation configuration. Not returned for results
+	// that no evaluation run produced, such as results from any ETL job.
+	EvaluationRunMode types.DataQualityEvaluationRunMode
+
 	// The job name associated with the data quality result, if any.
 	JobName *string
 
 	// The job run ID associated with the data quality result, if any.
 	JobRunId *string
 
-	// A list of DataQualityObservation objects representing the observations
-	// generated after evaluating the rules and analyzers.
+	// A list of DataQualityObservation objects representing the anomaly detection
+	// observations generated after evaluating the rules and analyzers.
 	Observations []types.DataQualityObservation
 
 	// The Profile ID for the data quality result.
@@ -99,77 +120,149 @@ type GetDataQualityResultOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetDataQualityResultOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetDataQualityResultResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetDataQualityResultOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AggregatedMetrics != nil {
+		s.WriteStruct(schemas.GetDataQualityResultResponse_AggregatedMetrics)
+		v.AggregatedMetrics.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AnalyzerResults != nil {
+		serializeDataQualityAnalyzerResults(s, schemas.GetDataQualityResultResponse_AnalyzerResults, v.AnalyzerResults)
+	}
+	if v.CompletedOn != nil {
+		s.WriteTime(schemas.GetDataQualityResultResponse_CompletedOn, *v.CompletedOn)
+	}
+	if v.DataQualityEvaluationConfig != nil {
+		s.WriteString(schemas.GetDataQualityResultResponse_DataQualityEvaluationConfig, *v.DataQualityEvaluationConfig)
+	}
+	if v.DataSource != nil {
+		s.WriteStruct(schemas.GetDataQualityResultResponse_DataSource)
+		v.DataSource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EvaluationContext != nil {
+		s.WriteString(schemas.GetDataQualityResultResponse_EvaluationContext, *v.EvaluationContext)
+	}
+	if v.EvaluationRunMode != "" {
+		s.WriteString(schemas.GetDataQualityResultResponse_EvaluationRunMode, string(v.EvaluationRunMode))
+	}
+	if v.JobName != nil {
+		s.WriteString(schemas.GetDataQualityResultResponse_JobName, *v.JobName)
+	}
+	if v.JobRunId != nil {
+		s.WriteString(schemas.GetDataQualityResultResponse_JobRunId, *v.JobRunId)
+	}
+	if v.Observations != nil {
+		serializeDataQualityObservations(s, schemas.GetDataQualityResultResponse_Observations, v.Observations)
+	}
+	if v.ProfileId != nil {
+		s.WriteString(schemas.GetDataQualityResultResponse_ProfileId, *v.ProfileId)
+	}
+	if v.ResultId != nil {
+		s.WriteString(schemas.GetDataQualityResultResponse_ResultId, *v.ResultId)
+	}
+	if v.RuleResults != nil {
+		serializeDataQualityRuleResults(s, schemas.GetDataQualityResultResponse_RuleResults, v.RuleResults)
+	}
+	if v.RulesetEvaluationRunId != nil {
+		s.WriteString(schemas.GetDataQualityResultResponse_RulesetEvaluationRunId, *v.RulesetEvaluationRunId)
+	}
+	if v.RulesetName != nil {
+		s.WriteString(schemas.GetDataQualityResultResponse_RulesetName, *v.RulesetName)
+	}
+	if v.Score != nil {
+		s.WriteFloat64(schemas.GetDataQualityResultResponse_Score, *v.Score)
+	}
+	if v.StartedOn != nil {
+		s.WriteTime(schemas.GetDataQualityResultResponse_StartedOn, *v.StartedOn)
+	}
+}
+func (v *GetDataQualityResultOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetDataQualityResultResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetDataQualityResultResponse_AggregatedMetrics:
+			v.AggregatedMetrics = &types.DataQualityAggregatedMetrics{}
+			return v.AggregatedMetrics.Deserialize(d)
+		case schemas.GetDataQualityResultResponse_AnalyzerResults:
+			return deserializeDataQualityAnalyzerResults(d, schemas.GetDataQualityResultResponse_AnalyzerResults, &v.AnalyzerResults)
+		case schemas.GetDataQualityResultResponse_CompletedOn:
+			v.CompletedOn = new(time.Time)
+			return d.ReadTime(schemas.GetDataQualityResultResponse_CompletedOn, v.CompletedOn)
+		case schemas.GetDataQualityResultResponse_DataQualityEvaluationConfig:
+			v.DataQualityEvaluationConfig = new(string)
+			return d.ReadString(schemas.GetDataQualityResultResponse_DataQualityEvaluationConfig, v.DataQualityEvaluationConfig)
+		case schemas.GetDataQualityResultResponse_DataSource:
+			v.DataSource = &types.DataSource{}
+			return v.DataSource.Deserialize(d)
+		case schemas.GetDataQualityResultResponse_EvaluationContext:
+			v.EvaluationContext = new(string)
+			return d.ReadString(schemas.GetDataQualityResultResponse_EvaluationContext, v.EvaluationContext)
+		case schemas.GetDataQualityResultResponse_EvaluationRunMode:
+			var ev string
+			if err := d.ReadString(schemas.GetDataQualityResultResponse_EvaluationRunMode, &ev); err != nil {
+				return err
+			}
+			v.EvaluationRunMode = types.DataQualityEvaluationRunMode(ev)
+			return nil
+		case schemas.GetDataQualityResultResponse_JobName:
+			v.JobName = new(string)
+			return d.ReadString(schemas.GetDataQualityResultResponse_JobName, v.JobName)
+		case schemas.GetDataQualityResultResponse_JobRunId:
+			v.JobRunId = new(string)
+			return d.ReadString(schemas.GetDataQualityResultResponse_JobRunId, v.JobRunId)
+		case schemas.GetDataQualityResultResponse_Observations:
+			return deserializeDataQualityObservations(d, schemas.GetDataQualityResultResponse_Observations, &v.Observations)
+		case schemas.GetDataQualityResultResponse_ProfileId:
+			v.ProfileId = new(string)
+			return d.ReadString(schemas.GetDataQualityResultResponse_ProfileId, v.ProfileId)
+		case schemas.GetDataQualityResultResponse_ResultId:
+			v.ResultId = new(string)
+			return d.ReadString(schemas.GetDataQualityResultResponse_ResultId, v.ResultId)
+		case schemas.GetDataQualityResultResponse_RuleResults:
+			return deserializeDataQualityRuleResults(d, schemas.GetDataQualityResultResponse_RuleResults, &v.RuleResults)
+		case schemas.GetDataQualityResultResponse_RulesetEvaluationRunId:
+			v.RulesetEvaluationRunId = new(string)
+			return d.ReadString(schemas.GetDataQualityResultResponse_RulesetEvaluationRunId, v.RulesetEvaluationRunId)
+		case schemas.GetDataQualityResultResponse_RulesetName:
+			v.RulesetName = new(string)
+			return d.ReadString(schemas.GetDataQualityResultResponse_RulesetName, v.RulesetName)
+		case schemas.GetDataQualityResultResponse_Score:
+			v.Score = new(float64)
+			return d.ReadFloat64(schemas.GetDataQualityResultResponse_Score, v.Score)
+		case schemas.GetDataQualityResultResponse_StartedOn:
+			v.StartedOn = new(time.Time)
+			return d.ReadTime(schemas.GetDataQualityResultResponse_StartedOn, v.StartedOn)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetDataQualityResultMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetDataQualityResult, schemas.GetDataQualityResultRequest, schemas.GetDataQualityResultResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpGetDataQualityResult{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetDataQualityResult, schemas.GetDataQualityResultRequest, schemas.GetDataQualityResultResponse), output: &GetDataQualityResultOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpGetDataQualityResult{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetDataQualityResult"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetDataQualityResultValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetDataQualityResult(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -184,22 +277,8 @@ func (c *Client) addOperationGetDataQualityResultMiddlewares(stack *middleware.S
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetDataQualityResult(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetDataQualityResult",
-	}
 }

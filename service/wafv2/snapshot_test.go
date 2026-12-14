@@ -314,6 +314,30 @@ func TestCheckSnapshot_GetDecryptedAPIKey(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetEvent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetEvent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetEvent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetEventActor(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetEventActor(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetEventActor")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetIPSet(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetIPSet(context.Background(), nil, func(o *Options) {
@@ -391,6 +415,42 @@ func TestCheckSnapshot_GetRegexPatternSet(t *testing.T) {
 	_, err := svc.GetRegexPatternSet(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetRegexPatternSet")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetRevenueStatistics(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetRevenueStatistics(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetRevenueStatistics")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetRevenueStatisticsSummary(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetRevenueStatisticsSummary(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetRevenueStatisticsSummary")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetRevenueStatisticsTimeSeries(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetRevenueStatisticsTimeSeries(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetRevenueStatisticsTimeSeries")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -494,6 +554,42 @@ func TestCheckSnapshot_ListAvailableManagedRuleGroupVersions(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListEventActors(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListEventActors(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListEventActors")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListEvents(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListEvents(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListEvents")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListEventsByWebACL(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListEventsByWebACL(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListEventsByWebACL")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListIPSets(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListIPSets(context.Background(), nil, func(o *Options) {
@@ -571,6 +667,18 @@ func TestCheckSnapshot_ListRuleGroups(t *testing.T) {
 	_, err := svc.ListRuleGroups(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListRuleGroups")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListSettlementRecords(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListSettlementRecords(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListSettlementRecords")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -973,6 +1081,30 @@ func TestUpdateSnapshot_GetDecryptedAPIKey(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetEvent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetEvent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetEvent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetEventActor(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetEventActor(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetEventActor")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetIPSet(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetIPSet(context.Background(), nil, func(o *Options) {
@@ -1050,6 +1182,42 @@ func TestUpdateSnapshot_GetRegexPatternSet(t *testing.T) {
 	_, err := svc.GetRegexPatternSet(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetRegexPatternSet")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetRevenueStatistics(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetRevenueStatistics(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetRevenueStatistics")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetRevenueStatisticsSummary(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetRevenueStatisticsSummary(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetRevenueStatisticsSummary")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetRevenueStatisticsTimeSeries(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetRevenueStatisticsTimeSeries(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetRevenueStatisticsTimeSeries")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1153,6 +1321,42 @@ func TestUpdateSnapshot_ListAvailableManagedRuleGroupVersions(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListEventActors(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListEventActors(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListEventActors")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListEvents(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListEvents(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListEvents")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListEventsByWebACL(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListEventsByWebACL(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListEventsByWebACL")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListIPSets(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListIPSets(context.Background(), nil, func(o *Options) {
@@ -1230,6 +1434,18 @@ func TestUpdateSnapshot_ListRuleGroups(t *testing.T) {
 	_, err := svc.ListRuleGroups(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListRuleGroups")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListSettlementRecords(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListSettlementRecords(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListSettlementRecords")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

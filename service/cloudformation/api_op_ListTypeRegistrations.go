@@ -5,10 +5,10 @@ package cloudformation
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudformation/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns a list of registration tokens for the specified extension(s).
@@ -62,6 +62,33 @@ type ListTypeRegistrationsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListTypeRegistrationsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListTypeRegistrationsInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListTypeRegistrationsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListTypeRegistrationsInput_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListTypeRegistrationsInput_NextToken, *v.NextToken)
+	}
+	if v.RegistrationStatusFilter != "" {
+		s.WriteString(schemas.ListTypeRegistrationsInput_RegistrationStatusFilter, string(v.RegistrationStatusFilter))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.ListTypeRegistrationsInput_Type, string(v.Type))
+	}
+	if v.TypeArn != nil {
+		s.WriteString(schemas.ListTypeRegistrationsInput_TypeArn, *v.TypeArn)
+	}
+	if v.TypeName != nil {
+		s.WriteString(schemas.ListTypeRegistrationsInput_TypeName, *v.TypeName)
+	}
+}
+
 type ListTypeRegistrationsOutput struct {
 
 	// If the request doesn't return all the remaining results, NextToken is set to a
@@ -81,74 +108,50 @@ type ListTypeRegistrationsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListTypeRegistrationsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListTypeRegistrationsOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListTypeRegistrationsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListTypeRegistrationsOutput_NextToken, *v.NextToken)
+	}
+	if v.RegistrationTokenList != nil {
+		serializeRegistrationTokenList(s, schemas.ListTypeRegistrationsOutput_RegistrationTokenList, v.RegistrationTokenList)
+	}
+}
+func (v *ListTypeRegistrationsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListTypeRegistrationsOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListTypeRegistrationsOutput_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListTypeRegistrationsOutput_NextToken, v.NextToken)
+		case schemas.ListTypeRegistrationsOutput_RegistrationTokenList:
+			return deserializeRegistrationTokenList(d, schemas.ListTypeRegistrationsOutput_RegistrationTokenList, &v.RegistrationTokenList)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListTypeRegistrationsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListTypeRegistrations, schemas.ListTypeRegistrationsInput, schemas.ListTypeRegistrationsOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpListTypeRegistrations{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListTypeRegistrations, schemas.ListTypeRegistrationsInput, schemas.ListTypeRegistrationsOutput), output: &ListTypeRegistrationsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpListTypeRegistrations{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListTypeRegistrations"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListTypeRegistrations(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -161,12 +164,6 @@ func (c *Client) addOperationListTypeRegistrationsMiddlewares(stack *middleware.
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -271,11 +268,3 @@ type ListTypeRegistrationsAPIClient interface {
 }
 
 var _ ListTypeRegistrationsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListTypeRegistrations(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListTypeRegistrations",
-	}
-}

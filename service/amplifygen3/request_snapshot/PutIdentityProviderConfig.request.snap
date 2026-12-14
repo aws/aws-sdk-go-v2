@@ -1,0 +1,5 @@
+PUT /apps/__AppName__/identity-provider-config
+
+Content-Type: application/json
+
+{"ClientToken":"__ClientToken__","IdentityProviderConfig":{"Oidc":{"AuthorizationEndpoint":"__AuthorizationEndpoint__","AuthorizeRequestParams":{"key0":"__Value__"},"ClientId":"__ClientId__","ClientSecret":"__ClientSecret__","GrantType":"CODE","IssuerUrl":"__IssuerUrl__","RefreshTokenStrategy":"OFFLINE_ACCESS_SCOPE","TokenEndpoint":"__TokenEndpoint__","TokenRequestParams":{"key0":"__Value__"},"TokenType":"ID","TokenValidations":["__Member__","__Member__"]}},"IdentityProviderName":"__IdentityProviderName__"}

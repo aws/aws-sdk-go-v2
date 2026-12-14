@@ -11,6 +11,7 @@ const (
 	AcceleratorNameL4               AcceleratorName = "l4"
 	AcceleratorNameL40s             AcceleratorName = "l40s"
 	AcceleratorNameRtxProServer6000 AcceleratorName = "rtx-pro-server-6000"
+	AcceleratorNameRtxPro4500       AcceleratorName = "rtx-pro-4500"
 )
 
 // Values returns all known values for AcceleratorName. Note that this can be
@@ -24,6 +25,7 @@ func (AcceleratorName) Values() []AcceleratorName {
 		"l4",
 		"l40s",
 		"rtx-pro-server-6000",
+		"rtx-pro-4500",
 	}
 }
 
@@ -31,7 +33,6 @@ type AcceleratorType string
 
 // Enum values for AcceleratorType
 const (
-	// GPU accelerator type.
 	AcceleratorTypeGpu AcceleratorType = "gpu"
 )
 
@@ -535,6 +536,23 @@ func (DesiredWorkerStatus) Values() []DesiredWorkerStatus {
 	}
 }
 
+type EbsVolumeType string
+
+// Enum values for EbsVolumeType
+const (
+	EbsVolumeTypeGp3 EbsVolumeType = "gp3"
+)
+
+// Values returns all known values for EbsVolumeType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EbsVolumeType) Values() []EbsVolumeType {
+	return []EbsVolumeType{
+		"gp3",
+	}
+}
+
 type Ec2MarketType string
 
 // Enum values for Ec2MarketType
@@ -591,6 +609,23 @@ func (FileSystemLocationType) Values() []FileSystemLocationType {
 	return []FileSystemLocationType{
 		"SHARED",
 		"LOCAL",
+	}
+}
+
+type FleetSoftwareAddOnName string
+
+// Enum values for FleetSoftwareAddOnName
+const (
+	FleetSoftwareAddOnNameDocker FleetSoftwareAddOnName = "docker"
+)
+
+// Values returns all known values for FleetSoftwareAddOnName. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FleetSoftwareAddOnName) Values() []FleetSoftwareAddOnName {
+	return []FleetSoftwareAddOnName{
+		"docker",
 	}
 }
 
@@ -808,6 +843,29 @@ func (MembershipLevel) Values() []MembershipLevel {
 		"CONTRIBUTOR",
 		"OWNER",
 		"MANAGER",
+	}
+}
+
+type MembershipResourceType string
+
+// Enum values for MembershipResourceType
+const (
+	MembershipResourceTypeFarm  MembershipResourceType = "FARM"
+	MembershipResourceTypeQueue MembershipResourceType = "QUEUE"
+	MembershipResourceTypeFleet MembershipResourceType = "FLEET"
+	MembershipResourceTypeJob   MembershipResourceType = "JOB"
+)
+
+// Values returns all known values for MembershipResourceType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MembershipResourceType) Values() []MembershipResourceType {
+	return []MembershipResourceType{
+		"FARM",
+		"QUEUE",
+		"FLEET",
+		"JOB",
 	}
 }
 
@@ -1481,8 +1539,9 @@ type UsageType string
 
 // Enum values for UsageType
 const (
-	UsageTypeCompute UsageType = "COMPUTE"
-	UsageTypeLicense UsageType = "LICENSE"
+	UsageTypeCompute          UsageType = "COMPUTE"
+	UsageTypeLicense          UsageType = "LICENSE"
+	UsageTypePersistentVolume UsageType = "PERSISTENT_VOLUME"
 )
 
 // Values returns all known values for UsageType. Note that this can be expanded
@@ -1493,6 +1552,7 @@ func (UsageType) Values() []UsageType {
 	return []UsageType{
 		"COMPUTE",
 		"LICENSE",
+		"PERSISTENT_VOLUME",
 	}
 }
 
@@ -1516,6 +1576,31 @@ func (ValidationExceptionReason) Values() []ValidationExceptionReason {
 		"CANNOT_PARSE",
 		"FIELD_VALIDATION_FAILED",
 		"OTHER",
+	}
+}
+
+type VolumeState string
+
+// Enum values for VolumeState
+const (
+	VolumeStatePendingCreation   VolumeState = "PENDING_CREATION"
+	VolumeStatePendingAttachment VolumeState = "PENDING_ATTACHMENT"
+	VolumeStateInUse             VolumeState = "IN_USE"
+	VolumeStateAvailable         VolumeState = "AVAILABLE"
+	VolumeStatePendingDeletion   VolumeState = "PENDING_DELETION"
+)
+
+// Values returns all known values for VolumeState. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VolumeState) Values() []VolumeState {
+	return []VolumeState{
+		"PENDING_CREATION",
+		"PENDING_ATTACHMENT",
+		"IN_USE",
+		"AVAILABLE",
+		"PENDING_DELETION",
 	}
 }
 

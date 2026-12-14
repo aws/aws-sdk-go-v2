@@ -1,0 +1,5 @@
+POST /CompleteOAuthSessionBinding
+
+Content-Type: application/json
+
+{"sessionUri":"__SessionUri__"}

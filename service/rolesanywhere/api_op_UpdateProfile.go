@@ -4,11 +4,10 @@ package rolesanywhere
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rolesanywhere/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rolesanywhere/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Updates a profile, a list of the roles that IAM Roles Anywhere service is
@@ -33,7 +32,15 @@ func (c *Client) UpdateProfile(ctx context.Context, params *UpdateProfileInput, 
 
 type UpdateProfileInput struct {
 
-	// The unique identifier of the profile.
+	// The profile to act on. You can specify one of the following:
+	//
+	//   - The profile ID.
+	//
+	//   - The profile ARN.
+	//
+	//   - The alias ARN of the profile.
+	//
+	// An ARN must be for a profile in your account and Region.
 	//
 	// This member is required.
 	ProfileId *string
@@ -41,6 +48,32 @@ type UpdateProfileInput struct {
 	// Used to determine if a custom role session name will be accepted in a temporary
 	// credential request.
 	AcceptRoleSessionName *bool
+
+	// The alias for the profile.
+	//
+	// You can use this parameter in the following ways:
+	//
+	//   - To set or change the alias, specify the new alias name. After the change,
+	//   the previous alias ARN no longer identifies the resource. You can then assign
+	//   the previous alias to another resource of the same type. A change can take a
+	//   short time to take effect for requests that use an alias ARN.
+	//
+	//   - To remove the alias, specify an empty string.
+	//
+	//   - To keep the current alias, omit this parameter.
+	//
+	// An alias name contains 1 to 256 characters. It must begin with a letter (A-Z or
+	// a-z). It can contain only letters (A-Z and a-z), numbers (0-9), underscores (_),
+	// hyphens (-), and forward slashes (/). A forward slash can appear only between
+	// two other characters, so an alias name can't end with a forward slash or contain
+	// two in a row. Alias names that begin with aws/ , in any combination of uppercase
+	// and lowercase letters, are reserved. Alias names are case sensitive.
+	//
+	// The alias name must be unique among resources of the same type in your account
+	// and Region. If another resource of the same type already has the alias, the
+	// request fails with a ValidationException . An invalid or reserved alias name
+	// also causes a ValidationException .
+	AliasName *string
 
 	//  Used to determine how long sessions vended using this profile are valid for.
 	// See the Expiration section of the [CreateSession API documentation] page for more details. In requests, if this
@@ -63,7 +96,82 @@ type UpdateProfileInput struct {
 	// credentials.
 	SessionPolicy *string
 
+	// The trusted identity propagation (TIP) settings for the profile. The settings
+	// that you specify replace the current settings, and a field that you omit returns
+	// to its default. If you omit this parameter, the TIP settings don't change.
+	TipConfiguration *types.TipConfiguration
+
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateProfileInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateProfileRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateProfileInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceptRoleSessionName != nil {
+		s.WriteBool(schemas.UpdateProfileRequest_acceptRoleSessionName, *v.AcceptRoleSessionName)
+	}
+	if v.AliasName != nil {
+		s.WriteString(schemas.UpdateProfileRequest_aliasName, *v.AliasName)
+	}
+	if v.DurationSeconds != nil {
+		s.WriteInt32(schemas.UpdateProfileRequest_durationSeconds, *v.DurationSeconds)
+	}
+	if v.ManagedPolicyArns != nil {
+		serializeManagedPolicyList(s, schemas.UpdateProfileRequest_managedPolicyArns, v.ManagedPolicyArns)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.UpdateProfileRequest_name, *v.Name)
+	}
+	if v.ProfileId != nil {
+		s.WriteString(schemas.UpdateProfileRequest_profileId, *v.ProfileId)
+	}
+	if v.RoleArns != nil {
+		serializeRoleArnList(s, schemas.UpdateProfileRequest_roleArns, v.RoleArns)
+	}
+	if v.SessionPolicy != nil {
+		s.WriteString(schemas.UpdateProfileRequest_sessionPolicy, *v.SessionPolicy)
+	}
+	if v.TipConfiguration != nil {
+		s.WriteStruct(schemas.UpdateProfileRequest_tipConfiguration)
+		v.TipConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateProfileInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateProfileRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateProfileRequest_acceptRoleSessionName:
+			v.AcceptRoleSessionName = new(bool)
+			return d.ReadBool(schemas.UpdateProfileRequest_acceptRoleSessionName, v.AcceptRoleSessionName)
+		case schemas.UpdateProfileRequest_aliasName:
+			v.AliasName = new(string)
+			return d.ReadString(schemas.UpdateProfileRequest_aliasName, v.AliasName)
+		case schemas.UpdateProfileRequest_durationSeconds:
+			v.DurationSeconds = new(int32)
+			return d.ReadInt32(schemas.UpdateProfileRequest_durationSeconds, v.DurationSeconds)
+		case schemas.UpdateProfileRequest_managedPolicyArns:
+			return deserializeManagedPolicyList(d, schemas.UpdateProfileRequest_managedPolicyArns, &v.ManagedPolicyArns)
+		case schemas.UpdateProfileRequest_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.UpdateProfileRequest_name, v.Name)
+		case schemas.UpdateProfileRequest_profileId:
+			v.ProfileId = new(string)
+			return d.ReadString(schemas.UpdateProfileRequest_profileId, v.ProfileId)
+		case schemas.UpdateProfileRequest_roleArns:
+			return deserializeRoleArnList(d, schemas.UpdateProfileRequest_roleArns, &v.RoleArns)
+		case schemas.UpdateProfileRequest_sessionPolicy:
+			v.SessionPolicy = new(string)
+			return d.ReadString(schemas.UpdateProfileRequest_sessionPolicy, v.SessionPolicy)
+		case schemas.UpdateProfileRequest_tipConfiguration:
+			v.TipConfiguration = &types.TipConfiguration{}
+			return v.TipConfiguration.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 type UpdateProfileOutput struct {
@@ -77,77 +185,50 @@ type UpdateProfileOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateProfileOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProfileDetailResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateProfileOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Profile != nil {
+		s.WriteStruct(schemas.ProfileDetailResponse_profile)
+		v.Profile.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateProfileOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProfileDetailResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProfileDetailResponse_profile:
+			v.Profile = &types.ProfileDetail{}
+			return v.Profile.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateProfileMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateProfile, schemas.UpdateProfileRequest, schemas.ProfileDetailResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpUpdateProfile{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateProfile, schemas.UpdateProfileRequest, schemas.ProfileDetailResponse), output: &UpdateProfileOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpUpdateProfile{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateProfile"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateProfileValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateProfile(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -162,22 +243,8 @@ func (c *Client) addOperationUpdateProfileMiddlewares(stack *middleware.Stack, o
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateProfile(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateProfile",
-	}
 }

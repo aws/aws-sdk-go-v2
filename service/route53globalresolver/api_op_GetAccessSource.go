@@ -4,11 +4,10 @@ package route53globalresolver
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/route53globalresolver/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53globalresolver/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -44,17 +43,24 @@ type GetAccessSourceInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetAccessSourceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetAccessSourceInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetAccessSourceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessSourceId != nil {
+		s.WriteString(schemas.GetAccessSourceInput_accessSourceId, *v.AccessSourceId)
+	}
+}
+
 type GetAccessSourceOutput struct {
 
 	// The Amazon Resource Name (ARN) of the access source.
 	//
 	// This member is required.
 	Arn *string
-
-	// The IP range for the rule's parameters in CIDR notation.
-	//
-	// This member is required.
-	Cidr *string
 
 	// The time and date the rule was created.
 	//
@@ -71,11 +77,6 @@ type GetAccessSourceOutput struct {
 	// This member is required.
 	Id *string
 
-	// The IP address type.
-	//
-	// This member is required.
-	IpAddressType types.IpAddressType
-
 	// The protocol determines how data is transmitted to a Global Resolver instance.
 	//
 	// This member is required.
@@ -91,8 +92,20 @@ type GetAccessSourceOutput struct {
 	// This member is required.
 	UpdatedAt *time.Time
 
+	// The IP range for the rule's parameters in CIDR notation.
+	Cidr *string
+
+	// The ID of the core network endpoint associated with this access source.
+	CoreNetworkEndpointId *string
+
+	// The IP address type.
+	IpAddressType types.IpAddressType
+
 	// Name for the access source.
 	Name *string
+
+	// The name of the segment associated with this access source.
+	Segment *string
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -100,77 +113,126 @@ type GetAccessSourceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetAccessSourceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetAccessSourceOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetAccessSourceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.GetAccessSourceOutput_arn, *v.Arn)
+	}
+	if v.Cidr != nil {
+		s.WriteString(schemas.GetAccessSourceOutput_cidr, *v.Cidr)
+	}
+	if v.CoreNetworkEndpointId != nil {
+		s.WriteString(schemas.GetAccessSourceOutput_coreNetworkEndpointId, *v.CoreNetworkEndpointId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GetAccessSourceOutput_createdAt, *v.CreatedAt)
+	}
+	if v.DnsViewId != nil {
+		s.WriteString(schemas.GetAccessSourceOutput_dnsViewId, *v.DnsViewId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.GetAccessSourceOutput_id, *v.Id)
+	}
+	if v.IpAddressType != "" {
+		s.WriteString(schemas.GetAccessSourceOutput_ipAddressType, string(v.IpAddressType))
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GetAccessSourceOutput_name, *v.Name)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.GetAccessSourceOutput_protocol, string(v.Protocol))
+	}
+	if v.Segment != nil {
+		s.WriteString(schemas.GetAccessSourceOutput_segment, *v.Segment)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GetAccessSourceOutput_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.GetAccessSourceOutput_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *GetAccessSourceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetAccessSourceOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetAccessSourceOutput_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.GetAccessSourceOutput_arn, v.Arn)
+		case schemas.GetAccessSourceOutput_cidr:
+			v.Cidr = new(string)
+			return d.ReadString(schemas.GetAccessSourceOutput_cidr, v.Cidr)
+		case schemas.GetAccessSourceOutput_coreNetworkEndpointId:
+			v.CoreNetworkEndpointId = new(string)
+			return d.ReadString(schemas.GetAccessSourceOutput_coreNetworkEndpointId, v.CoreNetworkEndpointId)
+		case schemas.GetAccessSourceOutput_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetAccessSourceOutput_createdAt, v.CreatedAt)
+		case schemas.GetAccessSourceOutput_dnsViewId:
+			v.DnsViewId = new(string)
+			return d.ReadString(schemas.GetAccessSourceOutput_dnsViewId, v.DnsViewId)
+		case schemas.GetAccessSourceOutput_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.GetAccessSourceOutput_id, v.Id)
+		case schemas.GetAccessSourceOutput_ipAddressType:
+			var ev string
+			if err := d.ReadString(schemas.GetAccessSourceOutput_ipAddressType, &ev); err != nil {
+				return err
+			}
+			v.IpAddressType = types.IpAddressType(ev)
+			return nil
+		case schemas.GetAccessSourceOutput_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GetAccessSourceOutput_name, v.Name)
+		case schemas.GetAccessSourceOutput_protocol:
+			var ev string
+			if err := d.ReadString(schemas.GetAccessSourceOutput_protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = types.DnsProtocol(ev)
+			return nil
+		case schemas.GetAccessSourceOutput_segment:
+			v.Segment = new(string)
+			return d.ReadString(schemas.GetAccessSourceOutput_segment, v.Segment)
+		case schemas.GetAccessSourceOutput_status:
+			var ev string
+			if err := d.ReadString(schemas.GetAccessSourceOutput_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.CRResourceStatus(ev)
+			return nil
+		case schemas.GetAccessSourceOutput_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetAccessSourceOutput_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetAccessSourceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetAccessSource, schemas.GetAccessSourceInput, schemas.GetAccessSourceOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetAccessSource{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetAccessSource, schemas.GetAccessSourceInput, schemas.GetAccessSourceOutput), output: &GetAccessSourceOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetAccessSource{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetAccessSource"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetAccessSourceValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetAccessSource(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -185,22 +247,8 @@ func (c *Client) addOperationGetAccessSourceMiddlewares(stack *middleware.Stack,
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetAccessSource(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetAccessSource",
-	}
 }

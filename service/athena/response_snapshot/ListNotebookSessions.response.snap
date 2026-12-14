@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"NextToken":"__NextToken__","NotebookSessionsList":[{"CreationTime":946684800,"SessionId":"__SessionId__"},{"CreationTime":946684800,"SessionId":"__SessionId__"}]}

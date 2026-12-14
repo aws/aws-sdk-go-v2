@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CopySnapshotResponse><snapshotId>__SnapshotId__</snapshotId><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></CopySnapshotResponse>

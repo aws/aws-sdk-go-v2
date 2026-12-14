@@ -1,0 +1,7 @@
+POST /service/Transcribe/operation/UpdateMedicalVocabulary
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿lLanguageCodeeaf-ZAqVocabularyFileUriu__VocabularyFileUri__nVocabularyNamer__VocabularyName__ÿ

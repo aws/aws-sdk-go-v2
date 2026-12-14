@@ -1,0 +1,7 @@
+POST /service/BaldrApiService/operation/CreateHsm
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿pAvailabilityZonet__AvailabilityZone__iClusterIdm__ClusterId__iIpAddressm__IpAddress__ÿ

@@ -5,8 +5,9 @@ package location
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/location/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/location/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
@@ -44,6 +45,33 @@ type BatchDeleteDevicePositionHistoryInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchDeleteDevicePositionHistoryInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchDeleteDevicePositionHistoryRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchDeleteDevicePositionHistoryInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeviceIds != nil {
+		serializeDeviceIdsList(s, schemas.BatchDeleteDevicePositionHistoryRequest_DeviceIds, v.DeviceIds)
+	}
+	if v.TrackerName != nil {
+		s.WriteString(schemas.BatchDeleteDevicePositionHistoryRequest_TrackerName, *v.TrackerName)
+	}
+}
+func (v *BatchDeleteDevicePositionHistoryInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchDeleteDevicePositionHistoryRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchDeleteDevicePositionHistoryRequest_DeviceIds:
+			return deserializeDeviceIdsList(d, schemas.BatchDeleteDevicePositionHistoryRequest_DeviceIds, &v.DeviceIds)
+		case schemas.BatchDeleteDevicePositionHistoryRequest_TrackerName:
+			v.TrackerName = new(string)
+			return d.ReadString(schemas.BatchDeleteDevicePositionHistoryRequest_TrackerName, v.TrackerName)
+		}
+		return nil
+	})
+}
+
 type BatchDeleteDevicePositionHistoryOutput struct {
 
 	// Contains error details for each device history that failed to delete.
@@ -57,65 +85,41 @@ type BatchDeleteDevicePositionHistoryOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchDeleteDevicePositionHistoryOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchDeleteDevicePositionHistoryResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchDeleteDevicePositionHistoryOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Errors != nil {
+		serializeBatchDeleteDevicePositionHistoryErrorList(s, schemas.BatchDeleteDevicePositionHistoryResponse_Errors, v.Errors)
+	}
+}
+func (v *BatchDeleteDevicePositionHistoryOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchDeleteDevicePositionHistoryResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchDeleteDevicePositionHistoryResponse_Errors:
+			return deserializeBatchDeleteDevicePositionHistoryErrorList(d, schemas.BatchDeleteDevicePositionHistoryResponse_Errors, &v.Errors)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationBatchDeleteDevicePositionHistoryMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.BatchDeleteDevicePositionHistory, schemas.BatchDeleteDevicePositionHistoryRequest, schemas.BatchDeleteDevicePositionHistoryResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpBatchDeleteDevicePositionHistory{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.BatchDeleteDevicePositionHistory, schemas.BatchDeleteDevicePositionHistoryRequest, schemas.BatchDeleteDevicePositionHistoryResponse), output: &BatchDeleteDevicePositionHistoryOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpBatchDeleteDevicePositionHistory{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "BatchDeleteDevicePositionHistory"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -125,12 +129,6 @@ func (c *Client) addOperationBatchDeleteDevicePositionHistoryMiddlewares(stack *
 		return err
 	}
 	if err = addOpBatchDeleteDevicePositionHistoryValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opBatchDeleteDevicePositionHistory(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -143,12 +141,6 @@ func (c *Client) addOperationBatchDeleteDevicePositionHistoryMiddlewares(stack *
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -182,12 +174,4 @@ func (m *endpointPrefix_opBatchDeleteDevicePositionHistoryMiddleware) HandleFina
 }
 func addEndpointPrefix_opBatchDeleteDevicePositionHistoryMiddleware(stack *middleware.Stack) error {
 	return stack.Finalize.Insert(&endpointPrefix_opBatchDeleteDevicePositionHistoryMiddleware{}, "ResolveEndpointV2", middleware.After)
-}
-
-func newServiceMetadataMiddleware_opBatchDeleteDevicePositionHistory(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "BatchDeleteDevicePositionHistory",
-	}
 }

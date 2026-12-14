@@ -4,11 +4,10 @@ package georoutes
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/georoutes/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/georoutes/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // OptimizeWaypoints calculates the optimal order to travel between a set of
@@ -97,10 +96,88 @@ type OptimizeWaypointsInput struct {
 	// Travel mode related options for the provided travel mode.
 	TravelModeOptions *types.WaypointOptimizationTravelModeOptions
 
-	// List of waypoints between the Origin and Destination .
+	// List of waypoints between the Origin and Destination , in World Geodetic System
+	// (WGS 84) format: [longitude, latitude].
+	//
+	// The maximum number of waypoints allowed per request:
+	//
+	//   - Maximum 50 waypoints per request
+	//
+	//   - Maximum 20 waypoints when using constraints ( AccessHours , AppointmentTime
+	//   , ServiceDuration , Heading , SideOfStreet , Before )
 	Waypoints []types.WaypointOptimizationWaypoint
 
 	noSmithyDocumentSerde
+}
+
+func (v *OptimizeWaypointsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OptimizeWaypointsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OptimizeWaypointsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Avoid != nil {
+		s.WriteStruct(schemas.OptimizeWaypointsRequest_Avoid)
+		v.Avoid.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Clustering != nil {
+		s.WriteStruct(schemas.OptimizeWaypointsRequest_Clustering)
+		v.Clustering.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DepartureTime != nil {
+		s.WriteString(schemas.OptimizeWaypointsRequest_DepartureTime, *v.DepartureTime)
+	}
+	if v.Destination != nil {
+		serializePosition(s, schemas.OptimizeWaypointsRequest_Destination, v.Destination)
+	}
+	if v.DestinationOptions != nil {
+		s.WriteStruct(schemas.OptimizeWaypointsRequest_DestinationOptions)
+		v.DestinationOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Driver != nil {
+		s.WriteStruct(schemas.OptimizeWaypointsRequest_Driver)
+		v.Driver.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Exclude != nil {
+		s.WriteStruct(schemas.OptimizeWaypointsRequest_Exclude)
+		v.Exclude.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Key != nil {
+		s.WriteString(schemas.OptimizeWaypointsRequest_Key, *v.Key)
+	}
+	if v.OptimizeSequencingFor != "" {
+		s.WriteString(schemas.OptimizeWaypointsRequest_OptimizeSequencingFor, string(v.OptimizeSequencingFor))
+	}
+	if v.Origin != nil {
+		serializePosition(s, schemas.OptimizeWaypointsRequest_Origin, v.Origin)
+	}
+	if v.OriginOptions != nil {
+		s.WriteStruct(schemas.OptimizeWaypointsRequest_OriginOptions)
+		v.OriginOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Traffic != nil {
+		s.WriteStruct(schemas.OptimizeWaypointsRequest_Traffic)
+		v.Traffic.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TravelMode != "" {
+		s.WriteString(schemas.OptimizeWaypointsRequest_TravelMode, string(v.TravelMode))
+	}
+	if v.TravelModeOptions != nil {
+		s.WriteStruct(schemas.OptimizeWaypointsRequest_TravelModeOptions)
+		v.TravelModeOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Waypoints != nil {
+		serializeWaypointOptimizationWaypointList(s, schemas.OptimizeWaypointsRequest_Waypoints, v.Waypoints)
+	}
 }
 
 type OptimizeWaypointsOutput struct {
@@ -150,77 +227,77 @@ type OptimizeWaypointsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OptimizeWaypointsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OptimizeWaypointsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OptimizeWaypointsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Connections != nil {
+		serializeWaypointOptimizationConnectionList(s, schemas.OptimizeWaypointsResponse_Connections, v.Connections)
+	}
+	s.WriteInt64(schemas.OptimizeWaypointsResponse_Distance, v.Distance)
+	s.WriteInt64(schemas.OptimizeWaypointsResponse_Duration, v.Duration)
+	if v.ImpedingWaypoints != nil {
+		serializeWaypointOptimizationImpedingWaypointList(s, schemas.OptimizeWaypointsResponse_ImpedingWaypoints, v.ImpedingWaypoints)
+	}
+	if v.OptimizedWaypoints != nil {
+		serializeWaypointOptimizationOptimizedWaypointList(s, schemas.OptimizeWaypointsResponse_OptimizedWaypoints, v.OptimizedWaypoints)
+	}
+	if v.PricingBucket != nil {
+		s.WriteString(schemas.OptimizeWaypointsResponse_PricingBucket, *v.PricingBucket)
+	}
+	if v.TimeBreakdown != nil {
+		s.WriteStruct(schemas.OptimizeWaypointsResponse_TimeBreakdown)
+		v.TimeBreakdown.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *OptimizeWaypointsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OptimizeWaypointsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OptimizeWaypointsResponse_Connections:
+			return deserializeWaypointOptimizationConnectionList(d, schemas.OptimizeWaypointsResponse_Connections, &v.Connections)
+		case schemas.OptimizeWaypointsResponse_Distance:
+			return d.ReadInt64(schemas.OptimizeWaypointsResponse_Distance, &v.Distance)
+		case schemas.OptimizeWaypointsResponse_Duration:
+			return d.ReadInt64(schemas.OptimizeWaypointsResponse_Duration, &v.Duration)
+		case schemas.OptimizeWaypointsResponse_ImpedingWaypoints:
+			return deserializeWaypointOptimizationImpedingWaypointList(d, schemas.OptimizeWaypointsResponse_ImpedingWaypoints, &v.ImpedingWaypoints)
+		case schemas.OptimizeWaypointsResponse_OptimizedWaypoints:
+			return deserializeWaypointOptimizationOptimizedWaypointList(d, schemas.OptimizeWaypointsResponse_OptimizedWaypoints, &v.OptimizedWaypoints)
+		case schemas.OptimizeWaypointsResponse_PricingBucket:
+			v.PricingBucket = new(string)
+			return d.ReadString(schemas.OptimizeWaypointsResponse_PricingBucket, v.PricingBucket)
+		case schemas.OptimizeWaypointsResponse_TimeBreakdown:
+			v.TimeBreakdown = &types.WaypointOptimizationTimeBreakdown{}
+			return v.TimeBreakdown.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationOptimizeWaypointsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.OptimizeWaypoints, schemas.OptimizeWaypointsRequest, schemas.OptimizeWaypointsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpOptimizeWaypoints{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.OptimizeWaypoints, schemas.OptimizeWaypointsRequest, schemas.OptimizeWaypointsResponse), output: &OptimizeWaypointsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpOptimizeWaypoints{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "OptimizeWaypoints"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpOptimizeWaypointsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opOptimizeWaypoints(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -235,22 +312,8 @@ func (c *Client) addOperationOptimizeWaypointsMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opOptimizeWaypoints(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "OptimizeWaypoints",
-	}
 }

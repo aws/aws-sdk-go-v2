@@ -1,0 +1,7 @@
+POST /service/AmazonMemoryDB/operation/DescribeUsers
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿gFiltersŸ¿dNameh__Name__fValuesŸj__Member__j__Member__ÿÿ¿dNameh__Name__fValuesŸj__Member__j__Member__ÿÿÿjMaxResultsiNextTokenm__NextToken__hUserNamel__UserName__ÿ

@@ -4,11 +4,10 @@ package iam
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/iam/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/iam/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a password for the specified IAM user. A password allows an IAM user to
@@ -40,6 +39,19 @@ func (c *Client) CreateLoginProfile(ctx context.Context, params *CreateLoginProf
 }
 
 type CreateLoginProfileInput struct {
+
+	// The maximum duration (in seconds) of an Amazon Web Services Sign-In session
+	// that uses this login profile, which is the IAM user's user name and password.
+	// This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000
+	// seconds), inclusive. If you do not specify a value, the setting remains unset
+	// and the existing sign-in session behavior applies.
+	//
+	// This setting applies only to sessions created through OAuth-based flows (
+	// signin:CreateOAuth2Token ). It does not affect Amazon Web Services Management
+	// Console browser sessions or traditional STS sessions.
+	//
+	// This setting is not supported for the root user.
+	MaxSigninSessionDuration *int32
 
 	// The new password for the user.
 	//
@@ -79,6 +91,27 @@ type CreateLoginProfileInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateLoginProfileInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateLoginProfileRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateLoginProfileInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxSigninSessionDuration != nil {
+		s.WriteInt32(schemas.CreateLoginProfileRequest_MaxSigninSessionDuration, *v.MaxSigninSessionDuration)
+	}
+	if v.Password != nil {
+		s.WriteString(schemas.CreateLoginProfileRequest_Password, *v.Password)
+	}
+	if v.PasswordResetRequired != false {
+		s.WriteBool(schemas.CreateLoginProfileRequest_PasswordResetRequired, v.PasswordResetRequired)
+	}
+	if v.UserName != nil {
+		s.WriteString(schemas.CreateLoginProfileRequest_UserName, *v.UserName)
+	}
+}
+
 // Contains the response to a successful [CreateLoginProfile] request.
 //
 // [CreateLoginProfile]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateLoginProfile.html
@@ -95,74 +128,47 @@ type CreateLoginProfileOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateLoginProfileOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateLoginProfileResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateLoginProfileOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LoginProfile != nil {
+		s.WriteStruct(schemas.CreateLoginProfileResponse_LoginProfile)
+		v.LoginProfile.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateLoginProfileOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateLoginProfileResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateLoginProfileResponse_LoginProfile:
+			v.LoginProfile = &types.LoginProfile{}
+			return v.LoginProfile.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateLoginProfileMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateLoginProfile, schemas.CreateLoginProfileRequest, schemas.CreateLoginProfileResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpCreateLoginProfile{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateLoginProfile, schemas.CreateLoginProfileRequest, schemas.CreateLoginProfileResponse), output: &CreateLoginProfileOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpCreateLoginProfile{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateLoginProfile"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateLoginProfile(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -177,22 +183,8 @@ func (c *Client) addOperationCreateLoginProfileMiddlewares(stack *middleware.Sta
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateLoginProfile(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateLoginProfile",
-	}
 }

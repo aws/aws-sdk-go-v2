@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"AgentCertificateBundleDownloadUrl":"__AgentCertificateBundleDownloadUrl__","AgentDownloadUrl":"__AgentDownloadUrl__","AgentVersion":"__AgentVersion__","SigningCertificateDownloadUrl":"__SigningCertificateDownloadUrl__"}

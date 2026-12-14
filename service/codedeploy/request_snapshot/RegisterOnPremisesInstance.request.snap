@@ -1,0 +1,7 @@
+POST /service/CodeDeploy_20141006/operation/RegisterOnPremisesInstance
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿miamSessionArnq__IamSessionArn__jiamUserArnn__IamUserArn__linstanceNamep__InstanceName__ÿ

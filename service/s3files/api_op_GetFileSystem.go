@@ -4,11 +4,10 @@ package s3files
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/s3files/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3files/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -38,6 +37,18 @@ type GetFileSystemInput struct {
 	FileSystemId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetFileSystemInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetFileSystemRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetFileSystemInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FileSystemId != nil {
+		s.WriteString(schemas.GetFileSystemRequest_fileSystemId, *v.FileSystemId)
+	}
 }
 
 type GetFileSystemOutput struct {
@@ -88,77 +99,123 @@ type GetFileSystemOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetFileSystemOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetFileSystemResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetFileSystemOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bucket != nil {
+		s.WriteString(schemas.GetFileSystemResponse_bucket, *v.Bucket)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.GetFileSystemResponse_clientToken, *v.ClientToken)
+	}
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.GetFileSystemResponse_creationTime, *v.CreationTime)
+	}
+	if v.FileSystemArn != nil {
+		s.WriteString(schemas.GetFileSystemResponse_fileSystemArn, *v.FileSystemArn)
+	}
+	if v.FileSystemId != nil {
+		s.WriteString(schemas.GetFileSystemResponse_fileSystemId, *v.FileSystemId)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.GetFileSystemResponse_kmsKeyId, *v.KmsKeyId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GetFileSystemResponse_name, *v.Name)
+	}
+	if v.OwnerId != nil {
+		s.WriteString(schemas.GetFileSystemResponse_ownerId, *v.OwnerId)
+	}
+	if v.Prefix != nil {
+		s.WriteString(schemas.GetFileSystemResponse_prefix, *v.Prefix)
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.GetFileSystemResponse_roleArn, *v.RoleArn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GetFileSystemResponse_status, string(v.Status))
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.GetFileSystemResponse_statusMessage, *v.StatusMessage)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.GetFileSystemResponse_tags, v.Tags)
+	}
+}
+func (v *GetFileSystemOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetFileSystemResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetFileSystemResponse_bucket:
+			v.Bucket = new(string)
+			return d.ReadString(schemas.GetFileSystemResponse_bucket, v.Bucket)
+		case schemas.GetFileSystemResponse_clientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.GetFileSystemResponse_clientToken, v.ClientToken)
+		case schemas.GetFileSystemResponse_creationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.GetFileSystemResponse_creationTime, v.CreationTime)
+		case schemas.GetFileSystemResponse_fileSystemArn:
+			v.FileSystemArn = new(string)
+			return d.ReadString(schemas.GetFileSystemResponse_fileSystemArn, v.FileSystemArn)
+		case schemas.GetFileSystemResponse_fileSystemId:
+			v.FileSystemId = new(string)
+			return d.ReadString(schemas.GetFileSystemResponse_fileSystemId, v.FileSystemId)
+		case schemas.GetFileSystemResponse_kmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.GetFileSystemResponse_kmsKeyId, v.KmsKeyId)
+		case schemas.GetFileSystemResponse_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GetFileSystemResponse_name, v.Name)
+		case schemas.GetFileSystemResponse_ownerId:
+			v.OwnerId = new(string)
+			return d.ReadString(schemas.GetFileSystemResponse_ownerId, v.OwnerId)
+		case schemas.GetFileSystemResponse_prefix:
+			v.Prefix = new(string)
+			return d.ReadString(schemas.GetFileSystemResponse_prefix, v.Prefix)
+		case schemas.GetFileSystemResponse_roleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.GetFileSystemResponse_roleArn, v.RoleArn)
+		case schemas.GetFileSystemResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.GetFileSystemResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.LifeCycleState(ev)
+			return nil
+		case schemas.GetFileSystemResponse_statusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.GetFileSystemResponse_statusMessage, v.StatusMessage)
+		case schemas.GetFileSystemResponse_tags:
+			return deserializeTagList(d, schemas.GetFileSystemResponse_tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetFileSystemMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetFileSystem, schemas.GetFileSystemRequest, schemas.GetFileSystemResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetFileSystem{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetFileSystem, schemas.GetFileSystemRequest, schemas.GetFileSystemResponse), output: &GetFileSystemOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetFileSystem{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetFileSystem"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetFileSystemValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetFileSystem(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -173,22 +230,8 @@ func (c *Client) addOperationGetFileSystemMiddlewares(stack *middleware.Stack, o
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetFileSystem(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetFileSystem",
-	}
 }

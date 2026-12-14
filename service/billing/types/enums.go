@@ -2,6 +2,111 @@
 
 package types
 
+type ApplicationType string
+
+// Enum values for ApplicationType
+const (
+	ApplicationTypeBeforeCrossServiceDiscounts ApplicationType = "BEFORE_CROSS_SERVICE_DISCOUNTS"
+	ApplicationTypeAfterDiscounts              ApplicationType = "AFTER_DISCOUNTS"
+)
+
+// Values returns all known values for ApplicationType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ApplicationType) Values() []ApplicationType {
+	return []ApplicationType{
+		"BEFORE_CROSS_SERVICE_DISCOUNTS",
+		"AFTER_DISCOUNTS",
+	}
+}
+
+type AssociationStatus string
+
+// Enum values for AssociationStatus
+const (
+	AssociationStatusAssociated    AssociationStatus = "ASSOCIATED"
+	AssociationStatusNotAssociated AssociationStatus = "NOT_ASSOCIATED"
+)
+
+// Values returns all known values for AssociationStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AssociationStatus) Values() []AssociationStatus {
+	return []AssociationStatus{
+		"ASSOCIATED",
+		"NOT_ASSOCIATED",
+	}
+}
+
+type BillingDomain string
+
+// Enum values for BillingDomain
+const (
+	BillingDomainBillable BillingDomain = "BILLABLE"
+	BillingDomainProForma BillingDomain = "PRO_FORMA"
+)
+
+// Values returns all known values for BillingDomain. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BillingDomain) Values() []BillingDomain {
+	return []BillingDomain{
+		"BILLABLE",
+		"PRO_FORMA",
+	}
+}
+
+type BillingFeature string
+
+// Enum values for BillingFeature
+const (
+	BillingFeatureRiSharing               BillingFeature = "RI_SHARING"
+	BillingFeatureRiSharingHistory        BillingFeature = "RI_SHARING_HISTORY"
+	BillingFeatureCreditSharing           BillingFeature = "CREDIT_SHARING"
+	BillingFeatureCreditSharingHistory    BillingFeature = "CREDIT_SHARING_HISTORY"
+	BillingFeatureCreditLevelSharing      BillingFeature = "CREDIT_LEVEL_SHARING"
+	BillingFeatureBillingAlerts           BillingFeature = "BILLING_ALERTS"
+	BillingFeatureCreditPreferenceOptions BillingFeature = "CREDIT_PREFERENCE_OPTIONS"
+	BillingFeatureBenefitLevelSharing     BillingFeature = "BENEFIT_LEVEL_SHARING"
+)
+
+// Values returns all known values for BillingFeature. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BillingFeature) Values() []BillingFeature {
+	return []BillingFeature{
+		"RI_SHARING",
+		"RI_SHARING_HISTORY",
+		"CREDIT_SHARING",
+		"CREDIT_SHARING_HISTORY",
+		"CREDIT_LEVEL_SHARING",
+		"BILLING_ALERTS",
+		"CREDIT_PREFERENCE_OPTIONS",
+		"BENEFIT_LEVEL_SHARING",
+	}
+}
+
+type BillingFeatureFilterName string
+
+// Enum values for BillingFeatureFilterName
+const (
+	BillingFeatureFilterNamePreferenceKey BillingFeatureFilterName = "PREFERENCE_KEY"
+)
+
+// Values returns all known values for BillingFeatureFilterName. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BillingFeatureFilterName) Values() []BillingFeatureFilterName {
+	return []BillingFeatureFilterName{
+		"PREFERENCE_KEY",
+	}
+}
+
 type BillingViewStatus string
 
 // Enum values for BillingViewStatus
@@ -81,6 +186,86 @@ func (BillingViewType) Values() []BillingViewType {
 	}
 }
 
+type ContractRestriction string
+
+// Enum values for ContractRestriction
+const (
+	ContractRestrictionAttestationSelfServiceBlocked ContractRestriction = "ATTESTATION_SELF_SERVICE_BLOCKED"
+)
+
+// Values returns all known values for ContractRestriction. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContractRestriction) Values() []ContractRestriction {
+	return []ContractRestriction{
+		"ATTESTATION_SELF_SERVICE_BLOCKED",
+	}
+}
+
+type ContractType string
+
+// Enum values for ContractType
+const (
+	ContractTypeCrossService    ContractType = "Cross-Service"
+	ContractTypeServiceSpecific ContractType = "Service-Specific"
+	ContractTypeOther           ContractType = "Other"
+)
+
+// Values returns all known values for ContractType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContractType) Values() []ContractType {
+	return []ContractType{
+		"Cross-Service",
+		"Service-Specific",
+		"Other",
+	}
+}
+
+type CreditSharingType string
+
+// Enum values for CreditSharingType
+const (
+	CreditSharingTypeDefault          CreditSharingType = "DEFAULT"
+	CreditSharingTypeDisabled         CreditSharingType = "DISABLED"
+	CreditSharingTypeCustom           CreditSharingType = "CUSTOM"
+	CreditSharingTypeCostCategoryRule CreditSharingType = "COST_CATEGORY_RULE"
+)
+
+// Values returns all known values for CreditSharingType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CreditSharingType) Values() []CreditSharingType {
+	return []CreditSharingType{
+		"DEFAULT",
+		"DISABLED",
+		"CUSTOM",
+		"COST_CATEGORY_RULE",
+	}
+}
+
+type CreditStatus string
+
+// Enum values for CreditStatus
+const (
+	CreditStatusEnabled  CreditStatus = "ENABLED"
+	CreditStatusDisabled CreditStatus = "DISABLED"
+)
+
+// Values returns all known values for CreditStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CreditStatus) Values() []CreditStatus {
+	return []CreditStatus{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
 type Dimension string
 
 // Enum values for Dimension
@@ -95,6 +280,90 @@ const (
 func (Dimension) Values() []Dimension {
 	return []Dimension{
 		"LINKED_ACCOUNT",
+	}
+}
+
+type InvestmentAttestationStatus string
+
+// Enum values for InvestmentAttestationStatus
+const (
+	InvestmentAttestationStatusPendingReview         InvestmentAttestationStatus = "PENDING_REVIEW"
+	InvestmentAttestationStatusPendingCLevelApproval InvestmentAttestationStatus = "PENDING_C_LEVEL_APPROVAL"
+	InvestmentAttestationStatusPendingCancellation   InvestmentAttestationStatus = "PENDING_CANCELLATION"
+	InvestmentAttestationStatusRejected              InvestmentAttestationStatus = "REJECTED"
+	InvestmentAttestationStatusCancelled             InvestmentAttestationStatus = "CANCELLED"
+	InvestmentAttestationStatusDisbursed             InvestmentAttestationStatus = "DISBURSED"
+)
+
+// Values returns all known values for InvestmentAttestationStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InvestmentAttestationStatus) Values() []InvestmentAttestationStatus {
+	return []InvestmentAttestationStatus{
+		"PENDING_REVIEW",
+		"PENDING_C_LEVEL_APPROVAL",
+		"PENDING_CANCELLATION",
+		"REJECTED",
+		"CANCELLED",
+		"DISBURSED",
+	}
+}
+
+type InvestmentType string
+
+// Enum values for InvestmentType
+const (
+	InvestmentTypeMilestoneBased InvestmentType = "MILESTONE_BASED"
+	InvestmentTypeOutcomeBased   InvestmentType = "OUTCOME_BASED"
+)
+
+// Values returns all known values for InvestmentType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InvestmentType) Values() []InvestmentType {
+	return []InvestmentType{
+		"MILESTONE_BASED",
+		"OUTCOME_BASED",
+	}
+}
+
+type MultiplierType string
+
+// Enum values for MultiplierType
+const (
+	MultiplierTypePercentage     MultiplierType = "PERCENTAGE"
+	MultiplierTypeCurrencyAmount MultiplierType = "CURRENCY_AMOUNT"
+)
+
+// Values returns all known values for MultiplierType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MultiplierType) Values() []MultiplierType {
+	return []MultiplierType{
+		"PERCENTAGE",
+		"CURRENCY_AMOUNT",
+	}
+}
+
+type PreferenceValue string
+
+// Enum values for PreferenceValue
+const (
+	PreferenceValueEnabled  PreferenceValue = "ENABLED"
+	PreferenceValueDisabled PreferenceValue = "DISABLED"
+)
+
+// Values returns all known values for PreferenceValue. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PreferenceValue) Values() []PreferenceValue {
+	return []PreferenceValue{
+		"ENABLED",
+		"DISABLED",
 	}
 }
 

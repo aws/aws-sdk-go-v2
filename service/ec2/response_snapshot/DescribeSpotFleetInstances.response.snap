@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeSpotFleetInstancesResponse><activeInstanceSet><item><instanceHealth>healthy</instanceHealth><instanceId>__InstanceId__</instanceId><instanceType>__InstanceType__</instanceType><spotInstanceRequestId>__SpotInstanceRequestId__</spotInstanceRequestId></item><item><instanceHealth>healthy</instanceHealth><instanceId>__InstanceId__</instanceId><instanceType>__InstanceType__</instanceType><spotInstanceRequestId>__SpotInstanceRequestId__</spotInstanceRequestId></item></activeInstanceSet><nextToken>__NextToken__</nextToken><spotFleetRequestId>__SpotFleetRequestId__</spotFleetRequestId></DescribeSpotFleetInstancesResponse>

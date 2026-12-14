@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a managed prefix list. You can specify entries for the prefix list.
@@ -73,6 +73,36 @@ type CreateManagedPrefixListInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateManagedPrefixListInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateManagedPrefixListRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateManagedPrefixListInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AddressFamily != nil {
+		s.WriteString(schemas.CreateManagedPrefixListRequest_AddressFamily, *v.AddressFamily)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateManagedPrefixListRequest_ClientToken, *v.ClientToken)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateManagedPrefixListRequest_DryRun, *v.DryRun)
+	}
+	if v.Entries != nil {
+		serializeAddPrefixListEntries(s, schemas.CreateManagedPrefixListRequest_Entries, v.Entries)
+	}
+	if v.MaxEntries != nil {
+		s.WriteInt32(schemas.CreateManagedPrefixListRequest_MaxEntries, *v.MaxEntries)
+	}
+	if v.PrefixListName != nil {
+		s.WriteString(schemas.CreateManagedPrefixListRequest_PrefixListName, *v.PrefixListName)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateManagedPrefixListRequest_TagSpecifications, v.TagSpecifications)
+	}
+}
+
 type CreateManagedPrefixListOutput struct {
 
 	// Information about the prefix list.
@@ -84,65 +114,44 @@ type CreateManagedPrefixListOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateManagedPrefixListOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateManagedPrefixListResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateManagedPrefixListOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PrefixList != nil {
+		s.WriteStruct(schemas.CreateManagedPrefixListResult_PrefixList)
+		v.PrefixList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateManagedPrefixListOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateManagedPrefixListResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateManagedPrefixListResult_PrefixList:
+			v.PrefixList = &types.ManagedPrefixList{}
+			return v.PrefixList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateManagedPrefixListMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateManagedPrefixList, schemas.CreateManagedPrefixListRequest, schemas.CreateManagedPrefixListResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateManagedPrefixList{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateManagedPrefixList, schemas.CreateManagedPrefixListRequest, schemas.CreateManagedPrefixListResult), output: &CreateManagedPrefixListOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateManagedPrefixList{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateManagedPrefixList"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -152,12 +161,6 @@ func (c *Client) addOperationCreateManagedPrefixListMiddlewares(stack *middlewar
 		return err
 	}
 	if err = addOpCreateManagedPrefixListValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateManagedPrefixList(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -170,12 +173,6 @@ func (c *Client) addOperationCreateManagedPrefixListMiddlewares(stack *middlewar
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -215,12 +212,4 @@ func (m *idempotencyToken_initializeOpCreateManagedPrefixList) HandleInitialize(
 }
 func addIdempotencyToken_opCreateManagedPrefixListMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateManagedPrefixList{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateManagedPrefixList(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateManagedPrefixList",
-	}
 }

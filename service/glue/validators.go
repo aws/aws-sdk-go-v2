@@ -10,6 +10,26 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
+type validateOpAssociateGlossaryTerms struct {
+}
+
+func (*validateOpAssociateGlossaryTerms) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAssociateGlossaryTerms) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AssociateGlossaryTermsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAssociateGlossaryTermsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpBatchCreatePartition struct {
 }
 
@@ -190,6 +210,46 @@ func (m *validateOpBatchGetDataQualityResult) HandleInitialize(ctx context.Conte
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpBatchGetDataQualityResultV2 struct {
+}
+
+func (*validateOpBatchGetDataQualityResultV2) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetDataQualityResultV2) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetDataQualityResultV2Input)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetDataQualityResultV2Input(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpBatchGetDataQualityRulesetEvaluationRun struct {
+}
+
+func (*validateOpBatchGetDataQualityRulesetEvaluationRun) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetDataQualityRulesetEvaluationRun) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetDataQualityRulesetEvaluationRunInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetDataQualityRulesetEvaluationRunInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpBatchGetDevEndpoints struct {
 }
 
@@ -205,6 +265,26 @@ func (m *validateOpBatchGetDevEndpoints) HandleInitialize(ctx context.Context, i
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpBatchGetDevEndpointsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpBatchGetIterableForms struct {
+}
+
+func (*validateOpBatchGetIterableForms) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetIterableForms) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetIterableFormsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetIterableFormsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -630,6 +710,26 @@ func (m *validateOpCreateDatabase) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateDataQualityEvaluationConfig struct {
+}
+
+func (*validateOpCreateDataQualityEvaluationConfig) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateDataQualityEvaluationConfig) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateDataQualityEvaluationConfigInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateDataQualityEvaluationConfigInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateDataQualityRuleset struct {
 }
 
@@ -665,6 +765,46 @@ func (m *validateOpCreateDevEndpoint) HandleInitialize(ctx context.Context, in m
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpCreateDevEndpointInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateGlossary struct {
+}
+
+func (*validateOpCreateGlossary) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateGlossary) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateGlossaryInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateGlossaryInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateGlossaryTerm struct {
+}
+
+func (*validateOpCreateGlossaryTerm) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateGlossaryTerm) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateGlossaryTermInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateGlossaryTermInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1050,6 +1190,46 @@ func (m *validateOpCreateWorkflow) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteAsset struct {
+}
+
+func (*validateOpDeleteAsset) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteAsset) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteAssetInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteAssetInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteAttachment struct {
+}
+
+func (*validateOpDeleteAttachment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteAttachment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteAttachmentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteAttachmentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteBlueprint struct {
 }
 
@@ -1270,6 +1450,26 @@ func (m *validateOpDeleteDatabase) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteDataQualityEvaluationConfig struct {
+}
+
+func (*validateOpDeleteDataQualityEvaluationConfig) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteDataQualityEvaluationConfig) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteDataQualityEvaluationConfigInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteDataQualityEvaluationConfigInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteDataQualityRuleset struct {
 }
 
@@ -1305,6 +1505,66 @@ func (m *validateOpDeleteDevEndpoint) HandleInitialize(ctx context.Context, in m
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteDevEndpointInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteFormType struct {
+}
+
+func (*validateOpDeleteFormType) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteFormType) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteFormTypeInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteFormTypeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteGlossary struct {
+}
+
+func (*validateOpDeleteGlossary) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteGlossary) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteGlossaryInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteGlossaryInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteGlossaryTerm struct {
+}
+
+func (*validateOpDeleteGlossaryTerm) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteGlossaryTerm) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteGlossaryTermInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteGlossaryTermInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1730,6 +1990,66 @@ func (m *validateOpDescribeEntity) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDisassociateGlossaryTerms struct {
+}
+
+func (*validateOpDisassociateGlossaryTerms) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDisassociateGlossaryTerms) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DisassociateGlossaryTermsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDisassociateGlossaryTermsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetAsset struct {
+}
+
+func (*validateOpGetAsset) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetAsset) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetAssetInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetAssetInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetAssetType struct {
+}
+
+func (*validateOpGetAssetType) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetAssetType) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetAssetTypeInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetAssetTypeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetBlueprint struct {
 }
 
@@ -1990,6 +2310,26 @@ func (m *validateOpGetCustomEntityType) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetDashboardUrl struct {
+}
+
+func (*validateOpGetDashboardUrl) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetDashboardUrl) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetDashboardUrlInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetDashboardUrlInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetDatabase struct {
 }
 
@@ -2005,6 +2345,26 @@ func (m *validateOpGetDatabase) HandleInitialize(ctx context.Context, in middlew
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetDatabaseInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetDataQualityEvaluationConfig struct {
+}
+
+func (*validateOpGetDataQualityEvaluationConfig) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetDataQualityEvaluationConfig) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetDataQualityEvaluationConfigInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetDataQualityEvaluationConfigInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -2065,6 +2425,26 @@ func (m *validateOpGetDataQualityResult) HandleInitialize(ctx context.Context, i
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetDataQualityResultInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetDataQualityResultV2 struct {
+}
+
+func (*validateOpGetDataQualityResultV2) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetDataQualityResultV2) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetDataQualityResultV2Input)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetDataQualityResultV2Input(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -2165,6 +2545,66 @@ func (m *validateOpGetEntityRecords) HandleInitialize(ctx context.Context, in mi
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetEntityRecordsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetFormType struct {
+}
+
+func (*validateOpGetFormType) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetFormType) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetFormTypeInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetFormTypeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetGlossary struct {
+}
+
+func (*validateOpGetGlossary) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetGlossary) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetGlossaryInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetGlossaryInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetGlossaryTerm struct {
+}
+
+func (*validateOpGetGlossaryTerm) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetGlossaryTerm) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetGlossaryTermInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetGlossaryTermInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -2285,6 +2725,46 @@ func (m *validateOpGetJobRuns) HandleInitialize(ctx context.Context, in middlewa
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetJobRunsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetJobUpgradeAnalysis struct {
+}
+
+func (*validateOpGetJobUpgradeAnalysis) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetJobUpgradeAnalysis) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetJobUpgradeAnalysisInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetJobUpgradeAnalysisInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetLineageNode struct {
+}
+
+func (*validateOpGetLineageNode) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetLineageNode) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetLineageNodeInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetLineageNodeInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -2590,6 +3070,26 @@ func (m *validateOpGetSecurityConfiguration) HandleInitialize(ctx context.Contex
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetSessionEndpoint struct {
+}
+
+func (*validateOpGetSessionEndpoint) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetSessionEndpoint) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetSessionEndpointInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetSessionEndpointInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetSession struct {
 }
 
@@ -2625,6 +3125,66 @@ func (m *validateOpGetStatement) HandleInitialize(ctx context.Context, in middle
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetStatementInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetSystemLogsForJobRun struct {
+}
+
+func (*validateOpGetSystemLogsForJobRun) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetSystemLogsForJobRun) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetSystemLogsForJobRunInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetSystemLogsForJobRunInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetSystemLogsForSession struct {
+}
+
+func (*validateOpGetSystemLogsForSession) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetSystemLogsForSession) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetSystemLogsForSessionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetSystemLogsForSessionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetSystemTable struct {
+}
+
+func (*validateOpGetSystemTable) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetSystemTable) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetSystemTableInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetSystemTableInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -3010,6 +3570,26 @@ func (m *validateOpListDataQualityResults) HandleInitialize(ctx context.Context,
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpListDataQualityResultsV2 struct {
+}
+
+func (*validateOpListDataQualityResultsV2) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListDataQualityResultsV2) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListDataQualityResultsV2Input)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListDataQualityResultsV2Input(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListDataQualityRuleRecommendationRuns struct {
 }
 
@@ -3065,6 +3645,46 @@ func (m *validateOpListDataQualityRulesets) HandleInitialize(ctx context.Context
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListDataQualityRulesetsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListGlossaryTerms struct {
+}
+
+func (*validateOpListGlossaryTerms) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListGlossaryTerms) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListGlossaryTermsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListGlossaryTermsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListIterableForms struct {
+}
+
+func (*validateOpListIterableForms) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListIterableForms) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListIterableFormsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListIterableFormsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -3190,6 +3810,86 @@ func (m *validateOpModifyIntegration) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpPostLineageEvent struct {
+}
+
+func (*validateOpPostLineageEvent) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPostLineageEvent) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PostLineageEventInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPostLineageEventInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpPublishDataQualityResultV2 struct {
+}
+
+func (*validateOpPublishDataQualityResultV2) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPublishDataQualityResultV2) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PublishDataQualityResultV2Input)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPublishDataQualityResultV2Input(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpPutAsset struct {
+}
+
+func (*validateOpPutAsset) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutAsset) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutAssetInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutAssetInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpPutAttachment struct {
+}
+
+func (*validateOpPutAttachment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutAttachment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutAttachmentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutAttachmentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpPutDataCatalogEncryptionSettings struct {
 }
 
@@ -3225,6 +3925,26 @@ func (m *validateOpPutDataQualityProfileAnnotation) HandleInitialize(ctx context
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpPutDataQualityProfileAnnotationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpPutFormType struct {
+}
+
+func (*validateOpPutFormType) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutFormType) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutFormTypeInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutFormTypeInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -3405,6 +4125,26 @@ func (m *validateOpRunStatement) HandleInitialize(ctx context.Context, in middle
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpRunStatementInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpSearchAssets struct {
+}
+
+func (*validateOpSearchAssets) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpSearchAssets) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*SearchAssetsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpSearchAssetsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -3610,6 +4350,26 @@ func (m *validateOpStartJobRun) HandleInitialize(ctx context.Context, in middlew
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpStartJobUpgradeAnalysis struct {
+}
+
+func (*validateOpStartJobUpgradeAnalysis) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStartJobUpgradeAnalysis) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StartJobUpgradeAnalysisInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStartJobUpgradeAnalysisInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpStartMaterializedViewRefreshTaskRun struct {
 }
 
@@ -3790,6 +4550,26 @@ func (m *validateOpStopCrawlerSchedule) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpStopJobUpgradeAnalysis struct {
+}
+
+func (*validateOpStopJobUpgradeAnalysis) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStopJobUpgradeAnalysis) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StopJobUpgradeAnalysisInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStopJobUpgradeAnalysisInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpStopMaterializedViewRefreshTaskRun struct {
 }
 
@@ -3925,6 +4705,26 @@ func (m *validateOpUntagResource) HandleInitialize(ctx context.Context, in middl
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpUntagResourceInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateAsset struct {
+}
+
+func (*validateOpUpdateAsset) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateAsset) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateAssetInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateAssetInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -4130,6 +4930,26 @@ func (m *validateOpUpdateDatabase) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateDataQualityEvaluationConfig struct {
+}
+
+func (*validateOpUpdateDataQualityEvaluationConfig) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateDataQualityEvaluationConfig) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateDataQualityEvaluationConfigInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateDataQualityEvaluationConfigInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateDataQualityRuleset struct {
 }
 
@@ -4165,6 +4985,46 @@ func (m *validateOpUpdateDevEndpoint) HandleInitialize(ctx context.Context, in m
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpUpdateDevEndpointInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateGlossary struct {
+}
+
+func (*validateOpUpdateGlossary) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateGlossary) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateGlossaryInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateGlossaryInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateGlossaryTerm struct {
+}
+
+func (*validateOpUpdateGlossaryTerm) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateGlossaryTerm) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateGlossaryTermInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateGlossaryTermInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -4310,6 +5170,26 @@ func (m *validateOpUpdateSchema) HandleInitialize(ctx context.Context, in middle
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateSystemTable struct {
+}
+
+func (*validateOpUpdateSystemTable) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateSystemTable) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateSystemTableInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateSystemTableInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateTable struct {
 }
 
@@ -4430,6 +5310,10 @@ func (m *validateOpUpdateWorkflow) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+func addOpAssociateGlossaryTermsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAssociateGlossaryTerms{}, middleware.After)
+}
+
 func addOpBatchCreatePartitionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpBatchCreatePartition{}, middleware.After)
 }
@@ -4466,8 +5350,20 @@ func addOpBatchGetDataQualityResultValidationMiddleware(stack *middleware.Stack)
 	return stack.Initialize.Add(&validateOpBatchGetDataQualityResult{}, middleware.After)
 }
 
+func addOpBatchGetDataQualityResultV2ValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetDataQualityResultV2{}, middleware.After)
+}
+
+func addOpBatchGetDataQualityRulesetEvaluationRunValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetDataQualityRulesetEvaluationRun{}, middleware.After)
+}
+
 func addOpBatchGetDevEndpointsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpBatchGetDevEndpoints{}, middleware.After)
+}
+
+func addOpBatchGetIterableFormsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetIterableForms{}, middleware.After)
 }
 
 func addOpBatchGetJobsValidationMiddleware(stack *middleware.Stack) error {
@@ -4554,12 +5450,24 @@ func addOpCreateDatabaseValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateDatabase{}, middleware.After)
 }
 
+func addOpCreateDataQualityEvaluationConfigValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateDataQualityEvaluationConfig{}, middleware.After)
+}
+
 func addOpCreateDataQualityRulesetValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateDataQualityRuleset{}, middleware.After)
 }
 
 func addOpCreateDevEndpointValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateDevEndpoint{}, middleware.After)
+}
+
+func addOpCreateGlossaryValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateGlossary{}, middleware.After)
+}
+
+func addOpCreateGlossaryTermValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateGlossaryTerm{}, middleware.After)
 }
 
 func addOpCreateGlueIdentityCenterConfigurationValidationMiddleware(stack *middleware.Stack) error {
@@ -4638,6 +5546,14 @@ func addOpCreateWorkflowValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateWorkflow{}, middleware.After)
 }
 
+func addOpDeleteAssetValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteAsset{}, middleware.After)
+}
+
+func addOpDeleteAttachmentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteAttachment{}, middleware.After)
+}
+
 func addOpDeleteBlueprintValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteBlueprint{}, middleware.After)
 }
@@ -4682,12 +5598,28 @@ func addOpDeleteDatabaseValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteDatabase{}, middleware.After)
 }
 
+func addOpDeleteDataQualityEvaluationConfigValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteDataQualityEvaluationConfig{}, middleware.After)
+}
+
 func addOpDeleteDataQualityRulesetValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteDataQualityRuleset{}, middleware.After)
 }
 
 func addOpDeleteDevEndpointValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteDevEndpoint{}, middleware.After)
+}
+
+func addOpDeleteFormTypeValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteFormType{}, middleware.After)
+}
+
+func addOpDeleteGlossaryValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteGlossary{}, middleware.After)
+}
+
+func addOpDeleteGlossaryTermValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteGlossaryTerm{}, middleware.After)
 }
 
 func addOpDeleteIntegrationValidationMiddleware(stack *middleware.Stack) error {
@@ -4774,6 +5706,18 @@ func addOpDescribeEntityValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeEntity{}, middleware.After)
 }
 
+func addOpDisassociateGlossaryTermsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDisassociateGlossaryTerms{}, middleware.After)
+}
+
+func addOpGetAssetValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetAsset{}, middleware.After)
+}
+
+func addOpGetAssetTypeValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetAssetType{}, middleware.After)
+}
+
 func addOpGetBlueprintValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetBlueprint{}, middleware.After)
 }
@@ -4826,8 +5770,16 @@ func addOpGetCustomEntityTypeValidationMiddleware(stack *middleware.Stack) error
 	return stack.Initialize.Add(&validateOpGetCustomEntityType{}, middleware.After)
 }
 
+func addOpGetDashboardUrlValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetDashboardUrl{}, middleware.After)
+}
+
 func addOpGetDatabaseValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetDatabase{}, middleware.After)
+}
+
+func addOpGetDataQualityEvaluationConfigValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetDataQualityEvaluationConfig{}, middleware.After)
 }
 
 func addOpGetDataQualityModelValidationMiddleware(stack *middleware.Stack) error {
@@ -4840,6 +5792,10 @@ func addOpGetDataQualityModelResultValidationMiddleware(stack *middleware.Stack)
 
 func addOpGetDataQualityResultValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetDataQualityResult{}, middleware.After)
+}
+
+func addOpGetDataQualityResultV2ValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetDataQualityResultV2{}, middleware.After)
 }
 
 func addOpGetDataQualityRuleRecommendationRunValidationMiddleware(stack *middleware.Stack) error {
@@ -4860,6 +5816,18 @@ func addOpGetDevEndpointValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpGetEntityRecordsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetEntityRecords{}, middleware.After)
+}
+
+func addOpGetFormTypeValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetFormType{}, middleware.After)
+}
+
+func addOpGetGlossaryValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetGlossary{}, middleware.After)
+}
+
+func addOpGetGlossaryTermValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetGlossaryTerm{}, middleware.After)
 }
 
 func addOpGetIntegrationResourcePropertyValidationMiddleware(stack *middleware.Stack) error {
@@ -4884,6 +5852,14 @@ func addOpGetJobRunValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpGetJobRunsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetJobRuns{}, middleware.After)
+}
+
+func addOpGetJobUpgradeAnalysisValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetJobUpgradeAnalysis{}, middleware.After)
+}
+
+func addOpGetLineageNodeValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetLineageNode{}, middleware.After)
 }
 
 func addOpGetMappingValidationMiddleware(stack *middleware.Stack) error {
@@ -4946,12 +5922,28 @@ func addOpGetSecurityConfigurationValidationMiddleware(stack *middleware.Stack) 
 	return stack.Initialize.Add(&validateOpGetSecurityConfiguration{}, middleware.After)
 }
 
+func addOpGetSessionEndpointValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetSessionEndpoint{}, middleware.After)
+}
+
 func addOpGetSessionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetSession{}, middleware.After)
 }
 
 func addOpGetStatementValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetStatement{}, middleware.After)
+}
+
+func addOpGetSystemLogsForJobRunValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetSystemLogsForJobRun{}, middleware.After)
+}
+
+func addOpGetSystemLogsForSessionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetSystemLogsForSession{}, middleware.After)
+}
+
+func addOpGetSystemTableValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetSystemTable{}, middleware.After)
 }
 
 func addOpGetTableValidationMiddleware(stack *middleware.Stack) error {
@@ -5030,6 +6022,10 @@ func addOpListDataQualityResultsValidationMiddleware(stack *middleware.Stack) er
 	return stack.Initialize.Add(&validateOpListDataQualityResults{}, middleware.After)
 }
 
+func addOpListDataQualityResultsV2ValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListDataQualityResultsV2{}, middleware.After)
+}
+
 func addOpListDataQualityRuleRecommendationRunsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListDataQualityRuleRecommendationRuns{}, middleware.After)
 }
@@ -5040,6 +6036,14 @@ func addOpListDataQualityRulesetEvaluationRunsValidationMiddleware(stack *middle
 
 func addOpListDataQualityRulesetsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListDataQualityRulesets{}, middleware.After)
+}
+
+func addOpListGlossaryTermsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListGlossaryTerms{}, middleware.After)
+}
+
+func addOpListIterableFormsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListIterableForms{}, middleware.After)
 }
 
 func addOpListMaterializedViewRefreshTaskRunsValidationMiddleware(stack *middleware.Stack) error {
@@ -5066,12 +6070,32 @@ func addOpModifyIntegrationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpModifyIntegration{}, middleware.After)
 }
 
+func addOpPostLineageEventValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPostLineageEvent{}, middleware.After)
+}
+
+func addOpPublishDataQualityResultV2ValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPublishDataQualityResultV2{}, middleware.After)
+}
+
+func addOpPutAssetValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutAsset{}, middleware.After)
+}
+
+func addOpPutAttachmentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutAttachment{}, middleware.After)
+}
+
 func addOpPutDataCatalogEncryptionSettingsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpPutDataCatalogEncryptionSettings{}, middleware.After)
 }
 
 func addOpPutDataQualityProfileAnnotationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpPutDataQualityProfileAnnotation{}, middleware.After)
+}
+
+func addOpPutFormTypeValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutFormType{}, middleware.After)
 }
 
 func addOpPutResourcePolicyValidationMiddleware(stack *middleware.Stack) error {
@@ -5108,6 +6132,10 @@ func addOpResumeWorkflowRunValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpRunStatementValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpRunStatement{}, middleware.After)
+}
+
+func addOpSearchAssetsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpSearchAssets{}, middleware.After)
 }
 
 func addOpStartBlueprintRunValidationMiddleware(stack *middleware.Stack) error {
@@ -5150,6 +6178,10 @@ func addOpStartJobRunValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpStartJobRun{}, middleware.After)
 }
 
+func addOpStartJobUpgradeAnalysisValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStartJobUpgradeAnalysis{}, middleware.After)
+}
+
 func addOpStartMaterializedViewRefreshTaskRunValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpStartMaterializedViewRefreshTaskRun{}, middleware.After)
 }
@@ -5186,6 +6218,10 @@ func addOpStopCrawlerScheduleValidationMiddleware(stack *middleware.Stack) error
 	return stack.Initialize.Add(&validateOpStopCrawlerSchedule{}, middleware.After)
 }
 
+func addOpStopJobUpgradeAnalysisValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStopJobUpgradeAnalysis{}, middleware.After)
+}
+
 func addOpStopMaterializedViewRefreshTaskRunValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpStopMaterializedViewRefreshTaskRun{}, middleware.After)
 }
@@ -5212,6 +6248,10 @@ func addOpTestConnectionValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpUntagResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUntagResource{}, middleware.After)
+}
+
+func addOpUpdateAssetValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateAsset{}, middleware.After)
 }
 
 func addOpUpdateBlueprintValidationMiddleware(stack *middleware.Stack) error {
@@ -5254,12 +6294,24 @@ func addOpUpdateDatabaseValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateDatabase{}, middleware.After)
 }
 
+func addOpUpdateDataQualityEvaluationConfigValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateDataQualityEvaluationConfig{}, middleware.After)
+}
+
 func addOpUpdateDataQualityRulesetValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateDataQualityRuleset{}, middleware.After)
 }
 
 func addOpUpdateDevEndpointValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateDevEndpoint{}, middleware.After)
+}
+
+func addOpUpdateGlossaryValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateGlossary{}, middleware.After)
+}
+
+func addOpUpdateGlossaryTermValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateGlossaryTerm{}, middleware.After)
 }
 
 func addOpUpdateIntegrationResourcePropertyValidationMiddleware(stack *middleware.Stack) error {
@@ -5288,6 +6340,10 @@ func addOpUpdateRegistryValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpUpdateSchemaValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateSchema{}, middleware.After)
+}
+
+func addOpUpdateSystemTableValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateSystemTable{}, middleware.After)
 }
 
 func addOpUpdateTableValidationMiddleware(stack *middleware.Stack) error {
@@ -5390,6 +6446,26 @@ func validateApplyMapping(v *types.ApplyMapping) error {
 	}
 	if v.Mapping == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Mapping"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAssetsSyncConfiguration(v *types.AssetsSyncConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AssetsSyncConfiguration"}
+	if len(v.Status) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Status"))
+	}
+	if v.ManagedCrawlerDetails != nil {
+		if err := validateManagedCrawlerDetails(v.ManagedCrawlerDetails); err != nil {
+			invalidParams.AddNested("ManagedCrawlerDetails", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -5691,6 +6767,11 @@ func validateCatalogInput(v *types.CatalogInput) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "CatalogInput"}
+	if v.FederatedCatalog != nil {
+		if err := validateFederatedCatalog(v.FederatedCatalog); err != nil {
+			invalidParams.AddNested("FederatedCatalog", err.(smithy.InvalidParamsError))
+		}
+	}
 	if v.TargetRedshiftCatalog != nil {
 		if err := validateTargetRedshiftCatalog(v.TargetRedshiftCatalog); err != nil {
 			invalidParams.AddNested("TargetRedshiftCatalog", err.(smithy.InvalidParamsError))
@@ -6748,6 +7829,11 @@ func validateCrawlerTargets(v *types.CrawlerTargets) error {
 			invalidParams.AddNested("CatalogTargets", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.LineageTargets != nil {
+		if err := validateLineageTargetList(v.LineageTargets); err != nil {
+			invalidParams.AddNested("LineageTargets", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -6993,6 +8079,38 @@ func validateDataCatalogEncryptionSettings(v *types.DataCatalogEncryptionSetting
 	}
 }
 
+func validateDataQualityEvaluationConfigDataSource(v *types.DataQualityEvaluationConfigDataSource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DataQualityEvaluationConfigDataSource"}
+	if v.GlueTables != nil {
+		if err := validateDataQualityEvaluationConfigGlueTables(v.GlueTables); err != nil {
+			invalidParams.AddNested("GlueTables", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDataQualityEvaluationConfigGlueTables(v *types.DataQualityEvaluationConfigGlueTables) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DataQualityEvaluationConfigGlueTables"}
+	if v.CatalogId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CatalogId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateDataQualityGlueTable(v *types.DataQualityGlueTable) error {
 	if v == nil {
 		return nil
@@ -7016,6 +8134,23 @@ func validateDataQualityResultFilterCriteria(v *types.DataQualityResultFilterCri
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "DataQualityResultFilterCriteria"}
+	if v.DataSource != nil {
+		if err := validateDataSource(v.DataSource); err != nil {
+			invalidParams.AddNested("DataSource", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDataQualityResultsV2FilterCriteria(v *types.DataQualityResultsV2FilterCriteria) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DataQualityResultsV2FilterCriteria"}
 	if v.DataSource != nil {
 		if err := validateDataSource(v.DataSource); err != nil {
 			invalidParams.AddNested("DataSource", err.(smithy.InvalidParamsError))
@@ -7554,6 +8689,23 @@ func validateEventBatchingCondition(v *types.EventBatchingCondition) error {
 	}
 }
 
+func validateFederatedCatalog(v *types.FederatedCatalog) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "FederatedCatalog"}
+	if v.SyncConfiguration != nil {
+		if err := validateSyncConfiguration(v.SyncConfiguration); err != nil {
+			invalidParams.AddNested("SyncConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateFieldDefinition(v *types.FieldDefinition) error {
 	if v == nil {
 		return nil
@@ -7639,6 +8791,26 @@ func validateFilter(v *types.Filter) error {
 	}
 }
 
+func validateFilterConfiguration(v *types.FilterConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "FilterConfiguration"}
+	if len(v.FilterMode) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("FilterMode"))
+	}
+	if v.FilterStringConfiguration != nil {
+		if err := validateFilterStringConfiguration(v.FilterStringConfiguration); err != nil {
+			invalidParams.AddNested("FilterStringConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateFilterExpression(v *types.FilterExpression) error {
 	if v == nil {
 		return nil
@@ -7670,6 +8842,21 @@ func validateFilterExpressions(v []types.FilterExpression) error {
 		if err := validateFilterExpression(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateFilterStringConfiguration(v *types.FilterStringConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "FilterStringConfiguration"}
+	if v.QueryParameterName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("QueryParameterName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -8329,6 +9516,58 @@ func validateJWTBearerProperties(v *types.JWTBearerProperties) error {
 	}
 }
 
+func validateLineageSyncConfiguration(v *types.LineageSyncConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LineageSyncConfiguration"}
+	if len(v.Status) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Status"))
+	}
+	if v.ManagedCrawlerDetails != nil {
+		if err := validateManagedCrawlerDetails(v.ManagedCrawlerDetails); err != nil {
+			invalidParams.AddNested("ManagedCrawlerDetails", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateLineageTarget(v *types.LineageTarget) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LineageTarget"}
+	if v.ConnectionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ConnectionName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateLineageTargetList(v []types.LineageTarget) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LineageTargetList"}
+	for i := range v {
+		if err := validateLineageTarget(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateLocation(v *types.Location) error {
 	if v == nil {
 		return nil
@@ -8361,6 +9600,21 @@ func validateLongColumnStatisticsData(v *types.LongColumnStatisticsData) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "LongColumnStatisticsData"}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateManagedCrawlerDetails(v *types.ManagedCrawlerDetails) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ManagedCrawlerDetails"}
+	if len(v.Status) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Status"))
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -9599,6 +10853,108 @@ func validateS3ParquetSource(v *types.S3ParquetSource) error {
 	}
 }
 
+func validateSearchAttributeFilter(v *types.SearchAttributeFilter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SearchAttributeFilter"}
+	if v.Attribute == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Attribute"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSearchFilterClause(v types.SearchFilterClause) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SearchFilterClause"}
+	switch uv := v.(type) {
+	case *types.SearchFilterClauseMemberAndAllFilters:
+		if err := validateSearchFilterClauseList(uv.Value); err != nil {
+			invalidParams.AddNested("[AndAllFilters]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.SearchFilterClauseMemberAttributeFilter:
+		if err := validateSearchAttributeFilter(&uv.Value); err != nil {
+			invalidParams.AddNested("[AttributeFilter]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.SearchFilterClauseMemberMapFilter:
+		if err := validateSearchMapFilter(&uv.Value); err != nil {
+			invalidParams.AddNested("[MapFilter]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.SearchFilterClauseMemberOrAnyFilters:
+		if err := validateSearchFilterClauseList(uv.Value); err != nil {
+			invalidParams.AddNested("[OrAnyFilters]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSearchFilterClauseList(v []types.SearchFilterClause) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SearchFilterClauseList"}
+	for i := range v {
+		if err := validateSearchFilterClause(v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSearchMapFilter(v *types.SearchMapFilter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SearchMapFilter"}
+	if v.Attribute == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Attribute"))
+	}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if v.Value == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Value"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSearchSort(v *types.SearchSort) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SearchSort"}
+	if v.Attribute == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Attribute"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateSegment(v *types.Segment) error {
 	if v == nil {
 		return nil
@@ -9712,6 +11068,11 @@ func validateSourceConfiguration(v *types.SourceConfiguration) error {
 	if v.PaginationConfiguration != nil {
 		if err := validatePaginationConfiguration(v.PaginationConfiguration); err != nil {
 			invalidParams.AddNested("PaginationConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.FilterConfiguration != nil {
+		if err := validateFilterConfiguration(v.FilterConfiguration); err != nil {
+			invalidParams.AddNested("FilterConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -9919,6 +11280,46 @@ func validateStringColumnStatisticsData(v *types.StringColumnStatisticsData) err
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "StringColumnStatisticsData"}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSyncConfiguration(v *types.SyncConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SyncConfiguration"}
+	if v.RoleArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RoleArn"))
+	}
+	if v.AssetsSyncConfiguration != nil {
+		if err := validateAssetsSyncConfiguration(v.AssetsSyncConfiguration); err != nil {
+			invalidParams.AddNested("AssetsSyncConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.LineageSyncConfiguration != nil {
+		if err := validateLineageSyncConfiguration(v.LineageSyncConfiguration); err != nil {
+			invalidParams.AddNested("LineageSyncConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSystemTableEncryptionConfiguration(v *types.SystemTableEncryptionConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SystemTableEncryptionConfiguration"}
+	if v.EncryptionType == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EncryptionType"))
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -10257,6 +11658,24 @@ func validateUpdateXMLClassifierRequest(v *types.UpdateXMLClassifierRequest) err
 	}
 }
 
+func validateOpAssociateGlossaryTermsInput(v *AssociateGlossaryTermsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AssociateGlossaryTermsInput"}
+	if v.AssetIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AssetIdentifier"))
+	}
+	if v.GlossaryTermIdentifiers == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("GlossaryTermIdentifiers"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpBatchCreatePartitionInput(v *BatchCreatePartitionInput) error {
 	if v == nil {
 		return nil
@@ -10421,6 +11840,36 @@ func validateOpBatchGetDataQualityResultInput(v *BatchGetDataQualityResultInput)
 	}
 }
 
+func validateOpBatchGetDataQualityResultV2Input(v *BatchGetDataQualityResultV2Input) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetDataQualityResultV2Input"}
+	if v.ResultIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResultIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchGetDataQualityRulesetEvaluationRunInput(v *BatchGetDataQualityRulesetEvaluationRunInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetDataQualityRulesetEvaluationRunInput"}
+	if v.RunIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RunIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpBatchGetDevEndpointsInput(v *BatchGetDevEndpointsInput) error {
 	if v == nil {
 		return nil
@@ -10428,6 +11877,27 @@ func validateOpBatchGetDevEndpointsInput(v *BatchGetDevEndpointsInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "BatchGetDevEndpointsInput"}
 	if v.DevEndpointNames == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DevEndpointNames"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchGetIterableFormsInput(v *BatchGetIterableFormsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetIterableFormsInput"}
+	if v.AssetIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AssetIdentifier"))
+	}
+	if v.IterableFormName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IterableFormName"))
+	}
+	if v.ItemIdentifiers == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ItemIdentifiers"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -10834,6 +12304,39 @@ func validateOpCreateDatabaseInput(v *CreateDatabaseInput) error {
 	}
 }
 
+func validateOpCreateDataQualityEvaluationConfigInput(v *CreateDataQualityEvaluationConfigInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateDataQualityEvaluationConfigInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if len(v.Level) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Level"))
+	}
+	if v.DataSource == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DataSource"))
+	} else if v.DataSource != nil {
+		if err := validateDataQualityEvaluationConfigDataSource(v.DataSource); err != nil {
+			invalidParams.AddNested("DataSource", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Role == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Role"))
+	}
+	if v.AdditionalDataSources != nil {
+		if err := validateDataSourceMap(v.AdditionalDataSources); err != nil {
+			invalidParams.AddNested("AdditionalDataSources", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateDataQualityRulesetInput(v *CreateDataQualityRulesetInput) error {
 	if v == nil {
 		return nil
@@ -10867,6 +12370,39 @@ func validateOpCreateDevEndpointInput(v *CreateDevEndpointInput) error {
 	}
 	if v.RoleArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("RoleArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateGlossaryInput(v *CreateGlossaryInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateGlossaryInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateGlossaryTermInput(v *CreateGlossaryTermInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateGlossaryTermInput"}
+	if v.GlossaryIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("GlossaryIdentifier"))
+	}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -11285,6 +12821,39 @@ func validateOpCreateWorkflowInput(v *CreateWorkflowInput) error {
 	}
 }
 
+func validateOpDeleteAssetInput(v *DeleteAssetInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteAssetInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteAttachmentInput(v *DeleteAttachmentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteAttachmentInput"}
+	if v.AssetIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AssetIdentifier"))
+	}
+	if v.AttachmentName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AttachmentName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteBlueprintInput(v *DeleteBlueprintInput) error {
 	if v == nil {
 		return nil
@@ -11468,6 +13037,21 @@ func validateOpDeleteDatabaseInput(v *DeleteDatabaseInput) error {
 	}
 }
 
+func validateOpDeleteDataQualityEvaluationConfigInput(v *DeleteDataQualityEvaluationConfigInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteDataQualityEvaluationConfigInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteDataQualityRulesetInput(v *DeleteDataQualityRulesetInput) error {
 	if v == nil {
 		return nil
@@ -11490,6 +13074,51 @@ func validateOpDeleteDevEndpointInput(v *DeleteDevEndpointInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteDevEndpointInput"}
 	if v.EndpointName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("EndpointName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteFormTypeInput(v *DeleteFormTypeInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteFormTypeInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteGlossaryInput(v *DeleteGlossaryInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteGlossaryInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteGlossaryTermInput(v *DeleteGlossaryTermInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteGlossaryTermInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -11855,6 +13484,54 @@ func validateOpDescribeEntityInput(v *DescribeEntityInput) error {
 	}
 }
 
+func validateOpDisassociateGlossaryTermsInput(v *DisassociateGlossaryTermsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DisassociateGlossaryTermsInput"}
+	if v.AssetIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AssetIdentifier"))
+	}
+	if v.GlossaryTermIdentifiers == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("GlossaryTermIdentifiers"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetAssetInput(v *GetAssetInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetAssetInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetAssetTypeInput(v *GetAssetTypeInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetAssetTypeInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetBlueprintInput(v *GetBlueprintInput) error {
 	if v == nil {
 		return nil
@@ -12074,11 +13751,44 @@ func validateOpGetCustomEntityTypeInput(v *GetCustomEntityTypeInput) error {
 	}
 }
 
+func validateOpGetDashboardUrlInput(v *GetDashboardUrlInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetDashboardUrlInput"}
+	if v.ResourceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceId"))
+	}
+	if len(v.ResourceType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceType"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetDatabaseInput(v *GetDatabaseInput) error {
 	if v == nil {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "GetDatabaseInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetDataQualityEvaluationConfigInput(v *GetDataQualityEvaluationConfigInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetDataQualityEvaluationConfigInput"}
 	if v.Name == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Name"))
 	}
@@ -12127,6 +13837,21 @@ func validateOpGetDataQualityResultInput(v *GetDataQualityResultInput) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "GetDataQualityResultInput"}
+	if v.ResultId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResultId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetDataQualityResultV2Input(v *GetDataQualityResultV2Input) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetDataQualityResultV2Input"}
 	if v.ResultId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ResultId"))
 	}
@@ -12207,6 +13932,51 @@ func validateOpGetEntityRecordsInput(v *GetEntityRecordsInput) error {
 	}
 	if v.Limit == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Limit"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetFormTypeInput(v *GetFormTypeInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetFormTypeInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetGlossaryInput(v *GetGlossaryInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetGlossaryInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetGlossaryTermInput(v *GetGlossaryTermInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetGlossaryTermInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -12303,6 +14073,39 @@ func validateOpGetJobRunsInput(v *GetJobRunsInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "GetJobRunsInput"}
 	if v.JobName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("JobName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetJobUpgradeAnalysisInput(v *GetJobUpgradeAnalysisInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetJobUpgradeAnalysisInput"}
+	if v.AnalysisId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AnalysisId"))
+	}
+	if v.JobName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("JobName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetLineageNodeInput(v *GetLineageNodeInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetLineageNodeInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -12609,6 +14412,21 @@ func validateOpGetSecurityConfigurationInput(v *GetSecurityConfigurationInput) e
 	}
 }
 
+func validateOpGetSessionEndpointInput(v *GetSessionEndpointInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetSessionEndpointInput"}
+	if v.SessionId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SessionId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetSessionInput(v *GetSessionInput) error {
 	if v == nil {
 		return nil
@@ -12631,6 +14449,54 @@ func validateOpGetStatementInput(v *GetStatementInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "GetStatementInput"}
 	if v.SessionId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SessionId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetSystemLogsForJobRunInput(v *GetSystemLogsForJobRunInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetSystemLogsForJobRunInput"}
+	if v.JobName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("JobName"))
+	}
+	if v.RunId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RunId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetSystemLogsForSessionInput(v *GetSystemLogsForSessionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetSystemLogsForSessionInput"}
+	if v.Id == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Id"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetSystemTableInput(v *GetSystemTableInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetSystemTableInput"}
+	if v.SystemTableType == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SystemTableType"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -12988,6 +14854,23 @@ func validateOpListDataQualityResultsInput(v *ListDataQualityResultsInput) error
 	}
 }
 
+func validateOpListDataQualityResultsV2Input(v *ListDataQualityResultsV2Input) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListDataQualityResultsV2Input"}
+	if v.Filter != nil {
+		if err := validateDataQualityResultsV2FilterCriteria(v.Filter); err != nil {
+			invalidParams.AddNested("Filter", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListDataQualityRuleRecommendationRunsInput(v *ListDataQualityRuleRecommendationRunsInput) error {
 	if v == nil {
 		return nil
@@ -13031,6 +14914,39 @@ func validateOpListDataQualityRulesetsInput(v *ListDataQualityRulesetsInput) err
 		if err := validateDataQualityRulesetFilterCriteria(v.Filter); err != nil {
 			invalidParams.AddNested("Filter", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListGlossaryTermsInput(v *ListGlossaryTermsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListGlossaryTermsInput"}
+	if v.GlossaryIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("GlossaryIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListIterableFormsInput(v *ListIterableFormsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListIterableFormsInput"}
+	if v.AssetIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AssetIdentifier"))
+	}
+	if v.IterableFormName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IterableFormName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -13140,6 +15056,87 @@ func validateOpModifyIntegrationInput(v *ModifyIntegrationInput) error {
 	}
 }
 
+func validateOpPostLineageEventInput(v *PostLineageEventInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PostLineageEventInput"}
+	if v.Event == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Event"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpPublishDataQualityResultV2Input(v *PublishDataQualityResultV2Input) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PublishDataQualityResultV2Input"}
+	if v.Dimensions == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Dimensions"))
+	}
+	if v.Score == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Score"))
+	}
+	if v.RuleResults == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RuleResults"))
+	}
+	if v.EvaluationContext == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EvaluationContext"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpPutAssetInput(v *PutAssetInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutAssetInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Forms == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Forms"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpPutAttachmentInput(v *PutAttachmentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutAttachmentInput"}
+	if v.AssetIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AssetIdentifier"))
+	}
+	if v.AttachmentName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AttachmentName"))
+	}
+	if v.Content == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Content"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpPutDataCatalogEncryptionSettingsInput(v *PutDataCatalogEncryptionSettingsInput) error {
 	if v == nil {
 		return nil
@@ -13169,6 +15166,24 @@ func validateOpPutDataQualityProfileAnnotationInput(v *PutDataQualityProfileAnno
 	}
 	if len(v.InclusionAnnotation) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("InclusionAnnotation"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpPutFormTypeInput(v *PutFormTypeInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutFormTypeInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Schema == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Schema"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -13346,6 +15361,28 @@ func validateOpRunStatementInput(v *RunStatementInput) error {
 	}
 	if v.Code == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Code"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpSearchAssetsInput(v *SearchAssetsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SearchAssetsInput"}
+	if v.Sort != nil {
+		if err := validateSearchSort(v.Sort); err != nil {
+			invalidParams.AddNested("Sort", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.FilterClause != nil {
+		if err := validateSearchFilterClause(v.FilterClause); err != nil {
+			invalidParams.AddNested("FilterClause", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -13544,6 +15581,21 @@ func validateOpStartJobRunInput(v *StartJobRunInput) error {
 	}
 }
 
+func validateOpStartJobUpgradeAnalysisInput(v *StartJobUpgradeAnalysisInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StartJobUpgradeAnalysisInput"}
+	if v.JobName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("JobName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpStartMaterializedViewRefreshTaskRunInput(v *StartMaterializedViewRefreshTaskRunInput) error {
 	if v == nil {
 		return nil
@@ -13694,6 +15746,24 @@ func validateOpStopCrawlerScheduleInput(v *StopCrawlerScheduleInput) error {
 	}
 }
 
+func validateOpStopJobUpgradeAnalysisInput(v *StopJobUpgradeAnalysisInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StopJobUpgradeAnalysisInput"}
+	if v.JobName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("JobName"))
+	}
+	if v.AnalysisId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AnalysisId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpStopMaterializedViewRefreshTaskRunInput(v *StopMaterializedViewRefreshTaskRunInput) error {
 	if v == nil {
 		return nil
@@ -13808,6 +15878,21 @@ func validateOpUntagResourceInput(v *UntagResourceInput) error {
 	}
 	if v.TagsToRemove == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TagsToRemove"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateAssetInput(v *UpdateAssetInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateAssetInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -14038,6 +16123,31 @@ func validateOpUpdateDatabaseInput(v *UpdateDatabaseInput) error {
 	}
 }
 
+func validateOpUpdateDataQualityEvaluationConfigInput(v *UpdateDataQualityEvaluationConfigInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateDataQualityEvaluationConfigInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.DataSource != nil {
+		if err := validateDataQualityEvaluationConfigDataSource(v.DataSource); err != nil {
+			invalidParams.AddNested("DataSource", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.AdditionalDataSources != nil {
+		if err := validateDataSourceMap(v.AdditionalDataSources); err != nil {
+			invalidParams.AddNested("AdditionalDataSources", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUpdateDataQualityRulesetInput(v *UpdateDataQualityRulesetInput) error {
 	if v == nil {
 		return nil
@@ -14060,6 +16170,36 @@ func validateOpUpdateDevEndpointInput(v *UpdateDevEndpointInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "UpdateDevEndpointInput"}
 	if v.EndpointName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("EndpointName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateGlossaryInput(v *UpdateGlossaryInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateGlossaryInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateGlossaryTermInput(v *UpdateGlossaryTermInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateGlossaryTermInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -14196,6 +16336,29 @@ func validateOpUpdateSchemaInput(v *UpdateSchemaInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "UpdateSchemaInput"}
 	if v.SchemaId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SchemaId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateSystemTableInput(v *UpdateSystemTableInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateSystemTableInput"}
+	if v.SystemTableType == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SystemTableType"))
+	}
+	if v.Action == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Action"))
+	}
+	if v.EncryptionConfiguration != nil {
+		if err := validateSystemTableEncryptionConfiguration(v.EncryptionConfiguration); err != nil {
+			invalidParams.AddNested("EncryptionConfiguration", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

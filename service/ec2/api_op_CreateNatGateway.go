@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a NAT gateway in the specified subnet. This action creates a network
@@ -146,6 +146,54 @@ type CreateNatGatewayInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateNatGatewayInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateNatGatewayRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateNatGatewayInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllocationId != nil {
+		s.WriteString(schemas.CreateNatGatewayRequest_AllocationId, *v.AllocationId)
+	}
+	if v.AvailabilityMode != "" {
+		s.WriteString(schemas.CreateNatGatewayRequest_AvailabilityMode, string(v.AvailabilityMode))
+	}
+	if v.AvailabilityZoneAddresses != nil {
+		serializeAvailabilityZoneAddresses(s, schemas.CreateNatGatewayRequest_AvailabilityZoneAddresses, v.AvailabilityZoneAddresses)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateNatGatewayRequest_ClientToken, *v.ClientToken)
+	}
+	if v.ConnectivityType != "" {
+		s.WriteString(schemas.CreateNatGatewayRequest_ConnectivityType, string(v.ConnectivityType))
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateNatGatewayRequest_DryRun, *v.DryRun)
+	}
+	if v.PrivateIpAddress != nil {
+		s.WriteString(schemas.CreateNatGatewayRequest_PrivateIpAddress, *v.PrivateIpAddress)
+	}
+	if v.SecondaryAllocationIds != nil {
+		serializeAllocationIdList(s, schemas.CreateNatGatewayRequest_SecondaryAllocationIds, v.SecondaryAllocationIds)
+	}
+	if v.SecondaryPrivateIpAddressCount != nil {
+		s.WriteInt32(schemas.CreateNatGatewayRequest_SecondaryPrivateIpAddressCount, *v.SecondaryPrivateIpAddressCount)
+	}
+	if v.SecondaryPrivateIpAddresses != nil {
+		serializeIpList(s, schemas.CreateNatGatewayRequest_SecondaryPrivateIpAddresses, v.SecondaryPrivateIpAddresses)
+	}
+	if v.SubnetId != nil {
+		s.WriteString(schemas.CreateNatGatewayRequest_SubnetId, *v.SubnetId)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateNatGatewayRequest_TagSpecifications, v.TagSpecifications)
+	}
+	if v.VpcId != nil {
+		s.WriteString(schemas.CreateNatGatewayRequest_VpcId, *v.VpcId)
+	}
+}
+
 type CreateNatGatewayOutput struct {
 
 	// Unique, case-sensitive identifier to ensure the idempotency of the request.
@@ -161,77 +209,56 @@ type CreateNatGatewayOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateNatGatewayOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateNatGatewayResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateNatGatewayOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateNatGatewayResult_ClientToken, *v.ClientToken)
+	}
+	if v.NatGateway != nil {
+		s.WriteStruct(schemas.CreateNatGatewayResult_NatGateway)
+		v.NatGateway.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateNatGatewayOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateNatGatewayResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateNatGatewayResult_ClientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.CreateNatGatewayResult_ClientToken, v.ClientToken)
+		case schemas.CreateNatGatewayResult_NatGateway:
+			v.NatGateway = &types.NatGateway{}
+			return v.NatGateway.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateNatGatewayMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateNatGateway, schemas.CreateNatGatewayRequest, schemas.CreateNatGatewayResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateNatGateway{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateNatGateway, schemas.CreateNatGatewayRequest, schemas.CreateNatGatewayResult), output: &CreateNatGatewayOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateNatGateway{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateNatGateway"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addIdempotencyToken_opCreateNatGatewayMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateNatGateway(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -244,12 +271,6 @@ func (c *Client) addOperationCreateNatGatewayMiddlewares(stack *middleware.Stack
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -289,12 +310,4 @@ func (m *idempotencyToken_initializeOpCreateNatGateway) HandleInitialize(ctx con
 }
 func addIdempotencyToken_opCreateNatGatewayMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateNatGateway{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateNatGateway(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateNatGateway",
-	}
 }

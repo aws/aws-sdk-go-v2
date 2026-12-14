@@ -1,0 +1,6 @@
+200
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kDescriptiono__Description__kFirewallArno__FirewallArn__qFirewallPolicyArnu__FirewallPolicyArn__fStatuslPROVISIONINGxSupportedAvailabilityZones¿dkey0¿mIPAddressTypeiDUALSTACKÿÿxTransitGatewayAttachmentIdx__TransitGatewayAttachmentId__ÿ

@@ -1,0 +1,7 @@
+POST /service/CodePipeline_20150709/operation/ListActionExecutions
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿ffilter¿xlatestInPipelineExecution¿spipelineExecutionIdw__PipelineExecutionId__nstartTimeRangefLatestÿspipelineExecutionIdw__PipelineExecutionId__ÿjmaxResultsinextTokenm__NextToken__lpipelineNamep__PipelineName__ÿ

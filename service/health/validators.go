@@ -10,6 +10,46 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
+type validateOpConfigureTagsForOrganization struct {
+}
+
+func (*validateOpConfigureTagsForOrganization) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpConfigureTagsForOrganization) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ConfigureTagsForOrganizationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpConfigureTagsForOrganizationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpConfigureTags struct {
+}
+
+func (*validateOpConfigureTags) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpConfigureTags) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ConfigureTagsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpConfigureTagsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDescribeAffectedAccountsForOrganization struct {
 }
 
@@ -150,6 +190,14 @@ func (m *validateOpDescribeEventDetails) HandleInitialize(ctx context.Context, i
 	return next.HandleInitialize(ctx, in)
 }
 
+func addOpConfigureTagsForOrganizationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpConfigureTagsForOrganization{}, middleware.After)
+}
+
+func addOpConfigureTagsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpConfigureTags{}, middleware.After)
+}
+
 func addOpDescribeAffectedAccountsForOrganizationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeAffectedAccountsForOrganization{}, middleware.After)
 }
@@ -176,6 +224,55 @@ func addOpDescribeEventDetailsForOrganizationValidationMiddleware(stack *middlew
 
 func addOpDescribeEventDetailsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeEventDetails{}, middleware.After)
+}
+
+func validateConfigureTagsForOrganizationTagKeyList(v []types.TagKeyForOrganization) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ConfigureTagsForOrganizationTagKeyList"}
+	for i := range v {
+		if err := validateTagKeyForOrganization(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateConfigureTagsRequestTagKeyList(v []types.ConfigureTagsTagKey) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ConfigureTagsRequestTagKeyList"}
+	for i := range v {
+		if err := validateConfigureTagsTagKey(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateConfigureTagsTagKey(v *types.ConfigureTagsTagKey) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ConfigureTagsTagKey"}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
 }
 
 func validateEntityAccountFilter(v *types.EntityAccountFilter) error {
@@ -265,6 +362,59 @@ func validateOrganizationEventDetailFiltersList(v []types.EventAccountFilter) er
 	for i := range v {
 		if err := validateEventAccountFilter(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTagKeyForOrganization(v *types.TagKeyForOrganization) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TagKeyForOrganization"}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpConfigureTagsForOrganizationInput(v *ConfigureTagsForOrganizationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ConfigureTagsForOrganizationInput"}
+	if v.TagKeys == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TagKeys"))
+	} else if v.TagKeys != nil {
+		if err := validateConfigureTagsForOrganizationTagKeyList(v.TagKeys); err != nil {
+			invalidParams.AddNested("TagKeys", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpConfigureTagsInput(v *ConfigureTagsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ConfigureTagsInput"}
+	if v.TagKeys == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TagKeys"))
+	} else if v.TagKeys != nil {
+		if err := validateConfigureTagsRequestTagKeyList(v.TagKeys); err != nil {
+			invalidParams.AddNested("TagKeys", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

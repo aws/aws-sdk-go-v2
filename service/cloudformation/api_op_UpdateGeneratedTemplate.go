@@ -4,11 +4,10 @@ package cloudformation
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudformation/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Updates a generated template. This can be used to change the name, add and
@@ -60,6 +59,35 @@ type UpdateGeneratedTemplateInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateGeneratedTemplateInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateGeneratedTemplateInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateGeneratedTemplateInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AddResources != nil {
+		serializeResourceDefinitions(s, schemas.UpdateGeneratedTemplateInput_AddResources, v.AddResources)
+	}
+	if v.GeneratedTemplateName != nil {
+		s.WriteString(schemas.UpdateGeneratedTemplateInput_GeneratedTemplateName, *v.GeneratedTemplateName)
+	}
+	if v.NewGeneratedTemplateName != nil {
+		s.WriteString(schemas.UpdateGeneratedTemplateInput_NewGeneratedTemplateName, *v.NewGeneratedTemplateName)
+	}
+	if v.RefreshAllResources != nil {
+		s.WriteBool(schemas.UpdateGeneratedTemplateInput_RefreshAllResources, *v.RefreshAllResources)
+	}
+	if v.RemoveResources != nil {
+		serializeJazzLogicalResourceIds(s, schemas.UpdateGeneratedTemplateInput_RemoveResources, v.RemoveResources)
+	}
+	if v.TemplateConfiguration != nil {
+		s.WriteStruct(schemas.UpdateGeneratedTemplateInput_TemplateConfiguration)
+		v.TemplateConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type UpdateGeneratedTemplateOutput struct {
 
 	// The Amazon Resource Name (ARN) of the generated template. The format is
@@ -75,77 +103,48 @@ type UpdateGeneratedTemplateOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateGeneratedTemplateOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateGeneratedTemplateOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateGeneratedTemplateOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GeneratedTemplateId != nil {
+		s.WriteString(schemas.UpdateGeneratedTemplateOutput_GeneratedTemplateId, *v.GeneratedTemplateId)
+	}
+}
+func (v *UpdateGeneratedTemplateOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateGeneratedTemplateOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateGeneratedTemplateOutput_GeneratedTemplateId:
+			v.GeneratedTemplateId = new(string)
+			return d.ReadString(schemas.UpdateGeneratedTemplateOutput_GeneratedTemplateId, v.GeneratedTemplateId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateGeneratedTemplateMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateGeneratedTemplate, schemas.UpdateGeneratedTemplateInput, schemas.UpdateGeneratedTemplateOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpUpdateGeneratedTemplate{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateGeneratedTemplate, schemas.UpdateGeneratedTemplateInput, schemas.UpdateGeneratedTemplateOutput), output: &UpdateGeneratedTemplateOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpUpdateGeneratedTemplate{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateGeneratedTemplate"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateGeneratedTemplateValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateGeneratedTemplate(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -160,22 +159,8 @@ func (c *Client) addOperationUpdateGeneratedTemplateMiddlewares(stack *middlewar
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateGeneratedTemplate(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateGeneratedTemplate",
-	}
 }

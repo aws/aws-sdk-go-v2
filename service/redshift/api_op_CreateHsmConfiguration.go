@@ -4,11 +4,10 @@ package redshift
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/redshift/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/redshift/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates an HSM configuration that contains the information required by an
@@ -77,6 +76,36 @@ type CreateHsmConfigurationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateHsmConfigurationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateHsmConfigurationMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateHsmConfigurationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.CreateHsmConfigurationMessage_Description, *v.Description)
+	}
+	if v.HsmConfigurationIdentifier != nil {
+		s.WriteString(schemas.CreateHsmConfigurationMessage_HsmConfigurationIdentifier, *v.HsmConfigurationIdentifier)
+	}
+	if v.HsmIpAddress != nil {
+		s.WriteString(schemas.CreateHsmConfigurationMessage_HsmIpAddress, *v.HsmIpAddress)
+	}
+	if v.HsmPartitionName != nil {
+		s.WriteString(schemas.CreateHsmConfigurationMessage_HsmPartitionName, *v.HsmPartitionName)
+	}
+	if v.HsmPartitionPassword != nil {
+		s.WriteString(schemas.CreateHsmConfigurationMessage_HsmPartitionPassword, *v.HsmPartitionPassword)
+	}
+	if v.HsmServerPublicCertificate != nil {
+		s.WriteString(schemas.CreateHsmConfigurationMessage_HsmServerPublicCertificate, *v.HsmServerPublicCertificate)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateHsmConfigurationMessage_Tags, v.Tags)
+	}
+}
+
 type CreateHsmConfigurationOutput struct {
 
 	// Returns information about an HSM configuration, which is an object that
@@ -90,77 +119,50 @@ type CreateHsmConfigurationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateHsmConfigurationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateHsmConfigurationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateHsmConfigurationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HsmConfiguration != nil {
+		s.WriteStruct(schemas.CreateHsmConfigurationResult_HsmConfiguration)
+		v.HsmConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateHsmConfigurationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateHsmConfigurationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateHsmConfigurationResult_HsmConfiguration:
+			v.HsmConfiguration = &types.HsmConfiguration{}
+			return v.HsmConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateHsmConfigurationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateHsmConfiguration, schemas.CreateHsmConfigurationMessage, schemas.CreateHsmConfigurationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpCreateHsmConfiguration{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateHsmConfiguration, schemas.CreateHsmConfigurationMessage, schemas.CreateHsmConfigurationResult), output: &CreateHsmConfigurationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpCreateHsmConfiguration{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateHsmConfiguration"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateHsmConfigurationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateHsmConfiguration(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -175,22 +177,8 @@ func (c *Client) addOperationCreateHsmConfigurationMiddlewares(stack *middleware
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateHsmConfiguration(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateHsmConfiguration",
-	}
 }

@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Gets information about the prefix list references in a specified transit
@@ -71,6 +71,30 @@ type GetTransitGatewayPrefixListReferencesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetTransitGatewayPrefixListReferencesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetTransitGatewayPrefixListReferencesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetTransitGatewayPrefixListReferencesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.GetTransitGatewayPrefixListReferencesRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.GetTransitGatewayPrefixListReferencesRequest_Filters, v.Filters)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.GetTransitGatewayPrefixListReferencesRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetTransitGatewayPrefixListReferencesRequest_NextToken, *v.NextToken)
+	}
+	if v.TransitGatewayRouteTableId != nil {
+		s.WriteString(schemas.GetTransitGatewayPrefixListReferencesRequest_TransitGatewayRouteTableId, *v.TransitGatewayRouteTableId)
+	}
+}
+
 type GetTransitGatewayPrefixListReferencesOutput struct {
 
 	// The token to use to retrieve the next page of results. This value is null when
@@ -86,77 +110,53 @@ type GetTransitGatewayPrefixListReferencesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetTransitGatewayPrefixListReferencesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetTransitGatewayPrefixListReferencesResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetTransitGatewayPrefixListReferencesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetTransitGatewayPrefixListReferencesResult_NextToken, *v.NextToken)
+	}
+	if v.TransitGatewayPrefixListReferences != nil {
+		serializeTransitGatewayPrefixListReferenceSet(s, schemas.GetTransitGatewayPrefixListReferencesResult_TransitGatewayPrefixListReferences, v.TransitGatewayPrefixListReferences)
+	}
+}
+func (v *GetTransitGatewayPrefixListReferencesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetTransitGatewayPrefixListReferencesResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetTransitGatewayPrefixListReferencesResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.GetTransitGatewayPrefixListReferencesResult_NextToken, v.NextToken)
+		case schemas.GetTransitGatewayPrefixListReferencesResult_TransitGatewayPrefixListReferences:
+			return deserializeTransitGatewayPrefixListReferenceSet(d, schemas.GetTransitGatewayPrefixListReferencesResult_TransitGatewayPrefixListReferences, &v.TransitGatewayPrefixListReferences)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetTransitGatewayPrefixListReferencesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetTransitGatewayPrefixListReferences, schemas.GetTransitGatewayPrefixListReferencesRequest, schemas.GetTransitGatewayPrefixListReferencesResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpGetTransitGatewayPrefixListReferences{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetTransitGatewayPrefixListReferences, schemas.GetTransitGatewayPrefixListReferencesRequest, schemas.GetTransitGatewayPrefixListReferencesResult), output: &GetTransitGatewayPrefixListReferencesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpGetTransitGatewayPrefixListReferences{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetTransitGatewayPrefixListReferences"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetTransitGatewayPrefixListReferencesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetTransitGatewayPrefixListReferences(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -169,12 +169,6 @@ func (c *Client) addOperationGetTransitGatewayPrefixListReferencesMiddlewares(st
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -279,11 +273,3 @@ type GetTransitGatewayPrefixListReferencesAPIClient interface {
 }
 
 var _ GetTransitGatewayPrefixListReferencesAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opGetTransitGatewayPrefixListReferences(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetTransitGatewayPrefixListReferences",
-	}
-}

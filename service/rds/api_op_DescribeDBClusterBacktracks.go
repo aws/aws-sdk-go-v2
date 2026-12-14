@@ -5,10 +5,10 @@ package rds
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns information about backtracks for a DB cluster.
@@ -102,6 +102,30 @@ type DescribeDBClusterBacktracksInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeDBClusterBacktracksInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeDBClusterBacktracksMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeDBClusterBacktracksInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BacktrackIdentifier != nil {
+		s.WriteString(schemas.DescribeDBClusterBacktracksMessage_BacktrackIdentifier, *v.BacktrackIdentifier)
+	}
+	if v.DBClusterIdentifier != nil {
+		s.WriteString(schemas.DescribeDBClusterBacktracksMessage_DBClusterIdentifier, *v.DBClusterIdentifier)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeDBClusterBacktracksMessage_Filters, v.Filters)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.DescribeDBClusterBacktracksMessage_Marker, *v.Marker)
+	}
+	if v.MaxRecords != nil {
+		s.WriteInt32(schemas.DescribeDBClusterBacktracksMessage_MaxRecords, *v.MaxRecords)
+	}
+}
+
 // Contains the result of a successful invocation of the
 // DescribeDBClusterBacktracks action.
 type DescribeDBClusterBacktracksOutput struct {
@@ -119,77 +143,53 @@ type DescribeDBClusterBacktracksOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeDBClusterBacktracksOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterBacktrackMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeDBClusterBacktracksOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DBClusterBacktracks != nil {
+		serializeDBClusterBacktrackList(s, schemas.DBClusterBacktrackMessage_DBClusterBacktracks, v.DBClusterBacktracks)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.DBClusterBacktrackMessage_Marker, *v.Marker)
+	}
+}
+func (v *DescribeDBClusterBacktracksOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterBacktrackMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterBacktrackMessage_DBClusterBacktracks:
+			return deserializeDBClusterBacktrackList(d, schemas.DBClusterBacktrackMessage_DBClusterBacktracks, &v.DBClusterBacktracks)
+		case schemas.DBClusterBacktrackMessage_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.DBClusterBacktrackMessage_Marker, v.Marker)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeDBClusterBacktracksMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeDBClusterBacktracks, schemas.DescribeDBClusterBacktracksMessage, schemas.DBClusterBacktrackMessage)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeDBClusterBacktracks{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeDBClusterBacktracks, schemas.DescribeDBClusterBacktracksMessage, schemas.DBClusterBacktrackMessage), output: &DescribeDBClusterBacktracksOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeDBClusterBacktracks{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeDBClusterBacktracks"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeDBClusterBacktracksValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeDBClusterBacktracks(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -202,12 +202,6 @@ func (c *Client) addOperationDescribeDBClusterBacktracksMiddlewares(stack *middl
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -317,11 +311,3 @@ type DescribeDBClusterBacktracksAPIClient interface {
 }
 
 var _ DescribeDBClusterBacktracksAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeDBClusterBacktracks(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeDBClusterBacktracks",
-	}
-}

@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Purchase the Capacity Block extension for use with your account. You must
@@ -49,6 +48,24 @@ type PurchaseCapacityBlockExtensionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PurchaseCapacityBlockExtensionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PurchaseCapacityBlockExtensionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PurchaseCapacityBlockExtensionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CapacityBlockExtensionOfferingId != nil {
+		s.WriteString(schemas.PurchaseCapacityBlockExtensionRequest_CapacityBlockExtensionOfferingId, *v.CapacityBlockExtensionOfferingId)
+	}
+	if v.CapacityReservationId != nil {
+		s.WriteString(schemas.PurchaseCapacityBlockExtensionRequest_CapacityReservationId, *v.CapacityReservationId)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.PurchaseCapacityBlockExtensionRequest_DryRun, *v.DryRun)
+	}
+}
+
 type PurchaseCapacityBlockExtensionOutput struct {
 
 	// The purchased Capacity Block extensions.
@@ -60,77 +77,47 @@ type PurchaseCapacityBlockExtensionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PurchaseCapacityBlockExtensionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PurchaseCapacityBlockExtensionResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PurchaseCapacityBlockExtensionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CapacityBlockExtensions != nil {
+		serializeCapacityBlockExtensionSet(s, schemas.PurchaseCapacityBlockExtensionResult_CapacityBlockExtensions, v.CapacityBlockExtensions)
+	}
+}
+func (v *PurchaseCapacityBlockExtensionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PurchaseCapacityBlockExtensionResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PurchaseCapacityBlockExtensionResult_CapacityBlockExtensions:
+			return deserializeCapacityBlockExtensionSet(d, schemas.PurchaseCapacityBlockExtensionResult_CapacityBlockExtensions, &v.CapacityBlockExtensions)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationPurchaseCapacityBlockExtensionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PurchaseCapacityBlockExtension, schemas.PurchaseCapacityBlockExtensionRequest, schemas.PurchaseCapacityBlockExtensionResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpPurchaseCapacityBlockExtension{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PurchaseCapacityBlockExtension, schemas.PurchaseCapacityBlockExtensionRequest, schemas.PurchaseCapacityBlockExtensionResult), output: &PurchaseCapacityBlockExtensionOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpPurchaseCapacityBlockExtension{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "PurchaseCapacityBlockExtension"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpPurchaseCapacityBlockExtensionValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opPurchaseCapacityBlockExtension(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -145,22 +132,8 @@ func (c *Client) addOperationPurchaseCapacityBlockExtensionMiddlewares(stack *mi
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opPurchaseCapacityBlockExtension(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "PurchaseCapacityBlockExtension",
-	}
 }

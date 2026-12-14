@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Get details of available tunnel endpoint maintenance.
@@ -48,6 +47,24 @@ type GetVpnTunnelReplacementStatusInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetVpnTunnelReplacementStatusInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetVpnTunnelReplacementStatusRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetVpnTunnelReplacementStatusInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.GetVpnTunnelReplacementStatusRequest_DryRun, *v.DryRun)
+	}
+	if v.VpnConnectionId != nil {
+		s.WriteString(schemas.GetVpnTunnelReplacementStatusRequest_VpnConnectionId, *v.VpnConnectionId)
+	}
+	if v.VpnTunnelOutsideIpAddress != nil {
+		s.WriteString(schemas.GetVpnTunnelReplacementStatusRequest_VpnTunnelOutsideIpAddress, *v.VpnTunnelOutsideIpAddress)
+	}
+}
+
 type GetVpnTunnelReplacementStatusOutput struct {
 
 	// The ID of the customer gateway.
@@ -74,77 +91,80 @@ type GetVpnTunnelReplacementStatusOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetVpnTunnelReplacementStatusOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetVpnTunnelReplacementStatusResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetVpnTunnelReplacementStatusOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomerGatewayId != nil {
+		s.WriteString(schemas.GetVpnTunnelReplacementStatusResult_CustomerGatewayId, *v.CustomerGatewayId)
+	}
+	if v.MaintenanceDetails != nil {
+		s.WriteStruct(schemas.GetVpnTunnelReplacementStatusResult_MaintenanceDetails)
+		v.MaintenanceDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TransitGatewayId != nil {
+		s.WriteString(schemas.GetVpnTunnelReplacementStatusResult_TransitGatewayId, *v.TransitGatewayId)
+	}
+	if v.VpnConnectionId != nil {
+		s.WriteString(schemas.GetVpnTunnelReplacementStatusResult_VpnConnectionId, *v.VpnConnectionId)
+	}
+	if v.VpnGatewayId != nil {
+		s.WriteString(schemas.GetVpnTunnelReplacementStatusResult_VpnGatewayId, *v.VpnGatewayId)
+	}
+	if v.VpnTunnelOutsideIpAddress != nil {
+		s.WriteString(schemas.GetVpnTunnelReplacementStatusResult_VpnTunnelOutsideIpAddress, *v.VpnTunnelOutsideIpAddress)
+	}
+}
+func (v *GetVpnTunnelReplacementStatusOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetVpnTunnelReplacementStatusResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetVpnTunnelReplacementStatusResult_CustomerGatewayId:
+			v.CustomerGatewayId = new(string)
+			return d.ReadString(schemas.GetVpnTunnelReplacementStatusResult_CustomerGatewayId, v.CustomerGatewayId)
+		case schemas.GetVpnTunnelReplacementStatusResult_MaintenanceDetails:
+			v.MaintenanceDetails = &types.MaintenanceDetails{}
+			return v.MaintenanceDetails.Deserialize(d)
+		case schemas.GetVpnTunnelReplacementStatusResult_TransitGatewayId:
+			v.TransitGatewayId = new(string)
+			return d.ReadString(schemas.GetVpnTunnelReplacementStatusResult_TransitGatewayId, v.TransitGatewayId)
+		case schemas.GetVpnTunnelReplacementStatusResult_VpnConnectionId:
+			v.VpnConnectionId = new(string)
+			return d.ReadString(schemas.GetVpnTunnelReplacementStatusResult_VpnConnectionId, v.VpnConnectionId)
+		case schemas.GetVpnTunnelReplacementStatusResult_VpnGatewayId:
+			v.VpnGatewayId = new(string)
+			return d.ReadString(schemas.GetVpnTunnelReplacementStatusResult_VpnGatewayId, v.VpnGatewayId)
+		case schemas.GetVpnTunnelReplacementStatusResult_VpnTunnelOutsideIpAddress:
+			v.VpnTunnelOutsideIpAddress = new(string)
+			return d.ReadString(schemas.GetVpnTunnelReplacementStatusResult_VpnTunnelOutsideIpAddress, v.VpnTunnelOutsideIpAddress)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetVpnTunnelReplacementStatusMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetVpnTunnelReplacementStatus, schemas.GetVpnTunnelReplacementStatusRequest, schemas.GetVpnTunnelReplacementStatusResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpGetVpnTunnelReplacementStatus{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetVpnTunnelReplacementStatus, schemas.GetVpnTunnelReplacementStatusRequest, schemas.GetVpnTunnelReplacementStatusResult), output: &GetVpnTunnelReplacementStatusOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpGetVpnTunnelReplacementStatus{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetVpnTunnelReplacementStatus"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetVpnTunnelReplacementStatusValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetVpnTunnelReplacementStatus(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -159,22 +179,8 @@ func (c *Client) addOperationGetVpnTunnelReplacementStatusMiddlewares(stack *mid
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetVpnTunnelReplacementStatus(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetVpnTunnelReplacementStatus",
-	}
 }

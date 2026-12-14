@@ -4,23 +4,26 @@ package autoscaling
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/autoscaling/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/autoscaling/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Terminates the specified instance and optionally adjusts the desired group
 // size. This operation cannot be called on instances in a warm pool.
 //
-// This call simply makes a termination request. The instance is not terminated
+// This call simply makes a termination request. The instances are not terminated
 // immediately. When an instance is terminated, the instance status changes to
 // terminated . You can't connect to or start an instance after you've terminated
 // it.
 //
 // If you do not specify the option to decrement the desired capacity, Amazon EC2
 // Auto Scaling launches instances to replace the ones that are terminated.
+//
+// To terminate multiple instances in a single call, use the InstanceIds and
+// AutoScalingGroupName parameters instead of InstanceId . When terminating
+// multiple instances, the response populates Activities instead of Activity .
 //
 // By default, Amazon EC2 Auto Scaling balances instances across all Availability
 // Zones. If you decrement the desired capacity, your Auto Scaling group can become
@@ -46,21 +49,70 @@ func (c *Client) TerminateInstanceInAutoScalingGroup(ctx context.Context, params
 
 type TerminateInstanceInAutoScalingGroupInput struct {
 
-	// The ID of the instance.
-	//
-	// This member is required.
-	InstanceId *string
-
 	// Indicates whether terminating the instance also decrements the size of the Auto
 	// Scaling group.
 	//
 	// This member is required.
 	ShouldDecrementDesiredCapacity *bool
 
+	// The name of the Auto Scaling group. Required when using InstanceIds .
+	AutoScalingGroupName *string
+
+	// The ID of the instance.
+	InstanceId *string
+
+	// The IDs of the instances. You can specify up to 100 instances.
+	//
+	// This parameter requires that you also specify AutoScalingGroupName .
+	InstanceIds []string
+
 	noSmithyDocumentSerde
 }
 
+func (v *TerminateInstanceInAutoScalingGroupInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TerminateInstanceInAutoScalingGroupType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TerminateInstanceInAutoScalingGroupInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoScalingGroupName != nil {
+		s.WriteString(schemas.TerminateInstanceInAutoScalingGroupType_AutoScalingGroupName, *v.AutoScalingGroupName)
+	}
+	if v.InstanceId != nil {
+		s.WriteString(schemas.TerminateInstanceInAutoScalingGroupType_InstanceId, *v.InstanceId)
+	}
+	if v.InstanceIds != nil {
+		serializeTerminationInstanceIds(s, schemas.TerminateInstanceInAutoScalingGroupType_InstanceIds, v.InstanceIds)
+	}
+	if v.ShouldDecrementDesiredCapacity != nil {
+		s.WriteBool(schemas.TerminateInstanceInAutoScalingGroupType_ShouldDecrementDesiredCapacity, *v.ShouldDecrementDesiredCapacity)
+	}
+}
+func (v *TerminateInstanceInAutoScalingGroupInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TerminateInstanceInAutoScalingGroupType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TerminateInstanceInAutoScalingGroupType_AutoScalingGroupName:
+			v.AutoScalingGroupName = new(string)
+			return d.ReadString(schemas.TerminateInstanceInAutoScalingGroupType_AutoScalingGroupName, v.AutoScalingGroupName)
+		case schemas.TerminateInstanceInAutoScalingGroupType_InstanceId:
+			v.InstanceId = new(string)
+			return d.ReadString(schemas.TerminateInstanceInAutoScalingGroupType_InstanceId, v.InstanceId)
+		case schemas.TerminateInstanceInAutoScalingGroupType_InstanceIds:
+			return deserializeTerminationInstanceIds(d, schemas.TerminateInstanceInAutoScalingGroupType_InstanceIds, &v.InstanceIds)
+		case schemas.TerminateInstanceInAutoScalingGroupType_ShouldDecrementDesiredCapacity:
+			v.ShouldDecrementDesiredCapacity = new(bool)
+			return d.ReadBool(schemas.TerminateInstanceInAutoScalingGroupType_ShouldDecrementDesiredCapacity, v.ShouldDecrementDesiredCapacity)
+		}
+		return nil
+	})
+}
+
 type TerminateInstanceInAutoScalingGroupOutput struct {
+
+	// The scaling activities related to terminating the instances from the Auto
+	// Scaling group.
+	Activities []types.Activity
 
 	// A scaling activity.
 	Activity *types.Activity
@@ -71,77 +123,55 @@ type TerminateInstanceInAutoScalingGroupOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TerminateInstanceInAutoScalingGroupOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ActivityType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TerminateInstanceInAutoScalingGroupOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Activities != nil {
+		serializeActivities(s, schemas.ActivityType_Activities, v.Activities)
+	}
+	if v.Activity != nil {
+		s.WriteStruct(schemas.ActivityType_Activity)
+		v.Activity.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *TerminateInstanceInAutoScalingGroupOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ActivityType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ActivityType_Activities:
+			return deserializeActivities(d, schemas.ActivityType_Activities, &v.Activities)
+		case schemas.ActivityType_Activity:
+			v.Activity = &types.Activity{}
+			return v.Activity.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationTerminateInstanceInAutoScalingGroupMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.TerminateInstanceInAutoScalingGroup, schemas.TerminateInstanceInAutoScalingGroupType, schemas.ActivityType)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpTerminateInstanceInAutoScalingGroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.TerminateInstanceInAutoScalingGroup, schemas.TerminateInstanceInAutoScalingGroupType, schemas.ActivityType), output: &TerminateInstanceInAutoScalingGroupOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpTerminateInstanceInAutoScalingGroup{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "TerminateInstanceInAutoScalingGroup"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpTerminateInstanceInAutoScalingGroupValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opTerminateInstanceInAutoScalingGroup(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -156,22 +186,8 @@ func (c *Client) addOperationTerminateInstanceInAutoScalingGroupMiddlewares(stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opTerminateInstanceInAutoScalingGroup(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "TerminateInstanceInAutoScalingGroup",
-	}
 }

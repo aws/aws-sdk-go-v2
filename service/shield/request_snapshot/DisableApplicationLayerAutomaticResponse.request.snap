@@ -1,0 +1,7 @@
+POST /service/AWSShield_20160616/operation/DisableApplicationLayerAutomaticResponse
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kResourceArno__ResourceArn__ÿ

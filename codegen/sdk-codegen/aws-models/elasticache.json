@@ -91,7 +91,13 @@
                     "target": "com.amazonaws.elasticache#CacheSubnetGroupNotFoundFault"
                 },
                 {
+                    "target": "com.amazonaws.elasticache#GlobalReplicationGroupNotFoundFault"
+                },
+                {
                     "target": "com.amazonaws.elasticache#InvalidARNFault"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#InvalidParameterValueException"
                 },
                 {
                     "target": "com.amazonaws.elasticache#InvalidReplicationGroupStateFault"
@@ -128,7 +134,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>A tag is a key-value pair where the key and value are case-sensitive. You can use tags\n            to categorize and track all your ElastiCache resources, with the exception of global\n            replication group. When you add or remove tags on replication groups, those actions will\n            be replicated to all nodes in the replication group. For more information, see <a href=\"http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/IAM.ResourceLevelPermissions.html\">Resource-level permissions</a>.</p>\n         <p> For example, you can use cost-allocation tags to your ElastiCache resources, Amazon\n            generates a cost allocation report as a comma-separated value (CSV) file with your usage\n            and costs aggregated by your tags. You can apply tags that represent business categories\n            (such as cost centers, application names, or owners) to organize your costs across\n            multiple services.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Tagging.html\">Using Cost Allocation Tags in\n                Amazon ElastiCache</a> in the <i>ElastiCache User\n            Guide</i>.</p>",
+                "smithy.api#documentation": "<p>A tag is a key-value pair where the key and value are case-sensitive. You can use tags\n            to categorize and track all your ElastiCache resources.\n            When you add or remove tags on replication groups, those actions will\n            be replicated to all nodes in the replication group. For more information, see <a href=\"http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/IAM.ResourceLevelPermissions.html\">Resource-level permissions</a>.</p>\n         <p> For example, you can use cost-allocation tags to your ElastiCache resources, Amazon\n            generates a cost allocation report as a comma-separated value (CSV) file with your usage\n            and costs aggregated by your tags. You can apply tags that represent business categories\n            (such as cost centers, application names, or owners) to organize your costs across\n            multiple services.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Tagging.html\">Using Cost Allocation Tags in\n                Amazon ElastiCache</a> in the <i>ElastiCache User\n            Guide</i>.</p>",
                 "smithy.api#examples": [
                     {
                         "title": "AddTagsToResource",
@@ -421,6 +427,9 @@
                     "target": "com.amazonaws.elasticache#ModifyUserGroup"
                 },
                 {
+                    "target": "com.amazonaws.elasticache#PrepareMigration"
+                },
+                {
                     "target": "com.amazonaws.elasticache#PurchaseReservedCacheNodesOffering"
                 },
                 {
@@ -440,6 +449,9 @@
                 },
                 {
                     "target": "com.amazonaws.elasticache#StartMigration"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#StopMigration"
                 },
                 {
                     "target": "com.amazonaws.elasticache#TestFailover"
@@ -464,6 +476,218 @@
                 "smithy.api#title": "Amazon ElastiCache",
                 "smithy.api#xmlNamespace": {
                     "uri": "http://elasticache.amazonaws.com/doc/2015-02-02/"
+                },
+                "smithy.rules#endpointBdd": {
+                    "version": "1.1",
+                    "parameters": {
+                        "Region": {
+                            "builtIn": "AWS::Region",
+                            "required": false,
+                            "documentation": "The AWS region used to dispatch the request.",
+                            "type": "string"
+                        },
+                        "UseDualStack": {
+                            "builtIn": "AWS::UseDualStack",
+                            "required": true,
+                            "default": false,
+                            "documentation": "When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.",
+                            "type": "boolean"
+                        },
+                        "UseFIPS": {
+                            "builtIn": "AWS::UseFIPS",
+                            "required": true,
+                            "default": false,
+                            "documentation": "When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.",
+                            "type": "boolean"
+                        },
+                        "Endpoint": {
+                            "builtIn": "SDK::Endpoint",
+                            "required": false,
+                            "documentation": "Override the endpoint used to send this request",
+                            "type": "string"
+                        }
+                    },
+                    "conditions": [
+                        {
+                            "fn": "isSet",
+                            "argv": [
+                                {
+                                    "ref": "Endpoint"
+                                }
+                            ]
+                        },
+                        {
+                            "fn": "isSet",
+                            "argv": [
+                                {
+                                    "ref": "Region"
+                                }
+                            ]
+                        },
+                        {
+                            "fn": "aws.partition",
+                            "argv": [
+                                {
+                                    "ref": "Region"
+                                }
+                            ],
+                            "assign": "PartitionResult"
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "ref": "UseFIPS"
+                                },
+                                true
+                            ]
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "ref": "UseDualStack"
+                                },
+                                true
+                            ]
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "supportsDualStack"
+                                    ]
+                                },
+                                true
+                            ]
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "supportsFIPS"
+                                    ]
+                                },
+                                true
+                            ]
+                        },
+                        {
+                            "fn": "stringEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "name"
+                                    ]
+                                },
+                                "aws-us-gov"
+                            ]
+                        }
+                    ],
+                    "results": [
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: FIPS and custom endpoint are not supported",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: Dualstack and custom endpoint are not supported",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": {
+                                    "ref": "Endpoint"
+                                },
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://elasticache-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "FIPS and DualStack are enabled, but this partition does not support one or both",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://elasticache.{Region}.amazonaws.com",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://elasticache-fips.{Region}.{PartitionResult#dnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "FIPS is enabled but this partition does not support FIPS",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://elasticache.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "DualStack is enabled but this partition does not support DualStack",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://elasticache.{Region}.{PartitionResult#dnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: Missing Region",
+                            "type": "error"
+                        }
+                    ],
+                    "root": 2,
+                    "nodeCount": 14,
+                    "nodes": "/////wAAAAH/////AAAAAAAAAA0AAAADAAAAAQAAAAQF9eEMAAAAAgAAAAUF9eEMAAAAAwAAAAgAAAAGAAAABAAAAAcF9eELAAAABQX14QkF9eEKAAAABAAAAAsAAAAJAAAABgAAAAoF9eEIAAAABwX14QYF9eEHAAAABQAAAAwF9eEFAAAABgX14QQF9eEFAAAAAwX14QEAAAAOAAAABAX14QIF9eED"
                 },
                 "smithy.rules#endpointRuleSet": {
                     "version": "1.0",
@@ -3012,17 +3236,38 @@
             },
             "errors": [
                 {
+                    "target": "com.amazonaws.elasticache#InvalidCacheClusterStateFault"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#InvalidParameterCombinationException"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#InvalidParameterValueException"
+                },
+                {
                     "target": "com.amazonaws.elasticache#InvalidReplicationGroupStateFault"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#InvalidServerlessCacheStateFault"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#MigrationHealthFault"
                 },
                 {
                     "target": "com.amazonaws.elasticache#ReplicationGroupNotFoundFault"
                 },
                 {
                     "target": "com.amazonaws.elasticache#ReplicationGroupNotUnderMigrationFault"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#ServerlessCacheNotFoundFault"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#ServerlessCacheNotUnderMigrationFault"
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Complete the migration of data.</p>"
+                "smithy.api#documentation": "<p>Completes the migration of data.</p>"
             }
         },
         "com.amazonaws.elasticache#CompleteMigrationMessage": {
@@ -3031,9 +3276,13 @@
                 "ReplicationGroupId": {
                     "target": "com.amazonaws.elasticache#String",
                     "traits": {
-                        "smithy.api#clientOptional": {},
-                        "smithy.api#documentation": "<p>The ID of the replication group to which data is being migrated.</p>",
-                        "smithy.api#required": {}
+                        "smithy.api#documentation": "<p>The ID of the replication group to which data is being migrated.</p>"
+                    }
+                },
+                "ServerlessCacheName": {
+                    "target": "com.amazonaws.elasticache#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the serverless cache to which data is being migrated.</p>"
                     }
                 },
                 "Force": {
@@ -3052,6 +3301,12 @@
             "members": {
                 "ReplicationGroup": {
                     "target": "com.amazonaws.elasticache#ReplicationGroup"
+                },
+                "ServerlessCache": {
+                    "target": "com.amazonaws.elasticache#ServerlessCache",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Provides the details of the serverless cache for which the migration completed.</p>"
+                    }
                 }
             },
             "traits": {
@@ -3092,6 +3347,23 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Node group (shard) configuration options when adding or removing replicas. Each\n            node group (shard) configuration has the following members: NodeGroupId,\n            NewReplicaCount, and PreferredAvailabilityZones. </p>"
+            }
+        },
+        "com.amazonaws.elasticache#ConnectionType": {
+            "type": "enum",
+            "members": {
+                "VPC": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "vpc"
+                    }
+                },
+                "PUBLIC": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "public"
+                    }
+                }
             }
         },
         "com.amazonaws.elasticache#CopyServerlessCacheSnapshot": {
@@ -3976,6 +4248,9 @@
                 },
                 {
                     "target": "com.amazonaws.elasticache#ServiceLinkedRoleNotFoundFault"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#TagQuotaPerResourceExceeded"
                 }
             ],
             "traits": {
@@ -4005,6 +4280,12 @@
                         "smithy.api#clientOptional": {},
                         "smithy.api#documentation": "<p>The name of the primary cluster that accepts writes and will replicate updates to the\n            secondary cluster. This value is stored as a lowercase string.</p>",
                         "smithy.api#required": {}
+                    }
+                },
+                "Tags": {
+                    "target": "com.amazonaws.elasticache#TagList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of tags to be added to this resource. A tag is a key-value pair. A tag key must\n            be accompanied by a tag value, although null is accepted.</p>"
                     }
                 }
             },
@@ -4361,7 +4642,7 @@
                 "AtRestEncryptionEnabled": {
                     "target": "com.amazonaws.elasticache#BooleanOptional",
                     "traits": {
-                        "smithy.api#documentation": "<p>A flag that enables encryption at rest when set to <code>true</code>.</p>\n         <p>You cannot modify the value of <code>AtRestEncryptionEnabled</code> after the\n            replication group is created. To enable encryption at rest on a replication group you\n            must set <code>AtRestEncryptionEnabled</code> to <code>true</code> when you create the\n            replication group. </p>\n         <p>\n            <b>Required:</b> Only available when creating a replication\n            group in an Amazon VPC using Valkey <code>7.2</code> and later, Redis OSS version <code>3.2.6</code>, or Redis OSS <code>4.x</code> and\n            later.</p>\n         <p>Default: <code>true</code> when using Valkey, <code>false</code> when using Redis OSS</p>"
+                        "smithy.api#documentation": "<p>A flag that enables encryption at-rest on the replication group when set to <code>true</code>.\n            In some cases, encryption at-rest may be enabled even when this value is false.\n            Use <code>StorageEncryptionType</code> to view the effective encryption state of a cluster.</p>\n         <p>You cannot modify the value of <code>AtRestEncryptionEnabled</code> after the replication group is created.</p>\n         <p>Default: <code>true</code> when using Valkey, <code>false</code> when using Redis OSS</p>"
                     }
                 },
                 "KmsKeyId": {
@@ -4416,6 +4697,12 @@
                     "target": "com.amazonaws.elasticache#String",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the snapshot used to create a replication group. Available for Valkey, Redis OSS only.</p>"
+                    }
+                },
+                "Durability": {
+                    "target": "com.amazonaws.elasticache#Durability",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the durability setting for the replication group.\n            When set to <code>default</code>, the service determines the effective durability based on\n            the engine version, cluster mode, and other parameters. The resolved setting is reflected\n            in the <code>EffectiveDurability</code> property of the replication group. For more\n            information, see <a href=\"https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/durability.html\">Durability</a>.</p>"
                     }
                 }
             },
@@ -4570,7 +4857,19 @@
                 "NetworkType": {
                     "target": "com.amazonaws.elasticache#NetworkType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The IP protocol version used by the serverless cache.\n           Must be either <code>ipv4</code> | <code>ipv6</code> | <code>dual_stack</code>.\n           <code>ipv6</code> is only supported with ipv6-only subnets.\n           If not specified, defaults to <code>ipv4</code>, unless all provided subnets are IPv6-only, in which case it defaults to <code>ipv6</code>.\n           </p>"
+                        "smithy.api#documentation": "<p>The IP protocol version used by the serverless cache.\n           Must be either <code>ipv4</code> | <code>ipv6</code> | <code>dual_stack</code>.\n           <code>ipv6</code> is only supported with IPv6-only subnets.\n           If not specified, defaults to <code>ipv4</code>, unless all provided subnets are IPv6-only, in which case it defaults to <code>ipv6</code>.\n           </p>"
+                    }
+                },
+                "ConnectionType": {
+                    "target": "com.amazonaws.elasticache#ConnectionType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The connection type for the serverless cache.\n           Must be either <code>vpc</code> | <code>public</code>.\n           Use <code>vpc</code> to access the cache through a VPC endpoint, or <code>public</code> to access the cache over the internet.\n           If not specified, defaults to <code>vpc</code>.\n           This value cannot be changed after the serverless cache is created.\n           Setting this to <code>public</code> requires Valkey 9 or above.</p>"
+                    }
+                },
+                "Integrations": {
+                    "target": "com.amazonaws.elasticache#IntegrationRequestList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Which serverless cache integrations to enable. Valid values are:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>dynamodb</code> – DynamoDB integration.</p>\n            </li>\n         </ul>\n         <p>DynamoDB integration requires the Valkey engine with a major engine version of 9 or above.\n           If not specified, no integrations are enabled.</p>"
                     }
                 }
             },
@@ -9657,6 +9956,35 @@
                 "smithy.api#httpError": 400
             }
         },
+        "com.amazonaws.elasticache#Durability": {
+            "type": "enum",
+            "members": {
+                "DEFAULT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "default"
+                    }
+                },
+                "ASYNC": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "async"
+                    }
+                },
+                "SYNC": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "sync"
+                    }
+                },
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "disabled"
+                    }
+                }
+            }
+        },
         "com.amazonaws.elasticache#EC2SecurityGroup": {
             "type": "structure",
             "members": {
@@ -9710,6 +10038,29 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>The configuration for the number of ElastiCache Processing Units (ECPU) the cache can consume per second.</p>"
+            }
+        },
+        "com.amazonaws.elasticache#EffectiveDurability": {
+            "type": "enum",
+            "members": {
+                "ASYNC": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "async"
+                    }
+                },
+                "SYNC": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "sync"
+                    }
+                },
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "disabled"
+                    }
+                }
             }
         },
         "com.amazonaws.elasticache#Endpoint": {
@@ -10470,6 +10821,104 @@
         "com.amazonaws.elasticache#IntegerOptional": {
             "type": "integer"
         },
+        "com.amazonaws.elasticache#Integration": {
+            "type": "structure",
+            "members": {
+                "IntegrationType": {
+                    "target": "com.amazonaws.elasticache#IntegrationType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The integration type. ElastiCache supports <code>dynamodb</code>.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.elasticache#IntegrationStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current status of the integration. Valid values are:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>enabled</code> – The integration is enabled.</p>\n            </li>\n            <li>\n               <p>\n                  <code>disabled</code> – The integration is disabled.</p>\n            </li>\n         </ul>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An integration configured on the serverless cache, and its current status.\n           ElastiCache supports DynamoDB integration.</p>"
+            }
+        },
+        "com.amazonaws.elasticache#IntegrationList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.elasticache#Integration",
+                "traits": {
+                    "smithy.api#xmlName": "Integration"
+                }
+            }
+        },
+        "com.amazonaws.elasticache#IntegrationRequest": {
+            "type": "structure",
+            "members": {
+                "IntegrationType": {
+                    "target": "com.amazonaws.elasticache#IntegrationType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The integration type to enable.\n           Must be <code>dynamodb</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies an integration to enable on the serverless cache when you create it.</p>"
+            }
+        },
+        "com.amazonaws.elasticache#IntegrationRequestList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.elasticache#IntegrationRequest",
+                "traits": {
+                    "smithy.api#xmlName": "IntegrationRequest"
+                }
+            }
+        },
+        "com.amazonaws.elasticache#IntegrationStatus": {
+            "type": "enum",
+            "members": {
+                "ENABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "enabled"
+                    }
+                },
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "disabled"
+                    }
+                },
+                "ENABLING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "enabling"
+                    }
+                },
+                "DISABLING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "disabling"
+                    }
+                },
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "failed"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.elasticache#IntegrationType": {
+            "type": "enum",
+            "members": {
+                "DYNAMODB": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "dynamodb"
+                    }
+                }
+            }
+        },
         "com.amazonaws.elasticache#InvalidARNFault": {
             "type": "structure",
             "members": {
@@ -10902,7 +11351,13 @@
                     "target": "com.amazonaws.elasticache#CacheSubnetGroupNotFoundFault"
                 },
                 {
+                    "target": "com.amazonaws.elasticache#GlobalReplicationGroupNotFoundFault"
+                },
+                {
                     "target": "com.amazonaws.elasticache#InvalidARNFault"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#InvalidParameterValueException"
                 },
                 {
                     "target": "com.amazonaws.elasticache#InvalidReplicationGroupStateFault"
@@ -10936,7 +11391,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Lists all tags currently on a named resource.</p>\n         <p> A tag is a key-value pair where the key and value are case-sensitive. You can use\n            tags to categorize and track all your ElastiCache resources, with the exception of\n            global replication group. When you add or remove tags on replication groups, those\n            actions will be replicated to all nodes in the replication group. For more information,\n            see <a href=\"http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/IAM.ResourceLevelPermissions.html\">Resource-level permissions</a>.</p>\n         <p>If the cluster is not in the <i>available</i> state,\n                <code>ListTagsForResource</code> returns an error.</p>",
+                "smithy.api#documentation": "<p>Lists all tags currently on a named resource.</p>\n         <p> A tag is a key-value pair where the key and value are case-sensitive. You can use\n            tags to categorize and track all your ElastiCache resources.\n            When you add or remove tags on replication groups, those\n            actions will be replicated to all nodes in the replication group. For more information,\n            see <a href=\"http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/IAM.ResourceLevelPermissions.html\">Resource-level permissions</a>.</p>\n         <p>If the cluster is not in the <i>available</i> state,\n                <code>ListTagsForResource</code> returns an error.</p>",
                 "smithy.api#examples": [
                     {
                         "title": "ListTagsForResource",
@@ -11146,6 +11601,49 @@
                 }
             }
         },
+        "com.amazonaws.elasticache#MigrationHealthFault": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "com.amazonaws.elasticache#ExceptionMessage"
+                }
+            },
+            "traits": {
+                "aws.protocols#awsQueryError": {
+                    "code": "MigrationHealthFault",
+                    "httpResponseCode": 400
+                },
+                "smithy.api#documentation": "<p>The migration is not healthy. Check the events for this serverless cache for more details. For\n            <code>CompleteMigration</code>, set <code>Force</code> to true to bypass this check.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 400
+            }
+        },
+        "com.amazonaws.elasticache#MigrationSummary": {
+            "type": "structure",
+            "members": {
+                "Status": {
+                    "target": "com.amazonaws.elasticache#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current status of the migration.</p>"
+                    }
+                },
+                "MigrationEndpoint": {
+                    "target": "com.amazonaws.elasticache#Endpoint",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The migration endpoint, which is the standard endpoint of the serverless cache. Point your\n            application at this endpoint during the migration. Until cutover, ElastiCache routes requests\n            on this endpoint to your source.</p>"
+                    }
+                },
+                "CutoverMode": {
+                    "target": "com.amazonaws.elasticache#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The cutover configuration for the migration.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Provides a summary of the current migration status for a serverless cache.</p>"
+            }
+        },
         "com.amazonaws.elasticache#ModifyCacheCluster": {
             "type": "operation",
             "input": {
@@ -11303,7 +11801,7 @@
                 "ApplyImmediately": {
                     "target": "com.amazonaws.elasticache#Boolean",
                     "traits": {
-                        "smithy.api#documentation": "<p>If <code>true</code>, this parameter causes the modifications in this request and any\n            pending modifications to be applied, asynchronously and as soon as possible, regardless\n            of the <code>PreferredMaintenanceWindow</code> setting for the cluster.</p>\n         <p>If <code>false</code>, changes to the cluster are applied on the next maintenance\n            reboot, or the next failure reboot, whichever occurs first.</p>\n         <important>\n            <p>If you perform a <code>ModifyCacheCluster</code> before a pending modification is\n                applied, the pending modification is replaced by the newer modification.</p>\n         </important>\n         <p>Valid values: <code>true</code> | <code>false</code>\n         </p>\n         <p>Default: <code>false</code>\n         </p>"
+                        "smithy.api#documentation": "<p>If <code>true</code>, this parameter causes the modifications in this request and any\n            pending modifications to be applied, asynchronously and as soon as possible, regardless\n            of the <code>PreferredMaintenanceWindow</code> setting for the cluster.</p>\n         <p>If <code>false</code>, changes to the cluster are applied on the next maintenance\n            reboot, or the next failure reboot, whichever occurs first.</p>\n         <important>\n            <p>If you perform a <code>ModifyCacheCluster</code> before a pending modification is\n                applied, the pending modification is replaced by the newer modification. However, \n                a pending node-count increase on Memcached clusters cannot be superseded by a request \n                to add fewer nodes. To change a pending node addition, first cancel it by setting \n                <code>NumCacheNodes</code> equal to the current number of nodes in the cluster, then \n                submit the new request. See the <code>NumCacheNodes</code> parameter for details on \n                node scaling behavior.</p>\n         </important>\n         <p>Valid values: <code>true</code> | <code>false</code>\n         </p>\n         <p>Default: <code>false</code>\n         </p>"
                     }
                 },
                 "Engine": {
@@ -11995,6 +12493,12 @@
                     "target": "com.amazonaws.elasticache#ClusterMode",
                     "traits": {
                         "smithy.api#documentation": "<p>Enabled or Disabled. To modify cluster mode from Disabled to Enabled, you must first\n            set the cluster mode to Compatible. Compatible mode allows your Valkey or Redis OSS clients to connect\n            using both cluster mode enabled and cluster mode disabled. After you migrate all Valkey or Redis OSS\n            clients to use cluster mode enabled, you can then complete cluster mode configuration\n            and set the cluster mode to Enabled.</p>"
+                    }
+                },
+                "Durability": {
+                    "target": "com.amazonaws.elasticache#Durability",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the durability setting for the replication group.\n            Use this parameter to change the durability mode of an existing replication group,\n            for example from <code>sync</code> to <code>async</code> or vice versa. For more\n            information, see <a href=\"https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/durability.html\">Durability</a>.</p>"
                     }
                 }
             },
@@ -13224,6 +13728,82 @@
                 }
             }
         },
+        "com.amazonaws.elasticache#PrepareMigration": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.elasticache#PrepareMigrationRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.elasticache#PrepareMigrationResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.elasticache#InvalidParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#InvalidServerlessCacheStateFault"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#ServerlessCacheAlreadyUnderMigrationFault"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#ServerlessCacheNotFoundFault"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Prepares the serverless cache for data migration by validating the configuration and setting up the migration resources.</p>"
+            }
+        },
+        "com.amazonaws.elasticache#PrepareMigrationRequest": {
+            "type": "structure",
+            "members": {
+                "ServerlessCacheName": {
+                    "target": "com.amazonaws.elasticache#String",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the serverless cache to prepare for migration.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CustomerNodeEndpointList": {
+                    "target": "com.amazonaws.elasticache#CustomerNodeEndpointList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The list of endpoints from which to migrate data. For serverless cache migrations, the\n            list should have only one element.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "SourceAuthenticationConfiguration": {
+                    "target": "com.amazonaws.elasticache#SourceAuthenticationConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The authentication configuration for connecting to the source during migration.</p>"
+                    }
+                },
+                "SourceTlsConfiguration": {
+                    "target": "com.amazonaws.elasticache#SourceTlsConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The TLS configuration for connecting to the source during migration.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.elasticache#PrepareMigrationResponse": {
+            "type": "structure",
+            "members": {
+                "ServerlessCache": {
+                    "target": "com.amazonaws.elasticache#ServerlessCache",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Provides the details of the serverless cache prepared for migration.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.elasticache#ProcessedUpdateAction": {
             "type": "structure",
             "members": {
@@ -13604,7 +14184,13 @@
                     "target": "com.amazonaws.elasticache#CacheSubnetGroupNotFoundFault"
                 },
                 {
+                    "target": "com.amazonaws.elasticache#GlobalReplicationGroupNotFoundFault"
+                },
+                {
                     "target": "com.amazonaws.elasticache#InvalidARNFault"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#InvalidParameterValueException"
                 },
                 {
                     "target": "com.amazonaws.elasticache#InvalidReplicationGroupStateFault"
@@ -13641,7 +14227,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Removes the tags identified by the <code>TagKeys</code> list from the named resource.\n            A tag is a key-value pair where the key and value are case-sensitive. You can use tags\n            to categorize and track all your ElastiCache resources, with the exception of global\n            replication group. When you add or remove tags on replication groups, those actions will\n            be replicated to all nodes in the replication group. For more information, see <a href=\"http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/IAM.ResourceLevelPermissions.html\">Resource-level permissions</a>.</p>",
+                "smithy.api#documentation": "<p>Removes the tags identified by the <code>TagKeys</code> list from the named resource.\n            A tag is a key-value pair where the key and value are case-sensitive. You can use tags\n            to categorize and track all your ElastiCache resources.\n            When you add or remove tags on replication groups, those actions will\n            be replicated to all nodes in the replication group. For more information, see <a href=\"http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/IAM.ResourceLevelPermissions.html\">Resource-level permissions</a>.</p>",
                 "smithy.api#examples": [
                     {
                         "title": "RemoveTagsFromResource",
@@ -13830,7 +14416,7 @@
                 "AtRestEncryptionEnabled": {
                     "target": "com.amazonaws.elasticache#BooleanOptional",
                     "traits": {
-                        "smithy.api#documentation": "<p>A flag that enables encryption at-rest when set to <code>true</code>.</p>\n         <p>You cannot modify the value of <code>AtRestEncryptionEnabled</code> after the cluster\n            is created. To enable encryption at-rest on a cluster you must set\n                <code>AtRestEncryptionEnabled</code> to <code>true</code> when you create a\n            cluster.</p>\n         <p>\n            <b>Required:</b> Only available when creating a replication\n            group in an Amazon VPC using Redis OSS version <code>3.2.6</code>, <code>4.x</code> or\n            later.</p>\n         <p>Default: <code>false</code>\n         </p>"
+                        "smithy.api#documentation": "<p>A flag that enables encryption at-rest on the cluster when set to <code>true</code>.\n            In some cases, encryption at-rest may be enabled even when this value is false.\n            Use <code>StorageEncryptionType</code> to view the effective encryption state of a cluster.</p>\n         <p>You cannot modify the value of <code>AtRestEncryptionEnabled</code> after the cluster is created.</p>\n         <p>Default: <code>true</code> when using Valkey, <code>false</code> when using Redis OSS</p>"
                     }
                 },
                 "MemberClustersOutpostArns": {
@@ -13843,6 +14429,12 @@
                     "target": "com.amazonaws.elasticache#String",
                     "traits": {
                         "smithy.api#documentation": "<p>The ID of the KMS key used to encrypt the disk in the cluster.</p>"
+                    }
+                },
+                "StorageEncryptionType": {
+                    "target": "com.amazonaws.elasticache#StorageEncryptionType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Indicates the type of encryption for data stored at rest in the replication group.\n            The value is <code>none</code> if at-rest encryption is not enabled,\n            <code>sse-elasticache</code> if an ElastiCache service-managed key is used, or\n            <code>sse-kms</code> if a customer-managed KMS key is used.</p>"
                     }
                 },
                 "ARN": {
@@ -13909,6 +14501,18 @@
                     "target": "com.amazonaws.elasticache#String",
                     "traits": {
                         "smithy.api#documentation": "<p>The engine used in a replication group. The options are valkey, memcached or redis.</p>"
+                    }
+                },
+                "Durability": {
+                    "target": "com.amazonaws.elasticache#Durability",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The durability setting of the replication group. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/durability.html\">Durability</a>.</p>"
+                    }
+                },
+                "EffectiveDurability": {
+                    "target": "com.amazonaws.elasticache#EffectiveDurability",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The effective durability of the replication group. When <code>Durability</code> is set to\n            <code>default</code>, the service resolves the actual durability based on the engine version,\n            cluster mode, and other parameters. This field reflects the resolved value. For more\n            information, see <a href=\"https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Durability.Configuring.html\">Configuring Durability</a>.</p>"
                     }
                 }
             },
@@ -14585,6 +15189,20 @@
                 "smithy.api#documentation": "<p>Configuration settings for horizontal or vertical scaling operations on Memcached clusters.</p>"
             }
         },
+        "com.amazonaws.elasticache#SecretManagerAuthConfig": {
+            "type": "structure",
+            "members": {
+                "SecretArn": {
+                    "target": "com.amazonaws.elasticache#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the secret in Secrets Manager that contains the credentials for authenticating\n            with the source.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Configuration for authenticating with the source using Secrets Manager during migration.</p>"
+            }
+        },
         "com.amazonaws.elasticache#SecurityGroupIdsList": {
             "type": "list",
             "member": {
@@ -14677,6 +15295,12 @@
                         "smithy.api#documentation": "<p>The ID of the Amazon Web Services Key Management Service (KMS) key that is used to encrypt data at rest in the serverless cache.</p>"
                     }
                 },
+                "StorageEncryptionType": {
+                    "target": "com.amazonaws.elasticache#StorageEncryptionType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Indicates the type of encryption for data stored at rest in the serverless cache.\n            Serverless caches are always encrypted at rest. The value is\n            <code>sse-elasticache</code> if an ElastiCache service-managed key is used, or\n            <code>sse-kms</code> if a customer-managed KMS key is used.</p>"
+                    }
+                },
                 "SecurityGroupIds": {
                     "target": "com.amazonaws.elasticache#SecurityGroupIdsList",
                     "traits": {
@@ -14724,6 +15348,24 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The type of IP address protocol used by the serverless cache. \n           Must be either <code>ipv4</code> | <code>ipv6</code> | <code>dual_stack</code>.\n           <code>ipv6</code> is only supported with IPv6-only subnets. \n           If not specified, defaults to <code>ipv4</code>, unless all provided subnets are IPv6-only, in which case it defaults to <code>ipv6</code>.</p>"
                     }
+                },
+                "ConnectionType": {
+                    "target": "com.amazonaws.elasticache#ConnectionType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The connection type for the serverless cache.\n           Must be either <code>vpc</code> | <code>public</code>.\n           If not specified, defaults to <code>vpc</code>.</p>"
+                    }
+                },
+                "Migration": {
+                    "target": "com.amazonaws.elasticache#MigrationSummary",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Provides a summary of the migration status for the serverless cache.</p>"
+                    }
+                },
+                "Integrations": {
+                    "target": "com.amazonaws.elasticache#IntegrationList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Configured integrations and their status.</p>"
+                    }
                 }
             },
             "traits": {
@@ -14743,6 +15385,23 @@
                     "httpResponseCode": 400
                 },
                 "smithy.api#documentation": "<p>A serverless cache with this name already exists.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 400
+            }
+        },
+        "com.amazonaws.elasticache#ServerlessCacheAlreadyUnderMigrationFault": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "com.amazonaws.elasticache#ExceptionMessage"
+                }
+            },
+            "traits": {
+                "aws.protocols#awsQueryError": {
+                    "code": "ServerlessCacheAlreadyUnderMigrationFault",
+                    "httpResponseCode": 400
+                },
+                "smithy.api#documentation": "<p>A migration is already in progress for this serverless cache. You cannot start another migration until the current one completes.</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 400
             }
@@ -14794,6 +15453,23 @@
                 "smithy.api#documentation": "<p>The serverless cache was not found or does not exist.</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 404
+            }
+        },
+        "com.amazonaws.elasticache#ServerlessCacheNotUnderMigrationFault": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "com.amazonaws.elasticache#ExceptionMessage"
+                }
+            },
+            "traits": {
+                "aws.protocols#awsQueryError": {
+                    "code": "ServerlessCacheNotUnderMigrationFault",
+                    "httpResponseCode": 400
+                },
+                "smithy.api#documentation": "<p>The serverless cache is not currently under migration.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 400
             }
         },
         "com.amazonaws.elasticache#ServerlessCacheQuotaForCustomerExceededFault": {
@@ -15360,6 +16036,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Enables data tiering. Data tiering is only supported for replication groups using the\n            r6gd node type. This parameter must be set to true when using r6gd nodes. For more\n            information, see <a href=\"https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/data-tiering.html\">Data tiering</a>.</p>"
                     }
+                },
+                "Durability": {
+                    "target": "com.amazonaws.elasticache#Durability",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The durability setting of the cluster when the snapshot was taken. When restoring from this snapshot,\n            the cluster uses this durability setting unless overridden in the restore request. For more information,\n            see <a href=\"https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/durability.html\">Durability</a>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -15452,6 +16134,40 @@
                 "smithy.api#httpError": 400
             }
         },
+        "com.amazonaws.elasticache#SourceAuthenticationConfiguration": {
+            "type": "structure",
+            "members": {
+                "SecretManagerConfig": {
+                    "target": "com.amazonaws.elasticache#SecretManagerAuthConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Secrets Manager configuration used for authenticating with the source during migration.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The authentication configuration for connecting to the source during migration.</p>"
+            }
+        },
+        "com.amazonaws.elasticache#SourceTlsConfiguration": {
+            "type": "structure",
+            "members": {
+                "SourceTlsMode": {
+                    "target": "com.amazonaws.elasticache#TlsMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The TLS mode to use when connecting to the source. Valid values are <code>none</code> and <code>verify-ca</code>.</p>"
+                    }
+                },
+                "SourceTlsCertificate": {
+                    "target": "com.amazonaws.elasticache#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The TLS certificate used to verify the identity of the source during migration.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The TLS configuration for connecting to the source during migration.</p>"
+            }
+        },
         "com.amazonaws.elasticache#SourceType": {
             "type": "enum",
             "members": {
@@ -15521,39 +16237,71 @@
             },
             "errors": [
                 {
+                    "target": "com.amazonaws.elasticache#InvalidCacheClusterStateFault"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#InvalidParameterCombinationException"
+                },
+                {
                     "target": "com.amazonaws.elasticache#InvalidParameterValueException"
                 },
                 {
                     "target": "com.amazonaws.elasticache#InvalidReplicationGroupStateFault"
                 },
                 {
+                    "target": "com.amazonaws.elasticache#InvalidServerlessCacheStateFault"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#MigrationHealthFault"
+                },
+                {
                     "target": "com.amazonaws.elasticache#ReplicationGroupAlreadyUnderMigrationFault"
                 },
                 {
                     "target": "com.amazonaws.elasticache#ReplicationGroupNotFoundFault"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#ServerlessCacheNotFoundFault"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#ServerlessCacheNotUnderMigrationFault"
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Start the migration of data.</p>"
+                "smithy.api#documentation": "<p>Starts the migration of data.</p>"
             }
         },
         "com.amazonaws.elasticache#StartMigrationMessage": {
             "type": "structure",
             "members": {
+                "ServerlessCacheName": {
+                    "target": "com.amazonaws.elasticache#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the serverless cache to which data is being migrated.</p>"
+                    }
+                },
                 "ReplicationGroupId": {
                     "target": "com.amazonaws.elasticache#String",
                     "traits": {
-                        "smithy.api#clientOptional": {},
-                        "smithy.api#documentation": "<p>The ID of the replication group to which data should be migrated.</p>",
-                        "smithy.api#required": {}
+                        "smithy.api#documentation": "<p>The ID of the replication group to which data should be migrated.</p>"
                     }
                 },
                 "CustomerNodeEndpointList": {
                     "target": "com.amazonaws.elasticache#CustomerNodeEndpointList",
                     "traits": {
-                        "smithy.api#clientOptional": {},
-                        "smithy.api#documentation": "<p>List of endpoints from which data should be migrated. For Valkey or Redis OSS (cluster mode\n            disabled), the list should have only one element.</p>",
-                        "smithy.api#required": {}
+                        "smithy.api#documentation": "<p>The list of endpoints from which to migrate data. For Valkey or Redis OSS (cluster mode\n            disabled), the list should have only one element. For serverless cache migrations, ElastiCache\n            uses the endpoint that you provided in <code>PrepareMigration</code>.</p>"
+                    }
+                },
+                "AutoCutover": {
+                    "target": "com.amazonaws.elasticache#BooleanOptional",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether ElastiCache automatically attempts to complete the migration after data\n            sync is established.</p>"
+                    }
+                },
+                "ClearTargetCacheData": {
+                    "target": "com.amazonaws.elasticache#BooleanOptional",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether ElastiCache deletes existing data in the serverless cache before migration\n            begins. After <code>StopMigration</code>, <code>StartMigration</code> requires this option to\n            restart the data sync.</p>"
                     }
                 }
             },
@@ -15566,10 +16314,95 @@
             "members": {
                 "ReplicationGroup": {
                     "target": "com.amazonaws.elasticache#ReplicationGroup"
+                },
+                "ServerlessCache": {
+                    "target": "com.amazonaws.elasticache#ServerlessCache",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Provides the details of the serverless cache to which ElastiCache is migrating data.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.elasticache#StopMigration": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.elasticache#StopMigrationRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.elasticache#StopMigrationResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.elasticache#InvalidParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#InvalidServerlessCacheStateFault"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#ServerlessCacheNotFoundFault"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#ServerlessCacheNotUnderMigrationFault"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Stops an ongoing data sync between the source and the serverless cache. The migration remains\n            open and the data sync can be restarted. This operation is valid only while the migration is\n            syncing; during cutover it returns\n            <code>InvalidServerlessCacheStateFault</code>.</p>"
+            }
+        },
+        "com.amazonaws.elasticache#StopMigrationRequest": {
+            "type": "structure",
+            "members": {
+                "ServerlessCacheName": {
+                    "target": "com.amazonaws.elasticache#String",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the serverless cache for which to stop the data sync.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.elasticache#StopMigrationResponse": {
+            "type": "structure",
+            "members": {
+                "ServerlessCache": {
+                    "target": "com.amazonaws.elasticache#ServerlessCache",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Provides the details of the serverless cache for which the data sync stopped.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.elasticache#StorageEncryptionType": {
+            "type": "enum",
+            "members": {
+                "NONE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "none"
+                    }
+                },
+                "SSE_ELASTICACHE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "sse-elasticache"
+                    }
+                },
+                "SSE_KMS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "sse-kms"
+                    }
+                }
             }
         },
         "com.amazonaws.elasticache#String": {
@@ -15702,7 +16535,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>A tag that can be added to an ElastiCache cluster or replication group. Tags are\n            composed of a Key/Value pair. You can use tags to categorize and track all your\n            ElastiCache resources, with the exception of global replication group. When you add or\n            remove tags on replication groups, those actions will be replicated to all nodes in the\n            replication group. A tag with a null Value is permitted.</p>"
+                "smithy.api#documentation": "<p>A tag that can be added to an ElastiCache cluster or replication group. Tags are\n            composed of a Key/Value pair. You can use tags to categorize and track all your\n            ElastiCache resources. When you add or\n            remove tags on replication groups, those actions will be replicated to all nodes in the\n            replication group. A tag with a null Value is permitted.</p>"
             }
         },
         "com.amazonaws.elasticache#TagList": {
@@ -15865,6 +16698,12 @@
             },
             "errors": [
                 {
+                    "target": "com.amazonaws.elasticache#InvalidCacheClusterStateFault"
+                },
+                {
+                    "target": "com.amazonaws.elasticache#InvalidParameterCombinationException"
+                },
+                {
                     "target": "com.amazonaws.elasticache#InvalidParameterValueException"
                 },
                 {
@@ -15934,6 +16773,23 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Filters update actions from the service updates that are in available status during\n            the time range.</p>"
+            }
+        },
+        "com.amazonaws.elasticache#TlsMode": {
+            "type": "enum",
+            "members": {
+                "none": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "none"
+                    }
+                },
+                "verify_ca": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "verify-ca"
+                    }
+                }
             }
         },
         "com.amazonaws.elasticache#TransitEncryptionMode": {

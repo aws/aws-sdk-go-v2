@@ -1,0 +1,5 @@
+POST /2021-01-01/opensearch/domain/__DomainName__/ingestionJob
+
+Content-Type: application/json
+
+{"FailureIndexName":"__FailureIndexName__","IndexName":"__IndexName__","IngestionJobName":"__IngestionJobName__","Source":{"S3":{"Bucket":"__Bucket__","BucketOwnerAccountId":"__BucketOwnerAccountId__","KeyPrefix":"__KeyPrefix__"}},"TagList":[{"Key":"__Key__","Value":"__Value__"},{"Key":"__Key__","Value":"__Value__"}]}

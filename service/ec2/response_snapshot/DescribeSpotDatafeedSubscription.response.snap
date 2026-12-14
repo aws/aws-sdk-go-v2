@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeSpotDatafeedSubscriptionResponse><spotDatafeedSubscription><bucket>__Bucket__</bucket><fault><code>__Code__</code><message>__Message__</message></fault><ownerId>__OwnerId__</ownerId><prefix>__Prefix__</prefix><state>Active</state></spotDatafeedSubscription></DescribeSpotDatafeedSubscriptionResponse>

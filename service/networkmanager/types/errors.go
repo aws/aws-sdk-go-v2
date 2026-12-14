@@ -4,6 +4,7 @@ package types
 
 import (
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/networkmanager/schemas"
 	smithy "github.com/aws/smithy-go"
 )
 
@@ -12,6 +13,8 @@ type AccessDeniedException struct {
 	Message *string
 
 	ErrorCodeOverride *string
+
+	ReasonCode ErrorReasonCode
 
 	noSmithyDocumentSerde
 }
@@ -32,6 +35,37 @@ func (e *AccessDeniedException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *AccessDeniedException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *AccessDeniedException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccessDeniedException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccessDeniedException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.AccessDeniedException_Message, *v.Message)
+	}
+	if v.ReasonCode != "" {
+		s.WriteString(schemas.AccessDeniedException_ReasonCode, string(v.ReasonCode))
+	}
+}
+func (v *AccessDeniedException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccessDeniedException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccessDeniedException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.AccessDeniedException_Message, v.Message)
+		case schemas.AccessDeniedException_ReasonCode:
+			var ev string
+			if err := d.ReadString(schemas.AccessDeniedException_ReasonCode, &ev); err != nil {
+				return err
+			}
+			v.ReasonCode = ErrorReasonCode(ev)
+			return nil
+		}
+		return nil
+	})
+}
 
 // There was a conflict processing the request. Updating or deleting the resource
 // can cause an inconsistent state.
@@ -62,6 +96,39 @@ func (e *ConflictException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ConflictException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *ConflictException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConflictException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConflictException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.ConflictException_Message, *v.Message)
+	}
+	if v.ResourceId != nil {
+		s.WriteString(schemas.ConflictException_ResourceId, *v.ResourceId)
+	}
+	if v.ResourceType != nil {
+		s.WriteString(schemas.ConflictException_ResourceType, *v.ResourceType)
+	}
+}
+func (v *ConflictException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConflictException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConflictException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ConflictException_Message, v.Message)
+		case schemas.ConflictException_ResourceId:
+			v.ResourceId = new(string)
+			return d.ReadString(schemas.ConflictException_ResourceId, v.ResourceId)
+		case schemas.ConflictException_ResourceType:
+			v.ResourceType = new(string)
+			return d.ReadString(schemas.ConflictException_ResourceType, v.ResourceType)
+		}
+		return nil
+	})
+}
 
 // Describes a core network policy exception.
 type CoreNetworkPolicyException struct {
@@ -90,6 +157,80 @@ func (e *CoreNetworkPolicyException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *CoreNetworkPolicyException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *CoreNetworkPolicyException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoreNetworkPolicyException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoreNetworkPolicyException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Errors != nil {
+		serializeCoreNetworkPolicyErrorList(s, schemas.CoreNetworkPolicyException_Errors, v.Errors)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.CoreNetworkPolicyException_Message, *v.Message)
+	}
+}
+func (v *CoreNetworkPolicyException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoreNetworkPolicyException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoreNetworkPolicyException_Errors:
+			return deserializeCoreNetworkPolicyErrorList(d, schemas.CoreNetworkPolicyException_Errors, &v.Errors)
+		case schemas.CoreNetworkPolicyException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.CoreNetworkPolicyException_Message, v.Message)
+		}
+		return nil
+	})
+}
+
+// You have the required permissions. You specified the DryRun parameter, so the
+// request didn't run.
+type DryRunOperation struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *DryRunOperation) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *DryRunOperation) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *DryRunOperation) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "DryRunOperation"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *DryRunOperation) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *DryRunOperation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DryRunOperation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DryRunOperation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DryRunOperation_Message, *v.Message)
+	}
+}
+func (v *DryRunOperation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DryRunOperation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DryRunOperation_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DryRunOperation_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The request has failed due to an internal error.
 type InternalServerException struct {
@@ -118,6 +259,33 @@ func (e *InternalServerException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InternalServerException) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
+func (v *InternalServerException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InternalServerException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InternalServerException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InternalServerException_Message, *v.Message)
+	}
+	if v.RetryAfterSeconds != nil {
+		s.WriteInt32(schemas.InternalServerException_RetryAfterSeconds, *v.RetryAfterSeconds)
+	}
+}
+func (v *InternalServerException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InternalServerException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InternalServerException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InternalServerException_Message, v.Message)
+		case schemas.InternalServerException_RetryAfterSeconds:
+			v.RetryAfterSeconds = new(int32)
+			return d.ReadInt32(schemas.InternalServerException_RetryAfterSeconds, v.RetryAfterSeconds)
+		}
+		return nil
+	})
+}
 
 // The specified resource could not be found.
 type ResourceNotFoundException struct {
@@ -148,6 +316,44 @@ func (e *ResourceNotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ResourceNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *ResourceNotFoundException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceNotFoundException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResourceNotFoundException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Context != nil {
+		serializeExceptionContextMap(s, schemas.ResourceNotFoundException_Context, v.Context)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.ResourceNotFoundException_Message, *v.Message)
+	}
+	if v.ResourceId != nil {
+		s.WriteString(schemas.ResourceNotFoundException_ResourceId, *v.ResourceId)
+	}
+	if v.ResourceType != nil {
+		s.WriteString(schemas.ResourceNotFoundException_ResourceType, *v.ResourceType)
+	}
+}
+func (v *ResourceNotFoundException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResourceNotFoundException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResourceNotFoundException_Context:
+			return deserializeExceptionContextMap(d, schemas.ResourceNotFoundException_Context, &v.Context)
+		case schemas.ResourceNotFoundException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ResourceNotFoundException_Message, v.Message)
+		case schemas.ResourceNotFoundException_ResourceId:
+			v.ResourceId = new(string)
+			return d.ReadString(schemas.ResourceNotFoundException_ResourceId, v.ResourceId)
+		case schemas.ResourceNotFoundException_ResourceType:
+			v.ResourceType = new(string)
+			return d.ReadString(schemas.ResourceNotFoundException_ResourceType, v.ResourceType)
+		}
+		return nil
+	})
+}
 
 // A service limit was exceeded.
 type ServiceQuotaExceededException struct {
@@ -179,6 +385,51 @@ func (e *ServiceQuotaExceededException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ServiceQuotaExceededException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *ServiceQuotaExceededException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServiceQuotaExceededException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServiceQuotaExceededException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LimitCode != nil {
+		s.WriteString(schemas.ServiceQuotaExceededException_LimitCode, *v.LimitCode)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.ServiceQuotaExceededException_Message, *v.Message)
+	}
+	if v.ResourceId != nil {
+		s.WriteString(schemas.ServiceQuotaExceededException_ResourceId, *v.ResourceId)
+	}
+	if v.ResourceType != nil {
+		s.WriteString(schemas.ServiceQuotaExceededException_ResourceType, *v.ResourceType)
+	}
+	if v.ServiceCode != nil {
+		s.WriteString(schemas.ServiceQuotaExceededException_ServiceCode, *v.ServiceCode)
+	}
+}
+func (v *ServiceQuotaExceededException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServiceQuotaExceededException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServiceQuotaExceededException_LimitCode:
+			v.LimitCode = new(string)
+			return d.ReadString(schemas.ServiceQuotaExceededException_LimitCode, v.LimitCode)
+		case schemas.ServiceQuotaExceededException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ServiceQuotaExceededException_Message, v.Message)
+		case schemas.ServiceQuotaExceededException_ResourceId:
+			v.ResourceId = new(string)
+			return d.ReadString(schemas.ServiceQuotaExceededException_ResourceId, v.ResourceId)
+		case schemas.ServiceQuotaExceededException_ResourceType:
+			v.ResourceType = new(string)
+			return d.ReadString(schemas.ServiceQuotaExceededException_ResourceType, v.ResourceType)
+		case schemas.ServiceQuotaExceededException_ServiceCode:
+			v.ServiceCode = new(string)
+			return d.ReadString(schemas.ServiceQuotaExceededException_ServiceCode, v.ServiceCode)
+		}
+		return nil
+	})
+}
 
 // The request was denied due to request throttling.
 type ThrottlingException struct {
@@ -207,6 +458,33 @@ func (e *ThrottlingException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ThrottlingException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *ThrottlingException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ThrottlingException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ThrottlingException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.ThrottlingException_Message, *v.Message)
+	}
+	if v.RetryAfterSeconds != nil {
+		s.WriteInt32(schemas.ThrottlingException_RetryAfterSeconds, *v.RetryAfterSeconds)
+	}
+}
+func (v *ThrottlingException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ThrottlingException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ThrottlingException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ThrottlingException_Message, v.Message)
+		case schemas.ThrottlingException_RetryAfterSeconds:
+			v.RetryAfterSeconds = new(int32)
+			return d.ReadInt32(schemas.ThrottlingException_RetryAfterSeconds, v.RetryAfterSeconds)
+		}
+		return nil
+	})
+}
 
 // The input fails to satisfy the constraints.
 type ValidationException struct {
@@ -214,8 +492,9 @@ type ValidationException struct {
 
 	ErrorCodeOverride *string
 
-	Reason ValidationExceptionReason
-	Fields []ValidationExceptionField
+	Reason     ValidationExceptionReason
+	Fields     []ValidationExceptionField
+	ReasonCode ErrorReasonCode
 
 	noSmithyDocumentSerde
 }
@@ -236,3 +515,49 @@ func (e *ValidationException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ValidationException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *ValidationException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ValidationException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ValidationException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Fields != nil {
+		serializeValidationExceptionFieldList(s, schemas.ValidationException_Fields, v.Fields)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.ValidationException_Message, *v.Message)
+	}
+	if v.Reason != "" {
+		s.WriteString(schemas.ValidationException_Reason, string(v.Reason))
+	}
+	if v.ReasonCode != "" {
+		s.WriteString(schemas.ValidationException_ReasonCode, string(v.ReasonCode))
+	}
+}
+func (v *ValidationException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ValidationException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ValidationException_Fields:
+			return deserializeValidationExceptionFieldList(d, schemas.ValidationException_Fields, &v.Fields)
+		case schemas.ValidationException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ValidationException_Message, v.Message)
+		case schemas.ValidationException_Reason:
+			var ev string
+			if err := d.ReadString(schemas.ValidationException_Reason, &ev); err != nil {
+				return err
+			}
+			v.Reason = ValidationExceptionReason(ev)
+			return nil
+		case schemas.ValidationException_ReasonCode:
+			var ev string
+			if err := d.ReadString(schemas.ValidationException_ReasonCode, &ev); err != nil {
+				return err
+			}
+			v.ReasonCode = ErrorReasonCode(ev)
+			return nil
+		}
+		return nil
+	})
+}

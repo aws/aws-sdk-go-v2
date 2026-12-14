@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ExportTransitGatewayRoutesResponse><s3Location>__S3Location__</s3Location></ExportTransitGatewayRoutesResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"ApplianceArn":"__ApplianceArn__","CreatedAt":946684800,"DeletedAt":946684800,"EnvironmentType":"EC2","HealthStatus":"UNKNOWN","IpAddress":"__IpAddress__","NodeArn":"__NodeArn__","NodeManagementStatus":"PENDING_VERIFICATION","Notifications":[{"Message":"__Message__"},{"Message":"__Message__"}],"SoftwareVersion":"__SoftwareVersion__","Tags":{"key0":"__Value__"}}

@@ -12,8 +12,10 @@ import (
 	"github.com/aws/aws-sdk-go-v2/internal/endpoints"
 	"github.com/aws/aws-sdk-go-v2/internal/endpoints/awsrulesfn"
 	internalendpoints "github.com/aws/aws-sdk-go-v2/service/kinesis/internal/endpoints"
+	smithy "github.com/aws/smithy-go"
 	smithyauth "github.com/aws/smithy-go/auth"
 	smithyendpoints "github.com/aws/smithy-go/endpoints"
+	"github.com/aws/smithy-go/endpoints/private/bdd"
 	"github.com/aws/smithy-go/endpoints/private/rulesfn"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -229,6 +231,8 @@ func bindRegion(region string) (*string, error) {
 	return aws.String(endpoints.MapFIPSRegion(region)), nil
 }
 
+var _ = rulesfn.StringSlice(nil)
+
 // EndpointParameters provides the parameters that influence how endpoints are
 // resolved.
 type EndpointParameters struct {
@@ -267,6 +271,12 @@ type EndpointParameters struct {
 	// SDK::Endpoint
 	Endpoint *string
 
+	// Internal parameter to distinguish between Control/Data plane API and accordingly
+	// generate control/data plane endpoint
+	//
+	// Parameter is required.
+	OperationType *string
+
 	// The unique identifier of the Kinesis stream
 	//
 	// Parameter is required.
@@ -277,12 +287,6 @@ type EndpointParameters struct {
 	// Parameter is required.
 	StreamARN *string
 
-	// Internal parameter to distinguish between Control/Data plane API and accordingly
-	// generate control/data plane endpoint
-	//
-	// Parameter is required.
-	OperationType *string
-
 	// The ARN of the Kinesis consumer
 	//
 	// Parameter is required.
@@ -292,10 +296,46 @@ type EndpointParameters struct {
 	//
 	// Parameter is required.
 	ResourceARN *string
+
+	// The ARN of the Kinesis data channel
+	//
+	// Parameter is required.
+	ChannelARN *string
+
+	// The ARN of the Kinesis queue
+	//
+	// Parameter is required.
+	QueueARN *string
+
+	// The type of Kinesis resource targeted by the operation (e.g., queue). Used for
+	// endpoint routing.
+	//
+	// Defaults to  if no value is provided.
+	ResourceType *string
+
+	// The AWS AccountId used for the request.
+	//
+	// Parameter is
+	// required.
+	//
+	// AWS::Auth::AccountId
+	AccountId *string
+
+	// The AccountId Endpoint Mode.
+	//
+	// Parameter is
+	// required.
+	//
+	// AWS::Auth::AccountIdEndpointMode
+	AccountIdEndpointMode *string
 }
 
 // ValidateRequired validates required parameters are set.
 func (p EndpointParameters) ValidateRequired() error {
+	if p.ResourceType == nil {
+		return fmt.Errorf("parameter ResourceType is required")
+	}
+
 	if p.UseDualStack == nil {
 		return fmt.Errorf("parameter UseDualStack is required")
 	}
@@ -310,6 +350,10 @@ func (p EndpointParameters) ValidateRequired() error {
 // WithDefaults returns a shallow copy of EndpointParameterswith default values
 // applied to members where applicable.
 func (p EndpointParameters) WithDefaults() EndpointParameters {
+	if p.ResourceType == nil {
+		p.ResourceType = ptr.String("")
+	}
+
 	if p.UseDualStack == nil {
 		p.UseDualStack = ptr.Bool(false)
 	}
@@ -320,21 +364,1772 @@ func (p EndpointParameters) WithDefaults() EndpointParameters {
 	return p
 }
 
-type stringSlice []string
+const bddRoot int32 = 2
 
-func (s stringSlice) Get(i int) *string {
-	if i < 0 || i >= len(s) {
-		return nil
+var bddNodes = [711]int32{
+	-1, 1, -1, 0, 3, 4, 1, 7, 4, 9, 236, 5, 47, 6, 100000095, 59, 100000095, 100000074, 2, 193, 8, 3, 193, 9, 4, 10, 14, 5, 11, 14, 6, 12, 14, 7, 13, 14, 8, 156, 14, 9, 236, 15, 10, 140, 16, 11, 124, 17, 12, 80, 18, 45, 61, 19, 47, 42, 20, 49, 21, 201, 52, 22, 41, 53, 41, 23, 55, 24, 100000083, 59, 33, 25, 71, 26, 100000017, 79, 29, 27, 80, 28, 100000082, 82, 100000081, 100000007, 80, 31, 30, 81, 100000080, 100000005, 81, 32, 100000003, 82, 100000079, 100000002, 71, 34, 100000017, 79, 37, 35, 80, 36, 100000078, 82, 100000077, 100000007, 80, 39, 38, 81, 100000076, 100000005, 81, 40, 100000003, 82, 100000075, 100000002, 54, 100000084, 201, 59, 43, 100000074, 60, 44, 100000028, 61, 45, 100000027, 62, 46, 100000026, 63, 47, 100000073, 64, 48, 100000024, 65, 100000024, 49, 66, 50, 100000072, 67, 51, 100000071, 71, 52, 100000017, 73, 53, 100000052, 74, 54, 100000051, 79, 57, 55, 80, 56, 100000070, 82, 100000069, 100000007, 80, 59, 58, 81, 100000068, 100000005, 81, 60, 100000003, 82, 100000067, 100000002, 48, 62, 100000028, 50, 63, 100000027, 51, 64, 100000026, 56, 65, 100000066, 57, 66, 100000024, 58, 100000024, 67, 69, 68, 100000065, 70, 69, 100000064, 71, 70, 100000017, 72, 71, 100000046, 75, 72, 100000045, 78, 100000063, 73, 79, 76, 74, 80, 75, 100000062, 82, 100000061, 100000007, 80, 78, 77, 81, 100000060, 100000005, 81, 79, 100000003, 82, 100000059, 100000002, 14, 81, 100000028, 34, 82, 100000027, 36, 83, 100000026, 38, 84, 100000054, 39, 85, 100000024, 40, 100000024, 86, 41, 115, 87, 42, 102, 88, 43, 89, 100000036, 44, 90, 100000053, 46, 92, 91, 71, 100000052, 100000017, 68, 94, 93, 71, 100000051, 100000017, 71, 95, 100000017, 79, 98, 96, 80, 97, 100000050, 82, 100000049, 100000007, 80, 100, 99, 81, 100000048, 100000005, 81, 101, 100000003, 82, 100000047, 100000002, 44, 103, 100000053, 46, 105, 104, 71, 100000046, 100000017, 68, 107, 106, 71, 100000045, 100000017, 71, 108, 100000017, 79, 111, 109, 80, 110, 100000044, 82, 100000043, 100000007, 80, 113, 112, 81, 100000042, 100000005, 81, 114, 100000003, 82, 100000041, 100000002, 44, 116, 100000053, 71, 117, 100000017, 79, 120, 118, 80, 119, 100000040, 82, 100000039, 100000007, 80, 122, 121, 81, 100000038, 100000005, 81, 123, 100000003, 82, 100000037, 100000002, 13, 125, 100000028, 16, 126, 100000027, 17, 127, 100000026, 18, 128, 100000035, 19, 129, 100000024, 20, 100000024, 130, 25, 131, 100000034, 26, 132, 100000033, 71, 133, 100000017, 79, 136, 134, 80, 135, 100000032, 82, 100000031, 100000007, 80, 138, 137, 81, 100000030, 100000005, 81, 139, 100000003, 82, 100000029, 100000002, 27, 141, 100000028, 28, 142, 100000027, 29, 143, 100000026, 30, 144, 100000025, 31, 145, 100000024, 32, 100000024, 146, 35, 147, 100000023, 37, 148, 100000022, 71, 149, 100000017, 79, 152, 150, 80, 151, 100000021, 82, 100000020, 100000007, 80, 154, 153, 81, 100000019, 100000005, 81, 155, 100000003, 82, 100000018, 100000002, 9, 157, 161, 21, 158, 160, 22, 159, 160, 23, 185, 160, 24, 169, 161, 71, 162, 100000017, 79, 165, 163, 80, 164, 100000016, 82, 100000015, 100000007, 80, 167, 166, 81, 100000014, 100000005, 81, 168, 100000003, 82, 100000013, 100000002, 71, 170, 100000017, 79, 177, 171, 80, 174, 172, 84, 173, 100000016, 85, 100000012, 100000016, 82, 175, 100000007, 84, 176, 100000015, 85, 100000011, 100000015, 80, 181, 178, 81, 179, 100000005, 84, 180, 100000014, 85, 100000010, 100000014, 81, 182, 100000003, 82, 183, 100000002, 84, 184, 100000013, 85, 100000009, 100000013, 71, 186, 100000017, 79, 189, 187, 80, 188, 100000008, 82, 100000006, 100000007, 80, 191, 190, 81, 100000004, 100000005, 81, 192, 100000003, 82, 100000001, 100000002, 9, 236, 194, 12, 195, 198, 14, 196, 198, 15, 197, 198, 33, 222, 198, 47, 210, 199, 49, 200, 201, 54, 100000085, 201, 59, 229, 202, 79, 205, 203, 80, 204, 100000094, 82, 100000093, 100000007, 80, 208, 206, 81, 207, 100000005, 83, 100000091, 100000092, 81, 209, 100000090, 82, 100000089, 100000090, 59, 211, 100000074, 60, 212, 100000028, 61, 213, 100000027, 62, 214, 100000026, 63, 215, 100000073, 64, 216, 100000024, 65, 100000024, 217, 66, 218, 100000072, 67, 219, 100000071, 71, 220, 100000017, 73, 221, 100000052, 74, 229, 100000051, 34, 223, 100000027, 36, 224, 100000026, 38, 225, 100000054, 44, 226, 100000053, 71, 227, 100000017, 76, 228, 100000052, 77, 229, 100000051, 79, 232, 230, 80, 231, 100000058, 82, 100000057, 100000007, 80, 234, 233, 81, 100000056, 100000005, 81, 235, 100000003, 82, 100000055, 100000002, 79, 100000086, 237, 80, 100000087, 100000088}
+
+type conditionContext struct {
+	PartitionResult                *awsrulesfn.PartitionConfig
+	StreamIdSuffixValue            *string
+	StreamIdPrefixValue            *string
+	arn_ssa_2                      *awsrulesfn.ARN
+	arn_ssa_4                      *awsrulesfn.ARN
+	isoArnType                     *string
+	arnType_ssa_2                  *string
+	HttpsCustomEndpointSuffixValue *string
+	PlainCustomEndpointSuffixValue *string
+	arn_ssa_5                      *awsrulesfn.ARN
+	arnType_ssa_1                  *string
+	arnType_ssa_3                  *string
+	resourceId_ssa_1               *string
+	arn_ssa_1                      *awsrulesfn.ARN
+	arnType_ssa_4                  *string
+	arn_ssa_3                      *awsrulesfn.ARN
+	arnType_ssa_5                  *string
+	resourceId_ssa_2               *string
+	resourceId_ssa_3               *string
+	isoResourceId                  *string
+}
+
+func evalCondition(idx int, params *EndpointParameters, c *conditionContext) bool {
+	switch idx {
+	case 0:
+		return params.Region != nil
+	case 1:
+		if v := awsrulesfn.GetPartition(*params.Region); v != nil {
+			c.PartitionResult = v
+			return true
+		}
+		return false
+	case 2:
+		return c.PartitionResult.Name == "aws-iso-b"
+	case 3:
+		return c.PartitionResult.Name == "aws-iso"
+	case 4:
+		return params.StreamId != nil
+	case 5:
+		if v := rulesfn.SubString(*params.StreamId, 21, 24, false); v != nil {
+			c.StreamIdSuffixValue = v
+			return true
+		}
+		return false
+	case 6:
+		if v := rulesfn.SubString(*params.StreamId, 0, 20, false); v != nil {
+			c.StreamIdPrefixValue = v
+			return true
+		}
+		return false
+	case 7:
+		return func() string {
+			if v := rulesfn.SubString(*params.StreamId, 20, 21, false); v != nil {
+				return *v
+			}
+			return ""
+		}() == "-"
+	case 8:
+		return func() string {
+			if v := rulesfn.SubString(*params.StreamId, 3, 4, true); v != nil {
+				return *v
+			}
+			return ""
+		}() == "-"
+	case 9:
+		return params.Endpoint != nil
+	case 10:
+		return params.StreamARN != nil
+	case 11:
+		return params.ConsumerARN != nil
+	case 12:
+		return params.ResourceARN != nil
+	case 13:
+		if v := awsrulesfn.ParseARN(*params.ConsumerARN); v != nil {
+			c.arn_ssa_2 = v
+			return true
+		}
+		return false
+	case 14:
+		if v := awsrulesfn.ParseARN(*params.ResourceARN); v != nil {
+			c.arn_ssa_4 = v
+			return true
+		}
+		return false
+	case 15:
+		if v := c.arn_ssa_4.ResourceId.Get(0); v != nil {
+			c.isoArnType = v
+			return true
+		}
+		return false
+	case 16:
+		return rulesfn.IsValidHostLabel(c.arn_ssa_2.AccountId, false)
+	case 17:
+		return rulesfn.IsValidHostLabel(c.arn_ssa_2.Region, false)
+	case 18:
+		return c.arn_ssa_2.Service == "kinesis"
+	case 19:
+		if v := c.arn_ssa_2.ResourceId.Get(0); v != nil {
+			c.arnType_ssa_2 = v
+			return true
+		}
+		return false
+	case 20:
+		return *c.arnType_ssa_2 == ""
+	case 21:
+		if v := rulesfn.SubString(*params.Endpoint, 15, 20, false); v != nil {
+			c.HttpsCustomEndpointSuffixValue = v
+			return true
+		}
+		return false
+	case 22:
+		return func() string {
+			if v := rulesfn.SubString(*params.Endpoint, 20, 21, false); v != nil {
+				return *v
+			}
+			return ""
+		}() == "."
+	case 23:
+		return func() string {
+			if v := rulesfn.SubString(*params.Endpoint, 15, 16, false); v != nil {
+				return *v
+			}
+			return ""
+		}() == "-"
+	case 24:
+		if v := rulesfn.SubString(*params.Endpoint, 7, 12, false); v != nil {
+			c.PlainCustomEndpointSuffixValue = v
+			return true
+		}
+		return false
+	case 25:
+		return *c.arnType_ssa_2 == "stream"
+	case 26:
+		return c.PartitionResult.Name == c.arn_ssa_2.Partition
+	case 27:
+		if v := awsrulesfn.ParseARN(*params.StreamARN); v != nil {
+			c.arn_ssa_5 = v
+			return true
+		}
+		return false
+	case 28:
+		return rulesfn.IsValidHostLabel(c.arn_ssa_5.AccountId, false)
+	case 29:
+		return rulesfn.IsValidHostLabel(c.arn_ssa_5.Region, false)
+	case 30:
+		return c.arn_ssa_5.Service == "kinesis"
+	case 31:
+		if v := c.arn_ssa_5.ResourceId.Get(0); v != nil {
+			c.arnType_ssa_1 = v
+			return true
+		}
+		return false
+	case 32:
+		return *c.arnType_ssa_1 == ""
+	case 33:
+		return *c.isoArnType == "queue"
+	case 34:
+		return rulesfn.IsValidHostLabel(c.arn_ssa_4.AccountId, false)
+	case 35:
+		return *c.arnType_ssa_1 == "stream"
+	case 36:
+		return rulesfn.IsValidHostLabel(c.arn_ssa_4.Region, false)
+	case 37:
+		return c.PartitionResult.Name == c.arn_ssa_5.Partition
+	case 38:
+		return c.arn_ssa_4.Service == "kinesis"
+	case 39:
+		if v := c.arn_ssa_4.ResourceId.Get(0); v != nil {
+			c.arnType_ssa_3 = v
+			return true
+		}
+		return false
+	case 40:
+		return *c.arnType_ssa_3 == ""
+	case 41:
+		return *c.arnType_ssa_3 == "stream"
+	case 42:
+		return *c.arnType_ssa_3 == "channel"
+	case 43:
+		return *c.arnType_ssa_3 == "queue"
+	case 44:
+		return c.PartitionResult.Name == c.arn_ssa_4.Partition
+	case 45:
+		return params.ChannelARN != nil
+	case 46:
+		if v := c.arn_ssa_4.ResourceId.Get(1); v != nil {
+			c.resourceId_ssa_1 = v
+			return true
+		}
+		return false
+	case 47:
+		return params.QueueARN != nil
+	case 48:
+		if v := awsrulesfn.ParseARN(*params.ChannelARN); v != nil {
+			c.arn_ssa_1 = v
+			return true
+		}
+		return false
+	case 49:
+		return params.AccountIdEndpointMode != nil
+	case 50:
+		return rulesfn.IsValidHostLabel(c.arn_ssa_1.AccountId, false)
+	case 51:
+		return rulesfn.IsValidHostLabel(c.arn_ssa_1.Region, false)
+	case 52:
+		return params.AccountId != nil
+	case 53:
+		return *params.AccountIdEndpointMode == "disabled"
+	case 54:
+		return *params.AccountIdEndpointMode == "required"
+	case 55:
+		return rulesfn.IsValidHostLabel(*params.AccountId, false)
+	case 56:
+		return c.arn_ssa_1.Service == "kinesis"
+	case 57:
+		if v := c.arn_ssa_1.ResourceId.Get(0); v != nil {
+			c.arnType_ssa_4 = v
+			return true
+		}
+		return false
+	case 58:
+		return *c.arnType_ssa_4 == ""
+	case 59:
+		return *params.ResourceType == "queue"
+	case 60:
+		if v := awsrulesfn.ParseARN(*params.QueueARN); v != nil {
+			c.arn_ssa_3 = v
+			return true
+		}
+		return false
+	case 61:
+		return rulesfn.IsValidHostLabel(c.arn_ssa_3.AccountId, false)
+	case 62:
+		return rulesfn.IsValidHostLabel(c.arn_ssa_3.Region, false)
+	case 63:
+		return c.arn_ssa_3.Service == "kinesis"
+	case 64:
+		if v := c.arn_ssa_3.ResourceId.Get(0); v != nil {
+			c.arnType_ssa_5 = v
+			return true
+		}
+		return false
+	case 65:
+		return *c.arnType_ssa_5 == ""
+	case 66:
+		return *c.arnType_ssa_5 == "queue"
+	case 67:
+		return c.PartitionResult.Name == c.arn_ssa_3.Partition
+	case 68:
+		return rulesfn.IsValidHostLabel(*c.resourceId_ssa_1, false)
+	case 69:
+		return *c.arnType_ssa_4 == "channel"
+	case 70:
+		return c.PartitionResult.Name == c.arn_ssa_1.Partition
+	case 71:
+		return params.OperationType != nil
+	case 72:
+		if v := c.arn_ssa_1.ResourceId.Get(1); v != nil {
+			c.resourceId_ssa_2 = v
+			return true
+		}
+		return false
+	case 73:
+		if v := c.arn_ssa_3.ResourceId.Get(1); v != nil {
+			c.resourceId_ssa_3 = v
+			return true
+		}
+		return false
+	case 74:
+		return rulesfn.IsValidHostLabel(*c.resourceId_ssa_3, false)
+	case 75:
+		return rulesfn.IsValidHostLabel(*c.resourceId_ssa_2, false)
+	case 76:
+		if v := c.arn_ssa_4.ResourceId.Get(1); v != nil {
+			c.isoResourceId = v
+			return true
+		}
+		return false
+	case 77:
+		return rulesfn.IsValidHostLabel(*c.isoResourceId, false)
+	case 78:
+		return *params.OperationType == "data"
+	case 79:
+		return *params.UseFIPS == true
+	case 80:
+		return *params.UseDualStack == true
+	case 81:
+		return c.PartitionResult.SupportsFIPS == true
+	case 82:
+		return c.PartitionResult.SupportsDualStack == true
+	case 83:
+		return c.PartitionResult.Name == "aws-us-gov"
+	case 84:
+		return func() string {
+			if v := rulesfn.SubString(*params.Endpoint, 12, 13, false); v != nil {
+				return *v
+			}
+			return ""
+		}() == "."
+	case 85:
+		return func() string {
+			if v := rulesfn.SubString(*params.Endpoint, 7, 8, false); v != nil {
+				return *v
+			}
+			return ""
+		}() == "-"
 	}
+	return false
+}
 
-	v := s[i]
-	return &v
+func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (smithyendpoints.Endpoint, error) {
+	switch idx {
+	case 0:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint resolution failed: no matching rule")
+	case 1:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.StreamIdPrefixValue)
+			out.WriteString(".")
+			out.WriteString(*c.StreamIdSuffixValue)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis")
+			out.WriteString(*c.HttpsCustomEndpointSuffixValue)
+			out.WriteString("-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 2:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled, but this partition does not support DualStack.")
+	case 3:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled, but this partition does not support FIPS.")
+	case 4:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.StreamIdPrefixValue)
+			out.WriteString(".")
+			out.WriteString(*c.StreamIdSuffixValue)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis")
+			out.WriteString(*c.HttpsCustomEndpointSuffixValue)
+			out.WriteString("-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 5:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled but this partition does not support FIPS")
+	case 6:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.StreamIdPrefixValue)
+			out.WriteString(".")
+			out.WriteString(*c.StreamIdSuffixValue)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis")
+			out.WriteString(*c.HttpsCustomEndpointSuffixValue)
+			out.WriteString(".")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 7:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled but this partition does not support DualStack")
+	case 8:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.StreamIdPrefixValue)
+			out.WriteString(".")
+			out.WriteString(*c.StreamIdSuffixValue)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis")
+			out.WriteString(*c.HttpsCustomEndpointSuffixValue)
+			out.WriteString(".")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 9:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.StreamIdPrefixValue)
+			out.WriteString(".")
+			out.WriteString(*c.StreamIdSuffixValue)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis")
+			out.WriteString(*c.PlainCustomEndpointSuffixValue)
+			out.WriteString("-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 10:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.StreamIdPrefixValue)
+			out.WriteString(".")
+			out.WriteString(*c.StreamIdSuffixValue)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis")
+			out.WriteString(*c.PlainCustomEndpointSuffixValue)
+			out.WriteString("-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 11:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.StreamIdPrefixValue)
+			out.WriteString(".")
+			out.WriteString(*c.StreamIdSuffixValue)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis")
+			out.WriteString(*c.PlainCustomEndpointSuffixValue)
+			out.WriteString(".")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 12:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.StreamIdPrefixValue)
+			out.WriteString(".")
+			out.WriteString(*c.StreamIdSuffixValue)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis")
+			out.WriteString(*c.PlainCustomEndpointSuffixValue)
+			out.WriteString(".")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 13:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.StreamIdPrefixValue)
+			out.WriteString(".")
+			out.WriteString(*c.StreamIdSuffixValue)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 14:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.StreamIdPrefixValue)
+			out.WriteString(".")
+			out.WriteString(*c.StreamIdSuffixValue)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 15:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.StreamIdPrefixValue)
+			out.WriteString(".")
+			out.WriteString(*c.StreamIdSuffixValue)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 16:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.StreamIdPrefixValue)
+			out.WriteString(".")
+			out.WriteString(*c.StreamIdSuffixValue)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 17:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Operation Type is not set. Please contact service team for resolution.")
+	case 18:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.arn_ssa_5.AccountId)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 19:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.arn_ssa_5.AccountId)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 20:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.arn_ssa_5.AccountId)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 21:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.arn_ssa_5.AccountId)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 22:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", func() string {
+			var out strings.Builder
+			out.WriteString("Partition: ")
+			out.WriteString(c.arn_ssa_5.Partition)
+			out.WriteString(" from ARN doesn't match with partition name: ")
+			out.WriteString(c.PartitionResult.Name)
+			out.WriteString(".")
+			return out.String()
+		}())
+	case 23:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", func() string {
+			var out strings.Builder
+			out.WriteString("Invalid ARN: Kinesis ARNs don't support `")
+			out.WriteString(*c.arnType_ssa_1)
+			out.WriteString("` arn types.")
+			return out.String()
+		}())
+	case 24:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid ARN: No ARN type specified")
+	case 25:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", func() string {
+			var out strings.Builder
+			out.WriteString("Invalid ARN: The ARN was not for the Kinesis service, found: ")
+			out.WriteString(c.arn_ssa_5.Service)
+			out.WriteString(".")
+			return out.String()
+		}())
+	case 26:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid ARN: Invalid region.")
+	case 27:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid ARN: Invalid account id.")
+	case 28:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid ARN: Failed to parse ARN.")
+	case 29:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.arn_ssa_2.AccountId)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 30:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.arn_ssa_2.AccountId)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 31:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.arn_ssa_2.AccountId)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 32:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.arn_ssa_2.AccountId)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 33:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", func() string {
+			var out strings.Builder
+			out.WriteString("Partition: ")
+			out.WriteString(c.arn_ssa_2.Partition)
+			out.WriteString(" from ARN doesn't match with partition name: ")
+			out.WriteString(c.PartitionResult.Name)
+			out.WriteString(".")
+			return out.String()
+		}())
+	case 34:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", func() string {
+			var out strings.Builder
+			out.WriteString("Invalid ARN: Kinesis ARNs don't support `")
+			out.WriteString(*c.arnType_ssa_2)
+			out.WriteString("` arn types.")
+			return out.String()
+		}())
+	case 35:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", func() string {
+			var out strings.Builder
+			out.WriteString("Invalid ARN: The ARN was not for the Kinesis service, found: ")
+			out.WriteString(c.arn_ssa_2.Service)
+			out.WriteString(".")
+			return out.String()
+		}())
+	case 36:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", func() string {
+			var out strings.Builder
+			out.WriteString("Invalid ARN: Unsupported resource type `")
+			out.WriteString(*c.arnType_ssa_3)
+			out.WriteString("`. Expected: stream, channel, or queue.")
+			return out.String()
+		}())
+	case 37:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.arn_ssa_4.AccountId)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 38:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.arn_ssa_4.AccountId)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 39:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.arn_ssa_4.AccountId)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 40:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.arn_ssa_4.AccountId)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 41:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.resourceId_ssa_1)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 42:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.resourceId_ssa_1)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 43:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.resourceId_ssa_1)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 44:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.resourceId_ssa_1)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 45:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid ARN: Invalid channel id.")
+	case 46:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid ARN: Missing channel id.")
+	case 47:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.resourceId_ssa_1)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-queues-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 48:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.resourceId_ssa_1)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-queues-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 49:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.resourceId_ssa_1)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-queues.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 50:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.resourceId_ssa_1)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-queues.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 51:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid ARN: Invalid queue id.")
+	case 52:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid ARN: Missing queue id.")
+	case 53:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", func() string {
+			var out strings.Builder
+			out.WriteString("Partition: ")
+			out.WriteString(c.arn_ssa_4.Partition)
+			out.WriteString(" from ARN doesn't match with partition name: ")
+			out.WriteString(c.PartitionResult.Name)
+			out.WriteString(".")
+			return out.String()
+		}())
+	case 54:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", func() string {
+			var out strings.Builder
+			out.WriteString("Invalid ARN: The ARN was not for the Kinesis service, found: ")
+			out.WriteString(c.arn_ssa_4.Service)
+			out.WriteString(".")
+			return out.String()
+		}())
+	case 55:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://kinesis-queues-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 56:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://kinesis-queues-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 57:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://kinesis-queues.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 58:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://kinesis-queues.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 59:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.resourceId_ssa_2)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 60:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.resourceId_ssa_2)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 61:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.resourceId_ssa_2)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 62:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.resourceId_ssa_2)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 63:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "ChannelARN does not support the `data` operation type.")
+	case 64:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", func() string {
+			var out strings.Builder
+			out.WriteString("Partition: ")
+			out.WriteString(c.arn_ssa_1.Partition)
+			out.WriteString(" from ARN doesn't match with partition name: ")
+			out.WriteString(c.PartitionResult.Name)
+			out.WriteString(".")
+			return out.String()
+		}())
+	case 65:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", func() string {
+			var out strings.Builder
+			out.WriteString("Invalid ARN: ChannelARN only supports `channel` arn types, found: `")
+			out.WriteString(*c.arnType_ssa_4)
+			out.WriteString("`.")
+			return out.String()
+		}())
+	case 66:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", func() string {
+			var out strings.Builder
+			out.WriteString("Invalid ARN: The ARN was not for the Kinesis service, found: ")
+			out.WriteString(c.arn_ssa_1.Service)
+			out.WriteString(".")
+			return out.String()
+		}())
+	case 67:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.resourceId_ssa_3)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-queues-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 68:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.resourceId_ssa_3)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-queues-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 69:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.resourceId_ssa_3)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-queues.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 70:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*c.resourceId_ssa_3)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-queues.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 71:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", func() string {
+			var out strings.Builder
+			out.WriteString("Partition: ")
+			out.WriteString(c.arn_ssa_3.Partition)
+			out.WriteString(" from ARN doesn't match with partition name: ")
+			out.WriteString(c.PartitionResult.Name)
+			out.WriteString(".")
+			return out.String()
+		}())
+	case 72:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", func() string {
+			var out strings.Builder
+			out.WriteString("Invalid ARN: QueueARN only supports `queue` ARN types, found: `")
+			out.WriteString(*c.arnType_ssa_5)
+			out.WriteString("`.")
+			return out.String()
+		}())
+	case 73:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", func() string {
+			var out strings.Builder
+			out.WriteString("Invalid ARN: The ARN was not for the Kinesis service, found: ")
+			out.WriteString(c.arn_ssa_3.Service)
+			out.WriteString(".")
+			return out.String()
+		}())
+	case 74:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: ResourceType must be \"queue\" when QueueARN is set.")
+	case 75:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*params.AccountId)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-queues-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				out.Set("metricValues", []interface{}{
+					"O",
+				})
+				return out
+			}(),
+		}, nil
+	case 76:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*params.AccountId)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-queues-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				out.Set("metricValues", []interface{}{
+					"O",
+				})
+				return out
+			}(),
+		}, nil
+	case 77:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*params.AccountId)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-queues.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				out.Set("metricValues", []interface{}{
+					"O",
+				})
+				return out
+			}(),
+		}, nil
+	case 78:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*params.AccountId)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-queues.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				out.Set("metricValues", []interface{}{
+					"O",
+				})
+				return out
+			}(),
+		}, nil
+	case 79:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*params.AccountId)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				out.Set("metricValues", []interface{}{
+					"O",
+				})
+				return out
+			}(),
+		}, nil
+	case 80:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*params.AccountId)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				out.Set("metricValues", []interface{}{
+					"O",
+				})
+				return out
+			}(),
+		}, nil
+	case 81:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*params.AccountId)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				out.Set("metricValues", []interface{}{
+					"O",
+				})
+				return out
+			}(),
+		}, nil
+	case 82:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(*params.AccountId)
+			out.WriteString(".")
+			out.WriteString(*params.OperationType)
+			out.WriteString("-kinesis.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				out.Set("metricValues", []interface{}{
+					"O",
+				})
+				return out
+			}(),
+		}, nil
+	case 83:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid account id.")
+	case 84:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "AccountIdEndpointMode is required but no AccountID was provided or able to be loaded")
+	case 85:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this partition")
+	case 86:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: FIPS and custom endpoint are not supported")
+	case 87:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: Dualstack and custom endpoint are not supported")
+	case 88:
+		uriString := *params.Endpoint
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 89:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://kinesis-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 90:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "FIPS and DualStack are enabled, but this partition does not support one or both")
+	case 91:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://kinesis.")
+			out.WriteString(*params.Region)
+			out.WriteString(".amazonaws.com")
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 92:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://kinesis-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 93:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://kinesis.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 94:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://kinesis.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 95:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: Missing Region")
+	}
+	return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, invalid result index: %d", idx)
 }
 
 // EndpointResolverV2 provides the interface for resolving service endpoints.
 type EndpointResolverV2 interface {
-	// ResolveEndpoint attempts to resolve the endpoint with the provided options,
-	// returning the endpoint if found. Otherwise an error is returned.
 	ResolveEndpoint(ctx context.Context, params EndpointParameters) (
 		smithyendpoints.Endpoint, error,
 	)
@@ -358,1131 +2153,12 @@ func (r *resolver) ResolveEndpoint(
 	if err = params.ValidateRequired(); err != nil {
 		return endpoint, fmt.Errorf("endpoint parameters are not valid, %w", err)
 	}
-	_UseDualStack := *params.UseDualStack
-	_ = _UseDualStack
-	_UseFIPS := *params.UseFIPS
-	_ = _UseFIPS
 
-	if exprVal := params.StreamId; exprVal != nil {
-		_StreamId := *exprVal
-		_ = _StreamId
-		if exprVal := rulesfn.SubString(_StreamId, 20, 21, false); exprVal != nil {
-			_StreamIdDelimiterValue := *exprVal
-			_ = _StreamIdDelimiterValue
-			if _StreamIdDelimiterValue == "-" {
-				if exprVal := rulesfn.SubString(_StreamId, 3, 4, true); exprVal != nil {
-					_StreamIdDelimiterReversedValue := *exprVal
-					_ = _StreamIdDelimiterReversedValue
-					if _StreamIdDelimiterReversedValue == "-" {
-						if exprVal := rulesfn.SubString(_StreamId, 0, 20, false); exprVal != nil {
-							_StreamIdPrefixValue := *exprVal
-							_ = _StreamIdPrefixValue
-							if exprVal := rulesfn.SubString(_StreamId, 21, 24, false); exprVal != nil {
-								_StreamIdSuffixValue := *exprVal
-								_ = _StreamIdSuffixValue
-								if exprVal := params.Region; exprVal != nil {
-									_Region := *exprVal
-									_ = _Region
-									if exprVal := awsrulesfn.GetPartition(_Region); exprVal != nil {
-										_PartitionResult := *exprVal
-										_ = _PartitionResult
-										if !(_PartitionResult.Name == "aws-iso") {
-											if !(_PartitionResult.Name == "aws-iso-b") {
-												if exprVal := params.OperationType; exprVal != nil {
-													_OperationType := *exprVal
-													_ = _OperationType
-													if exprVal := params.Endpoint; exprVal != nil {
-														_Endpoint := *exprVal
-														_ = _Endpoint
-														if exprVal := rulesfn.SubString(_Endpoint, 15, 16, false); exprVal != nil {
-															_HttpsCustomEndpointDelimiterValue := *exprVal
-															_ = _HttpsCustomEndpointDelimiterValue
-															if _HttpsCustomEndpointDelimiterValue == "-" {
-																if exprVal := rulesfn.SubString(_Endpoint, 20, 21, false); exprVal != nil {
-																	_HttpsEndpointDelimiterValue := *exprVal
-																	_ = _HttpsEndpointDelimiterValue
-																	if _HttpsEndpointDelimiterValue == "." {
-																		if exprVal := rulesfn.SubString(_Endpoint, 15, 20, false); exprVal != nil {
-																			_HttpsCustomEndpointSuffixValue := *exprVal
-																			_ = _HttpsCustomEndpointSuffixValue
-																			if _UseFIPS == true {
-																				if _UseDualStack == true {
-																					if _PartitionResult.SupportsFIPS == true {
-																						if _PartitionResult.SupportsDualStack == true {
-																							uriString := func() string {
-																								var out strings.Builder
-																								out.WriteString("https://")
-																								out.WriteString(_StreamIdPrefixValue)
-																								out.WriteString(".")
-																								out.WriteString(_StreamIdSuffixValue)
-																								out.WriteString(".")
-																								out.WriteString(_OperationType)
-																								out.WriteString("-kinesis")
-																								out.WriteString(_HttpsCustomEndpointSuffixValue)
-																								out.WriteString("-fips.")
-																								out.WriteString(_Region)
-																								out.WriteString(".")
-																								out.WriteString(_PartitionResult.DualStackDnsSuffix)
-																								return out.String()
-																							}()
-
-																							uri, err := url.Parse(uriString)
-																							if err != nil {
-																								return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																							}
-
-																							return smithyendpoints.Endpoint{
-																								URI:     *uri,
-																								Headers: http.Header{},
-																							}, nil
-																						}
-																						return endpoint, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled, but this partition does not support DualStack.")
-																					}
-																					return endpoint, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled, but this partition does not support FIPS.")
-																				}
-																			}
-																			if _UseFIPS == true {
-																				if _PartitionResult.SupportsFIPS == true {
-																					uriString := func() string {
-																						var out strings.Builder
-																						out.WriteString("https://")
-																						out.WriteString(_StreamIdPrefixValue)
-																						out.WriteString(".")
-																						out.WriteString(_StreamIdSuffixValue)
-																						out.WriteString(".")
-																						out.WriteString(_OperationType)
-																						out.WriteString("-kinesis")
-																						out.WriteString(_HttpsCustomEndpointSuffixValue)
-																						out.WriteString("-fips.")
-																						out.WriteString(_Region)
-																						out.WriteString(".")
-																						out.WriteString(_PartitionResult.DnsSuffix)
-																						return out.String()
-																					}()
-
-																					uri, err := url.Parse(uriString)
-																					if err != nil {
-																						return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																					}
-
-																					return smithyendpoints.Endpoint{
-																						URI:     *uri,
-																						Headers: http.Header{},
-																					}, nil
-																				}
-																				return endpoint, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled but this partition does not support FIPS")
-																			}
-																			if _UseDualStack == true {
-																				if _PartitionResult.SupportsDualStack == true {
-																					uriString := func() string {
-																						var out strings.Builder
-																						out.WriteString("https://")
-																						out.WriteString(_StreamIdPrefixValue)
-																						out.WriteString(".")
-																						out.WriteString(_StreamIdSuffixValue)
-																						out.WriteString(".")
-																						out.WriteString(_OperationType)
-																						out.WriteString("-kinesis")
-																						out.WriteString(_HttpsCustomEndpointSuffixValue)
-																						out.WriteString(".")
-																						out.WriteString(_Region)
-																						out.WriteString(".")
-																						out.WriteString(_PartitionResult.DualStackDnsSuffix)
-																						return out.String()
-																					}()
-
-																					uri, err := url.Parse(uriString)
-																					if err != nil {
-																						return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																					}
-
-																					return smithyendpoints.Endpoint{
-																						URI:     *uri,
-																						Headers: http.Header{},
-																					}, nil
-																				}
-																				return endpoint, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled but this partition does not support DualStack")
-																			}
-																			uriString := func() string {
-																				var out strings.Builder
-																				out.WriteString("https://")
-																				out.WriteString(_StreamIdPrefixValue)
-																				out.WriteString(".")
-																				out.WriteString(_StreamIdSuffixValue)
-																				out.WriteString(".")
-																				out.WriteString(_OperationType)
-																				out.WriteString("-kinesis")
-																				out.WriteString(_HttpsCustomEndpointSuffixValue)
-																				out.WriteString(".")
-																				out.WriteString(_Region)
-																				out.WriteString(".")
-																				out.WriteString(_PartitionResult.DnsSuffix)
-																				return out.String()
-																			}()
-
-																			uri, err := url.Parse(uriString)
-																			if err != nil {
-																				return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																			}
-
-																			return smithyendpoints.Endpoint{
-																				URI:     *uri,
-																				Headers: http.Header{},
-																			}, nil
-																		}
-																	}
-																}
-															}
-														}
-													}
-													if exprVal := params.Endpoint; exprVal != nil {
-														_Endpoint := *exprVal
-														_ = _Endpoint
-														if exprVal := rulesfn.SubString(_Endpoint, 7, 8, false); exprVal != nil {
-															_PlainCustomEndpointDelimiterValue := *exprVal
-															_ = _PlainCustomEndpointDelimiterValue
-															if _PlainCustomEndpointDelimiterValue == "-" {
-																if exprVal := rulesfn.SubString(_Endpoint, 12, 13, false); exprVal != nil {
-																	_PlainEndpointDelimiterValue := *exprVal
-																	_ = _PlainEndpointDelimiterValue
-																	if _PlainEndpointDelimiterValue == "." {
-																		if exprVal := rulesfn.SubString(_Endpoint, 7, 12, false); exprVal != nil {
-																			_PlainCustomEndpointSuffixValue := *exprVal
-																			_ = _PlainCustomEndpointSuffixValue
-																			if _UseFIPS == true {
-																				if _UseDualStack == true {
-																					if _PartitionResult.SupportsFIPS == true {
-																						if _PartitionResult.SupportsDualStack == true {
-																							uriString := func() string {
-																								var out strings.Builder
-																								out.WriteString("https://")
-																								out.WriteString(_StreamIdPrefixValue)
-																								out.WriteString(".")
-																								out.WriteString(_StreamIdSuffixValue)
-																								out.WriteString(".")
-																								out.WriteString(_OperationType)
-																								out.WriteString("-kinesis")
-																								out.WriteString(_PlainCustomEndpointSuffixValue)
-																								out.WriteString("-fips.")
-																								out.WriteString(_Region)
-																								out.WriteString(".")
-																								out.WriteString(_PartitionResult.DualStackDnsSuffix)
-																								return out.String()
-																							}()
-
-																							uri, err := url.Parse(uriString)
-																							if err != nil {
-																								return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																							}
-
-																							return smithyendpoints.Endpoint{
-																								URI:     *uri,
-																								Headers: http.Header{},
-																							}, nil
-																						}
-																						return endpoint, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled, but this partition does not support DualStack.")
-																					}
-																					return endpoint, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled, but this partition does not support FIPS.")
-																				}
-																			}
-																			if _UseFIPS == true {
-																				if _PartitionResult.SupportsFIPS == true {
-																					uriString := func() string {
-																						var out strings.Builder
-																						out.WriteString("https://")
-																						out.WriteString(_StreamIdPrefixValue)
-																						out.WriteString(".")
-																						out.WriteString(_StreamIdSuffixValue)
-																						out.WriteString(".")
-																						out.WriteString(_OperationType)
-																						out.WriteString("-kinesis")
-																						out.WriteString(_PlainCustomEndpointSuffixValue)
-																						out.WriteString("-fips.")
-																						out.WriteString(_Region)
-																						out.WriteString(".")
-																						out.WriteString(_PartitionResult.DnsSuffix)
-																						return out.String()
-																					}()
-
-																					uri, err := url.Parse(uriString)
-																					if err != nil {
-																						return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																					}
-
-																					return smithyendpoints.Endpoint{
-																						URI:     *uri,
-																						Headers: http.Header{},
-																					}, nil
-																				}
-																				return endpoint, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled but this partition does not support FIPS")
-																			}
-																			if _UseDualStack == true {
-																				if _PartitionResult.SupportsDualStack == true {
-																					uriString := func() string {
-																						var out strings.Builder
-																						out.WriteString("https://")
-																						out.WriteString(_StreamIdPrefixValue)
-																						out.WriteString(".")
-																						out.WriteString(_StreamIdSuffixValue)
-																						out.WriteString(".")
-																						out.WriteString(_OperationType)
-																						out.WriteString("-kinesis")
-																						out.WriteString(_PlainCustomEndpointSuffixValue)
-																						out.WriteString(".")
-																						out.WriteString(_Region)
-																						out.WriteString(".")
-																						out.WriteString(_PartitionResult.DualStackDnsSuffix)
-																						return out.String()
-																					}()
-
-																					uri, err := url.Parse(uriString)
-																					if err != nil {
-																						return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																					}
-
-																					return smithyendpoints.Endpoint{
-																						URI:     *uri,
-																						Headers: http.Header{},
-																					}, nil
-																				}
-																				return endpoint, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled but this partition does not support DualStack")
-																			}
-																			uriString := func() string {
-																				var out strings.Builder
-																				out.WriteString("https://")
-																				out.WriteString(_StreamIdPrefixValue)
-																				out.WriteString(".")
-																				out.WriteString(_StreamIdSuffixValue)
-																				out.WriteString(".")
-																				out.WriteString(_OperationType)
-																				out.WriteString("-kinesis")
-																				out.WriteString(_PlainCustomEndpointSuffixValue)
-																				out.WriteString(".")
-																				out.WriteString(_Region)
-																				out.WriteString(".")
-																				out.WriteString(_PartitionResult.DnsSuffix)
-																				return out.String()
-																			}()
-
-																			uri, err := url.Parse(uriString)
-																			if err != nil {
-																				return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																			}
-
-																			return smithyendpoints.Endpoint{
-																				URI:     *uri,
-																				Headers: http.Header{},
-																			}, nil
-																		}
-																	}
-																}
-															}
-														}
-													}
-													if _UseFIPS == true {
-														if _UseDualStack == true {
-															if _PartitionResult.SupportsFIPS == true {
-																if _PartitionResult.SupportsDualStack == true {
-																	uriString := func() string {
-																		var out strings.Builder
-																		out.WriteString("https://")
-																		out.WriteString(_StreamIdPrefixValue)
-																		out.WriteString(".")
-																		out.WriteString(_StreamIdSuffixValue)
-																		out.WriteString(".")
-																		out.WriteString(_OperationType)
-																		out.WriteString("-kinesis-fips.")
-																		out.WriteString(_Region)
-																		out.WriteString(".")
-																		out.WriteString(_PartitionResult.DualStackDnsSuffix)
-																		return out.String()
-																	}()
-
-																	uri, err := url.Parse(uriString)
-																	if err != nil {
-																		return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																	}
-
-																	return smithyendpoints.Endpoint{
-																		URI:     *uri,
-																		Headers: http.Header{},
-																	}, nil
-																}
-																return endpoint, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled, but this partition does not support DualStack.")
-															}
-															return endpoint, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled, but this partition does not support FIPS.")
-														}
-													}
-													if _UseFIPS == true {
-														if _PartitionResult.SupportsFIPS == true {
-															uriString := func() string {
-																var out strings.Builder
-																out.WriteString("https://")
-																out.WriteString(_StreamIdPrefixValue)
-																out.WriteString(".")
-																out.WriteString(_StreamIdSuffixValue)
-																out.WriteString(".")
-																out.WriteString(_OperationType)
-																out.WriteString("-kinesis-fips.")
-																out.WriteString(_Region)
-																out.WriteString(".")
-																out.WriteString(_PartitionResult.DnsSuffix)
-																return out.String()
-															}()
-
-															uri, err := url.Parse(uriString)
-															if err != nil {
-																return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-															}
-
-															return smithyendpoints.Endpoint{
-																URI:     *uri,
-																Headers: http.Header{},
-															}, nil
-														}
-														return endpoint, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled but this partition does not support FIPS")
-													}
-													if _UseDualStack == true {
-														if _PartitionResult.SupportsDualStack == true {
-															uriString := func() string {
-																var out strings.Builder
-																out.WriteString("https://")
-																out.WriteString(_StreamIdPrefixValue)
-																out.WriteString(".")
-																out.WriteString(_StreamIdSuffixValue)
-																out.WriteString(".")
-																out.WriteString(_OperationType)
-																out.WriteString("-kinesis.")
-																out.WriteString(_Region)
-																out.WriteString(".")
-																out.WriteString(_PartitionResult.DualStackDnsSuffix)
-																return out.String()
-															}()
-
-															uri, err := url.Parse(uriString)
-															if err != nil {
-																return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-															}
-
-															return smithyendpoints.Endpoint{
-																URI:     *uri,
-																Headers: http.Header{},
-															}, nil
-														}
-														return endpoint, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled but this partition does not support DualStack")
-													}
-													uriString := func() string {
-														var out strings.Builder
-														out.WriteString("https://")
-														out.WriteString(_StreamIdPrefixValue)
-														out.WriteString(".")
-														out.WriteString(_StreamIdSuffixValue)
-														out.WriteString(".")
-														out.WriteString(_OperationType)
-														out.WriteString("-kinesis.")
-														out.WriteString(_Region)
-														out.WriteString(".")
-														out.WriteString(_PartitionResult.DnsSuffix)
-														return out.String()
-													}()
-
-													uri, err := url.Parse(uriString)
-													if err != nil {
-														return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-													}
-
-													return smithyendpoints.Endpoint{
-														URI:     *uri,
-														Headers: http.Header{},
-													}, nil
-												}
-												return endpoint, fmt.Errorf("endpoint rule error, %s", "Operation Type is not set. Please contact service team for resolution.")
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-	}
-	if exprVal := params.StreamARN; exprVal != nil {
-		_StreamARN := *exprVal
-		_ = _StreamARN
-		if !(params.Endpoint != nil) {
-			if exprVal := params.Region; exprVal != nil {
-				_Region := *exprVal
-				_ = _Region
-				if exprVal := awsrulesfn.GetPartition(_Region); exprVal != nil {
-					_PartitionResult := *exprVal
-					_ = _PartitionResult
-					if !(_PartitionResult.Name == "aws-iso") {
-						if !(_PartitionResult.Name == "aws-iso-b") {
-							if exprVal := awsrulesfn.ParseARN(_StreamARN); exprVal != nil {
-								_arn := *exprVal
-								_ = _arn
-								if rulesfn.IsValidHostLabel(_arn.AccountId, false) {
-									if rulesfn.IsValidHostLabel(_arn.Region, false) {
-										if _arn.Service == "kinesis" {
-											if exprVal := _arn.ResourceId.Get(0); exprVal != nil {
-												_arnType := *exprVal
-												_ = _arnType
-												if !(_arnType == "") {
-													if _arnType == "stream" {
-														if _PartitionResult.Name == _arn.Partition {
-															if exprVal := params.OperationType; exprVal != nil {
-																_OperationType := *exprVal
-																_ = _OperationType
-																if _UseFIPS == true {
-																	if _UseDualStack == true {
-																		if _PartitionResult.SupportsFIPS == true {
-																			if _PartitionResult.SupportsDualStack == true {
-																				uriString := func() string {
-																					var out strings.Builder
-																					out.WriteString("https://")
-																					out.WriteString(_arn.AccountId)
-																					out.WriteString(".")
-																					out.WriteString(_OperationType)
-																					out.WriteString("-kinesis-fips.")
-																					out.WriteString(_Region)
-																					out.WriteString(".")
-																					out.WriteString(_PartitionResult.DualStackDnsSuffix)
-																					return out.String()
-																				}()
-
-																				uri, err := url.Parse(uriString)
-																				if err != nil {
-																					return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																				}
-
-																				return smithyendpoints.Endpoint{
-																					URI:     *uri,
-																					Headers: http.Header{},
-																				}, nil
-																			}
-																			return endpoint, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled, but this partition does not support DualStack.")
-																		}
-																		return endpoint, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled, but this partition does not support FIPS.")
-																	}
-																}
-																if _UseFIPS == true {
-																	if _PartitionResult.SupportsFIPS == true {
-																		uriString := func() string {
-																			var out strings.Builder
-																			out.WriteString("https://")
-																			out.WriteString(_arn.AccountId)
-																			out.WriteString(".")
-																			out.WriteString(_OperationType)
-																			out.WriteString("-kinesis-fips.")
-																			out.WriteString(_Region)
-																			out.WriteString(".")
-																			out.WriteString(_PartitionResult.DnsSuffix)
-																			return out.String()
-																		}()
-
-																		uri, err := url.Parse(uriString)
-																		if err != nil {
-																			return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																		}
-
-																		return smithyendpoints.Endpoint{
-																			URI:     *uri,
-																			Headers: http.Header{},
-																		}, nil
-																	}
-																	return endpoint, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled but this partition does not support FIPS")
-																}
-																if _UseDualStack == true {
-																	if _PartitionResult.SupportsDualStack == true {
-																		uriString := func() string {
-																			var out strings.Builder
-																			out.WriteString("https://")
-																			out.WriteString(_arn.AccountId)
-																			out.WriteString(".")
-																			out.WriteString(_OperationType)
-																			out.WriteString("-kinesis.")
-																			out.WriteString(_Region)
-																			out.WriteString(".")
-																			out.WriteString(_PartitionResult.DualStackDnsSuffix)
-																			return out.String()
-																		}()
-
-																		uri, err := url.Parse(uriString)
-																		if err != nil {
-																			return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																		}
-
-																		return smithyendpoints.Endpoint{
-																			URI:     *uri,
-																			Headers: http.Header{},
-																		}, nil
-																	}
-																	return endpoint, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled but this partition does not support DualStack")
-																}
-																uriString := func() string {
-																	var out strings.Builder
-																	out.WriteString("https://")
-																	out.WriteString(_arn.AccountId)
-																	out.WriteString(".")
-																	out.WriteString(_OperationType)
-																	out.WriteString("-kinesis.")
-																	out.WriteString(_Region)
-																	out.WriteString(".")
-																	out.WriteString(_PartitionResult.DnsSuffix)
-																	return out.String()
-																}()
-
-																uri, err := url.Parse(uriString)
-																if err != nil {
-																	return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																}
-
-																return smithyendpoints.Endpoint{
-																	URI:     *uri,
-																	Headers: http.Header{},
-																}, nil
-															}
-															return endpoint, fmt.Errorf("endpoint rule error, %s", "Operation Type is not set. Please contact service team for resolution.")
-														}
-														return endpoint, fmt.Errorf("endpoint rule error, %s", func() string {
-															var out strings.Builder
-															out.WriteString("Partition: ")
-															out.WriteString(_arn.Partition)
-															out.WriteString(" from ARN doesn't match with partition name: ")
-															out.WriteString(_PartitionResult.Name)
-															out.WriteString(".")
-															return out.String()
-														}())
-													}
-													return endpoint, fmt.Errorf("endpoint rule error, %s", func() string {
-														var out strings.Builder
-														out.WriteString("Invalid ARN: Kinesis ARNs don't support `")
-														out.WriteString(_arnType)
-														out.WriteString("` arn types.")
-														return out.String()
-													}())
-												}
-											}
-											return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid ARN: No ARN type specified")
-										}
-										return endpoint, fmt.Errorf("endpoint rule error, %s", func() string {
-											var out strings.Builder
-											out.WriteString("Invalid ARN: The ARN was not for the Kinesis service, found: ")
-											out.WriteString(_arn.Service)
-											out.WriteString(".")
-											return out.String()
-										}())
-									}
-									return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid ARN: Invalid region.")
-								}
-								return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid ARN: Invalid account id.")
-							}
-							return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid ARN: Failed to parse ARN.")
-						}
-					}
-				}
-			}
-		}
-	}
-	if exprVal := params.ConsumerARN; exprVal != nil {
-		_ConsumerARN := *exprVal
-		_ = _ConsumerARN
-		if !(params.Endpoint != nil) {
-			if exprVal := params.Region; exprVal != nil {
-				_Region := *exprVal
-				_ = _Region
-				if exprVal := awsrulesfn.GetPartition(_Region); exprVal != nil {
-					_PartitionResult := *exprVal
-					_ = _PartitionResult
-					if !(_PartitionResult.Name == "aws-iso") {
-						if !(_PartitionResult.Name == "aws-iso-b") {
-							if exprVal := awsrulesfn.ParseARN(_ConsumerARN); exprVal != nil {
-								_arn := *exprVal
-								_ = _arn
-								if rulesfn.IsValidHostLabel(_arn.AccountId, false) {
-									if rulesfn.IsValidHostLabel(_arn.Region, false) {
-										if _arn.Service == "kinesis" {
-											if exprVal := _arn.ResourceId.Get(0); exprVal != nil {
-												_arnType := *exprVal
-												_ = _arnType
-												if !(_arnType == "") {
-													if _arnType == "stream" {
-														if _PartitionResult.Name == _arn.Partition {
-															if exprVal := params.OperationType; exprVal != nil {
-																_OperationType := *exprVal
-																_ = _OperationType
-																if _UseFIPS == true {
-																	if _UseDualStack == true {
-																		if _PartitionResult.SupportsFIPS == true {
-																			if _PartitionResult.SupportsDualStack == true {
-																				uriString := func() string {
-																					var out strings.Builder
-																					out.WriteString("https://")
-																					out.WriteString(_arn.AccountId)
-																					out.WriteString(".")
-																					out.WriteString(_OperationType)
-																					out.WriteString("-kinesis-fips.")
-																					out.WriteString(_Region)
-																					out.WriteString(".")
-																					out.WriteString(_PartitionResult.DualStackDnsSuffix)
-																					return out.String()
-																				}()
-
-																				uri, err := url.Parse(uriString)
-																				if err != nil {
-																					return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																				}
-
-																				return smithyendpoints.Endpoint{
-																					URI:     *uri,
-																					Headers: http.Header{},
-																				}, nil
-																			}
-																			return endpoint, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled, but this partition does not support DualStack.")
-																		}
-																		return endpoint, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled, but this partition does not support FIPS.")
-																	}
-																}
-																if _UseFIPS == true {
-																	if _PartitionResult.SupportsFIPS == true {
-																		uriString := func() string {
-																			var out strings.Builder
-																			out.WriteString("https://")
-																			out.WriteString(_arn.AccountId)
-																			out.WriteString(".")
-																			out.WriteString(_OperationType)
-																			out.WriteString("-kinesis-fips.")
-																			out.WriteString(_Region)
-																			out.WriteString(".")
-																			out.WriteString(_PartitionResult.DnsSuffix)
-																			return out.String()
-																		}()
-
-																		uri, err := url.Parse(uriString)
-																		if err != nil {
-																			return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																		}
-
-																		return smithyendpoints.Endpoint{
-																			URI:     *uri,
-																			Headers: http.Header{},
-																		}, nil
-																	}
-																	return endpoint, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled but this partition does not support FIPS")
-																}
-																if _UseDualStack == true {
-																	if _PartitionResult.SupportsDualStack == true {
-																		uriString := func() string {
-																			var out strings.Builder
-																			out.WriteString("https://")
-																			out.WriteString(_arn.AccountId)
-																			out.WriteString(".")
-																			out.WriteString(_OperationType)
-																			out.WriteString("-kinesis.")
-																			out.WriteString(_Region)
-																			out.WriteString(".")
-																			out.WriteString(_PartitionResult.DualStackDnsSuffix)
-																			return out.String()
-																		}()
-
-																		uri, err := url.Parse(uriString)
-																		if err != nil {
-																			return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																		}
-
-																		return smithyendpoints.Endpoint{
-																			URI:     *uri,
-																			Headers: http.Header{},
-																		}, nil
-																	}
-																	return endpoint, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled but this partition does not support DualStack")
-																}
-																uriString := func() string {
-																	var out strings.Builder
-																	out.WriteString("https://")
-																	out.WriteString(_arn.AccountId)
-																	out.WriteString(".")
-																	out.WriteString(_OperationType)
-																	out.WriteString("-kinesis.")
-																	out.WriteString(_Region)
-																	out.WriteString(".")
-																	out.WriteString(_PartitionResult.DnsSuffix)
-																	return out.String()
-																}()
-
-																uri, err := url.Parse(uriString)
-																if err != nil {
-																	return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																}
-
-																return smithyendpoints.Endpoint{
-																	URI:     *uri,
-																	Headers: http.Header{},
-																}, nil
-															}
-															return endpoint, fmt.Errorf("endpoint rule error, %s", "Operation Type is not set. Please contact service team for resolution.")
-														}
-														return endpoint, fmt.Errorf("endpoint rule error, %s", func() string {
-															var out strings.Builder
-															out.WriteString("Partition: ")
-															out.WriteString(_arn.Partition)
-															out.WriteString(" from ARN doesn't match with partition name: ")
-															out.WriteString(_PartitionResult.Name)
-															out.WriteString(".")
-															return out.String()
-														}())
-													}
-													return endpoint, fmt.Errorf("endpoint rule error, %s", func() string {
-														var out strings.Builder
-														out.WriteString("Invalid ARN: Kinesis ARNs don't support `")
-														out.WriteString(_arnType)
-														out.WriteString("` arn types.")
-														return out.String()
-													}())
-												}
-											}
-											return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid ARN: No ARN type specified")
-										}
-										return endpoint, fmt.Errorf("endpoint rule error, %s", func() string {
-											var out strings.Builder
-											out.WriteString("Invalid ARN: The ARN was not for the Kinesis service, found: ")
-											out.WriteString(_arn.Service)
-											out.WriteString(".")
-											return out.String()
-										}())
-									}
-									return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid ARN: Invalid region.")
-								}
-								return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid ARN: Invalid account id.")
-							}
-							return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid ARN: Failed to parse ARN.")
-						}
-					}
-				}
-			}
-		}
-	}
-	if exprVal := params.ResourceARN; exprVal != nil {
-		_ResourceARN := *exprVal
-		_ = _ResourceARN
-		if !(params.Endpoint != nil) {
-			if exprVal := params.Region; exprVal != nil {
-				_Region := *exprVal
-				_ = _Region
-				if exprVal := awsrulesfn.GetPartition(_Region); exprVal != nil {
-					_PartitionResult := *exprVal
-					_ = _PartitionResult
-					if !(_PartitionResult.Name == "aws-iso") {
-						if !(_PartitionResult.Name == "aws-iso-b") {
-							if exprVal := awsrulesfn.ParseARN(_ResourceARN); exprVal != nil {
-								_arn := *exprVal
-								_ = _arn
-								if rulesfn.IsValidHostLabel(_arn.AccountId, false) {
-									if rulesfn.IsValidHostLabel(_arn.Region, false) {
-										if _arn.Service == "kinesis" {
-											if exprVal := _arn.ResourceId.Get(0); exprVal != nil {
-												_arnType := *exprVal
-												_ = _arnType
-												if !(_arnType == "") {
-													if _arnType == "stream" {
-														if _PartitionResult.Name == _arn.Partition {
-															if exprVal := params.OperationType; exprVal != nil {
-																_OperationType := *exprVal
-																_ = _OperationType
-																if _UseFIPS == true {
-																	if _UseDualStack == true {
-																		if _PartitionResult.SupportsFIPS == true {
-																			if _PartitionResult.SupportsDualStack == true {
-																				uriString := func() string {
-																					var out strings.Builder
-																					out.WriteString("https://")
-																					out.WriteString(_arn.AccountId)
-																					out.WriteString(".")
-																					out.WriteString(_OperationType)
-																					out.WriteString("-kinesis-fips.")
-																					out.WriteString(_Region)
-																					out.WriteString(".")
-																					out.WriteString(_PartitionResult.DualStackDnsSuffix)
-																					return out.String()
-																				}()
-
-																				uri, err := url.Parse(uriString)
-																				if err != nil {
-																					return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																				}
-
-																				return smithyendpoints.Endpoint{
-																					URI:     *uri,
-																					Headers: http.Header{},
-																				}, nil
-																			}
-																			return endpoint, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled, but this partition does not support DualStack.")
-																		}
-																		return endpoint, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled, but this partition does not support FIPS.")
-																	}
-																}
-																if _UseFIPS == true {
-																	if _PartitionResult.SupportsFIPS == true {
-																		uriString := func() string {
-																			var out strings.Builder
-																			out.WriteString("https://")
-																			out.WriteString(_arn.AccountId)
-																			out.WriteString(".")
-																			out.WriteString(_OperationType)
-																			out.WriteString("-kinesis-fips.")
-																			out.WriteString(_Region)
-																			out.WriteString(".")
-																			out.WriteString(_PartitionResult.DnsSuffix)
-																			return out.String()
-																		}()
-
-																		uri, err := url.Parse(uriString)
-																		if err != nil {
-																			return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																		}
-
-																		return smithyendpoints.Endpoint{
-																			URI:     *uri,
-																			Headers: http.Header{},
-																		}, nil
-																	}
-																	return endpoint, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled but this partition does not support FIPS")
-																}
-																if _UseDualStack == true {
-																	if _PartitionResult.SupportsDualStack == true {
-																		uriString := func() string {
-																			var out strings.Builder
-																			out.WriteString("https://")
-																			out.WriteString(_arn.AccountId)
-																			out.WriteString(".")
-																			out.WriteString(_OperationType)
-																			out.WriteString("-kinesis.")
-																			out.WriteString(_Region)
-																			out.WriteString(".")
-																			out.WriteString(_PartitionResult.DualStackDnsSuffix)
-																			return out.String()
-																		}()
-
-																		uri, err := url.Parse(uriString)
-																		if err != nil {
-																			return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																		}
-
-																		return smithyendpoints.Endpoint{
-																			URI:     *uri,
-																			Headers: http.Header{},
-																		}, nil
-																	}
-																	return endpoint, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled but this partition does not support DualStack")
-																}
-																uriString := func() string {
-																	var out strings.Builder
-																	out.WriteString("https://")
-																	out.WriteString(_arn.AccountId)
-																	out.WriteString(".")
-																	out.WriteString(_OperationType)
-																	out.WriteString("-kinesis.")
-																	out.WriteString(_Region)
-																	out.WriteString(".")
-																	out.WriteString(_PartitionResult.DnsSuffix)
-																	return out.String()
-																}()
-
-																uri, err := url.Parse(uriString)
-																if err != nil {
-																	return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-																}
-
-																return smithyendpoints.Endpoint{
-																	URI:     *uri,
-																	Headers: http.Header{},
-																}, nil
-															}
-															return endpoint, fmt.Errorf("endpoint rule error, %s", "Operation Type is not set. Please contact service team for resolution.")
-														}
-														return endpoint, fmt.Errorf("endpoint rule error, %s", func() string {
-															var out strings.Builder
-															out.WriteString("Partition: ")
-															out.WriteString(_arn.Partition)
-															out.WriteString(" from ARN doesn't match with partition name: ")
-															out.WriteString(_PartitionResult.Name)
-															out.WriteString(".")
-															return out.String()
-														}())
-													}
-													return endpoint, fmt.Errorf("endpoint rule error, %s", func() string {
-														var out strings.Builder
-														out.WriteString("Invalid ARN: Kinesis ARNs don't support `")
-														out.WriteString(_arnType)
-														out.WriteString("` arn types.")
-														return out.String()
-													}())
-												}
-											}
-											return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid ARN: No ARN type specified")
-										}
-										return endpoint, fmt.Errorf("endpoint rule error, %s", func() string {
-											var out strings.Builder
-											out.WriteString("Invalid ARN: The ARN was not for the Kinesis service, found: ")
-											out.WriteString(_arn.Service)
-											out.WriteString(".")
-											return out.String()
-										}())
-									}
-									return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid ARN: Invalid region.")
-								}
-								return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid ARN: Invalid account id.")
-							}
-							return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid ARN: Failed to parse ARN.")
-						}
-					}
-				}
-			}
-		}
-	}
-	if exprVal := params.Endpoint; exprVal != nil {
-		_Endpoint := *exprVal
-		_ = _Endpoint
-		if _UseFIPS == true {
-			return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: FIPS and custom endpoint are not supported")
-		}
-		if _UseDualStack == true {
-			return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: Dualstack and custom endpoint are not supported")
-		}
-		uriString := _Endpoint
-
-		uri, err := url.Parse(uriString)
-		if err != nil {
-			return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-		}
-
-		return smithyendpoints.Endpoint{
-			URI:     *uri,
-			Headers: http.Header{},
-		}, nil
-	}
-	if exprVal := params.Region; exprVal != nil {
-		_Region := *exprVal
-		_ = _Region
-		if exprVal := awsrulesfn.GetPartition(_Region); exprVal != nil {
-			_PartitionResult := *exprVal
-			_ = _PartitionResult
-			if _UseFIPS == true {
-				if _UseDualStack == true {
-					if true == _PartitionResult.SupportsFIPS {
-						if true == _PartitionResult.SupportsDualStack {
-							uriString := func() string {
-								var out strings.Builder
-								out.WriteString("https://kinesis-fips.")
-								out.WriteString(_Region)
-								out.WriteString(".")
-								out.WriteString(_PartitionResult.DualStackDnsSuffix)
-								return out.String()
-							}()
-
-							uri, err := url.Parse(uriString)
-							if err != nil {
-								return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-							}
-
-							return smithyendpoints.Endpoint{
-								URI:     *uri,
-								Headers: http.Header{},
-							}, nil
-						}
-					}
-					return endpoint, fmt.Errorf("endpoint rule error, %s", "FIPS and DualStack are enabled, but this partition does not support one or both")
-				}
-			}
-			if _UseFIPS == true {
-				if _PartitionResult.SupportsFIPS == true {
-					if _PartitionResult.Name == "aws-us-gov" {
-						uriString := func() string {
-							var out strings.Builder
-							out.WriteString("https://kinesis.")
-							out.WriteString(_Region)
-							out.WriteString(".amazonaws.com")
-							return out.String()
-						}()
-
-						uri, err := url.Parse(uriString)
-						if err != nil {
-							return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-						}
-
-						return smithyendpoints.Endpoint{
-							URI:     *uri,
-							Headers: http.Header{},
-						}, nil
-					}
-					uriString := func() string {
-						var out strings.Builder
-						out.WriteString("https://kinesis-fips.")
-						out.WriteString(_Region)
-						out.WriteString(".")
-						out.WriteString(_PartitionResult.DnsSuffix)
-						return out.String()
-					}()
-
-					uri, err := url.Parse(uriString)
-					if err != nil {
-						return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-					}
-
-					return smithyendpoints.Endpoint{
-						URI:     *uri,
-						Headers: http.Header{},
-					}, nil
-				}
-				return endpoint, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled but this partition does not support FIPS")
-			}
-			if _UseDualStack == true {
-				if true == _PartitionResult.SupportsDualStack {
-					uriString := func() string {
-						var out strings.Builder
-						out.WriteString("https://kinesis.")
-						out.WriteString(_Region)
-						out.WriteString(".")
-						out.WriteString(_PartitionResult.DualStackDnsSuffix)
-						return out.String()
-					}()
-
-					uri, err := url.Parse(uriString)
-					if err != nil {
-						return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-					}
-
-					return smithyendpoints.Endpoint{
-						URI:     *uri,
-						Headers: http.Header{},
-					}, nil
-				}
-				return endpoint, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled but this partition does not support DualStack")
-			}
-			uriString := func() string {
-				var out strings.Builder
-				out.WriteString("https://kinesis.")
-				out.WriteString(_Region)
-				out.WriteString(".")
-				out.WriteString(_PartitionResult.DnsSuffix)
-				return out.String()
-			}()
-
-			uri, err := url.Parse(uriString)
-			if err != nil {
-				return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
-			}
-
-			return smithyendpoints.Endpoint{
-				URI:     *uri,
-				Headers: http.Header{},
-			}, nil
-		}
-		return endpoint, fmt.Errorf("Endpoint resolution failed. Invalid operation or environment input.")
-	}
-	return endpoint, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: Missing Region")
+	c := &conditionContext{}
+	ref := bdd.Evaluate(bddNodes[:], bddRoot, func(idx int) bool {
+		return evalCondition(idx, &params, c)
+	})
+	return resolveResult(ref, &params, c)
 }
 
 type endpointParamsBinder interface {
@@ -1501,6 +2177,8 @@ func bindEndpointParams(ctx context.Context, input interface{}, options Options)
 	params.UseDualStack = aws.Bool(options.EndpointOptions.UseDualStackEndpoint == aws.DualStackEndpointStateEnabled)
 	params.UseFIPS = aws.Bool(options.EndpointOptions.UseFIPSEndpoint == aws.FIPSEndpointStateEnabled)
 	params.Endpoint = options.BaseEndpoint
+	params.AccountId = resolveAccountID(getIdentity(ctx), options.AccountIDEndpointMode)
+	params.AccountIdEndpointMode = aws.String(string(options.AccountIDEndpointMode))
 
 	if b, ok := input.(endpointParamsBinder); ok {
 		b.bindEndpointParams(params)
@@ -1525,6 +2203,10 @@ func (m *resolveEndpointV2Middleware) HandleFinalize(ctx context.Context, in mid
 
 	if awsmiddleware.GetRequiresLegacyEndpoints(ctx) {
 		return next.HandleFinalize(ctx, in)
+	}
+
+	if err := checkAccountID(getIdentity(ctx), m.options.AccountIDEndpointMode); err != nil {
+		return out, metadata, fmt.Errorf("invalid accountID set: %w", err)
 	}
 
 	req, ok := in.Request.(*smithyhttp.Request)

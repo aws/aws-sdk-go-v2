@@ -1,0 +1,7 @@
+POST /service/PartnerCentralRevenueMeasurement/operation/GetMarketplaceRevenueShareAllocation
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿gCatalogcAWSx#MarketplaceRevenueShareAllocationIdx'__MarketplaceRevenueShareAllocationId__x!MarketplaceRevenueShareIdentifierx%__MarketplaceRevenueShareIdentifier__xMarketplaceRevenueShareRevisionx#__MarketplaceRevenueShareRevision__ÿ

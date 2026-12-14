@@ -151,6 +151,26 @@ func (AssistantCapabilityType) Values() []AssistantCapabilityType {
 	}
 }
 
+type AssistantGlobalResiliencyStatus string
+
+// Enum values for AssistantGlobalResiliencyStatus
+const (
+	AssistantGlobalResiliencyStatusEnabled  AssistantGlobalResiliencyStatus = "ENABLED"
+	AssistantGlobalResiliencyStatusDisabled AssistantGlobalResiliencyStatus = "DISABLED"
+)
+
+// Values returns all known values for AssistantGlobalResiliencyStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AssistantGlobalResiliencyStatus) Values() []AssistantGlobalResiliencyStatus {
+	return []AssistantGlobalResiliencyStatus{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
 type AssistantStatus string
 
 // Enum values for AssistantStatus
@@ -323,6 +343,25 @@ func (ContentStatus) Values() []ContentStatus {
 	}
 }
 
+type ContextFulfillmentTiming string
+
+// Enum values for ContextFulfillmentTiming
+const (
+	ContextFulfillmentTimingSessionInitialization ContextFulfillmentTiming = "SESSION_INITIALIZATION"
+	ContextFulfillmentTimingBeforeEachTurn        ContextFulfillmentTiming = "BEFORE_EACH_TURN"
+)
+
+// Values returns all known values for ContextFulfillmentTiming. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContextFulfillmentTiming) Values() []ContextFulfillmentTiming {
+	return []ContextFulfillmentTiming{
+		"SESSION_INITIALIZATION",
+		"BEFORE_EACH_TURN",
+	}
+}
+
 type ConversationStatus string
 
 // Enum values for ConversationStatus
@@ -386,6 +425,46 @@ func (CrossRegionStatus) Values() []CrossRegionStatus {
 	}
 }
 
+type DataRequestType string
+
+// Enum values for DataRequestType
+const (
+	DataRequestTypeCustomerProfile DataRequestType = "CUSTOMER_PROFILE"
+	DataRequestTypeCases           DataRequestType = "CASES"
+	DataRequestTypeEmail           DataRequestType = "EMAIL"
+	DataRequestTypeTask            DataRequestType = "TASK"
+)
+
+// Values returns all known values for DataRequestType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DataRequestType) Values() []DataRequestType {
+	return []DataRequestType{
+		"CUSTOMER_PROFILE",
+		"CASES",
+		"EMAIL",
+		"TASK",
+	}
+}
+
+type DestinationType string
+
+// Enum values for DestinationType
+const (
+	DestinationTypeContextData DestinationType = "CONTEXT_DATA"
+)
+
+// Values returns all known values for DestinationType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DestinationType) Values() []DestinationType {
+	return []DestinationType{
+		"CONTEXT_DATA",
+	}
+}
+
 type ExternalSource string
 
 // Enum values for ExternalSource
@@ -434,6 +513,46 @@ const (
 func (FilterOperator) Values() []FilterOperator {
 	return []FilterOperator{
 		"EQUALS",
+	}
+}
+
+type GlobalResiliencyStatus string
+
+// Enum values for GlobalResiliencyStatus
+const (
+	GlobalResiliencyStatusSupported   GlobalResiliencyStatus = "SUPPORTED"
+	GlobalResiliencyStatusUnsupported GlobalResiliencyStatus = "UNSUPPORTED"
+)
+
+// Values returns all known values for GlobalResiliencyStatus. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (GlobalResiliencyStatus) Values() []GlobalResiliencyStatus {
+	return []GlobalResiliencyStatus{
+		"SUPPORTED",
+		"UNSUPPORTED",
+	}
+}
+
+type GuardrailAction string
+
+// Enum values for GuardrailAction
+const (
+	GuardrailActionNone    GuardrailAction = "NONE"
+	GuardrailActionBlocked GuardrailAction = "BLOCKED"
+	GuardrailActionMasked  GuardrailAction = "MASKED"
+)
+
+// Values returns all known values for GuardrailAction. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (GuardrailAction) Values() []GuardrailAction {
+	return []GuardrailAction{
+		"NONE",
+		"BLOCKED",
+		"MASKED",
 	}
 }
 
@@ -601,6 +720,33 @@ func (GuardrailPiiEntityType) Values() []GuardrailPiiEntityType {
 	}
 }
 
+type GuardrailPolicyType string
+
+// Enum values for GuardrailPolicyType
+const (
+	GuardrailPolicyTypeContentFilter             GuardrailPolicyType = "CONTENT_FILTER"
+	GuardrailPolicyTypeTopic                     GuardrailPolicyType = "TOPIC"
+	GuardrailPolicyTypeWord                      GuardrailPolicyType = "WORD"
+	GuardrailPolicyTypeSensitiveInformationPii   GuardrailPolicyType = "SENSITIVE_INFORMATION_PII"
+	GuardrailPolicyTypeSensitiveInformationRegex GuardrailPolicyType = "SENSITIVE_INFORMATION_REGEX"
+	GuardrailPolicyTypeContextualGrounding       GuardrailPolicyType = "CONTEXTUAL_GROUNDING"
+)
+
+// Values returns all known values for GuardrailPolicyType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (GuardrailPolicyType) Values() []GuardrailPolicyType {
+	return []GuardrailPolicyType{
+		"CONTENT_FILTER",
+		"TOPIC",
+		"WORD",
+		"SENSITIVE_INFORMATION_PII",
+		"SENSITIVE_INFORMATION_REGEX",
+		"CONTEXTUAL_GROUNDING",
+	}
+}
+
 type GuardrailSensitiveInformationAction string
 
 // Enum values for GuardrailSensitiveInformationAction
@@ -618,6 +764,25 @@ func (GuardrailSensitiveInformationAction) Values() []GuardrailSensitiveInformat
 	return []GuardrailSensitiveInformationAction{
 		"BLOCK",
 		"ANONYMIZE",
+	}
+}
+
+type GuardrailSource string
+
+// Enum values for GuardrailSource
+const (
+	GuardrailSourceInput  GuardrailSource = "INPUT"
+	GuardrailSourceOutput GuardrailSource = "OUTPUT"
+)
+
+// Values returns all known values for GuardrailSource. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (GuardrailSource) Values() []GuardrailSource {
+	return []GuardrailSource{
+		"INPUT",
+		"OUTPUT",
 	}
 }
 
@@ -679,6 +844,25 @@ const (
 func (ImportJobType) Values() []ImportJobType {
 	return []ImportJobType{
 		"QUICK_RESPONSES",
+	}
+}
+
+type InteractionMode string
+
+// Enum values for InteractionMode
+const (
+	InteractionModeDelegate InteractionMode = "DELEGATE"
+	InteractionModeHandoff  InteractionMode = "HANDOFF"
+)
+
+// Values returns all known values for InteractionMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InteractionMode) Values() []InteractionMode {
+	return []InteractionMode{
+		"DELEGATE",
+		"HANDOFF",
 	}
 }
 
@@ -780,6 +964,7 @@ const (
 	MessageTemplateAttributeTypeAgent           MessageTemplateAttributeType = "AGENT"
 	MessageTemplateAttributeTypeCustomerProfile MessageTemplateAttributeType = "CUSTOMER_PROFILE"
 	MessageTemplateAttributeTypeCustom          MessageTemplateAttributeType = "CUSTOM"
+	MessageTemplateAttributeTypeCase            MessageTemplateAttributeType = "CASE"
 )
 
 // Values returns all known values for MessageTemplateAttributeType. Note that
@@ -793,6 +978,7 @@ func (MessageTemplateAttributeType) Values() []MessageTemplateAttributeType {
 		"AGENT",
 		"CUSTOMER_PROFILE",
 		"CUSTOM",
+		"CASE",
 	}
 }
 
@@ -842,6 +1028,7 @@ type MessageType string
 const (
 	MessageTypeText          MessageType = "TEXT"
 	MessageTypeToolUseResult MessageType = "TOOL_USE_RESULT"
+	MessageTypeData          MessageType = "DATA"
 )
 
 // Values returns all known values for MessageType. Note that this can be expanded
@@ -852,6 +1039,7 @@ func (MessageType) Values() []MessageType {
 	return []MessageType{
 		"TEXT",
 		"TOOL_USE_RESULT",
+		"DATA",
 	}
 }
 
@@ -1201,6 +1389,7 @@ const (
 	RecommendationTypeSuggestedMessage              RecommendationType = "SUGGESTED_MESSAGE"
 	RecommendationTypeNotesChunk                    RecommendationType = "NOTES_CHUNK"
 	RecommendationTypeBlockedNotesChunk             RecommendationType = "BLOCKED_NOTES_CHUNK"
+	RecommendationTypeProactiveRecommendation       RecommendationType = "PROACTIVE_RECOMMENDATION"
 )
 
 // Values returns all known values for RecommendationType. Note that this can be
@@ -1225,6 +1414,7 @@ func (RecommendationType) Values() []RecommendationType {
 		"SUGGESTED_MESSAGE",
 		"NOTES_CHUNK",
 		"BLOCKED_NOTES_CHUNK",
+		"PROACTIVE_RECOMMENDATION",
 	}
 }
 
@@ -1300,6 +1490,56 @@ func (RelevanceLevel) Values() []RelevanceLevel {
 		"HIGH",
 		"MEDIUM",
 		"LOW",
+	}
+}
+
+type RetrieveErrorCode string
+
+// Enum values for RetrieveErrorCode
+const (
+	RetrieveErrorCodeAccessDenied        RetrieveErrorCode = "ACCESS_DENIED"
+	RetrieveErrorCodeResourceNotFound    RetrieveErrorCode = "RESOURCE_NOT_FOUND"
+	RetrieveErrorCodeValidationError     RetrieveErrorCode = "VALIDATION_ERROR"
+	RetrieveErrorCodeThrottled           RetrieveErrorCode = "THROTTLED"
+	RetrieveErrorCodeDependencyFailed    RetrieveErrorCode = "DEPENDENCY_FAILED"
+	RetrieveErrorCodeInternalServerError RetrieveErrorCode = "INTERNAL_SERVER_ERROR"
+)
+
+// Values returns all known values for RetrieveErrorCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RetrieveErrorCode) Values() []RetrieveErrorCode {
+	return []RetrieveErrorCode{
+		"ACCESS_DENIED",
+		"RESOURCE_NOT_FOUND",
+		"VALIDATION_ERROR",
+		"THROTTLED",
+		"DEPENDENCY_FAILED",
+		"INTERNAL_SERVER_ERROR",
+	}
+}
+
+type ReturnReason string
+
+// Enum values for ReturnReason
+const (
+	ReturnReasonComplete          ReturnReason = "COMPLETE"
+	ReturnReasonCompleteWithError ReturnReason = "COMPLETE_WITH_ERROR"
+	ReturnReasonEscalate          ReturnReason = "ESCALATE"
+	ReturnReasonOutOfDomain       ReturnReason = "OUT_OF_DOMAIN"
+)
+
+// Values returns all known values for ReturnReason. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ReturnReason) Values() []ReturnReason {
+	return []ReturnReason{
+		"COMPLETE",
+		"COMPLETE_WITH_ERROR",
+		"ESCALATE",
+		"OUT_OF_DOMAIN",
 	}
 }
 
@@ -1489,6 +1729,27 @@ func (ToolType) Values() []ToolType {
 		"MODEL_CONTEXT_PROTOCOL",
 		"RETURN_TO_CONTROL",
 		"CONSTANT",
+	}
+}
+
+type UnprocessableContentReason string
+
+// Enum values for UnprocessableContentReason
+const (
+	// The orchestration failed for a reason not covered by a more specific value.
+	UnprocessableContentReasonOrchestrationError UnprocessableContentReason = "ORCHESTRATION_ERROR"
+	// The AI inference model is temporarily unavailable.
+	UnprocessableContentReasonAiInferenceModelUnavailable UnprocessableContentReason = "AI_INFERENCE_MODEL_UNAVAILABLE"
+)
+
+// Values returns all known values for UnprocessableContentReason. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (UnprocessableContentReason) Values() []UnprocessableContentReason {
+	return []UnprocessableContentReason{
+		"ORCHESTRATION_ERROR",
+		"AI_INFERENCE_MODEL_UNAVAILABLE",
 	}
 }
 

@@ -1,0 +1,7 @@
+POST /service/Route53AutoNaming_v20170314/operation/DiscoverInstances
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿lHealthStatusgHEALTHYjMaxResultsmNamespaceNameq__NamespaceName__rOptionalParameters¿dkey0i__Value__ÿlOwnerAccountp__OwnerAccount__oQueryParameters¿dkey0i__Value__ÿkServiceNameo__ServiceName__ÿ

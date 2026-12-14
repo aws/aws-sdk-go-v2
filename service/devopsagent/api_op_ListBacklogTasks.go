@@ -5,8 +5,9 @@ package devopsagent
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/devopsagent/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/devopsagent/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
@@ -37,15 +38,11 @@ type ListBacklogTasksInput struct {
 	// This member is required.
 	AgentSpaceId *string
 
-	// Filter criteria to apply when listing tasks
-	//
-	// Filtering restrictions:
-	//
-	//   - Each filter field list is limited to a single value
-	//   - Filtering by Priority and Status at the same time when not filtering by
-	//   Type is not permitted
-	//   - Timestamp filters (createdAfter, createdBefore) can be combined with other
-	//   filters when not sorting by priority
+	// Filter criteria to apply when listing tasks Filtering restrictions: - Each
+	// filter field list is limited to a single value - Filtering by Priority and
+	// Status at the same time when not filtering by Type is not permitted - Timestamp
+	// filters (createdAfter, createdBefore) can be combined with other filters when
+	// not sorting by priority
 	Filter *types.TaskFilter
 
 	// Maximum number of tasks to return in a single response (1-1000, default: 100)
@@ -57,17 +54,41 @@ type ListBacklogTasksInput struct {
 	// Sort order for the tasks based on sortField (default: DESC)
 	Order types.TaskSortOrder
 
-	// Field to sort by
-	//
-	// Sorting restrictions:
-	//
-	//   - Only sorting on createdAt is supported when using priority or status
-	//   filters alone.
-	//   - Sorting by priority is not supported when using Timestamp filters
-	//   (createdAfter, createdBefore)
+	// Field to sort by Sorting restrictions: - Only sorting on createdAt is supported
+	// when using priority or status filters alone. - Sorting by priority is not
+	// supported when using Timestamp filters (createdAfter, createdBefore)
 	SortField types.TaskSortField
 
 	noSmithyDocumentSerde
+}
+
+func (v *ListBacklogTasksInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListBacklogTasksRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListBacklogTasksInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentSpaceId != nil {
+		s.WriteString(schemas.ListBacklogTasksRequest_agentSpaceId, *v.AgentSpaceId)
+	}
+	if v.Filter != nil {
+		s.WriteStruct(schemas.ListBacklogTasksRequest_filter)
+		v.Filter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Limit != nil {
+		s.WriteInt32(schemas.ListBacklogTasksRequest_limit, *v.Limit)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListBacklogTasksRequest_nextToken, *v.NextToken)
+	}
+	if v.Order != "" {
+		s.WriteString(schemas.ListBacklogTasksRequest_order, string(v.Order))
+	}
+	if v.SortField != "" {
+		s.WriteString(schemas.ListBacklogTasksRequest_sortField, string(v.SortField))
+	}
 }
 
 // Response structure containing a list of backlog tasks
@@ -87,65 +108,47 @@ type ListBacklogTasksOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListBacklogTasksOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListBacklogTasksResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListBacklogTasksOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListBacklogTasksResponse_nextToken, *v.NextToken)
+	}
+	if v.Tasks != nil {
+		serializeTaskList(s, schemas.ListBacklogTasksResponse_tasks, v.Tasks)
+	}
+}
+func (v *ListBacklogTasksOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListBacklogTasksResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListBacklogTasksResponse_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListBacklogTasksResponse_nextToken, v.NextToken)
+		case schemas.ListBacklogTasksResponse_tasks:
+			return deserializeTaskList(d, schemas.ListBacklogTasksResponse_tasks, &v.Tasks)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListBacklogTasksMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListBacklogTasks, schemas.ListBacklogTasksRequest, schemas.ListBacklogTasksResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpListBacklogTasks{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListBacklogTasks, schemas.ListBacklogTasksRequest, schemas.ListBacklogTasksResponse), output: &ListBacklogTasksOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpListBacklogTasks{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListBacklogTasks"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -155,12 +158,6 @@ func (c *Client) addOperationListBacklogTasksMiddlewares(stack *middleware.Stack
 		return err
 	}
 	if err = addOpListBacklogTasksValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListBacklogTasks(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -173,12 +170,6 @@ func (c *Client) addOperationListBacklogTasksMiddlewares(stack *middleware.Stack
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -306,11 +297,3 @@ type ListBacklogTasksAPIClient interface {
 }
 
 var _ ListBacklogTasksAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListBacklogTasks(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListBacklogTasks",
-	}
-}

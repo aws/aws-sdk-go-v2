@@ -5,10 +5,10 @@ package bedrockagentcorecontrol
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -58,12 +58,6 @@ type CreateOnlineEvaluationConfigInput struct {
 	// This member is required.
 	EvaluationExecutionRoleArn *string
 
-	//  The list of evaluators to apply during online evaluation. Can include both
-	// built-in evaluators and custom evaluators created with CreateEvaluator .
-	//
-	// This member is required.
-	Evaluators []types.EvaluatorReference
-
 	//  The name of the online evaluation configuration. Must be unique within your
 	// account.
 	//
@@ -84,9 +78,23 @@ type CreateOnlineEvaluationConfigInput struct {
 	// [Ensuring idempotency]: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html
 	ClientToken *string
 
+	// Configuration for periodic batch evaluation clustering of insight results.
+	ClusteringConfig *types.ClusteringConfig
+
 	//  The description of the online evaluation configuration that explains its
 	// monitoring purpose and scope.
 	Description *string
+
+	//  The list of evaluators to apply during online evaluation. Can include both
+	// built-in evaluators and custom evaluators created with CreateEvaluator .
+	Evaluators []types.EvaluatorReference
+
+	// The list of insight types to run against agent sessions.
+	Insights []types.Insight
+
+	//  The configuration that specifies where evaluation results should be written
+	// for monitoring and analysis.
+	OutputConfig *types.OutputConfig
 
 	// A map of tag keys and values to assign to an AgentCore Online Evaluation
 	// Config. Tags enable you to categorize your resources in different ways, for
@@ -94,6 +102,57 @@ type CreateOnlineEvaluationConfigInput struct {
 	Tags map[string]string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateOnlineEvaluationConfigInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateOnlineEvaluationConfigRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateOnlineEvaluationConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateOnlineEvaluationConfigRequest_clientToken, *v.ClientToken)
+	}
+	if v.ClusteringConfig != nil {
+		s.WriteStruct(schemas.CreateOnlineEvaluationConfigRequest_clusteringConfig)
+		v.ClusteringConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DataSourceConfig != nil {
+		serializeDataSourceConfig(s, schemas.CreateOnlineEvaluationConfigRequest_dataSourceConfig, v.DataSourceConfig)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateOnlineEvaluationConfigRequest_description, *v.Description)
+	}
+	if v.EnableOnCreate != nil {
+		s.WriteBool(schemas.CreateOnlineEvaluationConfigRequest_enableOnCreate, *v.EnableOnCreate)
+	}
+	if v.EvaluationExecutionRoleArn != nil {
+		s.WriteString(schemas.CreateOnlineEvaluationConfigRequest_evaluationExecutionRoleArn, *v.EvaluationExecutionRoleArn)
+	}
+	if v.Evaluators != nil {
+		serializeEvaluatorList(s, schemas.CreateOnlineEvaluationConfigRequest_evaluators, v.Evaluators)
+	}
+	if v.Insights != nil {
+		serializeInsightList(s, schemas.CreateOnlineEvaluationConfigRequest_insights, v.Insights)
+	}
+	if v.OnlineEvaluationConfigName != nil {
+		s.WriteString(schemas.CreateOnlineEvaluationConfigRequest_onlineEvaluationConfigName, *v.OnlineEvaluationConfigName)
+	}
+	if v.OutputConfig != nil {
+		s.WriteStruct(schemas.CreateOnlineEvaluationConfigRequest_outputConfig)
+		v.OutputConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Rule != nil {
+		s.WriteStruct(schemas.CreateOnlineEvaluationConfigRequest_rule)
+		v.Rule.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagsMap(s, schemas.CreateOnlineEvaluationConfigRequest_tags, v.Tags)
+	}
 }
 
 type CreateOnlineEvaluationConfigOutput struct {
@@ -138,65 +197,88 @@ type CreateOnlineEvaluationConfigOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateOnlineEvaluationConfigOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateOnlineEvaluationConfigResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateOnlineEvaluationConfigOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.CreateOnlineEvaluationConfigResponse_createdAt, *v.CreatedAt)
+	}
+	if v.ExecutionStatus != "" {
+		s.WriteString(schemas.CreateOnlineEvaluationConfigResponse_executionStatus, string(v.ExecutionStatus))
+	}
+	if v.FailureReason != nil {
+		s.WriteString(schemas.CreateOnlineEvaluationConfigResponse_failureReason, *v.FailureReason)
+	}
+	if v.OnlineEvaluationConfigArn != nil {
+		s.WriteString(schemas.CreateOnlineEvaluationConfigResponse_onlineEvaluationConfigArn, *v.OnlineEvaluationConfigArn)
+	}
+	if v.OnlineEvaluationConfigId != nil {
+		s.WriteString(schemas.CreateOnlineEvaluationConfigResponse_onlineEvaluationConfigId, *v.OnlineEvaluationConfigId)
+	}
+	if v.OutputConfig != nil {
+		s.WriteStruct(schemas.CreateOnlineEvaluationConfigResponse_outputConfig)
+		v.OutputConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CreateOnlineEvaluationConfigResponse_status, string(v.Status))
+	}
+}
+func (v *CreateOnlineEvaluationConfigOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateOnlineEvaluationConfigResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateOnlineEvaluationConfigResponse_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateOnlineEvaluationConfigResponse_createdAt, v.CreatedAt)
+		case schemas.CreateOnlineEvaluationConfigResponse_executionStatus:
+			var ev string
+			if err := d.ReadString(schemas.CreateOnlineEvaluationConfigResponse_executionStatus, &ev); err != nil {
+				return err
+			}
+			v.ExecutionStatus = types.OnlineEvaluationExecutionStatus(ev)
+			return nil
+		case schemas.CreateOnlineEvaluationConfigResponse_failureReason:
+			v.FailureReason = new(string)
+			return d.ReadString(schemas.CreateOnlineEvaluationConfigResponse_failureReason, v.FailureReason)
+		case schemas.CreateOnlineEvaluationConfigResponse_onlineEvaluationConfigArn:
+			v.OnlineEvaluationConfigArn = new(string)
+			return d.ReadString(schemas.CreateOnlineEvaluationConfigResponse_onlineEvaluationConfigArn, v.OnlineEvaluationConfigArn)
+		case schemas.CreateOnlineEvaluationConfigResponse_onlineEvaluationConfigId:
+			v.OnlineEvaluationConfigId = new(string)
+			return d.ReadString(schemas.CreateOnlineEvaluationConfigResponse_onlineEvaluationConfigId, v.OnlineEvaluationConfigId)
+		case schemas.CreateOnlineEvaluationConfigResponse_outputConfig:
+			v.OutputConfig = &types.OutputConfig{}
+			return v.OutputConfig.Deserialize(d)
+		case schemas.CreateOnlineEvaluationConfigResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.CreateOnlineEvaluationConfigResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.OnlineEvaluationConfigStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateOnlineEvaluationConfigMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateOnlineEvaluationConfig, schemas.CreateOnlineEvaluationConfigRequest, schemas.CreateOnlineEvaluationConfigResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateOnlineEvaluationConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateOnlineEvaluationConfig, schemas.CreateOnlineEvaluationConfigRequest, schemas.CreateOnlineEvaluationConfigResponse), output: &CreateOnlineEvaluationConfigOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateOnlineEvaluationConfig{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateOnlineEvaluationConfig"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -206,12 +288,6 @@ func (c *Client) addOperationCreateOnlineEvaluationConfigMiddlewares(stack *midd
 		return err
 	}
 	if err = addOpCreateOnlineEvaluationConfigValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateOnlineEvaluationConfig(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -224,12 +300,6 @@ func (c *Client) addOperationCreateOnlineEvaluationConfigMiddlewares(stack *midd
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -269,12 +339,4 @@ func (m *idempotencyToken_initializeOpCreateOnlineEvaluationConfig) HandleInitia
 }
 func addIdempotencyToken_opCreateOnlineEvaluationConfigMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateOnlineEvaluationConfig{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateOnlineEvaluationConfig(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateOnlineEvaluationConfig",
-	}
 }

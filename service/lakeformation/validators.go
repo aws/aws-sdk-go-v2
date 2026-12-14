@@ -30,6 +30,26 @@ func (m *validateOpAddLFTagsToResource) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpAnalyzeAccess struct {
+}
+
+func (*validateOpAnalyzeAccess) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAnalyzeAccess) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AnalyzeAccessInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAnalyzeAccessInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpAssumeDecoratedRoleWithSAML struct {
 }
 
@@ -45,6 +65,26 @@ func (m *validateOpAssumeDecoratedRoleWithSAML) HandleInitialize(ctx context.Con
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpAssumeDecoratedRoleWithSAMLInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpAttachRLSPolicy struct {
+}
+
+func (*validateOpAttachRLSPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAttachRLSPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AttachRLSPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAttachRLSPolicyInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -230,6 +270,26 @@ func (m *validateOpCreateLFTag) HandleInitialize(ctx context.Context, in middlew
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateRLSPolicy struct {
+}
+
+func (*validateOpCreateRLSPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateRLSPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateRLSPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateRLSPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteLakeFormationOptIn struct {
 }
 
@@ -310,6 +370,26 @@ func (m *validateOpDeleteObjectsOnCancel) HandleInitialize(ctx context.Context, 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteRLSPolicy struct {
+}
+
+func (*validateOpDeleteRLSPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteRLSPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteRLSPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteRLSPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeregisterResource struct {
 }
 
@@ -370,6 +450,26 @@ func (m *validateOpDescribeTransaction) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDetachRLSPolicy struct {
+}
+
+func (*validateOpDetachRLSPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDetachRLSPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DetachRLSPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDetachRLSPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetDataCellsFilter struct {
 }
 
@@ -405,6 +505,26 @@ func (m *validateOpGetEffectivePermissionsForPath) HandleInitialize(ctx context.
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetEffectivePermissionsForPathInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetGlueFunctionSessionContext struct {
+}
+
+func (*validateOpGetGlueFunctionSessionContext) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetGlueFunctionSessionContext) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetGlueFunctionSessionContextInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetGlueFunctionSessionContextInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -510,6 +630,26 @@ func (m *validateOpGetResourceLFTags) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetRLSPolicy struct {
+}
+
+func (*validateOpGetRLSPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetRLSPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetRLSPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetRLSPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetTableObjects struct {
 }
 
@@ -525,6 +665,26 @@ func (m *validateOpGetTableObjects) HandleInitialize(ctx context.Context, in mid
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetTableObjectsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetTemporaryGlueFunctionCredentials struct {
+}
+
+func (*validateOpGetTemporaryGlueFunctionCredentials) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetTemporaryGlueFunctionCredentials) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetTemporaryGlueFunctionCredentialsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetTemporaryGlueFunctionCredentialsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -685,6 +845,26 @@ func (m *validateOpListPermissions) HandleInitialize(ctx context.Context, in mid
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListPermissionsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListRLSPolicyAttachments struct {
+}
+
+func (*validateOpListRLSPolicyAttachments) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListRLSPolicyAttachments) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListRLSPolicyAttachmentsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListRLSPolicyAttachmentsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -950,6 +1130,26 @@ func (m *validateOpUpdateResource) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateRLSPolicy struct {
+}
+
+func (*validateOpUpdateRLSPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateRLSPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateRLSPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateRLSPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateTableObjects struct {
 }
 
@@ -994,8 +1194,16 @@ func addOpAddLFTagsToResourceValidationMiddleware(stack *middleware.Stack) error
 	return stack.Initialize.Add(&validateOpAddLFTagsToResource{}, middleware.After)
 }
 
+func addOpAnalyzeAccessValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAnalyzeAccess{}, middleware.After)
+}
+
 func addOpAssumeDecoratedRoleWithSAMLValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAssumeDecoratedRoleWithSAML{}, middleware.After)
+}
+
+func addOpAttachRLSPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAttachRLSPolicy{}, middleware.After)
 }
 
 func addOpBatchGrantPermissionsValidationMiddleware(stack *middleware.Stack) error {
@@ -1034,6 +1242,10 @@ func addOpCreateLFTagValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateLFTag{}, middleware.After)
 }
 
+func addOpCreateRLSPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateRLSPolicy{}, middleware.After)
+}
+
 func addOpDeleteLakeFormationOptInValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteLakeFormationOptIn{}, middleware.After)
 }
@@ -1050,6 +1262,10 @@ func addOpDeleteObjectsOnCancelValidationMiddleware(stack *middleware.Stack) err
 	return stack.Initialize.Add(&validateOpDeleteObjectsOnCancel{}, middleware.After)
 }
 
+func addOpDeleteRLSPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteRLSPolicy{}, middleware.After)
+}
+
 func addOpDeregisterResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeregisterResource{}, middleware.After)
 }
@@ -1062,12 +1278,20 @@ func addOpDescribeTransactionValidationMiddleware(stack *middleware.Stack) error
 	return stack.Initialize.Add(&validateOpDescribeTransaction{}, middleware.After)
 }
 
+func addOpDetachRLSPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDetachRLSPolicy{}, middleware.After)
+}
+
 func addOpGetDataCellsFilterValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetDataCellsFilter{}, middleware.After)
 }
 
 func addOpGetEffectivePermissionsForPathValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetEffectivePermissionsForPath{}, middleware.After)
+}
+
+func addOpGetGlueFunctionSessionContextValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetGlueFunctionSessionContext{}, middleware.After)
 }
 
 func addOpGetLFTagExpressionValidationMiddleware(stack *middleware.Stack) error {
@@ -1090,8 +1314,16 @@ func addOpGetResourceLFTagsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetResourceLFTags{}, middleware.After)
 }
 
+func addOpGetRLSPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetRLSPolicy{}, middleware.After)
+}
+
 func addOpGetTableObjectsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetTableObjects{}, middleware.After)
+}
+
+func addOpGetTemporaryGlueFunctionCredentialsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetTemporaryGlueFunctionCredentials{}, middleware.After)
 }
 
 func addOpGetTemporaryGluePartitionCredentialsValidationMiddleware(stack *middleware.Stack) error {
@@ -1124,6 +1356,10 @@ func addOpListLakeFormationOptInsValidationMiddleware(stack *middleware.Stack) e
 
 func addOpListPermissionsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListPermissions{}, middleware.After)
+}
+
+func addOpListRLSPolicyAttachmentsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListRLSPolicyAttachments{}, middleware.After)
 }
 
 func addOpListTableStorageOptimizersValidationMiddleware(stack *middleware.Stack) error {
@@ -1178,6 +1414,10 @@ func addOpUpdateResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateResource{}, middleware.After)
 }
 
+func addOpUpdateRLSPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateRLSPolicy{}, middleware.After)
+}
+
 func addOpUpdateTableObjectsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateTableObjects{}, middleware.After)
 }
@@ -1196,6 +1436,21 @@ func validateAddObjectInput(v *types.AddObjectInput) error {
 	}
 	if v.ETag == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ETag"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnyResource(v *types.AnyResource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnyResource"}
+	if len(v.ResourceType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceType"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1231,6 +1486,38 @@ func validateBatchPermissionsRequestEntryList(v []types.BatchPermissionsRequestE
 	invalidParams := smithy.InvalidParamsError{Context: "BatchPermissionsRequestEntryList"}
 	for i := range v {
 		if err := validateBatchPermissionsRequestEntry(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateColumn(v *types.Column) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Column"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateColumnList(v []types.Column) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ColumnList"}
+	for i := range v {
+		if err := validateColumn(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
 	}
@@ -1537,6 +1824,11 @@ func validateResource(v *types.Resource) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "Resource"}
+	if v.AnyResource != nil {
+		if err := validateAnyResource(v.AnyResource); err != nil {
+			invalidParams.AddNested("AnyResource", err.(smithy.InvalidParamsError))
+		}
+	}
 	if v.Database != nil {
 		if err := validateDatabaseResource(v.Database); err != nil {
 			invalidParams.AddNested("Database", err.(smithy.InvalidParamsError))
@@ -1571,6 +1863,31 @@ func validateResource(v *types.Resource) error {
 		if err := validateLFTagExpressionResource(v.LFTagExpression); err != nil {
 			invalidParams.AddNested("LFTagExpression", err.(smithy.InvalidParamsError))
 		}
+	}
+	if v.RLSPolicy != nil {
+		if err := validateRLSPolicyResource(v.RLSPolicy); err != nil {
+			invalidParams.AddNested("RLSPolicy", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.UserDefinedFunction != nil {
+		if err := validateUserDefinedFunctionResource(v.UserDefinedFunction); err != nil {
+			invalidParams.AddNested("UserDefinedFunction", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRLSPolicyResource(v *types.RLSPolicyResource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RLSPolicyResource"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1640,6 +1957,21 @@ func validateTableWithColumnsResource(v *types.TableWithColumnsResource) error {
 	}
 	if v.Name == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateUserDefinedFunctionResource(v *types.UserDefinedFunctionResource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UserDefinedFunctionResource"}
+	if v.DatabaseName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DatabaseName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1745,6 +2077,28 @@ func validateOpAddLFTagsToResourceInput(v *AddLFTagsToResourceInput) error {
 	}
 }
 
+func validateOpAnalyzeAccessInput(v *AnalyzeAccessInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyzeAccessInput"}
+	if v.Principal == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Principal"))
+	}
+	if v.Resource == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Resource"))
+	} else if v.Resource != nil {
+		if err := validateResource(v.Resource); err != nil {
+			invalidParams.AddNested("Resource", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpAssumeDecoratedRoleWithSAMLInput(v *AssumeDecoratedRoleWithSAMLInput) error {
 	if v == nil {
 		return nil
@@ -1758,6 +2112,28 @@ func validateOpAssumeDecoratedRoleWithSAMLInput(v *AssumeDecoratedRoleWithSAMLIn
 	}
 	if v.PrincipalArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("PrincipalArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpAttachRLSPolicyInput(v *AttachRLSPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AttachRLSPolicyInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Resource == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Resource"))
+	} else if v.Resource != nil {
+		if err := validateResource(v.Resource); err != nil {
+			invalidParams.AddNested("Resource", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1937,6 +2313,31 @@ func validateOpCreateLFTagInput(v *CreateLFTagInput) error {
 	}
 }
 
+func validateOpCreateRLSPolicyInput(v *CreateRLSPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateRLSPolicyInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.AttachmentColumns == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AttachmentColumns"))
+	} else if v.AttachmentColumns != nil {
+		if err := validateColumnList(v.AttachmentColumns); err != nil {
+			invalidParams.AddNested("AttachmentColumns", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.FilterExpression == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FilterExpression"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteLakeFormationOptInInput(v *DeleteLakeFormationOptInInput) error {
 	if v == nil {
 		return nil
@@ -2017,6 +2418,21 @@ func validateOpDeleteObjectsOnCancelInput(v *DeleteObjectsOnCancelInput) error {
 	}
 }
 
+func validateOpDeleteRLSPolicyInput(v *DeleteRLSPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteRLSPolicyInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeregisterResourceInput(v *DeregisterResourceInput) error {
 	if v == nil {
 		return nil
@@ -2062,6 +2478,28 @@ func validateOpDescribeTransactionInput(v *DescribeTransactionInput) error {
 	}
 }
 
+func validateOpDetachRLSPolicyInput(v *DetachRLSPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DetachRLSPolicyInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Resource == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Resource"))
+	} else if v.Resource != nil {
+		if err := validateResource(v.Resource); err != nil {
+			invalidParams.AddNested("Resource", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetDataCellsFilterInput(v *GetDataCellsFilterInput) error {
 	if v == nil {
 		return nil
@@ -2093,6 +2531,21 @@ func validateOpGetEffectivePermissionsForPathInput(v *GetEffectivePermissionsFor
 	invalidParams := smithy.InvalidParamsError{Context: "GetEffectivePermissionsForPathInput"}
 	if v.ResourceArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ResourceArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetGlueFunctionSessionContextInput(v *GetGlueFunctionSessionContextInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetGlueFunctionSessionContextInput"}
+	if v.UserDefinedFunctionArns == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserDefinedFunctionArns"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2180,6 +2633,21 @@ func validateOpGetResourceLFTagsInput(v *GetResourceLFTagsInput) error {
 	}
 }
 
+func validateOpGetRLSPolicyInput(v *GetRLSPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetRLSPolicyInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetTableObjectsInput(v *GetTableObjectsInput) error {
 	if v == nil {
 		return nil
@@ -2190,6 +2658,21 @@ func validateOpGetTableObjectsInput(v *GetTableObjectsInput) error {
 	}
 	if v.TableName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TableName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetTemporaryGlueFunctionCredentialsInput(v *GetTemporaryGlueFunctionCredentialsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetTemporaryGlueFunctionCredentialsInput"}
+	if v.UserDefinedFunctionArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserDefinedFunctionArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2332,6 +2815,23 @@ func validateOpListPermissionsInput(v *ListPermissionsInput) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "ListPermissionsInput"}
+	if v.Resource != nil {
+		if err := validateResource(v.Resource); err != nil {
+			invalidParams.AddNested("Resource", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListRLSPolicyAttachmentsInput(v *ListRLSPolicyAttachmentsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListRLSPolicyAttachmentsInput"}
 	if v.Resource != nil {
 		if err := validateResource(v.Resource); err != nil {
 			invalidParams.AddNested("Resource", err.(smithy.InvalidParamsError))
@@ -2591,6 +3091,21 @@ func validateOpUpdateResourceInput(v *UpdateResourceInput) error {
 	}
 	if v.ResourceArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ResourceArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateRLSPolicyInput(v *UpdateRLSPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateRLSPolicyInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

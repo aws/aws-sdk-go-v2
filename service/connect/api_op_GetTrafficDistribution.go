@@ -4,11 +4,11 @@ package connect
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/connect/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/connect/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
+	"time"
 )
 
 // Retrieves the current traffic distribution for a given traffic distribution
@@ -40,6 +40,18 @@ type GetTrafficDistributionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetTrafficDistributionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetTrafficDistributionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetTrafficDistributionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.GetTrafficDistributionRequest_Id, *v.Id)
+	}
+}
+
 type GetTrafficDistributionOutput struct {
 
 	// The distribution of agents between the instance and its replica(s).
@@ -52,6 +64,11 @@ type GetTrafficDistributionOutput struct {
 	// if the API is being called in the Region where the traffic distribution group
 	// was created. The ARN must be provided if the call is from the replicated Region.
 	Id *string
+
+	// The timestamp of the most recent failover for the traffic distribution group.
+	// This value is updated each time UpdateTrafficDistribution is called to change
+	// the traffic distribution.
+	LastFailoverTime *time.Time
 
 	// The distribution that determines which Amazon Web Services Regions should be
 	// used to sign in agents in to both the instance and its replica(s).
@@ -66,77 +83,84 @@ type GetTrafficDistributionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetTrafficDistributionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetTrafficDistributionResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetTrafficDistributionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentConfig != nil {
+		s.WriteStruct(schemas.GetTrafficDistributionResponse_AgentConfig)
+		v.AgentConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Arn != nil {
+		s.WriteString(schemas.GetTrafficDistributionResponse_Arn, *v.Arn)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.GetTrafficDistributionResponse_Id, *v.Id)
+	}
+	if v.LastFailoverTime != nil {
+		s.WriteTime(schemas.GetTrafficDistributionResponse_LastFailoverTime, *v.LastFailoverTime)
+	}
+	if v.SignInConfig != nil {
+		s.WriteStruct(schemas.GetTrafficDistributionResponse_SignInConfig)
+		v.SignInConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TelephonyConfig != nil {
+		s.WriteStruct(schemas.GetTrafficDistributionResponse_TelephonyConfig)
+		v.TelephonyConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetTrafficDistributionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetTrafficDistributionResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetTrafficDistributionResponse_AgentConfig:
+			v.AgentConfig = &types.AgentConfig{}
+			return v.AgentConfig.Deserialize(d)
+		case schemas.GetTrafficDistributionResponse_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.GetTrafficDistributionResponse_Arn, v.Arn)
+		case schemas.GetTrafficDistributionResponse_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.GetTrafficDistributionResponse_Id, v.Id)
+		case schemas.GetTrafficDistributionResponse_LastFailoverTime:
+			v.LastFailoverTime = new(time.Time)
+			return d.ReadTime(schemas.GetTrafficDistributionResponse_LastFailoverTime, v.LastFailoverTime)
+		case schemas.GetTrafficDistributionResponse_SignInConfig:
+			v.SignInConfig = &types.SignInConfig{}
+			return v.SignInConfig.Deserialize(d)
+		case schemas.GetTrafficDistributionResponse_TelephonyConfig:
+			v.TelephonyConfig = &types.TelephonyConfig{}
+			return v.TelephonyConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetTrafficDistributionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetTrafficDistribution, schemas.GetTrafficDistributionRequest, schemas.GetTrafficDistributionResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetTrafficDistribution{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetTrafficDistribution, schemas.GetTrafficDistributionRequest, schemas.GetTrafficDistributionResponse), output: &GetTrafficDistributionOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetTrafficDistribution{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetTrafficDistribution"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetTrafficDistributionValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetTrafficDistribution(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -151,22 +175,8 @@ func (c *Client) addOperationGetTrafficDistributionMiddlewares(stack *middleware
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetTrafficDistribution(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetTrafficDistribution",
-	}
 }

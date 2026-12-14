@@ -4,14 +4,29 @@ package route53resolver
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/route53resolver/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53resolver/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Updates the firewall domain list from an array of domain specifications.
+//
+// For an AutoAllowlist rule's managed domain list, use ADD to approve observed
+// domains, REMOVE to stop allowing domains, unless a wildcard entry that's still
+// on the list matches them, and DENY to dismiss observed domains. REPLACE and ImportFirewallDomains
+// aren't supported for these lists.
+//
+// DNS Firewall throttles UpdateFirewallDomains requests based on both the request
+// rate and the total number of domains across your requests.
+//
+// # Best Practice for Updating Domain Lists
+//
+// If you only need to modify a subset of domains, use the ADD or REMOVE
+// operations instead of REPLACE . With REPLACE , you send the complete list you
+// want to end up with, and throttling counts every domain in that request,
+// including domains that aren't changing, which can use up your available
+// throttling capacity.
 func (c *Client) UpdateFirewallDomains(ctx context.Context, params *UpdateFirewallDomainsInput, optFns ...func(*Options)) (*UpdateFirewallDomainsOutput, error) {
 	if params == nil {
 		params = &UpdateFirewallDomainsInput{}
@@ -53,18 +68,45 @@ type UpdateFirewallDomainsInput struct {
 
 	// What you want DNS Firewall to do with the domains that you are providing:
 	//
-	//   - ADD - Add the domains to the ones that are already in the domain list.
+	//   - ADD - Add the domains to the ones that are already in the domain list. For
+	//   an AutoAllowlist rule's managed domain list, this also marks the observed
+	//   domains as allowed.
 	//
 	//   - REMOVE - Search the domain list for the domains and remove them from the
-	//   list.
+	//   list. For an AutoAllowlist rule's managed domain list, the rule no longer allows
+	//   the removed domains, unless a wildcard entry that's still on the list matches
+	//   them.
 	//
 	//   - REPLACE - Update the domain list to exactly match the list that you are
-	//   providing.
+	//   providing. Not supported for an AutoAllowlist rule's managed domain list.
+	//
+	//   - DENY - For an AutoAllowlist rule's managed domain list only, mark the
+	//   specified observed domains as denied so that they're no longer listed for
+	//   review. If a domain is on the managed domain list, DENY also removes it from
+	//   the list. Specify fully qualified domain names. Wildcards aren't accepted.
 	//
 	// This member is required.
 	Operation types.FirewallDomainUpdateOperation
 
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateFirewallDomainsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateFirewallDomainsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateFirewallDomainsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Domains != nil {
+		serializeFirewallDomains(s, schemas.UpdateFirewallDomainsRequest_Domains, v.Domains)
+	}
+	if v.FirewallDomainListId != nil {
+		s.WriteString(schemas.UpdateFirewallDomainsRequest_FirewallDomainListId, *v.FirewallDomainListId)
+	}
+	if v.Operation != "" {
+		s.WriteString(schemas.UpdateFirewallDomainsRequest_Operation, string(v.Operation))
+	}
 }
 
 type UpdateFirewallDomainsOutput struct {
@@ -87,77 +129,70 @@ type UpdateFirewallDomainsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateFirewallDomainsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateFirewallDomainsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateFirewallDomainsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.UpdateFirewallDomainsResponse_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.UpdateFirewallDomainsResponse_Name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.UpdateFirewallDomainsResponse_Status, string(v.Status))
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.UpdateFirewallDomainsResponse_StatusMessage, *v.StatusMessage)
+	}
+}
+func (v *UpdateFirewallDomainsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateFirewallDomainsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateFirewallDomainsResponse_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.UpdateFirewallDomainsResponse_Id, v.Id)
+		case schemas.UpdateFirewallDomainsResponse_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.UpdateFirewallDomainsResponse_Name, v.Name)
+		case schemas.UpdateFirewallDomainsResponse_Status:
+			var ev string
+			if err := d.ReadString(schemas.UpdateFirewallDomainsResponse_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.FirewallDomainListStatus(ev)
+			return nil
+		case schemas.UpdateFirewallDomainsResponse_StatusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.UpdateFirewallDomainsResponse_StatusMessage, v.StatusMessage)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateFirewallDomainsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateFirewallDomains, schemas.UpdateFirewallDomainsRequest, schemas.UpdateFirewallDomainsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpUpdateFirewallDomains{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateFirewallDomains, schemas.UpdateFirewallDomainsRequest, schemas.UpdateFirewallDomainsResponse), output: &UpdateFirewallDomainsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpUpdateFirewallDomains{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateFirewallDomains"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateFirewallDomainsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateFirewallDomains(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -172,22 +207,8 @@ func (c *Client) addOperationUpdateFirewallDomainsMiddlewares(stack *middleware.
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateFirewallDomains(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateFirewallDomains",
-	}
 }

@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Describes your transit gateway peering attachments.
@@ -72,6 +72,30 @@ type DescribeTransitGatewayPeeringAttachmentsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeTransitGatewayPeeringAttachmentsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeTransitGatewayPeeringAttachmentsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeTransitGatewayPeeringAttachmentsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeTransitGatewayPeeringAttachmentsRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeTransitGatewayPeeringAttachmentsRequest_Filters, v.Filters)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeTransitGatewayPeeringAttachmentsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeTransitGatewayPeeringAttachmentsRequest_NextToken, *v.NextToken)
+	}
+	if v.TransitGatewayAttachmentIds != nil {
+		serializeTransitGatewayAttachmentIdStringList(s, schemas.DescribeTransitGatewayPeeringAttachmentsRequest_TransitGatewayAttachmentIds, v.TransitGatewayAttachmentIds)
+	}
+}
+
 type DescribeTransitGatewayPeeringAttachmentsOutput struct {
 
 	// The token to use to retrieve the next page of results. This value is null when
@@ -87,74 +111,50 @@ type DescribeTransitGatewayPeeringAttachmentsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeTransitGatewayPeeringAttachmentsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeTransitGatewayPeeringAttachmentsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeTransitGatewayPeeringAttachmentsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeTransitGatewayPeeringAttachmentsResult_NextToken, *v.NextToken)
+	}
+	if v.TransitGatewayPeeringAttachments != nil {
+		serializeTransitGatewayPeeringAttachmentList(s, schemas.DescribeTransitGatewayPeeringAttachmentsResult_TransitGatewayPeeringAttachments, v.TransitGatewayPeeringAttachments)
+	}
+}
+func (v *DescribeTransitGatewayPeeringAttachmentsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeTransitGatewayPeeringAttachmentsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeTransitGatewayPeeringAttachmentsResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeTransitGatewayPeeringAttachmentsResult_NextToken, v.NextToken)
+		case schemas.DescribeTransitGatewayPeeringAttachmentsResult_TransitGatewayPeeringAttachments:
+			return deserializeTransitGatewayPeeringAttachmentList(d, schemas.DescribeTransitGatewayPeeringAttachmentsResult_TransitGatewayPeeringAttachments, &v.TransitGatewayPeeringAttachments)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeTransitGatewayPeeringAttachmentsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeTransitGatewayPeeringAttachments, schemas.DescribeTransitGatewayPeeringAttachmentsRequest, schemas.DescribeTransitGatewayPeeringAttachmentsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeTransitGatewayPeeringAttachments{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeTransitGatewayPeeringAttachments, schemas.DescribeTransitGatewayPeeringAttachmentsRequest, schemas.DescribeTransitGatewayPeeringAttachmentsResult), output: &DescribeTransitGatewayPeeringAttachmentsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeTransitGatewayPeeringAttachments{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeTransitGatewayPeeringAttachments"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeTransitGatewayPeeringAttachments(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -167,12 +167,6 @@ func (c *Client) addOperationDescribeTransitGatewayPeeringAttachmentsMiddlewares
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -277,11 +271,3 @@ type DescribeTransitGatewayPeeringAttachmentsAPIClient interface {
 }
 
 var _ DescribeTransitGatewayPeeringAttachmentsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeTransitGatewayPeeringAttachments(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeTransitGatewayPeeringAttachments",
-	}
-}

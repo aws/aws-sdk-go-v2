@@ -1,0 +1,6 @@
+200
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿iInstancesŸ¿jAttributes¿dkey0i__Value__ÿpCreatedByAccountt__CreatedByAccount__bIdf__Id__ÿ¿jAttributes¿dkey0i__Value__ÿpCreatedByAccountt__CreatedByAccount__bIdf__Id__ÿÿiNextTokenm__NextToken__mResourceOwnerq__ResourceOwner__ÿ

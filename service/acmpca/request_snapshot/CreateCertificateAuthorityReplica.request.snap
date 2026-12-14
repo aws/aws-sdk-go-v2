@@ -1,0 +1,7 @@
+POST /service/ACMPrivateCA/operation/CreateCertificateAuthorityReplica
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿wCertificateAuthorityArnx__CertificateAuthorityArn__pIdempotencyTokent__IdempotencyToken__mReplicaRegionq__ReplicaRegion__dTagsŸ¿cKeyg__Key__eValuei__Value__ÿ¿cKeyg__Key__eValuei__Value__ÿÿÿ

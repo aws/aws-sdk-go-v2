@@ -247,6 +247,26 @@ func (CapabilityStatus) Values() []CapabilityStatus {
 	}
 }
 
+type ClonedBlueGreenScheduledActionType string
+
+// Enum values for ClonedBlueGreenScheduledActionType
+const (
+	ClonedBlueGreenScheduledActionTypeAutomaticCutoverToPrimary ClonedBlueGreenScheduledActionType = "AutomaticCutoverToPrimaryCluster"
+	ClonedBlueGreenScheduledActionTypeDeletePrimaryCluster      ClonedBlueGreenScheduledActionType = "DeletePrimaryCluster"
+)
+
+// Values returns all known values for ClonedBlueGreenScheduledActionType. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ClonedBlueGreenScheduledActionType) Values() []ClonedBlueGreenScheduledActionType {
+	return []ClonedBlueGreenScheduledActionType{
+		"AutomaticCutoverToPrimaryCluster",
+		"DeletePrimaryCluster",
+	}
+}
+
 type ConfigChangeStatus string
 
 // Enum values for ConfigChangeStatus
@@ -294,6 +314,67 @@ func (ConnectionMode) Values() []ConnectionMode {
 	return []ConnectionMode{
 		"DIRECT",
 		"VPC_ENDPOINT",
+	}
+}
+
+type CutoverStatus string
+
+// Enum values for CutoverStatus
+const (
+	CutoverStatusInProgress CutoverStatus = "InProgress"
+	CutoverStatusCompleted  CutoverStatus = "Completed"
+	CutoverStatusFailed     CutoverStatus = "Failed"
+)
+
+// Values returns all known values for CutoverStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CutoverStatus) Values() []CutoverStatus {
+	return []CutoverStatus{
+		"InProgress",
+		"Completed",
+		"Failed",
+	}
+}
+
+type CutoverTarget string
+
+// Enum values for CutoverTarget
+const (
+	CutoverTargetClonedCluster  CutoverTarget = "ClonedCluster"
+	CutoverTargetPrimaryCluster CutoverTarget = "PrimaryCluster"
+)
+
+// Values returns all known values for CutoverTarget. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CutoverTarget) Values() []CutoverTarget {
+	return []CutoverTarget{
+		"ClonedCluster",
+		"PrimaryCluster",
+	}
+}
+
+type DataSourceAttachmentStatus string
+
+// Enum values for DataSourceAttachmentStatus
+const (
+	DataSourceAttachmentStatusPending  DataSourceAttachmentStatus = "PENDING"
+	DataSourceAttachmentStatusAttached DataSourceAttachmentStatus = "ATTACHED"
+	DataSourceAttachmentStatusFailed   DataSourceAttachmentStatus = "FAILED"
+)
+
+// Values returns all known values for DataSourceAttachmentStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DataSourceAttachmentStatus) Values() []DataSourceAttachmentStatus {
+	return []DataSourceAttachmentStatus{
+		"PENDING",
+		"ATTACHED",
+		"FAILED",
 	}
 }
 
@@ -360,6 +441,23 @@ func (DeploymentStrategy) Values() []DeploymentStrategy {
 	}
 }
 
+type DeploymentStrategyOverride string
+
+// Enum values for DeploymentStrategyOverride
+const (
+	DeploymentStrategyOverrideClonedBlueGreen DeploymentStrategyOverride = "ClonedBlueGreen"
+)
+
+// Values returns all known values for DeploymentStrategyOverride. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DeploymentStrategyOverride) Values() []DeploymentStrategyOverride {
+	return []DeploymentStrategyOverride{
+		"ClonedBlueGreen",
+	}
+}
+
 type DescribePackagesFilterName string
 
 // Enum values for DescribePackagesFilterName
@@ -384,6 +482,42 @@ func (DescribePackagesFilterName) Values() []DescribePackagesFilterName {
 		"PackageType",
 		"EngineVersion",
 		"PackageOwner",
+	}
+}
+
+type DiffFieldPolicy string
+
+// Enum values for DiffFieldPolicy
+const (
+	DiffFieldPolicyRedacted DiffFieldPolicy = "redacted"
+)
+
+// Values returns all known values for DiffFieldPolicy. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DiffFieldPolicy) Values() []DiffFieldPolicy {
+	return []DiffFieldPolicy{
+		"redacted",
+	}
+}
+
+type DiffStatus string
+
+// Enum values for DiffStatus
+const (
+	DiffStatusCompared DiffStatus = "compared"
+	DiffStatusError    DiffStatus = "error"
+)
+
+// Values returns all known values for DiffStatus. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DiffStatus) Values() []DiffStatus {
+	return []DiffStatus{
+		"compared",
+		"error",
 	}
 }
 
@@ -485,6 +619,29 @@ func (DomainState) Values() []DomainState {
 	}
 }
 
+type DomainUseCase string
+
+// Enum values for DomainUseCase
+const (
+	DomainUseCaseSearch        DomainUseCase = "SEARCH"
+	DomainUseCaseVector        DomainUseCase = "VECTOR"
+	DomainUseCaseObservability DomainUseCase = "OBSERVABILITY"
+	DomainUseCaseMixed         DomainUseCase = "MIXED"
+)
+
+// Values returns all known values for DomainUseCase. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DomainUseCase) Values() []DomainUseCase {
+	return []DomainUseCase{
+		"SEARCH",
+		"VECTOR",
+		"OBSERVABILITY",
+		"MIXED",
+	}
+}
+
 type DryRunMode string
 
 // Enum values for DryRunMode
@@ -501,6 +658,44 @@ func (DryRunMode) Values() []DryRunMode {
 	return []DryRunMode{
 		"Basic",
 		"Verbose",
+	}
+}
+
+type EncryptionMode string
+
+// Enum values for EncryptionMode
+const (
+	EncryptionModeDisk   EncryptionMode = "DISK"
+	EncryptionModeNative EncryptionMode = "NATIVE"
+)
+
+// Values returns all known values for EncryptionMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EncryptionMode) Values() []EncryptionMode {
+	return []EncryptionMode{
+		"DISK",
+		"NATIVE",
+	}
+}
+
+type EngineMode string
+
+// Enum values for EngineMode
+const (
+	EngineModeGeneral   EngineMode = "GENERAL"
+	EngineModeOptimized EngineMode = "OPTIMIZED"
+)
+
+// Values returns all known values for EngineMode. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EngineMode) Values() []EngineMode {
+	return []EngineMode{
+		"GENERAL",
+		"OPTIMIZED",
 	}
 }
 
@@ -575,6 +770,135 @@ func (IndexStatus) Values() []IndexStatus {
 	}
 }
 
+type IngestionInitialScan string
+
+// Enum values for IngestionInitialScan
+const (
+	IngestionInitialScanEnabled  IngestionInitialScan = "ENABLED"
+	IngestionInitialScanDisabled IngestionInitialScan = "DISABLED"
+)
+
+// Values returns all known values for IngestionInitialScan. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IngestionInitialScan) Values() []IngestionInitialScan {
+	return []IngestionInitialScan{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
+type IngestionIssueCode string
+
+// Enum values for IngestionIssueCode
+const (
+	IngestionIssueCodeSourceAccessDenied          IngestionIssueCode = "SOURCE_ACCESS_DENIED"
+	IngestionIssueCodeSourceResourceNotFound      IngestionIssueCode = "SOURCE_RESOURCE_NOT_FOUND"
+	IngestionIssueCodeDestinationAccessDenied     IngestionIssueCode = "DESTINATION_ACCESS_DENIED"
+	IngestionIssueCodeDestinationResourceNotFound IngestionIssueCode = "DESTINATION_RESOURCE_NOT_FOUND"
+	IngestionIssueCodeInternalServerError         IngestionIssueCode = "INTERNAL_SERVER_ERROR"
+)
+
+// Values returns all known values for IngestionIssueCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IngestionIssueCode) Values() []IngestionIssueCode {
+	return []IngestionIssueCode{
+		"SOURCE_ACCESS_DENIED",
+		"SOURCE_RESOURCE_NOT_FOUND",
+		"DESTINATION_ACCESS_DENIED",
+		"DESTINATION_RESOURCE_NOT_FOUND",
+		"INTERNAL_SERVER_ERROR",
+	}
+}
+
+type IngestionJobStatus string
+
+// Enum values for IngestionJobStatus
+const (
+	IngestionJobStatusCreating     IngestionJobStatus = "CREATING"
+	IngestionJobStatusActive       IngestionJobStatus = "ACTIVE"
+	IngestionJobStatusCompleted    IngestionJobStatus = "COMPLETED"
+	IngestionJobStatusCancelling   IngestionJobStatus = "CANCELLING"
+	IngestionJobStatusCancelled    IngestionJobStatus = "CANCELLED"
+	IngestionJobStatusFailed       IngestionJobStatus = "FAILED"
+	IngestionJobStatusCreateFailed IngestionJobStatus = "CREATE_FAILED"
+	IngestionJobStatusCancelFailed IngestionJobStatus = "CANCEL_FAILED"
+)
+
+// Values returns all known values for IngestionJobStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IngestionJobStatus) Values() []IngestionJobStatus {
+	return []IngestionJobStatus{
+		"CREATING",
+		"ACTIVE",
+		"COMPLETED",
+		"CANCELLING",
+		"CANCELLED",
+		"FAILED",
+		"CREATE_FAILED",
+		"CANCEL_FAILED",
+	}
+}
+
+type IngestionState string
+
+// Enum values for IngestionState
+const (
+	IngestionStateStarting            IngestionState = "STARTING"
+	IngestionStateScanning            IngestionState = "SCANNING"
+	IngestionStateIngestionInProgress IngestionState = "INGESTION_IN_PROGRESS"
+	IngestionStateIngestionComplete   IngestionState = "INGESTION_COMPLETE"
+	IngestionStateStopped             IngestionState = "STOPPED"
+	IngestionStateFailed              IngestionState = "FAILED"
+)
+
+// Values returns all known values for IngestionState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IngestionState) Values() []IngestionState {
+	return []IngestionState{
+		"STARTING",
+		"SCANNING",
+		"INGESTION_IN_PROGRESS",
+		"INGESTION_COMPLETE",
+		"STOPPED",
+		"FAILED",
+	}
+}
+
+type IngestionStreamStatus string
+
+// Enum values for IngestionStreamStatus
+const (
+	IngestionStreamStatusCreating     IngestionStreamStatus = "CREATING"
+	IngestionStreamStatusActive       IngestionStreamStatus = "ACTIVE"
+	IngestionStreamStatusDeleting     IngestionStreamStatus = "DELETING"
+	IngestionStreamStatusDeleted      IngestionStreamStatus = "DELETED"
+	IngestionStreamStatusCreateFailed IngestionStreamStatus = "CREATE_FAILED"
+	IngestionStreamStatusDeleteFailed IngestionStreamStatus = "DELETE_FAILED"
+)
+
+// Values returns all known values for IngestionStreamStatus. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IngestionStreamStatus) Values() []IngestionStreamStatus {
+	return []IngestionStreamStatus{
+		"CREATING",
+		"ACTIVE",
+		"DELETING",
+		"DELETED",
+		"CREATE_FAILED",
+		"DELETE_FAILED",
+	}
+}
+
 type InitiatedBy string
 
 // Enum values for InitiatedBy
@@ -610,6 +934,42 @@ func (InsightEntityType) Values() []InsightEntityType {
 	return []InsightEntityType{
 		"Account",
 		"DomainName",
+	}
+}
+
+type InsightFeedbackEntityType string
+
+// Enum values for InsightFeedbackEntityType
+const (
+	InsightFeedbackEntityTypeDomain InsightFeedbackEntityType = "DomainName"
+)
+
+// Values returns all known values for InsightFeedbackEntityType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InsightFeedbackEntityType) Values() []InsightFeedbackEntityType {
+	return []InsightFeedbackEntityType{
+		"DomainName",
+	}
+}
+
+type InsightFeedbackThumbs string
+
+// Enum values for InsightFeedbackThumbs
+const (
+	InsightFeedbackThumbsUp   InsightFeedbackThumbs = "Up"
+	InsightFeedbackThumbsDown InsightFeedbackThumbs = "Down"
+)
+
+// Values returns all known values for InsightFeedbackThumbs. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InsightFeedbackThumbs) Values() []InsightFeedbackThumbs {
+	return []InsightFeedbackThumbs{
+		"Up",
+		"Down",
 	}
 }
 
@@ -652,6 +1012,25 @@ func (InsightPriorityLevel) Values() []InsightPriorityLevel {
 		"HIGH",
 		"MEDIUM",
 		"LOW",
+	}
+}
+
+type InsightResponseStatus string
+
+// Enum values for InsightResponseStatus
+const (
+	InsightResponseStatusSuccess InsightResponseStatus = "SUCCESS"
+	InsightResponseStatusError   InsightResponseStatus = "ERROR"
+)
+
+// Values returns all known values for InsightResponseStatus. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InsightResponseStatus) Values() []InsightResponseStatus {
+	return []InsightResponseStatus{
+		"SUCCESS",
+		"ERROR",
 	}
 }
 
@@ -1392,6 +1771,56 @@ func (PropertyValueType) Values() []PropertyValueType {
 	}
 }
 
+type ReplicationRole string
+
+// Enum values for ReplicationRole
+const (
+	ReplicationRolePrimary   ReplicationRole = "PRIMARY"
+	ReplicationRoleSecondary ReplicationRole = "SECONDARY"
+)
+
+// Values returns all known values for ReplicationRole. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ReplicationRole) Values() []ReplicationRole {
+	return []ReplicationRole{
+		"PRIMARY",
+		"SECONDARY",
+	}
+}
+
+type ReplicationStatus string
+
+// Enum values for ReplicationStatus
+const (
+	ReplicationStatusPendingSetup   ReplicationStatus = "PENDING_SETUP"
+	ReplicationStatusActive         ReplicationStatus = "ACTIVE"
+	ReplicationStatusSwitchingOver  ReplicationStatus = "SWITCHING_OVER"
+	ReplicationStatusFailingOver    ReplicationStatus = "FAILING_OVER"
+	ReplicationStatusPendingRemoval ReplicationStatus = "PENDING_REMOVAL"
+	ReplicationStatusDetached       ReplicationStatus = "DETACHED"
+	ReplicationStatusEjected        ReplicationStatus = "EJECTED"
+	ReplicationStatusFailed         ReplicationStatus = "FAILED"
+)
+
+// Values returns all known values for ReplicationStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ReplicationStatus) Values() []ReplicationStatus {
+	return []ReplicationStatus{
+		"PENDING_SETUP",
+		"ACTIVE",
+		"SWITCHING_OVER",
+		"FAILING_OVER",
+		"PENDING_REMOVAL",
+		"DETACHED",
+		"EJECTED",
+		"FAILED",
+	}
+}
+
 type RequirementLevel string
 
 // Enum values for RequirementLevel
@@ -1432,6 +1861,25 @@ func (ReservedInstancePaymentOption) Values() []ReservedInstancePaymentOption {
 		"ALL_UPFRONT",
 		"PARTIAL_UPFRONT",
 		"NO_UPFRONT",
+	}
+}
+
+type RetentionAction string
+
+// Enum values for RetentionAction
+const (
+	RetentionActionRollbackToPrimaryCluster RetentionAction = "RollbackToPrimaryCluster"
+	RetentionActionDeletePrimaryCluster     RetentionAction = "DeletePrimaryCluster"
+)
+
+// Values returns all known values for RetentionAction. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RetentionAction) Values() []RetentionAction {
+	return []RetentionAction{
+		"RollbackToPrimaryCluster",
+		"DeletePrimaryCluster",
 	}
 }
 
@@ -1619,6 +2067,7 @@ const (
 	TLSSecurityPolicyPolicyMinTls12201907            TLSSecurityPolicy = "Policy-Min-TLS-1-2-2019-07"
 	TLSSecurityPolicyPolicyMinTls12Pfs202310         TLSSecurityPolicy = "Policy-Min-TLS-1-2-PFS-2023-10"
 	TLSSecurityPolicyPolicyMinTls12Rfc9151Fips202408 TLSSecurityPolicy = "Policy-Min-TLS-1-2-RFC9151-FIPS-2024-08"
+	TLSSecurityPolicyPolicyMinTls12FipsPq202610      TLSSecurityPolicy = "Policy-Min-TLS-1-2-FIPS-PQ-2026-10"
 )
 
 // Values returns all known values for TLSSecurityPolicy. Note that this can be
@@ -1631,6 +2080,45 @@ func (TLSSecurityPolicy) Values() []TLSSecurityPolicy {
 		"Policy-Min-TLS-1-2-2019-07",
 		"Policy-Min-TLS-1-2-PFS-2023-10",
 		"Policy-Min-TLS-1-2-RFC9151-FIPS-2024-08",
+		"Policy-Min-TLS-1-2-FIPS-PQ-2026-10",
+	}
+}
+
+type TrafficSplitStatus string
+
+// Enum values for TrafficSplitStatus
+const (
+	TrafficSplitStatusInProgress TrafficSplitStatus = "InProgress"
+	TrafficSplitStatusCompleted  TrafficSplitStatus = "Completed"
+	TrafficSplitStatusFailed     TrafficSplitStatus = "Failed"
+)
+
+// Values returns all known values for TrafficSplitStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TrafficSplitStatus) Values() []TrafficSplitStatus {
+	return []TrafficSplitStatus{
+		"InProgress",
+		"Completed",
+		"Failed",
+	}
+}
+
+type TrafficStrategy string
+
+// Enum values for TrafficStrategy
+const (
+	TrafficStrategyShiftReadTrafficPercent TrafficStrategy = "ShiftReadTrafficPercent"
+)
+
+// Values returns all known values for TrafficStrategy. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TrafficStrategy) Values() []TrafficStrategy {
+	return []TrafficStrategy{
+		"ShiftReadTrafficPercent",
 	}
 }
 
@@ -1675,6 +2163,25 @@ func (UpgradeStep) Values() []UpgradeStep {
 		"PRE_UPGRADE_CHECK",
 		"SNAPSHOT",
 		"UPGRADE",
+	}
+}
+
+type ValidationFailureSeverity string
+
+// Enum values for ValidationFailureSeverity
+const (
+	ValidationFailureSeverityCritical ValidationFailureSeverity = "Critical"
+	ValidationFailureSeverityWarning  ValidationFailureSeverity = "Warning"
+)
+
+// Values returns all known values for ValidationFailureSeverity. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ValidationFailureSeverity) Values() []ValidationFailureSeverity {
+	return []ValidationFailureSeverity{
+		"Critical",
+		"Warning",
 	}
 }
 

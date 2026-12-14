@@ -4,11 +4,10 @@ package snowdevicemanagement
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/snowdevicemanagement/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/snowdevicemanagement/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -43,6 +42,34 @@ type DescribeExecutionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeExecutionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeExecutionInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeExecutionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ManagedDeviceId != nil {
+		s.WriteString(schemas.DescribeExecutionInput_managedDeviceId, *v.ManagedDeviceId)
+	}
+	if v.TaskId != nil {
+		s.WriteString(schemas.DescribeExecutionInput_taskId, *v.TaskId)
+	}
+}
+func (v *DescribeExecutionInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeExecutionInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeExecutionInput_managedDeviceId:
+			v.ManagedDeviceId = new(string)
+			return d.ReadString(schemas.DescribeExecutionInput_managedDeviceId, v.ManagedDeviceId)
+		case schemas.DescribeExecutionInput_taskId:
+			v.TaskId = new(string)
+			return d.ReadString(schemas.DescribeExecutionInput_taskId, v.TaskId)
+		}
+		return nil
+	})
+}
+
 type DescribeExecutionOutput struct {
 
 	// The ID of the execution.
@@ -69,77 +96,82 @@ type DescribeExecutionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeExecutionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeExecutionOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeExecutionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExecutionId != nil {
+		s.WriteString(schemas.DescribeExecutionOutput_executionId, *v.ExecutionId)
+	}
+	if v.LastUpdatedAt != nil {
+		s.WriteTime(schemas.DescribeExecutionOutput_lastUpdatedAt, *v.LastUpdatedAt)
+	}
+	if v.ManagedDeviceId != nil {
+		s.WriteString(schemas.DescribeExecutionOutput_managedDeviceId, *v.ManagedDeviceId)
+	}
+	if v.StartedAt != nil {
+		s.WriteTime(schemas.DescribeExecutionOutput_startedAt, *v.StartedAt)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.DescribeExecutionOutput_state, string(v.State))
+	}
+	if v.TaskId != nil {
+		s.WriteString(schemas.DescribeExecutionOutput_taskId, *v.TaskId)
+	}
+}
+func (v *DescribeExecutionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeExecutionOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeExecutionOutput_executionId:
+			v.ExecutionId = new(string)
+			return d.ReadString(schemas.DescribeExecutionOutput_executionId, v.ExecutionId)
+		case schemas.DescribeExecutionOutput_lastUpdatedAt:
+			v.LastUpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.DescribeExecutionOutput_lastUpdatedAt, v.LastUpdatedAt)
+		case schemas.DescribeExecutionOutput_managedDeviceId:
+			v.ManagedDeviceId = new(string)
+			return d.ReadString(schemas.DescribeExecutionOutput_managedDeviceId, v.ManagedDeviceId)
+		case schemas.DescribeExecutionOutput_startedAt:
+			v.StartedAt = new(time.Time)
+			return d.ReadTime(schemas.DescribeExecutionOutput_startedAt, v.StartedAt)
+		case schemas.DescribeExecutionOutput_state:
+			var ev string
+			if err := d.ReadString(schemas.DescribeExecutionOutput_state, &ev); err != nil {
+				return err
+			}
+			v.State = types.ExecutionState(ev)
+			return nil
+		case schemas.DescribeExecutionOutput_taskId:
+			v.TaskId = new(string)
+			return d.ReadString(schemas.DescribeExecutionOutput_taskId, v.TaskId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeExecutionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeExecution, schemas.DescribeExecutionInput, schemas.DescribeExecutionOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpDescribeExecution{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeExecution, schemas.DescribeExecutionInput, schemas.DescribeExecutionOutput), output: &DescribeExecutionOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpDescribeExecution{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeExecution"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeExecutionValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeExecution(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -154,22 +186,8 @@ func (c *Client) addOperationDescribeExecutionMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDescribeExecution(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeExecution",
-	}
 }

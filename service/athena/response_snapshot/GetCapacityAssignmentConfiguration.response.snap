@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"CapacityAssignmentConfiguration":{"CapacityAssignments":[{"WorkGroupNames":["__Member__","__Member__"]},{"WorkGroupNames":["__Member__","__Member__"]}],"CapacityReservationName":"__CapacityReservationName__"}}

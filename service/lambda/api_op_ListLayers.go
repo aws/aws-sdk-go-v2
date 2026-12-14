@@ -5,10 +5,10 @@ package lambda
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/lambda/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/lambda/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Lists [Lambda layers] and shows information about the latest version of each. Specify a [runtime identifier] to
@@ -57,7 +57,36 @@ type ListLayersInput struct {
 	// The maximum number of layers to return.
 	MaxItems *int32
 
+	// Filters the list by layer state. Use None to list only layers that have
+	// versions but no layer resource. If you don't specify a state, the list includes
+	// every layer, including layers that have versions but no layer resource.
+	States []types.LayerStateFilter
+
 	noSmithyDocumentSerde
+}
+
+func (v *ListLayersInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListLayersRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListLayersInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CompatibleArchitecture != "" {
+		s.WriteString(schemas.ListLayersRequest_CompatibleArchitecture, string(v.CompatibleArchitecture))
+	}
+	if v.CompatibleRuntime != "" {
+		s.WriteString(schemas.ListLayersRequest_CompatibleRuntime, string(v.CompatibleRuntime))
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.ListLayersRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListLayersRequest_MaxItems, *v.MaxItems)
+	}
+	if v.States != nil {
+		serializeLayerStateFilters(s, schemas.ListLayersRequest_States, v.States)
+	}
 }
 
 type ListLayersOutput struct {
@@ -74,74 +103,50 @@ type ListLayersOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListLayersOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListLayersResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListLayersOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Layers != nil {
+		serializeLayersList(s, schemas.ListLayersResponse_Layers, v.Layers)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.ListLayersResponse_NextMarker, *v.NextMarker)
+	}
+}
+func (v *ListLayersOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListLayersResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListLayersResponse_Layers:
+			return deserializeLayersList(d, schemas.ListLayersResponse_Layers, &v.Layers)
+		case schemas.ListLayersResponse_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.ListLayersResponse_NextMarker, v.NextMarker)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListLayersMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListLayers, schemas.ListLayersRequest, schemas.ListLayersResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpListLayers{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListLayers, schemas.ListLayersRequest, schemas.ListLayersResponse), output: &ListLayersOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpListLayers{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListLayers"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListLayers(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -154,12 +159,6 @@ func (c *Client) addOperationListLayersMiddlewares(stack *middleware.Stack, opti
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -259,11 +258,3 @@ type ListLayersAPIClient interface {
 }
 
 var _ ListLayersAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListLayers(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListLayers",
-	}
-}

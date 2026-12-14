@@ -4,11 +4,10 @@ package rolesanywhere
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rolesanywhere/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rolesanywhere/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Gets a trust anchor.
@@ -31,12 +30,42 @@ func (c *Client) GetTrustAnchor(ctx context.Context, params *GetTrustAnchorInput
 
 type GetTrustAnchorInput struct {
 
-	// The unique identifier of the trust anchor.
+	// The trust anchor to act on. You can specify one of the following:
+	//
+	//   - The trust anchor ID.
+	//
+	//   - The trust anchor ARN.
+	//
+	//   - The alias ARN of the trust anchor.
+	//
+	// An ARN must be for a trust anchor in your account and Region.
 	//
 	// This member is required.
 	TrustAnchorId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetTrustAnchorInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScalarTrustAnchorRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetTrustAnchorInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TrustAnchorId != nil {
+		s.WriteString(schemas.ScalarTrustAnchorRequest_trustAnchorId, *v.TrustAnchorId)
+	}
+}
+func (v *GetTrustAnchorInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScalarTrustAnchorRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScalarTrustAnchorRequest_trustAnchorId:
+			v.TrustAnchorId = new(string)
+			return d.ReadString(schemas.ScalarTrustAnchorRequest_trustAnchorId, v.TrustAnchorId)
+		}
+		return nil
+	})
 }
 
 type GetTrustAnchorOutput struct {
@@ -52,77 +81,50 @@ type GetTrustAnchorOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetTrustAnchorOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrustAnchorDetailResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetTrustAnchorOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TrustAnchor != nil {
+		s.WriteStruct(schemas.TrustAnchorDetailResponse_trustAnchor)
+		v.TrustAnchor.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetTrustAnchorOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrustAnchorDetailResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrustAnchorDetailResponse_trustAnchor:
+			v.TrustAnchor = &types.TrustAnchorDetail{}
+			return v.TrustAnchor.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetTrustAnchorMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetTrustAnchor, schemas.ScalarTrustAnchorRequest, schemas.TrustAnchorDetailResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetTrustAnchor{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetTrustAnchor, schemas.ScalarTrustAnchorRequest, schemas.TrustAnchorDetailResponse), output: &GetTrustAnchorOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetTrustAnchor{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetTrustAnchor"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetTrustAnchorValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetTrustAnchor(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -137,22 +139,8 @@ func (c *Client) addOperationGetTrustAnchorMiddlewares(stack *middleware.Stack, 
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetTrustAnchor(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetTrustAnchor",
-	}
 }

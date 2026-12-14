@@ -4,14 +4,15 @@ package securityir
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/securityir/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/securityir/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
-// Send feedback based on response investigation action
+// Submits feedback about an investigation action or result. This operation allows
+// users to provide usefulness ratings and comments to help improve the quality of
+// investigation recommendations and actions.
 func (c *Client) SendFeedback(ctx context.Context, params *SendFeedbackInput, optFns ...func(*Options)) (*SendFeedbackOutput, error) {
 	if params == nil {
 		params = &SendFeedbackInput{}
@@ -29,27 +30,54 @@ func (c *Client) SendFeedback(ctx context.Context, params *SendFeedbackInput, op
 
 type SendFeedbackInput struct {
 
-	// Send feedback based on request caseID
+	// Required element that specifies the unique identifier of the case for which to
+	// submit feedback.
 	//
 	// This member is required.
 	CaseId *string
 
-	// Send feedback based on request result ID
+	// The unique identifier of the investigation result or action for which feedback
+	// is being provided.
 	//
 	// This member is required.
 	ResultId *string
 
-	// Required enum value indicating user assessment of result q.....
+	// A rating indicating how useful the investigation result or action was. This
+	// helps improve future recommendations and investigation quality.
 	//
 	// This member is required.
 	Usefulness types.UsefulnessRating
 
-	// Send feedback based on request comments
+	// Optional text feedback providing additional context or details about the
+	// usefulness rating. This can include specific suggestions for improvement or
+	// explanations of the rating.
 	Comment *string
 
 	noSmithyDocumentSerde
 }
 
+func (v *SendFeedbackInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SendFeedbackRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SendFeedbackInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CaseId != nil {
+		s.WriteString(schemas.SendFeedbackRequest_caseId, *v.CaseId)
+	}
+	if v.Comment != nil {
+		s.WriteString(schemas.SendFeedbackRequest_comment, *v.Comment)
+	}
+	if v.ResultId != nil {
+		s.WriteString(schemas.SendFeedbackRequest_resultId, *v.ResultId)
+	}
+	if v.Usefulness != "" {
+		s.WriteString(schemas.SendFeedbackRequest_usefulness, string(v.Usefulness))
+	}
+}
+
+// The response from the SendFeedback operation.
 type SendFeedbackOutput struct {
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -57,77 +85,42 @@ type SendFeedbackOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SendFeedbackOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SendFeedbackResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SendFeedbackOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *SendFeedbackOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SendFeedbackResponse, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationSendFeedbackMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SendFeedback, schemas.SendFeedbackRequest, schemas.SendFeedbackResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpSendFeedback{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SendFeedback, schemas.SendFeedbackRequest, schemas.SendFeedbackResponse), output: &SendFeedbackOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpSendFeedback{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "SendFeedback"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpSendFeedbackValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opSendFeedback(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -142,22 +135,8 @@ func (c *Client) addOperationSendFeedbackMiddlewares(stack *middleware.Stack, op
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opSendFeedback(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "SendFeedback",
-	}
 }

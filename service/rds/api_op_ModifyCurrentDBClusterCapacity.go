@@ -4,10 +4,9 @@ package rds
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Set the capacity of an Aurora Serverless v1 DB cluster to a specific value.
@@ -94,6 +93,27 @@ type ModifyCurrentDBClusterCapacityInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyCurrentDBClusterCapacityInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyCurrentDBClusterCapacityMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyCurrentDBClusterCapacityInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Capacity != nil {
+		s.WriteInt32(schemas.ModifyCurrentDBClusterCapacityMessage_Capacity, *v.Capacity)
+	}
+	if v.DBClusterIdentifier != nil {
+		s.WriteString(schemas.ModifyCurrentDBClusterCapacityMessage_DBClusterIdentifier, *v.DBClusterIdentifier)
+	}
+	if v.SecondsBeforeTimeout != nil {
+		s.WriteInt32(schemas.ModifyCurrentDBClusterCapacityMessage_SecondsBeforeTimeout, *v.SecondsBeforeTimeout)
+	}
+	if v.TimeoutAction != nil {
+		s.WriteString(schemas.ModifyCurrentDBClusterCapacityMessage_TimeoutAction, *v.TimeoutAction)
+	}
+}
+
 type ModifyCurrentDBClusterCapacityOutput struct {
 
 	// The current capacity of the DB cluster.
@@ -119,77 +139,72 @@ type ModifyCurrentDBClusterCapacityOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyCurrentDBClusterCapacityOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterCapacityInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyCurrentDBClusterCapacityOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CurrentCapacity != nil {
+		s.WriteInt32(schemas.DBClusterCapacityInfo_CurrentCapacity, *v.CurrentCapacity)
+	}
+	if v.DBClusterIdentifier != nil {
+		s.WriteString(schemas.DBClusterCapacityInfo_DBClusterIdentifier, *v.DBClusterIdentifier)
+	}
+	if v.PendingCapacity != nil {
+		s.WriteInt32(schemas.DBClusterCapacityInfo_PendingCapacity, *v.PendingCapacity)
+	}
+	if v.SecondsBeforeTimeout != nil {
+		s.WriteInt32(schemas.DBClusterCapacityInfo_SecondsBeforeTimeout, *v.SecondsBeforeTimeout)
+	}
+	if v.TimeoutAction != nil {
+		s.WriteString(schemas.DBClusterCapacityInfo_TimeoutAction, *v.TimeoutAction)
+	}
+}
+func (v *ModifyCurrentDBClusterCapacityOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterCapacityInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterCapacityInfo_CurrentCapacity:
+			v.CurrentCapacity = new(int32)
+			return d.ReadInt32(schemas.DBClusterCapacityInfo_CurrentCapacity, v.CurrentCapacity)
+		case schemas.DBClusterCapacityInfo_DBClusterIdentifier:
+			v.DBClusterIdentifier = new(string)
+			return d.ReadString(schemas.DBClusterCapacityInfo_DBClusterIdentifier, v.DBClusterIdentifier)
+		case schemas.DBClusterCapacityInfo_PendingCapacity:
+			v.PendingCapacity = new(int32)
+			return d.ReadInt32(schemas.DBClusterCapacityInfo_PendingCapacity, v.PendingCapacity)
+		case schemas.DBClusterCapacityInfo_SecondsBeforeTimeout:
+			v.SecondsBeforeTimeout = new(int32)
+			return d.ReadInt32(schemas.DBClusterCapacityInfo_SecondsBeforeTimeout, v.SecondsBeforeTimeout)
+		case schemas.DBClusterCapacityInfo_TimeoutAction:
+			v.TimeoutAction = new(string)
+			return d.ReadString(schemas.DBClusterCapacityInfo_TimeoutAction, v.TimeoutAction)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyCurrentDBClusterCapacityMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyCurrentDBClusterCapacity, schemas.ModifyCurrentDBClusterCapacityMessage, schemas.DBClusterCapacityInfo)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpModifyCurrentDBClusterCapacity{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyCurrentDBClusterCapacity, schemas.ModifyCurrentDBClusterCapacityMessage, schemas.DBClusterCapacityInfo), output: &ModifyCurrentDBClusterCapacityOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpModifyCurrentDBClusterCapacity{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyCurrentDBClusterCapacity"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyCurrentDBClusterCapacityValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyCurrentDBClusterCapacity(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -204,22 +219,8 @@ func (c *Client) addOperationModifyCurrentDBClusterCapacityMiddlewares(stack *mi
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyCurrentDBClusterCapacity(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyCurrentDBClusterCapacity",
-	}
 }

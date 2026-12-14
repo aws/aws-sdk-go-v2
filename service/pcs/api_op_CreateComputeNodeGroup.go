@@ -5,10 +5,10 @@ package pcs
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/pcs/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/pcs/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a managed set of compute nodes. You associate a compute node group with
@@ -17,11 +17,14 @@ import (
 // management. PCS uses the information you provide to this API action to launch
 // compute nodes in your account. You can only specify subnets in the same Amazon
 // VPC as your cluster. You receive billing charges for the compute nodes that PCS
-// launches in your account. You must already have a launch template before you
-// call this API. For more information, see [Launch an instance from a launch template]in the Amazon Elastic Compute Cloud
-// User Guide for Linux Instances.
+// launches in your account. You can configure common instance settings, such as
+// the AMI, security groups, and SSH key pair, directly on the compute node group,
+// or you can provide a custom EC2 launch template. To use a launch template that
+// PCS manages, set launchTemplateMode to MANAGED and don't provide
+// customLaunchTemplate . In this case, you must specify amiId and securityGroupIds
+// . For more information, see [Configuring instance settings for compute node groups in PCS]in the PCS User Guide.
 //
-// [Launch an instance from a launch template]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html
+// [Configuring instance settings for compute node groups in PCS]: https://docs.aws.amazon.com/pcs/latest/userguide/working-with_cng_instance-settings.html
 func (c *Client) CreateComputeNodeGroup(ctx context.Context, params *CreateComputeNodeGroupInput, optFns ...func(*Options)) (*CreateComputeNodeGroupOutput, error) {
 	if params == nil {
 		params = &CreateComputeNodeGroupInput{}
@@ -48,11 +51,6 @@ type CreateComputeNodeGroupInput struct {
 	//
 	// This member is required.
 	ComputeNodeGroupName *string
-
-	// An Amazon EC2 launch template PCS uses to launch compute nodes.
-	//
-	// This member is required.
-	CustomLaunchTemplate *types.CustomLaunchTemplate
 
 	// The Amazon Resource Name (ARN) of the IAM instance profile used to pass an IAM
 	// role when launching EC2 instances. The role contained in your instance profile
@@ -83,8 +81,10 @@ type CreateComputeNodeGroupInput struct {
 	SubnetIds []string
 
 	//  The ID of the Amazon Machine Image (AMI) that PCS uses to launch compute nodes
-	// (Amazon EC2 instances). If you don't provide this value, PCS uses the AMI ID
-	// specified in the custom launch template.
+	// (Amazon EC2 instances). This value overrides the AMI ID in the custom launch
+	// template. If you don't provide this value, PCS uses the AMI ID specified in the
+	// custom launch template. You must provide this value if launchTemplateMode is
+	// MANAGED .
 	AmiId *string
 
 	// A unique, case-sensitive identifier that you provide to ensure the idempotency
@@ -92,8 +92,33 @@ type CreateComputeNodeGroupInput struct {
 	// With an idempotent request, if the original request completes successfully, the
 	// subsequent retries with the same client token return the result from the
 	// original successful request and they have no additional effect. If you don't
-	// specify a client token, the CLI and SDK automatically generate 1 for you.
+	// specify a client token, the CLI and SDK automatically generate one for you.
 	ClientToken *string
+
+	// The custom Amazon EC2 launch template to associate with the compute node group.
+	// Specify the launch template id and version when launchTemplateMode is CUSTOM .
+	// Don't specify this value when launchTemplateMode is MANAGED .
+	CustomLaunchTemplate *types.CustomLaunchTemplate
+
+	// The instance health check settings for the compute node group. Instance health
+	// checks detect faults on instances in the compute node group and respond with the
+	// repair action that you choose. You can configure health monitoring, deep health
+	// checks, or both. You can't specify an empty object ( {} ). Instance health
+	// checks require Slurm version 26.05 or later.
+	InstanceHealthChecks *types.InstanceHealthChecksRequest
+
+	// Specifies whether the compute node group uses a custom launch template or a
+	// launch template that PCS manages. The default value is CUSTOM .
+	//
+	// If the value is CUSTOM , provide customLaunchTemplate . If the value is MANAGED
+	// , omit customLaunchTemplate and provide amiId and securityGroupIds .
+	LaunchTemplateMode types.LaunchTemplateMode
+
+	// The lifecycle actions to run on compute nodes in the compute node group. Use
+	// lifecycle actions to run custom scripts at defined stages of a compute node's
+	// lifecycle, such as when a compute node finishes bootstrapping or becomes ready
+	// to accept jobs.
+	NodeLifecycleActions *types.NodeLifecycleActionsRequest
 
 	// Specifies how EC2 instances are purchased on your behalf. PCS supports
 	// On-Demand Instances, Spot Instances, Interruptible Capacity Reservations,
@@ -111,6 +136,18 @@ type CreateComputeNodeGroupInput struct {
 	// [Amazon EC2 billing and purchasing options]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html
 	PurchaseOption types.PurchaseOption
 
+	// The IDs of the EC2 security groups to configure directly on the compute node
+	// group. The security groups must be in the same VPC as the cluster. PCS uses
+	// these security groups instead of the security groups in the custom launch
+	// template. You can't specify this value if the custom launch template defines
+	// network interfaces. If you don't provide this value, PCS uses the security
+	// groups in the custom launch template. You must provide this value if
+	// launchTemplateMode is MANAGED . For more information, see [Configuring instance settings for compute node groups in PCS] in the PCS User
+	// Guide.
+	//
+	// [Configuring instance settings for compute node groups in PCS]: https://docs.aws.amazon.com/pcs/latest/userguide/working-with_cng_instance-settings.html
+	SecurityGroupIds []string
+
 	// Additional options related to the Slurm scheduler.
 	SlurmConfiguration *types.ComputeNodeGroupSlurmConfigurationRequest
 
@@ -118,11 +155,97 @@ type CreateComputeNodeGroupInput struct {
 	// CreateComputeNodeGroup API action.
 	SpotOptions *types.SpotOptions
 
+	// The name of the EC2 key pair to configure directly on the compute node group.
+	// The key pair must exist in your account and Amazon Web Services Region. PCS uses
+	// this key pair instead of the key pair in the custom launch template. If you
+	// don't provide this value, PCS uses the key pair in the custom launch template,
+	// if one is specified. You must have permission for ec2:DescribeKeyPairs . If you
+	// delete the key pair later, future instance launches can fail. For more
+	// information, see [Configuring instance settings for compute node groups in PCS]in the PCS User Guide.
+	//
+	// [Configuring instance settings for compute node groups in PCS]: https://docs.aws.amazon.com/pcs/latest/userguide/working-with_cng_instance-settings.html
+	SshKeyName *string
+
 	// 1 or more tags added to the resource. Each tag consists of a tag key and tag
 	// value. The tag value is optional and can be an empty string.
 	Tags map[string]string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateComputeNodeGroupInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateComputeNodeGroupRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateComputeNodeGroupInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AmiId != nil {
+		s.WriteString(schemas.CreateComputeNodeGroupRequest_amiId, *v.AmiId)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateComputeNodeGroupRequest_clientToken, *v.ClientToken)
+	}
+	if v.ClusterIdentifier != nil {
+		s.WriteString(schemas.CreateComputeNodeGroupRequest_clusterIdentifier, *v.ClusterIdentifier)
+	}
+	if v.ComputeNodeGroupName != nil {
+		s.WriteString(schemas.CreateComputeNodeGroupRequest_computeNodeGroupName, *v.ComputeNodeGroupName)
+	}
+	if v.CustomLaunchTemplate != nil {
+		s.WriteStruct(schemas.CreateComputeNodeGroupRequest_customLaunchTemplate)
+		v.CustomLaunchTemplate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IamInstanceProfileArn != nil {
+		s.WriteString(schemas.CreateComputeNodeGroupRequest_iamInstanceProfileArn, *v.IamInstanceProfileArn)
+	}
+	if v.InstanceConfigs != nil {
+		serializeInstanceList(s, schemas.CreateComputeNodeGroupRequest_instanceConfigs, v.InstanceConfigs)
+	}
+	if v.InstanceHealthChecks != nil {
+		s.WriteStruct(schemas.CreateComputeNodeGroupRequest_instanceHealthChecks)
+		v.InstanceHealthChecks.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LaunchTemplateMode != "" {
+		s.WriteString(schemas.CreateComputeNodeGroupRequest_launchTemplateMode, string(v.LaunchTemplateMode))
+	}
+	if v.NodeLifecycleActions != nil {
+		s.WriteStruct(schemas.CreateComputeNodeGroupRequest_nodeLifecycleActions)
+		v.NodeLifecycleActions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PurchaseOption != "" {
+		s.WriteString(schemas.CreateComputeNodeGroupRequest_purchaseOption, string(v.PurchaseOption))
+	}
+	if v.ScalingConfiguration != nil {
+		s.WriteStruct(schemas.CreateComputeNodeGroupRequest_scalingConfiguration)
+		v.ScalingConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIdList(s, schemas.CreateComputeNodeGroupRequest_securityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SlurmConfiguration != nil {
+		s.WriteStruct(schemas.CreateComputeNodeGroupRequest_slurmConfiguration)
+		v.SlurmConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SpotOptions != nil {
+		s.WriteStruct(schemas.CreateComputeNodeGroupRequest_spotOptions)
+		v.SpotOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SshKeyName != nil {
+		s.WriteString(schemas.CreateComputeNodeGroupRequest_sshKeyName, *v.SshKeyName)
+	}
+	if v.SubnetIds != nil {
+		serializeStringList(s, schemas.CreateComputeNodeGroupRequest_subnetIds, v.SubnetIds)
+	}
+	if v.Tags != nil {
+		serializeRequestTagMap(s, schemas.CreateComputeNodeGroupRequest_tags, v.Tags)
+	}
 }
 
 type CreateComputeNodeGroupOutput struct {
@@ -136,65 +259,44 @@ type CreateComputeNodeGroupOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateComputeNodeGroupOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateComputeNodeGroupResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateComputeNodeGroupOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ComputeNodeGroup != nil {
+		s.WriteStruct(schemas.CreateComputeNodeGroupResponse_computeNodeGroup)
+		v.ComputeNodeGroup.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateComputeNodeGroupOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateComputeNodeGroupResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateComputeNodeGroupResponse_computeNodeGroup:
+			v.ComputeNodeGroup = &types.ComputeNodeGroup{}
+			return v.ComputeNodeGroup.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateComputeNodeGroupMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateComputeNodeGroup, schemas.CreateComputeNodeGroupRequest, schemas.CreateComputeNodeGroupResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson10_serializeOpCreateComputeNodeGroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateComputeNodeGroup, schemas.CreateComputeNodeGroupRequest, schemas.CreateComputeNodeGroupResponse), output: &CreateComputeNodeGroupOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson10_deserializeOpCreateComputeNodeGroup{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateComputeNodeGroup"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -204,12 +306,6 @@ func (c *Client) addOperationCreateComputeNodeGroupMiddlewares(stack *middleware
 		return err
 	}
 	if err = addOpCreateComputeNodeGroupValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateComputeNodeGroup(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -222,12 +318,6 @@ func (c *Client) addOperationCreateComputeNodeGroupMiddlewares(stack *middleware
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -267,12 +357,4 @@ func (m *idempotencyToken_initializeOpCreateComputeNodeGroup) HandleInitialize(c
 }
 func addIdempotencyToken_opCreateComputeNodeGroupMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateComputeNodeGroup{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateComputeNodeGroup(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateComputeNodeGroup",
-	}
 }

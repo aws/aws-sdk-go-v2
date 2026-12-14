@@ -4,11 +4,10 @@ package gameliftstreams
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/gameliftstreams/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/gameliftstreams/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -98,6 +97,27 @@ type UpdateStreamGroupInput struct {
 	LocationConfigurations []types.LocationConfiguration
 
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateStreamGroupInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateStreamGroupInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateStreamGroupInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DefaultApplicationIdentifier != nil {
+		s.WriteString(schemas.UpdateStreamGroupInput_DefaultApplicationIdentifier, *v.DefaultApplicationIdentifier)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.UpdateStreamGroupInput_Description, *v.Description)
+	}
+	if v.Identifier != nil {
+		s.WriteString(schemas.UpdateStreamGroupInput_Identifier, *v.Identifier)
+	}
+	if v.LocationConfigurations != nil {
+		serializeLocationConfigurations(s, schemas.UpdateStreamGroupInput_LocationConfigurations, v.LocationConfigurations)
+	}
 }
 
 type UpdateStreamGroupOutput struct {
@@ -210,7 +230,7 @@ type UpdateStreamGroupOutput struct {
 	//   scene complexity which require maximum resources. Runs applications on Microsoft
 	//   Windows Server 2022 Base and supports DirectX 12. Compatible with Unreal Engine
 	//   versions up through 5.6, 32 and 64-bit applications, and anti-cheat technology.
-	//   Uses NVIDIA L4 Tensor Core GPU.
+	//   Powered by NVIDIA L4 Tensor Core GPUs.
 	//
 	//   - Reference resolution: 1080p
 	//
@@ -221,8 +241,8 @@ type UpdateStreamGroupOutput struct {
 	//   - Tenancy: Supports 1 concurrent stream session
 	//
 	//   - gen6n_pro (NVIDIA, pro) Supports applications with extremely high 3D scene
-	//   complexity which require maximum resources. Uses dedicated NVIDIA L4 Tensor Core
-	//   GPU.
+	//   complexity which require maximum resources. Powered by NVIDIA L4 Tensor Core
+	//   GPUs.
 	//
 	//   - Reference resolution: 1080p
 	//
@@ -235,7 +255,7 @@ type UpdateStreamGroupOutput struct {
 	//   - gen6n_ultra_win2022 (NVIDIA, ultra) Supports applications with high 3D scene
 	//   complexity. Runs applications on Microsoft Windows Server 2022 Base and supports
 	//   DirectX 12. Compatible with Unreal Engine versions up through 5.6, 32 and 64-bit
-	//   applications, and anti-cheat technology. Uses NVIDIA L4 Tensor Core GPU.
+	//   applications, and anti-cheat technology. Powered by NVIDIA L4 Tensor Core GPUs.
 	//
 	//   - Reference resolution: 1080p
 	//
@@ -246,7 +266,7 @@ type UpdateStreamGroupOutput struct {
 	//   - Tenancy: Supports 1 concurrent stream session
 	//
 	//   - gen6n_ultra (NVIDIA, ultra) Supports applications with high 3D scene
-	//   complexity. Uses dedicated NVIDIA L4 Tensor Core GPU.
+	//   complexity. Powered by NVIDIA L4 Tensor Core GPUs.
 	//
 	//   - Reference resolution: 1080p
 	//
@@ -257,7 +277,7 @@ type UpdateStreamGroupOutput struct {
 	//   - Tenancy: Supports 1 concurrent stream session
 	//
 	//   - gen6n_high (NVIDIA, high) Supports applications with moderate to high 3D
-	//   scene complexity. Uses NVIDIA L4 Tensor Core GPU.
+	//   scene complexity. Powered by NVIDIA L4 Tensor Core GPUs.
 	//
 	//   - Reference resolution: 1080p
 	//
@@ -268,7 +288,7 @@ type UpdateStreamGroupOutput struct {
 	//   - Tenancy: Supports up to 2 concurrent stream sessions
 	//
 	//   - gen6n_medium (NVIDIA, medium) Supports applications with moderate 3D scene
-	//   complexity. Uses NVIDIA L4 Tensor Core GPU.
+	//   complexity. Powered by NVIDIA L4 Tensor Core GPUs.
 	//
 	//   - Reference resolution: 1080p
 	//
@@ -279,7 +299,7 @@ type UpdateStreamGroupOutput struct {
 	//   - Tenancy: Supports up to 4 concurrent stream sessions
 	//
 	//   - gen6n_small (NVIDIA, small) Supports applications with lightweight 3D scene
-	//   complexity and low CPU usage. Uses NVIDIA L4 Tensor Core GPU.
+	//   complexity and low CPU usage. Powered by NVIDIA L4 Tensor Core GPUs.
 	//
 	//   - Reference resolution: 1080p
 	//
@@ -290,7 +310,7 @@ type UpdateStreamGroupOutput struct {
 	//   - Tenancy: Supports up to 12 concurrent stream sessions
 	//
 	//   - gen6n_medium_win2022 (NVIDIA, medium) Supports applications with low 3D
-	//   scene complexity. Uses NVIDIA L4 Tensor Core GPU.
+	//   scene complexity. Powered by NVIDIA L4 Tensor Core GPUs.
 	//
 	//   - Reference resolution: 1080p
 	//
@@ -301,7 +321,7 @@ type UpdateStreamGroupOutput struct {
 	//   - Tenancy: Supports 1 concurrent stream session
 	//
 	//   - gen6n_small_win2022 (NVIDIA, small) Supports applications with low 3D scene
-	//   complexity. Uses NVIDIA L4 Tensor Core GPU.
+	//   complexity. Powered by NVIDIA L4 Tensor Core GPUs.
 	//
 	//   - Reference resolution: 1080p
 	//
@@ -311,11 +331,37 @@ type UpdateStreamGroupOutput struct {
 	//
 	//   - Tenancy: Supports 1 concurrent stream session
 	//
+	//   - gen6e_pro_win2022 (NVIDIA, pro) Supports applications with extremely high 3D
+	//   scene complexity which require maximum resources. Runs applications on Microsoft
+	//   Windows Server 2022 Base and supports DirectX 12. Compatible with Unreal Engine
+	//   versions up through 5.6, 32 and 64-bit applications, and anti-cheat technology.
+	//   Powered by NVIDIA L40S Tensor Core GPUs.
+	//
+	//   - Reference resolution: 1080p
+	//
+	//   - Reference frame rate: 60 fps
+	//
+	//   - Workload specifications: 16 vCPUs, 128 GB RAM, 48 GB VRAM
+	//
+	//   - Tenancy: Supports 1 concurrent stream session
+	//
+	//   - gen6e_pro (NVIDIA, pro) Supports applications with extremely high 3D scene
+	//   complexity which require maximum resources. Powered by NVIDIA L40S Tensor Core
+	//   GPUs.
+	//
+	//   - Reference resolution: 1080p
+	//
+	//   - Reference frame rate: 60 fps
+	//
+	//   - Workload specifications: 16 vCPUs, 128 GB RAM, 48 GB VRAM
+	//
+	//   - Tenancy: Supports 1 concurrent stream session
+	//
 	//   - gen5n_win2022 (NVIDIA, ultra) Supports applications with extremely high 3D
 	//   scene complexity. Runs applications on Microsoft Windows Server 2022 Base and
 	//   supports DirectX 12. Compatible with Unreal Engine versions up through 5.6, 32
-	//   and 64-bit applications, and anti-cheat technology. Uses NVIDIA A10G Tensor Core
-	//   GPU.
+	//   and 64-bit applications, and anti-cheat technology. Powered by NVIDIA A10G
+	//   Tensor Core GPUs.
 	//
 	//   - Reference resolution: 1080p
 	//
@@ -326,7 +372,7 @@ type UpdateStreamGroupOutput struct {
 	//   - Tenancy: Supports 1 concurrent stream session
 	//
 	//   - gen5n_high (NVIDIA, high) Supports applications with moderate to high 3D
-	//   scene complexity. Uses NVIDIA A10G Tensor Core GPU.
+	//   scene complexity. Powered by NVIDIA A10G Tensor Core GPUs.
 	//
 	//   - Reference resolution: 1080p
 	//
@@ -337,7 +383,7 @@ type UpdateStreamGroupOutput struct {
 	//   - Tenancy: Supports up to 2 concurrent stream sessions
 	//
 	//   - gen5n_ultra (NVIDIA, ultra) Supports applications with extremely high 3D
-	//   scene complexity. Uses dedicated NVIDIA A10G Tensor Core GPU.
+	//   scene complexity. Powered by NVIDIA A10G Tensor Core GPUs.
 	//
 	//   - Reference resolution: 1080p
 	//
@@ -350,8 +396,8 @@ type UpdateStreamGroupOutput struct {
 	//   - gen4n_win2022 (NVIDIA, ultra) Supports applications with extremely high 3D
 	//   scene complexity. Runs applications on Microsoft Windows Server 2022 Base and
 	//   supports DirectX 12. Compatible with Unreal Engine versions up through 5.6, 32
-	//   and 64-bit applications, and anti-cheat technology. Uses NVIDIA T4 Tensor Core
-	//   GPU.
+	//   and 64-bit applications, and anti-cheat technology. Powered by NVIDIA T4 Tensor
+	//   Core GPUs.
 	//
 	//   - Reference resolution: 1080p
 	//
@@ -362,7 +408,7 @@ type UpdateStreamGroupOutput struct {
 	//   - Tenancy: Supports 1 concurrent stream session
 	//
 	//   - gen4n_high (NVIDIA, high) Supports applications with moderate to high 3D
-	//   scene complexity. Uses NVIDIA T4 Tensor Core GPU.
+	//   scene complexity. Powered by NVIDIA T4 Tensor Core GPUs.
 	//
 	//   - Reference resolution: 1080p
 	//
@@ -373,7 +419,7 @@ type UpdateStreamGroupOutput struct {
 	//   - Tenancy: Supports up to 2 concurrent stream sessions
 	//
 	//   - gen4n_ultra (NVIDIA, ultra) Supports applications with high 3D scene
-	//   complexity. Uses dedicated NVIDIA T4 Tensor Core GPU.
+	//   complexity. Powered by NVIDIA T4 Tensor Core GPUs.
 	//
 	//   - Reference resolution: 1080p
 	//
@@ -390,77 +436,126 @@ type UpdateStreamGroupOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateStreamGroupOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateStreamGroupOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateStreamGroupOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.UpdateStreamGroupOutput_Arn, *v.Arn)
+	}
+	if v.AssociatedApplications != nil {
+		serializeArnList(s, schemas.UpdateStreamGroupOutput_AssociatedApplications, v.AssociatedApplications)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.UpdateStreamGroupOutput_CreatedAt, *v.CreatedAt)
+	}
+	if v.DefaultApplication != nil {
+		s.WriteStruct(schemas.UpdateStreamGroupOutput_DefaultApplication)
+		v.DefaultApplication.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.UpdateStreamGroupOutput_Description, *v.Description)
+	}
+	if v.ExpiresAt != nil {
+		s.WriteTime(schemas.UpdateStreamGroupOutput_ExpiresAt, *v.ExpiresAt)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.UpdateStreamGroupOutput_Id, *v.Id)
+	}
+	if v.LastUpdatedAt != nil {
+		s.WriteTime(schemas.UpdateStreamGroupOutput_LastUpdatedAt, *v.LastUpdatedAt)
+	}
+	if v.LocationStates != nil {
+		serializeLocationStates(s, schemas.UpdateStreamGroupOutput_LocationStates, v.LocationStates)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.UpdateStreamGroupOutput_Status, string(v.Status))
+	}
+	if v.StatusReason != "" {
+		s.WriteString(schemas.UpdateStreamGroupOutput_StatusReason, string(v.StatusReason))
+	}
+	if v.StreamClass != "" {
+		s.WriteString(schemas.UpdateStreamGroupOutput_StreamClass, string(v.StreamClass))
+	}
+}
+func (v *UpdateStreamGroupOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateStreamGroupOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateStreamGroupOutput_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.UpdateStreamGroupOutput_Arn, v.Arn)
+		case schemas.UpdateStreamGroupOutput_AssociatedApplications:
+			return deserializeArnList(d, schemas.UpdateStreamGroupOutput_AssociatedApplications, &v.AssociatedApplications)
+		case schemas.UpdateStreamGroupOutput_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.UpdateStreamGroupOutput_CreatedAt, v.CreatedAt)
+		case schemas.UpdateStreamGroupOutput_DefaultApplication:
+			v.DefaultApplication = &types.DefaultApplication{}
+			return v.DefaultApplication.Deserialize(d)
+		case schemas.UpdateStreamGroupOutput_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.UpdateStreamGroupOutput_Description, v.Description)
+		case schemas.UpdateStreamGroupOutput_ExpiresAt:
+			v.ExpiresAt = new(time.Time)
+			return d.ReadTime(schemas.UpdateStreamGroupOutput_ExpiresAt, v.ExpiresAt)
+		case schemas.UpdateStreamGroupOutput_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.UpdateStreamGroupOutput_Id, v.Id)
+		case schemas.UpdateStreamGroupOutput_LastUpdatedAt:
+			v.LastUpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.UpdateStreamGroupOutput_LastUpdatedAt, v.LastUpdatedAt)
+		case schemas.UpdateStreamGroupOutput_LocationStates:
+			return deserializeLocationStates(d, schemas.UpdateStreamGroupOutput_LocationStates, &v.LocationStates)
+		case schemas.UpdateStreamGroupOutput_Status:
+			var ev string
+			if err := d.ReadString(schemas.UpdateStreamGroupOutput_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.StreamGroupStatus(ev)
+			return nil
+		case schemas.UpdateStreamGroupOutput_StatusReason:
+			var ev string
+			if err := d.ReadString(schemas.UpdateStreamGroupOutput_StatusReason, &ev); err != nil {
+				return err
+			}
+			v.StatusReason = types.StreamGroupStatusReason(ev)
+			return nil
+		case schemas.UpdateStreamGroupOutput_StreamClass:
+			var ev string
+			if err := d.ReadString(schemas.UpdateStreamGroupOutput_StreamClass, &ev); err != nil {
+				return err
+			}
+			v.StreamClass = types.StreamClass(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateStreamGroupMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateStreamGroup, schemas.UpdateStreamGroupInput, schemas.UpdateStreamGroupOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpUpdateStreamGroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateStreamGroup, schemas.UpdateStreamGroupInput, schemas.UpdateStreamGroupOutput), output: &UpdateStreamGroupOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpUpdateStreamGroup{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateStreamGroup"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateStreamGroupValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateStreamGroup(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -475,22 +570,8 @@ func (c *Client) addOperationUpdateStreamGroupMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateStreamGroup(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateStreamGroup",
-	}
 }

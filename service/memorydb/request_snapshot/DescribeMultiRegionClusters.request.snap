@@ -1,0 +1,7 @@
+POST /service/AmazonMemoryDB/operation/DescribeMultiRegionClusters
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿jMaxResultsvMultiRegionClusterNamex__MultiRegionClusterName__iNextTokenm__NextToken__rShowClusterDetailsõÿ

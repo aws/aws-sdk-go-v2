@@ -4,11 +4,8 @@ package route53
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a new public or private hosted zone. You create records in a public
@@ -110,6 +107,15 @@ type CreateHostedZoneInput struct {
 	// This member is required.
 	Name *string
 
+	// Specify the optional Change Guardrails to turn on for the hosted zone. Each
+	// entry specifies the name and status of a guardrail. For the guardrail names and
+	// statuses, see ChangeGuardrail .
+	//
+	// Route 53 turns on the guardrails that the tier of the hosted zone includes, so
+	// you don't need to specify them. If you turn on a guardrail that the tier doesn't
+	// offer, Route 53 returns an InvalidInput error.
+	ChangeGuardrails []types.ChangeGuardrail
+
 	// If you want to associate a reusable delegation set with this hosted zone, the
 	// ID that Amazon Route 53 assigned to the reusable delegation set when you created
 	// it. For more information about reusable delegation sets, see [CreateReusableDelegationSet].
@@ -121,6 +127,19 @@ type CreateHostedZoneInput struct {
 	//
 	// [CreateReusableDelegationSet]: https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateReusableDelegationSet.html
 	DelegationSetId *string
+
+	// Specifies whether to enable public DNS fallback for the hosted zone. When
+	// public DNS fallback is enabled and a query for a domain name in the private
+	// hosted zone matches no existing name ( NXDOMAIN ), Route 53 retries the query
+	// against public DNS instead of returning a negative response. Fallback does not
+	// occur when the name exists but has no record of the requested type.
+	//
+	// Set to true to enable public DNS fallback, or false to disable it. The default
+	// is false .
+	//
+	// Public DNS fallback is supported only for private hosted zones. If you specify
+	// true for a public hosted zone, the request fails with an InvalidInput error.
+	EnablePublicDNSFallback *bool
 
 	// (Optional) A complex type that contains the following optional values:
 	//
@@ -182,9 +201,6 @@ type CreateHostedZoneOutput struct {
 }
 
 func (c *Client) addOperationCreateHostedZoneMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
-		return err
-	}
 	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateHostedZone{}, middleware.After)
 	if err != nil {
 		return err
@@ -193,65 +209,20 @@ func (c *Client) addOperationCreateHostedZoneMiddlewares(stack *middleware.Stack
 	if err != nil {
 		return err
 	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateHostedZone"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
-	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateHostedZoneValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateHostedZone(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -269,22 +240,8 @@ func (c *Client) addOperationCreateHostedZoneMiddlewares(stack *middleware.Stack
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateHostedZone(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateHostedZone",
-	}
 }

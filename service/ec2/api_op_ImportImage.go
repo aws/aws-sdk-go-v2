@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // To import your virtual machines (VMs) with a console-based experience, you can
@@ -159,6 +158,65 @@ type ImportImageInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ImportImageInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ImportImageRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ImportImageInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Architecture != nil {
+		s.WriteString(schemas.ImportImageRequest_Architecture, *v.Architecture)
+	}
+	if v.BootMode != "" {
+		s.WriteString(schemas.ImportImageRequest_BootMode, string(v.BootMode))
+	}
+	if v.ClientData != nil {
+		s.WriteStruct(schemas.ImportImageRequest_ClientData)
+		v.ClientData.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.ImportImageRequest_ClientToken, *v.ClientToken)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ImportImageRequest_Description, *v.Description)
+	}
+	if v.DiskContainers != nil {
+		serializeImageDiskContainerList(s, schemas.ImportImageRequest_DiskContainers, v.DiskContainers)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ImportImageRequest_DryRun, *v.DryRun)
+	}
+	if v.Encrypted != nil {
+		s.WriteBool(schemas.ImportImageRequest_Encrypted, *v.Encrypted)
+	}
+	if v.Hypervisor != nil {
+		s.WriteString(schemas.ImportImageRequest_Hypervisor, *v.Hypervisor)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.ImportImageRequest_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.LicenseSpecifications != nil {
+		serializeImportImageLicenseSpecificationListRequest(s, schemas.ImportImageRequest_LicenseSpecifications, v.LicenseSpecifications)
+	}
+	if v.LicenseType != nil {
+		s.WriteString(schemas.ImportImageRequest_LicenseType, *v.LicenseType)
+	}
+	if v.Platform != nil {
+		s.WriteString(schemas.ImportImageRequest_Platform, *v.Platform)
+	}
+	if v.RoleName != nil {
+		s.WriteString(schemas.ImportImageRequest_RoleName, *v.RoleName)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.ImportImageRequest_TagSpecifications, v.TagSpecifications)
+	}
+	if v.UsageOperation != nil {
+		s.WriteString(schemas.ImportImageRequest_UsageOperation, *v.UsageOperation)
+	}
+}
+
 type ImportImageOutput struct {
 
 	// The architecture of the virtual machine.
@@ -216,74 +274,132 @@ type ImportImageOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ImportImageOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ImportImageResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ImportImageOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Architecture != nil {
+		s.WriteString(schemas.ImportImageResult_Architecture, *v.Architecture)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ImportImageResult_Description, *v.Description)
+	}
+	if v.Encrypted != nil {
+		s.WriteBool(schemas.ImportImageResult_Encrypted, *v.Encrypted)
+	}
+	if v.Hypervisor != nil {
+		s.WriteString(schemas.ImportImageResult_Hypervisor, *v.Hypervisor)
+	}
+	if v.ImageId != nil {
+		s.WriteString(schemas.ImportImageResult_ImageId, *v.ImageId)
+	}
+	if v.ImportTaskId != nil {
+		s.WriteString(schemas.ImportImageResult_ImportTaskId, *v.ImportTaskId)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.ImportImageResult_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.LicenseSpecifications != nil {
+		serializeImportImageLicenseSpecificationListResponse(s, schemas.ImportImageResult_LicenseSpecifications, v.LicenseSpecifications)
+	}
+	if v.LicenseType != nil {
+		s.WriteString(schemas.ImportImageResult_LicenseType, *v.LicenseType)
+	}
+	if v.Platform != nil {
+		s.WriteString(schemas.ImportImageResult_Platform, *v.Platform)
+	}
+	if v.Progress != nil {
+		s.WriteString(schemas.ImportImageResult_Progress, *v.Progress)
+	}
+	if v.SnapshotDetails != nil {
+		serializeSnapshotDetailList(s, schemas.ImportImageResult_SnapshotDetails, v.SnapshotDetails)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.ImportImageResult_Status, *v.Status)
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.ImportImageResult_StatusMessage, *v.StatusMessage)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.ImportImageResult_Tags, v.Tags)
+	}
+	if v.UsageOperation != nil {
+		s.WriteString(schemas.ImportImageResult_UsageOperation, *v.UsageOperation)
+	}
+}
+func (v *ImportImageOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ImportImageResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ImportImageResult_Architecture:
+			v.Architecture = new(string)
+			return d.ReadString(schemas.ImportImageResult_Architecture, v.Architecture)
+		case schemas.ImportImageResult_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ImportImageResult_Description, v.Description)
+		case schemas.ImportImageResult_Encrypted:
+			v.Encrypted = new(bool)
+			return d.ReadBool(schemas.ImportImageResult_Encrypted, v.Encrypted)
+		case schemas.ImportImageResult_Hypervisor:
+			v.Hypervisor = new(string)
+			return d.ReadString(schemas.ImportImageResult_Hypervisor, v.Hypervisor)
+		case schemas.ImportImageResult_ImageId:
+			v.ImageId = new(string)
+			return d.ReadString(schemas.ImportImageResult_ImageId, v.ImageId)
+		case schemas.ImportImageResult_ImportTaskId:
+			v.ImportTaskId = new(string)
+			return d.ReadString(schemas.ImportImageResult_ImportTaskId, v.ImportTaskId)
+		case schemas.ImportImageResult_KmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.ImportImageResult_KmsKeyId, v.KmsKeyId)
+		case schemas.ImportImageResult_LicenseSpecifications:
+			return deserializeImportImageLicenseSpecificationListResponse(d, schemas.ImportImageResult_LicenseSpecifications, &v.LicenseSpecifications)
+		case schemas.ImportImageResult_LicenseType:
+			v.LicenseType = new(string)
+			return d.ReadString(schemas.ImportImageResult_LicenseType, v.LicenseType)
+		case schemas.ImportImageResult_Platform:
+			v.Platform = new(string)
+			return d.ReadString(schemas.ImportImageResult_Platform, v.Platform)
+		case schemas.ImportImageResult_Progress:
+			v.Progress = new(string)
+			return d.ReadString(schemas.ImportImageResult_Progress, v.Progress)
+		case schemas.ImportImageResult_SnapshotDetails:
+			return deserializeSnapshotDetailList(d, schemas.ImportImageResult_SnapshotDetails, &v.SnapshotDetails)
+		case schemas.ImportImageResult_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.ImportImageResult_Status, v.Status)
+		case schemas.ImportImageResult_StatusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.ImportImageResult_StatusMessage, v.StatusMessage)
+		case schemas.ImportImageResult_Tags:
+			return deserializeTagList(d, schemas.ImportImageResult_Tags, &v.Tags)
+		case schemas.ImportImageResult_UsageOperation:
+			v.UsageOperation = new(string)
+			return d.ReadString(schemas.ImportImageResult_UsageOperation, v.UsageOperation)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationImportImageMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ImportImage, schemas.ImportImageRequest, schemas.ImportImageResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpImportImage{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ImportImage, schemas.ImportImageRequest, schemas.ImportImageResult), output: &ImportImageOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpImportImage{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ImportImage"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opImportImage(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -298,22 +414,8 @@ func (c *Client) addOperationImportImageMiddlewares(stack *middleware.Stack, opt
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opImportImage(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ImportImage",
-	}
 }

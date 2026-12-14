@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"IntegrationConnections":[{"ConnectionId":"__ConnectionId__","CreatedAt":946684800,"EnvironmentArn":"__EnvironmentArn__","IntegrationArn":"__IntegrationArn__","IntegrationName":"__IntegrationName__","UpdatedAt":946684800},{"ConnectionId":"__ConnectionId__","CreatedAt":946684800,"EnvironmentArn":"__EnvironmentArn__","IntegrationArn":"__IntegrationArn__","IntegrationName":"__IntegrationName__","UpdatedAt":946684800}],"NextToken":"__NextToken__"}

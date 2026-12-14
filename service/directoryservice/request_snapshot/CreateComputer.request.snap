@@ -1,0 +1,7 @@
+POST /service/DirectoryService_20150416/operation/CreateComputer
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿rComputerAttributesŸ¿dNameh__Name__eValuei__Value__ÿ¿dNameh__Name__eValuei__Value__ÿÿlComputerNamep__ComputerName__kDirectoryIdo__DirectoryId__x#OrganizationalUnitDistinguishedNamex'__OrganizationalUnitDistinguishedName__hPasswordl__Password__ÿ

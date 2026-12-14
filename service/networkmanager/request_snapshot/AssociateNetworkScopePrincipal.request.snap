@@ -1,0 +1,5 @@
+POST /network-scopes/__NetworkScopeId__/principals
+
+Content-Type: application/json
+
+{"Principal":"__Principal__"}

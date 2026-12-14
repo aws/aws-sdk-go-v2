@@ -5,10 +5,10 @@ package verifiedpermissions
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/verifiedpermissions/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/verifiedpermissions/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -112,6 +112,27 @@ type CreateIdentitySourceInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateIdentitySourceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateIdentitySourceInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateIdentitySourceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateIdentitySourceInput_clientToken, *v.ClientToken)
+	}
+	if v.Configuration != nil {
+		serializeConfiguration(s, schemas.CreateIdentitySourceInput_configuration, v.Configuration)
+	}
+	if v.PolicyStoreId != nil {
+		s.WriteString(schemas.CreateIdentitySourceInput_policyStoreId, *v.PolicyStoreId)
+	}
+	if v.PrincipalEntityType != nil {
+		s.WriteString(schemas.CreateIdentitySourceInput_principalEntityType, *v.PrincipalEntityType)
+	}
+}
+
 type CreateIdentitySourceOutput struct {
 
 	// The date and time the identity source was originally created.
@@ -140,65 +161,60 @@ type CreateIdentitySourceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateIdentitySourceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateIdentitySourceOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateIdentitySourceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedDate != nil {
+		s.WriteTime(schemas.CreateIdentitySourceOutput_createdDate, *v.CreatedDate)
+	}
+	if v.IdentitySourceId != nil {
+		s.WriteString(schemas.CreateIdentitySourceOutput_identitySourceId, *v.IdentitySourceId)
+	}
+	if v.LastUpdatedDate != nil {
+		s.WriteTime(schemas.CreateIdentitySourceOutput_lastUpdatedDate, *v.LastUpdatedDate)
+	}
+	if v.PolicyStoreId != nil {
+		s.WriteString(schemas.CreateIdentitySourceOutput_policyStoreId, *v.PolicyStoreId)
+	}
+}
+func (v *CreateIdentitySourceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateIdentitySourceOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateIdentitySourceOutput_createdDate:
+			v.CreatedDate = new(time.Time)
+			return d.ReadTime(schemas.CreateIdentitySourceOutput_createdDate, v.CreatedDate)
+		case schemas.CreateIdentitySourceOutput_identitySourceId:
+			v.IdentitySourceId = new(string)
+			return d.ReadString(schemas.CreateIdentitySourceOutput_identitySourceId, v.IdentitySourceId)
+		case schemas.CreateIdentitySourceOutput_lastUpdatedDate:
+			v.LastUpdatedDate = new(time.Time)
+			return d.ReadTime(schemas.CreateIdentitySourceOutput_lastUpdatedDate, v.LastUpdatedDate)
+		case schemas.CreateIdentitySourceOutput_policyStoreId:
+			v.PolicyStoreId = new(string)
+			return d.ReadString(schemas.CreateIdentitySourceOutput_policyStoreId, v.PolicyStoreId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateIdentitySourceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateIdentitySource, schemas.CreateIdentitySourceInput, schemas.CreateIdentitySourceOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson10_serializeOpCreateIdentitySource{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateIdentitySource, schemas.CreateIdentitySourceInput, schemas.CreateIdentitySourceOutput), output: &CreateIdentitySourceOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson10_deserializeOpCreateIdentitySource{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateIdentitySource"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -208,12 +224,6 @@ func (c *Client) addOperationCreateIdentitySourceMiddlewares(stack *middleware.S
 		return err
 	}
 	if err = addOpCreateIdentitySourceValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateIdentitySource(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -226,12 +236,6 @@ func (c *Client) addOperationCreateIdentitySourceMiddlewares(stack *middleware.S
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -271,12 +275,4 @@ func (m *idempotencyToken_initializeOpCreateIdentitySource) HandleInitialize(ctx
 }
 func addIdempotencyToken_opCreateIdentitySourceMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateIdentitySource{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateIdentitySource(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateIdentitySource",
-	}
 }

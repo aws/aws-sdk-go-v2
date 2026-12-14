@@ -4,11 +4,10 @@ package codecatalyst
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/codecatalyst/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/codecatalyst/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -46,6 +45,24 @@ type GetWorkflowRunInput struct {
 	SpaceName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetWorkflowRunInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetWorkflowRunRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetWorkflowRunInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.GetWorkflowRunRequest_id, *v.Id)
+	}
+	if v.ProjectName != nil {
+		s.WriteString(schemas.GetWorkflowRunRequest_projectName, *v.ProjectName)
+	}
+	if v.SpaceName != nil {
+		s.WriteString(schemas.GetWorkflowRunRequest_spaceName, *v.SpaceName)
+	}
 }
 
 type GetWorkflowRunOutput struct {
@@ -106,71 +123,93 @@ type GetWorkflowRunOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetWorkflowRunOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetWorkflowRunResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetWorkflowRunOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndTime != nil {
+		s.WriteTime(schemas.GetWorkflowRunResponse_endTime, *v.EndTime)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.GetWorkflowRunResponse_id, *v.Id)
+	}
+	if v.LastUpdatedTime != nil {
+		s.WriteTime(schemas.GetWorkflowRunResponse_lastUpdatedTime, *v.LastUpdatedTime)
+	}
+	if v.ProjectName != nil {
+		s.WriteString(schemas.GetWorkflowRunResponse_projectName, *v.ProjectName)
+	}
+	if v.SpaceName != nil {
+		s.WriteString(schemas.GetWorkflowRunResponse_spaceName, *v.SpaceName)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.GetWorkflowRunResponse_startTime, *v.StartTime)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GetWorkflowRunResponse_status, string(v.Status))
+	}
+	if v.StatusReasons != nil {
+		serializeWorkflowRunStatusReasons(s, schemas.GetWorkflowRunResponse_statusReasons, v.StatusReasons)
+	}
+	if v.WorkflowId != nil {
+		s.WriteString(schemas.GetWorkflowRunResponse_workflowId, *v.WorkflowId)
+	}
+}
+func (v *GetWorkflowRunOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetWorkflowRunResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetWorkflowRunResponse_endTime:
+			v.EndTime = new(time.Time)
+			return d.ReadTime(schemas.GetWorkflowRunResponse_endTime, v.EndTime)
+		case schemas.GetWorkflowRunResponse_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.GetWorkflowRunResponse_id, v.Id)
+		case schemas.GetWorkflowRunResponse_lastUpdatedTime:
+			v.LastUpdatedTime = new(time.Time)
+			return d.ReadTime(schemas.GetWorkflowRunResponse_lastUpdatedTime, v.LastUpdatedTime)
+		case schemas.GetWorkflowRunResponse_projectName:
+			v.ProjectName = new(string)
+			return d.ReadString(schemas.GetWorkflowRunResponse_projectName, v.ProjectName)
+		case schemas.GetWorkflowRunResponse_spaceName:
+			v.SpaceName = new(string)
+			return d.ReadString(schemas.GetWorkflowRunResponse_spaceName, v.SpaceName)
+		case schemas.GetWorkflowRunResponse_startTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.GetWorkflowRunResponse_startTime, v.StartTime)
+		case schemas.GetWorkflowRunResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.GetWorkflowRunResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.WorkflowRunStatus(ev)
+			return nil
+		case schemas.GetWorkflowRunResponse_statusReasons:
+			return deserializeWorkflowRunStatusReasons(d, schemas.GetWorkflowRunResponse_statusReasons, &v.StatusReasons)
+		case schemas.GetWorkflowRunResponse_workflowId:
+			v.WorkflowId = new(string)
+			return d.ReadString(schemas.GetWorkflowRunResponse_workflowId, v.WorkflowId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetWorkflowRunMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetWorkflowRun, schemas.GetWorkflowRunRequest, schemas.GetWorkflowRunResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetWorkflowRun{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetWorkflowRun, schemas.GetWorkflowRunRequest, schemas.GetWorkflowRunResponse), output: &GetWorkflowRunOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetWorkflowRun{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetWorkflowRun"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetWorkflowRunValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetWorkflowRun(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -185,22 +224,8 @@ func (c *Client) addOperationGetWorkflowRunMiddlewares(stack *middleware.Stack, 
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetWorkflowRun(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetWorkflowRun",
-	}
 }

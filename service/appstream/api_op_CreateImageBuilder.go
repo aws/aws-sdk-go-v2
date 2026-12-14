@@ -4,11 +4,10 @@ package appstream
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/appstream/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/appstream/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates an image builder. An image builder is a virtual machine that is used to
@@ -128,6 +127,18 @@ type CreateImageBuilderInput struct {
 	//
 	//   - stream.graphics.gr6f.4xlarge
 	//
+	//   - stream.graphics.g7.2xlarge
+	//
+	//   - stream.graphics.g7.4xlarge
+	//
+	//   - stream.graphics.g7.8xlarge
+	//
+	//   - stream.graphics.g7.12xlarge
+	//
+	//   - stream.graphics.g7.24xlarge
+	//
+	//   - stream.graphics.g7.48xlarge
+	//
 	// This member is required.
 	InstanceType *string
 
@@ -139,6 +150,10 @@ type CreateImageBuilderInput struct {
 	// The list of interface VPC endpoint (interface endpoint) objects. Administrators
 	// can connect to the image builder only through the specified endpoints.
 	AccessEndpoints []types.AccessEndpoint
+
+	// The configuration for agent access on the image builder. If specified, agent
+	// access is enabled for the image builder.
+	AgentAccessConfig *types.ImageBuilderAgentAccessConfig
 
 	// The version of the WorkSpaces Applications agent to use for this image builder.
 	// To use the latest version of the WorkSpaces Applications agent, specify
@@ -321,6 +336,77 @@ type CreateImageBuilderInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateImageBuilderInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateImageBuilderRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateImageBuilderInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessEndpoints != nil {
+		serializeAccessEndpointList(s, schemas.CreateImageBuilderRequest_AccessEndpoints, v.AccessEndpoints)
+	}
+	if v.AgentAccessConfig != nil {
+		s.WriteStruct(schemas.CreateImageBuilderRequest_AgentAccessConfig)
+		v.AgentAccessConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AppstreamAgentVersion != nil {
+		s.WriteString(schemas.CreateImageBuilderRequest_AppstreamAgentVersion, *v.AppstreamAgentVersion)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateImageBuilderRequest_Description, *v.Description)
+	}
+	if v.DisableIMDSV1 != nil {
+		s.WriteBool(schemas.CreateImageBuilderRequest_DisableIMDSV1, *v.DisableIMDSV1)
+	}
+	if v.DisplayName != nil {
+		s.WriteString(schemas.CreateImageBuilderRequest_DisplayName, *v.DisplayName)
+	}
+	if v.DomainJoinInfo != nil {
+		s.WriteStruct(schemas.CreateImageBuilderRequest_DomainJoinInfo)
+		v.DomainJoinInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EnableDefaultInternetAccess != nil {
+		s.WriteBool(schemas.CreateImageBuilderRequest_EnableDefaultInternetAccess, *v.EnableDefaultInternetAccess)
+	}
+	if v.IamRoleArn != nil {
+		s.WriteString(schemas.CreateImageBuilderRequest_IamRoleArn, *v.IamRoleArn)
+	}
+	if v.ImageArn != nil {
+		s.WriteString(schemas.CreateImageBuilderRequest_ImageArn, *v.ImageArn)
+	}
+	if v.ImageName != nil {
+		s.WriteString(schemas.CreateImageBuilderRequest_ImageName, *v.ImageName)
+	}
+	if v.InstanceType != nil {
+		s.WriteString(schemas.CreateImageBuilderRequest_InstanceType, *v.InstanceType)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateImageBuilderRequest_Name, *v.Name)
+	}
+	if v.RootVolumeConfig != nil {
+		s.WriteStruct(schemas.CreateImageBuilderRequest_RootVolumeConfig)
+		v.RootVolumeConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SoftwaresToInstall != nil {
+		serializeStringList(s, schemas.CreateImageBuilderRequest_SoftwaresToInstall, v.SoftwaresToInstall)
+	}
+	if v.SoftwaresToUninstall != nil {
+		serializeStringList(s, schemas.CreateImageBuilderRequest_SoftwaresToUninstall, v.SoftwaresToUninstall)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateImageBuilderRequest_Tags, v.Tags)
+	}
+	if v.VpcConfig != nil {
+		s.WriteStruct(schemas.CreateImageBuilderRequest_VpcConfig)
+		v.VpcConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type CreateImageBuilderOutput struct {
 
 	// Information about the image builder.
@@ -332,77 +418,53 @@ type CreateImageBuilderOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateImageBuilderOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateImageBuilderResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateImageBuilderOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ImageBuilder != nil {
+		s.WriteStruct(schemas.CreateImageBuilderResult_ImageBuilder)
+		v.ImageBuilder.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateImageBuilderOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateImageBuilderResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateImageBuilderResult_ImageBuilder:
+			v.ImageBuilder = &types.ImageBuilder{}
+			return v.ImageBuilder.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateImageBuilderMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateImageBuilder, schemas.CreateImageBuilderRequest, schemas.CreateImageBuilderResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpCreateImageBuilder{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateImageBuilder, schemas.CreateImageBuilderRequest, schemas.CreateImageBuilderResult), output: &CreateImageBuilderOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpCreateImageBuilder{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateImageBuilder"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateImageBuilderValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateImageBuilder(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -417,22 +479,8 @@ func (c *Client) addOperationCreateImageBuilderMiddlewares(stack *middleware.Sta
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateImageBuilder(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateImageBuilder",
-	}
 }

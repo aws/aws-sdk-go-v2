@@ -5,8 +5,9 @@ package location
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/location/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/location/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
@@ -80,6 +81,58 @@ type GetDevicePositionHistoryInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetDevicePositionHistoryInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetDevicePositionHistoryRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetDevicePositionHistoryInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeviceId != nil {
+		s.WriteString(schemas.GetDevicePositionHistoryRequest_DeviceId, *v.DeviceId)
+	}
+	if v.EndTimeExclusive != nil {
+		s.WriteTime(schemas.GetDevicePositionHistoryRequest_EndTimeExclusive, *v.EndTimeExclusive)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.GetDevicePositionHistoryRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetDevicePositionHistoryRequest_NextToken, *v.NextToken)
+	}
+	if v.StartTimeInclusive != nil {
+		s.WriteTime(schemas.GetDevicePositionHistoryRequest_StartTimeInclusive, *v.StartTimeInclusive)
+	}
+	if v.TrackerName != nil {
+		s.WriteString(schemas.GetDevicePositionHistoryRequest_TrackerName, *v.TrackerName)
+	}
+}
+func (v *GetDevicePositionHistoryInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetDevicePositionHistoryRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetDevicePositionHistoryRequest_DeviceId:
+			v.DeviceId = new(string)
+			return d.ReadString(schemas.GetDevicePositionHistoryRequest_DeviceId, v.DeviceId)
+		case schemas.GetDevicePositionHistoryRequest_EndTimeExclusive:
+			v.EndTimeExclusive = new(time.Time)
+			return d.ReadTime(schemas.GetDevicePositionHistoryRequest_EndTimeExclusive, v.EndTimeExclusive)
+		case schemas.GetDevicePositionHistoryRequest_MaxResults:
+			v.MaxResults = new(int32)
+			return d.ReadInt32(schemas.GetDevicePositionHistoryRequest_MaxResults, v.MaxResults)
+		case schemas.GetDevicePositionHistoryRequest_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.GetDevicePositionHistoryRequest_NextToken, v.NextToken)
+		case schemas.GetDevicePositionHistoryRequest_StartTimeInclusive:
+			v.StartTimeInclusive = new(time.Time)
+			return d.ReadTime(schemas.GetDevicePositionHistoryRequest_StartTimeInclusive, v.StartTimeInclusive)
+		case schemas.GetDevicePositionHistoryRequest_TrackerName:
+			v.TrackerName = new(string)
+			return d.ReadString(schemas.GetDevicePositionHistoryRequest_TrackerName, v.TrackerName)
+		}
+		return nil
+	})
+}
+
 type GetDevicePositionHistoryOutput struct {
 
 	// Contains the position history details for the requested device.
@@ -97,65 +150,47 @@ type GetDevicePositionHistoryOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetDevicePositionHistoryOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetDevicePositionHistoryResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetDevicePositionHistoryOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DevicePositions != nil {
+		serializeDevicePositionList(s, schemas.GetDevicePositionHistoryResponse_DevicePositions, v.DevicePositions)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetDevicePositionHistoryResponse_NextToken, *v.NextToken)
+	}
+}
+func (v *GetDevicePositionHistoryOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetDevicePositionHistoryResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetDevicePositionHistoryResponse_DevicePositions:
+			return deserializeDevicePositionList(d, schemas.GetDevicePositionHistoryResponse_DevicePositions, &v.DevicePositions)
+		case schemas.GetDevicePositionHistoryResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.GetDevicePositionHistoryResponse_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetDevicePositionHistoryMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetDevicePositionHistory, schemas.GetDevicePositionHistoryRequest, schemas.GetDevicePositionHistoryResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetDevicePositionHistory{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetDevicePositionHistory, schemas.GetDevicePositionHistoryRequest, schemas.GetDevicePositionHistoryResponse), output: &GetDevicePositionHistoryOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetDevicePositionHistory{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetDevicePositionHistory"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -165,12 +200,6 @@ func (c *Client) addOperationGetDevicePositionHistoryMiddlewares(stack *middlewa
 		return err
 	}
 	if err = addOpGetDevicePositionHistoryValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetDevicePositionHistory(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -183,12 +212,6 @@ func (c *Client) addOperationGetDevicePositionHistoryMiddlewares(stack *middlewa
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -320,11 +343,3 @@ type GetDevicePositionHistoryAPIClient interface {
 }
 
 var _ GetDevicePositionHistoryAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opGetDevicePositionHistory(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetDevicePositionHistory",
-	}
-}

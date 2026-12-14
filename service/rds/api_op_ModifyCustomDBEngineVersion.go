@@ -4,11 +4,10 @@ package rds
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -60,11 +59,17 @@ type ModifyCustomDBEngineVersionInput struct {
 	//
 	//   - custom-sqlserver-se
 	//
-	//   - ccustom-sqlserver-web
+	//   - custom-sqlserver-web
 	//
 	//   - custom-sqlserver-dev
 	//
-	// RDS for SQL Server supports only sqlserver-dev-ee .
+	// RDS for SQL Server supports the following values:
+	//
+	//   - sqlserver-ee (Bring Your Own Media)
+	//
+	//   - sqlserver-se (Bring Your Own Media)
+	//
+	//   - sqlserver-dev-ee
 	//
 	// This member is required.
 	Engine *string
@@ -98,6 +103,27 @@ type ModifyCustomDBEngineVersionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyCustomDBEngineVersionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyCustomDBEngineVersionMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyCustomDBEngineVersionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.ModifyCustomDBEngineVersionMessage_Description, *v.Description)
+	}
+	if v.Engine != nil {
+		s.WriteString(schemas.ModifyCustomDBEngineVersionMessage_Engine, *v.Engine)
+	}
+	if v.EngineVersion != nil {
+		s.WriteString(schemas.ModifyCustomDBEngineVersionMessage_EngineVersion, *v.EngineVersion)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ModifyCustomDBEngineVersionMessage_Status, string(v.Status))
+	}
+}
+
 // This data type is used as a response element in the action
 // DescribeDBEngineVersions .
 type ModifyCustomDBEngineVersionOutput struct {
@@ -117,8 +143,12 @@ type ModifyCustomDBEngineVersionOutput struct {
 	// The description of the database engine.
 	DBEngineDescription *string
 
-	// A value that indicates the source media provider of the AMI based on the usage
-	// operation. Applicable for RDS Custom for SQL Server.
+	// The source of the installation media for this engine version. A value of
+	// Customer Provided indicates that the engine version was created from
+	// customer-supplied installation media using CreateCustomDBEngineVersion .
+	// Applicable to RDS Custom for SQL Server and to RDS for SQL Server engine
+	// versions ( sqlserver-ee and sqlserver-se with the bring-your-own-media license
+	// model, and sqlserver-dev-ee ).
 	DBEngineMediaType *string
 
 	// The ARN of the custom engine version.
@@ -130,8 +160,10 @@ type ModifyCustomDBEngineVersionOutput struct {
 	// The name of the DB parameter group family for the database engine.
 	DBParameterGroupFamily *string
 
-	// The database installation files (ISO and EXE) uploaded to Amazon S3 for your
-	// database engine version to import to Amazon RDS. Required for sqlserver-dev-ee .
+	// The database installation files (ISO and EXE) that were uploaded to Amazon S3
+	// and used to import the database engine version to Amazon RDS. Returned for RDS
+	// for SQL Server engine versions ( sqlserver-ee , sqlserver-se , and
+	// sqlserver-dev-ee ) created from customer-supplied installation media.
 	DatabaseInstallationFiles []string
 
 	// The name of the Amazon S3 bucket that contains your database installation files.
@@ -155,8 +187,9 @@ type ModifyCustomDBEngineVersionOutput struct {
 	// CloudWatch Logs.
 	ExportableLogTypes []string
 
-	// The reason that the custom engine version creation for sqlserver-dev-ee failed
-	// with an incompatible-installation-media status.
+	// The reason that the custom engine version creation failed with an
+	// incompatible-installation-media status. Applicable to RDS for SQL Server engine
+	// versions ( sqlserver-ee , sqlserver-se , and sqlserver-dev-ee ).
 	FailureReason *string
 
 	// The EC2 image
@@ -229,6 +262,13 @@ type ModifyCustomDBEngineVersionOutput struct {
 	// without rebooting the DB instance.
 	SupportsCertificateRotationWithoutRestart *bool
 
+	// Indicates whether you can add DB clusters that run this DB engine version to a
+	// DB cluster group.
+	SupportsDBClusterGroup *bool
+
+	// Specifies whether the DB engine version supports data groups.
+	SupportsDataGroups *bool
+
 	// Indicates whether you can use Aurora global databases with a specific DB engine
 	// version.
 	SupportsGlobalDatabases *bool
@@ -276,77 +316,272 @@ type ModifyCustomDBEngineVersionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyCustomDBEngineVersionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBEngineVersion)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyCustomDBEngineVersionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreateTime != nil {
+		s.WriteTime(schemas.DBEngineVersion_CreateTime, *v.CreateTime)
+	}
+	if v.CustomDBEngineVersionManifest != nil {
+		s.WriteString(schemas.DBEngineVersion_CustomDBEngineVersionManifest, *v.CustomDBEngineVersionManifest)
+	}
+	if v.DBEngineDescription != nil {
+		s.WriteString(schemas.DBEngineVersion_DBEngineDescription, *v.DBEngineDescription)
+	}
+	if v.DBEngineMediaType != nil {
+		s.WriteString(schemas.DBEngineVersion_DBEngineMediaType, *v.DBEngineMediaType)
+	}
+	if v.DBEngineVersionArn != nil {
+		s.WriteString(schemas.DBEngineVersion_DBEngineVersionArn, *v.DBEngineVersionArn)
+	}
+	if v.DBEngineVersionDescription != nil {
+		s.WriteString(schemas.DBEngineVersion_DBEngineVersionDescription, *v.DBEngineVersionDescription)
+	}
+	if v.DBParameterGroupFamily != nil {
+		s.WriteString(schemas.DBEngineVersion_DBParameterGroupFamily, *v.DBParameterGroupFamily)
+	}
+	if v.DatabaseInstallationFiles != nil {
+		serializeStringList(s, schemas.DBEngineVersion_DatabaseInstallationFiles, v.DatabaseInstallationFiles)
+	}
+	if v.DatabaseInstallationFilesS3BucketName != nil {
+		s.WriteString(schemas.DBEngineVersion_DatabaseInstallationFilesS3BucketName, *v.DatabaseInstallationFilesS3BucketName)
+	}
+	if v.DatabaseInstallationFilesS3Prefix != nil {
+		s.WriteString(schemas.DBEngineVersion_DatabaseInstallationFilesS3Prefix, *v.DatabaseInstallationFilesS3Prefix)
+	}
+	if v.DefaultCharacterSet != nil {
+		s.WriteStruct(schemas.DBEngineVersion_DefaultCharacterSet)
+		v.DefaultCharacterSet.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Engine != nil {
+		s.WriteString(schemas.DBEngineVersion_Engine, *v.Engine)
+	}
+	if v.EngineVersion != nil {
+		s.WriteString(schemas.DBEngineVersion_EngineVersion, *v.EngineVersion)
+	}
+	if v.ExportableLogTypes != nil {
+		serializeLogTypeList(s, schemas.DBEngineVersion_ExportableLogTypes, v.ExportableLogTypes)
+	}
+	if v.FailureReason != nil {
+		s.WriteString(schemas.DBEngineVersion_FailureReason, *v.FailureReason)
+	}
+	if v.Image != nil {
+		s.WriteStruct(schemas.DBEngineVersion_Image)
+		v.Image.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.KMSKeyId != nil {
+		s.WriteString(schemas.DBEngineVersion_KMSKeyId, *v.KMSKeyId)
+	}
+	if v.MajorEngineVersion != nil {
+		s.WriteString(schemas.DBEngineVersion_MajorEngineVersion, *v.MajorEngineVersion)
+	}
+	if v.ServerlessV2FeaturesSupport != nil {
+		s.WriteStruct(schemas.DBEngineVersion_ServerlessV2FeaturesSupport)
+		v.ServerlessV2FeaturesSupport.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.DBEngineVersion_Status, *v.Status)
+	}
+	if v.SupportedCACertificateIdentifiers != nil {
+		serializeCACertificateIdentifiersList(s, schemas.DBEngineVersion_SupportedCACertificateIdentifiers, v.SupportedCACertificateIdentifiers)
+	}
+	if v.SupportedCharacterSets != nil {
+		serializeSupportedCharacterSetsList(s, schemas.DBEngineVersion_SupportedCharacterSets, v.SupportedCharacterSets)
+	}
+	if v.SupportedEngineModes != nil {
+		serializeEngineModeList(s, schemas.DBEngineVersion_SupportedEngineModes, v.SupportedEngineModes)
+	}
+	if v.SupportedFeatureNames != nil {
+		serializeFeatureNameList(s, schemas.DBEngineVersion_SupportedFeatureNames, v.SupportedFeatureNames)
+	}
+	if v.SupportedNcharCharacterSets != nil {
+		serializeSupportedCharacterSetsList(s, schemas.DBEngineVersion_SupportedNcharCharacterSets, v.SupportedNcharCharacterSets)
+	}
+	if v.SupportedTimezones != nil {
+		serializeSupportedTimezonesList(s, schemas.DBEngineVersion_SupportedTimezones, v.SupportedTimezones)
+	}
+	if v.SupportsBabelfish != nil {
+		s.WriteBool(schemas.DBEngineVersion_SupportsBabelfish, *v.SupportsBabelfish)
+	}
+	if v.SupportsCertificateRotationWithoutRestart != nil {
+		s.WriteBool(schemas.DBEngineVersion_SupportsCertificateRotationWithoutRestart, *v.SupportsCertificateRotationWithoutRestart)
+	}
+	if v.SupportsDBClusterGroup != nil {
+		s.WriteBool(schemas.DBEngineVersion_SupportsDBClusterGroup, *v.SupportsDBClusterGroup)
+	}
+	if v.SupportsDataGroups != nil {
+		s.WriteBool(schemas.DBEngineVersion_SupportsDataGroups, *v.SupportsDataGroups)
+	}
+	if v.SupportsGlobalDatabases != nil {
+		s.WriteBool(schemas.DBEngineVersion_SupportsGlobalDatabases, *v.SupportsGlobalDatabases)
+	}
+	if v.SupportsIntegrations != nil {
+		s.WriteBool(schemas.DBEngineVersion_SupportsIntegrations, *v.SupportsIntegrations)
+	}
+	if v.SupportsLimitlessDatabase != nil {
+		s.WriteBool(schemas.DBEngineVersion_SupportsLimitlessDatabase, *v.SupportsLimitlessDatabase)
+	}
+	if v.SupportsLocalWriteForwarding != nil {
+		s.WriteBool(schemas.DBEngineVersion_SupportsLocalWriteForwarding, *v.SupportsLocalWriteForwarding)
+	}
+	if v.SupportsLogExportsToCloudwatchLogs != nil {
+		s.WriteBool(schemas.DBEngineVersion_SupportsLogExportsToCloudwatchLogs, *v.SupportsLogExportsToCloudwatchLogs)
+	}
+	if v.SupportsParallelQuery != nil {
+		s.WriteBool(schemas.DBEngineVersion_SupportsParallelQuery, *v.SupportsParallelQuery)
+	}
+	if v.SupportsReadReplica != nil {
+		s.WriteBool(schemas.DBEngineVersion_SupportsReadReplica, *v.SupportsReadReplica)
+	}
+	if v.TagList != nil {
+		serializeTagList(s, schemas.DBEngineVersion_TagList, v.TagList)
+	}
+	if v.ValidUpgradeTarget != nil {
+		serializeValidUpgradeTargetList(s, schemas.DBEngineVersion_ValidUpgradeTarget, v.ValidUpgradeTarget)
+	}
+}
+func (v *ModifyCustomDBEngineVersionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBEngineVersion, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBEngineVersion_CreateTime:
+			v.CreateTime = new(time.Time)
+			return d.ReadTime(schemas.DBEngineVersion_CreateTime, v.CreateTime)
+		case schemas.DBEngineVersion_CustomDBEngineVersionManifest:
+			v.CustomDBEngineVersionManifest = new(string)
+			return d.ReadString(schemas.DBEngineVersion_CustomDBEngineVersionManifest, v.CustomDBEngineVersionManifest)
+		case schemas.DBEngineVersion_DBEngineDescription:
+			v.DBEngineDescription = new(string)
+			return d.ReadString(schemas.DBEngineVersion_DBEngineDescription, v.DBEngineDescription)
+		case schemas.DBEngineVersion_DBEngineMediaType:
+			v.DBEngineMediaType = new(string)
+			return d.ReadString(schemas.DBEngineVersion_DBEngineMediaType, v.DBEngineMediaType)
+		case schemas.DBEngineVersion_DBEngineVersionArn:
+			v.DBEngineVersionArn = new(string)
+			return d.ReadString(schemas.DBEngineVersion_DBEngineVersionArn, v.DBEngineVersionArn)
+		case schemas.DBEngineVersion_DBEngineVersionDescription:
+			v.DBEngineVersionDescription = new(string)
+			return d.ReadString(schemas.DBEngineVersion_DBEngineVersionDescription, v.DBEngineVersionDescription)
+		case schemas.DBEngineVersion_DBParameterGroupFamily:
+			v.DBParameterGroupFamily = new(string)
+			return d.ReadString(schemas.DBEngineVersion_DBParameterGroupFamily, v.DBParameterGroupFamily)
+		case schemas.DBEngineVersion_DatabaseInstallationFiles:
+			return deserializeStringList(d, schemas.DBEngineVersion_DatabaseInstallationFiles, &v.DatabaseInstallationFiles)
+		case schemas.DBEngineVersion_DatabaseInstallationFilesS3BucketName:
+			v.DatabaseInstallationFilesS3BucketName = new(string)
+			return d.ReadString(schemas.DBEngineVersion_DatabaseInstallationFilesS3BucketName, v.DatabaseInstallationFilesS3BucketName)
+		case schemas.DBEngineVersion_DatabaseInstallationFilesS3Prefix:
+			v.DatabaseInstallationFilesS3Prefix = new(string)
+			return d.ReadString(schemas.DBEngineVersion_DatabaseInstallationFilesS3Prefix, v.DatabaseInstallationFilesS3Prefix)
+		case schemas.DBEngineVersion_DefaultCharacterSet:
+			v.DefaultCharacterSet = &types.CharacterSet{}
+			return v.DefaultCharacterSet.Deserialize(d)
+		case schemas.DBEngineVersion_Engine:
+			v.Engine = new(string)
+			return d.ReadString(schemas.DBEngineVersion_Engine, v.Engine)
+		case schemas.DBEngineVersion_EngineVersion:
+			v.EngineVersion = new(string)
+			return d.ReadString(schemas.DBEngineVersion_EngineVersion, v.EngineVersion)
+		case schemas.DBEngineVersion_ExportableLogTypes:
+			return deserializeLogTypeList(d, schemas.DBEngineVersion_ExportableLogTypes, &v.ExportableLogTypes)
+		case schemas.DBEngineVersion_FailureReason:
+			v.FailureReason = new(string)
+			return d.ReadString(schemas.DBEngineVersion_FailureReason, v.FailureReason)
+		case schemas.DBEngineVersion_Image:
+			v.Image = &types.CustomDBEngineVersionAMI{}
+			return v.Image.Deserialize(d)
+		case schemas.DBEngineVersion_KMSKeyId:
+			v.KMSKeyId = new(string)
+			return d.ReadString(schemas.DBEngineVersion_KMSKeyId, v.KMSKeyId)
+		case schemas.DBEngineVersion_MajorEngineVersion:
+			v.MajorEngineVersion = new(string)
+			return d.ReadString(schemas.DBEngineVersion_MajorEngineVersion, v.MajorEngineVersion)
+		case schemas.DBEngineVersion_ServerlessV2FeaturesSupport:
+			v.ServerlessV2FeaturesSupport = &types.ServerlessV2FeaturesSupport{}
+			return v.ServerlessV2FeaturesSupport.Deserialize(d)
+		case schemas.DBEngineVersion_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.DBEngineVersion_Status, v.Status)
+		case schemas.DBEngineVersion_SupportedCACertificateIdentifiers:
+			return deserializeCACertificateIdentifiersList(d, schemas.DBEngineVersion_SupportedCACertificateIdentifiers, &v.SupportedCACertificateIdentifiers)
+		case schemas.DBEngineVersion_SupportedCharacterSets:
+			return deserializeSupportedCharacterSetsList(d, schemas.DBEngineVersion_SupportedCharacterSets, &v.SupportedCharacterSets)
+		case schemas.DBEngineVersion_SupportedEngineModes:
+			return deserializeEngineModeList(d, schemas.DBEngineVersion_SupportedEngineModes, &v.SupportedEngineModes)
+		case schemas.DBEngineVersion_SupportedFeatureNames:
+			return deserializeFeatureNameList(d, schemas.DBEngineVersion_SupportedFeatureNames, &v.SupportedFeatureNames)
+		case schemas.DBEngineVersion_SupportedNcharCharacterSets:
+			return deserializeSupportedCharacterSetsList(d, schemas.DBEngineVersion_SupportedNcharCharacterSets, &v.SupportedNcharCharacterSets)
+		case schemas.DBEngineVersion_SupportedTimezones:
+			return deserializeSupportedTimezonesList(d, schemas.DBEngineVersion_SupportedTimezones, &v.SupportedTimezones)
+		case schemas.DBEngineVersion_SupportsBabelfish:
+			v.SupportsBabelfish = new(bool)
+			return d.ReadBool(schemas.DBEngineVersion_SupportsBabelfish, v.SupportsBabelfish)
+		case schemas.DBEngineVersion_SupportsCertificateRotationWithoutRestart:
+			v.SupportsCertificateRotationWithoutRestart = new(bool)
+			return d.ReadBool(schemas.DBEngineVersion_SupportsCertificateRotationWithoutRestart, v.SupportsCertificateRotationWithoutRestart)
+		case schemas.DBEngineVersion_SupportsDBClusterGroup:
+			v.SupportsDBClusterGroup = new(bool)
+			return d.ReadBool(schemas.DBEngineVersion_SupportsDBClusterGroup, v.SupportsDBClusterGroup)
+		case schemas.DBEngineVersion_SupportsDataGroups:
+			v.SupportsDataGroups = new(bool)
+			return d.ReadBool(schemas.DBEngineVersion_SupportsDataGroups, v.SupportsDataGroups)
+		case schemas.DBEngineVersion_SupportsGlobalDatabases:
+			v.SupportsGlobalDatabases = new(bool)
+			return d.ReadBool(schemas.DBEngineVersion_SupportsGlobalDatabases, v.SupportsGlobalDatabases)
+		case schemas.DBEngineVersion_SupportsIntegrations:
+			v.SupportsIntegrations = new(bool)
+			return d.ReadBool(schemas.DBEngineVersion_SupportsIntegrations, v.SupportsIntegrations)
+		case schemas.DBEngineVersion_SupportsLimitlessDatabase:
+			v.SupportsLimitlessDatabase = new(bool)
+			return d.ReadBool(schemas.DBEngineVersion_SupportsLimitlessDatabase, v.SupportsLimitlessDatabase)
+		case schemas.DBEngineVersion_SupportsLocalWriteForwarding:
+			v.SupportsLocalWriteForwarding = new(bool)
+			return d.ReadBool(schemas.DBEngineVersion_SupportsLocalWriteForwarding, v.SupportsLocalWriteForwarding)
+		case schemas.DBEngineVersion_SupportsLogExportsToCloudwatchLogs:
+			v.SupportsLogExportsToCloudwatchLogs = new(bool)
+			return d.ReadBool(schemas.DBEngineVersion_SupportsLogExportsToCloudwatchLogs, v.SupportsLogExportsToCloudwatchLogs)
+		case schemas.DBEngineVersion_SupportsParallelQuery:
+			v.SupportsParallelQuery = new(bool)
+			return d.ReadBool(schemas.DBEngineVersion_SupportsParallelQuery, v.SupportsParallelQuery)
+		case schemas.DBEngineVersion_SupportsReadReplica:
+			v.SupportsReadReplica = new(bool)
+			return d.ReadBool(schemas.DBEngineVersion_SupportsReadReplica, v.SupportsReadReplica)
+		case schemas.DBEngineVersion_TagList:
+			return deserializeTagList(d, schemas.DBEngineVersion_TagList, &v.TagList)
+		case schemas.DBEngineVersion_ValidUpgradeTarget:
+			return deserializeValidUpgradeTargetList(d, schemas.DBEngineVersion_ValidUpgradeTarget, &v.ValidUpgradeTarget)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyCustomDBEngineVersionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyCustomDBEngineVersion, schemas.ModifyCustomDBEngineVersionMessage, schemas.DBEngineVersion)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpModifyCustomDBEngineVersion{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyCustomDBEngineVersion, schemas.ModifyCustomDBEngineVersionMessage, schemas.DBEngineVersion), output: &ModifyCustomDBEngineVersionOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpModifyCustomDBEngineVersion{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyCustomDBEngineVersion"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyCustomDBEngineVersionValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyCustomDBEngineVersion(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -361,22 +596,8 @@ func (c *Client) addOperationModifyCustomDBEngineVersionMiddlewares(stack *middl
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyCustomDBEngineVersion(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyCustomDBEngineVersion",
-	}
 }

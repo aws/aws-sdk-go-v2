@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -74,6 +73,33 @@ type DescribeSpotFleetRequestHistoryInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeSpotFleetRequestHistoryInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeSpotFleetRequestHistoryRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeSpotFleetRequestHistoryInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeSpotFleetRequestHistoryRequest_DryRun, *v.DryRun)
+	}
+	if v.EventType != "" {
+		s.WriteString(schemas.DescribeSpotFleetRequestHistoryRequest_EventType, string(v.EventType))
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeSpotFleetRequestHistoryRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeSpotFleetRequestHistoryRequest_NextToken, *v.NextToken)
+	}
+	if v.SpotFleetRequestId != nil {
+		s.WriteString(schemas.DescribeSpotFleetRequestHistoryRequest_SpotFleetRequestId, *v.SpotFleetRequestId)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.DescribeSpotFleetRequestHistoryRequest_StartTime, *v.StartTime)
+	}
+}
+
 // Contains the output of DescribeSpotFleetRequestHistory.
 type DescribeSpotFleetRequestHistoryOutput struct {
 
@@ -103,77 +129,71 @@ type DescribeSpotFleetRequestHistoryOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeSpotFleetRequestHistoryOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeSpotFleetRequestHistoryResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeSpotFleetRequestHistoryOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HistoryRecords != nil {
+		serializeHistoryRecords(s, schemas.DescribeSpotFleetRequestHistoryResponse_HistoryRecords, v.HistoryRecords)
+	}
+	if v.LastEvaluatedTime != nil {
+		s.WriteTime(schemas.DescribeSpotFleetRequestHistoryResponse_LastEvaluatedTime, *v.LastEvaluatedTime)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeSpotFleetRequestHistoryResponse_NextToken, *v.NextToken)
+	}
+	if v.SpotFleetRequestId != nil {
+		s.WriteString(schemas.DescribeSpotFleetRequestHistoryResponse_SpotFleetRequestId, *v.SpotFleetRequestId)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.DescribeSpotFleetRequestHistoryResponse_StartTime, *v.StartTime)
+	}
+}
+func (v *DescribeSpotFleetRequestHistoryOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeSpotFleetRequestHistoryResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeSpotFleetRequestHistoryResponse_HistoryRecords:
+			return deserializeHistoryRecords(d, schemas.DescribeSpotFleetRequestHistoryResponse_HistoryRecords, &v.HistoryRecords)
+		case schemas.DescribeSpotFleetRequestHistoryResponse_LastEvaluatedTime:
+			v.LastEvaluatedTime = new(time.Time)
+			return d.ReadTime(schemas.DescribeSpotFleetRequestHistoryResponse_LastEvaluatedTime, v.LastEvaluatedTime)
+		case schemas.DescribeSpotFleetRequestHistoryResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeSpotFleetRequestHistoryResponse_NextToken, v.NextToken)
+		case schemas.DescribeSpotFleetRequestHistoryResponse_SpotFleetRequestId:
+			v.SpotFleetRequestId = new(string)
+			return d.ReadString(schemas.DescribeSpotFleetRequestHistoryResponse_SpotFleetRequestId, v.SpotFleetRequestId)
+		case schemas.DescribeSpotFleetRequestHistoryResponse_StartTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.DescribeSpotFleetRequestHistoryResponse_StartTime, v.StartTime)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeSpotFleetRequestHistoryMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeSpotFleetRequestHistory, schemas.DescribeSpotFleetRequestHistoryRequest, schemas.DescribeSpotFleetRequestHistoryResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeSpotFleetRequestHistory{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeSpotFleetRequestHistory, schemas.DescribeSpotFleetRequestHistoryRequest, schemas.DescribeSpotFleetRequestHistoryResponse), output: &DescribeSpotFleetRequestHistoryOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeSpotFleetRequestHistory{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeSpotFleetRequestHistory"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeSpotFleetRequestHistoryValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeSpotFleetRequestHistory(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -188,22 +208,8 @@ func (c *Client) addOperationDescribeSpotFleetRequestHistoryMiddlewares(stack *m
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDescribeSpotFleetRequestHistory(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeSpotFleetRequestHistory",
-	}
 }

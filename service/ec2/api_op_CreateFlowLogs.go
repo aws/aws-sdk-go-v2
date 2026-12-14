@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates one or more flow logs to capture information about IP traffic for a
@@ -48,7 +47,7 @@ type CreateFlowLogsInput struct {
 	// The IDs of the resources to monitor. For example, if the resource type is VPC ,
 	// specify the IDs of the VPCs.
 	//
-	// Constraints: Maximum of 25 for transit gateway resource types. Maximum of 1000
+	// Constraints: Maximum of 25 for transit gateway resource types. Maximum of 300
 	// for the other resource types.
 	//
 	// This member is required.
@@ -117,12 +116,14 @@ type CreateFlowLogsInput struct {
 	// which they should appear. If you omit this parameter, the flow log is created
 	// using the default format. If you specify this parameter, you must include at
 	// least one field. For more information about the available fields, see [Flow log records]in the
-	// Amazon VPC User Guide or [Transit Gateway Flow Log records]in the Amazon Web Services Transit Gateway Guide.
+	// Amazon VPC User Guide, [Transit Gateway Flow Log records]in the Amazon Web Services Transit Gateway Guide, or [Cloud WAN Flow Log records] in
+	// the Amazon Web Services Cloud WAN User Guide.
 	//
 	// Specify the fields using the ${field-id} format, separated by spaces.
 	//
 	// [Flow log records]: https://docs.aws.amazon.com/vpc/latest/userguide/flow-log-records.html
 	// [Transit Gateway Flow Log records]: https://docs.aws.amazon.com/vpc/latest/tgw/tgw-flow-logs.html#flow-log-records
+	// [Cloud WAN Flow Log records]: https://docs.aws.amazon.com/network-manager/latest/cloudwan/cwan-flow-logs.html
 	LogFormat *string
 
 	// The name of a new or existing CloudWatch Logs log group where Amazon EC2
@@ -134,7 +135,7 @@ type CreateFlowLogsInput struct {
 	// The maximum interval of time during which a flow of packets is captured and
 	// aggregated into a flow log record. The possible values are 60 seconds (1 minute)
 	// or 600 seconds (10 minutes). This parameter must be 60 seconds for transit
-	// gateway resource types.
+	// gateway and Cloud WAN resource types.
 	//
 	// When a network interface is attached to a [Nitro-based instance], the aggregation interval is always
 	// 60 seconds or less, regardless of the value that you specify.
@@ -144,15 +145,75 @@ type CreateFlowLogsInput struct {
 	// [Nitro-based instance]: https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html
 	MaxAggregationInterval *int32
 
+	// The tag configuration associated with the Flow Logs Amazon EC2 Tags feature
+	// fields in your custom log format.
+	TagFieldSpecifications []types.TagFieldSpecificationRequest
+
 	// The tags to apply to the flow logs.
 	TagSpecifications []types.TagSpecification
 
 	// The type of traffic to monitor (accepted traffic, rejected traffic, or all
-	// traffic). This parameter is not supported for transit gateway resource types. It
-	// is required for the other resource types.
+	// traffic). This parameter is not supported for transit gateway or Cloud WAN
+	// resource types. It is required for the other resource types.
 	TrafficType types.TrafficType
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateFlowLogsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateFlowLogsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateFlowLogsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateFlowLogsRequest_ClientToken, *v.ClientToken)
+	}
+	if v.DeliverCrossAccountRole != nil {
+		s.WriteString(schemas.CreateFlowLogsRequest_DeliverCrossAccountRole, *v.DeliverCrossAccountRole)
+	}
+	if v.DeliverLogsPermissionArn != nil {
+		s.WriteString(schemas.CreateFlowLogsRequest_DeliverLogsPermissionArn, *v.DeliverLogsPermissionArn)
+	}
+	if v.DestinationOptions != nil {
+		s.WriteStruct(schemas.CreateFlowLogsRequest_DestinationOptions)
+		v.DestinationOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateFlowLogsRequest_DryRun, *v.DryRun)
+	}
+	if v.LogDestination != nil {
+		s.WriteString(schemas.CreateFlowLogsRequest_LogDestination, *v.LogDestination)
+	}
+	if v.LogDestinationType != "" {
+		s.WriteString(schemas.CreateFlowLogsRequest_LogDestinationType, string(v.LogDestinationType))
+	}
+	if v.LogFormat != nil {
+		s.WriteString(schemas.CreateFlowLogsRequest_LogFormat, *v.LogFormat)
+	}
+	if v.LogGroupName != nil {
+		s.WriteString(schemas.CreateFlowLogsRequest_LogGroupName, *v.LogGroupName)
+	}
+	if v.MaxAggregationInterval != nil {
+		s.WriteInt32(schemas.CreateFlowLogsRequest_MaxAggregationInterval, *v.MaxAggregationInterval)
+	}
+	if v.ResourceIds != nil {
+		serializeFlowLogResourceIds(s, schemas.CreateFlowLogsRequest_ResourceIds, v.ResourceIds)
+	}
+	if v.ResourceType != "" {
+		s.WriteString(schemas.CreateFlowLogsRequest_ResourceType, string(v.ResourceType))
+	}
+	if v.TagFieldSpecifications != nil {
+		serializeTagFieldSpecificationListRequest(s, schemas.CreateFlowLogsRequest_TagFieldSpecifications, v.TagFieldSpecifications)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateFlowLogsRequest_TagSpecifications, v.TagSpecifications)
+	}
+	if v.TrafficType != "" {
+		s.WriteString(schemas.CreateFlowLogsRequest_TrafficType, string(v.TrafficType))
+	}
 }
 
 type CreateFlowLogsOutput struct {
@@ -173,77 +234,58 @@ type CreateFlowLogsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateFlowLogsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateFlowLogsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateFlowLogsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateFlowLogsResult_ClientToken, *v.ClientToken)
+	}
+	if v.FlowLogIds != nil {
+		serializeValueStringList(s, schemas.CreateFlowLogsResult_FlowLogIds, v.FlowLogIds)
+	}
+	if v.Unsuccessful != nil {
+		serializeUnsuccessfulItemSet(s, schemas.CreateFlowLogsResult_Unsuccessful, v.Unsuccessful)
+	}
+}
+func (v *CreateFlowLogsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateFlowLogsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateFlowLogsResult_ClientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.CreateFlowLogsResult_ClientToken, v.ClientToken)
+		case schemas.CreateFlowLogsResult_FlowLogIds:
+			return deserializeValueStringList(d, schemas.CreateFlowLogsResult_FlowLogIds, &v.FlowLogIds)
+		case schemas.CreateFlowLogsResult_Unsuccessful:
+			return deserializeUnsuccessfulItemSet(d, schemas.CreateFlowLogsResult_Unsuccessful, &v.Unsuccessful)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateFlowLogsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateFlowLogs, schemas.CreateFlowLogsRequest, schemas.CreateFlowLogsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateFlowLogs{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateFlowLogs, schemas.CreateFlowLogsRequest, schemas.CreateFlowLogsResult), output: &CreateFlowLogsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateFlowLogs{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateFlowLogs"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateFlowLogsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateFlowLogs(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -258,22 +300,8 @@ func (c *Client) addOperationCreateFlowLogsMiddlewares(stack *middleware.Stack, 
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateFlowLogs(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateFlowLogs",
-	}
 }

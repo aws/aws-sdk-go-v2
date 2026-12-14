@@ -2,6 +2,161 @@
 
 package types
 
+type BedrockApi string
+
+// Enum values for BedrockApi
+const (
+	BedrockApiInvokeModel BedrockApi = "INVOKE_MODEL"
+)
+
+// Values returns all known values for BedrockApi. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BedrockApi) Values() []BedrockApi {
+	return []BedrockApi{
+		"INVOKE_MODEL",
+	}
+}
+
+type ContextType string
+
+// Enum values for ContextType
+const (
+	ContextTypeFrames             ContextType = "FRAMES"
+	ContextTypeSubtitles          ContextType = "SUBTITLES"
+	ContextTypeContextualMetadata ContextType = "CONTEXTUAL_METADATA"
+	ContextTypeClipMetadata       ContextType = "CLIP_METADATA"
+)
+
+// Values returns all known values for ContextType. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContextType) Values() []ContextType {
+	return []ContextType{
+		"FRAMES",
+		"SUBTITLES",
+		"CONTEXTUAL_METADATA",
+		"CLIP_METADATA",
+	}
+}
+
+type DataSourceSport string
+
+// Enum values for DataSourceSport
+const (
+	DataSourceSportBasketball       DataSourceSport = "basketball"
+	DataSourceSportAmericanFootball DataSourceSport = "american-football"
+	DataSourceSportIceHockey        DataSourceSport = "ice-hockey"
+	DataSourceSportSoccer           DataSourceSport = "soccer"
+)
+
+// Values returns all known values for DataSourceSport. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DataSourceSport) Values() []DataSourceSport {
+	return []DataSourceSport{
+		"basketball",
+		"american-football",
+		"ice-hockey",
+		"soccer",
+	}
+}
+
+type DictionaryLanguage string
+
+// Enum values for DictionaryLanguage
+const (
+	DictionaryLanguageEng DictionaryLanguage = "eng"
+	DictionaryLanguageFra DictionaryLanguage = "fra"
+	DictionaryLanguageIta DictionaryLanguage = "ita"
+	DictionaryLanguageDeu DictionaryLanguage = "deu"
+	DictionaryLanguageSpa DictionaryLanguage = "spa"
+	DictionaryLanguagePor DictionaryLanguage = "por"
+	DictionaryLanguageAra DictionaryLanguage = "ara"
+)
+
+// Values returns all known values for DictionaryLanguage. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DictionaryLanguage) Values() []DictionaryLanguage {
+	return []DictionaryLanguage{
+		"eng",
+		"fra",
+		"ita",
+		"deu",
+		"spa",
+		"por",
+		"ara",
+	}
+}
+
+type DictionaryStatus string
+
+// Enum values for DictionaryStatus
+const (
+	DictionaryStatusCreating   DictionaryStatus = "CREATING"
+	DictionaryStatusAvailable  DictionaryStatus = "AVAILABLE"
+	DictionaryStatusReferenced DictionaryStatus = "REFERENCED"
+	DictionaryStatusDeleting   DictionaryStatus = "DELETING"
+	DictionaryStatusDeleted    DictionaryStatus = "DELETED"
+)
+
+// Values returns all known values for DictionaryStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DictionaryStatus) Values() []DictionaryStatus {
+	return []DictionaryStatus{
+		"CREATING",
+		"AVAILABLE",
+		"REFERENCED",
+		"DELETING",
+		"DELETED",
+	}
+}
+
+type EventBridgeDeliveryMode string
+
+// Enum values for EventBridgeDeliveryMode
+const (
+	EventBridgeDeliveryModeEnabled  EventBridgeDeliveryMode = "ENABLED"
+	EventBridgeDeliveryModeDisabled EventBridgeDeliveryMode = "DISABLED"
+)
+
+// Values returns all known values for EventBridgeDeliveryMode. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EventBridgeDeliveryMode) Values() []EventBridgeDeliveryMode {
+	return []EventBridgeDeliveryMode{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
+type ExtendedAnalysisMode string
+
+// Enum values for ExtendedAnalysisMode
+const (
+	ExtendedAnalysisModeEnabled  ExtendedAnalysisMode = "ENABLED"
+	ExtendedAnalysisModeDisabled ExtendedAnalysisMode = "DISABLED"
+)
+
+// Values returns all known values for ExtendedAnalysisMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ExtendedAnalysisMode) Values() []ExtendedAnalysisMode {
+	return []ExtendedAnalysisMode{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
 type FeedStatus string
 
 // Enum values for FeedStatus
@@ -31,6 +186,69 @@ func (FeedStatus) Values() []FeedStatus {
 	}
 }
 
+type FilterName string
+
+// Enum values for FilterName
+const (
+	FilterNameCompetitor FilterName = "COMPETITOR"
+)
+
+// Values returns all known values for FilterName. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FilterName) Values() []FilterName {
+	return []FilterName{
+		"COMPETITOR",
+	}
+}
+
+type FrameSamplingMode string
+
+// Enum values for FrameSamplingMode
+const (
+	FrameSamplingModeFirst   FrameSamplingMode = "FIRST"
+	FrameSamplingModeUniform FrameSamplingMode = "UNIFORM"
+	FrameSamplingModeLast    FrameSamplingMode = "LAST"
+)
+
+// Values returns all known values for FrameSamplingMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FrameSamplingMode) Values() []FrameSamplingMode {
+	return []FrameSamplingMode{
+		"FIRST",
+		"UNIFORM",
+		"LAST",
+	}
+}
+
+type FunctionStatus string
+
+// Enum values for FunctionStatus
+const (
+	FunctionStatusCreating   FunctionStatus = "CREATING"
+	FunctionStatusAvailable  FunctionStatus = "AVAILABLE"
+	FunctionStatusReferenced FunctionStatus = "REFERENCED"
+	FunctionStatusDeleting   FunctionStatus = "DELETING"
+	FunctionStatusDeleted    FunctionStatus = "DELETED"
+)
+
+// Values returns all known values for FunctionStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FunctionStatus) Values() []FunctionStatus {
+	return []FunctionStatus{
+		"CREATING",
+		"AVAILABLE",
+		"REFERENCED",
+		"DELETING",
+		"DELETED",
+	}
+}
+
 type OutputStatus string
 
 // Enum values for OutputStatus
@@ -47,5 +265,120 @@ func (OutputStatus) Values() []OutputStatus {
 	return []OutputStatus{
 		"ENABLED",
 		"DISABLED",
+	}
+}
+
+type ProfanityFilterMode string
+
+// Enum values for ProfanityFilterMode
+const (
+	ProfanityFilterModeDisabled ProfanityFilterMode = "DISABLED"
+	ProfanityFilterModeCensor   ProfanityFilterMode = "CENSOR"
+	ProfanityFilterModeDrop     ProfanityFilterMode = "DROP"
+)
+
+// Values returns all known values for ProfanityFilterMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ProfanityFilterMode) Values() []ProfanityFilterMode {
+	return []ProfanityFilterMode{
+		"DISABLED",
+		"CENSOR",
+		"DROP",
+	}
+}
+
+type ScheduleActionErrorCode string
+
+// Enum values for ScheduleActionErrorCode
+const (
+	ScheduleActionErrorCodeInvalidActionTarget ScheduleActionErrorCode = "INVALID_ACTION_TARGET"
+	ScheduleActionErrorCodeInternalError       ScheduleActionErrorCode = "INTERNAL_ERROR"
+)
+
+// Values returns all known values for ScheduleActionErrorCode. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ScheduleActionErrorCode) Values() []ScheduleActionErrorCode {
+	return []ScheduleActionErrorCode{
+		"INVALID_ACTION_TARGET",
+		"INTERNAL_ERROR",
+	}
+}
+
+type ScheduleActionStatus string
+
+// Enum values for ScheduleActionStatus
+const (
+	ScheduleActionStatusPending   ScheduleActionStatus = "PENDING"
+	ScheduleActionStatusCompleted ScheduleActionStatus = "COMPLETED"
+	ScheduleActionStatusFailed    ScheduleActionStatus = "FAILED"
+)
+
+// Values returns all known values for ScheduleActionStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ScheduleActionStatus) Values() []ScheduleActionStatus {
+	return []ScheduleActionStatus{
+		"PENDING",
+		"COMPLETED",
+		"FAILED",
+	}
+}
+
+type SummaryGenerationMode string
+
+// Enum values for SummaryGenerationMode
+const (
+	SummaryGenerationModeEnabled  SummaryGenerationMode = "ENABLED"
+	SummaryGenerationModeDisabled SummaryGenerationMode = "DISABLED"
+)
+
+// Values returns all known values for SummaryGenerationMode. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SummaryGenerationMode) Values() []SummaryGenerationMode {
+	return []SummaryGenerationMode{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
+type TranscriptionLanguage string
+
+// Enum values for TranscriptionLanguage
+const (
+	TranscriptionLanguageEng   TranscriptionLanguage = "eng"
+	TranscriptionLanguageEngAu TranscriptionLanguage = "eng-au"
+	TranscriptionLanguageEngGb TranscriptionLanguage = "eng-gb"
+	TranscriptionLanguageEngUs TranscriptionLanguage = "eng-us"
+	TranscriptionLanguageFra   TranscriptionLanguage = "fra"
+	TranscriptionLanguageIta   TranscriptionLanguage = "ita"
+	TranscriptionLanguageDeu   TranscriptionLanguage = "deu"
+	TranscriptionLanguageSpa   TranscriptionLanguage = "spa"
+	TranscriptionLanguagePor   TranscriptionLanguage = "por"
+	TranscriptionLanguageAra   TranscriptionLanguage = "ara"
+)
+
+// Values returns all known values for TranscriptionLanguage. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TranscriptionLanguage) Values() []TranscriptionLanguage {
+	return []TranscriptionLanguage{
+		"eng",
+		"eng-au",
+		"eng-gb",
+		"eng-us",
+		"fra",
+		"ita",
+		"deu",
+		"spa",
+		"por",
+		"ara",
 	}
 }

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetGroupsForCapacityReservationResponse><capacityReservationGroupSet><item><groupArn>__GroupArn__</groupArn><ownerId>__OwnerId__</ownerId></item><item><groupArn>__GroupArn__</groupArn><ownerId>__OwnerId__</ownerId></item></capacityReservationGroupSet><nextToken>__NextToken__</nextToken></GetGroupsForCapacityReservationResponse>

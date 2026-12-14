@@ -4,14 +4,20 @@ package storagegateway
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/storagegateway/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Updates the gateway virtual machine (VM) software. The request immediately
-// triggers the software update.
+// triggers the software update. By default, the gateway updates to the latest
+// software version that is available to it. To update the gateway to a specific
+// software version that was already made available to it instead, specify
+// TargetSoftwareVersion . You can't specify TargetSoftwareVersion for Amazon FSx
+// File Gateway.
+//
+// For information about the software versions for each gateway type, see the
+// release notes in the [Amazon S3 File Gateway User Guide], the [Volume Gateway User Guide], or the [Tape Gateway User Guide].
 //
 // When you make this request, you get a 200 OK success response immediately.
 // However, it might take some time for the update to complete. You can call DescribeGatewayInformationto
@@ -22,8 +28,11 @@ import (
 // Initiators' timeouts. For more information about increasing iSCSI Initiator
 // timeouts for Windows and Linux, see [Customizing your Windows iSCSI settings]and [Customizing your Linux iSCSI settings], respectively.
 //
+// [Tape Gateway User Guide]: https://docs.aws.amazon.com/storagegateway/latest/tgw/release-notes.html
 // [Customizing your Linux iSCSI settings]: https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorRedHatClient.html#CustomizeLinuxiSCSISettings
+// [Amazon S3 File Gateway User Guide]: https://docs.aws.amazon.com/filegateway/latest/files3/release-notes.html
 // [Customizing your Windows iSCSI settings]: https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorWindowsClient.html#CustomizeWindowsiSCSISettings
+// [Volume Gateway User Guide]: https://docs.aws.amazon.com/storagegateway/latest/vgw/release-notes.html
 func (c *Client) UpdateGatewaySoftwareNow(ctx context.Context, params *UpdateGatewaySoftwareNowInput, optFns ...func(*Options)) (*UpdateGatewaySoftwareNowOutput, error) {
 	if params == nil {
 		params = &UpdateGatewaySoftwareNowInput{}
@@ -49,7 +58,25 @@ type UpdateGatewaySoftwareNowInput struct {
 	// This member is required.
 	GatewayARN *string
 
+	// The available software version that you want to update the gateway to.
+	TargetSoftwareVersion *string
+
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateGatewaySoftwareNowInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateGatewaySoftwareNowInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateGatewaySoftwareNowInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GatewayARN != nil {
+		s.WriteString(schemas.UpdateGatewaySoftwareNowInput_GatewayARN, *v.GatewayARN)
+	}
+	if v.TargetSoftwareVersion != nil {
+		s.WriteString(schemas.UpdateGatewaySoftwareNowInput_TargetSoftwareVersion, *v.TargetSoftwareVersion)
+	}
 }
 
 // A JSON object containing the Amazon Resource Name (ARN) of the gateway that was
@@ -60,83 +87,63 @@ type UpdateGatewaySoftwareNowOutput struct {
 	// list of gateways for your account and Amazon Web Services Region.
 	GatewayARN *string
 
+	// The available software version that you want to update the gateway to.
+	TargetSoftwareVersion *string
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateGatewaySoftwareNowOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateGatewaySoftwareNowOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateGatewaySoftwareNowOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GatewayARN != nil {
+		s.WriteString(schemas.UpdateGatewaySoftwareNowOutput_GatewayARN, *v.GatewayARN)
+	}
+	if v.TargetSoftwareVersion != nil {
+		s.WriteString(schemas.UpdateGatewaySoftwareNowOutput_TargetSoftwareVersion, *v.TargetSoftwareVersion)
+	}
+}
+func (v *UpdateGatewaySoftwareNowOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateGatewaySoftwareNowOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateGatewaySoftwareNowOutput_GatewayARN:
+			v.GatewayARN = new(string)
+			return d.ReadString(schemas.UpdateGatewaySoftwareNowOutput_GatewayARN, v.GatewayARN)
+		case schemas.UpdateGatewaySoftwareNowOutput_TargetSoftwareVersion:
+			v.TargetSoftwareVersion = new(string)
+			return d.ReadString(schemas.UpdateGatewaySoftwareNowOutput_TargetSoftwareVersion, v.TargetSoftwareVersion)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateGatewaySoftwareNowMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateGatewaySoftwareNow, schemas.UpdateGatewaySoftwareNowInput, schemas.UpdateGatewaySoftwareNowOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpUpdateGatewaySoftwareNow{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateGatewaySoftwareNow, schemas.UpdateGatewaySoftwareNowInput, schemas.UpdateGatewaySoftwareNowOutput), output: &UpdateGatewaySoftwareNowOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpUpdateGatewaySoftwareNow{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateGatewaySoftwareNow"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateGatewaySoftwareNowValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateGatewaySoftwareNow(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -151,22 +158,8 @@ func (c *Client) addOperationUpdateGatewaySoftwareNowMiddlewares(stack *middlewa
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateGatewaySoftwareNow(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateGatewaySoftwareNow",
-	}
 }

@@ -50,3 +50,29 @@ func GetAttemptSkewContext(ctx context.Context) time.Duration {
 	x, _ := middleware.GetStackValue(ctx, clockSkew{}).(time.Duration)
 	return x
 }
+
+type longPollingKey struct{}
+
+// SetIsLongPolling marks the operation as long-polling on the context.
+func SetIsLongPolling(ctx context.Context, v bool) context.Context {
+	return middleware.WithStackValue(ctx, longPollingKey{}, v)
+}
+
+// GetIsLongPolling returns whether the operation is long-polling.
+func GetIsLongPolling(ctx context.Context) bool {
+	v, _ := middleware.GetStackValue(ctx, longPollingKey{}).(bool)
+	return v
+}
+
+type staleAccessKeyIDKey struct{}
+
+// SetStaleAccessKeyID records the access key ID the credentials cache is replacing, so a provider with its own cache fetches new credentials.
+func SetStaleAccessKeyID(ctx context.Context, v string) context.Context {
+	return middleware.WithStackValue(ctx, staleAccessKeyIDKey{}, v)
+}
+
+// GetStaleAccessKeyID returns the access key ID the credentials cache is replacing, or "" if it isn't refreshing.
+func GetStaleAccessKeyID(ctx context.Context) string {
+	v, _ := middleware.GetStackValue(ctx, staleAccessKeyIDKey{}).(string)
+	return v
+}

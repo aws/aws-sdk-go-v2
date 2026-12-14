@@ -1,0 +1,3 @@
+GET /capacity-reservations?MaxResults=1&NextToken=__NextToken__
+
+

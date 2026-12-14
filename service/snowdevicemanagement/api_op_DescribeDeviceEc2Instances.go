@@ -4,11 +4,10 @@ package snowdevicemanagement
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/snowdevicemanagement/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/snowdevicemanagement/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Checks the current state of the Amazon EC2 instances. The output is similar to
@@ -44,6 +43,33 @@ type DescribeDeviceEc2InstancesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeDeviceEc2InstancesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeDeviceEc2Input)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeDeviceEc2InstancesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InstanceIds != nil {
+		serializeInstanceIdsList(s, schemas.DescribeDeviceEc2Input_instanceIds, v.InstanceIds)
+	}
+	if v.ManagedDeviceId != nil {
+		s.WriteString(schemas.DescribeDeviceEc2Input_managedDeviceId, *v.ManagedDeviceId)
+	}
+}
+func (v *DescribeDeviceEc2InstancesInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeDeviceEc2Input, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeDeviceEc2Input_instanceIds:
+			return deserializeInstanceIdsList(d, schemas.DescribeDeviceEc2Input_instanceIds, &v.InstanceIds)
+		case schemas.DescribeDeviceEc2Input_managedDeviceId:
+			v.ManagedDeviceId = new(string)
+			return d.ReadString(schemas.DescribeDeviceEc2Input_managedDeviceId, v.ManagedDeviceId)
+		}
+		return nil
+	})
+}
+
 type DescribeDeviceEc2InstancesOutput struct {
 
 	// A list of structures containing information about each instance.
@@ -55,77 +81,47 @@ type DescribeDeviceEc2InstancesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeDeviceEc2InstancesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeDeviceEc2Output)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeDeviceEc2InstancesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Instances != nil {
+		serializeInstanceSummaryList(s, schemas.DescribeDeviceEc2Output_instances, v.Instances)
+	}
+}
+func (v *DescribeDeviceEc2InstancesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeDeviceEc2Output, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeDeviceEc2Output_instances:
+			return deserializeInstanceSummaryList(d, schemas.DescribeDeviceEc2Output_instances, &v.Instances)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeDeviceEc2InstancesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeDeviceEc2Instances, schemas.DescribeDeviceEc2Input, schemas.DescribeDeviceEc2Output)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpDescribeDeviceEc2Instances{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeDeviceEc2Instances, schemas.DescribeDeviceEc2Input, schemas.DescribeDeviceEc2Output), output: &DescribeDeviceEc2InstancesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpDescribeDeviceEc2Instances{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeDeviceEc2Instances"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeDeviceEc2InstancesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeDeviceEc2Instances(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -140,22 +136,8 @@ func (c *Client) addOperationDescribeDeviceEc2InstancesMiddlewares(stack *middle
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDescribeDeviceEc2Instances(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeDeviceEc2Instances",
-	}
 }

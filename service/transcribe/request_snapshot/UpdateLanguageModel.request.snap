@@ -1,0 +1,7 @@
+POST /service/Transcribe/operation/UpdateLanguageModel
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿qDataAccessRoleArnu__DataAccessRoleArn__wEncryptionConfiguration¿tKMSEncryptionContext¿dkey0i__Value__ÿfKMSKeyj__KMSKey__ÿiModelNamem__ModelName__ÿ

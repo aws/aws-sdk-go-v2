@@ -1,0 +1,7 @@
+POST /service/CodePipeline_20150709/operation/AcknowledgeJob
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿ejobIdi__JobId__enoncei__Nonce__ÿ

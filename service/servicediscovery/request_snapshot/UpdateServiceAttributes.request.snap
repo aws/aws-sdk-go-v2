@@ -1,0 +1,7 @@
+POST /service/Route53AutoNaming_v20170314/operation/UpdateServiceAttributes
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿jAttributes¿dkey0i__Value__ÿiServiceIdm__ServiceId__ÿ

@@ -1,0 +1,7 @@
+POST /service/Comprehend_20171127/operation/UpdateFlywheel
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nActiveModelArnr__ActiveModelArn__qDataAccessRoleArnu__DataAccessRoleArn__rDataSecurityConfig¿mModelKmsKeyIdq__ModelKmsKeyId__nVolumeKmsKeyIdr__VolumeKmsKeyId__iVpcConfig¿pSecurityGroupIdsŸj__Member__j__Member__ÿgSubnetsŸj__Member__j__Member__ÿÿÿkFlywheelArno__FlywheelArn__ÿ

@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies the specified attribute of the specified AMI. You can specify only one
@@ -105,6 +104,60 @@ type ModifyImageAttributeInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyImageAttributeInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyImageAttributeRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyImageAttributeInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attribute != nil {
+		s.WriteString(schemas.ModifyImageAttributeRequest_Attribute, *v.Attribute)
+	}
+	if v.Description != nil {
+		s.WriteStruct(schemas.ModifyImageAttributeRequest_Description)
+		v.Description.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyImageAttributeRequest_DryRun, *v.DryRun)
+	}
+	if v.ImageId != nil {
+		s.WriteString(schemas.ModifyImageAttributeRequest_ImageId, *v.ImageId)
+	}
+	if v.ImdsSupport != nil {
+		s.WriteStruct(schemas.ModifyImageAttributeRequest_ImdsSupport)
+		v.ImdsSupport.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LaunchPermission != nil {
+		s.WriteStruct(schemas.ModifyImageAttributeRequest_LaunchPermission)
+		v.LaunchPermission.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OperationType != "" {
+		s.WriteString(schemas.ModifyImageAttributeRequest_OperationType, string(v.OperationType))
+	}
+	if v.OrganizationArns != nil {
+		serializeOrganizationArnStringList(s, schemas.ModifyImageAttributeRequest_OrganizationArns, v.OrganizationArns)
+	}
+	if v.OrganizationalUnitArns != nil {
+		serializeOrganizationalUnitArnStringList(s, schemas.ModifyImageAttributeRequest_OrganizationalUnitArns, v.OrganizationalUnitArns)
+	}
+	if v.ProductCodes != nil {
+		serializeProductCodeStringList(s, schemas.ModifyImageAttributeRequest_ProductCodes, v.ProductCodes)
+	}
+	if v.UserGroups != nil {
+		serializeUserGroupStringList(s, schemas.ModifyImageAttributeRequest_UserGroups, v.UserGroups)
+	}
+	if v.UserIds != nil {
+		serializeUserIdStringList(s, schemas.ModifyImageAttributeRequest_UserIds, v.UserIds)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.ModifyImageAttributeRequest_Value, *v.Value)
+	}
+}
+
 type ModifyImageAttributeOutput struct {
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -112,77 +165,42 @@ type ModifyImageAttributeOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyImageAttributeOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyImageAttributeOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *ModifyImageAttributeOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyImageAttributeMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyImageAttribute, schemas.ModifyImageAttributeRequest, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyImageAttribute{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyImageAttribute, schemas.ModifyImageAttributeRequest, nil), output: &ModifyImageAttributeOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyImageAttribute{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyImageAttribute"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyImageAttributeValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyImageAttribute(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -197,22 +215,8 @@ func (c *Client) addOperationModifyImageAttributeMiddlewares(stack *middleware.S
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyImageAttribute(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyImageAttribute",
-	}
 }

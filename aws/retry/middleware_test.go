@@ -12,6 +12,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/aws/aws-sdk-go-v2/aws"
+	awsmiddle "github.com/aws/aws-sdk-go-v2/aws/middleware"
 	"github.com/aws/aws-sdk-go-v2/aws/ratelimit"
 	"github.com/aws/aws-sdk-go-v2/internal/sdk"
 	"github.com/aws/smithy-go/middleware"
@@ -502,46 +504,75 @@ func (e errorCodeImplementer) ErrorCode() string {
 }
 
 func TestClockSkew(t *testing.T) {
+	restoreSleep := sdk.TestingUseNopSleep()
+	defer restoreSleep()
+
 	cases := map[string]struct {
-		skew        time.Duration
-		err         error
-		shouldRetry bool
+		clientSkew   time.Duration
+		observedSkew time.Duration
+		err          error
+		disabled     bool
+		shouldRetry  bool
 	}{
 		"no skew and any error no retry": {
-			skew:        time.Duration(0),
-			err:         fmt.Errorf("any error"),
-			shouldRetry: false,
+			clientSkew:   time.Duration(0),
+			observedSkew: time.Duration(0),
+			err:          fmt.Errorf("any error"),
+			shouldRetry:  false,
 		},
 		"no skew wrong error code no retry": {
-			skew:        time.Duration(0),
-			err:         errorCodeImplementer{"any"},
-			shouldRetry: false,
+			clientSkew:   time.Duration(0),
+			observedSkew: time.Duration(0),
+			err:          errorCodeImplementer{"any"},
+			shouldRetry:  false,
 		},
 		"skewed retryable error code does retry": {
-			skew:        5 * time.Minute,
-			err:         errorCodeImplementer{"SignatureDoesNotMatch"},
-			shouldRetry: true,
+			clientSkew:   0,
+			observedSkew: 5 * time.Minute,
+			err:          errorCodeImplementer{"SignatureDoesNotMatch"},
+			shouldRetry:  true,
 		},
 		"low skew retryable error code no retry": {
-			skew:        3 * time.Minute,
-			err:         errorCodeImplementer{"SignatureDoesNotMatch"},
-			shouldRetry: false,
+			clientSkew:   0,
+			observedSkew: 3 * time.Minute,
+			err:          errorCodeImplementer{"SignatureDoesNotMatch"},
+			shouldRetry:  false,
+		},
+		"stale offset retries when candidate diverges from server": {
+			clientSkew:   5 * time.Minute,
+			observedSkew: 0,
+			err:          errorCodeImplementer{"SignatureDoesNotMatch"},
+			shouldRetry:  true,
+		},
+		"matching offset does not retry": {
+			clientSkew:   5 * time.Minute,
+			observedSkew: 5 * time.Minute,
+			err:          errorCodeImplementer{"SignatureDoesNotMatch"},
+			shouldRetry:  false,
+		},
+		"disabled does not retry skew error": {
+			clientSkew:   0,
+			observedSkew: 5 * time.Minute,
+			err:          errorCodeImplementer{"SignatureDoesNotMatch"},
+			disabled:     true,
+			shouldRetry:  false,
 		},
 	}
 	for name, tt := range cases {
 		t.Run(name, func(t *testing.T) {
 			skew := &atomic.Int64{}
-			skew.Store(tt.skew.Nanoseconds())
+			skew.Store(tt.clientSkew.Nanoseconds())
 			am := NewAttemptMiddleware(NewStandard(func(s *StandardOptions) {
 			}), func(i any) any { return i }, func(m *Attempt) {
 				m.ClientSkew = skew
+				m.DisableClockSkewCorrection = tt.disabled
 			})
 			ctx := context.Background()
 			_, metadata, err := am.HandleFinalize(ctx, middleware.FinalizeInput{}, middleware.FinalizeHandlerFunc(
 				func(ctx context.Context, in middleware.FinalizeInput) (
 					out middleware.FinalizeOutput, metadata middleware.Metadata, err error,
 				) {
-					return out, metadata, tt.err
+					return out, observedSkewMetadata(t, tt.observedSkew), tt.err
 				}))
 			if err == nil {
 				t.Errorf("Exected return from next middleware, got none")
@@ -564,6 +595,86 @@ func TestClockSkew(t *testing.T) {
 	}
 }
 
+// observedSkewMetadata returns response metadata populated as the
+// RecordResponseTiming middleware would for a response whose Date header
+// implies the given skew, so the retry layer observes that skew.
+func observedSkewMetadata(t *testing.T, skew time.Duration) middleware.Metadata {
+	t.Helper()
+
+	responseAt := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
+	restore := sdk.TestingUseReferenceTime(responseAt)
+	defer restore()
+
+	dateStr := responseAt.Add(skew).UTC().Format(http.TimeFormat)
+	_, md, _ := awsmiddle.RecordResponseTiming{}.HandleDeserialize(
+		context.Background(),
+		middleware.DeserializeInput{},
+		middleware.DeserializeHandlerFunc(func(ctx context.Context, in middleware.DeserializeInput) (
+			out middleware.DeserializeOutput, m middleware.Metadata, err error,
+		) {
+			out.RawResponse = &smithyhttp.Response{Response: &http.Response{
+				StatusCode: 200,
+				Header:     http.Header{"Date": []string{dateStr}},
+			}}
+			return out, m, nil
+		}),
+	)
+
+	return md
+}
+
+// TestRetryDelayAttemptValue verifies that the attempt value passed to
+// RetryDelay is the 1-based number of the attempt that failed: the first retry
+// passes 1, the second passes 2, etc. Custom retryers and backoffs rely on
+// this value.
+func TestRetryDelayAttemptValue(t *testing.T) {
+	restoreSleep := sdk.TestingUseNopSleep()
+	defer restoreSleep()
+
+	var recordedAttempts []int
+	retryer := NewStandard(func(o *StandardOptions) {
+		o.MaxAttempts = 4
+		o.Backoff = BackoffDelayerFunc(func(attempt int, err error) (time.Duration, error) {
+			recordedAttempts = append(recordedAttempts, attempt)
+			return 0, nil
+		})
+	})
+
+	am := NewAttemptMiddleware(retryer, func(i interface{}) interface{} {
+		return i
+	})
+
+	num := 0
+	handler := middleware.FinalizeHandlerFunc(
+		func(ctx context.Context, in middleware.FinalizeInput) (
+			out middleware.FinalizeOutput, metadata middleware.Metadata, err error,
+		) {
+			num++
+			if num < 4 {
+				return out, metadata, mockRetryableError{b: true}
+			}
+			return out, metadata, nil
+		})
+
+	_, _, err := am.HandleFinalize(context.Background(), middleware.FinalizeInput{}, handler)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	// After attempt 1 fails, RetryDelay is called with attempt=1.
+	// After attempt 2 fails, RetryDelay is called with attempt=2.
+	// After attempt 3 fails, RetryDelay is called with attempt=3.
+	expected := []int{1, 2, 3}
+	if len(recordedAttempts) != len(expected) {
+		t.Fatalf("expected %d RetryDelay calls, got %d", len(expected), len(recordedAttempts))
+	}
+	for i, exp := range expected {
+		if recordedAttempts[i] != exp {
+			t.Errorf("RetryDelay call %d: expected attempt=%d, got attempt=%d", i, exp, recordedAttempts[i])
+		}
+	}
+}
+
 // mockRawResponseKey is used to test the behavior when response metadata is
 // nested within the attempt request.
 type mockRawResponseKey struct{}
@@ -577,4 +688,91 @@ func cmpDiff(e, a interface{}) string {
 		return fmt.Sprintf("%v != %v", e, a)
 	}
 	return ""
+}
+
+// TestAttemptMiddleware_adaptiveMode verifies that with the adaptive retryer
+// the client rate limiter is updated after every attempt, and that the retry
+// quota only gets the no-retry increment when the first attempt succeeds.
+func TestAttemptMiddleware_adaptiveMode(t *testing.T) {
+	throttleErr := func() error {
+		return newRetry2026Error(retryTestResponse{statusCode: 400, errorCode: "Throttling"})
+	}
+
+	cases := map[string]struct {
+		drainTokens   uint
+		responses     []error
+		expectUpdates int64
+		expectQuota   uint
+	}{
+		"throttle, throttle, success": {
+			responses:     []error{throttleErr(), throttleErr(), nil},
+			expectUpdates: 3,
+			// -5 -5, then the success refunds only the last retry token.
+			expectQuota: 495,
+		},
+		"first attempt success": {
+			drainTokens:   14,
+			responses:     []error{nil},
+			expectUpdates: 1,
+			// +1 for the first attempt success.
+			expectQuota: 487,
+		},
+	}
+
+	for name, c := range cases {
+		t.Run(name, func(t *testing.T) {
+			restoreSleep := sdk.TestingUseNopSleep()
+			defer restoreSleep()
+
+			rl := ratelimit.NewTokenRateLimit(500)
+			if c.drainTokens > 0 {
+				if _, err := rl.GetToken(context.Background(), c.drainTokens); err != nil {
+					t.Fatalf("expect no error, got %v", err)
+				}
+			}
+
+			var updates atomic.Int64
+			retryer := NewAdaptiveMode(func(o *AdaptiveModeOptions) {
+				// Count limiter updates. Reports unknown so the limiter
+				// does not start to rate limit the test's attempts.
+				o.Throttles = []IsErrorThrottle{
+					IsErrorThrottleFunc(func(error) aws.Ternary {
+						updates.Add(1)
+						return aws.UnknownTernary
+					}),
+				}
+				o.StandardOptions = append(o.StandardOptions, func(so *StandardOptions) {
+					so.RateLimiter = rl
+				})
+			})
+
+			am := NewAttemptMiddleware(retryer, func(i interface{}) interface{} {
+				return i
+			})
+
+			var num int
+			handler := middleware.FinalizeHandlerFunc(
+				func(ctx context.Context, in middleware.FinalizeInput) (
+					out middleware.FinalizeOutput, metadata middleware.Metadata, err error,
+				) {
+					err = c.responses[num]
+					num++
+					return out, metadata, err
+				})
+
+			_, _, err := am.HandleFinalize(context.Background(), middleware.FinalizeInput{}, handler)
+			if err != nil {
+				t.Fatalf("expect no error, got %v", err)
+			}
+			if e, a := len(c.responses), num; e != a {
+				t.Errorf("expect %v attempts, got %v", e, a)
+			}
+			if e, a := c.expectUpdates, updates.Load(); e != a {
+				t.Errorf("expect %v rate limiter updates, got %v", e, a)
+			}
+			if e, a := c.expectQuota, rl.Remaining(); e != a {
+				t.Errorf("expect %v remaining retry tokens, got %v", e, a)
+			}
+		})
+	}
 }

@@ -4,11 +4,10 @@ package redshift
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/redshift/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/redshift/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Changes the size of the cluster. You can change the cluster's type, or change
@@ -24,9 +23,13 @@ import (
 //
 //   - dc2.8xlarge
 //
+//   - rg.large
+//
 //   - rg.xlarge
 //
 //   - rg.4xlarge
+//
+//   - rg.12xlarge
 //
 //   - ra3.large
 //
@@ -86,6 +89,64 @@ type ResizeClusterInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResizeClusterInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResizeClusterMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResizeClusterInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Classic != nil {
+		s.WriteBool(schemas.ResizeClusterMessage_Classic, *v.Classic)
+	}
+	if v.ClusterIdentifier != nil {
+		s.WriteString(schemas.ResizeClusterMessage_ClusterIdentifier, *v.ClusterIdentifier)
+	}
+	if v.ClusterType != nil {
+		s.WriteString(schemas.ResizeClusterMessage_ClusterType, *v.ClusterType)
+	}
+	if v.NodeType != nil {
+		s.WriteString(schemas.ResizeClusterMessage_NodeType, *v.NodeType)
+	}
+	if v.NumberOfNodes != nil {
+		s.WriteInt32(schemas.ResizeClusterMessage_NumberOfNodes, *v.NumberOfNodes)
+	}
+	if v.ReservedNodeId != nil {
+		s.WriteString(schemas.ResizeClusterMessage_ReservedNodeId, *v.ReservedNodeId)
+	}
+	if v.TargetReservedNodeOfferingId != nil {
+		s.WriteString(schemas.ResizeClusterMessage_TargetReservedNodeOfferingId, *v.TargetReservedNodeOfferingId)
+	}
+}
+func (v *ResizeClusterInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResizeClusterMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResizeClusterMessage_Classic:
+			v.Classic = new(bool)
+			return d.ReadBool(schemas.ResizeClusterMessage_Classic, v.Classic)
+		case schemas.ResizeClusterMessage_ClusterIdentifier:
+			v.ClusterIdentifier = new(string)
+			return d.ReadString(schemas.ResizeClusterMessage_ClusterIdentifier, v.ClusterIdentifier)
+		case schemas.ResizeClusterMessage_ClusterType:
+			v.ClusterType = new(string)
+			return d.ReadString(schemas.ResizeClusterMessage_ClusterType, v.ClusterType)
+		case schemas.ResizeClusterMessage_NodeType:
+			v.NodeType = new(string)
+			return d.ReadString(schemas.ResizeClusterMessage_NodeType, v.NodeType)
+		case schemas.ResizeClusterMessage_NumberOfNodes:
+			v.NumberOfNodes = new(int32)
+			return d.ReadInt32(schemas.ResizeClusterMessage_NumberOfNodes, v.NumberOfNodes)
+		case schemas.ResizeClusterMessage_ReservedNodeId:
+			v.ReservedNodeId = new(string)
+			return d.ReadString(schemas.ResizeClusterMessage_ReservedNodeId, v.ReservedNodeId)
+		case schemas.ResizeClusterMessage_TargetReservedNodeOfferingId:
+			v.TargetReservedNodeOfferingId = new(string)
+			return d.ReadString(schemas.ResizeClusterMessage_TargetReservedNodeOfferingId, v.TargetReservedNodeOfferingId)
+		}
+		return nil
+	})
+}
+
 type ResizeClusterOutput struct {
 
 	// Describes a cluster.
@@ -97,77 +158,50 @@ type ResizeClusterOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResizeClusterOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResizeClusterResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResizeClusterOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Cluster != nil {
+		s.WriteStruct(schemas.ResizeClusterResult_Cluster)
+		v.Cluster.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ResizeClusterOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResizeClusterResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResizeClusterResult_Cluster:
+			v.Cluster = &types.Cluster{}
+			return v.Cluster.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationResizeClusterMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ResizeCluster, schemas.ResizeClusterMessage, schemas.ResizeClusterResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpResizeCluster{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ResizeCluster, schemas.ResizeClusterMessage, schemas.ResizeClusterResult), output: &ResizeClusterOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpResizeCluster{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ResizeCluster"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpResizeClusterValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opResizeCluster(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -182,22 +216,8 @@ func (c *Client) addOperationResizeClusterMiddlewares(stack *middleware.Stack, o
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opResizeCluster(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ResizeCluster",
-	}
 }

@@ -3,7 +3,10 @@
 package types
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/rtbfabric/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
+	smithyprelude "github.com/aws/smithy-go/prelude"
 	"time"
 )
 
@@ -25,6 +28,14 @@ type ActionMemberHeaderTag struct {
 }
 
 func (*ActionMemberHeaderTag) isAction() {}
+func (v *ActionMemberHeaderTag) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Action_headerTag)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ActionMemberHeaderTag) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Describes a no bid action.
 type ActionMemberNoBid struct {
@@ -34,6 +45,14 @@ type ActionMemberNoBid struct {
 }
 
 func (*ActionMemberNoBid) isAction() {}
+func (v *ActionMemberNoBid) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Action_noBid)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ActionMemberNoBid) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Describes the configuration of an auto scaling group.
 type AutoScalingGroupsConfiguration struct {
@@ -52,6 +71,210 @@ type AutoScalingGroupsConfiguration struct {
 	HealthCheckConfig *HealthCheckConfig
 
 	noSmithyDocumentSerde
+}
+
+func (v *AutoScalingGroupsConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutoScalingGroupsConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutoScalingGroupsConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoScalingGroupNames != nil {
+		serializeAutoScalingGroupNameList(s, schemas.AutoScalingGroupsConfiguration_autoScalingGroupNames, v.AutoScalingGroupNames)
+	}
+	if v.HealthCheckConfig != nil {
+		s.WriteStruct(schemas.AutoScalingGroupsConfiguration_healthCheckConfig)
+		v.HealthCheckConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.AutoScalingGroupsConfiguration_roleArn, *v.RoleArn)
+	}
+}
+func (v *AutoScalingGroupsConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutoScalingGroupsConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AutoScalingGroupsConfiguration_autoScalingGroupNames:
+			return deserializeAutoScalingGroupNameList(d, schemas.AutoScalingGroupsConfiguration_autoScalingGroupNames, &v.AutoScalingGroupNames)
+		case schemas.AutoScalingGroupsConfiguration_healthCheckConfig:
+			v.HealthCheckConfig = &HealthCheckConfig{}
+			return v.HealthCheckConfig.Deserialize(d)
+		case schemas.AutoScalingGroupsConfiguration_roleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.AutoScalingGroupsConfiguration_roleArn, v.RoleArn)
+		}
+		return nil
+	})
+}
+
+// A module that you can attach, as ListAvailableModules returns it.
+// ListAvailableModules and GetAvailableModule never return how a module is
+// implemented.
+type AvailableModuleSummary struct {
+
+	// The module's ARN.
+	//
+	// This member is required.
+	ModuleArn *string
+
+	// The module's ID.
+	//
+	// This member is required.
+	ModuleId *string
+
+	// A label, not unique: modules can share a name.
+	//
+	// This member is required.
+	ModuleName *string
+
+	// Specifies whether your access to the module is current.
+	//
+	// This member is required.
+	SubscriptionStatus SubscriptionStatus
+
+	// The type of access that you have to the module.
+	//
+	// This member is required.
+	SubscriptionType SubscriptionType
+
+	// The Marketplace product the module is sold under. Present only when
+	// subscriptionType is MARKETPLACE.
+	MarketplaceProductId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AvailableModuleSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AvailableModuleSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AvailableModuleSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MarketplaceProductId != nil {
+		s.WriteString(schemas.AvailableModuleSummary_marketplaceProductId, *v.MarketplaceProductId)
+	}
+	if v.ModuleArn != nil {
+		s.WriteString(schemas.AvailableModuleSummary_moduleArn, *v.ModuleArn)
+	}
+	if v.ModuleId != nil {
+		s.WriteString(schemas.AvailableModuleSummary_moduleId, *v.ModuleId)
+	}
+	if v.ModuleName != nil {
+		s.WriteString(schemas.AvailableModuleSummary_moduleName, *v.ModuleName)
+	}
+	if v.SubscriptionStatus != "" {
+		s.WriteString(schemas.AvailableModuleSummary_subscriptionStatus, string(v.SubscriptionStatus))
+	}
+	if v.SubscriptionType != "" {
+		s.WriteString(schemas.AvailableModuleSummary_subscriptionType, string(v.SubscriptionType))
+	}
+}
+func (v *AvailableModuleSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AvailableModuleSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AvailableModuleSummary_marketplaceProductId:
+			v.MarketplaceProductId = new(string)
+			return d.ReadString(schemas.AvailableModuleSummary_marketplaceProductId, v.MarketplaceProductId)
+		case schemas.AvailableModuleSummary_moduleArn:
+			v.ModuleArn = new(string)
+			return d.ReadString(schemas.AvailableModuleSummary_moduleArn, v.ModuleArn)
+		case schemas.AvailableModuleSummary_moduleId:
+			v.ModuleId = new(string)
+			return d.ReadString(schemas.AvailableModuleSummary_moduleId, v.ModuleId)
+		case schemas.AvailableModuleSummary_moduleName:
+			v.ModuleName = new(string)
+			return d.ReadString(schemas.AvailableModuleSummary_moduleName, v.ModuleName)
+		case schemas.AvailableModuleSummary_subscriptionStatus:
+			var ev string
+			if err := d.ReadString(schemas.AvailableModuleSummary_subscriptionStatus, &ev); err != nil {
+				return err
+			}
+			v.SubscriptionStatus = SubscriptionStatus(ev)
+			return nil
+		case schemas.AvailableModuleSummary_subscriptionType:
+			var ev string
+			if err := d.ReadString(schemas.AvailableModuleSummary_subscriptionType, &ev); err != nil {
+				return err
+			}
+			v.SubscriptionType = SubscriptionType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A version of a module that you can attach, as ListAvailableModuleVersions
+// returns it. ListAvailableModuleVersions and GetAvailableModuleVersion never
+// return how a version is implemented.
+type AvailableModuleVersionSummary struct {
+
+	// The time when the version was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The version's ARN.
+	//
+	// This member is required.
+	ModuleVersionArn *string
+
+	// ACTIVE or DEPRECATED.
+	//
+	// This member is required.
+	Status ModuleVersionStatus
+
+	// The version.
+	//
+	// This member is required.
+	Version *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AvailableModuleVersionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AvailableModuleVersionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AvailableModuleVersionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.AvailableModuleVersionSummary_createdAt, *v.CreatedAt)
+	}
+	if v.ModuleVersionArn != nil {
+		s.WriteString(schemas.AvailableModuleVersionSummary_moduleVersionArn, *v.ModuleVersionArn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.AvailableModuleVersionSummary_status, string(v.Status))
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.AvailableModuleVersionSummary_version, *v.Version)
+	}
+}
+func (v *AvailableModuleVersionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AvailableModuleVersionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AvailableModuleVersionSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.AvailableModuleVersionSummary_createdAt, v.CreatedAt)
+		case schemas.AvailableModuleVersionSummary_moduleVersionArn:
+			v.ModuleVersionArn = new(string)
+			return d.ReadString(schemas.AvailableModuleVersionSummary_moduleVersionArn, v.ModuleVersionArn)
+		case schemas.AvailableModuleVersionSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.AvailableModuleVersionSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = ModuleVersionStatus(ev)
+			return nil
+		case schemas.AvailableModuleVersionSummary_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.AvailableModuleVersionSummary_version, v.Version)
+		}
+		return nil
+	})
 }
 
 // Describes a summary of a certificate association.
@@ -74,6 +297,50 @@ type CertificateAssociationSummary struct {
 	UpdatedAt *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *CertificateAssociationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CertificateAssociationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CertificateAssociationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcmCertificateArn != nil {
+		s.WriteString(schemas.CertificateAssociationSummary_acmCertificateArn, *v.AcmCertificateArn)
+	}
+	if v.AssociatedAt != nil {
+		s.WriteTime(schemas.CertificateAssociationSummary_associatedAt, *v.AssociatedAt)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CertificateAssociationSummary_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.CertificateAssociationSummary_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *CertificateAssociationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CertificateAssociationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CertificateAssociationSummary_acmCertificateArn:
+			v.AcmCertificateArn = new(string)
+			return d.ReadString(schemas.CertificateAssociationSummary_acmCertificateArn, v.AcmCertificateArn)
+		case schemas.CertificateAssociationSummary_associatedAt:
+			v.AssociatedAt = new(time.Time)
+			return d.ReadTime(schemas.CertificateAssociationSummary_associatedAt, v.AssociatedAt)
+		case schemas.CertificateAssociationSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.CertificateAssociationSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = CertificateAssociationStatus(ev)
+			return nil
+		case schemas.CertificateAssociationSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.CertificateAssociationSummary_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
 }
 
 // Describes the configuration of an Amazon Elastic Kubernetes Service endpoint.
@@ -112,6 +379,115 @@ type EksEndpointsConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EksEndpointsConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EksEndpointsConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EksEndpointsConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClusterApiServerCaCertificateChain != nil {
+		s.WriteString(schemas.EksEndpointsConfiguration_clusterApiServerCaCertificateChain, *v.ClusterApiServerCaCertificateChain)
+	}
+	if v.ClusterApiServerEndpointUri != nil {
+		s.WriteString(schemas.EksEndpointsConfiguration_clusterApiServerEndpointUri, *v.ClusterApiServerEndpointUri)
+	}
+	if v.ClusterName != nil {
+		s.WriteString(schemas.EksEndpointsConfiguration_clusterName, *v.ClusterName)
+	}
+	if v.EndpointsResourceName != nil {
+		s.WriteString(schemas.EksEndpointsConfiguration_endpointsResourceName, *v.EndpointsResourceName)
+	}
+	if v.EndpointsResourceNamespace != nil {
+		s.WriteString(schemas.EksEndpointsConfiguration_endpointsResourceNamespace, *v.EndpointsResourceNamespace)
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.EksEndpointsConfiguration_roleArn, *v.RoleArn)
+	}
+}
+func (v *EksEndpointsConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EksEndpointsConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EksEndpointsConfiguration_clusterApiServerCaCertificateChain:
+			v.ClusterApiServerCaCertificateChain = new(string)
+			return d.ReadString(schemas.EksEndpointsConfiguration_clusterApiServerCaCertificateChain, v.ClusterApiServerCaCertificateChain)
+		case schemas.EksEndpointsConfiguration_clusterApiServerEndpointUri:
+			v.ClusterApiServerEndpointUri = new(string)
+			return d.ReadString(schemas.EksEndpointsConfiguration_clusterApiServerEndpointUri, v.ClusterApiServerEndpointUri)
+		case schemas.EksEndpointsConfiguration_clusterName:
+			v.ClusterName = new(string)
+			return d.ReadString(schemas.EksEndpointsConfiguration_clusterName, v.ClusterName)
+		case schemas.EksEndpointsConfiguration_endpointsResourceName:
+			v.EndpointsResourceName = new(string)
+			return d.ReadString(schemas.EksEndpointsConfiguration_endpointsResourceName, v.EndpointsResourceName)
+		case schemas.EksEndpointsConfiguration_endpointsResourceNamespace:
+			v.EndpointsResourceNamespace = new(string)
+			return d.ReadString(schemas.EksEndpointsConfiguration_endpointsResourceNamespace, v.EndpointsResourceNamespace)
+		case schemas.EksEndpointsConfiguration_roleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.EksEndpointsConfiguration_roleArn, v.RoleArn)
+		}
+		return nil
+	})
+}
+
+// Describes one cause of a failure of a resource or an update, with an error
+// code, a description, and the IDs of the resources involved.
+type ErrorDetail struct {
+
+	// The error code for what failed.
+	//
+	// This member is required.
+	Code ErrorCode
+
+	// A description of the failure.
+	//
+	// This member is required.
+	Message *string
+
+	// The IDs of the resources involved, such as a subnet or security group.
+	ResourceIds []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ErrorDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ErrorDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ErrorDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.ErrorDetail_code, string(v.Code))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.ErrorDetail_message, *v.Message)
+	}
+	if v.ResourceIds != nil {
+		serializeAwsResourceIdList(s, schemas.ErrorDetail_resourceIds, v.ResourceIds)
+	}
+}
+func (v *ErrorDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ErrorDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ErrorDetail_code:
+			var ev string
+			if err := d.ReadString(schemas.ErrorDetail_code, &ev); err != nil {
+				return err
+			}
+			v.Code = ErrorCode(ev)
+			return nil
+		case schemas.ErrorDetail_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ErrorDetail_message, v.Message)
+		case schemas.ErrorDetail_resourceIds:
+			return deserializeAwsResourceIdList(d, schemas.ErrorDetail_resourceIds, &v.ResourceIds)
+		}
+		return nil
+	})
+}
+
 // Describes the configuration of a filter.
 type Filter struct {
 
@@ -121,6 +497,27 @@ type Filter struct {
 	Criteria []FilterCriterion
 
 	noSmithyDocumentSerde
+}
+
+func (v *Filter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Filter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Filter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Criteria != nil {
+		serializeFilterCriteria(s, schemas.Filter_criteria, v.Criteria)
+	}
+}
+func (v *Filter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Filter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Filter_criteria:
+			return deserializeFilterCriteria(d, schemas.Filter_criteria, &v.Criteria)
+		}
+		return nil
+	})
 }
 
 // Describes the criteria for a filter.
@@ -139,6 +536,251 @@ type FilterCriterion struct {
 	noSmithyDocumentSerde
 }
 
+func (v *FilterCriterion) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FilterCriterion)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FilterCriterion) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Path != nil {
+		s.WriteString(schemas.FilterCriterion_path, *v.Path)
+	}
+	if v.Values != nil {
+		serializeValueList(s, schemas.FilterCriterion_values, v.Values)
+	}
+}
+func (v *FilterCriterion) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FilterCriterion, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FilterCriterion_path:
+			v.Path = new(string)
+			return d.ReadString(schemas.FilterCriterion_path, v.Path)
+		case schemas.FilterCriterion_values:
+			return deserializeValueList(d, schemas.FilterCriterion_values, &v.Values)
+		}
+		return nil
+	})
+}
+
+// One flow on a link: a set of modules that runs on the link's bid requests.
+type Flow struct {
+
+	// The flow's name, unique within the link.
+	//
+	// This member is required.
+	Name *string
+
+	// The pipeline that the flow's modules run in. In a sequential pipeline, each
+	// module sees the previous module's output. In a phased pipeline, a phase's
+	// modules see the prior phase's output, not each other's.
+	//
+	// This member is required.
+	Pipeline FlowPipeline
+
+	noSmithyDocumentSerde
+}
+
+func (v *Flow) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Flow)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Flow) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.Flow_name, *v.Name)
+	}
+	if v.Pipeline != nil {
+		serializeFlowPipeline(s, schemas.Flow_pipeline, v.Pipeline)
+	}
+}
+func (v *Flow) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Flow, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Flow_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Flow_name, v.Name)
+		case schemas.Flow_pipeline:
+			return deserializeFlowPipeline(d, schemas.Flow_pipeline, &v.Pipeline)
+		}
+		return nil
+	})
+}
+
+// A version attached to a flow, with its settings.
+type FlowModule struct {
+
+	// The version to attach. It must be ACTIVE and available to you (see
+	// ListAvailableModuleVersions). You can keep a version that's already in the
+	// link's flows after it's deprecated, but you can't give it a higher share of
+	// traffic.
+	//
+	// This member is required.
+	ModuleVersionArn *string
+
+	// The module's name, unique within the flow.
+	//
+	// This member is required.
+	Name *string
+
+	// The percentage of the flow's requests that the module runs on. The flow skips
+	// the module on the rest of the requests. The default is 100.
+	ActivationPercentage *float32
+
+	// RTB Fabric validates the value against the version's configurationSchema and
+	// rejects a value that fails with ValidationException. Omit it when the schema is
+	// empty or fully defaulted.
+	ConfigurationValues *string
+
+	// Specifies what happens when the module fails – when its call fails or times
+	// out, or when an express module's dataset is stale. The default is OPEN.
+	FailureMode FailureMode
+
+	// The capabilities to turn on, chosen from the version's configurableActions . If
+	// the version exposes one, it's the default. If the version exposes more than one,
+	// this field is required. If it exposes none, omit this field.
+	SelectedActions []ConfigurableAction
+
+	noSmithyDocumentSerde
+}
+
+func (v *FlowModule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FlowModule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FlowModule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActivationPercentage != nil {
+		s.WriteFloat32(schemas.FlowModule_activationPercentage, *v.ActivationPercentage)
+	}
+	if v.ConfigurationValues != nil {
+		s.WriteString(schemas.FlowModule_configurationValues, *v.ConfigurationValues)
+	}
+	if v.FailureMode != "" {
+		s.WriteString(schemas.FlowModule_failureMode, string(v.FailureMode))
+	}
+	if v.ModuleVersionArn != nil {
+		s.WriteString(schemas.FlowModule_moduleVersionArn, *v.ModuleVersionArn)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.FlowModule_name, *v.Name)
+	}
+	if v.SelectedActions != nil {
+		serializeSelectedActionList(s, schemas.FlowModule_selectedActions, v.SelectedActions)
+	}
+}
+func (v *FlowModule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FlowModule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FlowModule_activationPercentage:
+			v.ActivationPercentage = new(float32)
+			return d.ReadFloat32(schemas.FlowModule_activationPercentage, v.ActivationPercentage)
+		case schemas.FlowModule_configurationValues:
+			v.ConfigurationValues = new(string)
+			return d.ReadString(schemas.FlowModule_configurationValues, v.ConfigurationValues)
+		case schemas.FlowModule_failureMode:
+			var ev string
+			if err := d.ReadString(schemas.FlowModule_failureMode, &ev); err != nil {
+				return err
+			}
+			v.FailureMode = FailureMode(ev)
+			return nil
+		case schemas.FlowModule_moduleVersionArn:
+			v.ModuleVersionArn = new(string)
+			return d.ReadString(schemas.FlowModule_moduleVersionArn, v.ModuleVersionArn)
+		case schemas.FlowModule_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.FlowModule_name, v.Name)
+		case schemas.FlowModule_selectedActions:
+			return deserializeSelectedActionList(d, schemas.FlowModule_selectedActions, &v.SelectedActions)
+		}
+		return nil
+	})
+}
+
+// One phase of a phased pipeline. Its modules run concurrently on the previous
+// phase's output.
+type FlowPhase struct {
+
+	// At most one MUTATE_REQUEST_BODY module.
+	//
+	// This member is required.
+	Modules []FlowModule
+
+	noSmithyDocumentSerde
+}
+
+func (v *FlowPhase) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FlowPhase)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FlowPhase) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Modules != nil {
+		serializeFlowModuleList(s, schemas.FlowPhase_modules, v.Modules)
+	}
+}
+func (v *FlowPhase) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FlowPhase, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FlowPhase_modules:
+			return deserializeFlowModuleList(d, schemas.FlowPhase_modules, &v.Modules)
+		}
+		return nil
+	})
+}
+
+// How a flow's modules run. In sequential , each module sees the previous module's
+// output; in phased , a phase's modules see the prior phase's output, not each
+// other's. Set exactly one. New members can be added, so handle an unknown one.
+//
+// The following types satisfy this interface:
+//
+//	FlowPipelineMemberPhased
+//	FlowPipelineMemberSequential
+type FlowPipeline interface {
+	isFlowPipeline()
+}
+
+// Phases run in order; a phase's modules run concurrently on the same input. Use
+// it when a phase's modules don't depend on each other.
+type FlowPipelineMemberPhased struct {
+	Value PhasedPipeline
+
+	noSmithyDocumentSerde
+}
+
+func (*FlowPipelineMemberPhased) isFlowPipeline() {}
+func (v *FlowPipelineMemberPhased) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FlowPipeline_phased)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FlowPipelineMemberPhased) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Modules run in list order. Use it when each module needs the previous module's
+// output.
+type FlowPipelineMemberSequential struct {
+	Value SequentialPipeline
+
+	noSmithyDocumentSerde
+}
+
+func (*FlowPipelineMemberSequential) isFlowPipeline() {}
+func (v *FlowPipelineMemberSequential) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FlowPipeline_sequential)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FlowPipelineMemberSequential) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // Describes the header tag for a bid action.
 type HeaderTagAction struct {
 
@@ -153,6 +795,34 @@ type HeaderTagAction struct {
 	Value *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *HeaderTagAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HeaderTagAction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HeaderTagAction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.HeaderTagAction_name, *v.Name)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.HeaderTagAction_value, *v.Value)
+	}
+}
+func (v *HeaderTagAction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HeaderTagAction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HeaderTagAction_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.HeaderTagAction_name, v.Name)
+		case schemas.HeaderTagAction_value:
+			v.Value = new(string)
+			return d.ReadString(schemas.HeaderTagAction_value, v.Value)
+		}
+		return nil
+	})
 }
 
 // The health check configuration for a managed endpoint. Defines how the service
@@ -195,6 +865,74 @@ type HealthCheckConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *HealthCheckConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HealthCheckConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HealthCheckConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HealthyThresholdCount != nil {
+		s.WriteInt32(schemas.HealthCheckConfig_healthyThresholdCount, *v.HealthyThresholdCount)
+	}
+	if v.IntervalSeconds != nil {
+		s.WriteInt32(schemas.HealthCheckConfig_intervalSeconds, *v.IntervalSeconds)
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.HealthCheckConfig_path, *v.Path)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.HealthCheckConfig_port, *v.Port)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.HealthCheckConfig_protocol, string(v.Protocol))
+	}
+	if v.StatusCodeMatcher != nil {
+		s.WriteString(schemas.HealthCheckConfig_statusCodeMatcher, *v.StatusCodeMatcher)
+	}
+	if v.TimeoutMs != nil {
+		s.WriteInt32(schemas.HealthCheckConfig_timeoutMs, *v.TimeoutMs)
+	}
+	if v.UnhealthyThresholdCount != nil {
+		s.WriteInt32(schemas.HealthCheckConfig_unhealthyThresholdCount, *v.UnhealthyThresholdCount)
+	}
+}
+func (v *HealthCheckConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HealthCheckConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HealthCheckConfig_healthyThresholdCount:
+			v.HealthyThresholdCount = new(int32)
+			return d.ReadInt32(schemas.HealthCheckConfig_healthyThresholdCount, v.HealthyThresholdCount)
+		case schemas.HealthCheckConfig_intervalSeconds:
+			v.IntervalSeconds = new(int32)
+			return d.ReadInt32(schemas.HealthCheckConfig_intervalSeconds, v.IntervalSeconds)
+		case schemas.HealthCheckConfig_path:
+			v.Path = new(string)
+			return d.ReadString(schemas.HealthCheckConfig_path, v.Path)
+		case schemas.HealthCheckConfig_port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.HealthCheckConfig_port, v.Port)
+		case schemas.HealthCheckConfig_protocol:
+			var ev string
+			if err := d.ReadString(schemas.HealthCheckConfig_protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = Protocol(ev)
+			return nil
+		case schemas.HealthCheckConfig_statusCodeMatcher:
+			v.StatusCodeMatcher = new(string)
+			return d.ReadString(schemas.HealthCheckConfig_statusCodeMatcher, v.StatusCodeMatcher)
+		case schemas.HealthCheckConfig_timeoutMs:
+			v.TimeoutMs = new(int32)
+			return d.ReadInt32(schemas.HealthCheckConfig_timeoutMs, v.TimeoutMs)
+		case schemas.HealthCheckConfig_unhealthyThresholdCount:
+			v.UnhealthyThresholdCount = new(int32)
+			return d.ReadInt32(schemas.HealthCheckConfig_unhealthyThresholdCount, v.UnhealthyThresholdCount)
+		}
+		return nil
+	})
+}
+
 // Describes the configuration of a link application log.
 type LinkApplicationLogConfiguration struct {
 
@@ -204,6 +942,30 @@ type LinkApplicationLogConfiguration struct {
 	Sampling *LinkApplicationLogSampling
 
 	noSmithyDocumentSerde
+}
+
+func (v *LinkApplicationLogConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LinkApplicationLogConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LinkApplicationLogConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Sampling != nil {
+		s.WriteStruct(schemas.LinkApplicationLogConfiguration_sampling)
+		v.Sampling.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *LinkApplicationLogConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LinkApplicationLogConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LinkApplicationLogConfiguration_sampling:
+			v.Sampling = &LinkApplicationLogSampling{}
+			return v.Sampling.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Describes a link application log sample.
@@ -222,6 +984,34 @@ type LinkApplicationLogSampling struct {
 	noSmithyDocumentSerde
 }
 
+func (v *LinkApplicationLogSampling) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LinkApplicationLogSampling)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LinkApplicationLogSampling) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorLog != nil {
+		s.WriteFloat64(schemas.LinkApplicationLogSampling_errorLog, *v.ErrorLog)
+	}
+	if v.FilterLog != nil {
+		s.WriteFloat64(schemas.LinkApplicationLogSampling_filterLog, *v.FilterLog)
+	}
+}
+func (v *LinkApplicationLogSampling) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LinkApplicationLogSampling, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LinkApplicationLogSampling_errorLog:
+			v.ErrorLog = new(float64)
+			return d.ReadFloat64(schemas.LinkApplicationLogSampling_errorLog, v.ErrorLog)
+		case schemas.LinkApplicationLogSampling_filterLog:
+			v.FilterLog = new(float64)
+			return d.ReadFloat64(schemas.LinkApplicationLogSampling_filterLog, v.FilterLog)
+		}
+		return nil
+	})
+}
+
 // Describes the attributes of a link.
 type LinkAttributes struct {
 
@@ -232,6 +1022,115 @@ type LinkAttributes struct {
 	ResponderErrorMasking []ResponderErrorMaskingForHttpCode
 
 	noSmithyDocumentSerde
+}
+
+func (v *LinkAttributes) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LinkAttributes)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LinkAttributes) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomerProvidedId != nil {
+		s.WriteString(schemas.LinkAttributes_customerProvidedId, *v.CustomerProvidedId)
+	}
+	if v.ResponderErrorMasking != nil {
+		serializeResponderErrorMasking(s, schemas.LinkAttributes_responderErrorMasking, v.ResponderErrorMasking)
+	}
+}
+func (v *LinkAttributes) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LinkAttributes, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LinkAttributes_customerProvidedId:
+			v.CustomerProvidedId = new(string)
+			return d.ReadString(schemas.LinkAttributes_customerProvidedId, v.CustomerProvidedId)
+		case schemas.LinkAttributes_responderErrorMasking:
+			return deserializeResponderErrorMasking(d, schemas.LinkAttributes_responderErrorMasking, &v.ResponderErrorMasking)
+		}
+		return nil
+	})
+}
+
+// A requested link configuration.
+type LinkConfigParameters struct {
+
+	// Describes the settings for a link log.
+	LogSettings *LinkLogSettings
+
+	// The timeout value in milliseconds.
+	TimeoutInMillis *int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *LinkConfigParameters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LinkConfigParameters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LinkConfigParameters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LogSettings != nil {
+		s.WriteStruct(schemas.LinkConfigParameters_logSettings)
+		v.LogSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TimeoutInMillis != nil {
+		s.WriteInt64(schemas.LinkConfigParameters_timeoutInMillis, *v.TimeoutInMillis)
+	}
+}
+func (v *LinkConfigParameters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LinkConfigParameters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LinkConfigParameters_logSettings:
+			v.LogSettings = &LinkLogSettings{}
+			return v.LogSettings.Deserialize(d)
+		case schemas.LinkConfigParameters_timeoutInMillis:
+			v.TimeoutInMillis = new(int64)
+			return d.ReadInt64(schemas.LinkConfigParameters_timeoutInMillis, v.TimeoutInMillis)
+		}
+		return nil
+	})
+}
+
+// A requested link flow.
+//
+// The following types satisfy this interface:
+//
+//	LinkFlowParametersMemberFlows
+//	LinkFlowParametersMemberModules
+type LinkFlowParameters interface {
+	isLinkFlowParameters()
+}
+
+// A link's flows: at most one.
+type LinkFlowParametersMemberFlows struct {
+	Value []Flow
+
+	noSmithyDocumentSerde
+}
+
+func (*LinkFlowParametersMemberFlows) isLinkFlowParameters() {}
+func (v *LinkFlowParametersMemberFlows) Serialize(s smithy.ShapeSerializer) {
+	serializeFlowList(s, schemas.LinkFlowParameters_flows, v.Value)
+}
+func (v *LinkFlowParametersMemberFlows) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeFlowList(d, schemas.LinkFlowParameters_flows, &v.Value)
+}
+
+// The requested modules.
+type LinkFlowParametersMemberModules struct {
+	Value []ModuleConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*LinkFlowParametersMemberModules) isLinkFlowParameters() {}
+func (v *LinkFlowParametersMemberModules) Serialize(s smithy.ShapeSerializer) {
+	serializeModuleConfigurationList(s, schemas.LinkFlowParameters_modules, v.Value)
+}
+func (v *LinkFlowParametersMemberModules) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeModuleConfigurationList(d, schemas.LinkFlowParameters_modules, &v.Value)
 }
 
 // Describes the settings for a link log.
@@ -245,7 +1144,31 @@ type LinkLogSettings struct {
 	noSmithyDocumentSerde
 }
 
-// Summary of a routing rule for list responses
+func (v *LinkLogSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LinkLogSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LinkLogSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplicationLogs != nil {
+		s.WriteStruct(schemas.LinkLogSettings_applicationLogs)
+		v.ApplicationLogs.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *LinkLogSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LinkLogSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LinkLogSettings_applicationLogs:
+			v.ApplicationLogs = &LinkApplicationLogConfiguration{}
+			return v.ApplicationLogs.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A summary of a link routing rule.
 type LinkRoutingRuleSummary struct {
 
 	// The conditions for the routing rule.
@@ -278,7 +1201,107 @@ type LinkRoutingRuleSummary struct {
 	// This member is required.
 	UpdatedAt *time.Time
 
+	// The causes of the failure, such as a deleted subnet. Present only when the
+	// resource has failed.
+	ErrorDetails []ErrorDetail
+
 	noSmithyDocumentSerde
+}
+
+func (v *LinkRoutingRuleSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LinkRoutingRuleSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LinkRoutingRuleSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Conditions != nil {
+		s.WriteStruct(schemas.LinkRoutingRuleSummary_conditions)
+		v.Conditions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.LinkRoutingRuleSummary_createdAt, *v.CreatedAt)
+	}
+	if v.ErrorDetails != nil {
+		serializeErrorDetails(s, schemas.LinkRoutingRuleSummary_errorDetails, v.ErrorDetails)
+	}
+	if v.Priority != nil {
+		s.WriteInt32(schemas.LinkRoutingRuleSummary_priority, *v.Priority)
+	}
+	if v.RuleId != nil {
+		s.WriteString(schemas.LinkRoutingRuleSummary_ruleId, *v.RuleId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.LinkRoutingRuleSummary_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.LinkRoutingRuleSummary_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *LinkRoutingRuleSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LinkRoutingRuleSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LinkRoutingRuleSummary_conditions:
+			v.Conditions = &RuleCondition{}
+			return v.Conditions.Deserialize(d)
+		case schemas.LinkRoutingRuleSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.LinkRoutingRuleSummary_createdAt, v.CreatedAt)
+		case schemas.LinkRoutingRuleSummary_errorDetails:
+			return deserializeErrorDetails(d, schemas.LinkRoutingRuleSummary_errorDetails, &v.ErrorDetails)
+		case schemas.LinkRoutingRuleSummary_priority:
+			v.Priority = new(int32)
+			return d.ReadInt32(schemas.LinkRoutingRuleSummary_priority, v.Priority)
+		case schemas.LinkRoutingRuleSummary_ruleId:
+			v.RuleId = new(string)
+			return d.ReadString(schemas.LinkRoutingRuleSummary_ruleId, v.RuleId)
+		case schemas.LinkRoutingRuleSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.LinkRoutingRuleSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = RuleStatus(ev)
+			return nil
+		case schemas.LinkRoutingRuleSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.LinkRoutingRuleSummary_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// The link an update targeted.
+type LinkTarget struct {
+
+	// The unique identifier of the link.
+	//
+	// This member is required.
+	LinkId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LinkTarget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LinkTarget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LinkTarget) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LinkId != nil {
+		s.WriteString(schemas.LinkTarget_linkId, *v.LinkId)
+	}
+}
+func (v *LinkTarget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LinkTarget, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LinkTarget_linkId:
+			v.LinkId = new(string)
+			return d.ReadString(schemas.LinkTarget_linkId, v.LinkId)
+		}
+		return nil
+	})
 }
 
 // Listener configuration for the protocols (HTTP, HTTPS, or both) accepted by the
@@ -291,6 +1314,27 @@ type ListenerConfig struct {
 	Protocols []Protocol
 
 	noSmithyDocumentSerde
+}
+
+func (v *ListenerConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListenerConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListenerConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Protocols != nil {
+		serializeProtocolList(s, schemas.ListenerConfig_protocols, v.Protocols)
+	}
+}
+func (v *ListenerConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListenerConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListenerConfig_protocols:
+			return deserializeProtocolList(d, schemas.ListenerConfig_protocols, &v.Protocols)
+		}
+		return nil
+	})
 }
 
 // Describes a link.
@@ -335,6 +1379,10 @@ type ListLinksResponseStructure struct {
 	// The direction of the link.
 	Direction LinkDirection
 
+	// The causes of the failure, such as a deleted subnet. Present only when the
+	// resource has failed.
+	ErrorDetails []ErrorDetail
+
 	// Describes the configuration of flow modules.
 	FlowModules []ModuleConfiguration
 
@@ -351,6 +1399,124 @@ type ListLinksResponseStructure struct {
 	Tags map[string]string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ListLinksResponseStructure) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListLinksResponseStructure)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListLinksResponseStructure) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attributes != nil {
+		s.WriteStruct(schemas.ListLinksResponseStructure_attributes)
+		v.Attributes.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ConnectivityType != "" {
+		s.WriteString(schemas.ListLinksResponseStructure_connectivityType, string(v.ConnectivityType))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ListLinksResponseStructure_createdAt, *v.CreatedAt)
+	}
+	if v.Direction != "" {
+		s.WriteString(schemas.ListLinksResponseStructure_direction, string(v.Direction))
+	}
+	if v.ErrorDetails != nil {
+		serializeErrorDetails(s, schemas.ListLinksResponseStructure_errorDetails, v.ErrorDetails)
+	}
+	if v.FlowModules != nil {
+		serializeModuleConfigurationList(s, schemas.ListLinksResponseStructure_flowModules, v.FlowModules)
+	}
+	if v.GatewayId != nil {
+		s.WriteString(schemas.ListLinksResponseStructure_gatewayId, *v.GatewayId)
+	}
+	if v.LinkId != nil {
+		s.WriteString(schemas.ListLinksResponseStructure_linkId, *v.LinkId)
+	}
+	if v.LogSettings != nil {
+		s.WriteStruct(schemas.ListLinksResponseStructure_logSettings)
+		v.LogSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PeerGatewayId != nil {
+		s.WriteString(schemas.ListLinksResponseStructure_peerGatewayId, *v.PeerGatewayId)
+	}
+	if v.PendingFlowModules != nil {
+		serializeModuleConfigurationList(s, schemas.ListLinksResponseStructure_pendingFlowModules, v.PendingFlowModules)
+	}
+	if v.PublicEndpoint != nil {
+		s.WriteString(schemas.ListLinksResponseStructure_publicEndpoint, *v.PublicEndpoint)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ListLinksResponseStructure_status, string(v.Status))
+	}
+	if v.Tags != nil {
+		serializeTagsMap(s, schemas.ListLinksResponseStructure_tags, v.Tags)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.ListLinksResponseStructure_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *ListLinksResponseStructure) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListLinksResponseStructure, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListLinksResponseStructure_attributes:
+			v.Attributes = &LinkAttributes{}
+			return v.Attributes.Deserialize(d)
+		case schemas.ListLinksResponseStructure_connectivityType:
+			var ev string
+			if err := d.ReadString(schemas.ListLinksResponseStructure_connectivityType, &ev); err != nil {
+				return err
+			}
+			v.ConnectivityType = ConnectivityType(ev)
+			return nil
+		case schemas.ListLinksResponseStructure_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ListLinksResponseStructure_createdAt, v.CreatedAt)
+		case schemas.ListLinksResponseStructure_direction:
+			var ev string
+			if err := d.ReadString(schemas.ListLinksResponseStructure_direction, &ev); err != nil {
+				return err
+			}
+			v.Direction = LinkDirection(ev)
+			return nil
+		case schemas.ListLinksResponseStructure_errorDetails:
+			return deserializeErrorDetails(d, schemas.ListLinksResponseStructure_errorDetails, &v.ErrorDetails)
+		case schemas.ListLinksResponseStructure_flowModules:
+			return deserializeModuleConfigurationList(d, schemas.ListLinksResponseStructure_flowModules, &v.FlowModules)
+		case schemas.ListLinksResponseStructure_gatewayId:
+			v.GatewayId = new(string)
+			return d.ReadString(schemas.ListLinksResponseStructure_gatewayId, v.GatewayId)
+		case schemas.ListLinksResponseStructure_linkId:
+			v.LinkId = new(string)
+			return d.ReadString(schemas.ListLinksResponseStructure_linkId, v.LinkId)
+		case schemas.ListLinksResponseStructure_logSettings:
+			v.LogSettings = &LinkLogSettings{}
+			return v.LogSettings.Deserialize(d)
+		case schemas.ListLinksResponseStructure_peerGatewayId:
+			v.PeerGatewayId = new(string)
+			return d.ReadString(schemas.ListLinksResponseStructure_peerGatewayId, v.PeerGatewayId)
+		case schemas.ListLinksResponseStructure_pendingFlowModules:
+			return deserializeModuleConfigurationList(d, schemas.ListLinksResponseStructure_pendingFlowModules, &v.PendingFlowModules)
+		case schemas.ListLinksResponseStructure_publicEndpoint:
+			v.PublicEndpoint = new(string)
+			return d.ReadString(schemas.ListLinksResponseStructure_publicEndpoint, v.PublicEndpoint)
+		case schemas.ListLinksResponseStructure_status:
+			var ev string
+			if err := d.ReadString(schemas.ListLinksResponseStructure_status, &ev); err != nil {
+				return err
+			}
+			v.Status = LinkStatus(ev)
+			return nil
+		case schemas.ListLinksResponseStructure_tags:
+			return deserializeTagsMap(d, schemas.ListLinksResponseStructure_tags, &v.Tags)
+		case schemas.ListLinksResponseStructure_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.ListLinksResponseStructure_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
 }
 
 // Describes the configuration of a managed endpoint.
@@ -371,6 +1537,14 @@ type ManagedEndpointConfigurationMemberAutoScalingGroups struct {
 }
 
 func (*ManagedEndpointConfigurationMemberAutoScalingGroups) isManagedEndpointConfiguration() {}
+func (v *ManagedEndpointConfigurationMemberAutoScalingGroups) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ManagedEndpointConfiguration_autoScalingGroups)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ManagedEndpointConfigurationMemberAutoScalingGroups) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Describes the configuration of an Amazon Elastic Kubernetes Service endpoint.
 type ManagedEndpointConfigurationMemberEksEndpoints struct {
@@ -380,6 +1554,14 @@ type ManagedEndpointConfigurationMemberEksEndpoints struct {
 }
 
 func (*ManagedEndpointConfigurationMemberEksEndpoints) isManagedEndpointConfiguration() {}
+func (v *ManagedEndpointConfigurationMemberEksEndpoints) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ManagedEndpointConfiguration_eksEndpoints)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ManagedEndpointConfigurationMemberEksEndpoints) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Describes the configuration of a module.
 type ModuleConfiguration struct {
@@ -401,6 +1583,44 @@ type ModuleConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModuleConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModuleConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModuleConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DependsOn != nil {
+		serializeFlowModuleNameList(s, schemas.ModuleConfiguration_dependsOn, v.DependsOn)
+	}
+	if v.ModuleParameters != nil {
+		serializeModuleParameters(s, schemas.ModuleConfiguration_moduleParameters, v.ModuleParameters)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ModuleConfiguration_name, *v.Name)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.ModuleConfiguration_version, *v.Version)
+	}
+}
+func (v *ModuleConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModuleConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModuleConfiguration_dependsOn:
+			return deserializeFlowModuleNameList(d, schemas.ModuleConfiguration_dependsOn, &v.DependsOn)
+		case schemas.ModuleConfiguration_moduleParameters:
+			return deserializeModuleParameters(d, schemas.ModuleConfiguration_moduleParameters, &v.ModuleParameters)
+		case schemas.ModuleConfiguration_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ModuleConfiguration_name, v.Name)
+		case schemas.ModuleConfiguration_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.ModuleConfiguration_version, v.Version)
+		}
+		return nil
+	})
+}
+
 // Describes the parameters of a module.
 //
 // The following types satisfy this interface:
@@ -420,6 +1640,14 @@ type ModuleParametersMemberNoBid struct {
 }
 
 func (*ModuleParametersMemberNoBid) isModuleParameters() {}
+func (v *ModuleParametersMemberNoBid) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModuleParameters_noBid)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ModuleParametersMemberNoBid) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Describes the parameters of an open RTB attribute module.
 type ModuleParametersMemberOpenRtbAttribute struct {
@@ -429,6 +1657,14 @@ type ModuleParametersMemberOpenRtbAttribute struct {
 }
 
 func (*ModuleParametersMemberOpenRtbAttribute) isModuleParameters() {}
+func (v *ModuleParametersMemberOpenRtbAttribute) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModuleParameters_openRtbAttribute)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ModuleParametersMemberOpenRtbAttribute) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Describes the parameters of a rate limit.
 type ModuleParametersMemberRateLimiter struct {
@@ -438,6 +1674,14 @@ type ModuleParametersMemberRateLimiter struct {
 }
 
 func (*ModuleParametersMemberRateLimiter) isModuleParameters() {}
+func (v *ModuleParametersMemberRateLimiter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModuleParameters_rateLimiter)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ModuleParametersMemberRateLimiter) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // Describes a no bid action.
 type NoBidAction struct {
@@ -446,6 +1690,28 @@ type NoBidAction struct {
 	NoBidReasonCode *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *NoBidAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoBidAction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoBidAction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NoBidReasonCode != nil {
+		s.WriteInt32(schemas.NoBidAction_noBidReasonCode, *v.NoBidReasonCode)
+	}
+}
+func (v *NoBidAction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoBidAction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NoBidAction_noBidReasonCode:
+			v.NoBidReasonCode = new(int32)
+			return d.ReadInt32(schemas.NoBidAction_noBidReasonCode, v.NoBidReasonCode)
+		}
+		return nil
+	})
 }
 
 // Describes the parameters of a no bid module.
@@ -461,6 +1727,40 @@ type NoBidModuleParameters struct {
 	ReasonCode *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *NoBidModuleParameters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoBidModuleParameters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoBidModuleParameters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PassThroughPercentage != nil {
+		s.WriteFloat32(schemas.NoBidModuleParameters_passThroughPercentage, *v.PassThroughPercentage)
+	}
+	if v.Reason != nil {
+		s.WriteString(schemas.NoBidModuleParameters_reason, *v.Reason)
+	}
+	if v.ReasonCode != nil {
+		s.WriteInt32(schemas.NoBidModuleParameters_reasonCode, *v.ReasonCode)
+	}
+}
+func (v *NoBidModuleParameters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoBidModuleParameters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NoBidModuleParameters_passThroughPercentage:
+			v.PassThroughPercentage = new(float32)
+			return d.ReadFloat32(schemas.NoBidModuleParameters_passThroughPercentage, v.PassThroughPercentage)
+		case schemas.NoBidModuleParameters_reason:
+			v.Reason = new(string)
+			return d.ReadString(schemas.NoBidModuleParameters_reason, v.Reason)
+		case schemas.NoBidModuleParameters_reasonCode:
+			v.ReasonCode = new(int32)
+			return d.ReadInt32(schemas.NoBidModuleParameters_reasonCode, v.ReasonCode)
+		}
+		return nil
+	})
 }
 
 // Describes the parameters of an open RTB attribute module.
@@ -489,20 +1789,125 @@ type OpenRtbAttributeModuleParameters struct {
 	noSmithyDocumentSerde
 }
 
-// Key-value pair for query string matching
+func (v *OpenRtbAttributeModuleParameters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OpenRtbAttributeModuleParameters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OpenRtbAttributeModuleParameters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != nil {
+		serializeAction(s, schemas.OpenRtbAttributeModuleParameters_action, v.Action)
+	}
+	if v.FilterConfiguration != nil {
+		serializeFilterConfiguration(s, schemas.OpenRtbAttributeModuleParameters_filterConfiguration, v.FilterConfiguration)
+	}
+	if v.FilterType != "" {
+		s.WriteString(schemas.OpenRtbAttributeModuleParameters_filterType, string(v.FilterType))
+	}
+	if v.HoldbackPercentage != nil {
+		s.WriteFloat32(schemas.OpenRtbAttributeModuleParameters_holdbackPercentage, *v.HoldbackPercentage)
+	}
+}
+func (v *OpenRtbAttributeModuleParameters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OpenRtbAttributeModuleParameters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OpenRtbAttributeModuleParameters_action:
+			return deserializeAction(d, schemas.OpenRtbAttributeModuleParameters_action, &v.Action)
+		case schemas.OpenRtbAttributeModuleParameters_filterConfiguration:
+			return deserializeFilterConfiguration(d, schemas.OpenRtbAttributeModuleParameters_filterConfiguration, &v.FilterConfiguration)
+		case schemas.OpenRtbAttributeModuleParameters_filterType:
+			var ev string
+			if err := d.ReadString(schemas.OpenRtbAttributeModuleParameters_filterType, &ev); err != nil {
+				return err
+			}
+			v.FilterType = FilterType(ev)
+			return nil
+		case schemas.OpenRtbAttributeModuleParameters_holdbackPercentage:
+			v.HoldbackPercentage = new(float32)
+			return d.ReadFloat32(schemas.OpenRtbAttributeModuleParameters_holdbackPercentage, v.HoldbackPercentage)
+		}
+		return nil
+	})
+}
+
+// Phases that run in order; each starts after the previous one completes.
+type PhasedPipeline struct {
+
+	// At most 8 modules in total across the phases; more fails with
+	// ValidationException.
+	//
+	// This member is required.
+	Phases []FlowPhase
+
+	noSmithyDocumentSerde
+}
+
+func (v *PhasedPipeline) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PhasedPipeline)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PhasedPipeline) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Phases != nil {
+		serializeFlowPhaseList(s, schemas.PhasedPipeline_phases, v.Phases)
+	}
+}
+func (v *PhasedPipeline) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PhasedPipeline, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PhasedPipeline_phases:
+			return deserializeFlowPhaseList(d, schemas.PhasedPipeline_phases, &v.Phases)
+		}
+		return nil
+	})
+}
+
+// A key-value pair for query string matching in a routing rule condition.
 type QueryStringKeyValuePair struct {
 
-	// RFC 3986 unreserved characters
+	// The key of the query string parameter to match. Must contain only RFC 3986
+	// unreserved characters.
 	//
 	// This member is required.
 	Key *string
 
-	// RFC 3986 unreserved characters
+	// The value of the query string parameter to match. Must contain only RFC 3986
+	// unreserved characters.
 	//
 	// This member is required.
 	Value *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *QueryStringKeyValuePair) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueryStringKeyValuePair)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueryStringKeyValuePair) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.QueryStringKeyValuePair_key, *v.Key)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.QueryStringKeyValuePair_value, *v.Value)
+	}
+}
+func (v *QueryStringKeyValuePair) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueryStringKeyValuePair, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueryStringKeyValuePair_key:
+			v.Key = new(string)
+			return d.ReadString(schemas.QueryStringKeyValuePair_key, v.Key)
+		case schemas.QueryStringKeyValuePair_value:
+			v.Value = new(string)
+			return d.ReadString(schemas.QueryStringKeyValuePair_value, v.Value)
+		}
+		return nil
+	})
 }
 
 // Describes the parameters of a rate limit.
@@ -512,6 +1917,28 @@ type RateLimiterModuleParameters struct {
 	Tps *float32
 
 	noSmithyDocumentSerde
+}
+
+func (v *RateLimiterModuleParameters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RateLimiterModuleParameters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RateLimiterModuleParameters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Tps != nil {
+		s.WriteFloat32(schemas.RateLimiterModuleParameters_tps, *v.Tps)
+	}
+}
+func (v *RateLimiterModuleParameters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RateLimiterModuleParameters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RateLimiterModuleParameters_tps:
+			v.Tps = new(float32)
+			return d.ReadFloat32(schemas.RateLimiterModuleParameters_tps, v.Tps)
+		}
+		return nil
+	})
 }
 
 // Describes the masking for HTTP error codes.
@@ -538,31 +1965,363 @@ type ResponderErrorMaskingForHttpCode struct {
 	noSmithyDocumentSerde
 }
 
-// Conditions bag for a routing rule. All non-null fields must match (AND logic).
-// At least one field must be set (enforced by CP).
+func (v *ResponderErrorMaskingForHttpCode) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponderErrorMaskingForHttpCode)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponderErrorMaskingForHttpCode) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.ResponderErrorMaskingForHttpCode_action, string(v.Action))
+	}
+	if v.HttpCode != nil {
+		s.WriteString(schemas.ResponderErrorMaskingForHttpCode_httpCode, *v.HttpCode)
+	}
+	if v.LoggingTypes != nil {
+		serializeResponderErrorMaskingLoggingTypes(s, schemas.ResponderErrorMaskingForHttpCode_loggingTypes, v.LoggingTypes)
+	}
+	if v.ResponseLoggingPercentage != nil {
+		s.WriteFloat32(schemas.ResponderErrorMaskingForHttpCode_responseLoggingPercentage, *v.ResponseLoggingPercentage)
+	}
+}
+func (v *ResponderErrorMaskingForHttpCode) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponderErrorMaskingForHttpCode, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponderErrorMaskingForHttpCode_action:
+			var ev string
+			if err := d.ReadString(schemas.ResponderErrorMaskingForHttpCode_action, &ev); err != nil {
+				return err
+			}
+			v.Action = ResponderErrorMaskingAction(ev)
+			return nil
+		case schemas.ResponderErrorMaskingForHttpCode_httpCode:
+			v.HttpCode = new(string)
+			return d.ReadString(schemas.ResponderErrorMaskingForHttpCode_httpCode, v.HttpCode)
+		case schemas.ResponderErrorMaskingForHttpCode_loggingTypes:
+			return deserializeResponderErrorMaskingLoggingTypes(d, schemas.ResponderErrorMaskingForHttpCode_loggingTypes, &v.LoggingTypes)
+		case schemas.ResponderErrorMaskingForHttpCode_responseLoggingPercentage:
+			v.ResponseLoggingPercentage = new(float32)
+			return d.ReadFloat32(schemas.ResponderErrorMaskingForHttpCode_responseLoggingPercentage, v.ResponseLoggingPercentage)
+		}
+		return nil
+	})
+}
+
+// A requested responder gateway configuration.
+type ResponderGatewayConfigParameters struct {
+
+	// The networking port.
+	//
+	// This member is required.
+	Port *int32
+
+	// The networking protocol.
+	//
+	// This member is required.
+	Protocol Protocol
+
+	// The gateway's client routing policy.
+	ClientRoutingPolicy ClientRoutingPolicy
+
+	// The gateway's description.
+	Description *string
+
+	// The gateway's domain name.
+	DomainName *string
+
+	// Listener configuration for the protocols (HTTP, HTTPS, or both) accepted by the
+	// gateway.
+	ListenerConfig *ListenerConfig
+
+	// Describes the configuration of a managed endpoint.
+	ManagedEndpointConfiguration ManagedEndpointConfiguration
+
+	// Describes the configuration of a trust store.
+	TrustStoreConfiguration *TrustStoreConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *ResponderGatewayConfigParameters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponderGatewayConfigParameters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponderGatewayConfigParameters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientRoutingPolicy != "" {
+		s.WriteString(schemas.ResponderGatewayConfigParameters_clientRoutingPolicy, string(v.ClientRoutingPolicy))
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ResponderGatewayConfigParameters_description, *v.Description)
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.ResponderGatewayConfigParameters_domainName, *v.DomainName)
+	}
+	if v.ListenerConfig != nil {
+		s.WriteStruct(schemas.ResponderGatewayConfigParameters_listenerConfig)
+		v.ListenerConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ManagedEndpointConfiguration != nil {
+		serializeManagedEndpointConfiguration(s, schemas.ResponderGatewayConfigParameters_managedEndpointConfiguration, v.ManagedEndpointConfiguration)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.ResponderGatewayConfigParameters_port, *v.Port)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.ResponderGatewayConfigParameters_protocol, string(v.Protocol))
+	}
+	if v.TrustStoreConfiguration != nil {
+		s.WriteStruct(schemas.ResponderGatewayConfigParameters_trustStoreConfiguration)
+		v.TrustStoreConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ResponderGatewayConfigParameters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponderGatewayConfigParameters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponderGatewayConfigParameters_clientRoutingPolicy:
+			var ev string
+			if err := d.ReadString(schemas.ResponderGatewayConfigParameters_clientRoutingPolicy, &ev); err != nil {
+				return err
+			}
+			v.ClientRoutingPolicy = ClientRoutingPolicy(ev)
+			return nil
+		case schemas.ResponderGatewayConfigParameters_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ResponderGatewayConfigParameters_description, v.Description)
+		case schemas.ResponderGatewayConfigParameters_domainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.ResponderGatewayConfigParameters_domainName, v.DomainName)
+		case schemas.ResponderGatewayConfigParameters_listenerConfig:
+			v.ListenerConfig = &ListenerConfig{}
+			return v.ListenerConfig.Deserialize(d)
+		case schemas.ResponderGatewayConfigParameters_managedEndpointConfiguration:
+			return deserializeManagedEndpointConfiguration(d, schemas.ResponderGatewayConfigParameters_managedEndpointConfiguration, &v.ManagedEndpointConfiguration)
+		case schemas.ResponderGatewayConfigParameters_port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.ResponderGatewayConfigParameters_port, v.Port)
+		case schemas.ResponderGatewayConfigParameters_protocol:
+			var ev string
+			if err := d.ReadString(schemas.ResponderGatewayConfigParameters_protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = Protocol(ev)
+			return nil
+		case schemas.ResponderGatewayConfigParameters_trustStoreConfiguration:
+			v.TrustStoreConfiguration = &TrustStoreConfiguration{}
+			return v.TrustStoreConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A requested routing rule.
+type RoutingRuleParameters struct {
+
+	// The conditions for a routing rule. All specified fields must match for the rule
+	// to apply (AND logic). At least one condition field must be set.
+	//
+	// This member is required.
+	Conditions *RuleCondition
+
+	// WAF-style evaluation priority. Lower number = evaluated first (priority 1
+	// before 10). Gaps are allowed (1, 10, 20 is valid). Must be between 1 and 1000
+	// inclusive. Uniqueness per link among non-deleted rules is enforced at the API
+	// layer (HTTP 409 on conflict).
+	//
+	// This member is required.
+	Priority *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *RoutingRuleParameters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RoutingRuleParameters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RoutingRuleParameters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Conditions != nil {
+		s.WriteStruct(schemas.RoutingRuleParameters_conditions)
+		v.Conditions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Priority != nil {
+		s.WriteInt32(schemas.RoutingRuleParameters_priority, *v.Priority)
+	}
+}
+func (v *RoutingRuleParameters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RoutingRuleParameters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RoutingRuleParameters_conditions:
+			v.Conditions = &RuleCondition{}
+			return v.Conditions.Deserialize(d)
+		case schemas.RoutingRuleParameters_priority:
+			v.Priority = new(int32)
+			return d.ReadInt32(schemas.RoutingRuleParameters_priority, v.Priority)
+		}
+		return nil
+	})
+}
+
+// The routing rule an update targeted.
+type RoutingRuleTarget struct {
+
+	// The unique identifier of the rule's link.
+	//
+	// This member is required.
+	LinkId *string
+
+	// Identifier for a routing rule
+	//
+	// This member is required.
+	RuleId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RoutingRuleTarget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RoutingRuleTarget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RoutingRuleTarget) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LinkId != nil {
+		s.WriteString(schemas.RoutingRuleTarget_linkId, *v.LinkId)
+	}
+	if v.RuleId != nil {
+		s.WriteString(schemas.RoutingRuleTarget_ruleId, *v.RuleId)
+	}
+}
+func (v *RoutingRuleTarget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RoutingRuleTarget, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RoutingRuleTarget_linkId:
+			v.LinkId = new(string)
+			return d.ReadString(schemas.RoutingRuleTarget_linkId, v.LinkId)
+		case schemas.RoutingRuleTarget_ruleId:
+			v.RuleId = new(string)
+			return d.ReadString(schemas.RoutingRuleTarget_ruleId, v.RuleId)
+		}
+		return nil
+	})
+}
+
+// The conditions for a routing rule. All specified fields must match for the rule
+// to apply (AND logic). At least one condition field must be set.
 type RuleCondition struct {
 
-	// Exact host match — RFC 3986 unreserved characters
+	// The exact host header value to match.
 	HostHeader *string
 
-	// Wildcard host pattern (e.g., *.example.com) — RFC 3986 unreserved plus *
+	// A wildcard pattern for host header matching (for example, *.example.com ).
 	HostHeaderWildcard *string
 
-	// Exact path match — must start with /; RFC 3986 unreserved plus /
+	// The exact path to match. Must start with / .
 	PathExact *string
 
-	// Path prefix matching — strict starts-with, no wildcard (preferred for new
-	// rules). Must start with /; RFC 3986 unreserved plus /
+	// The path prefix to match. The request path must start with this value. Must
+	// start with / .
 	PathPrefix *string
 
-	// Query string key=value pair match (single pair)
+	// A query string key-value pair that must be present and match exactly.
 	QueryStringEquals *QueryStringKeyValuePair
 
-	// Query string key presence check (any value accepted) — RFC 3986 unreserved
-	// characters
+	// A query string key that must be present in the request (any value is accepted).
 	QueryStringExists *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *RuleCondition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RuleCondition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RuleCondition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostHeader != nil {
+		s.WriteString(schemas.RuleCondition_hostHeader, *v.HostHeader)
+	}
+	if v.HostHeaderWildcard != nil {
+		s.WriteString(schemas.RuleCondition_hostHeaderWildcard, *v.HostHeaderWildcard)
+	}
+	if v.PathExact != nil {
+		s.WriteString(schemas.RuleCondition_pathExact, *v.PathExact)
+	}
+	if v.PathPrefix != nil {
+		s.WriteString(schemas.RuleCondition_pathPrefix, *v.PathPrefix)
+	}
+	if v.QueryStringEquals != nil {
+		s.WriteStruct(schemas.RuleCondition_queryStringEquals)
+		v.QueryStringEquals.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.QueryStringExists != nil {
+		s.WriteString(schemas.RuleCondition_queryStringExists, *v.QueryStringExists)
+	}
+}
+func (v *RuleCondition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RuleCondition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RuleCondition_hostHeader:
+			v.HostHeader = new(string)
+			return d.ReadString(schemas.RuleCondition_hostHeader, v.HostHeader)
+		case schemas.RuleCondition_hostHeaderWildcard:
+			v.HostHeaderWildcard = new(string)
+			return d.ReadString(schemas.RuleCondition_hostHeaderWildcard, v.HostHeaderWildcard)
+		case schemas.RuleCondition_pathExact:
+			v.PathExact = new(string)
+			return d.ReadString(schemas.RuleCondition_pathExact, v.PathExact)
+		case schemas.RuleCondition_pathPrefix:
+			v.PathPrefix = new(string)
+			return d.ReadString(schemas.RuleCondition_pathPrefix, v.PathPrefix)
+		case schemas.RuleCondition_queryStringEquals:
+			v.QueryStringEquals = &QueryStringKeyValuePair{}
+			return v.QueryStringEquals.Deserialize(d)
+		case schemas.RuleCondition_queryStringExists:
+			v.QueryStringExists = new(string)
+			return d.ReadString(schemas.RuleCondition_queryStringExists, v.QueryStringExists)
+		}
+		return nil
+	})
+}
+
+// Modules that run one after another, each on the previous module's output.
+type SequentialPipeline struct {
+
+	// In execution order.
+	//
+	// This member is required.
+	Modules []FlowModule
+
+	noSmithyDocumentSerde
+}
+
+func (v *SequentialPipeline) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SequentialPipeline)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SequentialPipeline) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Modules != nil {
+		serializeFlowModuleList(s, schemas.SequentialPipeline_modules, v.Modules)
+	}
+}
+func (v *SequentialPipeline) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SequentialPipeline, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SequentialPipeline_modules:
+			return deserializeFlowModuleList(d, schemas.SequentialPipeline_modules, &v.Modules)
+		}
+		return nil
+	})
 }
 
 // Describes the configuration of a trust store.
@@ -574,6 +2333,361 @@ type TrustStoreConfiguration struct {
 	CertificateAuthorityCertificates []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *TrustStoreConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrustStoreConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrustStoreConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CertificateAuthorityCertificates != nil {
+		serializeCertificateAuthorityCertificates(s, schemas.TrustStoreConfiguration_certificateAuthorityCertificates, v.CertificateAuthorityCertificates)
+	}
+}
+func (v *TrustStoreConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrustStoreConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrustStoreConfiguration_certificateAuthorityCertificates:
+			return deserializeCertificateAuthorityCertificates(d, schemas.TrustStoreConfiguration_certificateAuthorityCertificates, &v.CertificateAuthorityCertificates)
+		}
+		return nil
+	})
+}
+
+// An accepted configuration change and its status.
+type Update struct {
+
+	// The timestamp of when the update was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The status of the update.
+	//
+	// This member is required.
+	Status UpdateStatus
+
+	// The resource that the update targeted.
+	//
+	// This member is required.
+	Target UpdateTarget
+
+	// The type of change.
+	//
+	// This member is required.
+	Type UpdateType
+
+	// The unique identifier of the update.
+	//
+	// This member is required.
+	UpdateId *string
+
+	// The causes of the failure. Present only when the update has failed.
+	ErrorDetails []ErrorDetail
+
+	// The changes that the update requested.
+	Parameters UpdateParameters
+
+	noSmithyDocumentSerde
+}
+
+func (v *Update) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Update)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Update) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.Update_createdAt, *v.CreatedAt)
+	}
+	if v.ErrorDetails != nil {
+		serializeErrorDetails(s, schemas.Update_errorDetails, v.ErrorDetails)
+	}
+	if v.Parameters != nil {
+		serializeUpdateParameters(s, schemas.Update_parameters, v.Parameters)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.Update_status, string(v.Status))
+	}
+	if v.Target != nil {
+		serializeUpdateTarget(s, schemas.Update_target, v.Target)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.Update_type, string(v.Type))
+	}
+	if v.UpdateId != nil {
+		s.WriteString(schemas.Update_updateId, *v.UpdateId)
+	}
+}
+func (v *Update) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Update, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Update_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.Update_createdAt, v.CreatedAt)
+		case schemas.Update_errorDetails:
+			return deserializeErrorDetails(d, schemas.Update_errorDetails, &v.ErrorDetails)
+		case schemas.Update_parameters:
+			return deserializeUpdateParameters(d, schemas.Update_parameters, &v.Parameters)
+		case schemas.Update_status:
+			var ev string
+			if err := d.ReadString(schemas.Update_status, &ev); err != nil {
+				return err
+			}
+			v.Status = UpdateStatus(ev)
+			return nil
+		case schemas.Update_target:
+			return deserializeUpdateTarget(d, schemas.Update_target, &v.Target)
+		case schemas.Update_type:
+			var ev string
+			if err := d.ReadString(schemas.Update_type, &ev); err != nil {
+				return err
+			}
+			v.Type = UpdateType(ev)
+			return nil
+		case schemas.Update_updateId:
+			v.UpdateId = new(string)
+			return d.ReadString(schemas.Update_updateId, v.UpdateId)
+		}
+		return nil
+	})
+}
+
+// What an update requested.
+//
+// The following types satisfy this interface:
+//
+//	UpdateParametersMemberLinkConfig
+//	UpdateParametersMemberLinkFlow
+//	UpdateParametersMemberResponderGatewayConfig
+//	UpdateParametersMemberRoutingRule
+type UpdateParameters interface {
+	isUpdateParameters()
+}
+
+// The requested link configuration.
+type UpdateParametersMemberLinkConfig struct {
+	Value LinkConfigParameters
+
+	noSmithyDocumentSerde
+}
+
+func (*UpdateParametersMemberLinkConfig) isUpdateParameters() {}
+func (v *UpdateParametersMemberLinkConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateParameters_linkConfig)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *UpdateParametersMemberLinkConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The requested link flow.
+type UpdateParametersMemberLinkFlow struct {
+	Value LinkFlowParameters
+
+	noSmithyDocumentSerde
+}
+
+func (*UpdateParametersMemberLinkFlow) isUpdateParameters() {}
+func (v *UpdateParametersMemberLinkFlow) Serialize(s smithy.ShapeSerializer) {
+	serializeLinkFlowParameters(s, schemas.UpdateParameters_linkFlow, v.Value)
+}
+func (v *UpdateParametersMemberLinkFlow) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeLinkFlowParameters(d, schemas.UpdateParameters_linkFlow, &v.Value)
+}
+
+// The requested responder gateway configuration.
+type UpdateParametersMemberResponderGatewayConfig struct {
+	Value ResponderGatewayConfigParameters
+
+	noSmithyDocumentSerde
+}
+
+func (*UpdateParametersMemberResponderGatewayConfig) isUpdateParameters() {}
+func (v *UpdateParametersMemberResponderGatewayConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateParameters_responderGatewayConfig)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *UpdateParametersMemberResponderGatewayConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The requested routing rule.
+type UpdateParametersMemberRoutingRule struct {
+	Value RoutingRuleParameters
+
+	noSmithyDocumentSerde
+}
+
+func (*UpdateParametersMemberRoutingRule) isUpdateParameters() {}
+func (v *UpdateParametersMemberRoutingRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateParameters_routingRule)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *UpdateParametersMemberRoutingRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A summary of an update.
+type UpdateSummary struct {
+
+	// The timestamp of when the update was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The status of the update.
+	//
+	// This member is required.
+	Status UpdateStatus
+
+	// The type of change.
+	//
+	// This member is required.
+	Type UpdateType
+
+	// The unique identifier of the update.
+	//
+	// This member is required.
+	UpdateId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *UpdateSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.UpdateSummary_createdAt, *v.CreatedAt)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.UpdateSummary_status, string(v.Status))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.UpdateSummary_type, string(v.Type))
+	}
+	if v.UpdateId != nil {
+		s.WriteString(schemas.UpdateSummary_updateId, *v.UpdateId)
+	}
+}
+func (v *UpdateSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.UpdateSummary_createdAt, v.CreatedAt)
+		case schemas.UpdateSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.UpdateSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = UpdateStatus(ev)
+			return nil
+		case schemas.UpdateSummary_type:
+			var ev string
+			if err := d.ReadString(schemas.UpdateSummary_type, &ev); err != nil {
+				return err
+			}
+			v.Type = UpdateType(ev)
+			return nil
+		case schemas.UpdateSummary_updateId:
+			v.UpdateId = new(string)
+			return d.ReadString(schemas.UpdateSummary_updateId, v.UpdateId)
+		}
+		return nil
+	})
+}
+
+// What an update targeted.
+//
+// The following types satisfy this interface:
+//
+//	UpdateTargetMemberGateway
+//	UpdateTargetMemberLink
+//	UpdateTargetMemberRoutingRule
+type UpdateTarget interface {
+	isUpdateTarget()
+}
+
+// The gateway itself.
+type UpdateTargetMemberGateway struct {
+	Value Unit
+
+	noSmithyDocumentSerde
+}
+
+func (*UpdateTargetMemberGateway) isUpdateTarget() {}
+func (v *UpdateTargetMemberGateway) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateTarget_gateway)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *UpdateTargetMemberGateway) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A link on the gateway.
+type UpdateTargetMemberLink struct {
+	Value LinkTarget
+
+	noSmithyDocumentSerde
+}
+
+func (*UpdateTargetMemberLink) isUpdateTarget() {}
+func (v *UpdateTargetMemberLink) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateTarget_link)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *UpdateTargetMemberLink) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A routing rule on one of the gateway's links.
+type UpdateTargetMemberRoutingRule struct {
+	Value RoutingRuleTarget
+
+	noSmithyDocumentSerde
+}
+
+func (*UpdateTargetMemberRoutingRule) isUpdateTarget() {}
+func (v *UpdateTargetMemberRoutingRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateTarget_routingRule)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *UpdateTargetMemberRoutingRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+type Unit struct {
+	noSmithyDocumentSerde
+}
+
+func (v *Unit) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(smithyprelude.Unit)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Unit) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *Unit) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, smithyprelude.Unit, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
 }
 
 type noSmithyDocumentSerde = smithydocument.NoSerde
@@ -588,5 +2702,9 @@ type UnknownUnionMember struct {
 }
 
 func (*UnknownUnionMember) isAction()                       {}
+func (*UnknownUnionMember) isFlowPipeline()                 {}
+func (*UnknownUnionMember) isLinkFlowParameters()           {}
 func (*UnknownUnionMember) isManagedEndpointConfiguration() {}
 func (*UnknownUnionMember) isModuleParameters()             {}
+func (*UnknownUnionMember) isUpdateParameters()             {}
+func (*UnknownUnionMember) isUpdateTarget()                 {}

@@ -1,0 +1,3 @@
+POST /query-executions/__QueryExecutionId__/stop
+
+

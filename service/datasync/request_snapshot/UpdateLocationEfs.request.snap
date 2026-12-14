@@ -1,0 +1,7 @@
+POST /service/FmrsService/operation/UpdateLocationEfs
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nAccessPointArnr__AccessPointArn__wFileSystemAccessRoleArnx__FileSystemAccessRoleArn__sInTransitEncryptiondNONEkLocationArno__LocationArn__lSubdirectoryp__Subdirectory__ÿ

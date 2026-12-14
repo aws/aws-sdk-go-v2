@@ -1,0 +1,5 @@
+POST /
+
+Content-Type: application/x-www-form-urlencoded
+
+Action=UpdateLoginProfile&MaxSigninSessionDuration=1&Password=__Password__&PasswordResetRequired=true&ResetMaxSigninSessionDuration=true&UserName=__UserName__&Version=2010-05-08

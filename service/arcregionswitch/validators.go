@@ -556,6 +556,45 @@ func validateAssociatedAlarmMap(v map[string]types.AssociatedAlarm) error {
 	}
 }
 
+func validateAuroraProvisionedScalingConfiguration(v *types.AuroraProvisionedScalingConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AuroraProvisionedScalingConfiguration"}
+	if v.GlobalClusterIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("GlobalClusterIdentifier"))
+	}
+	if v.RegionDatabaseClusterArns == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RegionDatabaseClusterArns"))
+	}
+	if v.InstanceArns == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceArns"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAuroraServerlessScalingConfiguration(v *types.AuroraServerlessScalingConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AuroraServerlessScalingConfiguration"}
+	if v.GlobalClusterIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("GlobalClusterIdentifier"))
+	}
+	if v.RegionDatabaseClusterArns == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RegionDatabaseClusterArns"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateCustomActionLambdaConfiguration(v *types.CustomActionLambdaConfiguration) error {
 	if v == nil {
 		return nil
@@ -790,6 +829,16 @@ func validateExecutionBlockConfiguration(v types.ExecutionBlockConfiguration) er
 			invalidParams.AddNested("[arcRoutingControlConfig]", err.(smithy.InvalidParamsError))
 		}
 
+	case *types.ExecutionBlockConfigurationMemberAuroraProvisionedScalingConfig:
+		if err := validateAuroraProvisionedScalingConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[auroraProvisionedScalingConfig]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.ExecutionBlockConfigurationMemberAuroraServerlessScalingConfig:
+		if err := validateAuroraServerlessScalingConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[auroraServerlessScalingConfig]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.ExecutionBlockConfigurationMemberCustomActionLambdaConfig:
 		if err := validateCustomActionLambdaConfiguration(&uv.Value); err != nil {
 			invalidParams.AddNested("[customActionLambdaConfig]", err.(smithy.InvalidParamsError))
@@ -830,6 +879,11 @@ func validateExecutionBlockConfiguration(v types.ExecutionBlockConfiguration) er
 			invalidParams.AddNested("[lambdaEventSourceMappingConfig]", err.(smithy.InvalidParamsError))
 		}
 
+	case *types.ExecutionBlockConfigurationMemberNeptuneGlobalDatabaseConfig:
+		if err := validateNeptuneGlobalDatabaseConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[neptuneGlobalDatabaseConfig]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.ExecutionBlockConfigurationMemberParallelConfig:
 		if err := validateParallelExecutionBlockConfiguration(&uv.Value); err != nil {
 			invalidParams.AddNested("[parallelConfig]", err.(smithy.InvalidParamsError))
@@ -845,6 +899,11 @@ func validateExecutionBlockConfiguration(v types.ExecutionBlockConfiguration) er
 			invalidParams.AddNested("[rdsPromoteReadReplicaConfig]", err.(smithy.InvalidParamsError))
 		}
 
+	case *types.ExecutionBlockConfigurationMemberRdsSwitchoverReadReplicaConfig:
+		if err := validateRdsSwitchoverReadReplicaConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[rdsSwitchoverReadReplicaConfig]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.ExecutionBlockConfigurationMemberRegionSwitchPlanConfig:
 		if err := validateRegionSwitchPlanConfiguration(&uv.Value); err != nil {
 			invalidParams.AddNested("[regionSwitchPlanConfig]", err.(smithy.InvalidParamsError))
@@ -853,6 +912,11 @@ func validateExecutionBlockConfiguration(v types.ExecutionBlockConfiguration) er
 	case *types.ExecutionBlockConfigurationMemberRoute53HealthCheckConfig:
 		if err := validateRoute53HealthCheckConfiguration(&uv.Value); err != nil {
 			invalidParams.AddNested("[route53HealthCheckConfig]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.ExecutionBlockConfigurationMemberSsmSendCommandConfig:
+		if err := validateSsmSendCommandConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[ssmSendCommandConfig]", err.(smithy.InvalidParamsError))
 		}
 
 	}
@@ -976,6 +1040,27 @@ func validateLambdaEventSourceMappingConfiguration(v *types.LambdaEventSourceMap
 	}
 }
 
+func validateNeptuneGlobalDatabaseConfiguration(v *types.NeptuneGlobalDatabaseConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "NeptuneGlobalDatabaseConfiguration"}
+	if len(v.Behavior) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Behavior"))
+	}
+	if v.GlobalClusterIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("GlobalClusterIdentifier"))
+	}
+	if v.RegionDatabaseClusterArns == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RegionDatabaseClusterArns"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateParallelExecutionBlockConfiguration(v *types.ParallelExecutionBlockConfiguration) error {
 	if v == nil {
 		return nil
@@ -1015,6 +1100,21 @@ func validateRdsPromoteReadReplicaConfiguration(v *types.RdsPromoteReadReplicaCo
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "RdsPromoteReadReplicaConfiguration"}
+	if v.DbInstanceArnMap == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DbInstanceArnMap"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRdsSwitchoverReadReplicaConfiguration(v *types.RdsSwitchoverReadReplicaConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RdsSwitchoverReadReplicaConfiguration"}
 	if v.DbInstanceArnMap == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DbInstanceArnMap"))
 	}
@@ -1078,6 +1178,24 @@ func validateRegionEventSourceMappingMap(v map[string]types.EventSourceMapping) 
 	}
 }
 
+func validateRegionSsmDocumentMap(v map[string]types.SsmDocumentConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RegionSsmDocumentMap"}
+	for key := range v {
+		value := v[key]
+		if err := validateSsmDocumentConfig(&value); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%q]", key), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateRegionSwitchPlanConfiguration(v *types.RegionSwitchPlanConfiguration) error {
 	if v == nil {
 		return nil
@@ -1103,6 +1221,85 @@ func validateRoute53HealthCheckConfiguration(v *types.Route53HealthCheckConfigur
 	}
 	if v.RecordName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("RecordName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSsmDocumentConfig(v *types.SsmDocumentConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SsmDocumentConfig"}
+	if v.DocumentArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DocumentArn"))
+	}
+	if v.Targets == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Targets"))
+	} else if v.Targets != nil {
+		if err := validateSsmTargetList(v.Targets); err != nil {
+			invalidParams.AddNested("Targets", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSsmSendCommandConfiguration(v *types.SsmSendCommandConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SsmSendCommandConfiguration"}
+	if v.RegionDocuments == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RegionDocuments"))
+	} else if v.RegionDocuments != nil {
+		if err := validateRegionSsmDocumentMap(v.RegionDocuments); err != nil {
+			invalidParams.AddNested("RegionDocuments", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.RetryIntervalMinutes == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RetryIntervalMinutes"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSsmTarget(v *types.SsmTarget) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SsmTarget"}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if v.Values == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Values"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSsmTargetList(v []types.SsmTarget) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SsmTargetList"}
+	for i := range v {
+		if err := validateSsmTarget(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

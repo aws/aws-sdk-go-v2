@@ -2196,6 +2196,11 @@ func validateUplinkSpectrumConfig(v *types.UplinkSpectrumConfig) error {
 			invalidParams.AddNested("CenterFrequency", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.Bandwidth != nil {
+		if err := validateFrequencyBandwidth(v.Bandwidth); err != nil {
+			invalidParams.AddNested("Bandwidth", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {

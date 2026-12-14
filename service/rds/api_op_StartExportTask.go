@@ -4,11 +4,10 @@ package rds
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -127,6 +126,36 @@ type StartExportTaskInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartExportTaskInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartExportTaskMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartExportTaskInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExportOnly != nil {
+		serializeStringList(s, schemas.StartExportTaskMessage_ExportOnly, v.ExportOnly)
+	}
+	if v.ExportTaskIdentifier != nil {
+		s.WriteString(schemas.StartExportTaskMessage_ExportTaskIdentifier, *v.ExportTaskIdentifier)
+	}
+	if v.IamRoleArn != nil {
+		s.WriteString(schemas.StartExportTaskMessage_IamRoleArn, *v.IamRoleArn)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.StartExportTaskMessage_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.S3BucketName != nil {
+		s.WriteString(schemas.StartExportTaskMessage_S3BucketName, *v.S3BucketName)
+	}
+	if v.S3Prefix != nil {
+		s.WriteString(schemas.StartExportTaskMessage_S3Prefix, *v.S3Prefix)
+	}
+	if v.SourceArn != nil {
+		s.WriteString(schemas.StartExportTaskMessage_SourceArn, *v.SourceArn)
+	}
+}
+
 // Contains the details of a snapshot or cluster export to Amazon S3.
 //
 // This data type is used as a response element in the DescribeExportTasks
@@ -217,77 +246,141 @@ type StartExportTaskOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartExportTaskOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExportTask)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartExportTaskOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExportOnly != nil {
+		serializeStringList(s, schemas.ExportTask_ExportOnly, v.ExportOnly)
+	}
+	if v.ExportTaskIdentifier != nil {
+		s.WriteString(schemas.ExportTask_ExportTaskIdentifier, *v.ExportTaskIdentifier)
+	}
+	if v.FailureCause != nil {
+		s.WriteString(schemas.ExportTask_FailureCause, *v.FailureCause)
+	}
+	if v.IamRoleArn != nil {
+		s.WriteString(schemas.ExportTask_IamRoleArn, *v.IamRoleArn)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.ExportTask_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.PercentProgress != nil {
+		s.WriteInt32(schemas.ExportTask_PercentProgress, *v.PercentProgress)
+	}
+	if v.S3Bucket != nil {
+		s.WriteString(schemas.ExportTask_S3Bucket, *v.S3Bucket)
+	}
+	if v.S3Prefix != nil {
+		s.WriteString(schemas.ExportTask_S3Prefix, *v.S3Prefix)
+	}
+	if v.SnapshotTime != nil {
+		s.WriteTime(schemas.ExportTask_SnapshotTime, *v.SnapshotTime)
+	}
+	if v.SourceArn != nil {
+		s.WriteString(schemas.ExportTask_SourceArn, *v.SourceArn)
+	}
+	if v.SourceType != "" {
+		s.WriteString(schemas.ExportTask_SourceType, string(v.SourceType))
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.ExportTask_Status, *v.Status)
+	}
+	if v.TaskEndTime != nil {
+		s.WriteTime(schemas.ExportTask_TaskEndTime, *v.TaskEndTime)
+	}
+	if v.TaskStartTime != nil {
+		s.WriteTime(schemas.ExportTask_TaskStartTime, *v.TaskStartTime)
+	}
+	if v.TotalExtractedDataInGB != nil {
+		s.WriteInt32(schemas.ExportTask_TotalExtractedDataInGB, *v.TotalExtractedDataInGB)
+	}
+	if v.WarningMessage != nil {
+		s.WriteString(schemas.ExportTask_WarningMessage, *v.WarningMessage)
+	}
+}
+func (v *StartExportTaskOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExportTask, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExportTask_ExportOnly:
+			return deserializeStringList(d, schemas.ExportTask_ExportOnly, &v.ExportOnly)
+		case schemas.ExportTask_ExportTaskIdentifier:
+			v.ExportTaskIdentifier = new(string)
+			return d.ReadString(schemas.ExportTask_ExportTaskIdentifier, v.ExportTaskIdentifier)
+		case schemas.ExportTask_FailureCause:
+			v.FailureCause = new(string)
+			return d.ReadString(schemas.ExportTask_FailureCause, v.FailureCause)
+		case schemas.ExportTask_IamRoleArn:
+			v.IamRoleArn = new(string)
+			return d.ReadString(schemas.ExportTask_IamRoleArn, v.IamRoleArn)
+		case schemas.ExportTask_KmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.ExportTask_KmsKeyId, v.KmsKeyId)
+		case schemas.ExportTask_PercentProgress:
+			v.PercentProgress = new(int32)
+			return d.ReadInt32(schemas.ExportTask_PercentProgress, v.PercentProgress)
+		case schemas.ExportTask_S3Bucket:
+			v.S3Bucket = new(string)
+			return d.ReadString(schemas.ExportTask_S3Bucket, v.S3Bucket)
+		case schemas.ExportTask_S3Prefix:
+			v.S3Prefix = new(string)
+			return d.ReadString(schemas.ExportTask_S3Prefix, v.S3Prefix)
+		case schemas.ExportTask_SnapshotTime:
+			v.SnapshotTime = new(time.Time)
+			return d.ReadTime(schemas.ExportTask_SnapshotTime, v.SnapshotTime)
+		case schemas.ExportTask_SourceArn:
+			v.SourceArn = new(string)
+			return d.ReadString(schemas.ExportTask_SourceArn, v.SourceArn)
+		case schemas.ExportTask_SourceType:
+			var ev string
+			if err := d.ReadString(schemas.ExportTask_SourceType, &ev); err != nil {
+				return err
+			}
+			v.SourceType = types.ExportSourceType(ev)
+			return nil
+		case schemas.ExportTask_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.ExportTask_Status, v.Status)
+		case schemas.ExportTask_TaskEndTime:
+			v.TaskEndTime = new(time.Time)
+			return d.ReadTime(schemas.ExportTask_TaskEndTime, v.TaskEndTime)
+		case schemas.ExportTask_TaskStartTime:
+			v.TaskStartTime = new(time.Time)
+			return d.ReadTime(schemas.ExportTask_TaskStartTime, v.TaskStartTime)
+		case schemas.ExportTask_TotalExtractedDataInGB:
+			v.TotalExtractedDataInGB = new(int32)
+			return d.ReadInt32(schemas.ExportTask_TotalExtractedDataInGB, v.TotalExtractedDataInGB)
+		case schemas.ExportTask_WarningMessage:
+			v.WarningMessage = new(string)
+			return d.ReadString(schemas.ExportTask_WarningMessage, v.WarningMessage)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationStartExportTaskMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartExportTask, schemas.StartExportTaskMessage, schemas.ExportTask)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpStartExportTask{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartExportTask, schemas.StartExportTaskMessage, schemas.ExportTask), output: &StartExportTaskOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpStartExportTask{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "StartExportTask"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpStartExportTaskValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opStartExportTask(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -302,22 +395,8 @@ func (c *Client) addOperationStartExportTaskMiddlewares(stack *middleware.Stack,
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opStartExportTask(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "StartExportTask",
-	}
 }

@@ -145,6 +145,25 @@ func (ClusterMode) Values() []ClusterMode {
 	}
 }
 
+type ConnectionType string
+
+// Enum values for ConnectionType
+const (
+	ConnectionTypeVpc    ConnectionType = "vpc"
+	ConnectionTypePublic ConnectionType = "public"
+)
+
+// Values returns all known values for ConnectionType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ConnectionType) Values() []ConnectionType {
+	return []ConnectionType{
+		"vpc",
+		"public",
+	}
+}
+
 type DataStorageUnit string
 
 // Enum values for DataStorageUnit
@@ -200,6 +219,50 @@ func (DestinationType) Values() []DestinationType {
 	}
 }
 
+type Durability string
+
+// Enum values for Durability
+const (
+	DurabilityDefault  Durability = "default"
+	DurabilityAsync    Durability = "async"
+	DurabilitySync     Durability = "sync"
+	DurabilityDisabled Durability = "disabled"
+)
+
+// Values returns all known values for Durability. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (Durability) Values() []Durability {
+	return []Durability{
+		"default",
+		"async",
+		"sync",
+		"disabled",
+	}
+}
+
+type EffectiveDurability string
+
+// Enum values for EffectiveDurability
+const (
+	EffectiveDurabilityAsync    EffectiveDurability = "async"
+	EffectiveDurabilitySync     EffectiveDurability = "sync"
+	EffectiveDurabilityDisabled EffectiveDurability = "disabled"
+)
+
+// Values returns all known values for EffectiveDurability. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EffectiveDurability) Values() []EffectiveDurability {
+	return []EffectiveDurability{
+		"async",
+		"sync",
+		"disabled",
+	}
+}
+
 type InputAuthenticationType string
 
 // Enum values for InputAuthenticationType
@@ -218,6 +281,48 @@ func (InputAuthenticationType) Values() []InputAuthenticationType {
 		"password",
 		"no-password-required",
 		"iam",
+	}
+}
+
+type IntegrationStatus string
+
+// Enum values for IntegrationStatus
+const (
+	IntegrationStatusEnabled   IntegrationStatus = "enabled"
+	IntegrationStatusDisabled  IntegrationStatus = "disabled"
+	IntegrationStatusEnabling  IntegrationStatus = "enabling"
+	IntegrationStatusDisabling IntegrationStatus = "disabling"
+	IntegrationStatusFailed    IntegrationStatus = "failed"
+)
+
+// Values returns all known values for IntegrationStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IntegrationStatus) Values() []IntegrationStatus {
+	return []IntegrationStatus{
+		"enabled",
+		"disabled",
+		"enabling",
+		"disabling",
+		"failed",
+	}
+}
+
+type IntegrationType string
+
+// Enum values for IntegrationType
+const (
+	IntegrationTypeDynamodb IntegrationType = "dynamodb"
+)
+
+// Values returns all known values for IntegrationType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IntegrationType) Values() []IntegrationType {
+	return []IntegrationType{
+		"dynamodb",
 	}
 }
 
@@ -541,6 +646,46 @@ func (SourceType) Values() []SourceType {
 		"serverless-cache-snapshot",
 		"user",
 		"user-group",
+	}
+}
+
+type StorageEncryptionType string
+
+// Enum values for StorageEncryptionType
+const (
+	StorageEncryptionTypeNone           StorageEncryptionType = "none"
+	StorageEncryptionTypeSseElasticache StorageEncryptionType = "sse-elasticache"
+	StorageEncryptionTypeSseKms         StorageEncryptionType = "sse-kms"
+)
+
+// Values returns all known values for StorageEncryptionType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (StorageEncryptionType) Values() []StorageEncryptionType {
+	return []StorageEncryptionType{
+		"none",
+		"sse-elasticache",
+		"sse-kms",
+	}
+}
+
+type TlsMode string
+
+// Enum values for TlsMode
+const (
+	TlsModeNone     TlsMode = "none"
+	TlsModeVerifyCa TlsMode = "verify-ca"
+)
+
+// Values returns all known values for TlsMode. Note that this can be expanded in
+// the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TlsMode) Values() []TlsMode {
+	return []TlsMode{
+		"none",
+		"verify-ca",
 	}
 }
 

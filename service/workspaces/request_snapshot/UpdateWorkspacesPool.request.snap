@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/UpdateWorkspacesPool
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿sApplicationSettings¿mSettingsGroupq__SettingsGroup__fStatushDISABLEDÿhBundleIdl__BundleId__hCapacity¿sDesiredUserSessionsÿkDescriptiono__Description__kDirectoryIdo__DirectoryId__fPoolIdj__PoolId__kRunningModeiAUTO_STOPoTimeoutSettings¿xDisconnectTimeoutInSecondsxIdleDisconnectTimeoutInSecondsxMaxUserDurationInSecondsÿÿ

@@ -912,6 +912,37 @@ func (ScalingStrategy) Values() []ScalingStrategy {
 	}
 }
 
+type SessionState string
+
+// Enum values for SessionState
+const (
+	SessionStateSubmitted   SessionState = "SUBMITTED"
+	SessionStateStarting    SessionState = "STARTING"
+	SessionStateStarted     SessionState = "STARTED"
+	SessionStateIdle        SessionState = "IDLE"
+	SessionStateBusy        SessionState = "BUSY"
+	SessionStateTerminating SessionState = "TERMINATING"
+	SessionStateTerminated  SessionState = "TERMINATED"
+	SessionStateFailed      SessionState = "FAILED"
+)
+
+// Values returns all known values for SessionState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SessionState) Values() []SessionState {
+	return []SessionState{
+		"SUBMITTED",
+		"STARTING",
+		"STARTED",
+		"IDLE",
+		"BUSY",
+		"TERMINATING",
+		"TERMINATED",
+		"FAILED",
+	}
+}
+
 type SpotProvisioningAllocationStrategy string
 
 // Enum values for SpotProvisioningAllocationStrategy
@@ -1074,6 +1105,92 @@ const (
 func (StepStateChangeReasonCode) Values() []StepStateChangeReasonCode {
 	return []StepStateChangeReasonCode{
 		"NONE",
+	}
+}
+
+type SystemTablesMode string
+
+// Enum values for SystemTablesMode
+const (
+	SystemTablesModeAll  SystemTablesMode = "ALL"
+	SystemTablesModeNone SystemTablesMode = "NONE"
+)
+
+// Values returns all known values for SystemTablesMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SystemTablesMode) Values() []SystemTablesMode {
+	return []SystemTablesMode{
+		"ALL",
+		"NONE",
+	}
+}
+
+type SystemTablesPlatform string
+
+// Enum values for SystemTablesPlatform
+const (
+	SystemTablesPlatformEmrEc2        SystemTablesPlatform = "EMR_EC2"
+	SystemTablesPlatformEmrServerless SystemTablesPlatform = "EMR_SERVERLESS"
+	SystemTablesPlatformEmrEks        SystemTablesPlatform = "EMR_EKS"
+)
+
+// Values returns all known values for SystemTablesPlatform. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SystemTablesPlatform) Values() []SystemTablesPlatform {
+	return []SystemTablesPlatform{
+		"EMR_EC2",
+		"EMR_SERVERLESS",
+		"EMR_EKS",
+	}
+}
+
+type SystemTableStatus string
+
+// Enum values for SystemTableStatus
+const (
+	SystemTableStatusDisabled     SystemTableStatus = "DISABLED"
+	SystemTableStatusProvisioning SystemTableStatus = "PROVISIONING"
+	SystemTableStatusActive       SystemTableStatus = "ACTIVE"
+	SystemTableStatusFailed       SystemTableStatus = "FAILED"
+)
+
+// Values returns all known values for SystemTableStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SystemTableStatus) Values() []SystemTableStatus {
+	return []SystemTableStatus{
+		"DISABLED",
+		"PROVISIONING",
+		"ACTIVE",
+		"FAILED",
+	}
+}
+
+type SystemTableType string
+
+// Enum values for SystemTableType
+const (
+	SystemTableTypeJobRuns          SystemTableType = "JOB_RUNS"
+	SystemTableTypeJobLifecycle     SystemTableType = "JOB_LIFECYCLE"
+	SystemTableTypeSessions         SystemTableType = "SESSIONS"
+	SystemTableTypeSessionLifecycle SystemTableType = "SESSION_LIFECYCLE"
+)
+
+// Values returns all known values for SystemTableType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SystemTableType) Values() []SystemTableType {
+	return []SystemTableType{
+		"JOB_RUNS",
+		"JOB_LIFECYCLE",
+		"SESSIONS",
+		"SESSION_LIFECYCLE",
 	}
 }
 

@@ -4,11 +4,10 @@ package cleanroomsml
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cleanroomsml/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cleanroomsml/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -43,6 +42,21 @@ type GetTrainedModelInferenceJobInput struct {
 	TrainedModelInferenceJobArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetTrainedModelInferenceJobInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetTrainedModelInferenceJobRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetTrainedModelInferenceJobInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MembershipIdentifier != nil {
+		s.WriteString(schemas.GetTrainedModelInferenceJobRequest_membershipIdentifier, *v.MembershipIdentifier)
+	}
+	if v.TrainedModelInferenceJobArn != nil {
+		s.WriteString(schemas.GetTrainedModelInferenceJobRequest_trainedModelInferenceJobArn, *v.TrainedModelInferenceJobArn)
+	}
 }
 
 type GetTrainedModelInferenceJobOutput struct {
@@ -131,6 +145,10 @@ type GetTrainedModelInferenceJobOutput struct {
 	// Details about the metrics status for the trained model inference job.
 	MetricsStatusDetails *string
 
+	// The account ID of the member that is responsible for paying for model inference
+	// costs.
+	MlModelInferencePayerAccountId *string
+
 	// Details about the status of a resource.
 	StatusDetails *types.StatusDetails
 
@@ -175,77 +193,206 @@ type GetTrainedModelInferenceJobOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetTrainedModelInferenceJobOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetTrainedModelInferenceJobResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetTrainedModelInferenceJobOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConfiguredModelAlgorithmAssociationArn != nil {
+		s.WriteString(schemas.GetTrainedModelInferenceJobResponse_configuredModelAlgorithmAssociationArn, *v.ConfiguredModelAlgorithmAssociationArn)
+	}
+	if v.ContainerExecutionParameters != nil {
+		s.WriteStruct(schemas.GetTrainedModelInferenceJobResponse_containerExecutionParameters)
+		v.ContainerExecutionParameters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CreateTime != nil {
+		s.WriteTime(schemas.GetTrainedModelInferenceJobResponse_createTime, *v.CreateTime)
+	}
+	if v.DataSource != nil {
+		s.WriteStruct(schemas.GetTrainedModelInferenceJobResponse_dataSource)
+		v.DataSource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.GetTrainedModelInferenceJobResponse_description, *v.Description)
+	}
+	if v.Environment != nil {
+		serializeInferenceEnvironmentMap(s, schemas.GetTrainedModelInferenceJobResponse_environment, v.Environment)
+	}
+	if v.InferenceContainerImageDigest != nil {
+		s.WriteString(schemas.GetTrainedModelInferenceJobResponse_inferenceContainerImageDigest, *v.InferenceContainerImageDigest)
+	}
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.GetTrainedModelInferenceJobResponse_kmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.LogsStatus != "" {
+		s.WriteString(schemas.GetTrainedModelInferenceJobResponse_logsStatus, string(v.LogsStatus))
+	}
+	if v.LogsStatusDetails != nil {
+		s.WriteString(schemas.GetTrainedModelInferenceJobResponse_logsStatusDetails, *v.LogsStatusDetails)
+	}
+	if v.MembershipIdentifier != nil {
+		s.WriteString(schemas.GetTrainedModelInferenceJobResponse_membershipIdentifier, *v.MembershipIdentifier)
+	}
+	if v.MetricsStatus != "" {
+		s.WriteString(schemas.GetTrainedModelInferenceJobResponse_metricsStatus, string(v.MetricsStatus))
+	}
+	if v.MetricsStatusDetails != nil {
+		s.WriteString(schemas.GetTrainedModelInferenceJobResponse_metricsStatusDetails, *v.MetricsStatusDetails)
+	}
+	if v.MlModelInferencePayerAccountId != nil {
+		s.WriteString(schemas.GetTrainedModelInferenceJobResponse_mlModelInferencePayerAccountId, *v.MlModelInferencePayerAccountId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GetTrainedModelInferenceJobResponse_name, *v.Name)
+	}
+	if v.OutputConfiguration != nil {
+		s.WriteStruct(schemas.GetTrainedModelInferenceJobResponse_outputConfiguration)
+		v.OutputConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ResourceConfig != nil {
+		s.WriteStruct(schemas.GetTrainedModelInferenceJobResponse_resourceConfig)
+		v.ResourceConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GetTrainedModelInferenceJobResponse_status, string(v.Status))
+	}
+	if v.StatusDetails != nil {
+		s.WriteStruct(schemas.GetTrainedModelInferenceJobResponse_statusDetails)
+		v.StatusDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.GetTrainedModelInferenceJobResponse_tags, v.Tags)
+	}
+	if v.TrainedModelArn != nil {
+		s.WriteString(schemas.GetTrainedModelInferenceJobResponse_trainedModelArn, *v.TrainedModelArn)
+	}
+	if v.TrainedModelInferenceJobArn != nil {
+		s.WriteString(schemas.GetTrainedModelInferenceJobResponse_trainedModelInferenceJobArn, *v.TrainedModelInferenceJobArn)
+	}
+	if v.TrainedModelVersionIdentifier != nil {
+		s.WriteString(schemas.GetTrainedModelInferenceJobResponse_trainedModelVersionIdentifier, *v.TrainedModelVersionIdentifier)
+	}
+	if v.UpdateTime != nil {
+		s.WriteTime(schemas.GetTrainedModelInferenceJobResponse_updateTime, *v.UpdateTime)
+	}
+}
+func (v *GetTrainedModelInferenceJobOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetTrainedModelInferenceJobResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetTrainedModelInferenceJobResponse_configuredModelAlgorithmAssociationArn:
+			v.ConfiguredModelAlgorithmAssociationArn = new(string)
+			return d.ReadString(schemas.GetTrainedModelInferenceJobResponse_configuredModelAlgorithmAssociationArn, v.ConfiguredModelAlgorithmAssociationArn)
+		case schemas.GetTrainedModelInferenceJobResponse_containerExecutionParameters:
+			v.ContainerExecutionParameters = &types.InferenceContainerExecutionParameters{}
+			return v.ContainerExecutionParameters.Deserialize(d)
+		case schemas.GetTrainedModelInferenceJobResponse_createTime:
+			v.CreateTime = new(time.Time)
+			return d.ReadTime(schemas.GetTrainedModelInferenceJobResponse_createTime, v.CreateTime)
+		case schemas.GetTrainedModelInferenceJobResponse_dataSource:
+			v.DataSource = &types.ModelInferenceDataSource{}
+			return v.DataSource.Deserialize(d)
+		case schemas.GetTrainedModelInferenceJobResponse_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.GetTrainedModelInferenceJobResponse_description, v.Description)
+		case schemas.GetTrainedModelInferenceJobResponse_environment:
+			return deserializeInferenceEnvironmentMap(d, schemas.GetTrainedModelInferenceJobResponse_environment, &v.Environment)
+		case schemas.GetTrainedModelInferenceJobResponse_inferenceContainerImageDigest:
+			v.InferenceContainerImageDigest = new(string)
+			return d.ReadString(schemas.GetTrainedModelInferenceJobResponse_inferenceContainerImageDigest, v.InferenceContainerImageDigest)
+		case schemas.GetTrainedModelInferenceJobResponse_kmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.GetTrainedModelInferenceJobResponse_kmsKeyArn, v.KmsKeyArn)
+		case schemas.GetTrainedModelInferenceJobResponse_logsStatus:
+			var ev string
+			if err := d.ReadString(schemas.GetTrainedModelInferenceJobResponse_logsStatus, &ev); err != nil {
+				return err
+			}
+			v.LogsStatus = types.LogsStatus(ev)
+			return nil
+		case schemas.GetTrainedModelInferenceJobResponse_logsStatusDetails:
+			v.LogsStatusDetails = new(string)
+			return d.ReadString(schemas.GetTrainedModelInferenceJobResponse_logsStatusDetails, v.LogsStatusDetails)
+		case schemas.GetTrainedModelInferenceJobResponse_membershipIdentifier:
+			v.MembershipIdentifier = new(string)
+			return d.ReadString(schemas.GetTrainedModelInferenceJobResponse_membershipIdentifier, v.MembershipIdentifier)
+		case schemas.GetTrainedModelInferenceJobResponse_metricsStatus:
+			var ev string
+			if err := d.ReadString(schemas.GetTrainedModelInferenceJobResponse_metricsStatus, &ev); err != nil {
+				return err
+			}
+			v.MetricsStatus = types.MetricsStatus(ev)
+			return nil
+		case schemas.GetTrainedModelInferenceJobResponse_metricsStatusDetails:
+			v.MetricsStatusDetails = new(string)
+			return d.ReadString(schemas.GetTrainedModelInferenceJobResponse_metricsStatusDetails, v.MetricsStatusDetails)
+		case schemas.GetTrainedModelInferenceJobResponse_mlModelInferencePayerAccountId:
+			v.MlModelInferencePayerAccountId = new(string)
+			return d.ReadString(schemas.GetTrainedModelInferenceJobResponse_mlModelInferencePayerAccountId, v.MlModelInferencePayerAccountId)
+		case schemas.GetTrainedModelInferenceJobResponse_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GetTrainedModelInferenceJobResponse_name, v.Name)
+		case schemas.GetTrainedModelInferenceJobResponse_outputConfiguration:
+			v.OutputConfiguration = &types.InferenceOutputConfiguration{}
+			return v.OutputConfiguration.Deserialize(d)
+		case schemas.GetTrainedModelInferenceJobResponse_resourceConfig:
+			v.ResourceConfig = &types.InferenceResourceConfig{}
+			return v.ResourceConfig.Deserialize(d)
+		case schemas.GetTrainedModelInferenceJobResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.GetTrainedModelInferenceJobResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.TrainedModelInferenceJobStatus(ev)
+			return nil
+		case schemas.GetTrainedModelInferenceJobResponse_statusDetails:
+			v.StatusDetails = &types.StatusDetails{}
+			return v.StatusDetails.Deserialize(d)
+		case schemas.GetTrainedModelInferenceJobResponse_tags:
+			return deserializeTagMap(d, schemas.GetTrainedModelInferenceJobResponse_tags, &v.Tags)
+		case schemas.GetTrainedModelInferenceJobResponse_trainedModelArn:
+			v.TrainedModelArn = new(string)
+			return d.ReadString(schemas.GetTrainedModelInferenceJobResponse_trainedModelArn, v.TrainedModelArn)
+		case schemas.GetTrainedModelInferenceJobResponse_trainedModelInferenceJobArn:
+			v.TrainedModelInferenceJobArn = new(string)
+			return d.ReadString(schemas.GetTrainedModelInferenceJobResponse_trainedModelInferenceJobArn, v.TrainedModelInferenceJobArn)
+		case schemas.GetTrainedModelInferenceJobResponse_trainedModelVersionIdentifier:
+			v.TrainedModelVersionIdentifier = new(string)
+			return d.ReadString(schemas.GetTrainedModelInferenceJobResponse_trainedModelVersionIdentifier, v.TrainedModelVersionIdentifier)
+		case schemas.GetTrainedModelInferenceJobResponse_updateTime:
+			v.UpdateTime = new(time.Time)
+			return d.ReadTime(schemas.GetTrainedModelInferenceJobResponse_updateTime, v.UpdateTime)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetTrainedModelInferenceJobMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetTrainedModelInferenceJob, schemas.GetTrainedModelInferenceJobRequest, schemas.GetTrainedModelInferenceJobResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetTrainedModelInferenceJob{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetTrainedModelInferenceJob, schemas.GetTrainedModelInferenceJobRequest, schemas.GetTrainedModelInferenceJobResponse), output: &GetTrainedModelInferenceJobOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetTrainedModelInferenceJob{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetTrainedModelInferenceJob"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetTrainedModelInferenceJobValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetTrainedModelInferenceJob(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -260,22 +407,8 @@ func (c *Client) addOperationGetTrainedModelInferenceJobMiddlewares(stack *middl
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetTrainedModelInferenceJob(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetTrainedModelInferenceJob",
-	}
 }

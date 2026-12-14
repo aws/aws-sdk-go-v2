@@ -5,10 +5,10 @@ package workspacesweb
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/workspacesweb/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/workspacesweb/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a session logger.
@@ -62,6 +62,38 @@ type CreateSessionLoggerInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateSessionLoggerInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateSessionLoggerRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateSessionLoggerInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdditionalEncryptionContext != nil {
+		serializeEncryptionContextMap(s, schemas.CreateSessionLoggerRequest_additionalEncryptionContext, v.AdditionalEncryptionContext)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateSessionLoggerRequest_clientToken, *v.ClientToken)
+	}
+	if v.CustomerManagedKey != nil {
+		s.WriteString(schemas.CreateSessionLoggerRequest_customerManagedKey, *v.CustomerManagedKey)
+	}
+	if v.DisplayName != nil {
+		s.WriteString(schemas.CreateSessionLoggerRequest_displayName, *v.DisplayName)
+	}
+	if v.EventFilter != nil {
+		serializeEventFilter(s, schemas.CreateSessionLoggerRequest_eventFilter, v.EventFilter)
+	}
+	if v.LogConfiguration != nil {
+		s.WriteStruct(schemas.CreateSessionLoggerRequest_logConfiguration)
+		v.LogConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateSessionLoggerRequest_tags, v.Tags)
+	}
+}
+
 type CreateSessionLoggerOutput struct {
 
 	// The ARN of the session logger.
@@ -75,65 +107,42 @@ type CreateSessionLoggerOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateSessionLoggerOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateSessionLoggerResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateSessionLoggerOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SessionLoggerArn != nil {
+		s.WriteString(schemas.CreateSessionLoggerResponse_sessionLoggerArn, *v.SessionLoggerArn)
+	}
+}
+func (v *CreateSessionLoggerOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateSessionLoggerResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateSessionLoggerResponse_sessionLoggerArn:
+			v.SessionLoggerArn = new(string)
+			return d.ReadString(schemas.CreateSessionLoggerResponse_sessionLoggerArn, v.SessionLoggerArn)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateSessionLoggerMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateSessionLogger, schemas.CreateSessionLoggerRequest, schemas.CreateSessionLoggerResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateSessionLogger{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateSessionLogger, schemas.CreateSessionLoggerRequest, schemas.CreateSessionLoggerResponse), output: &CreateSessionLoggerOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateSessionLogger{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateSessionLogger"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -143,12 +152,6 @@ func (c *Client) addOperationCreateSessionLoggerMiddlewares(stack *middleware.St
 		return err
 	}
 	if err = addOpCreateSessionLoggerValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateSessionLogger(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -161,12 +164,6 @@ func (c *Client) addOperationCreateSessionLoggerMiddlewares(stack *middleware.St
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -206,12 +203,4 @@ func (m *idempotencyToken_initializeOpCreateSessionLogger) HandleInitialize(ctx 
 }
 func addIdempotencyToken_opCreateSessionLoggerMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateSessionLogger{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateSessionLogger(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateSessionLogger",
-	}
 }

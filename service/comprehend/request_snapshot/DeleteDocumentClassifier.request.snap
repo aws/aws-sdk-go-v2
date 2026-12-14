@@ -1,0 +1,7 @@
+POST /service/Comprehend_20171127/operation/DeleteDocumentClassifier
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿uDocumentClassifierArnx__DocumentClassifierArn__ÿ

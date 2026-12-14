@@ -4,11 +4,10 @@ package cleanroomsml
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cleanroomsml/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cleanroomsml/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -42,6 +41,21 @@ type GetMLInputChannelInput struct {
 	MlInputChannelArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetMLInputChannelInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetMLInputChannelRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetMLInputChannelInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MembershipIdentifier != nil {
+		s.WriteString(schemas.GetMLInputChannelRequest_membershipIdentifier, *v.MembershipIdentifier)
+	}
+	if v.MlInputChannelArn != nil {
+		s.WriteString(schemas.GetMLInputChannelRequest_mlInputChannelArn, *v.MlInputChannelArn)
+	}
 }
 
 type GetMLInputChannelOutput struct {
@@ -110,6 +124,9 @@ type GetMLInputChannelOutput struct {
 	// The number of records in the ML input channel.
 	NumberOfRecords *int64
 
+	// The payer configuration for the ML input channel.
+	PayerConfiguration *types.PayerConfiguration
+
 	// Returns the privacy budgets that control access to this Clean Rooms ML input
 	// channel. Use these budgets to monitor and limit resource consumption over
 	// specified time periods.
@@ -165,77 +182,177 @@ type GetMLInputChannelOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetMLInputChannelOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetMLInputChannelResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetMLInputChannelOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CollaborationIdentifier != nil {
+		s.WriteString(schemas.GetMLInputChannelResponse_collaborationIdentifier, *v.CollaborationIdentifier)
+	}
+	if v.ConfiguredModelAlgorithmAssociations != nil {
+		serializeConfiguredModelAlgorithmAssociationArnList(s, schemas.GetMLInputChannelResponse_configuredModelAlgorithmAssociations, v.ConfiguredModelAlgorithmAssociations)
+	}
+	if v.CreateTime != nil {
+		s.WriteTime(schemas.GetMLInputChannelResponse_createTime, *v.CreateTime)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.GetMLInputChannelResponse_description, *v.Description)
+	}
+	if v.InputChannel != nil {
+		s.WriteStruct(schemas.GetMLInputChannelResponse_inputChannel)
+		v.InputChannel.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.GetMLInputChannelResponse_kmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.MembershipIdentifier != nil {
+		s.WriteString(schemas.GetMLInputChannelResponse_membershipIdentifier, *v.MembershipIdentifier)
+	}
+	if v.MlInputChannelArn != nil {
+		s.WriteString(schemas.GetMLInputChannelResponse_mlInputChannelArn, *v.MlInputChannelArn)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GetMLInputChannelResponse_name, *v.Name)
+	}
+	if v.NumberOfFiles != nil {
+		s.WriteFloat64(schemas.GetMLInputChannelResponse_numberOfFiles, *v.NumberOfFiles)
+	}
+	if v.NumberOfRecords != nil {
+		s.WriteInt64(schemas.GetMLInputChannelResponse_numberOfRecords, *v.NumberOfRecords)
+	}
+	if v.PayerConfiguration != nil {
+		s.WriteStruct(schemas.GetMLInputChannelResponse_payerConfiguration)
+		v.PayerConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PrivacyBudgets != nil {
+		serializePrivacyBudgets(s, schemas.GetMLInputChannelResponse_privacyBudgets, v.PrivacyBudgets)
+	}
+	if v.ProtectedQueryIdentifier != nil {
+		s.WriteString(schemas.GetMLInputChannelResponse_protectedQueryIdentifier, *v.ProtectedQueryIdentifier)
+	}
+	if v.RetentionInDays != nil {
+		s.WriteInt32(schemas.GetMLInputChannelResponse_retentionInDays, *v.RetentionInDays)
+	}
+	if v.SizeInGb != nil {
+		s.WriteFloat64(schemas.GetMLInputChannelResponse_sizeInGb, *v.SizeInGb)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GetMLInputChannelResponse_status, string(v.Status))
+	}
+	if v.StatusDetails != nil {
+		s.WriteStruct(schemas.GetMLInputChannelResponse_statusDetails)
+		v.StatusDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SyntheticDataConfiguration != nil {
+		s.WriteStruct(schemas.GetMLInputChannelResponse_syntheticDataConfiguration)
+		v.SyntheticDataConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.GetMLInputChannelResponse_tags, v.Tags)
+	}
+	if v.UpdateTime != nil {
+		s.WriteTime(schemas.GetMLInputChannelResponse_updateTime, *v.UpdateTime)
+	}
+}
+func (v *GetMLInputChannelOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetMLInputChannelResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetMLInputChannelResponse_collaborationIdentifier:
+			v.CollaborationIdentifier = new(string)
+			return d.ReadString(schemas.GetMLInputChannelResponse_collaborationIdentifier, v.CollaborationIdentifier)
+		case schemas.GetMLInputChannelResponse_configuredModelAlgorithmAssociations:
+			return deserializeConfiguredModelAlgorithmAssociationArnList(d, schemas.GetMLInputChannelResponse_configuredModelAlgorithmAssociations, &v.ConfiguredModelAlgorithmAssociations)
+		case schemas.GetMLInputChannelResponse_createTime:
+			v.CreateTime = new(time.Time)
+			return d.ReadTime(schemas.GetMLInputChannelResponse_createTime, v.CreateTime)
+		case schemas.GetMLInputChannelResponse_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.GetMLInputChannelResponse_description, v.Description)
+		case schemas.GetMLInputChannelResponse_inputChannel:
+			v.InputChannel = &types.InputChannel{}
+			return v.InputChannel.Deserialize(d)
+		case schemas.GetMLInputChannelResponse_kmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.GetMLInputChannelResponse_kmsKeyArn, v.KmsKeyArn)
+		case schemas.GetMLInputChannelResponse_membershipIdentifier:
+			v.MembershipIdentifier = new(string)
+			return d.ReadString(schemas.GetMLInputChannelResponse_membershipIdentifier, v.MembershipIdentifier)
+		case schemas.GetMLInputChannelResponse_mlInputChannelArn:
+			v.MlInputChannelArn = new(string)
+			return d.ReadString(schemas.GetMLInputChannelResponse_mlInputChannelArn, v.MlInputChannelArn)
+		case schemas.GetMLInputChannelResponse_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GetMLInputChannelResponse_name, v.Name)
+		case schemas.GetMLInputChannelResponse_numberOfFiles:
+			v.NumberOfFiles = new(float64)
+			return d.ReadFloat64(schemas.GetMLInputChannelResponse_numberOfFiles, v.NumberOfFiles)
+		case schemas.GetMLInputChannelResponse_numberOfRecords:
+			v.NumberOfRecords = new(int64)
+			return d.ReadInt64(schemas.GetMLInputChannelResponse_numberOfRecords, v.NumberOfRecords)
+		case schemas.GetMLInputChannelResponse_payerConfiguration:
+			v.PayerConfiguration = &types.PayerConfiguration{}
+			return v.PayerConfiguration.Deserialize(d)
+		case schemas.GetMLInputChannelResponse_privacyBudgets:
+			return deserializePrivacyBudgets(d, schemas.GetMLInputChannelResponse_privacyBudgets, &v.PrivacyBudgets)
+		case schemas.GetMLInputChannelResponse_protectedQueryIdentifier:
+			v.ProtectedQueryIdentifier = new(string)
+			return d.ReadString(schemas.GetMLInputChannelResponse_protectedQueryIdentifier, v.ProtectedQueryIdentifier)
+		case schemas.GetMLInputChannelResponse_retentionInDays:
+			v.RetentionInDays = new(int32)
+			return d.ReadInt32(schemas.GetMLInputChannelResponse_retentionInDays, v.RetentionInDays)
+		case schemas.GetMLInputChannelResponse_sizeInGb:
+			v.SizeInGb = new(float64)
+			return d.ReadFloat64(schemas.GetMLInputChannelResponse_sizeInGb, v.SizeInGb)
+		case schemas.GetMLInputChannelResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.GetMLInputChannelResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.MLInputChannelStatus(ev)
+			return nil
+		case schemas.GetMLInputChannelResponse_statusDetails:
+			v.StatusDetails = &types.StatusDetails{}
+			return v.StatusDetails.Deserialize(d)
+		case schemas.GetMLInputChannelResponse_syntheticDataConfiguration:
+			v.SyntheticDataConfiguration = &types.SyntheticDataConfiguration{}
+			return v.SyntheticDataConfiguration.Deserialize(d)
+		case schemas.GetMLInputChannelResponse_tags:
+			return deserializeTagMap(d, schemas.GetMLInputChannelResponse_tags, &v.Tags)
+		case schemas.GetMLInputChannelResponse_updateTime:
+			v.UpdateTime = new(time.Time)
+			return d.ReadTime(schemas.GetMLInputChannelResponse_updateTime, v.UpdateTime)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetMLInputChannelMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetMLInputChannel, schemas.GetMLInputChannelRequest, schemas.GetMLInputChannelResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetMLInputChannel{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetMLInputChannel, schemas.GetMLInputChannelRequest, schemas.GetMLInputChannelResponse), output: &GetMLInputChannelOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetMLInputChannel{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetMLInputChannel"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetMLInputChannelValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetMLInputChannel(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -250,22 +367,8 @@ func (c *Client) addOperationGetMLInputChannelMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetMLInputChannel(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetMLInputChannel",
-	}
 }

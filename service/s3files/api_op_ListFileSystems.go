@@ -5,10 +5,10 @@ package s3files
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/s3files/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3files/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns a list of all S3 File Systems owned by the account with optional
@@ -46,6 +46,24 @@ type ListFileSystemsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListFileSystemsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListFileSystemsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListFileSystemsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bucket != nil {
+		s.WriteString(schemas.ListFileSystemsRequest_bucket, *v.Bucket)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListFileSystemsRequest_maxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListFileSystemsRequest_nextToken, *v.NextToken)
+	}
+}
+
 type ListFileSystemsOutput struct {
 
 	// An array of file system descriptions.
@@ -62,74 +80,50 @@ type ListFileSystemsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListFileSystemsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListFileSystemsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListFileSystemsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FileSystems != nil {
+		serializeFileSystems(s, schemas.ListFileSystemsResponse_fileSystems, v.FileSystems)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListFileSystemsResponse_nextToken, *v.NextToken)
+	}
+}
+func (v *ListFileSystemsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListFileSystemsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListFileSystemsResponse_fileSystems:
+			return deserializeFileSystems(d, schemas.ListFileSystemsResponse_fileSystems, &v.FileSystems)
+		case schemas.ListFileSystemsResponse_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListFileSystemsResponse_nextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListFileSystemsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListFileSystems, schemas.ListFileSystemsRequest, schemas.ListFileSystemsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpListFileSystems{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListFileSystems, schemas.ListFileSystemsRequest, schemas.ListFileSystemsResponse), output: &ListFileSystemsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpListFileSystems{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListFileSystems"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListFileSystems(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -142,12 +136,6 @@ func (c *Client) addOperationListFileSystemsMiddlewares(stack *middleware.Stack,
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -249,11 +237,3 @@ type ListFileSystemsAPIClient interface {
 }
 
 var _ ListFileSystemsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListFileSystems(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListFileSystems",
-	}
-}

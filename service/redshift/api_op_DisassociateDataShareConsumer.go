@@ -4,11 +4,10 @@ package redshift
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/redshift/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/redshift/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // From a datashare consumer account, remove association for the specified
@@ -50,6 +49,27 @@ type DisassociateDataShareConsumerInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisassociateDataShareConsumerInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisassociateDataShareConsumerMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisassociateDataShareConsumerInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConsumerArn != nil {
+		s.WriteString(schemas.DisassociateDataShareConsumerMessage_ConsumerArn, *v.ConsumerArn)
+	}
+	if v.ConsumerRegion != nil {
+		s.WriteString(schemas.DisassociateDataShareConsumerMessage_ConsumerRegion, *v.ConsumerRegion)
+	}
+	if v.DataShareArn != nil {
+		s.WriteString(schemas.DisassociateDataShareConsumerMessage_DataShareArn, *v.DataShareArn)
+	}
+	if v.DisassociateEntireAccount != nil {
+		s.WriteBool(schemas.DisassociateDataShareConsumerMessage_DisassociateEntireAccount, *v.DisassociateEntireAccount)
+	}
+}
+
 type DisassociateDataShareConsumerOutput struct {
 
 	// A value that specifies whether the datashare can be shared to a publicly
@@ -78,77 +98,81 @@ type DisassociateDataShareConsumerOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisassociateDataShareConsumerOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataShare)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisassociateDataShareConsumerOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllowPubliclyAccessibleConsumers != nil {
+		s.WriteBool(schemas.DataShare_AllowPubliclyAccessibleConsumers, *v.AllowPubliclyAccessibleConsumers)
+	}
+	if v.DataShareArn != nil {
+		s.WriteString(schemas.DataShare_DataShareArn, *v.DataShareArn)
+	}
+	if v.DataShareAssociations != nil {
+		serializeDataShareAssociationList(s, schemas.DataShare_DataShareAssociations, v.DataShareAssociations)
+	}
+	if v.DataShareType != "" {
+		s.WriteString(schemas.DataShare_DataShareType, string(v.DataShareType))
+	}
+	if v.ManagedBy != nil {
+		s.WriteString(schemas.DataShare_ManagedBy, *v.ManagedBy)
+	}
+	if v.ProducerArn != nil {
+		s.WriteString(schemas.DataShare_ProducerArn, *v.ProducerArn)
+	}
+}
+func (v *DisassociateDataShareConsumerOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataShare, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataShare_AllowPubliclyAccessibleConsumers:
+			v.AllowPubliclyAccessibleConsumers = new(bool)
+			return d.ReadBool(schemas.DataShare_AllowPubliclyAccessibleConsumers, v.AllowPubliclyAccessibleConsumers)
+		case schemas.DataShare_DataShareArn:
+			v.DataShareArn = new(string)
+			return d.ReadString(schemas.DataShare_DataShareArn, v.DataShareArn)
+		case schemas.DataShare_DataShareAssociations:
+			return deserializeDataShareAssociationList(d, schemas.DataShare_DataShareAssociations, &v.DataShareAssociations)
+		case schemas.DataShare_DataShareType:
+			var ev string
+			if err := d.ReadString(schemas.DataShare_DataShareType, &ev); err != nil {
+				return err
+			}
+			v.DataShareType = types.DataShareType(ev)
+			return nil
+		case schemas.DataShare_ManagedBy:
+			v.ManagedBy = new(string)
+			return d.ReadString(schemas.DataShare_ManagedBy, v.ManagedBy)
+		case schemas.DataShare_ProducerArn:
+			v.ProducerArn = new(string)
+			return d.ReadString(schemas.DataShare_ProducerArn, v.ProducerArn)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDisassociateDataShareConsumerMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisassociateDataShareConsumer, schemas.DisassociateDataShareConsumerMessage, schemas.DataShare)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDisassociateDataShareConsumer{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisassociateDataShareConsumer, schemas.DisassociateDataShareConsumerMessage, schemas.DataShare), output: &DisassociateDataShareConsumerOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDisassociateDataShareConsumer{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DisassociateDataShareConsumer"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDisassociateDataShareConsumerValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDisassociateDataShareConsumer(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -163,22 +187,8 @@ func (c *Client) addOperationDisassociateDataShareConsumerMiddlewares(stack *mid
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDisassociateDataShareConsumer(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DisassociateDataShareConsumer",
-	}
 }

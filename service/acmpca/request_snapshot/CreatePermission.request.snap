@@ -1,0 +1,7 @@
+POST /service/ACMPrivateCA/operation/CreatePermission
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿gActionsŸpIssueCertificatepIssueCertificateÿwCertificateAuthorityArnx__CertificateAuthorityArn__iPrincipalm__Principal__mSourceAccountq__SourceAccount__ÿ

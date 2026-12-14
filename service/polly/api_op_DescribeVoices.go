@@ -4,28 +4,40 @@ package polly
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/polly/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/polly/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
-// Returns the list of voices that are available for use when requesting speech
-// synthesis. Each voice speaks a specified language, is either male or female, and
-// is identified by an ID, which is the ASCII version of the voice name.
+// Returns the list of voices: the voices that Amazon Polly provides and the
+// custom voices in your account. Each voice speaks a specified language and is
+// identified by an ID. A voice that Amazon Polly provides is either male or
+// female, and its ID is the ASCII version of the voice name.
 //
 // When synthesizing speech ( SynthesizeSpeech ), you provide the voice ID for the
 // voice you want from the list of voices returned by DescribeVoices .
 //
-// For example, you want your news reader application to read news in a specific
-// language, but giving a user the option to choose the voice. Using the
-// DescribeVoices operation you can provide the user with a list of available
-// voices to select from.
+// For example, your news reader application reads news in a specific language,
+// and you want to give users the option to choose the voice. With the
+// DescribeVoices operation, you can provide a list of available voices for users
+// to choose from.
 //
 // You can optionally specify a language code to filter the available voices. For
 // example, if you specify en-US , the operation returns a list of all available US
 // English voices.
+//
+// The list includes custom voices in every status. For each voice, Origin
+// indicates whether Amazon Polly provides the voice or you created it. You can use
+// a custom voice for synthesis only when its status is active . A voice in failed
+// status stays in the list until you delete it.
+//
+// For a custom voice, DescribeVoices returns Origin , Id , Name , Status ,
+// LanguageCode , LanguageName , SupportedEngines , and CreationTime . To get Arn ,
+// StatusReason , VoiceCreationData , and CustomerManagedEncryption , use GetVoice .
+//
+// The LanguageCode and Engine filters apply to custom voices in the same way as
+// to voices that Amazon Polly provides.
 //
 // This operation requires permissions to perform the polly:DescribeVoices action.
 func (c *Client) DescribeVoices(ctx context.Context, params *DescribeVoicesInput, optFns ...func(*Options)) (*DescribeVoicesOutput, error) {
@@ -68,6 +80,27 @@ type DescribeVoicesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeVoicesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeVoicesInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeVoicesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Engine != "" {
+		s.WriteString(schemas.DescribeVoicesInput_Engine, string(v.Engine))
+	}
+	if v.IncludeAdditionalLanguageCodes != false {
+		s.WriteBool(schemas.DescribeVoicesInput_IncludeAdditionalLanguageCodes, v.IncludeAdditionalLanguageCodes)
+	}
+	if v.LanguageCode != "" {
+		s.WriteString(schemas.DescribeVoicesInput_LanguageCode, string(v.LanguageCode))
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeVoicesInput_NextToken, *v.NextToken)
+	}
+}
+
 type DescribeVoicesOutput struct {
 
 	// The pagination token to use in the next request to continue the listing of
@@ -83,74 +116,50 @@ type DescribeVoicesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeVoicesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeVoicesOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeVoicesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeVoicesOutput_NextToken, *v.NextToken)
+	}
+	if v.Voices != nil {
+		serializeVoiceList(s, schemas.DescribeVoicesOutput_Voices, v.Voices)
+	}
+}
+func (v *DescribeVoicesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeVoicesOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeVoicesOutput_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeVoicesOutput_NextToken, v.NextToken)
+		case schemas.DescribeVoicesOutput_Voices:
+			return deserializeVoiceList(d, schemas.DescribeVoicesOutput_Voices, &v.Voices)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeVoicesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeVoices, schemas.DescribeVoicesInput, schemas.DescribeVoicesOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpDescribeVoices{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeVoices, schemas.DescribeVoicesInput, schemas.DescribeVoicesOutput), output: &DescribeVoicesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpDescribeVoices{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeVoices"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeVoices(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -165,22 +174,8 @@ func (c *Client) addOperationDescribeVoicesMiddlewares(stack *middleware.Stack, 
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opDescribeVoices(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeVoices",
-	}
 }

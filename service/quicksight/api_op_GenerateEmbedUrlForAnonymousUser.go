@@ -4,17 +4,15 @@ package quicksight
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/quicksight/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/quicksight/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
-// Generates an embed URL that you can use to embed an Amazon Quick dashboard or
-// visual in your website, without having to register any reader users. Before you
-// use this action, make sure that you have configured the dashboards and
-// permissions.
+// Generates an embed URL that you can use to embed an Quick dashboard or visual
+// in your website, without having to register any reader users. Before you use
+// this action, make sure that you have configured the dashboards and permissions.
 //
 // The following rules apply to the generated URL:
 //
@@ -27,15 +25,15 @@ import (
 //     session duration is 10 hours.
 //
 //   - You are charged only when the URL is used or there is interaction with
-//     Amazon Quick.
+//     Quick.
 //
-// For more information, see [Embedded Analytics] in the Amazon Quick User Guide.
+// For more information, see [Embedded Analytics] in the Quick User Guide.
 //
 // For more information about the high-level steps for embedding and for an
-// interactive demo of the ways you can customize embedding, visit the [Amazon Quick Developer Portal].
+// interactive demo of the ways you can customize embedding, visit the [Quick Developer Portal].
 //
 // [Embedded Analytics]: https://docs.aws.amazon.com/quicksight/latest/user/embedded-analytics.html
-// [Amazon Quick Developer Portal]: https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-portal.html
+// [Quick Developer Portal]: https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-portal.html
 // [SessionLifetimeInMinutes]: https://docs.aws.amazon.com/quicksight/latest/APIReference/API_GenerateEmbedUrlForAnonymousUser.html#QS-GenerateEmbedUrlForAnonymousUser-request-SessionLifetimeInMinutes
 func (c *Client) GenerateEmbedUrlForAnonymousUser(ctx context.Context, params *GenerateEmbedUrlForAnonymousUserInput, optFns ...func(*Options)) (*GenerateEmbedUrlForAnonymousUserOutput, error) {
 	if params == nil {
@@ -80,7 +78,7 @@ type GenerateEmbedUrlForAnonymousUserInput struct {
 	ExperienceConfiguration *types.AnonymousUserEmbeddingExperienceConfiguration
 
 	// The Amazon Quick Sight namespace that the anonymous user virtually belongs to.
-	// If you are not using an Amazon Quick custom namespace, set this to default .
+	// If you are not using an Quick custom namespace, set this to default .
 	//
 	// This member is required.
 	Namespace *string
@@ -124,7 +122,7 @@ type GenerateEmbedUrlForAnonymousUserInput struct {
 	//   access.
 	//
 	// Besides, these are not the tags used for the Amazon Web Services resource
-	// tagging feature. For more information, see [Using Row-Level Security (RLS) with Tags]in the Amazon Quick User Guide.
+	// tagging feature. For more information, see [Using Row-Level Security (RLS) with Tags]in the Quick User Guide.
 	//
 	// [Using Row-Level Security (RLS) with Tags]: https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-rls-tags.html
 	SessionTags []types.SessionTag
@@ -132,9 +130,41 @@ type GenerateEmbedUrlForAnonymousUserInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GenerateEmbedUrlForAnonymousUserInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GenerateEmbedUrlForAnonymousUserRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GenerateEmbedUrlForAnonymousUserInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllowedDomains != nil {
+		serializeStringList(s, schemas.GenerateEmbedUrlForAnonymousUserRequest_AllowedDomains, v.AllowedDomains)
+	}
+	if v.AuthorizedResourceArns != nil {
+		serializeArnList(s, schemas.GenerateEmbedUrlForAnonymousUserRequest_AuthorizedResourceArns, v.AuthorizedResourceArns)
+	}
+	if v.AwsAccountId != nil {
+		s.WriteString(schemas.GenerateEmbedUrlForAnonymousUserRequest_AwsAccountId, *v.AwsAccountId)
+	}
+	if v.ExperienceConfiguration != nil {
+		s.WriteStruct(schemas.GenerateEmbedUrlForAnonymousUserRequest_ExperienceConfiguration)
+		v.ExperienceConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Namespace != nil {
+		s.WriteString(schemas.GenerateEmbedUrlForAnonymousUserRequest_Namespace, *v.Namespace)
+	}
+	if v.SessionLifetimeInMinutes != nil {
+		s.WriteInt64(schemas.GenerateEmbedUrlForAnonymousUserRequest_SessionLifetimeInMinutes, *v.SessionLifetimeInMinutes)
+	}
+	if v.SessionTags != nil {
+		serializeSessionTagList(s, schemas.GenerateEmbedUrlForAnonymousUserRequest_SessionTags, v.SessionTags)
+	}
+}
+
 type GenerateEmbedUrlForAnonymousUserOutput struct {
 
-	// The Amazon Resource Name (ARN) to use for the anonymous Amazon Quick user.
+	// The Amazon Resource Name (ARN) to use for the anonymous Quick user.
 	//
 	// This member is required.
 	AnonymousUserArn *string
@@ -160,77 +190,63 @@ type GenerateEmbedUrlForAnonymousUserOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GenerateEmbedUrlForAnonymousUserOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GenerateEmbedUrlForAnonymousUserResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GenerateEmbedUrlForAnonymousUserOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnonymousUserArn != nil {
+		s.WriteString(schemas.GenerateEmbedUrlForAnonymousUserResponse_AnonymousUserArn, *v.AnonymousUserArn)
+	}
+	if v.EmbedUrl != nil {
+		s.WriteString(schemas.GenerateEmbedUrlForAnonymousUserResponse_EmbedUrl, *v.EmbedUrl)
+	}
+	if v.RequestId != nil {
+		s.WriteString(schemas.GenerateEmbedUrlForAnonymousUserResponse_RequestId, *v.RequestId)
+	}
+	s.WriteInt32(schemas.GenerateEmbedUrlForAnonymousUserResponse_Status, v.Status)
+}
+func (v *GenerateEmbedUrlForAnonymousUserOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GenerateEmbedUrlForAnonymousUserResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GenerateEmbedUrlForAnonymousUserResponse_AnonymousUserArn:
+			v.AnonymousUserArn = new(string)
+			return d.ReadString(schemas.GenerateEmbedUrlForAnonymousUserResponse_AnonymousUserArn, v.AnonymousUserArn)
+		case schemas.GenerateEmbedUrlForAnonymousUserResponse_EmbedUrl:
+			v.EmbedUrl = new(string)
+			return d.ReadString(schemas.GenerateEmbedUrlForAnonymousUserResponse_EmbedUrl, v.EmbedUrl)
+		case schemas.GenerateEmbedUrlForAnonymousUserResponse_RequestId:
+			v.RequestId = new(string)
+			return d.ReadString(schemas.GenerateEmbedUrlForAnonymousUserResponse_RequestId, v.RequestId)
+		case schemas.GenerateEmbedUrlForAnonymousUserResponse_Status:
+			return d.ReadInt32(schemas.GenerateEmbedUrlForAnonymousUserResponse_Status, &v.Status)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGenerateEmbedUrlForAnonymousUserMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GenerateEmbedUrlForAnonymousUser, schemas.GenerateEmbedUrlForAnonymousUserRequest, schemas.GenerateEmbedUrlForAnonymousUserResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGenerateEmbedUrlForAnonymousUser{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GenerateEmbedUrlForAnonymousUser, schemas.GenerateEmbedUrlForAnonymousUserRequest, schemas.GenerateEmbedUrlForAnonymousUserResponse), output: &GenerateEmbedUrlForAnonymousUserOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGenerateEmbedUrlForAnonymousUser{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GenerateEmbedUrlForAnonymousUser"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGenerateEmbedUrlForAnonymousUserValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGenerateEmbedUrlForAnonymousUser(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -245,22 +261,8 @@ func (c *Client) addOperationGenerateEmbedUrlForAnonymousUserMiddlewares(stack *
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGenerateEmbedUrlForAnonymousUser(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GenerateEmbedUrlForAnonymousUser",
-	}
 }

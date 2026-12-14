@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"appId":"__AppId__","costType":"ESTIMATE","currency":"USD","endedAt":946684800,"groupBy":"SERVICE","groups":[{"cost":"__Cost__","key":"__Key__"},{"cost":"__Cost__","key":"__Key__"}],"startedAt":946684800,"total":"__Total__","updatedAt":946684800}

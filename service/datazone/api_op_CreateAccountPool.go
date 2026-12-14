@@ -4,11 +4,10 @@ package datazone
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/datazone/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/datazone/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -58,6 +57,30 @@ type CreateAccountPoolInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateAccountPoolInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateAccountPoolInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateAccountPoolInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountSource != nil {
+		serializeAccountSource(s, schemas.CreateAccountPoolInput_accountSource, v.AccountSource)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateAccountPoolInput_description, *v.Description)
+	}
+	if v.DomainIdentifier != nil {
+		s.WriteString(schemas.CreateAccountPoolInput_domainIdentifier, *v.DomainIdentifier)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateAccountPoolInput_name, *v.Name)
+	}
+	if v.ResolutionStrategy != "" {
+		s.WriteString(schemas.CreateAccountPoolInput_resolutionStrategy, string(v.ResolutionStrategy))
+	}
+}
+
 type CreateAccountPoolOutput struct {
 
 	// The source of accounts for the account pool. In the current release, it's
@@ -105,77 +128,111 @@ type CreateAccountPoolOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateAccountPoolOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateAccountPoolOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateAccountPoolOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountSource != nil {
+		serializeAccountSource(s, schemas.CreateAccountPoolOutput_accountSource, v.AccountSource)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.CreateAccountPoolOutput_createdAt, *v.CreatedAt)
+	}
+	if v.CreatedBy != nil {
+		s.WriteString(schemas.CreateAccountPoolOutput_createdBy, *v.CreatedBy)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateAccountPoolOutput_description, *v.Description)
+	}
+	if v.DomainId != nil {
+		s.WriteString(schemas.CreateAccountPoolOutput_domainId, *v.DomainId)
+	}
+	if v.DomainUnitId != nil {
+		s.WriteString(schemas.CreateAccountPoolOutput_domainUnitId, *v.DomainUnitId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.CreateAccountPoolOutput_id, *v.Id)
+	}
+	if v.LastUpdatedAt != nil {
+		s.WriteTime(schemas.CreateAccountPoolOutput_lastUpdatedAt, *v.LastUpdatedAt)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateAccountPoolOutput_name, *v.Name)
+	}
+	if v.ResolutionStrategy != "" {
+		s.WriteString(schemas.CreateAccountPoolOutput_resolutionStrategy, string(v.ResolutionStrategy))
+	}
+	if v.UpdatedBy != nil {
+		s.WriteString(schemas.CreateAccountPoolOutput_updatedBy, *v.UpdatedBy)
+	}
+}
+func (v *CreateAccountPoolOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateAccountPoolOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateAccountPoolOutput_accountSource:
+			return deserializeAccountSource(d, schemas.CreateAccountPoolOutput_accountSource, &v.AccountSource)
+		case schemas.CreateAccountPoolOutput_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateAccountPoolOutput_createdAt, v.CreatedAt)
+		case schemas.CreateAccountPoolOutput_createdBy:
+			v.CreatedBy = new(string)
+			return d.ReadString(schemas.CreateAccountPoolOutput_createdBy, v.CreatedBy)
+		case schemas.CreateAccountPoolOutput_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.CreateAccountPoolOutput_description, v.Description)
+		case schemas.CreateAccountPoolOutput_domainId:
+			v.DomainId = new(string)
+			return d.ReadString(schemas.CreateAccountPoolOutput_domainId, v.DomainId)
+		case schemas.CreateAccountPoolOutput_domainUnitId:
+			v.DomainUnitId = new(string)
+			return d.ReadString(schemas.CreateAccountPoolOutput_domainUnitId, v.DomainUnitId)
+		case schemas.CreateAccountPoolOutput_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CreateAccountPoolOutput_id, v.Id)
+		case schemas.CreateAccountPoolOutput_lastUpdatedAt:
+			v.LastUpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateAccountPoolOutput_lastUpdatedAt, v.LastUpdatedAt)
+		case schemas.CreateAccountPoolOutput_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CreateAccountPoolOutput_name, v.Name)
+		case schemas.CreateAccountPoolOutput_resolutionStrategy:
+			var ev string
+			if err := d.ReadString(schemas.CreateAccountPoolOutput_resolutionStrategy, &ev); err != nil {
+				return err
+			}
+			v.ResolutionStrategy = types.ResolutionStrategy(ev)
+			return nil
+		case schemas.CreateAccountPoolOutput_updatedBy:
+			v.UpdatedBy = new(string)
+			return d.ReadString(schemas.CreateAccountPoolOutput_updatedBy, v.UpdatedBy)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateAccountPoolMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateAccountPool, schemas.CreateAccountPoolInput, schemas.CreateAccountPoolOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateAccountPool{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateAccountPool, schemas.CreateAccountPoolInput, schemas.CreateAccountPoolOutput), output: &CreateAccountPoolOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateAccountPool{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateAccountPool"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateAccountPoolValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateAccountPool(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -190,22 +247,8 @@ func (c *Client) addOperationCreateAccountPoolMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateAccountPool(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateAccountPool",
-	}
 }

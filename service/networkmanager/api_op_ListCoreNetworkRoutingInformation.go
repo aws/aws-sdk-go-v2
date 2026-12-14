@@ -5,10 +5,10 @@ package networkmanager
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/networkmanager/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/networkmanager/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Lists routing information for a core network, including routes and their
@@ -51,8 +51,15 @@ type ListCoreNetworkRoutingInformationInput struct {
 	// Exact AS path values to match when filtering routing information.
 	ExactAsPathMatches []string
 
+	// Exact prefix values to match when filtering routing information.
+	ExactPrefixMatches []string
+
 	// Local preference values to match when filtering routing information.
 	LocalPreferenceMatches []string
+
+	// Filters routing information based on the longest prefix that matches each
+	// provided IP address.
+	LongestPrefixMatches []string
 
 	// The maximum number of routing information entries to return in a single page.
 	MaxResults *int32
@@ -61,13 +68,97 @@ type ListCoreNetworkRoutingInformationInput struct {
 	// information.
 	MedMatches []string
 
-	// Filters to apply based on next hop information.
+	// Filters to apply based on next hop information. Each filter value must exactly
+	// match the corresponding next hop value. Values for the same filter are joined
+	// with OR, and different filters are joined with AND. The following filters are
+	// supported:
+	//
+	//   - core-network-attachment-id : The ID of the core network attachment for the
+	//   next hop, for example attachment-0123456789abcdef0 .
+	//
+	//   - segment-name : The name of the segment for the next hop.
+	//
+	//   - edge-location : The edge location for the next hop, for example us-east-1 .
+	//
+	//   - resource-id : The ID of the resource for the next hop.
+	//
+	//   - resource-type : The type of resource for the next hop. The possible values
+	//   are vpc , vpn , connect-peer , direct-connect-gateway ,
+	//   transit-gateway-route-table , attachment , and blackhole .
+	//
+	//   - ip-address : The IP address of the next hop. For a Site-to-Site VPN next
+	//   hop, this is the outside IP address of the AWS side of the VPN tunnel. For a
+	//   Connect peer next hop, this is the core network BGP address of the Connect peer.
+	//   The value must be a single IPv4 or IPv6 address.
+	//
+	// You can specify up to 10 filter values in total across NextHopFilters and the
+	// other match parameters in the request. Each filter value can be up to 256
+	// characters.
 	NextHopFilters map[string][]string
 
 	// The token for the next page of results.
 	NextToken *string
 
+	// Prefix values to filter routing information whose prefix is a subnet of the
+	// prefixes provided.
+	SubnetOfMatches []string
+
+	// Prefix values to filter routing information whose prefix is a supernet of the
+	// prefixes provided.
+	SupernetOfMatches []string
+
 	noSmithyDocumentSerde
+}
+
+func (v *ListCoreNetworkRoutingInformationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListCoreNetworkRoutingInformationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListCoreNetworkRoutingInformationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CommunityMatches != nil {
+		serializeConstrainedStringList(s, schemas.ListCoreNetworkRoutingInformationRequest_CommunityMatches, v.CommunityMatches)
+	}
+	if v.CoreNetworkId != nil {
+		s.WriteString(schemas.ListCoreNetworkRoutingInformationRequest_CoreNetworkId, *v.CoreNetworkId)
+	}
+	if v.EdgeLocation != nil {
+		s.WriteString(schemas.ListCoreNetworkRoutingInformationRequest_EdgeLocation, *v.EdgeLocation)
+	}
+	if v.ExactAsPathMatches != nil {
+		serializeConstrainedStringList(s, schemas.ListCoreNetworkRoutingInformationRequest_ExactAsPathMatches, v.ExactAsPathMatches)
+	}
+	if v.ExactPrefixMatches != nil {
+		serializeConstrainedStringList(s, schemas.ListCoreNetworkRoutingInformationRequest_ExactPrefixMatches, v.ExactPrefixMatches)
+	}
+	if v.LocalPreferenceMatches != nil {
+		serializeConstrainedStringList(s, schemas.ListCoreNetworkRoutingInformationRequest_LocalPreferenceMatches, v.LocalPreferenceMatches)
+	}
+	if v.LongestPrefixMatches != nil {
+		serializeConstrainedStringList(s, schemas.ListCoreNetworkRoutingInformationRequest_LongestPrefixMatches, v.LongestPrefixMatches)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListCoreNetworkRoutingInformationRequest_MaxResults, *v.MaxResults)
+	}
+	if v.MedMatches != nil {
+		serializeConstrainedStringList(s, schemas.ListCoreNetworkRoutingInformationRequest_MedMatches, v.MedMatches)
+	}
+	if v.NextHopFilters != nil {
+		serializeFilterMap(s, schemas.ListCoreNetworkRoutingInformationRequest_NextHopFilters, v.NextHopFilters)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListCoreNetworkRoutingInformationRequest_NextToken, *v.NextToken)
+	}
+	if v.SegmentName != nil {
+		s.WriteString(schemas.ListCoreNetworkRoutingInformationRequest_SegmentName, *v.SegmentName)
+	}
+	if v.SubnetOfMatches != nil {
+		serializeConstrainedStringList(s, schemas.ListCoreNetworkRoutingInformationRequest_SubnetOfMatches, v.SubnetOfMatches)
+	}
+	if v.SupernetOfMatches != nil {
+		serializeConstrainedStringList(s, schemas.ListCoreNetworkRoutingInformationRequest_SupernetOfMatches, v.SupernetOfMatches)
+	}
 }
 
 type ListCoreNetworkRoutingInformationOutput struct {
@@ -84,77 +175,53 @@ type ListCoreNetworkRoutingInformationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListCoreNetworkRoutingInformationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListCoreNetworkRoutingInformationResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListCoreNetworkRoutingInformationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CoreNetworkRoutingInformation != nil {
+		serializeCoreNetworkRoutingInformationList(s, schemas.ListCoreNetworkRoutingInformationResponse_CoreNetworkRoutingInformation, v.CoreNetworkRoutingInformation)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListCoreNetworkRoutingInformationResponse_NextToken, *v.NextToken)
+	}
+}
+func (v *ListCoreNetworkRoutingInformationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListCoreNetworkRoutingInformationResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListCoreNetworkRoutingInformationResponse_CoreNetworkRoutingInformation:
+			return deserializeCoreNetworkRoutingInformationList(d, schemas.ListCoreNetworkRoutingInformationResponse_CoreNetworkRoutingInformation, &v.CoreNetworkRoutingInformation)
+		case schemas.ListCoreNetworkRoutingInformationResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListCoreNetworkRoutingInformationResponse_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListCoreNetworkRoutingInformationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListCoreNetworkRoutingInformation, schemas.ListCoreNetworkRoutingInformationRequest, schemas.ListCoreNetworkRoutingInformationResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpListCoreNetworkRoutingInformation{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListCoreNetworkRoutingInformation, schemas.ListCoreNetworkRoutingInformationRequest, schemas.ListCoreNetworkRoutingInformationResponse), output: &ListCoreNetworkRoutingInformationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpListCoreNetworkRoutingInformation{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListCoreNetworkRoutingInformation"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpListCoreNetworkRoutingInformationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListCoreNetworkRoutingInformation(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -167,12 +234,6 @@ func (c *Client) addOperationListCoreNetworkRoutingInformationMiddlewares(stack 
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -276,11 +337,3 @@ type ListCoreNetworkRoutingInformationAPIClient interface {
 }
 
 var _ ListCoreNetworkRoutingInformationAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListCoreNetworkRoutingInformation(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListCoreNetworkRoutingInformation",
-	}
-}

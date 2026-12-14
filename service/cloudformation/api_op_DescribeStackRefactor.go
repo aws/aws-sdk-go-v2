@@ -6,12 +6,11 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudformation/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithytime "github.com/aws/smithy-go/time"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	smithywaiter "github.com/aws/smithy-go/waiter"
 	"time"
 )
@@ -40,6 +39,18 @@ type DescribeStackRefactorInput struct {
 	StackRefactorId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DescribeStackRefactorInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeStackRefactorInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeStackRefactorInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StackRefactorId != nil {
+		s.WriteString(schemas.DescribeStackRefactorInput_StackRefactorId, *v.StackRefactorId)
+	}
 }
 
 type DescribeStackRefactorOutput struct {
@@ -72,77 +83,91 @@ type DescribeStackRefactorOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeStackRefactorOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeStackRefactorOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeStackRefactorOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.DescribeStackRefactorOutput_Description, *v.Description)
+	}
+	if v.ExecutionStatus != "" {
+		s.WriteString(schemas.DescribeStackRefactorOutput_ExecutionStatus, string(v.ExecutionStatus))
+	}
+	if v.ExecutionStatusReason != nil {
+		s.WriteString(schemas.DescribeStackRefactorOutput_ExecutionStatusReason, *v.ExecutionStatusReason)
+	}
+	if v.StackIds != nil {
+		serializeStackIds(s, schemas.DescribeStackRefactorOutput_StackIds, v.StackIds)
+	}
+	if v.StackRefactorId != nil {
+		s.WriteString(schemas.DescribeStackRefactorOutput_StackRefactorId, *v.StackRefactorId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.DescribeStackRefactorOutput_Status, string(v.Status))
+	}
+	if v.StatusReason != nil {
+		s.WriteString(schemas.DescribeStackRefactorOutput_StatusReason, *v.StatusReason)
+	}
+}
+func (v *DescribeStackRefactorOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeStackRefactorOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeStackRefactorOutput_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.DescribeStackRefactorOutput_Description, v.Description)
+		case schemas.DescribeStackRefactorOutput_ExecutionStatus:
+			var ev string
+			if err := d.ReadString(schemas.DescribeStackRefactorOutput_ExecutionStatus, &ev); err != nil {
+				return err
+			}
+			v.ExecutionStatus = types.StackRefactorExecutionStatus(ev)
+			return nil
+		case schemas.DescribeStackRefactorOutput_ExecutionStatusReason:
+			v.ExecutionStatusReason = new(string)
+			return d.ReadString(schemas.DescribeStackRefactorOutput_ExecutionStatusReason, v.ExecutionStatusReason)
+		case schemas.DescribeStackRefactorOutput_StackIds:
+			return deserializeStackIds(d, schemas.DescribeStackRefactorOutput_StackIds, &v.StackIds)
+		case schemas.DescribeStackRefactorOutput_StackRefactorId:
+			v.StackRefactorId = new(string)
+			return d.ReadString(schemas.DescribeStackRefactorOutput_StackRefactorId, v.StackRefactorId)
+		case schemas.DescribeStackRefactorOutput_Status:
+			var ev string
+			if err := d.ReadString(schemas.DescribeStackRefactorOutput_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.StackRefactorStatus(ev)
+			return nil
+		case schemas.DescribeStackRefactorOutput_StatusReason:
+			v.StatusReason = new(string)
+			return d.ReadString(schemas.DescribeStackRefactorOutput_StatusReason, v.StatusReason)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeStackRefactorMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeStackRefactor, schemas.DescribeStackRefactorInput, schemas.DescribeStackRefactorOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeStackRefactor{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeStackRefactor, schemas.DescribeStackRefactorInput, schemas.DescribeStackRefactorOutput), output: &DescribeStackRefactorOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeStackRefactor{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeStackRefactor"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeStackRefactorValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeStackRefactor(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -155,12 +180,6 @@ func (c *Client) addOperationDescribeStackRefactorMiddlewares(stack *middleware.
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -588,11 +607,3 @@ type DescribeStackRefactorAPIClient interface {
 }
 
 var _ DescribeStackRefactorAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeStackRefactor(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeStackRefactor",
-	}
-}

@@ -1,0 +1,7 @@
+POST /service/FmrsService/operation/UpdateLocationS3
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kLocationArno__LocationArn__hS3Config¿sBucketAccessRoleArnw__BucketAccessRoleArn__ÿnS3StorageClasshSTANDARDlSubdirectoryp__Subdirectory__ÿ

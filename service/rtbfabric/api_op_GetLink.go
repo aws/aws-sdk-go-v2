@@ -5,11 +5,11 @@ package rtbfabric
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rtbfabric/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rtbfabric/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithytime "github.com/aws/smithy-go/time"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	smithywaiter "github.com/aws/smithy-go/waiter"
 	"time"
 )
@@ -46,6 +46,21 @@ type GetLinkInput struct {
 	LinkId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetLinkInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetLinkRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetLinkInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GatewayId != nil {
+		s.WriteString(schemas.GetLinkRequest_gatewayId, *v.GatewayId)
+	}
+	if v.LinkId != nil {
+		s.WriteString(schemas.GetLinkRequest_linkId, *v.LinkId)
+	}
 }
 
 type GetLinkOutput struct {
@@ -89,11 +104,23 @@ type GetLinkOutput struct {
 	// The direction of the link.
 	Direction types.LinkDirection
 
+	// The causes of the failure, such as a deleted subnet. Present only when the
+	// resource has failed.
+	ErrorDetails []types.ErrorDetail
+
 	// The configuration of flow modules.
 	FlowModules []types.ModuleConfiguration
 
+	// The link's active flows, in the form PutLinkFlows takes. Empty when the link
+	// has no modules, and absent when its modules were set with UpdateLinkModuleFlow.
+	Flows []types.Flow
+
 	// Boolean to specify if an HTTP responder is allowed.
 	HttpResponderAllowed *bool
+
+	// The link's concurrency token. Pass it to PutLinkFlows unchanged; it changes
+	// whenever the link does.
+	LockToken *string
 
 	// Settings for the application logs.
 	LogSettings *types.LinkLogSettings
@@ -114,77 +141,161 @@ type GetLinkOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetLinkOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetLinkResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetLinkOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attributes != nil {
+		s.WriteStruct(schemas.GetLinkResponse_attributes)
+		v.Attributes.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ConnectivityType != "" {
+		s.WriteString(schemas.GetLinkResponse_connectivityType, string(v.ConnectivityType))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GetLinkResponse_createdAt, *v.CreatedAt)
+	}
+	if v.Direction != "" {
+		s.WriteString(schemas.GetLinkResponse_direction, string(v.Direction))
+	}
+	if v.ErrorDetails != nil {
+		serializeErrorDetails(s, schemas.GetLinkResponse_errorDetails, v.ErrorDetails)
+	}
+	if v.FlowModules != nil {
+		serializeModuleConfigurationList(s, schemas.GetLinkResponse_flowModules, v.FlowModules)
+	}
+	if v.Flows != nil {
+		serializeFlowList(s, schemas.GetLinkResponse_flows, v.Flows)
+	}
+	if v.GatewayId != nil {
+		s.WriteString(schemas.GetLinkResponse_gatewayId, *v.GatewayId)
+	}
+	if v.HttpResponderAllowed != nil {
+		s.WriteBool(schemas.GetLinkResponse_httpResponderAllowed, *v.HttpResponderAllowed)
+	}
+	if v.LinkId != nil {
+		s.WriteString(schemas.GetLinkResponse_linkId, *v.LinkId)
+	}
+	if v.LockToken != nil {
+		s.WriteString(schemas.GetLinkResponse_lockToken, *v.LockToken)
+	}
+	if v.LogSettings != nil {
+		s.WriteStruct(schemas.GetLinkResponse_logSettings)
+		v.LogSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PeerGatewayId != nil {
+		s.WriteString(schemas.GetLinkResponse_peerGatewayId, *v.PeerGatewayId)
+	}
+	if v.PendingFlowModules != nil {
+		serializeModuleConfigurationList(s, schemas.GetLinkResponse_pendingFlowModules, v.PendingFlowModules)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GetLinkResponse_status, string(v.Status))
+	}
+	if v.Tags != nil {
+		serializeTagsMap(s, schemas.GetLinkResponse_tags, v.Tags)
+	}
+	if v.TimeoutInMillis != nil {
+		s.WriteInt64(schemas.GetLinkResponse_timeoutInMillis, *v.TimeoutInMillis)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.GetLinkResponse_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *GetLinkOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetLinkResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetLinkResponse_attributes:
+			v.Attributes = &types.LinkAttributes{}
+			return v.Attributes.Deserialize(d)
+		case schemas.GetLinkResponse_connectivityType:
+			var ev string
+			if err := d.ReadString(schemas.GetLinkResponse_connectivityType, &ev); err != nil {
+				return err
+			}
+			v.ConnectivityType = types.ConnectivityType(ev)
+			return nil
+		case schemas.GetLinkResponse_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetLinkResponse_createdAt, v.CreatedAt)
+		case schemas.GetLinkResponse_direction:
+			var ev string
+			if err := d.ReadString(schemas.GetLinkResponse_direction, &ev); err != nil {
+				return err
+			}
+			v.Direction = types.LinkDirection(ev)
+			return nil
+		case schemas.GetLinkResponse_errorDetails:
+			return deserializeErrorDetails(d, schemas.GetLinkResponse_errorDetails, &v.ErrorDetails)
+		case schemas.GetLinkResponse_flowModules:
+			return deserializeModuleConfigurationList(d, schemas.GetLinkResponse_flowModules, &v.FlowModules)
+		case schemas.GetLinkResponse_flows:
+			return deserializeFlowList(d, schemas.GetLinkResponse_flows, &v.Flows)
+		case schemas.GetLinkResponse_gatewayId:
+			v.GatewayId = new(string)
+			return d.ReadString(schemas.GetLinkResponse_gatewayId, v.GatewayId)
+		case schemas.GetLinkResponse_httpResponderAllowed:
+			v.HttpResponderAllowed = new(bool)
+			return d.ReadBool(schemas.GetLinkResponse_httpResponderAllowed, v.HttpResponderAllowed)
+		case schemas.GetLinkResponse_linkId:
+			v.LinkId = new(string)
+			return d.ReadString(schemas.GetLinkResponse_linkId, v.LinkId)
+		case schemas.GetLinkResponse_lockToken:
+			v.LockToken = new(string)
+			return d.ReadString(schemas.GetLinkResponse_lockToken, v.LockToken)
+		case schemas.GetLinkResponse_logSettings:
+			v.LogSettings = &types.LinkLogSettings{}
+			return v.LogSettings.Deserialize(d)
+		case schemas.GetLinkResponse_peerGatewayId:
+			v.PeerGatewayId = new(string)
+			return d.ReadString(schemas.GetLinkResponse_peerGatewayId, v.PeerGatewayId)
+		case schemas.GetLinkResponse_pendingFlowModules:
+			return deserializeModuleConfigurationList(d, schemas.GetLinkResponse_pendingFlowModules, &v.PendingFlowModules)
+		case schemas.GetLinkResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.GetLinkResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.LinkStatus(ev)
+			return nil
+		case schemas.GetLinkResponse_tags:
+			return deserializeTagsMap(d, schemas.GetLinkResponse_tags, &v.Tags)
+		case schemas.GetLinkResponse_timeoutInMillis:
+			v.TimeoutInMillis = new(int64)
+			return d.ReadInt64(schemas.GetLinkResponse_timeoutInMillis, v.TimeoutInMillis)
+		case schemas.GetLinkResponse_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetLinkResponse_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetLinkMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetLink, schemas.GetLinkRequest, schemas.GetLinkResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetLink{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetLink, schemas.GetLinkRequest, schemas.GetLinkResponse), output: &GetLinkOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetLink{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetLink"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetLinkValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetLink(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -197,12 +308,6 @@ func (c *Client) addOperationGetLinkMiddlewares(stack *middleware.Stack, options
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -368,6 +473,16 @@ func (w *LinkAcceptedWaiter) WaitForOutput(ctx context.Context, params *GetLinkI
 }
 
 func linkAcceptedStateRetryable(ctx context.Context, input *GetLinkInput, output *GetLinkOutput, err error) (bool, error) {
+
+	if err == nil {
+		v1 := output.Status
+		expectedValue := "CREATE_FAILED"
+		var pathValue string
+		pathValue = string(v1)
+		if pathValue == expectedValue {
+			return false, fmt.Errorf("waiter state transitioned to Failure")
+		}
+	}
 
 	if err == nil {
 		v1 := output.Status
@@ -575,6 +690,16 @@ func linkActiveStateRetryable(ctx context.Context, input *GetLinkInput, output *
 
 	if err == nil {
 		v1 := output.Status
+		expectedValue := "CREATE_FAILED"
+		var pathValue string
+		pathValue = string(v1)
+		if pathValue == expectedValue {
+			return false, fmt.Errorf("waiter state transitioned to Failure")
+		}
+	}
+
+	if err == nil {
+		v1 := output.Status
 		expectedValue := "ACTIVE"
 		var pathValue string
 		pathValue = string(v1)
@@ -779,6 +904,16 @@ func linkDeletedStateRetryable(ctx context.Context, input *GetLinkInput, output 
 
 	if err == nil {
 		v1 := output.Status
+		expectedValue := "DELETE_FAILED"
+		var pathValue string
+		pathValue = string(v1)
+		if pathValue == expectedValue {
+			return false, fmt.Errorf("waiter state transitioned to Failure")
+		}
+	}
+
+	if err == nil {
+		v1 := output.Status
 		expectedValue := "DELETED"
 		var pathValue string
 		pathValue = string(v1)
@@ -819,11 +954,3 @@ type GetLinkAPIClient interface {
 }
 
 var _ GetLinkAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opGetLink(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetLink",
-	}
-}

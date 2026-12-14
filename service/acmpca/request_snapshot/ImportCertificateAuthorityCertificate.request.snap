@@ -1,0 +1,7 @@
+POST /service/ACMPrivateCA/operation/ImportCertificateAuthorityCertificate
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kCertificateDblobwCertificateAuthorityArnx__CertificateAuthorityArn__pCertificateChainDblobÿ

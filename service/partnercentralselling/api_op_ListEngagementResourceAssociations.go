@@ -5,10 +5,10 @@ package partnercentralselling
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/partnercentralselling/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/partnercentralselling/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Lists the associations between resources and engagements where the caller is a
@@ -28,6 +28,8 @@ func (c *Client) ListEngagementResourceAssociations(ctx context.Context, params 
 	return out, nil
 }
 
+// Contains the request parameters for the ListEngagementResourceAssociations
+// operation.
 type ListEngagementResourceAssociationsInput struct {
 
 	// Specifies the catalog in which to search for engagement-resource associations.
@@ -70,6 +72,38 @@ type ListEngagementResourceAssociationsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListEngagementResourceAssociationsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListEngagementResourceAssociationsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListEngagementResourceAssociationsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Catalog != nil {
+		s.WriteString(schemas.ListEngagementResourceAssociationsRequest_Catalog, *v.Catalog)
+	}
+	if v.CreatedBy != nil {
+		s.WriteString(schemas.ListEngagementResourceAssociationsRequest_CreatedBy, *v.CreatedBy)
+	}
+	if v.EngagementIdentifier != nil {
+		s.WriteString(schemas.ListEngagementResourceAssociationsRequest_EngagementIdentifier, *v.EngagementIdentifier)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListEngagementResourceAssociationsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListEngagementResourceAssociationsRequest_NextToken, *v.NextToken)
+	}
+	if v.ResourceIdentifier != nil {
+		s.WriteString(schemas.ListEngagementResourceAssociationsRequest_ResourceIdentifier, *v.ResourceIdentifier)
+	}
+	if v.ResourceType != "" {
+		s.WriteString(schemas.ListEngagementResourceAssociationsRequest_ResourceType, string(v.ResourceType))
+	}
+}
+
+// Contains the response that the ListEngagementResourceAssociations action
+// returns.
 type ListEngagementResourceAssociationsOutput struct {
 
 	//  A list of engagement-resource association summaries.
@@ -87,77 +121,53 @@ type ListEngagementResourceAssociationsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListEngagementResourceAssociationsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListEngagementResourceAssociationsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListEngagementResourceAssociationsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EngagementResourceAssociationSummaries != nil {
+		serializeEngagementResourceAssociationSummaryList(s, schemas.ListEngagementResourceAssociationsResponse_EngagementResourceAssociationSummaries, v.EngagementResourceAssociationSummaries)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListEngagementResourceAssociationsResponse_NextToken, *v.NextToken)
+	}
+}
+func (v *ListEngagementResourceAssociationsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListEngagementResourceAssociationsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListEngagementResourceAssociationsResponse_EngagementResourceAssociationSummaries:
+			return deserializeEngagementResourceAssociationSummaryList(d, schemas.ListEngagementResourceAssociationsResponse_EngagementResourceAssociationSummaries, &v.EngagementResourceAssociationSummaries)
+		case schemas.ListEngagementResourceAssociationsResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListEngagementResourceAssociationsResponse_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListEngagementResourceAssociationsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListEngagementResourceAssociations, schemas.ListEngagementResourceAssociationsRequest, schemas.ListEngagementResourceAssociationsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson10_serializeOpListEngagementResourceAssociations{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListEngagementResourceAssociations, schemas.ListEngagementResourceAssociationsRequest, schemas.ListEngagementResourceAssociationsResponse), output: &ListEngagementResourceAssociationsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson10_deserializeOpListEngagementResourceAssociations{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListEngagementResourceAssociations"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpListEngagementResourceAssociationsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListEngagementResourceAssociations(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -170,12 +180,6 @@ func (c *Client) addOperationListEngagementResourceAssociationsMiddlewares(stack
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -280,11 +284,3 @@ type ListEngagementResourceAssociationsAPIClient interface {
 }
 
 var _ ListEngagementResourceAssociationsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListEngagementResourceAssociations(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListEngagementResourceAssociations",
-	}
-}

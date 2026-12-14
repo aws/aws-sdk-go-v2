@@ -4,11 +4,10 @@ package cloudformation
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudformation/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a stack as specified in the template. After the call completes
@@ -148,11 +147,21 @@ type CreateStackInput struct {
 	// Console-CreateStack-7f59c3cf-00d2-40c7-b2ff-e75db0987002 .
 	ClientRequestToken *string
 
+	// The deployment configuration for this stack operation, including the deployment
+	// mode.
+	DeploymentConfig *types.DeploymentConfig
+
 	// Set to true to disable rollback of the stack if stack creation failed. You can
 	// specify either DisableRollback or OnFailure , but not both.
 	//
 	// Default: false
 	DisableRollback *bool
+
+	//  Set to true to disable pre-deployment validations in changeset or stack
+	// operations.
+	//
+	// Default: false
+	DisableValidation *bool
 
 	// Whether to enable termination protection on the specified stack. If a user
 	// attempts to delete a stack with termination protection enabled, the operation
@@ -269,6 +278,79 @@ type CreateStackInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateStackInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateStackInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateStackInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Capabilities != nil {
+		serializeCapabilities(s, schemas.CreateStackInput_Capabilities, v.Capabilities)
+	}
+	if v.ClientRequestToken != nil {
+		s.WriteString(schemas.CreateStackInput_ClientRequestToken, *v.ClientRequestToken)
+	}
+	if v.DeploymentConfig != nil {
+		s.WriteStruct(schemas.CreateStackInput_DeploymentConfig)
+		v.DeploymentConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DisableRollback != nil {
+		s.WriteBool(schemas.CreateStackInput_DisableRollback, *v.DisableRollback)
+	}
+	if v.DisableValidation != nil {
+		s.WriteBool(schemas.CreateStackInput_DisableValidation, *v.DisableValidation)
+	}
+	if v.EnableTerminationProtection != nil {
+		s.WriteBool(schemas.CreateStackInput_EnableTerminationProtection, *v.EnableTerminationProtection)
+	}
+	if v.NotificationARNs != nil {
+		serializeNotificationARNs(s, schemas.CreateStackInput_NotificationARNs, v.NotificationARNs)
+	}
+	if v.OnFailure != "" {
+		s.WriteString(schemas.CreateStackInput_OnFailure, string(v.OnFailure))
+	}
+	if v.Parameters != nil {
+		serializeParameters(s, schemas.CreateStackInput_Parameters, v.Parameters)
+	}
+	if v.ResourceTypes != nil {
+		serializeResourceTypes(s, schemas.CreateStackInput_ResourceTypes, v.ResourceTypes)
+	}
+	if v.RetainExceptOnCreate != nil {
+		s.WriteBool(schemas.CreateStackInput_RetainExceptOnCreate, *v.RetainExceptOnCreate)
+	}
+	if v.RoleARN != nil {
+		s.WriteString(schemas.CreateStackInput_RoleARN, *v.RoleARN)
+	}
+	if v.RollbackConfiguration != nil {
+		s.WriteStruct(schemas.CreateStackInput_RollbackConfiguration)
+		v.RollbackConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StackName != nil {
+		s.WriteString(schemas.CreateStackInput_StackName, *v.StackName)
+	}
+	if v.StackPolicyBody != nil {
+		s.WriteString(schemas.CreateStackInput_StackPolicyBody, *v.StackPolicyBody)
+	}
+	if v.StackPolicyURL != nil {
+		s.WriteString(schemas.CreateStackInput_StackPolicyURL, *v.StackPolicyURL)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateStackInput_Tags, v.Tags)
+	}
+	if v.TemplateBody != nil {
+		s.WriteString(schemas.CreateStackInput_TemplateBody, *v.TemplateBody)
+	}
+	if v.TemplateURL != nil {
+		s.WriteString(schemas.CreateStackInput_TemplateURL, *v.TemplateURL)
+	}
+	if v.TimeoutInMinutes != nil {
+		s.WriteInt32(schemas.CreateStackInput_TimeoutInMinutes, *v.TimeoutInMinutes)
+	}
+}
+
 // The output for a CreateStack action.
 type CreateStackOutput struct {
 
@@ -285,77 +367,54 @@ type CreateStackOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateStackOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateStackOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateStackOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OperationId != nil {
+		s.WriteString(schemas.CreateStackOutput_OperationId, *v.OperationId)
+	}
+	if v.StackId != nil {
+		s.WriteString(schemas.CreateStackOutput_StackId, *v.StackId)
+	}
+}
+func (v *CreateStackOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateStackOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateStackOutput_OperationId:
+			v.OperationId = new(string)
+			return d.ReadString(schemas.CreateStackOutput_OperationId, v.OperationId)
+		case schemas.CreateStackOutput_StackId:
+			v.StackId = new(string)
+			return d.ReadString(schemas.CreateStackOutput_StackId, v.StackId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateStackMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateStack, schemas.CreateStackInput, schemas.CreateStackOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpCreateStack{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateStack, schemas.CreateStackInput, schemas.CreateStackOutput), output: &CreateStackOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpCreateStack{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateStack"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateStackValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateStack(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -370,22 +429,8 @@ func (c *Client) addOperationCreateStackMiddlewares(stack *middleware.Stack, opt
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateStack(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateStack",
-	}
 }

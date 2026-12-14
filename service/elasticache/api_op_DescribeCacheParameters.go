@@ -5,10 +5,10 @@ package elasticache
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elasticache/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elasticache/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns the detailed parameter list for a particular cache parameter group.
@@ -58,6 +58,27 @@ type DescribeCacheParametersInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeCacheParametersInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeCacheParametersMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeCacheParametersInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CacheParameterGroupName != nil {
+		s.WriteString(schemas.DescribeCacheParametersMessage_CacheParameterGroupName, *v.CacheParameterGroupName)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.DescribeCacheParametersMessage_Marker, *v.Marker)
+	}
+	if v.MaxRecords != nil {
+		s.WriteInt32(schemas.DescribeCacheParametersMessage_MaxRecords, *v.MaxRecords)
+	}
+	if v.Source != nil {
+		s.WriteString(schemas.DescribeCacheParametersMessage_Source, *v.Source)
+	}
+}
+
 // Represents the output of a DescribeCacheParameters operation.
 type DescribeCacheParametersOutput struct {
 
@@ -77,77 +98,58 @@ type DescribeCacheParametersOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeCacheParametersOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CacheParameterGroupDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeCacheParametersOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CacheNodeTypeSpecificParameters != nil {
+		serializeCacheNodeTypeSpecificParametersList(s, schemas.CacheParameterGroupDetails_CacheNodeTypeSpecificParameters, v.CacheNodeTypeSpecificParameters)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.CacheParameterGroupDetails_Marker, *v.Marker)
+	}
+	if v.Parameters != nil {
+		serializeParametersList(s, schemas.CacheParameterGroupDetails_Parameters, v.Parameters)
+	}
+}
+func (v *DescribeCacheParametersOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CacheParameterGroupDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CacheParameterGroupDetails_CacheNodeTypeSpecificParameters:
+			return deserializeCacheNodeTypeSpecificParametersList(d, schemas.CacheParameterGroupDetails_CacheNodeTypeSpecificParameters, &v.CacheNodeTypeSpecificParameters)
+		case schemas.CacheParameterGroupDetails_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.CacheParameterGroupDetails_Marker, v.Marker)
+		case schemas.CacheParameterGroupDetails_Parameters:
+			return deserializeParametersList(d, schemas.CacheParameterGroupDetails_Parameters, &v.Parameters)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeCacheParametersMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeCacheParameters, schemas.DescribeCacheParametersMessage, schemas.CacheParameterGroupDetails)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeCacheParameters{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeCacheParameters, schemas.DescribeCacheParametersMessage, schemas.CacheParameterGroupDetails), output: &DescribeCacheParametersOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeCacheParameters{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeCacheParameters"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeCacheParametersValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeCacheParameters(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -160,12 +162,6 @@ func (c *Client) addOperationDescribeCacheParametersMiddlewares(stack *middlewar
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -274,11 +270,3 @@ type DescribeCacheParametersAPIClient interface {
 }
 
 var _ DescribeCacheParametersAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeCacheParameters(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeCacheParameters",
-	}
-}

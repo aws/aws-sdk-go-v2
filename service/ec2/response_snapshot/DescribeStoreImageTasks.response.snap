@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeStoreImageTasksResponse><nextToken>__NextToken__</nextToken><storeImageTaskResultSet><item><amiId>__AmiId__</amiId><bucket>__Bucket__</bucket><progressPercentage>1</progressPercentage><s3objectKey>__S3objectKey__</s3objectKey><storeTaskFailureReason>__StoreTaskFailureReason__</storeTaskFailureReason><storeTaskState>__StoreTaskState__</storeTaskState><taskStartTime>2000-01-01T00:00:00Z</taskStartTime></item><item><amiId>__AmiId__</amiId><bucket>__Bucket__</bucket><progressPercentage>1</progressPercentage><s3objectKey>__S3objectKey__</s3objectKey><storeTaskFailureReason>__StoreTaskFailureReason__</storeTaskFailureReason><storeTaskState>__StoreTaskState__</storeTaskState><taskStartTime>2000-01-01T00:00:00Z</taskStartTime></item></storeImageTaskResultSet></DescribeStoreImageTasksResponse>

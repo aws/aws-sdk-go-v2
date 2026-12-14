@@ -128,6 +128,7 @@ const (
 	AssociationFilterKeyLastExecutedAfter  AssociationFilterKey = "LastExecutedAfter"
 	AssociationFilterKeyAssociationName    AssociationFilterKey = "AssociationName"
 	AssociationFilterKeyResourceGroupName  AssociationFilterKey = "ResourceGroupName"
+	AssociationFilterKeyCloudConnectorId   AssociationFilterKey = "CloudConnectorId"
 )
 
 // Values returns all known values for AssociationFilterKey. Note that this can be
@@ -144,6 +145,7 @@ func (AssociationFilterKey) Values() []AssociationFilterKey {
 		"LastExecutedAfter",
 		"AssociationName",
 		"ResourceGroupName",
+		"CloudConnectorId",
 	}
 }
 
@@ -397,6 +399,50 @@ func (CalendarState) Values() []CalendarState {
 	}
 }
 
+type CloudConnectorFilterKey string
+
+// Enum values for CloudConnectorFilterKey
+const (
+	CloudConnectorFilterKeySubscriptionId CloudConnectorFilterKey = "SubscriptionId"
+	CloudConnectorFilterKeyTenantId       CloudConnectorFilterKey = "TenantId"
+	CloudConnectorFilterKeyProjectId      CloudConnectorFilterKey = "ProjectId"
+	CloudConnectorFilterKeyOrganizationId CloudConnectorFilterKey = "OrganizationId"
+)
+
+// Values returns all known values for CloudConnectorFilterKey. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CloudConnectorFilterKey) Values() []CloudConnectorFilterKey {
+	return []CloudConnectorFilterKey{
+		"SubscriptionId",
+		"TenantId",
+		"ProjectId",
+		"OrganizationId",
+	}
+}
+
+type CloudProvider string
+
+// Enum values for CloudProvider
+const (
+	CloudProviderAws   CloudProvider = "AWS"
+	CloudProviderAzure CloudProvider = "Azure"
+	CloudProviderGcp   CloudProvider = "GCP"
+)
+
+// Values returns all known values for CloudProvider. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CloudProvider) Values() []CloudProvider {
+	return []CloudProvider{
+		"AWS",
+		"Azure",
+		"GCP",
+	}
+}
+
 type CommandFilterKey string
 
 // Enum values for CommandFilterKey
@@ -618,6 +664,25 @@ func (ConnectionStatus) Values() []ConnectionStatus {
 	}
 }
 
+type DeletionMode string
+
+// Enum values for DeletionMode
+const (
+	DeletionModeRemoveSharing     DeletionMode = "RemoveSharing"
+	DeletionModeRollbackMigration DeletionMode = "RollbackMigration"
+)
+
+// Values returns all known values for DeletionMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DeletionMode) Values() []DeletionMode {
+	return []DeletionMode{
+		"RemoveSharing",
+		"RollbackMigration",
+	}
+}
+
 type DescribeActivationsFilterKeys string
 
 // Enum values for DescribeActivationsFilterKeys
@@ -637,6 +702,25 @@ func (DescribeActivationsFilterKeys) Values() []DescribeActivationsFilterKeys {
 		"ActivationIds",
 		"DefaultInstanceName",
 		"IamRole",
+	}
+}
+
+type DHMCPermissionModel string
+
+// Enum values for DHMCPermissionModel
+const (
+	DHMCPermissionModelServiceManaged DHMCPermissionModel = "SERVICE_MANAGED"
+	DHMCPermissionModelSelfManaged    DHMCPermissionModel = "SELF_MANAGED"
+)
+
+// Values returns all known values for DHMCPermissionModel. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DHMCPermissionModel) Values() []DHMCPermissionModel {
+	return []DHMCPermissionModel{
+		"SERVICE_MANAGED",
+		"SELF_MANAGED",
 	}
 }
 
@@ -1330,12 +1414,14 @@ type NodeAttributeName string
 
 // Enum values for NodeAttributeName
 const (
-	NodeAttributeNameAgentVersion    NodeAttributeName = "AgentVersion"
-	NodeAttributeNamePlatformName    NodeAttributeName = "PlatformName"
-	NodeAttributeNamePlatformType    NodeAttributeName = "PlatformType"
-	NodeAttributeNamePlatformVersion NodeAttributeName = "PlatformVersion"
-	NodeAttributeNameRegion          NodeAttributeName = "Region"
-	NodeAttributeNameResourceType    NodeAttributeName = "ResourceType"
+	NodeAttributeNameAgentVersion     NodeAttributeName = "AgentVersion"
+	NodeAttributeNamePlatformName     NodeAttributeName = "PlatformName"
+	NodeAttributeNamePlatformType     NodeAttributeName = "PlatformType"
+	NodeAttributeNamePlatformVersion  NodeAttributeName = "PlatformVersion"
+	NodeAttributeNameRegion           NodeAttributeName = "Region"
+	NodeAttributeNameResourceType     NodeAttributeName = "ResourceType"
+	NodeAttributeNameSourceType       NodeAttributeName = "SourceType"
+	NodeAttributeNameAvailabilityZone NodeAttributeName = "AvailabilityZone"
 )
 
 // Values returns all known values for NodeAttributeName. Note that this can be
@@ -1350,6 +1436,8 @@ func (NodeAttributeName) Values() []NodeAttributeName {
 		"PlatformVersion",
 		"Region",
 		"ResourceType",
+		"SourceType",
+		"AvailabilityZone",
 	}
 }
 
@@ -1372,6 +1460,11 @@ const (
 	NodeFilterKeyOrganizationalUnitPath NodeFilterKey = "OrganizationalUnitPath"
 	NodeFilterKeyRegion                 NodeFilterKey = "Region"
 	NodeFilterKeyAccountId              NodeFilterKey = "AccountId"
+	NodeFilterKeySourceType             NodeFilterKey = "SourceType"
+	NodeFilterKeySourceId               NodeFilterKey = "SourceId"
+	NodeFilterKeySourceLocation         NodeFilterKey = "SourceLocation"
+	NodeFilterKeyAvailabilityZone       NodeFilterKey = "AvailabilityZone"
+	NodeFilterKeyAvailabilityZoneId     NodeFilterKey = "AvailabilityZoneId"
 )
 
 // Values returns all known values for NodeFilterKey. Note that this can be
@@ -1395,6 +1488,11 @@ func (NodeFilterKey) Values() []NodeFilterKey {
 		"OrganizationalUnitPath",
 		"Region",
 		"AccountId",
+		"SourceType",
+		"SourceId",
+		"SourceLocation",
+		"AvailabilityZone",
+		"AvailabilityZoneId",
 	}
 }
 
@@ -2156,6 +2254,25 @@ func (PlatformType) Values() []PlatformType {
 	}
 }
 
+type Provider string
+
+// Enum values for Provider
+const (
+	ProviderAzure Provider = "Azure"
+	ProviderGcp   Provider = "GCP"
+)
+
+// Values returns all known values for Provider. Note that this can be expanded in
+// the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (Provider) Values() []Provider {
+	return []Provider{
+		"Azure",
+		"GCP",
+	}
+}
+
 type RebootOption string
 
 // Enum values for RebootOption
@@ -2224,6 +2341,7 @@ const (
 	ResourceTypeForTaggingOpsmetadata       ResourceTypeForTagging = "OpsMetadata"
 	ResourceTypeForTaggingAutomation        ResourceTypeForTagging = "Automation"
 	ResourceTypeForTaggingAssociation       ResourceTypeForTagging = "Association"
+	ResourceTypeForTaggingCloudConnector    ResourceTypeForTagging = "CloudConnector"
 )
 
 // Values returns all known values for ResourceTypeForTagging. Note that this can
@@ -2241,6 +2359,7 @@ func (ResourceTypeForTagging) Values() []ResourceTypeForTagging {
 		"OpsMetadata",
 		"Automation",
 		"Association",
+		"CloudConnector",
 	}
 }
 
@@ -2376,6 +2495,8 @@ const (
 	SourceTypeAwsEc2Instance        SourceType = "AWS::EC2::Instance"
 	SourceTypeAwsIotThing           SourceType = "AWS::IoT::Thing"
 	SourceTypeAwsSsmManagedinstance SourceType = "AWS::SSM::ManagedInstance"
+	SourceTypeAzureInstance         SourceType = "Microsoft.Compute/virtualMachines"
+	SourceTypeGcpInstance           SourceType = "compute.googleapis.com/Instance"
 )
 
 // Values returns all known values for SourceType. Note that this can be expanded
@@ -2387,6 +2508,8 @@ func (SourceType) Values() []SourceType {
 		"AWS::EC2::Instance",
 		"AWS::IoT::Thing",
 		"AWS::SSM::ManagedInstance",
+		"Microsoft.Compute/virtualMachines",
+		"compute.googleapis.com/Instance",
 	}
 }
 
@@ -2439,5 +2562,86 @@ func (StopType) Values() []StopType {
 	return []StopType{
 		"Complete",
 		"Cancel",
+	}
+}
+
+type ValidationFindingCode string
+
+// Enum values for ValidationFindingCode
+const (
+	ValidationFindingCodeTargetInaccessible                    ValidationFindingCode = "TargetInaccessible"
+	ValidationFindingCodeTargetUnusable                        ValidationFindingCode = "TargetUnusable"
+	ValidationFindingCodeTargetMissingPermissions              ValidationFindingCode = "TargetMissingPermissions"
+	ValidationFindingCodeTargetApiDisabled                     ValidationFindingCode = "TargetApiDisabled"
+	ValidationFindingCodeTargetStateWarning                    ValidationFindingCode = "TargetStateWarning"
+	ValidationFindingCodeAwsRoleAssumptionFailed               ValidationFindingCode = "AwsRoleAssumptionFailed"
+	ValidationFindingCodeWebIdentityTokenFailed                ValidationFindingCode = "WebIdentityTokenFailed"
+	ValidationFindingCodeOutboundWebIdentityFederationDisabled ValidationFindingCode = "OutboundWebIdentityFederationDisabled"
+	ValidationFindingCodeProviderCredentialCreationFailed      ValidationFindingCode = "ProviderCredentialCreationFailed"
+	ValidationFindingCodeTenantSummary                         ValidationFindingCode = "TenantSummary"
+	ValidationFindingCodeSubscriptionAccessible                ValidationFindingCode = "SubscriptionAccessible"
+)
+
+// Values returns all known values for ValidationFindingCode. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ValidationFindingCode) Values() []ValidationFindingCode {
+	return []ValidationFindingCode{
+		"TargetInaccessible",
+		"TargetUnusable",
+		"TargetMissingPermissions",
+		"TargetApiDisabled",
+		"TargetStateWarning",
+		"AwsRoleAssumptionFailed",
+		"WebIdentityTokenFailed",
+		"OutboundWebIdentityFederationDisabled",
+		"ProviderCredentialCreationFailed",
+		"TenantSummary",
+		"SubscriptionAccessible",
+	}
+}
+
+type ValidationFindingScopeType string
+
+// Enum values for ValidationFindingScopeType
+const (
+	ValidationFindingScopeTypeAzureTenant       ValidationFindingScopeType = "azure:tenant"
+	ValidationFindingScopeTypeAzureSubscription ValidationFindingScopeType = "azure:subscription"
+	ValidationFindingScopeTypeGcpOrganization   ValidationFindingScopeType = "gcp:organization"
+	ValidationFindingScopeTypeGcpProject        ValidationFindingScopeType = "gcp:project"
+)
+
+// Values returns all known values for ValidationFindingScopeType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ValidationFindingScopeType) Values() []ValidationFindingScopeType {
+	return []ValidationFindingScopeType{
+		"azure:tenant",
+		"azure:subscription",
+		"gcp:organization",
+		"gcp:project",
+	}
+}
+
+type ValidationFindingType string
+
+// Enum values for ValidationFindingType
+const (
+	ValidationFindingTypeInfo  ValidationFindingType = "INFO"
+	ValidationFindingTypeWarn  ValidationFindingType = "WARN"
+	ValidationFindingTypeError ValidationFindingType = "ERROR"
+)
+
+// Values returns all known values for ValidationFindingType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ValidationFindingType) Values() []ValidationFindingType {
+	return []ValidationFindingType{
+		"INFO",
+		"WARN",
+		"ERROR",
 	}
 }

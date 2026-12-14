@@ -5,17 +5,18 @@ package computeoptimizerautomation
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/computeoptimizerautomation/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/computeoptimizerautomation/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
-//	Lists the recommended actions based that match specified filters.
+//	Lists the recommended actions that match the specified filters.
 //
 // Management accounts and delegated administrators can retrieve recommended
-// actions that include associated member accounts. You can associate a member
-// account using AssociateAccounts .
+// actions for member accounts that are associated using AssociateAccounts or have
+// an applicable organization enrollment configuration with organizationRuleMode
+// set to AnyAllowed .
 func (c *Client) ListRecommendedActions(ctx context.Context, params *ListRecommendedActionsInput, optFns ...func(*Options)) (*ListRecommendedActionsOutput, error) {
 	if params == nil {
 		params = &ListRecommendedActionsInput{}
@@ -36,15 +37,42 @@ type ListRecommendedActionsInput struct {
 	//  The filters to apply to the list of recommended actions.
 	Filters []types.RecommendedActionFilter
 
-	// The maximum number of recommended actions to return in a single response. Valid
-	// range is 1-1000.
+	// The maximum number of recommended actions to return in a single response. If
+	// you don't specify a value, the default is 100.
 	MaxResults *int32
 
 	// A token used for pagination to retrieve the next set of results when the
 	// response is truncated.
 	NextToken *string
 
+	//  The organizational unit (OU) or organization root IDs to use to filter the
+	// results. The response includes recommended actions for accounts in the specified
+	// OUs and their child OUs. Only the management account or a delegated
+	// administrator can specify this parameter.
+	OrganizationalUnitIds []string
+
 	noSmithyDocumentSerde
+}
+
+func (v *ListRecommendedActionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListRecommendedActionsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListRecommendedActionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filters != nil {
+		serializeRecommendedActionFilterList(s, schemas.ListRecommendedActionsRequest_filters, v.Filters)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListRecommendedActionsRequest_maxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListRecommendedActionsRequest_nextToken, *v.NextToken)
+	}
+	if v.OrganizationalUnitIds != nil {
+		serializeOrganizationalUnitIds(s, schemas.ListRecommendedActionsRequest_organizationalUnitIds, v.OrganizationalUnitIds)
+	}
 }
 
 type ListRecommendedActionsOutput struct {
@@ -62,65 +90,47 @@ type ListRecommendedActionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListRecommendedActionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListRecommendedActionsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListRecommendedActionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListRecommendedActionsResponse_nextToken, *v.NextToken)
+	}
+	if v.RecommendedActions != nil {
+		serializeRecommendedActions(s, schemas.ListRecommendedActionsResponse_recommendedActions, v.RecommendedActions)
+	}
+}
+func (v *ListRecommendedActionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListRecommendedActionsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListRecommendedActionsResponse_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListRecommendedActionsResponse_nextToken, v.NextToken)
+		case schemas.ListRecommendedActionsResponse_recommendedActions:
+			return deserializeRecommendedActions(d, schemas.ListRecommendedActionsResponse_recommendedActions, &v.RecommendedActions)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListRecommendedActionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListRecommendedActions, schemas.ListRecommendedActionsRequest, schemas.ListRecommendedActionsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&smithyRpcv2cbor_serializeOpListRecommendedActions{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListRecommendedActions, schemas.ListRecommendedActionsRequest, schemas.ListRecommendedActionsResponse), output: &ListRecommendedActionsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&smithyRpcv2cbor_deserializeOpListRecommendedActions{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListRecommendedActions"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
@@ -130,12 +140,6 @@ func (c *Client) addOperationListRecommendedActionsMiddlewares(stack *middleware
 		return err
 	}
 	if err = addOpListRecommendedActionsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListRecommendedActions(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -150,12 +154,6 @@ func (c *Client) addOperationListRecommendedActionsMiddlewares(stack *middleware
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
@@ -165,8 +163,8 @@ func (c *Client) addOperationListRecommendedActionsMiddlewares(stack *middleware
 // ListRecommendedActionsPaginatorOptions is the paginator options for
 // ListRecommendedActions
 type ListRecommendedActionsPaginatorOptions struct {
-	// The maximum number of recommended actions to return in a single response. Valid
-	// range is 1-1000.
+	// The maximum number of recommended actions to return in a single response. If
+	// you don't specify a value, the default is 100.
 	Limit int32
 
 	// Set to true if pagination should stop if the service returns a pagination token
@@ -256,11 +254,3 @@ type ListRecommendedActionsAPIClient interface {
 }
 
 var _ ListRecommendedActionsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListRecommendedActions(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListRecommendedActions",
-	}
-}

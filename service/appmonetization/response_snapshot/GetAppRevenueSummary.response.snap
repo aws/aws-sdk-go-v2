@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"appId":"__AppId__","currency":"USD","groupBy":"PLAN","groups":[{"key":"__Key__","subscriptionRevenue":"__SubscriptionRevenue__","totalRevenue":"__TotalRevenue__","usageRevenue":"__UsageRevenue__","users":1},{"key":"__Key__","subscriptionRevenue":"__SubscriptionRevenue__","totalRevenue":"__TotalRevenue__","usageRevenue":"__UsageRevenue__","users":1}],"period":"__Period__","subscriptionRevenue":"__SubscriptionRevenue__","totalRevenue":"__TotalRevenue__","updatedAt":946684800,"usageRevenue":"__UsageRevenue__"}

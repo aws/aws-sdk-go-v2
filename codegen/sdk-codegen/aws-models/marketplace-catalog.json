@@ -29,6 +29,34 @@
         ]
     },
     "shapes": {
+        "com.amazonaws.marketplacecatalog#AMISecurityFilters": {
+            "type": "structure",
+            "members": {
+                "DeliveryOptionId": {
+                    "target": "com.amazonaws.marketplacecatalog#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique ID of the delivery option whose AMI Security assessments you want to\n            list.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Filters that apply to assessments performed against the AMI Security framework.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#AMISecuritySummary": {
+            "type": "structure",
+            "members": {
+                "DeliveryOptionId": {
+                    "target": "com.amazonaws.marketplacecatalog#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique ID of the delivery option that was evaluated.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The details of the resource assessed under the AMI Security framework.</p>"
+            }
+        },
         "com.amazonaws.marketplacecatalog#ARN": {
             "type": "string",
             "traits": {
@@ -53,6 +81,9 @@
                     "target": "com.amazonaws.marketplacecatalog#DeleteResourcePolicy"
                 },
                 {
+                    "target": "com.amazonaws.marketplacecatalog#DescribeAssessment"
+                },
+                {
                     "target": "com.amazonaws.marketplacecatalog#DescribeChangeSet"
                 },
                 {
@@ -60,6 +91,9 @@
                 },
                 {
                     "target": "com.amazonaws.marketplacecatalog#GetResourcePolicy"
+                },
+                {
+                    "target": "com.amazonaws.marketplacecatalog#ListAssessments"
                 },
                 {
                     "target": "com.amazonaws.marketplacecatalog#ListChangeSets"
@@ -72,6 +106,9 @@
                 },
                 {
                     "target": "com.amazonaws.marketplacecatalog#PutResourcePolicy"
+                },
+                {
+                    "target": "com.amazonaws.marketplacecatalog#StartAssessment"
                 },
                 {
                     "target": "com.amazonaws.marketplacecatalog#StartChangeSet"
@@ -97,6 +134,212 @@
                 "aws.protocols#restJson1": {},
                 "smithy.api#documentation": "<p>Catalog API actions allow you to manage your entities through list, describe, and\n            update capabilities. An <i>entity</i> can be a product or an offer on AWS Marketplace. </p>\n         <p>You can automate your entity update process by integrating the AWS Marketplace Catalog\n            API with your AWS Marketplace product build or deployment pipelines. You can also create\n            your own applications on top of the Catalog API to manage your products on AWS\n            Marketplace.</p>",
                 "smithy.api#title": "AWS Marketplace Catalog Service",
+                "smithy.rules#endpointBdd": {
+                    "version": "1.1",
+                    "parameters": {
+                        "UseDualStack": {
+                            "builtIn": "AWS::UseDualStack",
+                            "required": true,
+                            "default": false,
+                            "documentation": "When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.",
+                            "type": "boolean"
+                        },
+                        "UseFIPS": {
+                            "builtIn": "AWS::UseFIPS",
+                            "required": true,
+                            "default": false,
+                            "documentation": "When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.",
+                            "type": "boolean"
+                        },
+                        "Endpoint": {
+                            "builtIn": "SDK::Endpoint",
+                            "required": false,
+                            "documentation": "Override the endpoint used to send this request",
+                            "type": "string"
+                        },
+                        "Region": {
+                            "builtIn": "AWS::Region",
+                            "required": false,
+                            "documentation": "The AWS region used to dispatch the request.",
+                            "type": "string"
+                        }
+                    },
+                    "conditions": [
+                        {
+                            "fn": "isSet",
+                            "argv": [
+                                {
+                                    "ref": "Endpoint"
+                                }
+                            ]
+                        },
+                        {
+                            "fn": "isSet",
+                            "argv": [
+                                {
+                                    "ref": "Region"
+                                }
+                            ]
+                        },
+                        {
+                            "fn": "aws.partition",
+                            "argv": [
+                                {
+                                    "ref": "Region"
+                                }
+                            ],
+                            "assign": "PartitionResult"
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "ref": "UseFIPS"
+                                },
+                                true
+                            ]
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "supportsFIPS"
+                                    ]
+                                },
+                                true
+                            ]
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "ref": "UseDualStack"
+                                },
+                                true
+                            ]
+                        },
+                        {
+                            "fn": "stringEquals",
+                            "argv": [
+                                {
+                                    "ref": "Region"
+                                },
+                                "us-east-1"
+                            ]
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "fn": "getAttr",
+                                    "argv": [
+                                        {
+                                            "ref": "PartitionResult"
+                                        },
+                                        "supportsDualStack"
+                                    ]
+                                },
+                                true
+                            ]
+                        }
+                    ],
+                    "results": [
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: FIPS and custom endpoint are not supported",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: Dualstack and custom endpoint are not supported",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": {
+                                    "ref": "Endpoint"
+                                },
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://catalog-marketplace.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://catalog.marketplace-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "FIPS and DualStack are enabled, but this partition does not support one or both",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://catalog.marketplace-fips.{Region}.{PartitionResult#dnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "FIPS is enabled but this partition does not support FIPS",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://catalog.marketplace.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "DualStack is enabled but this partition does not support DualStack",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://catalog.marketplace.{Region}.{PartitionResult#dnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: Missing Region",
+                            "type": "error"
+                        }
+                    ],
+                    "root": 2,
+                    "nodeCount": 14,
+                    "nodes": "/////wAAAAH/////AAAAAAAAAA0AAAADAAAAAQAAAAQF9eEMAAAAAgAAAAUF9eEMAAAAAwAAAAkAAAAGAAAABQAAAAcF9eELAAAABgX14QQAAAAIAAAABwX14QkF9eEKAAAABAAAAAsAAAAKAAAABQX14QYF9eEIAAAABQAAAAwF9eEHAAAABwX14QUF9eEGAAAAAwX14QEAAAAOAAAABQX14QIF9eED"
+                },
                 "smithy.rules#endpointRuleSet": {
                     "version": "1.0",
                     "parameters": {
@@ -823,6 +1066,81 @@
                 "smithy.api#httpError": 403
             }
         },
+        "com.amazonaws.marketplacecatalog#AdditionalResource": {
+            "type": "structure",
+            "members": {
+                "Type": {
+                    "target": "com.amazonaws.marketplacecatalog#ResourceType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of the resource. Currently, the only value that the service returns is\n            <code>Link</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Text": {
+                    "target": "com.amazonaws.marketplacecatalog#ResourceText",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The text to display for the resource.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Url": {
+                    "target": "com.amazonaws.marketplacecatalog#ResourceUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The URL of the resource.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An additional resource for a listing, with its type, display text, and URL.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#AdditionalResourceList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#AdditionalResource"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 8
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#AdditionalResourcesAlternative": {
+            "type": "structure",
+            "members": {
+                "Value": {
+                    "target": "com.amazonaws.marketplacecatalog#AdditionalResourceList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The proposed additional resources.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Rationale": {
+                    "target": "com.amazonaws.marketplacecatalog#Rationale",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Why this alternative is recommended.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A proposed set of additional resources for a listing.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#AdditionalResourcesAlternativeList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#AdditionalResourcesAlternative"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 3
+                }
+            }
+        },
         "com.amazonaws.marketplacecatalog#AmiProductEntityIdFilter": {
             "type": "structure",
             "members": {
@@ -1091,6 +1409,141 @@
                 }
             }
         },
+        "com.amazonaws.marketplacecatalog#AssessmentIdentifier": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^(assessment-[a-zA-Z0-9]+|arn:[a-zA-Z0-9-]+:[a-zA-Z0-9-]+:[a-zA-Z0-9-]*:[0-9]*:[a-zA-Z0-9-]+/Assessment/assessment-[a-zA-Z0-9]+)$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#AssessmentResult": {
+            "type": "enum",
+            "members": {
+                "PASS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PASS"
+                    }
+                },
+                "FAIL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAIL"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#AssessmentSummary": {
+            "type": "structure",
+            "members": {
+                "AssessmentArn": {
+                    "target": "com.amazonaws.marketplacecatalog#ARN",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN associated with the assessment.</p>"
+                    }
+                },
+                "AssessmentId": {
+                    "target": "com.amazonaws.marketplacecatalog#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique ID of the assessment.</p>"
+                    }
+                },
+                "FrameworkId": {
+                    "target": "com.amazonaws.marketplacecatalog#VersionedFrameworkId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the framework that was evaluated by this assessment, in the format\n            <code>frameworkId@version</code> (for example,\n            <code>AMISecurity@1.0</code>).</p>"
+                    }
+                },
+                "AssessmentTargetSummary": {
+                    "target": "com.amazonaws.marketplacecatalog#AssessmentTargetSummary",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Identifies the entity or change set that was assessed.</p>"
+                    }
+                },
+                "FrameworkSummary": {
+                    "target": "com.amazonaws.marketplacecatalog#FrameworkSummary",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The framework-specific details of the assessed resource. The set member corresponds\n            to the framework identified by <code>FrameworkId</code>.</p>"
+                    }
+                },
+                "AssessmentResult": {
+                    "target": "com.amazonaws.marketplacecatalog#AssessmentResult",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The overall result of the assessment.</p>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.marketplacecatalog#DateTimeISO8601",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time the assessment was created, in ISO 8601 format\n            (<code>2018-02-27T13:45:22Z</code>).</p>"
+                    }
+                },
+                "ExpiresAt": {
+                    "target": "com.amazonaws.marketplacecatalog#DateTimeISO8601",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time the assessment expires, in ISO 8601 format\n            (<code>2018-02-27T13:45:22Z</code>).</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Summarized information about an assessment.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#AssessmentSummaryList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#AssessmentSummary"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#AssessmentTargetFilter": {
+            "type": "structure",
+            "members": {
+                "EntityId": {
+                    "target": "com.amazonaws.marketplacecatalog#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique ID of the entity whose assessments you want to list.</p>"
+                    }
+                },
+                "ChangeSetId": {
+                    "target": "com.amazonaws.marketplacecatalog#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique ID of the change set that triggered the assessments you want to\n            list.</p>"
+                    }
+                },
+                "EntityIds": {
+                    "target": "com.amazonaws.marketplacecatalog#EntityIdList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of up to 50 entity IDs whose assessments you want to list. The response includes\n            only the latest published assessment of each entity. You must also specify\n            <code>FrameworkId</code> in the request, and you can't combine <code>EntityIds</code>\n            with <code>EntityId</code> or <code>ChangeSetId</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Filters assessment list results by the resource that was assessed. Provide an entity\n            identifier, a change set identifier, or both.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#AssessmentTargetSummary": {
+            "type": "structure",
+            "members": {
+                "EntityId": {
+                    "target": "com.amazonaws.marketplacecatalog#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique ID of the entity that was assessed.</p>"
+                    }
+                },
+                "ChangeSetId": {
+                    "target": "com.amazonaws.marketplacecatalog#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique ID of the change set that was assessed.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Identifies the entity or change set that was assessed.</p>"
+            }
+        },
         "com.amazonaws.marketplacecatalog#BatchDescribeEntities": {
             "type": "operation",
             "input": {
@@ -1278,6 +1731,61 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.marketplacecatalog#CaseStudiesAlternative": {
+            "type": "structure",
+            "members": {
+                "Value": {
+                    "target": "com.amazonaws.marketplacecatalog#CaseStudyList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The proposed case studies.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Rationale": {
+                    "target": "com.amazonaws.marketplacecatalog#Rationale",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Why this set of case studies fits the solution.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A proposed set of case studies for a solution.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#CaseStudiesAlternativeList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#CaseStudiesAlternative"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 3
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#CaseStudyList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#ListingCaseStudy"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 20
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#CaseStudyTitle": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 200
+                }
+            }
+        },
         "com.amazonaws.marketplacecatalog#Catalog": {
             "type": "string",
             "traits": {
@@ -1285,7 +1793,7 @@
                     "min": 1,
                     "max": 64
                 },
-                "smithy.api#pattern": "^[a-zA-Z]+$"
+                "smithy.api#pattern": "^(?![.-])(?!.*[.-]{2})(?![0-9]+\\.[0-9.]+$)[a-zA-Z0-9.-]{1,47}(?<![.-])$"
             }
         },
         "com.amazonaws.marketplacecatalog#Change": {
@@ -1509,6 +2017,28 @@
                     "max": 255
                 },
                 "smithy.api#pattern": "^[A-Z][\\w]*$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#CitationList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#RecommendationCitation"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 5
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#CitationUrl": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^https://\\S+$"
             }
         },
         "com.amazonaws.marketplacecatalog#ClientRequestToken": {
@@ -1793,6 +2323,277 @@
                         "smithy.api#enumValue": "Draft"
                     }
                 }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ContainerSecurityFilters": {
+            "type": "structure",
+            "members": {
+                "DeliveryOptionId": {
+                    "target": "com.amazonaws.marketplacecatalog#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique ID of the delivery option whose Container Security assessments you want\n            to list.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Filters that apply to assessments performed against the Container Security\n            framework.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ContainerSecuritySummary": {
+            "type": "structure",
+            "members": {
+                "DeliveryOptionId": {
+                    "target": "com.amazonaws.marketplacecatalog#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique ID of the delivery option that was evaluated.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The details of the resource assessed under the Container Security framework.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ContentAlternatives": {
+            "type": "union",
+            "members": {
+                "Text": {
+                    "target": "com.amazonaws.marketplacecatalog#TextAlternativeList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The proposed values for a text field, such as <code>ProductTitle</code> or\n            <code>LongDescription</code>. You can have up to 3 alternatives.</p>"
+                    }
+                },
+                "TextList": {
+                    "target": "com.amazonaws.marketplacecatalog#TextListAlternativeList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The proposed values for <code>Highlights</code>, <code>SearchKeywords</code>, or\n            <code>Categories</code>. You can have up to 3 alternatives.</p>"
+                    }
+                },
+                "AdditionalResources": {
+                    "target": "com.amazonaws.marketplacecatalog#AdditionalResourcesAlternativeList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The proposed values for <code>AdditionalResources</code>. You can have up to 3\n            alternatives.</p>"
+                    }
+                },
+                "UseCases": {
+                    "target": "com.amazonaws.marketplacecatalog#UseCasesAlternativeList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The proposed values for <code>UseCases</code>. You can have up to 3 alternatives.</p>"
+                    }
+                },
+                "CaseStudies": {
+                    "target": "com.amazonaws.marketplacecatalog#CaseStudiesAlternativeList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The proposed values for <code>CaseStudies</code>. You can have up to 3\n            alternatives.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The proposed values for a listing field. Exactly one member is set, depending on\n            the field. The list in that member is empty if the status of the recommendation is\n            <code>INSUFFICIENT_CONTEXT</code>.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ContentRecommendation": {
+            "type": "structure",
+            "members": {
+                "Status": {
+                    "target": "com.amazonaws.marketplacecatalog#ContentRecommendationStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the recommendation. Valid values are:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>GENERATED</code> - The service proposed values for the field.</p>\n            </li>\n            <li>\n               <p>\n                  <code>INSUFFICIENT_CONTEXT</code> - The service couldn't propose a value. The follow-up questions say what is missing.</p>\n            </li>\n         </ul>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Alternatives": {
+                    "target": "com.amazonaws.marketplacecatalog#ContentAlternatives",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The proposed values for the field, in ranked order.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "FollowUpQuestions": {
+                    "target": "com.amazonaws.marketplacecatalog#FollowUpQuestionList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Questions that you can answer to get a better recommendation. The list is empty if\n            there are none.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Findings": {
+                    "target": "com.amazonaws.marketplacecatalog#FindingList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The checklist of criteria for the field, in ranked order. It includes the criteria\n            that the field passes and the criteria that it fails. The list is empty if there are\n            none.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A recommendation for a listing field.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ContentRecommendationStatus": {
+            "type": "enum",
+            "members": {
+                "GENERATED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GENERATED"
+                    }
+                },
+                "INSUFFICIENT_CONTEXT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INSUFFICIENT_CONTEXT"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ControlAssessment": {
+            "type": "structure",
+            "members": {
+                "ControlId": {
+                    "target": "com.amazonaws.marketplacecatalog#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique ID of the control that was evaluated.</p>"
+                    }
+                },
+                "ControlAssessmentResult": {
+                    "target": "com.amazonaws.marketplacecatalog#ControlAssessmentResult",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The result of the control evaluation.</p>"
+                    }
+                },
+                "VerificationSource": {
+                    "target": "com.amazonaws.marketplacecatalog#VerificationSource",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Where the result of the control came from. This value doesn't say whether the control\n            passed. A control that you attested to can still have a result of <code>PASS</code>. Valid values\n            are:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>AWS_VERIFIED</code> - AWS evaluated the control.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SELF_ATTESTED</code> - You attested to the result of the control.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "Errors": {
+                    "target": "com.amazonaws.marketplacecatalog#ControlErrorList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An array of <code>ControlError</code> objects associated with the control\n            evaluation.</p>"
+                    }
+                },
+                "ControlSummary": {
+                    "target": "com.amazonaws.marketplacecatalog#ControlSummary",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A summary of what the control produced, such as recommendations for the listing.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The result of evaluating a single control as part of an assessment.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ControlAssessmentList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#ControlAssessment"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ControlAssessmentResult": {
+            "type": "enum",
+            "members": {
+                "PASS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PASS"
+                    }
+                },
+                "FAIL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAIL"
+                    }
+                },
+                "NOT_EXECUTED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NOT_EXECUTED"
+                    }
+                },
+                "EXEMPTION_PASS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EXEMPTION_PASS"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ControlError": {
+            "type": "structure",
+            "members": {
+                "Code": {
+                    "target": "com.amazonaws.marketplacecatalog#ErrorCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The error code that identifies the type of error.</p>"
+                    }
+                },
+                "Message": {
+                    "target": "com.amazonaws.marketplacecatalog#ErrorMessage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The message for the error.</p>"
+                    }
+                },
+                "Scope": {
+                    "target": "com.amazonaws.marketplacecatalog#ErrorScopeList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The list of name-value pairs that identify the resource or attribute that the error\n            applies to.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An error reported during the evaluation of a single control.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ControlErrorList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#ControlError"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ControlInput": {
+            "type": "structure",
+            "members": {
+                "ControlId": {
+                    "target": "com.amazonaws.marketplacecatalog#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the control to run.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Input": {
+                    "target": "com.amazonaws.marketplacecatalog#JsonDocumentType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Optional. The input for the control, as a JSON document. The fields that a control accepts\n            depend on the control.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A control to run as part of an assessment, and the input to run it with.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ControlInputList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#ControlInput"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ControlSummary": {
+            "type": "union",
+            "members": {
+                "ListingRecommendations": {
+                    "target": "com.amazonaws.marketplacecatalog#ListingRecommendations",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The recommendations that a listing recommendations control produced for the\n            listing.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A summary of what a control produced. Exactly one member is set, corresponding to\n            the kind of control.</p>"
             }
         },
         "com.amazonaws.marketplacecatalog#DataProductEntityIdFilter": {
@@ -2136,6 +2937,158 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.marketplacecatalog#DescribeAssessment": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.marketplacecatalog#DescribeAssessmentRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.marketplacecatalog#DescribeAssessmentResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.marketplacecatalog#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.marketplacecatalog#InternalServiceException"
+                },
+                {
+                    "target": "com.amazonaws.marketplacecatalog#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.marketplacecatalog#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.marketplacecatalog#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns the metadata and detailed results of a single assessment, including the\n            framework that was evaluated, the overall assessment result, and a paginated list of\n            individual control evaluation results.</p>\n         <p>To list available assessments before describing one, use the\n            <code>ListAssessments</code> action.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/DescribeAssessment",
+                    "code": 200
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "ControlAssessments",
+                    "pageSize": "MaxResults"
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#DescribeAssessmentMaxResultInteger": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 1,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#DescribeAssessmentRequest": {
+            "type": "structure",
+            "members": {
+                "Catalog": {
+                    "target": "com.amazonaws.marketplacecatalog#Catalog",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code>\n         </p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "AssessmentIdentifier": {
+                    "target": "com.amazonaws.marketplacecatalog#AssessmentIdentifier",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the assessment to describe. You can provide either\n            the assessment ID (for example, <code>assessment-12345</code>) or the full\n            assessment ARN (for example,\n            <code>arn:aws:aws-marketplace:us-east-1::AWSMarketplace/Assessment/assessment-12345</code>).</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "MaxResults": {
+                    "target": "com.amazonaws.marketplacecatalog#DescribeAssessmentMaxResultInteger",
+                    "traits": {
+                        "smithy.api#default": 50,
+                        "smithy.api#documentation": "<p>Specifies the upper limit of <code>ControlAssessment</code> elements returned on a\n            single page. If a value isn't provided, the default value is 50. Valid values range\n            from 1 to 100.</p>"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.marketplacecatalog#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The value of the next token, if it exists. <code>null</code> if there are no more\n            results.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.marketplacecatalog#DescribeAssessmentResponse": {
+            "type": "structure",
+            "members": {
+                "AssessmentArn": {
+                    "target": "com.amazonaws.marketplacecatalog#ARN",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN associated with the assessment.</p>"
+                    }
+                },
+                "AssessmentId": {
+                    "target": "com.amazonaws.marketplacecatalog#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique ID of the assessment.</p>"
+                    }
+                },
+                "FrameworkId": {
+                    "target": "com.amazonaws.marketplacecatalog#VersionedFrameworkId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the framework that was evaluated by this assessment, in the format\n            <code>frameworkId@version</code> (for example,\n            <code>AMISecurity@1.0</code>).</p>"
+                    }
+                },
+                "AssessmentTargetSummary": {
+                    "target": "com.amazonaws.marketplacecatalog#AssessmentTargetSummary",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Identifies the entity or change set that was assessed.</p>"
+                    }
+                },
+                "FrameworkSummary": {
+                    "target": "com.amazonaws.marketplacecatalog#FrameworkSummary",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The framework-specific details of the assessed resource. The set member corresponds\n            to the framework identified by <code>FrameworkId</code>.</p>"
+                    }
+                },
+                "AssessmentResult": {
+                    "target": "com.amazonaws.marketplacecatalog#AssessmentResult",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The overall result of the assessment.</p>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.marketplacecatalog#DateTimeISO8601",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time the assessment was created, in ISO 8601 format\n            (<code>2018-02-27T13:45:22Z</code>).</p>"
+                    }
+                },
+                "ExpiresAt": {
+                    "target": "com.amazonaws.marketplacecatalog#DateTimeISO8601",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time the assessment expires, in ISO 8601 format\n            (<code>2018-02-27T13:45:22Z</code>).</p>"
+                    }
+                },
+                "ControlAssessments": {
+                    "target": "com.amazonaws.marketplacecatalog#ControlAssessmentList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An array of <code>ControlAssessment</code> objects, each containing the result of an\n            individual control evaluated as part of the assessment.</p>"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.marketplacecatalog#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The value of the next token, if it exists. <code>null</code> if there are no more\n            results.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.marketplacecatalog#DescribeChangeSet": {
             "type": "operation",
             "input": {
@@ -2445,6 +3398,18 @@
                 "smithy.api#pattern": "^[a-zA-Z0-9][.a-zA-Z0-9/-]+[a-zA-Z0-9]$"
             }
         },
+        "com.amazonaws.marketplacecatalog#EntityIdList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#ResourceId"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 50
+                }
+            }
+        },
         "com.amazonaws.marketplacecatalog#EntityNameString": {
             "type": "string",
             "traits": {
@@ -2486,6 +3451,15 @@
                 "smithy.api#length": {
                     "min": 1,
                     "max": 20
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#EntityRevision": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
                 }
             }
         },
@@ -2572,6 +3546,18 @@
                     "traits": {
                         "smithy.api#documentation": "<p>An object that contains summary information about the offer set.</p>"
                     }
+                },
+                "ExpressPrivateOfferConfigurationSummary": {
+                    "target": "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationSummary",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An object that contains summary information about the express private offer configuration.</p>"
+                    }
+                },
+                "SubsidiaryAuthorizationSummary": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSummary",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An object that contains summary information about the subsidiary authorization, such as its\n           status and authorized resource, when the entity type is\n           <code>SubsidiaryAuthorization</code>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -2641,6 +3627,18 @@
                     "traits": {
                         "smithy.api#documentation": "<p>A filter for offer sets.</p>"
                     }
+                },
+                "ExpressPrivateOfferConfigurationFilters": {
+                    "target": "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationFilters",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A filter for express private offer configurations.</p>"
+                    }
+                },
+                "SubsidiaryAuthorizationFilters": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationFilters",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A filter for subsidiary authorizations.</p>"
+                    }
                 }
             },
             "traits": {
@@ -2694,10 +3692,32 @@
                     "traits": {
                         "smithy.api#documentation": "<p>A sort for offer sets.</p>"
                     }
+                },
+                "ExpressPrivateOfferConfigurationSort": {
+                    "target": "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationSort",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A sort for express private offer configurations.</p>"
+                    }
+                },
+                "SubsidiaryAuthorizationSort": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSort",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A sort for subsidiary authorizations.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>Object containing all the sort fields per entity type.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ErrorCode": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                },
+                "smithy.api#pattern": "^[A-Z_]+$"
             }
         },
         "com.amazonaws.marketplacecatalog#ErrorCodeString": {
@@ -2736,6 +3756,41 @@
                 "target": "com.amazonaws.marketplacecatalog#ErrorDetail"
             }
         },
+        "com.amazonaws.marketplacecatalog#ErrorMessage": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2048
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ErrorScope": {
+            "type": "structure",
+            "members": {
+                "Name": {
+                    "target": "com.amazonaws.marketplacecatalog#ScopeName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the resource field the error applies to (for example,\n            <code>AMI_ID</code>, <code>FILE_PATH</code>, or <code>PACKAGE_NAME</code>).</p>"
+                    }
+                },
+                "Value": {
+                    "target": "com.amazonaws.marketplacecatalog#ScopeValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The value of the resource field the error applies to.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A name-value pair that identifies the resource or attribute that a\n            <code>ControlError</code> applies to.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ErrorScopeList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#ErrorScope"
+            }
+        },
         "com.amazonaws.marketplacecatalog#Errors": {
             "type": "map",
             "key": {
@@ -2755,6 +3810,216 @@
                 "smithy.api#pattern": "^(.)+$"
             }
         },
+        "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationEntityIdFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationEntityIdFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of <code>EntityId</code> values to filter on.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The filter for the <code>EntityId</code> of an express private offer configuration.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationEntityIdFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationEntityIdString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationEntityIdString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^[a-zA-Z0-9][.a-zA-Z0-9/-]+[a-zA-Z0-9]$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationFilters": {
+            "type": "structure",
+            "members": {
+                "EntityId": {
+                    "target": "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationEntityIdFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>You can filter on the <code>EntityId</code> of an express private offer configuration.</p>"
+                    }
+                },
+                "ProductId": {
+                    "target": "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationProductIdFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>You can filter on the <code>ProductId</code> of an express private offer configuration.</p>"
+                    }
+                },
+                "State": {
+                    "target": "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationStateFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The state of the express private offer configuration to filter on. Valid values are the following:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>ACTIVE</code> – The configuration is active and you can use it to generate offers.</p>\n            </li>\n            <li>\n               <p>\n                  <code>INACTIVE</code> – The configuration is deprecated or deleted.</p>\n            </li>\n         </ul>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The filter fields for the express private offer configuration entity.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationProductIdFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationProductIdFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of <code>ProductId</code> values to filter on.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The filter for the <code>ProductId</code> of an express private offer configuration.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationProductIdFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationProductIdString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationProductIdString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^[a-zA-Z0-9][.a-zA-Z0-9/-]+[a-zA-Z0-9]$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationSort": {
+            "type": "structure",
+            "members": {
+                "SortBy": {
+                    "target": "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationSortBy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The field to sort by. Valid values are <code>EntityId</code>, <code>LastModifiedDate</code>, <code>ProductId</code>, and <code>State</code>.</p>"
+                    }
+                },
+                "SortOrder": {
+                    "target": "com.amazonaws.marketplacecatalog#SortOrder",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The sorting order. Valid values are <code>ASCENDING</code> and <code>DESCENDING</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The sort fields for express private offer configurations.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationSortBy": {
+            "type": "enum",
+            "members": {
+                "EntityId": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EntityId"
+                    }
+                },
+                "LastModifiedDate": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LastModifiedDate"
+                    }
+                },
+                "ProductId": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ProductId"
+                    }
+                },
+                "State": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "State"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationStateFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationStateFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of <code>State</code> values to filter on. Valid values are <code>ACTIVE</code> and <code>INACTIVE</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The filter for the <code>State</code> of an express private offer configuration.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationStateFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationStateString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationStateString": {
+            "type": "enum",
+            "members": {
+                "ACTIVE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACTIVE"
+                    }
+                },
+                "INACTIVE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INACTIVE"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationSummary": {
+            "type": "structure",
+            "members": {
+                "ProductId": {
+                    "target": "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationProductIdString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The product ID associated with the express private offer configuration.</p>"
+                    }
+                },
+                "State": {
+                    "target": "com.amazonaws.marketplacecatalog#ExpressPrivateOfferConfigurationStateString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The state of the express private offer configuration. Valid values are the following:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>ACTIVE</code> – The configuration is active and you can use it to generate offers.</p>\n            </li>\n            <li>\n               <p>\n                  <code>INACTIVE</code> – The configuration is deprecated or deleted.</p>\n            </li>\n         </ul>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Summarized information about an express private offer configuration.</p>"
+            }
+        },
         "com.amazonaws.marketplacecatalog#FailureCode": {
             "type": "enum",
             "members": {
@@ -2769,6 +4034,116 @@
                     "traits": {
                         "smithy.api#enumValue": "SERVER_FAULT"
                     }
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#FeatureRecommendation": {
+            "type": "structure",
+            "members": {
+                "FeatureId": {
+                    "target": "com.amazonaws.marketplacecatalog#RecommendedFeatureId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The feature that is recommended. Valid values are\n            <code>REQUEST_PRIVATE_OFFER</code>, <code>REQUEST_A_DEMO</code>,\n            <code>PROMOTIONAL_MEDIA</code>, <code>FREE_TRIAL</code>, and\n            <code>QUICK_LAUNCH</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Action": {
+                    "target": "com.amazonaws.marketplacecatalog#RecommendedAction",
+                    "traits": {
+                        "smithy.api#documentation": "<p>What you should do. It might contain a link to the console.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Rationale": {
+                    "target": "com.amazonaws.marketplacecatalog#Rationale",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Why the feature is recommended.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Severity": {
+                    "target": "com.amazonaws.marketplacecatalog#RecommendationSeverity",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How much the recommendation blocks the listing. Valid values are\n            <code>BLOCKING</code> and <code>ADVISORY</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.marketplacecatalog#RecommendedFeatureStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether the listing has the feature. Valid values are:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>PASS</code> - The listing already has the feature.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FAIL</code> - The feature is one to turn on.</p>\n            </li>\n         </ul>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A recommended AWS Marketplace feature for a listing.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#FeatureRecommendationList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#FeatureRecommendation"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 5
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#FeatureRecommendations": {
+            "type": "structure",
+            "members": {
+                "Recommendations": {
+                    "target": "com.amazonaws.marketplacecatalog#FeatureRecommendationList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The recommended features, in ranked order. The list has at most one entry for each\n            feature and up to 5 entries.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The feature recommendations for a listing, for a product or a solution.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#FieldName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^[a-zA-Z0-9\\-_\\.\\/]+$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#FieldText": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 5000
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#FieldTextItem": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 500
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#FieldTextList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#FieldTextItem"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 15
                 }
             }
         },
@@ -2822,6 +4197,141 @@
                     "max": 255
                 },
                 "smithy.api#pattern": "^(.)+$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#FindingDescription": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 500
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#FindingList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#ListingFinding"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 30
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#FollowUpQuestion": {
+            "type": "structure",
+            "members": {
+                "Question": {
+                    "target": "com.amazonaws.marketplacecatalog#FollowUpQuestionText",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The question to answer.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Justification": {
+                    "target": "com.amazonaws.marketplacecatalog#FollowUpQuestionJustification",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Why the question is asked.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A question that you can answer to get a better recommendation, and the\n            reason that it's asked.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#FollowUpQuestionJustification": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 5000
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#FollowUpQuestionList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#FollowUpQuestion"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 25
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#FollowUpQuestionText": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#FrameworkFilters": {
+            "type": "union",
+            "members": {
+                "AMISecurityFilters": {
+                    "target": "com.amazonaws.marketplacecatalog#AMISecurityFilters",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Filters that apply to assessments performed against the AMI Security framework.</p>"
+                    }
+                },
+                "ContainerSecurityFilters": {
+                    "target": "com.amazonaws.marketplacecatalog#ContainerSecurityFilters",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Filters that apply to assessments performed against the Container Security\n            framework.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Framework-specific filters used to scope <code>ListAssessments</code> results. Set\n            exactly one member, corresponding to the framework you want to filter by.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#FrameworkId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^[\\w\\-@]+$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#FrameworkSummary": {
+            "type": "union",
+            "members": {
+                "AMISecuritySummary": {
+                    "target": "com.amazonaws.marketplacecatalog#AMISecuritySummary",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The details of the resource assessed under the AMI Security framework.</p>"
+                    }
+                },
+                "ContainerSecuritySummary": {
+                    "target": "com.amazonaws.marketplacecatalog#ContainerSecuritySummary",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The details of the resource assessed under the Container Security framework.</p>"
+                    }
+                },
+                "ListingQualitySummary": {
+                    "target": "com.amazonaws.marketplacecatalog#ListingQualitySummary",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The details of the resource assessed under the Listing Quality framework.</p>"
+                    }
+                },
+                "ListingRecommendationsSummary": {
+                    "target": "com.amazonaws.marketplacecatalog#ListingRecommendationsSummary",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The details of the resource assessed under the Listing Recommendations framework.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The framework-specific details of the assessed resource. Exactly one member is set,\n            corresponding to the framework that was assessed.</p>"
             }
         },
         "com.amazonaws.marketplacecatalog#GetResourcePolicy": {
@@ -2940,6 +4450,118 @@
         },
         "com.amazonaws.marketplacecatalog#JsonDocumentType": {
             "type": "document"
+        },
+        "com.amazonaws.marketplacecatalog#ListAssessments": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.marketplacecatalog#ListAssessmentsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.marketplacecatalog#ListAssessmentsResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.marketplacecatalog#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.marketplacecatalog#InternalServiceException"
+                },
+                {
+                    "target": "com.amazonaws.marketplacecatalog#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.marketplacecatalog#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns a paginated list of assessments associated with an entity or change set in\n            AWS Marketplace. An <i>assessment</i> is the result of evaluating a\n            product or change set against a framework, such as AMI Security or Container\n            Security.</p>\n         <p>Use the <code>AssessmentTargetFilter</code> to scope results to a specific entity or\n            change set, and use <code>FrameworkFilters</code> to scope results to a single\n            framework. To retrieve detailed control-level results for an individual assessment, use\n            the <code>DescribeAssessment</code> action.</p>\n         <p>Results are sorted by assessment creation time in descending order.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/ListAssessments",
+                    "code": 200
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "AssessmentSummaryList",
+                    "pageSize": "MaxResults"
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ListAssessmentsMaxResultInteger": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 1,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ListAssessmentsRequest": {
+            "type": "structure",
+            "members": {
+                "Catalog": {
+                    "target": "com.amazonaws.marketplacecatalog#Catalog",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code>\n         </p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "FrameworkId": {
+                    "target": "com.amazonaws.marketplacecatalog#FrameworkId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of a framework. When specified, only assessments performed\n            against this framework are returned. For example, <code>AMISecurity</code>. Required\n            when you use <code>EntityIds</code> in <code>AssessmentTargetFilter</code>.</p>"
+                    }
+                },
+                "AssessmentTargetFilter": {
+                    "target": "com.amazonaws.marketplacecatalog#AssessmentTargetFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Filters the list of assessments to those performed against a specific entity or\n            change set.</p>"
+                    }
+                },
+                "FrameworkFilters": {
+                    "target": "com.amazonaws.marketplacecatalog#FrameworkFilters",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Framework-specific filters. Set exactly one member to filter results to assessments\n            performed against that framework.</p>"
+                    }
+                },
+                "MaxResults": {
+                    "target": "com.amazonaws.marketplacecatalog#ListAssessmentsMaxResultInteger",
+                    "traits": {
+                        "smithy.api#default": 20,
+                        "smithy.api#documentation": "<p>Specifies the upper limit of the elements on a single page. If a value isn't provided,\n            the default value is 20. Valid values range from 1 to 100.</p>"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.marketplacecatalog#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The value of the next token, if it exists. <code>null</code> if there are no more\n            results.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ListAssessmentsResponse": {
+            "type": "structure",
+            "members": {
+                "AssessmentSummaryList": {
+                    "target": "com.amazonaws.marketplacecatalog#AssessmentSummaryList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An array of <code>AssessmentSummary</code> objects.</p>"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.marketplacecatalog#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The value of the next token, if it exists. <code>null</code> if there are no more\n            results.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
         },
         "com.amazonaws.marketplacecatalog#ListChangeSets": {
             "type": "operation",
@@ -3108,7 +4730,7 @@
                 "EntityType": {
                     "target": "com.amazonaws.marketplacecatalog#EntityType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The type of entities to\n            retrieve. Valid\n            values are: <code>AmiProduct</code>, <code>ContainerProduct</code>,\n                <code>DataProduct</code>, <code>SaaSProduct</code>, <code>ProcurementPolicy</code>,\n                <code>Experience</code>, <code>Audience</code>, <code>BrandingSettings</code>,\n                <code>Offer</code>, <code>OfferSet</code>, <code>Seller</code>,\n            <code>ResaleAuthorization</code>, <code>Solution</code>.</p>",
+                        "smithy.api#documentation": "<p>The type of entities to\n            retrieve. Valid\n            values are: <code>AmiProduct</code>, <code>ContainerProduct</code>,\n                <code>DataProduct</code>, <code>SaaSProduct</code>, <code>ProcurementPolicy</code>,\n                <code>Experience</code>, <code>Audience</code>, <code>BrandingSettings</code>,\n                <code>Offer</code>, <code>OfferSet</code>, <code>Seller</code>,\n            <code>ResaleAuthorization</code>, <code>Solution</code>,\n                <code>SubsidiaryAuthorization</code>.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -3246,6 +4868,241 @@
             },
             "traits": {
                 "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ListingCaseStudy": {
+            "type": "structure",
+            "members": {
+                "Id": {
+                    "target": "com.amazonaws.marketplacecatalog#EntityId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the case study entity. Identify a case study by this ID and not by\n            <code>Title</code>, which you can edit.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Title": {
+                    "target": "com.amazonaws.marketplacecatalog#CaseStudyTitle",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The title of the case study.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Rationale": {
+                    "target": "com.amazonaws.marketplacecatalog#Rationale",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Why this case study was selected.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A recommended case study.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ListingFinding": {
+            "type": "structure",
+            "members": {
+                "Action": {
+                    "target": "com.amazonaws.marketplacecatalog#RecommendedAction",
+                    "traits": {
+                        "smithy.api#documentation": "<p>What you should do to meet the criterion.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Description": {
+                    "target": "com.amazonaws.marketplacecatalog#FindingDescription",
+                    "traits": {
+                        "smithy.api#documentation": "<p>What the criterion asks for. The text is the same for every listing. The reasoning\n            for a specific listing is in the rationale of the alternatives.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Severity": {
+                    "target": "com.amazonaws.marketplacecatalog#RecommendationSeverity",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How much the criterion blocks the listing. It is set on every row. For a row with\n            a status of <code>PASS</code>, it is the weight of a criterion that is already met.\n            Valid values are <code>BLOCKING</code> and <code>ADVISORY</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.marketplacecatalog#ListingFindingStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The result for the criterion. Valid values are:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>PASS</code> - The criterion is met and no action is needed.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FAIL</code> - The criterion isn't met or wasn't scored.</p>\n            </li>\n         </ul>\n         <p>This value is different from the status of the content recommendation.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>One row of the checklist of criteria for a listing field. A row is either a\n            criterion that the field already meets or advice for a criterion that it doesn't.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ListingFindingStatus": {
+            "type": "enum",
+            "members": {
+                "PASS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PASS"
+                    }
+                },
+                "FAIL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAIL"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ListingQualitySummary": {
+            "type": "structure",
+            "members": {
+                "Tier": {
+                    "target": "com.amazonaws.marketplacecatalog#ListingQualityTier",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The quality tier of the listing. Valid values are <code>NEEDS_IMPROVEMENT</code>,\n            <code>BASIC</code>, <code>STRONG</code>, and <code>EXCELLENT</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "EntityRevision": {
+                    "target": "com.amazonaws.marketplacecatalog#EntityRevision",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The revision of the entity that the tier was evaluated against. To check whether the\n            tier is out of date, compare this value with the current revision of the entity.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The details of the resource assessed under the Listing Quality framework.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ListingQualityTier": {
+            "type": "enum",
+            "members": {
+                "NEEDS_IMPROVEMENT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NEEDS_IMPROVEMENT"
+                    }
+                },
+                "BASIC": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "BASIC"
+                    }
+                },
+                "STRONG": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "STRONG"
+                    }
+                },
+                "EXCELLENT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EXCELLENT"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ListingRecommendations": {
+            "type": "union",
+            "members": {
+                "ProductContentRecommendations": {
+                    "target": "com.amazonaws.marketplacecatalog#ProductContentRecommendations",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The content recommendations for a product listing.</p>"
+                    }
+                },
+                "SolutionContentRecommendations": {
+                    "target": "com.amazonaws.marketplacecatalog#SolutionContentRecommendations",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The content recommendations for a solution listing.</p>"
+                    }
+                },
+                "FeatureRecommendations": {
+                    "target": "com.amazonaws.marketplacecatalog#FeatureRecommendations",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The recommendations for AWS Marketplace features to use with the listing, for a\n            product or a solution.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The recommendations that a listing recommendations control produced. Exactly one\n            member is set, corresponding to the control: content recommendations for a product,\n            content recommendations for a solution, or feature recommendations.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ListingRecommendationsSummary": {
+            "type": "structure",
+            "members": {
+                "Tier": {
+                    "target": "com.amazonaws.marketplacecatalog#ListingQualityTier",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The quality tier of the listing. Valid values are <code>NEEDS_IMPROVEMENT</code>,\n            <code>BASIC</code>, <code>STRONG</code>, and <code>EXCELLENT</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "EntityRevision": {
+                    "target": "com.amazonaws.marketplacecatalog#EntityRevision",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The revision of the entity that the recommendations were generated against. To check whether\n            the recommendations are out of date, compare this value with the current revision of the\n            entity.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The details of the resource assessed under the Listing Recommendations framework.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ListingUseCase": {
+            "type": "structure",
+            "members": {
+                "Id": {
+                    "target": "com.amazonaws.marketplacecatalog#UseCaseId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the use case.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Rank": {
+                    "target": "com.amazonaws.marketplacecatalog#UseCaseRank",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The rank of the use case. A rank of 1 is the strongest match. Valid values range\n            from 1 to 5.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Name": {
+                    "target": "com.amazonaws.marketplacecatalog#UseCaseTaxonomyValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the use case.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Group": {
+                    "target": "com.amazonaws.marketplacecatalog#UseCaseTaxonomyValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The group of the use case in the taxonomy.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Subgroup": {
+                    "target": "com.amazonaws.marketplacecatalog#UseCaseTaxonomyValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The subgroup of the use case in the taxonomy.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "UseCaseDetails": {
+                    "target": "com.amazonaws.marketplacecatalog#UseCaseDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How the solution serves the use case.</p>"
+                    }
+                },
+                "Rationale": {
+                    "target": "com.amazonaws.marketplacecatalog#Rationale",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Why this use case is recommended.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A use case from the AWS Marketplace use case taxonomy.</p>"
             }
         },
         "com.amazonaws.marketplacecatalog#MachineLearningProductEntityIdFilter": {
@@ -3532,9 +5389,9 @@
             "traits": {
                 "smithy.api#length": {
                     "min": 1,
-                    "max": 2048
+                    "max": 4096
                 },
-                "smithy.api#pattern": "^[\\w+=.:@\\-\\/]$"
+                "smithy.api#pattern": "^[\\w+=.:@\\-\\/]+$"
             }
         },
         "com.amazonaws.marketplacecatalog#OfferAvailabilityEndDateFilter": {
@@ -3617,6 +5474,49 @@
                 "smithy.api#pattern": "^\\d{12}$"
             }
         },
+        "com.amazonaws.marketplacecatalog#OfferCreatedBySourceFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#OfferCreatedBySourceFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>CreatedBySource</code> of an offer with list input.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Allows filtering on the <code>CreatedBySource</code> of an offer.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#OfferCreatedBySourceFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#OfferCreatedBySourceString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#OfferCreatedBySourceString": {
+            "type": "enum",
+            "members": {
+                "Seller": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Seller"
+                    }
+                },
+                "AwsMarketplace": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AwsMarketplace"
+                    }
+                }
+            }
+        },
         "com.amazonaws.marketplacecatalog#OfferEntityIdFilter": {
             "type": "structure",
             "members": {
@@ -3680,6 +5580,12 @@
                         "smithy.api#documentation": "<p>Allows filtering on the <code>ResaleAuthorizationId</code> of an offer.</p>\n         <note>\n            <p>Not all offers have a <code>ResaleAuthorizationId</code>. The response will only\n                include offers for which you have permissions.</p>\n         </note>"
                     }
                 },
+                "SubsidiaryAuthorizationId": {
+                    "target": "com.amazonaws.marketplacecatalog#OfferSubsidiaryAuthorizationIdFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A filter that matches offers by the ID of the subsidiary authorization that they were created\n            from.</p>\n         <note>\n            <p>Not all offers have a <code>SubsidiaryAuthorizationId</code>.</p>\n         </note>"
+                    }
+                },
                 "ReleaseDate": {
                     "target": "com.amazonaws.marketplacecatalog#OfferReleaseDateFilter",
                     "traits": {
@@ -3720,6 +5626,24 @@
                     "target": "com.amazonaws.marketplacecatalog#OfferSetIdFilter",
                     "traits": {
                         "smithy.api#documentation": "<p>Allows filtering on the <code>OfferSetId</code> of an offer.</p>"
+                    }
+                },
+                "TargetAgreementId": {
+                    "target": "com.amazonaws.marketplacecatalog#OfferTargetAgreementIdFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>TargetAgreementId</code> of an offer.</p>"
+                    }
+                },
+                "TargetAgreementIntent": {
+                    "target": "com.amazonaws.marketplacecatalog#OfferTargetAgreementIntentFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>TargetAgreementIntent</code> of an offer.</p>"
+                    }
+                },
+                "CreatedBySource": {
+                    "target": "com.amazonaws.marketplacecatalog#OfferCreatedBySourceFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>CreatedBySource</code> of an offer.</p>"
                     }
                 }
             },
@@ -4408,6 +6332,12 @@
                         "smithy.api#enumValue": "ResaleAuthorizationId"
                     }
                 },
+                "SubsidiaryAuthorizationId": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SubsidiaryAuthorizationId"
+                    }
+                },
                 "ReleaseDate": {
                     "target": "smithy.api#Unit",
                     "traits": {
@@ -4448,6 +6378,24 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "OfferSetId"
+                    }
+                },
+                "TargetAgreementId": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TargetAgreementId"
+                    }
+                },
+                "TargetAgreementIntent": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TargetAgreementIntent"
+                    }
+                },
+                "CreatedBySource": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CreatedBySource"
                     }
                 }
             }
@@ -4495,6 +6443,42 @@
                 }
             }
         },
+        "com.amazonaws.marketplacecatalog#OfferSubsidiaryAuthorizationIdFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#OfferSubsidiaryAuthorizationIdFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of subsidiary authorization IDs to filter offers by. You can include up to 10\n            subsidiary authorization IDs in this list.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A filter that matches offers by the ID of the subsidiary authorization they were\n            created from.</p>\n         <note>\n            <p>Not all offers have a <code>SubsidiaryAuthorizationId</code>.</p>\n         </note>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#OfferSubsidiaryAuthorizationIdFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#OfferSubsidiaryAuthorizationIdString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#OfferSubsidiaryAuthorizationIdString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 22
+                },
+                "smithy.api#pattern": "^subauthz-[a-zA-Z0-9]{13}$"
+            }
+        },
         "com.amazonaws.marketplacecatalog#OfferSummary": {
             "type": "structure",
             "members": {
@@ -4514,6 +6498,12 @@
                     "target": "com.amazonaws.marketplacecatalog#OfferResaleAuthorizationIdString",
                     "traits": {
                         "smithy.api#documentation": "<p>The ResaleAuthorizationId of the offer.</p>"
+                    }
+                },
+                "SubsidiaryAuthorizationId": {
+                    "target": "com.amazonaws.marketplacecatalog#OfferSubsidiaryAuthorizationIdString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the subsidiary authorization that the offer was created from. The ID begins with\n            <code>subauthz-</code> followed by 13 alphanumeric characters.</p>"
                     }
                 },
                 "ReleaseDate": {
@@ -4551,10 +6541,107 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The offer set ID of the offer.</p>"
                     }
+                },
+                "TargetAgreementId": {
+                    "target": "com.amazonaws.marketplacecatalog#OfferTargetAgreementIdString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The target agreement ID of the offer.</p>"
+                    }
+                },
+                "TargetAgreementIntent": {
+                    "target": "com.amazonaws.marketplacecatalog#OfferTargetAgreementIntentString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The target agreement intent of the offer.</p>"
+                    }
+                },
+                "CreatedBySource": {
+                    "target": "com.amazonaws.marketplacecatalog#OfferCreatedBySourceString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The creation source of the offer.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>Summarized information about an offer.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#OfferTargetAgreementIdFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#OfferTargetAgreementIdFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>TargetAgreementId</code> of an offer with list input.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Allows filtering on the <code>TargetAgreementId</code> of an offer.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#OfferTargetAgreementIdFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#OfferTargetAgreementIdString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#OfferTargetAgreementIdString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^(.)+$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#OfferTargetAgreementIntentFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#OfferTargetAgreementIntentFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>TargetAgreementIntent</code> of an offer with list input.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Allows filtering on the <code>TargetAgreementIntent</code> of an offer.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#OfferTargetAgreementIntentFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#OfferTargetAgreementIntentString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#OfferTargetAgreementIntentString": {
+            "type": "enum",
+            "members": {
+                "Renew": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Renew"
+                    }
+                },
+                "Amend": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Amend"
+                    }
+                }
             }
         },
         "com.amazonaws.marketplacecatalog#OfferTargetingFilter": {
@@ -4641,6 +6728,69 @@
                 }
             }
         },
+        "com.amazonaws.marketplacecatalog#ProductContentRecommendations": {
+            "type": "structure",
+            "members": {
+                "ProductTitle": {
+                    "target": "com.amazonaws.marketplacecatalog#ContentRecommendation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The recommendation for the product title.</p>"
+                    }
+                },
+                "ShortDescription": {
+                    "target": "com.amazonaws.marketplacecatalog#ContentRecommendation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The recommendation for the short description.</p>"
+                    }
+                },
+                "LongDescription": {
+                    "target": "com.amazonaws.marketplacecatalog#ContentRecommendation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The recommendation for the long description.</p>"
+                    }
+                },
+                "SupportDescription": {
+                    "target": "com.amazonaws.marketplacecatalog#ContentRecommendation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The recommendation for the support description.</p>"
+                    }
+                },
+                "Highlights": {
+                    "target": "com.amazonaws.marketplacecatalog#ContentRecommendation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The recommendation for the highlights.</p>"
+                    }
+                },
+                "SearchKeywords": {
+                    "target": "com.amazonaws.marketplacecatalog#ContentRecommendation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The recommendation for the search keywords.</p>"
+                    }
+                },
+                "Categories": {
+                    "target": "com.amazonaws.marketplacecatalog#ContentRecommendation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The recommendation for the categories.</p>"
+                    }
+                },
+                "AdditionalResources": {
+                    "target": "com.amazonaws.marketplacecatalog#ContentRecommendation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The recommendation for the additional resources. Each alternative has up to 3\n            resources.</p>"
+                    }
+                },
+                "Citations": {
+                    "target": "com.amazonaws.marketplacecatalog#CitationList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The sources that the recommendations are based on. You can have up to 5 sources.\n            The list is empty if there are none.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The content recommendations for a product listing, with one member for each\n            listing field. A member is absent if nothing is recommended for that field.</p>"
+            }
+        },
         "com.amazonaws.marketplacecatalog#PutResourcePolicy": {
             "type": "operation",
             "input": {
@@ -4702,6 +6852,108 @@
             "members": {},
             "traits": {
                 "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.marketplacecatalog#Rationale": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1000
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#RecommendationCitation": {
+            "type": "structure",
+            "members": {
+                "Url": {
+                    "target": "com.amazonaws.marketplacecatalog#CitationUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The HTTPS URL of the source.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A source that the recommendations are based on.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#RecommendationSeverity": {
+            "type": "enum",
+            "members": {
+                "BLOCKING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "BLOCKING"
+                    }
+                },
+                "ADVISORY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ADVISORY"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#RecommendedAction": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1000
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#RecommendedFeatureId": {
+            "type": "enum",
+            "members": {
+                "REQUEST_PRIVATE_OFFER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "REQUEST_PRIVATE_OFFER"
+                    }
+                },
+                "REQUEST_A_DEMO": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "REQUEST_A_DEMO"
+                    }
+                },
+                "PROMOTIONAL_MEDIA": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PROMOTIONAL_MEDIA"
+                    }
+                },
+                "FREE_TRIAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FREE_TRIAL"
+                    }
+                },
+                "QUICK_LAUNCH": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "QUICK_LAUNCH"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#RecommendedFeatureStatus": {
+            "type": "enum",
+            "members": {
+                "PASS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PASS"
+                    }
+                },
+                "FAIL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAIL"
+                    }
+                }
             }
         },
         "com.amazonaws.marketplacecatalog#RequestedChangeList": {
@@ -4936,10 +7188,64 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Allows filtering on the <code>LastModifiedDate</code> of a ResaleAuthorization.</p>"
                     }
+                },
+                "ResellerRole": {
+                    "target": "com.amazonaws.marketplacecatalog#ResaleAuthorizationResellerRoleFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>ResellerRole</code> of a ResaleAuthorization.</p>"
+                    }
+                },
+                "SourceAuthorization": {
+                    "target": "com.amazonaws.marketplacecatalog#ResaleAuthorizationSourceAuthorizationFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>SourceAuthorization</code> of a ResaleAuthorization.</p>"
+                    }
+                },
+                "IssuerAccountId": {
+                    "target": "com.amazonaws.marketplacecatalog#ResaleAuthorizationIssuerAccountIdFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>IssuerAccountId</code> of a ResaleAuthorization.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>Object containing all the filter fields for resale authorization entity. Client can add only one wildcard filter and a maximum of 8 filters in a single <code>ListEntities</code> request.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ResaleAuthorizationIssuerAccountIdFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#ResaleAuthorizationIssuerAccountIdFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>IssuerAccountId</code> of a ResaleAuthorization with list input.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Allows filtering on the <code>IssuerAccountId</code> of a ResaleAuthorization.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ResaleAuthorizationIssuerAccountIdFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#ResaleAuthorizationIssuerAccountIdString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ResaleAuthorizationIssuerAccountIdString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 12,
+                    "max": 12
+                },
+                "smithy.api#pattern": "^\\d{12}$"
             }
         },
         "com.amazonaws.marketplacecatalog#ResaleAuthorizationLastModifiedDateFilter": {
@@ -5376,6 +7682,49 @@
                 "smithy.api#pattern": "^(.)+$"
             }
         },
+        "com.amazonaws.marketplacecatalog#ResaleAuthorizationResellerRoleFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#ResaleAuthorizationResellerRoleFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>ResellerRole</code> of a ResaleAuthorization with list input.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Allows filtering on the <code>ResellerRole</code> of a ResaleAuthorization.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ResaleAuthorizationResellerRoleFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#ResaleAuthorizationResellerRoleString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ResaleAuthorizationResellerRoleString": {
+            "type": "enum",
+            "members": {
+                "ChannelPartner": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ChannelPartner"
+                    }
+                },
+                "Distributor": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Distributor"
+                    }
+                }
+            }
+        },
         "com.amazonaws.marketplacecatalog#ResaleAuthorizationSort": {
             "type": "structure",
             "members": {
@@ -5476,7 +7825,61 @@
                     "traits": {
                         "smithy.api#enumValue": "LastModifiedDate"
                     }
+                },
+                "ResellerRole": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ResellerRole"
+                    }
+                },
+                "SourceAuthorization": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SourceAuthorization"
+                    }
+                },
+                "IssuerAccountId": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IssuerAccountId"
+                    }
                 }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ResaleAuthorizationSourceAuthorizationFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#ResaleAuthorizationSourceAuthorizationFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>SourceAuthorization</code> of a ResaleAuthorization with list input.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Allows filtering on the <code>SourceAuthorization</code> of a ResaleAuthorization.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ResaleAuthorizationSourceAuthorizationFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#ResaleAuthorizationSourceAuthorizationString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ResaleAuthorizationSourceAuthorizationString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^(.)+$"
             }
         },
         "com.amazonaws.marketplacecatalog#ResaleAuthorizationStatusFilter": {
@@ -5596,6 +7999,24 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The availability end date of the ResaleAuthorization.</p>"
                     }
+                },
+                "ResellerRole": {
+                    "target": "com.amazonaws.marketplacecatalog#ResaleAuthorizationResellerRoleString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reseller role of the ResaleAuthorization.</p>"
+                    }
+                },
+                "SourceAuthorization": {
+                    "target": "com.amazonaws.marketplacecatalog#ResaleAuthorizationSourceAuthorizationString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The source authorization of the ResaleAuthorization.</p>"
+                    }
+                },
+                "IssuerAccountId": {
+                    "target": "com.amazonaws.marketplacecatalog#ResaleAuthorizationIssuerAccountIdString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The issuer account ID of the ResaleAuthorization.</p>"
+                    }
                 }
             },
             "traits": {
@@ -5675,6 +8096,33 @@
                     "max": 10240
                 },
                 "smithy.api#pattern": "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ResourceText": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 500
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ResourceType": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ResourceUrl": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2048
+                }
             }
         },
         "com.amazonaws.marketplacecatalog#SaaSProductEntityIdFilter": {
@@ -5951,6 +8399,24 @@
                 }
             }
         },
+        "com.amazonaws.marketplacecatalog#ScopeName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 50
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ScopeValue": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1024
+                }
+            }
+        },
         "com.amazonaws.marketplacecatalog#ServiceQuotaExceededException": {
             "type": "structure",
             "members": {
@@ -5962,6 +8428,63 @@
                 "smithy.api#documentation": "<p>The maximum number of open requests per account has been exceeded.</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 402
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SolutionContentRecommendations": {
+            "type": "structure",
+            "members": {
+                "Title": {
+                    "target": "com.amazonaws.marketplacecatalog#ContentRecommendation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The recommendation for the external title of the solution.</p>"
+                    }
+                },
+                "ShortDescription": {
+                    "target": "com.amazonaws.marketplacecatalog#ContentRecommendation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The recommendation for the value proposition of the solution.</p>"
+                    }
+                },
+                "LongDescription": {
+                    "target": "com.amazonaws.marketplacecatalog#ContentRecommendation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The recommendation for the long description of the solution.</p>"
+                    }
+                },
+                "IntegrationDetails": {
+                    "target": "com.amazonaws.marketplacecatalog#ContentRecommendation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The recommendation for the integration details of the solution.</p>"
+                    }
+                },
+                "AdditionalResources": {
+                    "target": "com.amazonaws.marketplacecatalog#ContentRecommendation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The recommendation for the additional resources. Each alternative has up to 8\n            resources.</p>"
+                    }
+                },
+                "UseCases": {
+                    "target": "com.amazonaws.marketplacecatalog#ContentRecommendation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The recommendation for the use cases of the solution.</p>"
+                    }
+                },
+                "CaseStudies": {
+                    "target": "com.amazonaws.marketplacecatalog#ContentRecommendation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The recommendation for the case studies of the solution. Each alternative has up\n            to 20 case studies.</p>"
+                    }
+                },
+                "Citations": {
+                    "target": "com.amazonaws.marketplacecatalog#CitationList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The sources that the recommendations are based on. You can have up to 5 sources.\n            The list is empty if there are none.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The content recommendations for a solution listing, with one member for each\n            listing field. A member is absent if nothing is recommended for that field.</p>"
             }
         },
         "com.amazonaws.marketplacecatalog#Sort": {
@@ -6009,6 +8532,108 @@
                         "smithy.api#enumValue": "DESCENDING"
                     }
                 }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#StartAssessment": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.marketplacecatalog#StartAssessmentRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.marketplacecatalog#StartAssessmentResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.marketplacecatalog#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.marketplacecatalog#InternalServiceException"
+                },
+                {
+                    "target": "com.amazonaws.marketplacecatalog#ResourceInUseException"
+                },
+                {
+                    "target": "com.amazonaws.marketplacecatalog#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.marketplacecatalog#ServiceQuotaExceededException"
+                },
+                {
+                    "target": "com.amazonaws.marketplacecatalog#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.marketplacecatalog#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Starts an assessment of a product entity against a framework. An\n            <i>assessment</i> is the result of evaluating an entity against the\n            controls of a framework. You choose the controls to run and provide the input that each\n            control needs.</p>\n         <p>The assessment runs asynchronously. This action returns the ID of the assessment\n            immediately. To get its status and the results of each control, use the\n            <code>DescribeAssessment</code> action. To find assessments that you started earlier,\n            use the <code>ListAssessments</code> action.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/StartAssessment",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#StartAssessmentRequest": {
+            "type": "structure",
+            "members": {
+                "Catalog": {
+                    "target": "com.amazonaws.marketplacecatalog#Catalog",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code>\n         </p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ClientToken": {
+                    "target": "com.amazonaws.marketplacecatalog#ClientRequestToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique token to identify the request to ensure idempotency.</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                },
+                "FrameworkId": {
+                    "target": "com.amazonaws.marketplacecatalog#FrameworkId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the framework that defines the controls to run.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "EntityId": {
+                    "target": "com.amazonaws.marketplacecatalog#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique ID of the product entity to assess.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Controls": {
+                    "target": "com.amazonaws.marketplacecatalog#ControlInputList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The controls to provide input for. Every control in the framework is included in the\n            assessment, and a control that you don't specify gets no input. You can specify\n            1–100 controls.</p>"
+                    }
+                },
+                "Tags": {
+                    "target": "com.amazonaws.marketplacecatalog#TagMap",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A map of tags to apply to the assessment when you create it. Each tag is a key-value\n            pair. You can specify 1–200 tags.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.marketplacecatalog#StartAssessmentResponse": {
+            "type": "structure",
+            "members": {
+                "AssessmentId": {
+                    "target": "com.amazonaws.marketplacecatalog#AssessmentIdentifier",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique ID of the assessment that was started.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
             }
         },
         "com.amazonaws.marketplacecatalog#StartChangeSet": {
@@ -6118,6 +8743,548 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationCreatedDateFilter": {
+            "type": "structure",
+            "members": {
+                "DateRange": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationCreatedDateFilterDateRange",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A date range to filter by. The operation returns subsidiary authorizations with creation dates\n            that fall within this range.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The filter for the date a subsidiary authorization was created.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationCreatedDateFilterDateRange": {
+            "type": "structure",
+            "members": {
+                "AfterValue": {
+                    "target": "com.amazonaws.marketplacecatalog#DateTimeISO8601",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The start date (inclusive) of the date range. The operation returns subsidiary authorizations\n            created on or after this date.</p>"
+                    }
+                },
+                "BeforeValue": {
+                    "target": "com.amazonaws.marketplacecatalog#DateTimeISO8601",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The end date (inclusive) of the date range. The operation returns subsidiary authorizations\n            created on or before this date.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A date range for filtering subsidiary authorizations by creation date.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationEntityIdFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationEntityIdFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of entity IDs to filter by. The operation returns subsidiary authorizations with an\n            entity ID that matches any value in this list. You can include up to 10 entity IDs in\n            this list.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The filter for subsidiary authorization entity IDs. Each ID begins with <code>subauthz-</code>\n            followed by 13 alphanumeric characters.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationEntityIdFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationEntityIdString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationEntityIdString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^[a-zA-Z0-9][.a-zA-Z0-9/-]+[a-zA-Z0-9]$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationFilters": {
+            "type": "structure",
+            "members": {
+                "EntityId": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationEntityIdFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A filter that matches subsidiary authorizations by entity ID.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationStatusFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A filter that matches subsidiary authorizations by status.</p>"
+                    }
+                },
+                "ResourceId": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationResourceIdFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A filter that matches subsidiary authorizations by the ID of the authorized resource.</p>"
+                    }
+                },
+                "ResourceName": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationResourceNameFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A filter that matches subsidiary authorizations by the name of the authorized resource.</p>"
+                    }
+                },
+                "Name": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationNameFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A filter that matches subsidiary authorizations by name.</p>"
+                    }
+                },
+                "SubsidiaryAccountId": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSubsidiaryAccountIdFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A filter that matches subsidiary authorizations by the AWS account ID of the subsidiary\n            account.</p>"
+                    }
+                },
+                "CreatedDate": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationCreatedDateFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A filter that matches subsidiary authorizations by creation date.</p>"
+                    }
+                },
+                "LastModifiedDate": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationLastModifiedDateFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A filter that matches subsidiary authorizations by last modified date.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The filters that you can use with the <code>ListEntities</code> operation to filter subsidiary\n            authorizations. You can filter by <code>EntityId</code>, <code>Status</code>,\n            <code>ResourceId</code>, <code>ResourceName</code>, <code>Name</code>,\n            <code>SubsidiaryAccountId</code>, <code>CreatedDate</code>, and\n            <code>LastModifiedDate</code>. You can add only one wildcard filter in a single\n            <code>ListEntities</code> request.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationLastModifiedDateFilter": {
+            "type": "structure",
+            "members": {
+                "DateRange": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationLastModifiedDateFilterDateRange",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A date range to filter by. The operation returns subsidiary authorizations with last modified\n            dates that fall within this range.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The filter for the date a subsidiary authorization was last modified.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationLastModifiedDateFilterDateRange": {
+            "type": "structure",
+            "members": {
+                "AfterValue": {
+                    "target": "com.amazonaws.marketplacecatalog#DateTimeISO8601",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The start date (inclusive) of the date range. The operation returns subsidiary authorizations\n            last modified on or after this date.</p>"
+                    }
+                },
+                "BeforeValue": {
+                    "target": "com.amazonaws.marketplacecatalog#DateTimeISO8601",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The end date (inclusive) of the date range. The operation returns subsidiary authorizations\n            last modified on or before this date.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A date range for filtering subsidiary authorizations by last modified date.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationNameFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationNameFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of names to filter by. The operation returns subsidiary authorizations with a name that\n            matches any value in this list. You can include up to 10 names in this list.</p>"
+                    }
+                },
+                "WildCardValue": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationNameFilterWildcard",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A partial name to filter by. The operation returns subsidiary authorizations whose\n            name contains this value. The value must be at least 3 characters.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The filter for subsidiary authorization names.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationNameFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationNameString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationNameFilterWildcard": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 3,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^(.)+$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationNameString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^(.)+$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationResourceIdFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationResourceIdFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of resource IDs to filter by. The operation returns subsidiary authorizations for\n            resources with an ID that matches any value in this list. You can include up to 10\n            resource IDs in this list.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The filter for the IDs of resources that subsidiary authorizations apply to.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationResourceIdFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationResourceIdString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationResourceIdString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^(.)+$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationResourceNameFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationResourceNameFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of resource names to filter by. The operation returns subsidiary authorizations for\n            resources with a name that matches any value in this list. You can include up to 10\n            resource names in this list.</p>"
+                    }
+                },
+                "WildCardValue": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationResourceNameFilterWildcard",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A partial resource name to filter by. The operation returns subsidiary authorizations\n            for resources whose name contains this value. The value must be at least 3\n            characters.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The filter for the names of resources that subsidiary authorizations apply to.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationResourceNameFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationResourceNameString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationResourceNameFilterWildcard": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 3,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^(.)+$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationResourceNameString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^(.)+$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSort": {
+            "type": "structure",
+            "members": {
+                "SortBy": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSortBy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The field to sort subsidiary authorizations by. Valid values are <code>EntityId</code>,\n            <code>Status</code>, <code>ResourceId</code>, <code>SubsidiaryAccountId</code>,\n            <code>CreatedDate</code>, and <code>LastModifiedDate</code>.</p>"
+                    }
+                },
+                "SortOrder": {
+                    "target": "com.amazonaws.marketplacecatalog#SortOrder",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The sorting order. Can be <code>ASCENDING</code> or <code>DESCENDING</code>. The\n            default value is <code>DESCENDING</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies the field to sort subsidiary authorizations by and the order (ascending or\n            descending) to apply.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSortBy": {
+            "type": "enum",
+            "members": {
+                "EntityId": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EntityId"
+                    }
+                },
+                "Status": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Status"
+                    }
+                },
+                "ResourceId": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ResourceId"
+                    }
+                },
+                "SubsidiaryAccountId": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SubsidiaryAccountId"
+                    }
+                },
+                "CreatedDate": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CreatedDate"
+                    }
+                },
+                "LastModifiedDate": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LastModifiedDate"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationStatusFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationStatusFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of statuses to filter by. The operation returns subsidiary authorizations with a status\n    that matches a value in this list. Valid values are:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>Draft</code> - The subsidiary authorization was created but not yet released.\n                    The subsidiary account can't see it.</p>\n            </li>\n            <li>\n               <p>\n                  <code>Active</code> - The subsidiary account can use the subsidiary authorization to\n                    create offers for the authorized product.</p>\n            </li>\n            <li>\n               <p>\n                  <code>Restricted</code> - The subsidiary authorization was discarded while in\n                    <code>Draft</code> or revoked while <code>Active</code>. It can't be used to create new\n                    offers. This status is final.</p>\n            </li>\n         </ul>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The filter for subsidiary authorization statuses.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationStatusFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationStatusString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationStatusString": {
+            "type": "enum",
+            "members": {
+                "Draft": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Draft"
+                    }
+                },
+                "Active": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Active"
+                    }
+                },
+                "Restricted": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Restricted"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSubsidiaryAccountIdFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSubsidiaryAccountIdFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of AWS account IDs to filter by. The operation returns subsidiary authorizations whose\n            subsidiary account ID matches any value in this list. You can include up to 10 account\n            IDs in this list.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The filter for the AWS account IDs of subsidiary accounts.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSubsidiaryAccountIdFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSubsidiaryAccountIdString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSubsidiaryAccountIdString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 12,
+                    "max": 12
+                },
+                "smithy.api#pattern": "^[0-9]{12}$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSummary": {
+            "type": "structure",
+            "members": {
+                "Name": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSummaryNameString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the subsidiary authorization.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSummaryStatusString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the subsidiary authorization. Valid values are:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>Draft</code> - The subsidiary authorization was created but not yet released.\n                    The subsidiary account can't see it.</p>\n            </li>\n            <li>\n               <p>\n                  <code>Active</code> - The subsidiary account can use the subsidiary authorization to\n                    create offers for the authorized product.</p>\n            </li>\n            <li>\n               <p>\n                  <code>Restricted</code> - The subsidiary authorization was discarded while in\n                    <code>Draft</code> or revoked while <code>Active</code>. It can't be used to create new\n                    offers. This status is final.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "ResourceId": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSummaryResourceIdString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the resource that the subsidiary authorization applies to. Currently, this is always\n            a product ID, such as <code>prod-example123</code>.</p>"
+                    }
+                },
+                "ResourceName": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSummaryResourceNameString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the resource that the subsidiary authorization applies to. Currently, this is\n            always a product name.</p>"
+                    }
+                },
+                "SubsidiaryAccountId": {
+                    "target": "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSummarySubsidiaryAccountIdString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The 12-digit AWS account ID of the subsidiary account.</p>"
+                    }
+                },
+                "CreatedDate": {
+                    "target": "com.amazonaws.marketplacecatalog#DateTimeISO8601",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date the subsidiary authorization was created.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An object that contains summary information about a subsidiary authorization, including its\n            name, status, authorized resource, subsidiary account, and creation date. A subsidiary\n            authorization lets a seller authorize one of its subsidiary accounts to create offers\n            for one of its products.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSummaryNameString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSummaryResourceIdString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSummaryResourceNameString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSummaryStatusString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationSummarySubsidiaryAccountIdString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 12,
+                    "max": 12
+                },
+                "smithy.api#pattern": "^[0-9]{12}$"
+            }
+        },
         "com.amazonaws.marketplacecatalog#Tag": {
             "type": "structure",
             "members": {
@@ -6166,6 +9333,21 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.marketplacecatalog#Tag"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 200
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#TagMap": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.marketplacecatalog#TagKey"
+            },
+            "value": {
+                "target": "com.amazonaws.marketplacecatalog#TagValue"
             },
             "traits": {
                 "smithy.api#length": {
@@ -6247,6 +9429,74 @@
                 "smithy.api#pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
             }
         },
+        "com.amazonaws.marketplacecatalog#TextAlternative": {
+            "type": "structure",
+            "members": {
+                "Value": {
+                    "target": "com.amazonaws.marketplacecatalog#FieldText",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The proposed text. The limit of the field itself, such as 255 characters for a\n            title, applies.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Rationale": {
+                    "target": "com.amazonaws.marketplacecatalog#Rationale",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Why this alternative is recommended.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A proposed text value for a listing field.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#TextAlternativeList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#TextAlternative"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 3
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#TextListAlternative": {
+            "type": "structure",
+            "members": {
+                "Value": {
+                    "target": "com.amazonaws.marketplacecatalog#FieldTextList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The proposed list of text values. The list has 1–15 items.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Rationale": {
+                    "target": "com.amazonaws.marketplacecatalog#Rationale",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Why this alternative is recommended.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A proposed list of text values for a listing field.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#TextListAlternativeList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#TextListAlternative"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 3
+                }
+            }
+        },
         "com.amazonaws.marketplacecatalog#ThrottlingException": {
             "type": "structure",
             "members": {
@@ -6323,17 +9573,184 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.marketplacecatalog#UseCaseDetails": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 500
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#UseCaseId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#UseCaseList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#ListingUseCase"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 5
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#UseCaseRank": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 1,
+                    "max": 5
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#UseCaseTaxonomyValue": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#UseCasesAlternative": {
+            "type": "structure",
+            "members": {
+                "Value": {
+                    "target": "com.amazonaws.marketplacecatalog#UseCaseList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The proposed use cases, in ranked order.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Rationale": {
+                    "target": "com.amazonaws.marketplacecatalog#Rationale",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Why this alternative is recommended.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A proposed set of use cases for a solution.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#UseCasesAlternativeList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#UseCasesAlternative"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 3
+                }
+            }
+        },
         "com.amazonaws.marketplacecatalog#ValidationException": {
             "type": "structure",
             "members": {
                 "Message": {
                     "target": "com.amazonaws.marketplacecatalog#ExceptionMessageContent"
+                },
+                "ValidationExceptionFieldList": {
+                    "target": "com.amazonaws.marketplacecatalog#ValidationExceptionFieldList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of detailed entries describing the request fields that failed\n            validation. Present when the failure can be attributed to one or more specific\n            fields.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>An error occurred during validation.</p>\n         <p>HTTP status code: 422</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 422
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ValidationExceptionField": {
+            "type": "structure",
+            "members": {
+                "Reason": {
+                    "target": "com.amazonaws.marketplacecatalog#ValidationExceptionReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason the field failed validation.</p>"
+                    }
+                },
+                "EntityType": {
+                    "target": "com.amazonaws.marketplacecatalog#EntityType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The entity type the failing field applies to, if the field is on a\n            specific entity. For example, <code>AmiProduct@1.0</code>.</p>"
+                    }
+                },
+                "EntityId": {
+                    "target": "com.amazonaws.marketplacecatalog#EntityId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The entity identifier the failing field applies to, if the field is on a\n            specific entity.</p>"
+                    }
+                },
+                "ChangeType": {
+                    "target": "com.amazonaws.marketplacecatalog#ChangeType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The change type the failing field applies to, if the field is part of a\n            change request. For example, <code>AddDeliveryOptions</code>.</p>"
+                    }
+                },
+                "Field": {
+                    "target": "com.amazonaws.marketplacecatalog#FieldName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the request field that failed validation, expressed as a\n            JSON path (for example, <code>Details.DeliveryOptions[0].Type</code>).</p>"
+                    }
+                },
+                "Message": {
+                    "target": "com.amazonaws.marketplacecatalog#ExceptionMessageContent",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A human-readable message describing why the field failed\n            validation.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Detailed information about a single request field that failed\n            validation, including the field's location, the reason it failed, and a\n            human-readable message.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ValidationExceptionFieldList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#ValidationExceptionField"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#ValidationExceptionReason": {
+            "type": "enum",
+            "members": {
+                "UNKNOWN_OPERATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "UnknownOperation"
+                    }
+                },
+                "CANNOT_PARSE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CannotParse"
+                    }
+                },
+                "FIELD_VALIDATION_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FieldValidationFailed"
+                    }
+                },
+                "OTHER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Other"
+                    }
+                }
             }
         },
         "com.amazonaws.marketplacecatalog#ValueList": {
@@ -6346,6 +9763,33 @@
                     "min": 1,
                     "max": 10
                 }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#VerificationSource": {
+            "type": "enum",
+            "members": {
+                "AWS_VERIFIED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AWS_VERIFIED"
+                    }
+                },
+                "SELF_ATTESTED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SELF_ATTESTED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#VersionedFrameworkId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^[\\w\\-@.]+$"
             }
         },
         "com.amazonaws.marketplacecatalog#VisibilityValue": {

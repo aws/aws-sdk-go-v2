@@ -5,10 +5,10 @@ package partnercentralchannel
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/partnercentralchannel/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/partnercentralchannel/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Lists channel handshakes based on specified criteria.
@@ -65,6 +65,42 @@ type ListChannelHandshakesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListChannelHandshakesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListChannelHandshakesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListChannelHandshakesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociatedResourceIdentifiers != nil {
+		serializeAssociatedResourceIdentifierList(s, schemas.ListChannelHandshakesRequest_associatedResourceIdentifiers, v.AssociatedResourceIdentifiers)
+	}
+	if v.Catalog != nil {
+		s.WriteString(schemas.ListChannelHandshakesRequest_catalog, *v.Catalog)
+	}
+	if v.HandshakeType != "" {
+		s.WriteString(schemas.ListChannelHandshakesRequest_handshakeType, string(v.HandshakeType))
+	}
+	if v.HandshakeTypeFilters != nil {
+		serializeListChannelHandshakesTypeFilters(s, schemas.ListChannelHandshakesRequest_handshakeTypeFilters, v.HandshakeTypeFilters)
+	}
+	if v.HandshakeTypeSort != nil {
+		serializeListChannelHandshakesTypeSort(s, schemas.ListChannelHandshakesRequest_handshakeTypeSort, v.HandshakeTypeSort)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListChannelHandshakesRequest_maxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListChannelHandshakesRequest_nextToken, *v.NextToken)
+	}
+	if v.ParticipantType != "" {
+		s.WriteString(schemas.ListChannelHandshakesRequest_participantType, string(v.ParticipantType))
+	}
+	if v.Statuses != nil {
+		serializeHandshakeStatusList(s, schemas.ListChannelHandshakesRequest_statuses, v.Statuses)
+	}
+}
+
 type ListChannelHandshakesOutput struct {
 
 	// List of channel handshakes matching the criteria.
@@ -79,77 +115,53 @@ type ListChannelHandshakesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListChannelHandshakesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListChannelHandshakesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListChannelHandshakesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeChannelHandshakeSummaries(s, schemas.ListChannelHandshakesResponse_items, v.Items)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListChannelHandshakesResponse_nextToken, *v.NextToken)
+	}
+}
+func (v *ListChannelHandshakesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListChannelHandshakesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListChannelHandshakesResponse_items:
+			return deserializeChannelHandshakeSummaries(d, schemas.ListChannelHandshakesResponse_items, &v.Items)
+		case schemas.ListChannelHandshakesResponse_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListChannelHandshakesResponse_nextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListChannelHandshakesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListChannelHandshakes, schemas.ListChannelHandshakesRequest, schemas.ListChannelHandshakesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson10_serializeOpListChannelHandshakes{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListChannelHandshakes, schemas.ListChannelHandshakesRequest, schemas.ListChannelHandshakesResponse), output: &ListChannelHandshakesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson10_deserializeOpListChannelHandshakes{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListChannelHandshakes"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpListChannelHandshakesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListChannelHandshakes(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -162,12 +174,6 @@ func (c *Client) addOperationListChannelHandshakesMiddlewares(stack *middleware.
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -269,11 +275,3 @@ type ListChannelHandshakesAPIClient interface {
 }
 
 var _ ListChannelHandshakesAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListChannelHandshakes(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListChannelHandshakes",
-	}
-}

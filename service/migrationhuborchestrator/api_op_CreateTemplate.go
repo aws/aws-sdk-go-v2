@@ -5,10 +5,10 @@ package migrationhuborchestrator
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/migrationhuborchestrator/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/migrationhuborchestrator/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a migration workflow template.
@@ -54,6 +54,30 @@ type CreateTemplateInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateTemplateInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTemplateRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTemplateInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateTemplateRequest_clientToken, *v.ClientToken)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateTemplateRequest_tags, v.Tags)
+	}
+	if v.TemplateDescription != nil {
+		s.WriteString(schemas.CreateTemplateRequest_templateDescription, *v.TemplateDescription)
+	}
+	if v.TemplateName != nil {
+		s.WriteString(schemas.CreateTemplateRequest_templateName, *v.TemplateName)
+	}
+	if v.TemplateSource != nil {
+		serializeTemplateSource(s, schemas.CreateTemplateRequest_templateSource, v.TemplateSource)
+	}
+}
+
 type CreateTemplateOutput struct {
 
 	// The tags added to the migration workflow template.
@@ -76,65 +100,53 @@ type CreateTemplateOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateTemplateOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTemplateResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTemplateOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Tags != nil {
+		serializeStringMap(s, schemas.CreateTemplateResponse_tags, v.Tags)
+	}
+	if v.TemplateArn != nil {
+		s.WriteString(schemas.CreateTemplateResponse_templateArn, *v.TemplateArn)
+	}
+	if v.TemplateId != nil {
+		s.WriteString(schemas.CreateTemplateResponse_templateId, *v.TemplateId)
+	}
+}
+func (v *CreateTemplateOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateTemplateResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateTemplateResponse_tags:
+			return deserializeStringMap(d, schemas.CreateTemplateResponse_tags, &v.Tags)
+		case schemas.CreateTemplateResponse_templateArn:
+			v.TemplateArn = new(string)
+			return d.ReadString(schemas.CreateTemplateResponse_templateArn, v.TemplateArn)
+		case schemas.CreateTemplateResponse_templateId:
+			v.TemplateId = new(string)
+			return d.ReadString(schemas.CreateTemplateResponse_templateId, v.TemplateId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateTemplateMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTemplate, schemas.CreateTemplateRequest, schemas.CreateTemplateResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateTemplate{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTemplate, schemas.CreateTemplateRequest, schemas.CreateTemplateResponse), output: &CreateTemplateOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateTemplate{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateTemplate"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -144,12 +156,6 @@ func (c *Client) addOperationCreateTemplateMiddlewares(stack *middleware.Stack, 
 		return err
 	}
 	if err = addOpCreateTemplateValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateTemplate(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -162,12 +168,6 @@ func (c *Client) addOperationCreateTemplateMiddlewares(stack *middleware.Stack, 
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -207,12 +207,4 @@ func (m *idempotencyToken_initializeOpCreateTemplate) HandleInitialize(ctx conte
 }
 func addIdempotencyToken_opCreateTemplateMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateTemplate{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateTemplate(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateTemplate",
-	}
 }

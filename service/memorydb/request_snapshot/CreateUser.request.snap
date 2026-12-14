@@ -1,0 +1,7 @@
+POST /service/AmazonMemoryDB/operation/CreateUser
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿lAccessStringp__AccessString__rAuthenticationMode¿iPasswordsŸj__Member__j__Member__ÿdTypehpasswordÿdTagsŸ¿cKeyg__Key__eValuei__Value__ÿ¿cKeyg__Key__eValuei__Value__ÿÿhUserNamel__UserName__ÿ

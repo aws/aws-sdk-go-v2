@@ -1,0 +1,5 @@
+POST /apps/__AppId__/subscriptions/__UserId__/cancel?scope=sandbox
+
+Content-Type: application/json
+
+{"effectiveAt":946684800}

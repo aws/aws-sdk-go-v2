@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<RejectVpcPeeringConnectionResponse><return>true</return></RejectVpcPeeringConnectionResponse>

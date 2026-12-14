@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"CreatedAt":946684800,"DomainName":"__DomainName__","IntentDomain":"DEFAULT","Intents":[{"PriceSensitivityConfig":{"Enabled":true}},{"PriceSensitivityConfig":{"Enabled":true}}],"LastUpdatedAt":946684800}

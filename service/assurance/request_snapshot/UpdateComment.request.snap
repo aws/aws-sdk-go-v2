@@ -1,0 +1,7 @@
+POST /service/Assurance/operation/UpdateComment
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿icommentIdm__CommentId__gcontentk__Content__icontrolIdm__ControlId__nenvironmentArnr__EnvironmentArn__iframeworkm__Framework__pframeworkVersiont__FrameworkVersion__gprojectk__Project__ÿ

@@ -4,11 +4,10 @@ package elasticache
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elasticache/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elasticache/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Dynamically increases the number of replicas in a Valkey or Redis OSS (cluster
@@ -59,6 +58,27 @@ type IncreaseReplicaCountInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *IncreaseReplicaCountInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IncreaseReplicaCountMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IncreaseReplicaCountInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplyImmediately != nil {
+		s.WriteBool(schemas.IncreaseReplicaCountMessage_ApplyImmediately, *v.ApplyImmediately)
+	}
+	if v.NewReplicaCount != nil {
+		s.WriteInt32(schemas.IncreaseReplicaCountMessage_NewReplicaCount, *v.NewReplicaCount)
+	}
+	if v.ReplicaConfiguration != nil {
+		serializeReplicaConfigurationList(s, schemas.IncreaseReplicaCountMessage_ReplicaConfiguration, v.ReplicaConfiguration)
+	}
+	if v.ReplicationGroupId != nil {
+		s.WriteString(schemas.IncreaseReplicaCountMessage_ReplicationGroupId, *v.ReplicationGroupId)
+	}
+}
+
 type IncreaseReplicaCountOutput struct {
 
 	// Contains all of the attributes of a specific Valkey or Redis OSS replication
@@ -71,77 +91,50 @@ type IncreaseReplicaCountOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *IncreaseReplicaCountOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IncreaseReplicaCountResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IncreaseReplicaCountOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReplicationGroup != nil {
+		s.WriteStruct(schemas.IncreaseReplicaCountResult_ReplicationGroup)
+		v.ReplicationGroup.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *IncreaseReplicaCountOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IncreaseReplicaCountResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IncreaseReplicaCountResult_ReplicationGroup:
+			v.ReplicationGroup = &types.ReplicationGroup{}
+			return v.ReplicationGroup.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationIncreaseReplicaCountMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.IncreaseReplicaCount, schemas.IncreaseReplicaCountMessage, schemas.IncreaseReplicaCountResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpIncreaseReplicaCount{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.IncreaseReplicaCount, schemas.IncreaseReplicaCountMessage, schemas.IncreaseReplicaCountResult), output: &IncreaseReplicaCountOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpIncreaseReplicaCount{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "IncreaseReplicaCount"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpIncreaseReplicaCountValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opIncreaseReplicaCount(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -156,22 +149,8 @@ func (c *Client) addOperationIncreaseReplicaCountMiddlewares(stack *middleware.S
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opIncreaseReplicaCount(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "IncreaseReplicaCount",
-	}
 }

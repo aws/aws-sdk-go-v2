@@ -4,14 +4,23 @@ package elementalinference
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elementalinference/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elementalinference/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Updates the name and/or outputs in a feed.
+//
+// UpdateFeed is a PUT operation, which means that the payload that you specify
+// completely overwrites the existing payload.
+//
+// This means that if you want to touch the array of outputs, you must pass in the
+// full new list. So you must omit outputs you want to delete, and include outputs
+// you want to add or modify.
+//
+// If you want to patch the array of outputs to make selective additions, use
+// AssociateFeed.
 func (c *Client) UpdateFeed(ctx context.Context, params *UpdateFeedInput, optFns ...func(*Options)) (*UpdateFeedOutput, error) {
 	if params == nil {
 		params = &UpdateFeedInput{}
@@ -46,7 +55,33 @@ type UpdateFeedInput struct {
 	// This member is required.
 	Outputs []types.UpdateOutput
 
+	// The ARN of an IAM role that Elemental Inference assumes to access resources in
+	// your account on your behalf. You can specify the existing role (to leave it
+	// unchanged) or a new role. You specify one access role for each feed.
+	AccessRoleArn *string
+
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateFeedInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateFeedRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateFeedInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessRoleArn != nil {
+		s.WriteString(schemas.UpdateFeedRequest_accessRoleArn, *v.AccessRoleArn)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.UpdateFeedRequest_id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.UpdateFeedRequest_name, *v.Name)
+	}
+	if v.Outputs != nil {
+		serializeUpdateOutputList(s, schemas.UpdateFeedRequest_outputs, v.Outputs)
+	}
 }
 
 type UpdateFeedOutput struct {
@@ -77,18 +112,20 @@ type UpdateFeedOutput struct {
 	// This member is required.
 	Outputs []types.GetOutput
 
-	// The status of the output.
+	// The status of the feed.
 	//
 	// This member is required.
 	Status types.FeedStatus
 
-	// True means that the output was originally created in the feed by the
-	// AssociateFeed operation. False means it was created using CreateFeed or
-	// UpdateFeed. You will need this value if you use the UpdateFeed operation to
-	// modify the list of outputs in the feed.
+	// The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM)
+	// role for the feed, after the update. This property is absent if the feed doesn't
+	// have an IAM role.
+	AccessRoleArn *string
+
+	// Information about the resource that is associated with the feed, if any.
 	Association *types.FeedAssociation
 
-	// The name of the resource currently associated with the feed, if any.
+	// The tags associated with the feed.
 	Tags map[string]string
 
 	// Metadata pertaining to the operation's result.
@@ -97,77 +134,99 @@ type UpdateFeedOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateFeedOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateFeedResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateFeedOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessRoleArn != nil {
+		s.WriteString(schemas.UpdateFeedResponse_accessRoleArn, *v.AccessRoleArn)
+	}
+	if v.Arn != nil {
+		s.WriteString(schemas.UpdateFeedResponse_arn, *v.Arn)
+	}
+	if v.Association != nil {
+		s.WriteStruct(schemas.UpdateFeedResponse_association)
+		v.Association.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DataEndpoints != nil {
+		serializeStringList(s, schemas.UpdateFeedResponse_dataEndpoints, v.DataEndpoints)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.UpdateFeedResponse_id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.UpdateFeedResponse_name, *v.Name)
+	}
+	if v.Outputs != nil {
+		serializeGetOutputList(s, schemas.UpdateFeedResponse_outputs, v.Outputs)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.UpdateFeedResponse_status, string(v.Status))
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.UpdateFeedResponse_tags, v.Tags)
+	}
+}
+func (v *UpdateFeedOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateFeedResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateFeedResponse_accessRoleArn:
+			v.AccessRoleArn = new(string)
+			return d.ReadString(schemas.UpdateFeedResponse_accessRoleArn, v.AccessRoleArn)
+		case schemas.UpdateFeedResponse_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.UpdateFeedResponse_arn, v.Arn)
+		case schemas.UpdateFeedResponse_association:
+			v.Association = &types.FeedAssociation{}
+			return v.Association.Deserialize(d)
+		case schemas.UpdateFeedResponse_dataEndpoints:
+			return deserializeStringList(d, schemas.UpdateFeedResponse_dataEndpoints, &v.DataEndpoints)
+		case schemas.UpdateFeedResponse_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.UpdateFeedResponse_id, v.Id)
+		case schemas.UpdateFeedResponse_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.UpdateFeedResponse_name, v.Name)
+		case schemas.UpdateFeedResponse_outputs:
+			return deserializeGetOutputList(d, schemas.UpdateFeedResponse_outputs, &v.Outputs)
+		case schemas.UpdateFeedResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.UpdateFeedResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.FeedStatus(ev)
+			return nil
+		case schemas.UpdateFeedResponse_tags:
+			return deserializeTagMap(d, schemas.UpdateFeedResponse_tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateFeedMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateFeed, schemas.UpdateFeedRequest, schemas.UpdateFeedResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpUpdateFeed{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateFeed, schemas.UpdateFeedRequest, schemas.UpdateFeedResponse), output: &UpdateFeedOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpUpdateFeed{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateFeed"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateFeedValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateFeed(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -182,22 +241,8 @@ func (c *Client) addOperationUpdateFeedMiddlewares(stack *middleware.Stack, opti
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateFeed(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateFeed",
-	}
 }

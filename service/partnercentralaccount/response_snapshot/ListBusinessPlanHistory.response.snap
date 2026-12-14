@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: PartnerCentralAccount.ListBusinessPlanHistory
+
+{"Entries":[{"Action":"CREATE","Catalog":"__Catalog__","ChangedAt":"2000-01-01T00:00:00Z","ChangedBy":"PARTNER","Changes":[{"AttributeName":"__AttributeName__","NewValue":"__Document__","OldValue":"__Document__"},{"AttributeName":"__AttributeName__","NewValue":"__Document__","OldValue":"__Document__"}],"Id":"__Id__","PlanArn":"__PlanArn__","PlanId":"__PlanId__","PlanItemId":"__PlanItemId__","Scope":"PLAN","Type":"GOAL"},{"Action":"CREATE","Catalog":"__Catalog__","ChangedAt":"2000-01-01T00:00:00Z","ChangedBy":"PARTNER","Changes":[{"AttributeName":"__AttributeName__","NewValue":"__Document__","OldValue":"__Document__"},{"AttributeName":"__AttributeName__","NewValue":"__Document__","OldValue":"__Document__"}],"Id":"__Id__","PlanArn":"__PlanArn__","PlanId":"__PlanId__","PlanItemId":"__PlanItemId__","Scope":"PLAN","Type":"GOAL"}],"NextToken":"__NextToken__"}

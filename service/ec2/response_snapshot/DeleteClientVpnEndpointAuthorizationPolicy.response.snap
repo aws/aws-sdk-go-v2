@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteClientVpnEndpointAuthorizationPolicyResponse><status>creating</status></DeleteClientVpnEndpointAuthorizationPolicyResponse>

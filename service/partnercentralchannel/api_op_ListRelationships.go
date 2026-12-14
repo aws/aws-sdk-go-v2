@@ -5,10 +5,10 @@ package partnercentralchannel
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/partnercentralchannel/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/partnercentralchannel/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Lists partner relationships based on specified criteria.
@@ -58,6 +58,41 @@ type ListRelationshipsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListRelationshipsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListRelationshipsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListRelationshipsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociatedAccountIds != nil {
+		serializeAccountIdList(s, schemas.ListRelationshipsRequest_associatedAccountIds, v.AssociatedAccountIds)
+	}
+	if v.AssociationTypes != nil {
+		serializeAssociationTypeList(s, schemas.ListRelationshipsRequest_associationTypes, v.AssociationTypes)
+	}
+	if v.Catalog != nil {
+		s.WriteString(schemas.ListRelationshipsRequest_catalog, *v.Catalog)
+	}
+	if v.DisplayNames != nil {
+		serializeRelationshipDisplayNameList(s, schemas.ListRelationshipsRequest_displayNames, v.DisplayNames)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListRelationshipsRequest_maxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListRelationshipsRequest_nextToken, *v.NextToken)
+	}
+	if v.ProgramManagementAccountIdentifiers != nil {
+		serializeProgramManagementAccountIdentifierList(s, schemas.ListRelationshipsRequest_programManagementAccountIdentifiers, v.ProgramManagementAccountIdentifiers)
+	}
+	if v.Sort != nil {
+		s.WriteStruct(schemas.ListRelationshipsRequest_sort)
+		v.Sort.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type ListRelationshipsOutput struct {
 
 	// List of relationships matching the criteria.
@@ -72,77 +107,53 @@ type ListRelationshipsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListRelationshipsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListRelationshipsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListRelationshipsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeRelationshipSummaries(s, schemas.ListRelationshipsResponse_items, v.Items)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListRelationshipsResponse_nextToken, *v.NextToken)
+	}
+}
+func (v *ListRelationshipsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListRelationshipsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListRelationshipsResponse_items:
+			return deserializeRelationshipSummaries(d, schemas.ListRelationshipsResponse_items, &v.Items)
+		case schemas.ListRelationshipsResponse_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListRelationshipsResponse_nextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListRelationshipsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListRelationships, schemas.ListRelationshipsRequest, schemas.ListRelationshipsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson10_serializeOpListRelationships{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListRelationships, schemas.ListRelationshipsRequest, schemas.ListRelationshipsResponse), output: &ListRelationshipsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson10_deserializeOpListRelationships{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListRelationships"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpListRelationshipsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListRelationships(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -155,12 +166,6 @@ func (c *Client) addOperationListRelationshipsMiddlewares(stack *middleware.Stac
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -261,11 +266,3 @@ type ListRelationshipsAPIClient interface {
 }
 
 var _ ListRelationshipsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opListRelationships(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListRelationships",
-	}
-}

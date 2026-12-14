@@ -4,11 +4,10 @@ package cloudformation
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudformation/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Activates a public third-party extension, such as a resource or module, to make
@@ -115,6 +114,47 @@ type ActivateTypeInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ActivateTypeInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ActivateTypeInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ActivateTypeInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoUpdate != nil {
+		s.WriteBool(schemas.ActivateTypeInput_AutoUpdate, *v.AutoUpdate)
+	}
+	if v.ExecutionRoleArn != nil {
+		s.WriteString(schemas.ActivateTypeInput_ExecutionRoleArn, *v.ExecutionRoleArn)
+	}
+	if v.LoggingConfig != nil {
+		s.WriteStruct(schemas.ActivateTypeInput_LoggingConfig)
+		v.LoggingConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MajorVersion != nil {
+		s.WriteInt64(schemas.ActivateTypeInput_MajorVersion, *v.MajorVersion)
+	}
+	if v.PublicTypeArn != nil {
+		s.WriteString(schemas.ActivateTypeInput_PublicTypeArn, *v.PublicTypeArn)
+	}
+	if v.PublisherId != nil {
+		s.WriteString(schemas.ActivateTypeInput_PublisherId, *v.PublisherId)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.ActivateTypeInput_Type, string(v.Type))
+	}
+	if v.TypeName != nil {
+		s.WriteString(schemas.ActivateTypeInput_TypeName, *v.TypeName)
+	}
+	if v.TypeNameAlias != nil {
+		s.WriteString(schemas.ActivateTypeInput_TypeNameAlias, *v.TypeNameAlias)
+	}
+	if v.VersionBump != "" {
+		s.WriteString(schemas.ActivateTypeInput_VersionBump, string(v.VersionBump))
+	}
+}
+
 type ActivateTypeOutput struct {
 
 	// The Amazon Resource Name (ARN) of the activated extension in this account and
@@ -127,77 +167,48 @@ type ActivateTypeOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ActivateTypeOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ActivateTypeOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ActivateTypeOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.ActivateTypeOutput_Arn, *v.Arn)
+	}
+}
+func (v *ActivateTypeOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ActivateTypeOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ActivateTypeOutput_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ActivateTypeOutput_Arn, v.Arn)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationActivateTypeMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ActivateType, schemas.ActivateTypeInput, schemas.ActivateTypeOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpActivateType{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ActivateType, schemas.ActivateTypeInput, schemas.ActivateTypeOutput), output: &ActivateTypeOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpActivateType{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ActivateType"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpActivateTypeValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opActivateType(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -212,22 +223,8 @@ func (c *Client) addOperationActivateTypeMiddlewares(stack *middleware.Stack, op
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opActivateType(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ActivateType",
-	}
 }

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeMetricCategoriesResponse><metricCategorySet><item><metricCategoryId>__MetricCategoryId__</metricCategoryId><metricSet><item>__Member__</item><item>__Member__</item></metricSet><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></item><item><metricCategoryId>__MetricCategoryId__</metricCategoryId><metricSet><item>__Member__</item><item>__Member__</item></metricSet><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></item></metricCategorySet><nextToken>__NextToken__</nextToken></DescribeMetricCategoriesResponse>

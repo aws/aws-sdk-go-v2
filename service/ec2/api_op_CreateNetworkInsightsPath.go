@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a path to analyze for reachability.
@@ -89,6 +89,52 @@ type CreateNetworkInsightsPathInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateNetworkInsightsPathInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateNetworkInsightsPathRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateNetworkInsightsPathInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateNetworkInsightsPathRequest_ClientToken, *v.ClientToken)
+	}
+	if v.Destination != nil {
+		s.WriteString(schemas.CreateNetworkInsightsPathRequest_Destination, *v.Destination)
+	}
+	if v.DestinationIp != nil {
+		s.WriteString(schemas.CreateNetworkInsightsPathRequest_DestinationIp, *v.DestinationIp)
+	}
+	if v.DestinationPort != nil {
+		s.WriteInt32(schemas.CreateNetworkInsightsPathRequest_DestinationPort, *v.DestinationPort)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateNetworkInsightsPathRequest_DryRun, *v.DryRun)
+	}
+	if v.FilterAtDestination != nil {
+		s.WriteStruct(schemas.CreateNetworkInsightsPathRequest_FilterAtDestination)
+		v.FilterAtDestination.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FilterAtSource != nil {
+		s.WriteStruct(schemas.CreateNetworkInsightsPathRequest_FilterAtSource)
+		v.FilterAtSource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.CreateNetworkInsightsPathRequest_Protocol, string(v.Protocol))
+	}
+	if v.Source != nil {
+		s.WriteString(schemas.CreateNetworkInsightsPathRequest_Source, *v.Source)
+	}
+	if v.SourceIp != nil {
+		s.WriteString(schemas.CreateNetworkInsightsPathRequest_SourceIp, *v.SourceIp)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateNetworkInsightsPathRequest_TagSpecifications, v.TagSpecifications)
+	}
+}
+
 type CreateNetworkInsightsPathOutput struct {
 
 	// Information about the path.
@@ -100,65 +146,44 @@ type CreateNetworkInsightsPathOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateNetworkInsightsPathOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateNetworkInsightsPathResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateNetworkInsightsPathOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NetworkInsightsPath != nil {
+		s.WriteStruct(schemas.CreateNetworkInsightsPathResult_NetworkInsightsPath)
+		v.NetworkInsightsPath.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateNetworkInsightsPathOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateNetworkInsightsPathResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateNetworkInsightsPathResult_NetworkInsightsPath:
+			v.NetworkInsightsPath = &types.NetworkInsightsPath{}
+			return v.NetworkInsightsPath.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateNetworkInsightsPathMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateNetworkInsightsPath, schemas.CreateNetworkInsightsPathRequest, schemas.CreateNetworkInsightsPathResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateNetworkInsightsPath{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateNetworkInsightsPath, schemas.CreateNetworkInsightsPathRequest, schemas.CreateNetworkInsightsPathResult), output: &CreateNetworkInsightsPathOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateNetworkInsightsPath{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateNetworkInsightsPath"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -168,12 +193,6 @@ func (c *Client) addOperationCreateNetworkInsightsPathMiddlewares(stack *middlew
 		return err
 	}
 	if err = addOpCreateNetworkInsightsPathValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateNetworkInsightsPath(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -186,12 +205,6 @@ func (c *Client) addOperationCreateNetworkInsightsPathMiddlewares(stack *middlew
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -231,12 +244,4 @@ func (m *idempotencyToken_initializeOpCreateNetworkInsightsPath) HandleInitializ
 }
 func addIdempotencyToken_opCreateNetworkInsightsPathMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateNetworkInsightsPath{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateNetworkInsightsPath(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateNetworkInsightsPath",
-	}
 }

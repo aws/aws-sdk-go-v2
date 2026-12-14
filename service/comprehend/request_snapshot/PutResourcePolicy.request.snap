@@ -1,0 +1,7 @@
+POST /service/Comprehend_20171127/operation/PutResourcePolicy
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿pPolicyRevisionIdt__PolicyRevisionId__kResourceArno__ResourceArn__nResourcePolicyr__ResourcePolicy__ÿ

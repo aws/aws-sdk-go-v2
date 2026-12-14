@@ -4,16 +4,20 @@ package rds
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies the settings of an Amazon Aurora DB cluster or a Multi-AZ DB cluster.
 // You can change one or more settings by specifying these parameters and the new
 // values in the request.
+//
+// To change the VPC networking configuration of an Aurora PostgreSQL DB cluster,
+// see EnableVPCNetworking . To move an Aurora MySQL or Aurora PostgreSQL DB
+// cluster to a different DB subnet group, in the same VPC or a different VPC, see
+// DBSubnetGroupName .
 //
 // For more information on Amazon Aurora DB clusters, see [What is Amazon Aurora?] in the Amazon Aurora
 // User Guide.
@@ -174,6 +178,15 @@ type ModifyDBClusterInput struct {
 	// Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
 	CopyTagsToSnapshot *bool
 
+	// The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster
+	// group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in
+	// ascending order of wave number.
+	//
+	// You can set this only for a DB cluster that belongs to a DB cluster group.
+	//
+	// Constraints: Must be a value from 1 to 10.
+	DBClusterGroupUpgradeWave *int32
+
 	// The compute and memory capacity of each DB instance in the Multi-AZ DB cluster,
 	// for example db.m6gd.xlarge . Not all DB instance classes are available in all
 	// Amazon Web Services Regions, or for all database engines.
@@ -209,6 +222,78 @@ type ModifyDBClusterInput struct {
 	//   - The DBInstanceParameterGroupName parameter is valid in combination with the
 	//   AllowMajorVersionUpgrade parameter for a major version upgrade only.
 	DBInstanceParameterGroupName *string
+
+	// The DB subnet group for the DB cluster.
+	//
+	// Specify this parameter for one of these purposes:
+	//
+	//   - To move an Aurora MySQL or Aurora PostgreSQL DB cluster that uses VPC
+	//   networking to a different DB subnet group. The new DB subnet group can be in the
+	//   same VPC or in a different VPC.
+	//
+	//   - To enable VPC networking for an Aurora PostgreSQL DB cluster that uses an
+	//   internet access gateway. Set EnableVPCNetworking to true and
+	//   EnableInternetAccessGateway to false .
+	//
+	// When you move a DB cluster to a different DB subnet group, you don't need to
+	// set EnableVPCNetworking . If you set it to false , Aurora rejects the request.
+	// Security groups in VpcSecurityGroupIds must belong to the VPC of the new DB
+	// subnet group. If you don't specify VpcSecurityGroupIds , the DB cluster uses the
+	// default security group of that VPC. If you don't specify NetworkType , the DB
+	// cluster uses IPV4 . Both defaults apply even if the DB cluster stays in the same
+	// VPC.
+	//
+	// An outage occurs during the move. The DB cluster uses VPC networking before,
+	// during, and after the move, and the move doesn't turn on an internet access
+	// gateway. If you specify the DB subnet group that the DB cluster already uses,
+	// the DB cluster isn't moved. The change is applied during the next maintenance
+	// window unless ApplyImmediately is enabled.
+	//
+	// Aurora rejects the move if the DB cluster:
+	//
+	//   - Is a member of an Aurora global database.
+	//
+	//   - Uses Aurora Limitless Database.
+	//
+	//   - Is a cross-Region or in-Region read replica, or is the source of one.
+	//   Aurora Replicas in the DB cluster don't block the move.
+	//
+	//   - Has enhanced binlog (Aurora MySQL), enhanced logical replication (Aurora
+	//   PostgreSQL), or Babelfish turned on.
+	//
+	//   - Is a target of an RDS Proxy.
+	//
+	//   - Is part of a blue/green deployment.
+	//
+	//   - Is the source of a zero-ETL integration.
+	//
+	//   - Has a database activity stream that isn't stopped.
+	//
+	// The move also fails if the DB cluster is switching to a different DB cluster
+	// parameter group, or if a change to enhanced binlog, enhanced logical
+	// replication, or Babelfish is pending in its DB cluster parameter group. Apply
+	// the change, and reboot if required, before you move the DB cluster.
+	//
+	// If the move fails, Aurora returns the DB cluster to its original DB subnet
+	// group and cancels the change. To try again, call ModifyDBCluster again.
+	//
+	// Aurora can't always return the DB cluster. If the move fails after Aurora
+	// starts to update the DB cluster endpoints, or if the rollback fails, the change
+	// doesn't complete. If Aurora can't restore the original network configuration,
+	// the DB instances in the DB cluster enter the incompatible-network state. In
+	// these cases, contact Amazon Web Services Support.
+	//
+	// Valid for Cluster Type: Aurora DB clusters only
+	//
+	// Default: If you don't specify this parameter when you enable VPC networking,
+	// the DB cluster uses the default DB subnet group for your Amazon Web Services
+	// account.
+	//
+	// Constraints: The DB subnet group must contain a subnet in each Availability
+	// Zone that the DB instances in the DB cluster are located in.
+	//
+	// Example: mydbsubnetgroup
+	DBSubnetGroupName *string
 
 	// Specifies the mode of Database Insights to enable for the DB cluster.
 	//
@@ -293,6 +378,18 @@ type ModifyDBClusterInput struct {
 	// [IAM database authentication for MariaDB, MySQL, and PostgreSQL]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html
 	EnableIAMDatabaseAuthentication *bool
 
+	// Specifies whether the DB cluster uses an internet access gateway. With an
+	// internet access gateway, you connect to the DB cluster over the internet without
+	// a VPC.
+	//
+	// Set to true together with EnableVPCNetworking set to false to move the DB
+	// cluster out of its VPC. Set to false together with EnableVPCNetworking set to
+	// true to move the DB cluster into a VPC. A DB cluster can't use VPC networking
+	// and an internet access gateway at the same time.
+	//
+	// Valid for Cluster Type: Aurora PostgreSQL DB clusters only
+	EnableInternetAccessGateway *bool
+
 	// Specifies whether to enable Aurora Limitless Database. You must enable Aurora
 	// Limitless Database to create a DB shard group.
 	//
@@ -317,6 +414,47 @@ type ModifyDBClusterInput struct {
 	//
 	// [Using Amazon Performance Insights]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.html
 	EnablePerformanceInsights *bool
+
+	// Specifies whether VPC networking is enabled for the DB cluster. Set to false to
+	// disable VPC networking for the DB cluster.
+	//
+	// A DB cluster without VPC networking needs an internet access gateway and IAM
+	// database authentication. Set EnableInternetAccessGateway and
+	// EnableIAMDatabaseAuthentication to true , and set MasterUserAuthenticationType
+	// to iam-db-auth .
+	//
+	// Set to true to re-enable VPC networking for a DB cluster that uses an internet
+	// access gateway. You can also specify DBSubnetGroupName , VpcSecurityGroupIds ,
+	// and NetworkType .
+	//
+	// The change is applied during the next maintenance window unless ApplyImmediately
+	// is enabled.
+	//
+	// To move a DB cluster that already uses VPC networking to a different DB subnet
+	// group, you don't need to set this parameter. Specify DBSubnetGroupName instead.
+	//
+	// Valid for Cluster Type: Aurora PostgreSQL DB clusters only
+	EnableVPCNetworking *bool
+
+	// The lifecycle type for this DB cluster.
+	//
+	// You can use this setting to enroll your DB cluster into Amazon RDS Extended
+	// Support or to opt out. With RDS Extended Support, you can run the selected major
+	// engine version on your DB cluster past the end of standard support for that
+	// engine version. For more information, see the following sections:
+	//
+	//   - Amazon Aurora - [Amazon RDS Extended Support with Amazon Aurora]in the Amazon Aurora User Guide
+	//
+	//   - Amazon RDS - [Amazon RDS Extended Support with Amazon RDS]in the Amazon RDS User Guide
+	//
+	// Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
+	//
+	// Valid Values: open-source-rds-extended-support |
+	// open-source-rds-extended-support-disabled
+	//
+	// [Amazon RDS Extended Support with Amazon RDS]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html
+	// [Amazon RDS Extended Support with Amazon Aurora]: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html
+	EngineLifecycleSupport *string
 
 	// The DB engine mode of the DB cluster, either provisioned or serverless .
 	//
@@ -492,6 +630,16 @@ type ModifyDBClusterInput struct {
 	// The network type is determined by the DBSubnetGroup specified for the DB
 	// cluster. A DBSubnetGroup can support only the IPv4 protocol or the IPv4 and the
 	// IPv6 protocols ( DUAL ).
+	//
+	// If the subnets in the DB subnet group support only the IPv4 protocol, you can't
+	// set this parameter to DUAL .
+	//
+	// If you don't specify this parameter when you move the DB cluster to a different
+	// DB subnet group with DBSubnetGroupName , the DB cluster uses IPV4 , even if it
+	// currently uses DUAL . To keep dual-stack mode, specify DUAL . The new DB subnet
+	// group must support the network type.
+	//
+	// Don't specify it when you set EnableVPCNetworking to false .
 	//
 	// For more information, see [Working with a DB instance in a VPC] in the Amazon Aurora User Guide.
 	//
@@ -670,10 +818,192 @@ type ModifyDBClusterInput struct {
 
 	// A list of EC2 VPC security groups to associate with this DB cluster.
 	//
+	// Valid only for DB clusters inside a VPC. For a DB cluster that uses an internet
+	// access gateway, specify this parameter only when you re-enable VPC networking.
+	// Set EnableVPCNetworking to true and EnableInternetAccessGateway to false .
+	//
+	// When you move the DB cluster to a different DB subnet group with
+	// DBSubnetGroupName , or re-enable VPC networking, the security groups must belong
+	// to the VPC of the DB subnet group. If you leave out this parameter in those
+	// requests, the DB cluster uses the default security group of that VPC, even for a
+	// move within the same VPC. To keep the current security groups, specify their
+	// IDs. If the VPC is a shared VPC, you must specify this parameter.
+	//
 	// Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
 	VpcSecurityGroupIds []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ModifyDBClusterInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyDBClusterMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyDBClusterInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllocatedStorage != nil {
+		s.WriteInt32(schemas.ModifyDBClusterMessage_AllocatedStorage, *v.AllocatedStorage)
+	}
+	if v.AllowEngineModeChange != nil {
+		s.WriteBool(schemas.ModifyDBClusterMessage_AllowEngineModeChange, *v.AllowEngineModeChange)
+	}
+	if v.AllowMajorVersionUpgrade != nil {
+		s.WriteBool(schemas.ModifyDBClusterMessage_AllowMajorVersionUpgrade, *v.AllowMajorVersionUpgrade)
+	}
+	if v.ApplyImmediately != nil {
+		s.WriteBool(schemas.ModifyDBClusterMessage_ApplyImmediately, *v.ApplyImmediately)
+	}
+	if v.AutoMinorVersionUpgrade != nil {
+		s.WriteBool(schemas.ModifyDBClusterMessage_AutoMinorVersionUpgrade, *v.AutoMinorVersionUpgrade)
+	}
+	if v.AwsBackupRecoveryPointArn != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_AwsBackupRecoveryPointArn, *v.AwsBackupRecoveryPointArn)
+	}
+	if v.BacktrackWindow != nil {
+		s.WriteInt64(schemas.ModifyDBClusterMessage_BacktrackWindow, *v.BacktrackWindow)
+	}
+	if v.BackupRetentionPeriod != nil {
+		s.WriteInt32(schemas.ModifyDBClusterMessage_BackupRetentionPeriod, *v.BackupRetentionPeriod)
+	}
+	if v.CACertificateIdentifier != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_CACertificateIdentifier, *v.CACertificateIdentifier)
+	}
+	if v.CloudwatchLogsExportConfiguration != nil {
+		s.WriteStruct(schemas.ModifyDBClusterMessage_CloudwatchLogsExportConfiguration)
+		v.CloudwatchLogsExportConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CopyTagsToSnapshot != nil {
+		s.WriteBool(schemas.ModifyDBClusterMessage_CopyTagsToSnapshot, *v.CopyTagsToSnapshot)
+	}
+	if v.DBClusterGroupUpgradeWave != nil {
+		s.WriteInt32(schemas.ModifyDBClusterMessage_DBClusterGroupUpgradeWave, *v.DBClusterGroupUpgradeWave)
+	}
+	if v.DBClusterIdentifier != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_DBClusterIdentifier, *v.DBClusterIdentifier)
+	}
+	if v.DBClusterInstanceClass != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_DBClusterInstanceClass, *v.DBClusterInstanceClass)
+	}
+	if v.DBClusterParameterGroupName != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_DBClusterParameterGroupName, *v.DBClusterParameterGroupName)
+	}
+	if v.DBInstanceParameterGroupName != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_DBInstanceParameterGroupName, *v.DBInstanceParameterGroupName)
+	}
+	if v.DBSubnetGroupName != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_DBSubnetGroupName, *v.DBSubnetGroupName)
+	}
+	if v.DatabaseInsightsMode != "" {
+		s.WriteString(schemas.ModifyDBClusterMessage_DatabaseInsightsMode, string(v.DatabaseInsightsMode))
+	}
+	if v.DeletionProtection != nil {
+		s.WriteBool(schemas.ModifyDBClusterMessage_DeletionProtection, *v.DeletionProtection)
+	}
+	if v.Domain != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_Domain, *v.Domain)
+	}
+	if v.DomainIAMRoleName != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_DomainIAMRoleName, *v.DomainIAMRoleName)
+	}
+	if v.EnableGlobalWriteForwarding != nil {
+		s.WriteBool(schemas.ModifyDBClusterMessage_EnableGlobalWriteForwarding, *v.EnableGlobalWriteForwarding)
+	}
+	if v.EnableHttpEndpoint != nil {
+		s.WriteBool(schemas.ModifyDBClusterMessage_EnableHttpEndpoint, *v.EnableHttpEndpoint)
+	}
+	if v.EnableIAMDatabaseAuthentication != nil {
+		s.WriteBool(schemas.ModifyDBClusterMessage_EnableIAMDatabaseAuthentication, *v.EnableIAMDatabaseAuthentication)
+	}
+	if v.EnableInternetAccessGateway != nil {
+		s.WriteBool(schemas.ModifyDBClusterMessage_EnableInternetAccessGateway, *v.EnableInternetAccessGateway)
+	}
+	if v.EnableLimitlessDatabase != nil {
+		s.WriteBool(schemas.ModifyDBClusterMessage_EnableLimitlessDatabase, *v.EnableLimitlessDatabase)
+	}
+	if v.EnableLocalWriteForwarding != nil {
+		s.WriteBool(schemas.ModifyDBClusterMessage_EnableLocalWriteForwarding, *v.EnableLocalWriteForwarding)
+	}
+	if v.EnablePerformanceInsights != nil {
+		s.WriteBool(schemas.ModifyDBClusterMessage_EnablePerformanceInsights, *v.EnablePerformanceInsights)
+	}
+	if v.EnableVPCNetworking != nil {
+		s.WriteBool(schemas.ModifyDBClusterMessage_EnableVPCNetworking, *v.EnableVPCNetworking)
+	}
+	if v.EngineLifecycleSupport != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_EngineLifecycleSupport, *v.EngineLifecycleSupport)
+	}
+	if v.EngineMode != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_EngineMode, *v.EngineMode)
+	}
+	if v.EngineVersion != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_EngineVersion, *v.EngineVersion)
+	}
+	if v.Iops != nil {
+		s.WriteInt32(schemas.ModifyDBClusterMessage_Iops, *v.Iops)
+	}
+	if v.ManageMasterUserPassword != nil {
+		s.WriteBool(schemas.ModifyDBClusterMessage_ManageMasterUserPassword, *v.ManageMasterUserPassword)
+	}
+	if v.MasterUserAuthenticationType != "" {
+		s.WriteString(schemas.ModifyDBClusterMessage_MasterUserAuthenticationType, string(v.MasterUserAuthenticationType))
+	}
+	if v.MasterUserPassword != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_MasterUserPassword, *v.MasterUserPassword)
+	}
+	if v.MasterUserSecretKmsKeyId != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_MasterUserSecretKmsKeyId, *v.MasterUserSecretKmsKeyId)
+	}
+	if v.MonitoringInterval != nil {
+		s.WriteInt32(schemas.ModifyDBClusterMessage_MonitoringInterval, *v.MonitoringInterval)
+	}
+	if v.MonitoringRoleArn != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_MonitoringRoleArn, *v.MonitoringRoleArn)
+	}
+	if v.NetworkType != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_NetworkType, *v.NetworkType)
+	}
+	if v.NewDBClusterIdentifier != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_NewDBClusterIdentifier, *v.NewDBClusterIdentifier)
+	}
+	if v.OptionGroupName != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_OptionGroupName, *v.OptionGroupName)
+	}
+	if v.PerformanceInsightsKMSKeyId != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_PerformanceInsightsKMSKeyId, *v.PerformanceInsightsKMSKeyId)
+	}
+	if v.PerformanceInsightsRetentionPeriod != nil {
+		s.WriteInt32(schemas.ModifyDBClusterMessage_PerformanceInsightsRetentionPeriod, *v.PerformanceInsightsRetentionPeriod)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.ModifyDBClusterMessage_Port, *v.Port)
+	}
+	if v.PreferredBackupWindow != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_PreferredBackupWindow, *v.PreferredBackupWindow)
+	}
+	if v.PreferredMaintenanceWindow != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_PreferredMaintenanceWindow, *v.PreferredMaintenanceWindow)
+	}
+	if v.RotateMasterUserPassword != nil {
+		s.WriteBool(schemas.ModifyDBClusterMessage_RotateMasterUserPassword, *v.RotateMasterUserPassword)
+	}
+	if v.ScalingConfiguration != nil {
+		s.WriteStruct(schemas.ModifyDBClusterMessage_ScalingConfiguration)
+		v.ScalingConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ServerlessV2ScalingConfiguration != nil {
+		s.WriteStruct(schemas.ModifyDBClusterMessage_ServerlessV2ScalingConfiguration)
+		v.ServerlessV2ScalingConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StorageType != nil {
+		s.WriteString(schemas.ModifyDBClusterMessage_StorageType, *v.StorageType)
+	}
+	if v.VpcSecurityGroupIds != nil {
+		serializeVpcSecurityGroupIdList(s, schemas.ModifyDBClusterMessage_VpcSecurityGroupIds, v.VpcSecurityGroupIds)
+	}
 }
 
 type ModifyDBClusterOutput struct {
@@ -707,77 +1037,50 @@ type ModifyDBClusterOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyDBClusterOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyDBClusterResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyDBClusterOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DBCluster != nil {
+		s.WriteStruct(schemas.ModifyDBClusterResult_DBCluster)
+		v.DBCluster.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ModifyDBClusterOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyDBClusterResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyDBClusterResult_DBCluster:
+			v.DBCluster = &types.DBCluster{}
+			return v.DBCluster.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyDBClusterMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyDBCluster, schemas.ModifyDBClusterMessage, schemas.ModifyDBClusterResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpModifyDBCluster{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyDBCluster, schemas.ModifyDBClusterMessage, schemas.ModifyDBClusterResult), output: &ModifyDBClusterOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpModifyDBCluster{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyDBCluster"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyDBClusterValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyDBCluster(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -792,22 +1095,8 @@ func (c *Client) addOperationModifyDBClusterMiddlewares(stack *middleware.Stack,
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyDBCluster(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyDBCluster",
-	}
 }

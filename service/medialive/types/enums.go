@@ -147,6 +147,100 @@ func (AacVbrQuality) Values() []AacVbrQuality {
 	}
 }
 
+type AbWatermarkerIdLength string
+
+// Enum values for AbWatermarkerIdLength
+const (
+	AbWatermarkerIdLengthId2048 AbWatermarkerIdLength = "ID_2048"
+	AbWatermarkerIdLengthId512  AbWatermarkerIdLength = "ID_512"
+)
+
+// Values returns all known values for AbWatermarkerIdLength. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AbWatermarkerIdLength) Values() []AbWatermarkerIdLength {
+	return []AbWatermarkerIdLength{
+		"ID_2048",
+		"ID_512",
+	}
+}
+
+type AbWatermarkingFrequencyMode string
+
+// Enum values for AbWatermarkingFrequencyMode
+const (
+	AbWatermarkingFrequencyModeFrames       AbWatermarkingFrequencyMode = "FRAMES"
+	AbWatermarkingFrequencyModeMilliseconds AbWatermarkingFrequencyMode = "MILLISECONDS"
+	AbWatermarkingFrequencyModeNone         AbWatermarkingFrequencyMode = "NONE"
+	AbWatermarkingFrequencyModePeriodical   AbWatermarkingFrequencyMode = "PERIODICAL"
+)
+
+// Values returns all known values for AbWatermarkingFrequencyMode. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AbWatermarkingFrequencyMode) Values() []AbWatermarkingFrequencyMode {
+	return []AbWatermarkingFrequencyMode{
+		"FRAMES",
+		"MILLISECONDS",
+		"NONE",
+		"PERIODICAL",
+	}
+}
+
+type AbWatermarkingProfile string
+
+// Enum values for AbWatermarkingProfile
+const (
+	AbWatermarkingProfileCamcording AbWatermarkingProfile = "CAMCORDING"
+	AbWatermarkingProfileCustom     AbWatermarkingProfile = "CUSTOM"
+	AbWatermarkingProfileDefault    AbWatermarkingProfile = "DEFAULT"
+	AbWatermarkingProfileHq         AbWatermarkingProfile = "HQ"
+	AbWatermarkingProfileMezzanine  AbWatermarkingProfile = "MEZZANINE"
+	AbWatermarkingProfileRobust     AbWatermarkingProfile = "ROBUST"
+	AbWatermarkingProfileVmask      AbWatermarkingProfile = "VMASK"
+)
+
+// Values returns all known values for AbWatermarkingProfile. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AbWatermarkingProfile) Values() []AbWatermarkingProfile {
+	return []AbWatermarkingProfile{
+		"CAMCORDING",
+		"CUSTOM",
+		"DEFAULT",
+		"HQ",
+		"MEZZANINE",
+		"ROBUST",
+		"VMASK",
+	}
+}
+
+type AbWatermarkingVmaskPreset string
+
+// Enum values for AbWatermarkingVmaskPreset
+const (
+	AbWatermarkingVmaskPresetCustom AbWatermarkingVmaskPreset = "CUSTOM"
+	AbWatermarkingVmaskPresetLight  AbWatermarkingVmaskPreset = "LIGHT"
+	AbWatermarkingVmaskPresetMedium AbWatermarkingVmaskPreset = "MEDIUM"
+	AbWatermarkingVmaskPresetStrong AbWatermarkingVmaskPreset = "STRONG"
+)
+
+// Values returns all known values for AbWatermarkingVmaskPreset. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AbWatermarkingVmaskPreset) Values() []AbWatermarkingVmaskPreset {
+	return []AbWatermarkingVmaskPreset{
+		"CUSTOM",
+		"LIGHT",
+		"MEDIUM",
+		"STRONG",
+	}
+}
+
 type Ac3AttenuationControl string
 
 // Enum values for Ac3AttenuationControl
@@ -421,6 +515,8 @@ type AudioNormalizationAlgorithm string
 const (
 	AudioNormalizationAlgorithmItu17701 AudioNormalizationAlgorithm = "ITU_1770_1"
 	AudioNormalizationAlgorithmItu17702 AudioNormalizationAlgorithm = "ITU_1770_2"
+	AudioNormalizationAlgorithmItu17703 AudioNormalizationAlgorithm = "ITU_1770_3"
+	AudioNormalizationAlgorithmItu17704 AudioNormalizationAlgorithm = "ITU_1770_4"
 )
 
 // Values returns all known values for AudioNormalizationAlgorithm. Note that this
@@ -431,6 +527,8 @@ func (AudioNormalizationAlgorithm) Values() []AudioNormalizationAlgorithm {
 	return []AudioNormalizationAlgorithm{
 		"ITU_1770_1",
 		"ITU_1770_2",
+		"ITU_1770_3",
+		"ITU_1770_4",
 	}
 }
 
@@ -449,6 +547,26 @@ const (
 func (AudioNormalizationAlgorithmControl) Values() []AudioNormalizationAlgorithmControl {
 	return []AudioNormalizationAlgorithmControl{
 		"CORRECT_AUDIO",
+	}
+}
+
+type AudioNormalizationPeakCalculation string
+
+// Enum values for AudioNormalizationPeakCalculation
+const (
+	AudioNormalizationPeakCalculationNone     AudioNormalizationPeakCalculation = "NONE"
+	AudioNormalizationPeakCalculationTruePeak AudioNormalizationPeakCalculation = "TRUE_PEAK"
+)
+
+// Values returns all known values for AudioNormalizationPeakCalculation. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AudioNormalizationPeakCalculation) Values() []AudioNormalizationPeakCalculation {
+	return []AudioNormalizationPeakCalculation{
+		"NONE",
+		"TRUE_PEAK",
 	}
 }
 
@@ -1002,6 +1120,25 @@ func (BurnInTeletextGridControl) Values() []BurnInTeletextGridControl {
 	}
 }
 
+type CaptionSynchronizationMode string
+
+// Enum values for CaptionSynchronizationMode
+const (
+	CaptionSynchronizationModeNoVideoDelay         CaptionSynchronizationMode = "NO_VIDEO_DELAY"
+	CaptionSynchronizationModeVideoAlignedCaptions CaptionSynchronizationMode = "VIDEO_ALIGNED_CAPTIONS"
+)
+
+// Values returns all known values for CaptionSynchronizationMode. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CaptionSynchronizationMode) Values() []CaptionSynchronizationMode {
+	return []CaptionSynchronizationMode{
+		"NO_VIDEO_DELAY",
+		"VIDEO_ALIGNED_CAPTIONS",
+	}
+}
+
 type CdiInputResolution string
 
 // Enum values for CdiInputResolution
@@ -1211,6 +1348,7 @@ const (
 	CloudWatchAlarmTemplateTargetResourceTypeMediaconnectFlow                 CloudWatchAlarmTemplateTargetResourceType = "MEDIACONNECT_FLOW"
 	CloudWatchAlarmTemplateTargetResourceTypeS3Bucket                         CloudWatchAlarmTemplateTargetResourceType = "S3_BUCKET"
 	CloudWatchAlarmTemplateTargetResourceTypeMediatailorPlaybackConfiguration CloudWatchAlarmTemplateTargetResourceType = "MEDIATAILOR_PLAYBACK_CONFIGURATION"
+	CloudWatchAlarmTemplateTargetResourceTypeElementalInferenceFeed           CloudWatchAlarmTemplateTargetResourceType = "ELEMENTAL_INFERENCE_FEED"
 )
 
 // Values returns all known values for CloudWatchAlarmTemplateTargetResourceType.
@@ -1229,6 +1367,7 @@ func (CloudWatchAlarmTemplateTargetResourceType) Values() []CloudWatchAlarmTempl
 		"MEDIACONNECT_FLOW",
 		"S3_BUCKET",
 		"MEDIATAILOR_PLAYBACK_CONFIGURATION",
+		"ELEMENTAL_INFERENCE_FEED",
 	}
 }
 
@@ -2315,6 +2454,47 @@ func (EmbeddedConvert608To708) Values() []EmbeddedConvert608To708 {
 	}
 }
 
+type EmbeddedDestinationStyleControl string
+
+// Enum values for EmbeddedDestinationStyleControl
+const (
+	EmbeddedDestinationStyleControlManual      EmbeddedDestinationStyleControl = "MANUAL"
+	EmbeddedDestinationStyleControlPassthrough EmbeddedDestinationStyleControl = "PASSTHROUGH"
+)
+
+// Values returns all known values for EmbeddedDestinationStyleControl. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EmbeddedDestinationStyleControl) Values() []EmbeddedDestinationStyleControl {
+	return []EmbeddedDestinationStyleControl{
+		"MANUAL",
+		"PASSTHROUGH",
+	}
+}
+
+type EmbeddedModeType string
+
+// Enum values for EmbeddedModeType
+const (
+	EmbeddedModeTypeEmbedded608And708 EmbeddedModeType = "EMBEDDED_608_AND_708"
+	EmbeddedModeTypeEmbedded608Only   EmbeddedModeType = "EMBEDDED_608_ONLY"
+	EmbeddedModeTypeEmbedded708Only   EmbeddedModeType = "EMBEDDED_708_ONLY"
+)
+
+// Values returns all known values for EmbeddedModeType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EmbeddedModeType) Values() []EmbeddedModeType {
+	return []EmbeddedModeType{
+		"EMBEDDED_608_AND_708",
+		"EMBEDDED_608_ONLY",
+		"EMBEDDED_708_ONLY",
+	}
+}
+
 type EmbeddedScte20Detection string
 
 // Enum values for EmbeddedScte20Detection
@@ -2331,6 +2511,23 @@ func (EmbeddedScte20Detection) Values() []EmbeddedScte20Detection {
 	return []EmbeddedScte20Detection{
 		"AUTO",
 		"OFF",
+	}
+}
+
+type EnrichmentMethod string
+
+// Enum values for EnrichmentMethod
+const (
+	EnrichmentMethodScte35ElementalInferenceQueryParams EnrichmentMethod = "SCTE35_ELEMENTAL_INFERENCE_QUERY_PARAMS"
+)
+
+// Values returns all known values for EnrichmentMethod. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EnrichmentMethod) Values() []EnrichmentMethod {
+	return []EnrichmentMethod{
+		"SCTE35_ELEMENTAL_INFERENCE_QUERY_PARAMS",
 	}
 }
 
@@ -2656,6 +2853,26 @@ func (H264AdaptiveQuantization) Values() []H264AdaptiveQuantization {
 		"MAX",
 		"MEDIUM",
 		"OFF",
+	}
+}
+
+type H264AllowExplicitWeightedPrediction string
+
+// Enum values for H264AllowExplicitWeightedPrediction
+const (
+	H264AllowExplicitWeightedPredictionDisabled H264AllowExplicitWeightedPrediction = "DISABLED"
+	H264AllowExplicitWeightedPredictionEnabled  H264AllowExplicitWeightedPrediction = "ENABLED"
+)
+
+// Values returns all known values for H264AllowExplicitWeightedPrediction. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (H264AllowExplicitWeightedPrediction) Values() []H264AllowExplicitWeightedPrediction {
+	return []H264AllowExplicitWeightedPrediction{
+		"DISABLED",
+		"ENABLED",
 	}
 }
 
@@ -4129,9 +4346,10 @@ type InputCodec string
 
 // Enum values for InputCodec
 const (
-	InputCodecMpeg2 InputCodec = "MPEG2"
-	InputCodecAvc   InputCodec = "AVC"
-	InputCodecHevc  InputCodec = "HEVC"
+	InputCodecMpeg2  InputCodec = "MPEG2"
+	InputCodecAvc    InputCodec = "AVC"
+	InputCodecHevc   InputCodec = "HEVC"
+	InputCodecJpegxs InputCodec = "JPEGXS"
 )
 
 // Values returns all known values for InputCodec. Note that this can be expanded
@@ -4143,6 +4361,7 @@ func (InputCodec) Values() []InputCodec {
 		"MPEG2",
 		"AVC",
 		"HEVC",
+		"JPEGXS",
 	}
 }
 
@@ -4793,6 +5012,40 @@ func (InputType) Values() []InputType {
 	}
 }
 
+type JpegXsInputMaximumBitrate string
+
+// Enum values for JpegXsInputMaximumBitrate
+const (
+	JpegXsInputMaximumBitrateMax500Mbps JpegXsInputMaximumBitrate = "MAX_500_MBPS"
+)
+
+// Values returns all known values for JpegXsInputMaximumBitrate. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (JpegXsInputMaximumBitrate) Values() []JpegXsInputMaximumBitrate {
+	return []JpegXsInputMaximumBitrate{
+		"MAX_500_MBPS",
+	}
+}
+
+type JpegXsInputResolution string
+
+// Enum values for JpegXsInputResolution
+const (
+	JpegXsInputResolutionHd JpegXsInputResolution = "HD"
+)
+
+// Values returns all known values for JpegXsInputResolution. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (JpegXsInputResolution) Values() []JpegXsInputResolution {
+	return []JpegXsInputResolution{
+		"HD",
+	}
+}
+
 type LastFrameClippingBehavior string
 
 // Enum values for LastFrameClippingBehavior
@@ -5146,8 +5399,9 @@ type M2tsScte35Control string
 
 // Enum values for M2tsScte35Control
 const (
-	M2tsScte35ControlNone        M2tsScte35Control = "NONE"
-	M2tsScte35ControlPassthrough M2tsScte35Control = "PASSTHROUGH"
+	M2tsScte35ControlNone             M2tsScte35Control = "NONE"
+	M2tsScte35ControlPassthrough      M2tsScte35Control = "PASSTHROUGH"
+	M2tsScte35ControlScte35WithoutIdr M2tsScte35Control = "SCTE_35_WITHOUT_IDR"
 )
 
 // Values returns all known values for M2tsScte35Control. Note that this can be
@@ -5158,6 +5412,7 @@ func (M2tsScte35Control) Values() []M2tsScte35Control {
 	return []M2tsScte35Control{
 		"NONE",
 		"PASSTHROUGH",
+		"SCTE_35_WITHOUT_IDR",
 	}
 }
 
@@ -5367,6 +5622,26 @@ func (MediaConnectRouterOutputEncryptionType) Values() []MediaConnectRouterOutpu
 	return []MediaConnectRouterOutputEncryptionType{
 		"AUTOMATIC",
 		"SECRETS_MANAGER",
+	}
+}
+
+type MediaPackageV2CaptionLanguageSetting string
+
+// Enum values for MediaPackageV2CaptionLanguageSetting
+const (
+	MediaPackageV2CaptionLanguageSettingAuto MediaPackageV2CaptionLanguageSetting = "AUTO"
+	MediaPackageV2CaptionLanguageSettingNone MediaPackageV2CaptionLanguageSetting = "NONE"
+)
+
+// Values returns all known values for MediaPackageV2CaptionLanguageSetting. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MediaPackageV2CaptionLanguageSetting) Values() []MediaPackageV2CaptionLanguageSetting {
+	return []MediaPackageV2CaptionLanguageSetting{
+		"AUTO",
+		"NONE",
 	}
 }
 
@@ -5915,6 +6190,46 @@ func (OfferingType) Values() []OfferingType {
 	}
 }
 
+type OutputUsage string
+
+// Enum values for OutputUsage
+const (
+	OutputUsageMultiviewEqualSizeView OutputUsage = "MULTIVIEW_EQUAL_SIZE_VIEW"
+	OutputUsageMultiviewPrimaryView   OutputUsage = "MULTIVIEW_PRIMARY_VIEW"
+	OutputUsageMultiviewSecondaryView OutputUsage = "MULTIVIEW_SECONDARY_VIEW"
+)
+
+// Values returns all known values for OutputUsage. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (OutputUsage) Values() []OutputUsage {
+	return []OutputUsage{
+		"MULTIVIEW_EQUAL_SIZE_VIEW",
+		"MULTIVIEW_PRIMARY_VIEW",
+		"MULTIVIEW_SECONDARY_VIEW",
+	}
+}
+
+type PerceptualFilterStrength string
+
+// Enum values for PerceptualFilterStrength
+const (
+	PerceptualFilterStrengthStrength1 PerceptualFilterStrength = "STRENGTH_1"
+	PerceptualFilterStrengthStrength2 PerceptualFilterStrength = "STRENGTH_2"
+)
+
+// Values returns all known values for PerceptualFilterStrength. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PerceptualFilterStrength) Values() []PerceptualFilterStrength {
+	return []PerceptualFilterStrength{
+		"STRENGTH_1",
+		"STRENGTH_2",
+	}
+}
+
 type PipelineId string
 
 // Enum values for PipelineId
@@ -6018,12 +6333,13 @@ type ReservationCodec string
 
 // Enum values for ReservationCodec
 const (
-	ReservationCodecMpeg2 ReservationCodec = "MPEG2"
-	ReservationCodecAvc   ReservationCodec = "AVC"
-	ReservationCodecHevc  ReservationCodec = "HEVC"
-	ReservationCodecAudio ReservationCodec = "AUDIO"
-	ReservationCodecLink  ReservationCodec = "LINK"
-	ReservationCodecAv1   ReservationCodec = "AV1"
+	ReservationCodecMpeg2  ReservationCodec = "MPEG2"
+	ReservationCodecAvc    ReservationCodec = "AVC"
+	ReservationCodecHevc   ReservationCodec = "HEVC"
+	ReservationCodecAudio  ReservationCodec = "AUDIO"
+	ReservationCodecLink   ReservationCodec = "LINK"
+	ReservationCodecAv1    ReservationCodec = "AV1"
+	ReservationCodecJpegxs ReservationCodec = "JPEGXS"
 )
 
 // Values returns all known values for ReservationCodec. Note that this can be
@@ -6038,6 +6354,7 @@ func (ReservationCodec) Values() []ReservationCodec {
 		"AUDIO",
 		"LINK",
 		"AV1",
+		"JPEGXS",
 	}
 }
 
@@ -6045,9 +6362,10 @@ type ReservationMaximumBitrate string
 
 // Enum values for ReservationMaximumBitrate
 const (
-	ReservationMaximumBitrateMax10Mbps ReservationMaximumBitrate = "MAX_10_MBPS"
-	ReservationMaximumBitrateMax20Mbps ReservationMaximumBitrate = "MAX_20_MBPS"
-	ReservationMaximumBitrateMax50Mbps ReservationMaximumBitrate = "MAX_50_MBPS"
+	ReservationMaximumBitrateMax10Mbps  ReservationMaximumBitrate = "MAX_10_MBPS"
+	ReservationMaximumBitrateMax20Mbps  ReservationMaximumBitrate = "MAX_20_MBPS"
+	ReservationMaximumBitrateMax50Mbps  ReservationMaximumBitrate = "MAX_50_MBPS"
+	ReservationMaximumBitrateMax500Mbps ReservationMaximumBitrate = "MAX_500_MBPS"
 )
 
 // Values returns all known values for ReservationMaximumBitrate. Note that this
@@ -6059,6 +6377,7 @@ func (ReservationMaximumBitrate) Values() []ReservationMaximumBitrate {
 		"MAX_10_MBPS",
 		"MAX_20_MBPS",
 		"MAX_50_MBPS",
+		"MAX_500_MBPS",
 	}
 }
 
@@ -6564,6 +6883,7 @@ type Scte35Type string
 const (
 	Scte35TypeNone                      Scte35Type = "NONE"
 	Scte35TypeScte35WithoutSegmentation Scte35Type = "SCTE_35_WITHOUT_SEGMENTATION"
+	Scte35TypeScte35WithoutIdr          Scte35Type = "SCTE_35_WITHOUT_IDR"
 )
 
 // Values returns all known values for Scte35Type. Note that this can be expanded
@@ -6574,6 +6894,7 @@ func (Scte35Type) Values() []Scte35Type {
 	return []Scte35Type{
 		"NONE",
 		"SCTE_35_WITHOUT_SEGMENTATION",
+		"SCTE_35_WITHOUT_IDR",
 	}
 }
 
@@ -7117,6 +7438,7 @@ type TtmlDestinationStyleControl string
 const (
 	TtmlDestinationStyleControlPassthrough   TtmlDestinationStyleControl = "PASSTHROUGH"
 	TtmlDestinationStyleControlUseConfigured TtmlDestinationStyleControl = "USE_CONFIGURED"
+	TtmlDestinationStyleControlManual        TtmlDestinationStyleControl = "MANUAL"
 )
 
 // Values returns all known values for TtmlDestinationStyleControl. Note that this
@@ -7127,6 +7449,7 @@ func (TtmlDestinationStyleControl) Values() []TtmlDestinationStyleControl {
 	return []TtmlDestinationStyleControl{
 		"PASSTHROUGH",
 		"USE_CONFIGURED",
+		"MANUAL",
 	}
 }
 
@@ -7288,6 +7611,7 @@ type WebvttDestinationStyleControl string
 const (
 	WebvttDestinationStyleControlNoStyleData WebvttDestinationStyleControl = "NO_STYLE_DATA"
 	WebvttDestinationStyleControlPassthrough WebvttDestinationStyleControl = "PASSTHROUGH"
+	WebvttDestinationStyleControlManual      WebvttDestinationStyleControl = "MANUAL"
 )
 
 // Values returns all known values for WebvttDestinationStyleControl. Note that
@@ -7299,5 +7623,6 @@ func (WebvttDestinationStyleControl) Values() []WebvttDestinationStyleControl {
 	return []WebvttDestinationStyleControl{
 		"NO_STYLE_DATA",
 		"PASSTHROUGH",
+		"MANUAL",
 	}
 }

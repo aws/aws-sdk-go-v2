@@ -4,11 +4,10 @@ package datazone
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/datazone/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/datazone/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -71,6 +70,48 @@ type CreateProjectInput struct {
 	UserParameters []types.EnvironmentConfigurationUserParameter
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateProjectInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateProjectInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateProjectInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.CreateProjectInput_description, *v.Description)
+	}
+	if v.DomainIdentifier != nil {
+		s.WriteString(schemas.CreateProjectInput_domainIdentifier, *v.DomainIdentifier)
+	}
+	if v.DomainUnitId != nil {
+		s.WriteString(schemas.CreateProjectInput_domainUnitId, *v.DomainUnitId)
+	}
+	if v.GlossaryTerms != nil {
+		serializeGlossaryTerms(s, schemas.CreateProjectInput_glossaryTerms, v.GlossaryTerms)
+	}
+	if v.MembershipAssignments != nil {
+		serializeProjectMembershipAssignments(s, schemas.CreateProjectInput_membershipAssignments, v.MembershipAssignments)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateProjectInput_name, *v.Name)
+	}
+	if v.ProjectCategory != nil {
+		s.WriteString(schemas.CreateProjectInput_projectCategory, *v.ProjectCategory)
+	}
+	if v.ProjectExecutionRole != nil {
+		s.WriteString(schemas.CreateProjectInput_projectExecutionRole, *v.ProjectExecutionRole)
+	}
+	if v.ProjectProfileId != nil {
+		s.WriteString(schemas.CreateProjectInput_projectProfileId, *v.ProjectProfileId)
+	}
+	if v.ResourceTags != nil {
+		serializeTags(s, schemas.CreateProjectInput_resourceTags, v.ResourceTags)
+	}
+	if v.UserParameters != nil {
+		serializeEnvironmentConfigurationUserParametersList(s, schemas.CreateProjectInput_userParameters, v.UserParameters)
+	}
 }
 
 type CreateProjectOutput struct {
@@ -138,77 +179,140 @@ type CreateProjectOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateProjectOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateProjectOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateProjectOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.CreateProjectOutput_createdAt, *v.CreatedAt)
+	}
+	if v.CreatedBy != nil {
+		s.WriteString(schemas.CreateProjectOutput_createdBy, *v.CreatedBy)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateProjectOutput_description, *v.Description)
+	}
+	if v.DomainId != nil {
+		s.WriteString(schemas.CreateProjectOutput_domainId, *v.DomainId)
+	}
+	if v.DomainUnitId != nil {
+		s.WriteString(schemas.CreateProjectOutput_domainUnitId, *v.DomainUnitId)
+	}
+	if v.EnvironmentDeploymentDetails != nil {
+		s.WriteStruct(schemas.CreateProjectOutput_environmentDeploymentDetails)
+		v.EnvironmentDeploymentDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FailureReasons != nil {
+		serializeFailureReasons(s, schemas.CreateProjectOutput_failureReasons, v.FailureReasons)
+	}
+	if v.GlossaryTerms != nil {
+		serializeGlossaryTerms(s, schemas.CreateProjectOutput_glossaryTerms, v.GlossaryTerms)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.CreateProjectOutput_id, *v.Id)
+	}
+	if v.LastUpdatedAt != nil {
+		s.WriteTime(schemas.CreateProjectOutput_lastUpdatedAt, *v.LastUpdatedAt)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateProjectOutput_name, *v.Name)
+	}
+	if v.ProjectCategory != nil {
+		s.WriteString(schemas.CreateProjectOutput_projectCategory, *v.ProjectCategory)
+	}
+	if v.ProjectProfileId != nil {
+		s.WriteString(schemas.CreateProjectOutput_projectProfileId, *v.ProjectProfileId)
+	}
+	if v.ProjectStatus != "" {
+		s.WriteString(schemas.CreateProjectOutput_projectStatus, string(v.ProjectStatus))
+	}
+	if v.ResourceTags != nil {
+		serializeResourceTags(s, schemas.CreateProjectOutput_resourceTags, v.ResourceTags)
+	}
+	if v.UserParameters != nil {
+		serializeEnvironmentConfigurationUserParametersList(s, schemas.CreateProjectOutput_userParameters, v.UserParameters)
+	}
+}
+func (v *CreateProjectOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateProjectOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateProjectOutput_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateProjectOutput_createdAt, v.CreatedAt)
+		case schemas.CreateProjectOutput_createdBy:
+			v.CreatedBy = new(string)
+			return d.ReadString(schemas.CreateProjectOutput_createdBy, v.CreatedBy)
+		case schemas.CreateProjectOutput_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.CreateProjectOutput_description, v.Description)
+		case schemas.CreateProjectOutput_domainId:
+			v.DomainId = new(string)
+			return d.ReadString(schemas.CreateProjectOutput_domainId, v.DomainId)
+		case schemas.CreateProjectOutput_domainUnitId:
+			v.DomainUnitId = new(string)
+			return d.ReadString(schemas.CreateProjectOutput_domainUnitId, v.DomainUnitId)
+		case schemas.CreateProjectOutput_environmentDeploymentDetails:
+			v.EnvironmentDeploymentDetails = &types.EnvironmentDeploymentDetails{}
+			return v.EnvironmentDeploymentDetails.Deserialize(d)
+		case schemas.CreateProjectOutput_failureReasons:
+			return deserializeFailureReasons(d, schemas.CreateProjectOutput_failureReasons, &v.FailureReasons)
+		case schemas.CreateProjectOutput_glossaryTerms:
+			return deserializeGlossaryTerms(d, schemas.CreateProjectOutput_glossaryTerms, &v.GlossaryTerms)
+		case schemas.CreateProjectOutput_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CreateProjectOutput_id, v.Id)
+		case schemas.CreateProjectOutput_lastUpdatedAt:
+			v.LastUpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateProjectOutput_lastUpdatedAt, v.LastUpdatedAt)
+		case schemas.CreateProjectOutput_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CreateProjectOutput_name, v.Name)
+		case schemas.CreateProjectOutput_projectCategory:
+			v.ProjectCategory = new(string)
+			return d.ReadString(schemas.CreateProjectOutput_projectCategory, v.ProjectCategory)
+		case schemas.CreateProjectOutput_projectProfileId:
+			v.ProjectProfileId = new(string)
+			return d.ReadString(schemas.CreateProjectOutput_projectProfileId, v.ProjectProfileId)
+		case schemas.CreateProjectOutput_projectStatus:
+			var ev string
+			if err := d.ReadString(schemas.CreateProjectOutput_projectStatus, &ev); err != nil {
+				return err
+			}
+			v.ProjectStatus = types.ProjectStatus(ev)
+			return nil
+		case schemas.CreateProjectOutput_resourceTags:
+			return deserializeResourceTags(d, schemas.CreateProjectOutput_resourceTags, &v.ResourceTags)
+		case schemas.CreateProjectOutput_userParameters:
+			return deserializeEnvironmentConfigurationUserParametersList(d, schemas.CreateProjectOutput_userParameters, &v.UserParameters)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateProjectMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateProject, schemas.CreateProjectInput, schemas.CreateProjectOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateProject{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateProject, schemas.CreateProjectInput, schemas.CreateProjectOutput), output: &CreateProjectOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateProject{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateProject"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateProjectValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateProject(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -223,22 +327,8 @@ func (c *Client) addOperationCreateProjectMiddlewares(stack *middleware.Stack, o
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateProject(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateProject",
-	}
 }

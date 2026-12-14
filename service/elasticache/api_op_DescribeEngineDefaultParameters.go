@@ -5,10 +5,10 @@ package elasticache
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elasticache/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elasticache/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns the default engine and system parameter information for the specified
@@ -57,6 +57,24 @@ type DescribeEngineDefaultParametersInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeEngineDefaultParametersInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeEngineDefaultParametersMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeEngineDefaultParametersInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CacheParameterGroupFamily != nil {
+		s.WriteString(schemas.DescribeEngineDefaultParametersMessage_CacheParameterGroupFamily, *v.CacheParameterGroupFamily)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.DescribeEngineDefaultParametersMessage_Marker, *v.Marker)
+	}
+	if v.MaxRecords != nil {
+		s.WriteInt32(schemas.DescribeEngineDefaultParametersMessage_MaxRecords, *v.MaxRecords)
+	}
+}
+
 type DescribeEngineDefaultParametersOutput struct {
 
 	// Represents the output of a DescribeEngineDefaultParameters operation.
@@ -68,77 +86,50 @@ type DescribeEngineDefaultParametersOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeEngineDefaultParametersOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeEngineDefaultParametersResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeEngineDefaultParametersOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EngineDefaults != nil {
+		s.WriteStruct(schemas.DescribeEngineDefaultParametersResult_EngineDefaults)
+		v.EngineDefaults.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DescribeEngineDefaultParametersOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeEngineDefaultParametersResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeEngineDefaultParametersResult_EngineDefaults:
+			v.EngineDefaults = &types.EngineDefaults{}
+			return v.EngineDefaults.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeEngineDefaultParametersMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeEngineDefaultParameters, schemas.DescribeEngineDefaultParametersMessage, schemas.DescribeEngineDefaultParametersResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeEngineDefaultParameters{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeEngineDefaultParameters, schemas.DescribeEngineDefaultParametersMessage, schemas.DescribeEngineDefaultParametersResult), output: &DescribeEngineDefaultParametersOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeEngineDefaultParameters{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeEngineDefaultParameters"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeEngineDefaultParametersValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeEngineDefaultParameters(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -151,12 +142,6 @@ func (c *Client) addOperationDescribeEngineDefaultParametersMiddlewares(stack *m
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -269,11 +254,3 @@ type DescribeEngineDefaultParametersAPIClient interface {
 }
 
 var _ DescribeEngineDefaultParametersAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeEngineDefaultParameters(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeEngineDefaultParameters",
-	}
-}

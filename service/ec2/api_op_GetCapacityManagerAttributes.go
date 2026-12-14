@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -40,6 +39,18 @@ type GetCapacityManagerAttributesInput struct {
 	DryRun *bool
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetCapacityManagerAttributesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetCapacityManagerAttributesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetCapacityManagerAttributesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.GetCapacityManagerAttributesRequest_DryRun, *v.DryRun)
+	}
 }
 
 type GetCapacityManagerAttributesOutput struct {
@@ -79,74 +90,89 @@ type GetCapacityManagerAttributesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetCapacityManagerAttributesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetCapacityManagerAttributesResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetCapacityManagerAttributesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CapacityManagerStatus != "" {
+		s.WriteString(schemas.GetCapacityManagerAttributesResult_CapacityManagerStatus, string(v.CapacityManagerStatus))
+	}
+	if v.DataExportCount != nil {
+		s.WriteInt32(schemas.GetCapacityManagerAttributesResult_DataExportCount, *v.DataExportCount)
+	}
+	if v.EarliestDatapointTimestamp != nil {
+		s.WriteTime(schemas.GetCapacityManagerAttributesResult_EarliestDatapointTimestamp, *v.EarliestDatapointTimestamp)
+	}
+	if v.IngestionStatus != "" {
+		s.WriteString(schemas.GetCapacityManagerAttributesResult_IngestionStatus, string(v.IngestionStatus))
+	}
+	if v.IngestionStatusMessage != nil {
+		s.WriteString(schemas.GetCapacityManagerAttributesResult_IngestionStatusMessage, *v.IngestionStatusMessage)
+	}
+	if v.LatestDatapointTimestamp != nil {
+		s.WriteTime(schemas.GetCapacityManagerAttributesResult_LatestDatapointTimestamp, *v.LatestDatapointTimestamp)
+	}
+	if v.OrganizationsAccess != nil {
+		s.WriteBool(schemas.GetCapacityManagerAttributesResult_OrganizationsAccess, *v.OrganizationsAccess)
+	}
+}
+func (v *GetCapacityManagerAttributesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetCapacityManagerAttributesResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetCapacityManagerAttributesResult_CapacityManagerStatus:
+			var ev string
+			if err := d.ReadString(schemas.GetCapacityManagerAttributesResult_CapacityManagerStatus, &ev); err != nil {
+				return err
+			}
+			v.CapacityManagerStatus = types.CapacityManagerStatus(ev)
+			return nil
+		case schemas.GetCapacityManagerAttributesResult_DataExportCount:
+			v.DataExportCount = new(int32)
+			return d.ReadInt32(schemas.GetCapacityManagerAttributesResult_DataExportCount, v.DataExportCount)
+		case schemas.GetCapacityManagerAttributesResult_EarliestDatapointTimestamp:
+			v.EarliestDatapointTimestamp = new(time.Time)
+			return d.ReadTime(schemas.GetCapacityManagerAttributesResult_EarliestDatapointTimestamp, v.EarliestDatapointTimestamp)
+		case schemas.GetCapacityManagerAttributesResult_IngestionStatus:
+			var ev string
+			if err := d.ReadString(schemas.GetCapacityManagerAttributesResult_IngestionStatus, &ev); err != nil {
+				return err
+			}
+			v.IngestionStatus = types.IngestionStatus(ev)
+			return nil
+		case schemas.GetCapacityManagerAttributesResult_IngestionStatusMessage:
+			v.IngestionStatusMessage = new(string)
+			return d.ReadString(schemas.GetCapacityManagerAttributesResult_IngestionStatusMessage, v.IngestionStatusMessage)
+		case schemas.GetCapacityManagerAttributesResult_LatestDatapointTimestamp:
+			v.LatestDatapointTimestamp = new(time.Time)
+			return d.ReadTime(schemas.GetCapacityManagerAttributesResult_LatestDatapointTimestamp, v.LatestDatapointTimestamp)
+		case schemas.GetCapacityManagerAttributesResult_OrganizationsAccess:
+			v.OrganizationsAccess = new(bool)
+			return d.ReadBool(schemas.GetCapacityManagerAttributesResult_OrganizationsAccess, v.OrganizationsAccess)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetCapacityManagerAttributesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetCapacityManagerAttributes, schemas.GetCapacityManagerAttributesRequest, schemas.GetCapacityManagerAttributesResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpGetCapacityManagerAttributes{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetCapacityManagerAttributes, schemas.GetCapacityManagerAttributesRequest, schemas.GetCapacityManagerAttributesResult), output: &GetCapacityManagerAttributesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpGetCapacityManagerAttributes{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetCapacityManagerAttributes"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetCapacityManagerAttributes(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -161,22 +187,8 @@ func (c *Client) addOperationGetCapacityManagerAttributesMiddlewares(stack *midd
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetCapacityManagerAttributes(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetCapacityManagerAttributes",
-	}
 }

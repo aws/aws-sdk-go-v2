@@ -1,0 +1,7 @@
+POST /service/AmazonMemoryDB/operation/UpdateSubnetGroup
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kDescriptiono__Description__oSubnetGroupNames__SubnetGroupName__iSubnetIdsŸj__Member__j__Member__ÿÿ

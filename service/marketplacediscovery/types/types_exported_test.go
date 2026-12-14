@@ -17,17 +17,26 @@ func ExampleFulfillmentOption_outputUsage() {
 	case *types.FulfillmentOptionMemberApiFulfillmentOption:
 		_ = v.Value // Value is types.ApiFulfillmentOption
 
+	case *types.FulfillmentOptionMemberAwsVpcSseConnectFulfillmentOption:
+		_ = v.Value // Value is types.AwsVpcSseConnectFulfillmentOption
+
 	case *types.FulfillmentOptionMemberCloudFormationFulfillmentOption:
 		_ = v.Value // Value is types.CloudFormationFulfillmentOption
 
 	case *types.FulfillmentOptionMemberContainerFulfillmentOption:
 		_ = v.Value // Value is types.ContainerFulfillmentOption
 
+	case *types.FulfillmentOptionMemberDataAsAServiceFulfillmentOption:
+		_ = v.Value // Value is types.DataAsAServiceFulfillmentOption
+
 	case *types.FulfillmentOptionMemberDataExchangeFulfillmentOption:
 		_ = v.Value // Value is types.DataExchangeFulfillmentOption
 
 	case *types.FulfillmentOptionMemberEc2ImageBuilderComponentFulfillmentOption:
 		_ = v.Value // Value is types.Ec2ImageBuilderComponentFulfillmentOption
+
+	case *types.FulfillmentOptionMemberEcrPublicFulfillmentOption:
+		_ = v.Value // Value is types.EcrPublicFulfillmentOption
 
 	case *types.FulfillmentOptionMemberEksAddOnFulfillmentOption:
 		_ = v.Value // Value is types.EksAddOnFulfillmentOption
@@ -37,6 +46,9 @@ func ExampleFulfillmentOption_outputUsage() {
 
 	case *types.FulfillmentOptionMemberProfessionalServicesFulfillmentOption:
 		_ = v.Value // Value is types.ProfessionalServicesFulfillmentOption
+
+	case *types.FulfillmentOptionMemberRtbModuleFulfillmentOption:
+		_ = v.Value // Value is types.RtbModuleFulfillmentOption
 
 	case *types.FulfillmentOptionMemberSaasFulfillmentOption:
 		_ = v.Value // Value is types.SaasFulfillmentOption
@@ -58,7 +70,6 @@ func ExampleFulfillmentOption_outputUsage() {
 
 var _ *types.HelmFulfillmentOption
 var _ *types.AmazonMachineImageFulfillmentOption
-var _ *types.DataExchangeFulfillmentOption
 var _ *types.Ec2ImageBuilderComponentFulfillmentOption
 var _ *types.EksAddOnFulfillmentOption
 var _ *types.SaasFulfillmentOption
@@ -66,8 +77,59 @@ var _ *types.ApiFulfillmentOption
 var _ *types.ProfessionalServicesFulfillmentOption
 var _ *types.SageMakerAlgorithmFulfillmentOption
 var _ *types.ContainerFulfillmentOption
+var _ *types.RtbModuleFulfillmentOption
 var _ *types.SageMakerModelFulfillmentOption
 var _ *types.CloudFormationFulfillmentOption
+var _ *types.EcrPublicFulfillmentOption
+var _ *types.DataExchangeFulfillmentOption
+var _ *types.DataAsAServiceFulfillmentOption
+var _ *types.AwsVpcSseConnectFulfillmentOption
+
+func ExampleListingAttributeResults_outputUsage() {
+	var union types.ListingAttributeResults
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ListingAttributeResultsMemberCaseStudy:
+		_ = v.Value // Value is types.CaseStudy
+
+	case *types.ListingAttributeResultsMemberSpecializationDetail:
+		_ = v.Value // Value is types.SpecializationDetail
+
+	case *types.ListingAttributeResultsMemberTrustCenterCertification:
+		_ = v.Value // Value is types.TrustCenterCertificationAttribute
+
+	case *types.ListingAttributeResultsMemberTrustCenterControl:
+		_ = v.Value // Value is types.TrustCenterControl
+
+	case *types.ListingAttributeResultsMemberTrustCenterDocument:
+		_ = v.Value // Value is types.TrustCenterDocumentAttribute
+
+	case *types.ListingAttributeResultsMemberTrustCenterFaq:
+		_ = v.Value // Value is types.TrustCenterFaqAttribute
+
+	case *types.ListingAttributeResultsMemberTrustCenterSource:
+		_ = v.Value // Value is types.TrustCenterSource
+
+	case *types.ListingAttributeResultsMemberTrustCenterUpdate:
+		_ = v.Value // Value is types.TrustCenterUpdateAttribute
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.TrustCenterDocumentAttribute
+var _ *types.CaseStudy
+var _ *types.TrustCenterControl
+var _ *types.TrustCenterCertificationAttribute
+var _ *types.TrustCenterUpdateAttribute
+var _ types.SpecializationDetail
+var _ *types.TrustCenterSource
+var _ *types.TrustCenterFaqAttribute
 
 func ExampleOfferTerm_outputUsage() {
 	var union types.OfferTerm
@@ -87,6 +149,9 @@ func ExampleOfferTerm_outputUsage() {
 
 	case *types.OfferTermMemberLegalTerm:
 		_ = v.Value // Value is types.LegalTerm
+
+	case *types.OfferTermMemberNetPaymentTerm:
+		_ = v.Value // Value is types.NetPaymentTerm
 
 	case *types.OfferTermMemberPaymentScheduleTerm:
 		_ = v.Value // Value is types.PaymentScheduleTerm
@@ -118,18 +183,41 @@ func ExampleOfferTerm_outputUsage() {
 	}
 }
 
+var _ *types.NetPaymentTerm
 var _ *types.RecurringPaymentTerm
 var _ *types.ValidityTerm
-var _ *types.FreeTrialPricingTerm
-var _ *types.RenewalTerm
 var _ *types.VariablePaymentTerm
-var _ *types.ConfigurableUpfrontPricingTerm
 var _ *types.ByolPricingTerm
-var _ *types.UsageBasedPricingTerm
-var _ *types.PaymentScheduleTerm
 var _ *types.FixedUpfrontPricingTerm
 var _ *types.LegalTerm
 var _ *types.SupportTerm
+var _ *types.FreeTrialPricingTerm
+var _ *types.RenewalTerm
+var _ *types.ConfigurableUpfrontPricingTerm
+var _ *types.UsageBasedPricingTerm
+var _ *types.PaymentScheduleTerm
+
+func ExamplePriceIncrease_outputUsage() {
+	var union types.PriceIncrease
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.PriceIncreaseMemberFixedPercentage:
+		_ = v.Value // Value is types.FixedPercentage
+
+	case *types.PriceIncreaseMemberPercentageRange:
+		_ = v.Value // Value is types.PercentageRange
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.PercentageRange
+var _ *types.FixedPercentage
 
 func ExamplePromotionalMedia_outputUsage() {
 	var union types.PromotionalMedia
@@ -152,3 +240,61 @@ func ExamplePromotionalMedia_outputUsage() {
 
 var _ *types.PromotionalEmbeddedImage
 var _ *types.PromotionalEmbeddedVideo
+
+func ExampleSaasDeploymentTemplate_outputUsage() {
+	var union types.SaasDeploymentTemplate
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.SaasDeploymentTemplateMemberCloudFormationDeploymentTemplate:
+		_ = v.Value // Value is types.SaasCloudFormationDeploymentTemplate
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.SaasCloudFormationDeploymentTemplate
+
+func ExampleSpecializationDetail_outputUsage() {
+	var union types.SpecializationDetail
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.SpecializationDetailMemberSpecialization:
+		_ = v.Value // Value is types.Specialization
+
+	case *types.SpecializationDetailMemberSpecializationCategory:
+		_ = v.Value // Value is types.SpecializationCategory
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.SpecializationCategory
+var _ *types.Specialization
+
+func ExampleTermTemplate_outputUsage() {
+	var union types.TermTemplate
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.TermTemplateMemberPaymentScheduleTermTemplate:
+		_ = v.Value // Value is types.PaymentScheduleTermTemplate
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.PaymentScheduleTermTemplate

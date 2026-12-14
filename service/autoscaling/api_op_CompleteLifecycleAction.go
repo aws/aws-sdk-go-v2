@@ -4,10 +4,9 @@ package autoscaling
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/autoscaling/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Completes the lifecycle action for the specified token or instance with the
@@ -84,6 +83,52 @@ type CompleteLifecycleActionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CompleteLifecycleActionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CompleteLifecycleActionType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CompleteLifecycleActionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoScalingGroupName != nil {
+		s.WriteString(schemas.CompleteLifecycleActionType_AutoScalingGroupName, *v.AutoScalingGroupName)
+	}
+	if v.InstanceId != nil {
+		s.WriteString(schemas.CompleteLifecycleActionType_InstanceId, *v.InstanceId)
+	}
+	if v.LifecycleActionResult != nil {
+		s.WriteString(schemas.CompleteLifecycleActionType_LifecycleActionResult, *v.LifecycleActionResult)
+	}
+	if v.LifecycleActionToken != nil {
+		s.WriteString(schemas.CompleteLifecycleActionType_LifecycleActionToken, *v.LifecycleActionToken)
+	}
+	if v.LifecycleHookName != nil {
+		s.WriteString(schemas.CompleteLifecycleActionType_LifecycleHookName, *v.LifecycleHookName)
+	}
+}
+func (v *CompleteLifecycleActionInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CompleteLifecycleActionType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CompleteLifecycleActionType_AutoScalingGroupName:
+			v.AutoScalingGroupName = new(string)
+			return d.ReadString(schemas.CompleteLifecycleActionType_AutoScalingGroupName, v.AutoScalingGroupName)
+		case schemas.CompleteLifecycleActionType_InstanceId:
+			v.InstanceId = new(string)
+			return d.ReadString(schemas.CompleteLifecycleActionType_InstanceId, v.InstanceId)
+		case schemas.CompleteLifecycleActionType_LifecycleActionResult:
+			v.LifecycleActionResult = new(string)
+			return d.ReadString(schemas.CompleteLifecycleActionType_LifecycleActionResult, v.LifecycleActionResult)
+		case schemas.CompleteLifecycleActionType_LifecycleActionToken:
+			v.LifecycleActionToken = new(string)
+			return d.ReadString(schemas.CompleteLifecycleActionType_LifecycleActionToken, v.LifecycleActionToken)
+		case schemas.CompleteLifecycleActionType_LifecycleHookName:
+			v.LifecycleHookName = new(string)
+			return d.ReadString(schemas.CompleteLifecycleActionType_LifecycleHookName, v.LifecycleHookName)
+		}
+		return nil
+	})
+}
+
 type CompleteLifecycleActionOutput struct {
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -91,77 +136,42 @@ type CompleteLifecycleActionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CompleteLifecycleActionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CompleteLifecycleActionAnswer)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CompleteLifecycleActionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *CompleteLifecycleActionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CompleteLifecycleActionAnswer, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCompleteLifecycleActionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CompleteLifecycleAction, schemas.CompleteLifecycleActionType, schemas.CompleteLifecycleActionAnswer)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpCompleteLifecycleAction{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CompleteLifecycleAction, schemas.CompleteLifecycleActionType, schemas.CompleteLifecycleActionAnswer), output: &CompleteLifecycleActionOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpCompleteLifecycleAction{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CompleteLifecycleAction"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCompleteLifecycleActionValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCompleteLifecycleAction(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -176,22 +186,8 @@ func (c *Client) addOperationCompleteLifecycleActionMiddlewares(stack *middlewar
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCompleteLifecycleAction(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CompleteLifecycleAction",
-	}
 }

@@ -1,0 +1,5 @@
+PATCH /notebooks/__NotebookId__/metadata
+
+Content-Type: application/json
+
+{"ClientRequestToken":"__ClientRequestToken__","Name":"__Name__"}

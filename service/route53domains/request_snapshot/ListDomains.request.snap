@@ -1,0 +1,7 @@
+POST /service/Route53Domains_v20140515/operation/ListDomains
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿pFilterConditionsŸ¿dNamejDomainNamehOperatorbLEfValuesŸj__Member__j__Member__ÿÿ¿dNamejDomainNamehOperatorbLEfValuesŸj__Member__j__Member__ÿÿÿfMarkerj__Marker__hMaxItemsmSortCondition¿dNamejDomainNameiSortOrdercASCÿÿ

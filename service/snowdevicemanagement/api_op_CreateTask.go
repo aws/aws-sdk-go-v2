@@ -5,10 +5,10 @@ package snowdevicemanagement
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/snowdevicemanagement/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/snowdevicemanagement/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Instructs one or more devices to start a task, such as unlocking or rebooting.
@@ -52,6 +52,49 @@ type CreateTaskInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateTaskInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTaskInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTaskInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateTaskInput_clientToken, *v.ClientToken)
+	}
+	if v.Command != nil {
+		serializeCommand(s, schemas.CreateTaskInput_command, v.Command)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateTaskInput_description, *v.Description)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateTaskInput_tags, v.Tags)
+	}
+	if v.Targets != nil {
+		serializeTargetList(s, schemas.CreateTaskInput_targets, v.Targets)
+	}
+}
+func (v *CreateTaskInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateTaskInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateTaskInput_clientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.CreateTaskInput_clientToken, v.ClientToken)
+		case schemas.CreateTaskInput_command:
+			return deserializeCommand(d, schemas.CreateTaskInput_command, &v.Command)
+		case schemas.CreateTaskInput_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.CreateTaskInput_description, v.Description)
+		case schemas.CreateTaskInput_tags:
+			return deserializeTagMap(d, schemas.CreateTaskInput_tags, &v.Tags)
+		case schemas.CreateTaskInput_targets:
+			return deserializeTargetList(d, schemas.CreateTaskInput_targets, &v.Targets)
+		}
+		return nil
+	})
+}
+
 type CreateTaskOutput struct {
 
 	// The Amazon Resource Name (ARN) of the task that you created.
@@ -66,65 +109,48 @@ type CreateTaskOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateTaskOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTaskOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTaskOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TaskArn != nil {
+		s.WriteString(schemas.CreateTaskOutput_taskArn, *v.TaskArn)
+	}
+	if v.TaskId != nil {
+		s.WriteString(schemas.CreateTaskOutput_taskId, *v.TaskId)
+	}
+}
+func (v *CreateTaskOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateTaskOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateTaskOutput_taskArn:
+			v.TaskArn = new(string)
+			return d.ReadString(schemas.CreateTaskOutput_taskArn, v.TaskArn)
+		case schemas.CreateTaskOutput_taskId:
+			v.TaskId = new(string)
+			return d.ReadString(schemas.CreateTaskOutput_taskId, v.TaskId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateTaskMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTask, schemas.CreateTaskInput, schemas.CreateTaskOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateTask{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTask, schemas.CreateTaskInput, schemas.CreateTaskOutput), output: &CreateTaskOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateTask{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateTask"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -134,12 +160,6 @@ func (c *Client) addOperationCreateTaskMiddlewares(stack *middleware.Stack, opti
 		return err
 	}
 	if err = addOpCreateTaskValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateTask(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -152,12 +172,6 @@ func (c *Client) addOperationCreateTaskMiddlewares(stack *middleware.Stack, opti
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -197,12 +211,4 @@ func (m *idempotencyToken_initializeOpCreateTask) HandleInitialize(ctx context.C
 }
 func addIdempotencyToken_opCreateTaskMiddleware(stack *middleware.Stack, cfg Options) error {
 	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateTask{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
-}
-
-func newServiceMetadataMiddleware_opCreateTask(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateTask",
-	}
 }

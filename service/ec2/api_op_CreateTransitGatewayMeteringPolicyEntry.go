@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates an entry in a transit gateway metering policy to define traffic
@@ -87,6 +86,54 @@ type CreateTransitGatewayMeteringPolicyEntryInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateTransitGatewayMeteringPolicyEntryInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTransitGatewayMeteringPolicyEntryRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTransitGatewayMeteringPolicyEntryInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationCidrBlock != nil {
+		s.WriteString(schemas.CreateTransitGatewayMeteringPolicyEntryRequest_DestinationCidrBlock, *v.DestinationCidrBlock)
+	}
+	if v.DestinationPortRange != nil {
+		s.WriteString(schemas.CreateTransitGatewayMeteringPolicyEntryRequest_DestinationPortRange, *v.DestinationPortRange)
+	}
+	if v.DestinationTransitGatewayAttachmentId != nil {
+		s.WriteString(schemas.CreateTransitGatewayMeteringPolicyEntryRequest_DestinationTransitGatewayAttachmentId, *v.DestinationTransitGatewayAttachmentId)
+	}
+	if v.DestinationTransitGatewayAttachmentType != "" {
+		s.WriteString(schemas.CreateTransitGatewayMeteringPolicyEntryRequest_DestinationTransitGatewayAttachmentType, string(v.DestinationTransitGatewayAttachmentType))
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateTransitGatewayMeteringPolicyEntryRequest_DryRun, *v.DryRun)
+	}
+	if v.MeteredAccount != "" {
+		s.WriteString(schemas.CreateTransitGatewayMeteringPolicyEntryRequest_MeteredAccount, string(v.MeteredAccount))
+	}
+	if v.PolicyRuleNumber != nil {
+		s.WriteInt32(schemas.CreateTransitGatewayMeteringPolicyEntryRequest_PolicyRuleNumber, *v.PolicyRuleNumber)
+	}
+	if v.Protocol != nil {
+		s.WriteString(schemas.CreateTransitGatewayMeteringPolicyEntryRequest_Protocol, *v.Protocol)
+	}
+	if v.SourceCidrBlock != nil {
+		s.WriteString(schemas.CreateTransitGatewayMeteringPolicyEntryRequest_SourceCidrBlock, *v.SourceCidrBlock)
+	}
+	if v.SourcePortRange != nil {
+		s.WriteString(schemas.CreateTransitGatewayMeteringPolicyEntryRequest_SourcePortRange, *v.SourcePortRange)
+	}
+	if v.SourceTransitGatewayAttachmentId != nil {
+		s.WriteString(schemas.CreateTransitGatewayMeteringPolicyEntryRequest_SourceTransitGatewayAttachmentId, *v.SourceTransitGatewayAttachmentId)
+	}
+	if v.SourceTransitGatewayAttachmentType != "" {
+		s.WriteString(schemas.CreateTransitGatewayMeteringPolicyEntryRequest_SourceTransitGatewayAttachmentType, string(v.SourceTransitGatewayAttachmentType))
+	}
+	if v.TransitGatewayMeteringPolicyId != nil {
+		s.WriteString(schemas.CreateTransitGatewayMeteringPolicyEntryRequest_TransitGatewayMeteringPolicyId, *v.TransitGatewayMeteringPolicyId)
+	}
+}
+
 type CreateTransitGatewayMeteringPolicyEntryOutput struct {
 
 	// Information about the created transit gateway metering policy entry.
@@ -98,77 +145,50 @@ type CreateTransitGatewayMeteringPolicyEntryOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateTransitGatewayMeteringPolicyEntryOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTransitGatewayMeteringPolicyEntryResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTransitGatewayMeteringPolicyEntryOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TransitGatewayMeteringPolicyEntry != nil {
+		s.WriteStruct(schemas.CreateTransitGatewayMeteringPolicyEntryResult_TransitGatewayMeteringPolicyEntry)
+		v.TransitGatewayMeteringPolicyEntry.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateTransitGatewayMeteringPolicyEntryOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateTransitGatewayMeteringPolicyEntryResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateTransitGatewayMeteringPolicyEntryResult_TransitGatewayMeteringPolicyEntry:
+			v.TransitGatewayMeteringPolicyEntry = &types.TransitGatewayMeteringPolicyEntry{}
+			return v.TransitGatewayMeteringPolicyEntry.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateTransitGatewayMeteringPolicyEntryMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTransitGatewayMeteringPolicyEntry, schemas.CreateTransitGatewayMeteringPolicyEntryRequest, schemas.CreateTransitGatewayMeteringPolicyEntryResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateTransitGatewayMeteringPolicyEntry{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTransitGatewayMeteringPolicyEntry, schemas.CreateTransitGatewayMeteringPolicyEntryRequest, schemas.CreateTransitGatewayMeteringPolicyEntryResult), output: &CreateTransitGatewayMeteringPolicyEntryOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateTransitGatewayMeteringPolicyEntry{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "CreateTransitGatewayMeteringPolicyEntry"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateTransitGatewayMeteringPolicyEntryValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opCreateTransitGatewayMeteringPolicyEntry(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -183,22 +203,8 @@ func (c *Client) addOperationCreateTransitGatewayMeteringPolicyEntryMiddlewares(
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opCreateTransitGatewayMeteringPolicyEntry(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "CreateTransitGatewayMeteringPolicyEntry",
-	}
 }

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DisableAllowedImagesSettingsResponse><allowedImagesSettingsState>disabled</allowedImagesSettingsState></DisableAllowedImagesSettingsResponse>

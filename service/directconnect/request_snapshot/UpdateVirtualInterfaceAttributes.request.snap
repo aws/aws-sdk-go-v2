@@ -1,0 +1,7 @@
+POST /service/OvertureService/operation/UpdateVirtualInterfaceAttributes
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nenableSiteLinkõcmtuxprefixPoolAllocatedCountIpv4xprefixPoolAllocatedCountIpv6irateLimitm__RateLimit__rvirtualInterfaceIdv__VirtualInterfaceId__tvirtualInterfaceNamex__VirtualInterfaceName__ÿ

@@ -1,0 +1,5 @@
+POST /UpdateTraceSegmentDestination
+
+Content-Type: application/json
+
+{"CloudWatchLogsConfiguration":{"SpansLogGroupKmsKeyId":"__SpansLogGroupKmsKeyId__"},"Destination":"XRay"}

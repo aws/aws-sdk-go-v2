@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Describes a System Integrity Protection (SIP) modification task or volume
@@ -70,6 +70,30 @@ type DescribeMacModificationTasksInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeMacModificationTasksInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeMacModificationTasksRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeMacModificationTasksInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeMacModificationTasksRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeMacModificationTasksRequest_Filters, v.Filters)
+	}
+	if v.MacModificationTaskIds != nil {
+		serializeMacModificationTaskIdList(s, schemas.DescribeMacModificationTasksRequest_MacModificationTaskIds, v.MacModificationTaskIds)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeMacModificationTasksRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeMacModificationTasksRequest_NextToken, *v.NextToken)
+	}
+}
+
 type DescribeMacModificationTasksOutput struct {
 
 	// Information about the tasks.
@@ -85,74 +109,50 @@ type DescribeMacModificationTasksOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeMacModificationTasksOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeMacModificationTasksResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeMacModificationTasksOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MacModificationTasks != nil {
+		serializeMacModificationTaskList(s, schemas.DescribeMacModificationTasksResult_MacModificationTasks, v.MacModificationTasks)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeMacModificationTasksResult_NextToken, *v.NextToken)
+	}
+}
+func (v *DescribeMacModificationTasksOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeMacModificationTasksResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeMacModificationTasksResult_MacModificationTasks:
+			return deserializeMacModificationTaskList(d, schemas.DescribeMacModificationTasksResult_MacModificationTasks, &v.MacModificationTasks)
+		case schemas.DescribeMacModificationTasksResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeMacModificationTasksResult_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeMacModificationTasksMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeMacModificationTasks, schemas.DescribeMacModificationTasksRequest, schemas.DescribeMacModificationTasksResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeMacModificationTasks{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeMacModificationTasks, schemas.DescribeMacModificationTasksRequest, schemas.DescribeMacModificationTasksResult), output: &DescribeMacModificationTasksOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeMacModificationTasks{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeMacModificationTasks"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeMacModificationTasks(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -165,12 +165,6 @@ func (c *Client) addOperationDescribeMacModificationTasksMiddlewares(stack *midd
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -277,11 +271,3 @@ type DescribeMacModificationTasksAPIClient interface {
 }
 
 var _ DescribeMacModificationTasksAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeMacModificationTasks(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeMacModificationTasks",
-	}
-}

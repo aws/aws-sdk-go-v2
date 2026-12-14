@@ -5,10 +5,10 @@ package rds
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns information about a snapshot or cluster export to Amazon S3. This API
@@ -87,6 +87,33 @@ type DescribeExportTasksInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeExportTasksInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeExportTasksMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeExportTasksInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExportTaskIdentifier != nil {
+		s.WriteString(schemas.DescribeExportTasksMessage_ExportTaskIdentifier, *v.ExportTaskIdentifier)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeExportTasksMessage_Filters, v.Filters)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.DescribeExportTasksMessage_Marker, *v.Marker)
+	}
+	if v.MaxRecords != nil {
+		s.WriteInt32(schemas.DescribeExportTasksMessage_MaxRecords, *v.MaxRecords)
+	}
+	if v.SourceArn != nil {
+		s.WriteString(schemas.DescribeExportTasksMessage_SourceArn, *v.SourceArn)
+	}
+	if v.SourceType != "" {
+		s.WriteString(schemas.DescribeExportTasksMessage_SourceType, string(v.SourceType))
+	}
+}
+
 type DescribeExportTasksOutput struct {
 
 	// Information about an export of a snapshot or cluster to Amazon S3.
@@ -103,77 +130,53 @@ type DescribeExportTasksOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeExportTasksOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExportTasksMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeExportTasksOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExportTasks != nil {
+		serializeExportTasksList(s, schemas.ExportTasksMessage_ExportTasks, v.ExportTasks)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.ExportTasksMessage_Marker, *v.Marker)
+	}
+}
+func (v *DescribeExportTasksOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExportTasksMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExportTasksMessage_ExportTasks:
+			return deserializeExportTasksList(d, schemas.ExportTasksMessage_ExportTasks, &v.ExportTasks)
+		case schemas.ExportTasksMessage_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.ExportTasksMessage_Marker, v.Marker)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeExportTasksMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeExportTasks, schemas.DescribeExportTasksMessage, schemas.ExportTasksMessage)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeExportTasks{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeExportTasks, schemas.DescribeExportTasksMessage, schemas.ExportTasksMessage), output: &DescribeExportTasksOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeExportTasks{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeExportTasks"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeExportTasksValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeExportTasks(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -186,12 +189,6 @@ func (c *Client) addOperationDescribeExportTasksMiddlewares(stack *middleware.St
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -300,11 +297,3 @@ type DescribeExportTasksAPIClient interface {
 }
 
 var _ DescribeExportTasksAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeExportTasks(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeExportTasks",
-	}
-}

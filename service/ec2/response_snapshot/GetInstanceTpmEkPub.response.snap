@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetInstanceTpmEkPubResponse><instanceId>__InstanceId__</instanceId><keyFormat>der</keyFormat><keyType>rsa-2048</keyType><keyValue>__KeyValue__</keyValue></GetInstanceTpmEkPubResponse>

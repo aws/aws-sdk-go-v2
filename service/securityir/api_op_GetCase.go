@@ -4,11 +4,10 @@ package securityir
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/securityir/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/securityir/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -36,6 +35,18 @@ type GetCaseInput struct {
 	CaseId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetCaseInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetCaseRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetCaseInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CaseId != nil {
+		s.WriteString(schemas.GetCaseRequest_caseId, *v.CaseId)
+	}
 }
 
 type GetCaseOutput struct {
@@ -114,77 +125,175 @@ type GetCaseOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetCaseOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetCaseResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetCaseOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActualIncidentStartDate != nil {
+		s.WriteTime(schemas.GetCaseResponse_actualIncidentStartDate, *v.ActualIncidentStartDate)
+	}
+	if v.CaseArn != nil {
+		s.WriteString(schemas.GetCaseResponse_caseArn, *v.CaseArn)
+	}
+	if v.CaseAttachments != nil {
+		serializeCaseAttachmentsList(s, schemas.GetCaseResponse_caseAttachments, v.CaseAttachments)
+	}
+	if v.CaseMetadata != nil {
+		serializeCaseMetadata(s, schemas.GetCaseResponse_caseMetadata, v.CaseMetadata)
+	}
+	if v.CaseStatus != "" {
+		s.WriteString(schemas.GetCaseResponse_caseStatus, string(v.CaseStatus))
+	}
+	if v.ClosedDate != nil {
+		s.WriteTime(schemas.GetCaseResponse_closedDate, *v.ClosedDate)
+	}
+	if v.ClosureCode != "" {
+		s.WriteString(schemas.GetCaseResponse_closureCode, string(v.ClosureCode))
+	}
+	if v.CreatedDate != nil {
+		s.WriteTime(schemas.GetCaseResponse_createdDate, *v.CreatedDate)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.GetCaseResponse_description, *v.Description)
+	}
+	if v.EngagementType != "" {
+		s.WriteString(schemas.GetCaseResponse_engagementType, string(v.EngagementType))
+	}
+	if v.ImpactedAccounts != nil {
+		serializeImpactedAccounts(s, schemas.GetCaseResponse_impactedAccounts, v.ImpactedAccounts)
+	}
+	if v.ImpactedAwsRegions != nil {
+		serializeImpactedAwsRegionList(s, schemas.GetCaseResponse_impactedAwsRegions, v.ImpactedAwsRegions)
+	}
+	if v.ImpactedServices != nil {
+		serializeImpactedServicesList(s, schemas.GetCaseResponse_impactedServices, v.ImpactedServices)
+	}
+	if v.LastUpdatedDate != nil {
+		s.WriteTime(schemas.GetCaseResponse_lastUpdatedDate, *v.LastUpdatedDate)
+	}
+	if v.PendingAction != "" {
+		s.WriteString(schemas.GetCaseResponse_pendingAction, string(v.PendingAction))
+	}
+	if v.ReportedIncidentStartDate != nil {
+		s.WriteTime(schemas.GetCaseResponse_reportedIncidentStartDate, *v.ReportedIncidentStartDate)
+	}
+	if v.ResolverType != "" {
+		s.WriteString(schemas.GetCaseResponse_resolverType, string(v.ResolverType))
+	}
+	if v.ThreatActorIpAddresses != nil {
+		serializeThreatActorIpList(s, schemas.GetCaseResponse_threatActorIpAddresses, v.ThreatActorIpAddresses)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.GetCaseResponse_title, *v.Title)
+	}
+	if v.Watchers != nil {
+		serializeWatchers(s, schemas.GetCaseResponse_watchers, v.Watchers)
+	}
+}
+func (v *GetCaseOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetCaseResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetCaseResponse_actualIncidentStartDate:
+			v.ActualIncidentStartDate = new(time.Time)
+			return d.ReadTime(schemas.GetCaseResponse_actualIncidentStartDate, v.ActualIncidentStartDate)
+		case schemas.GetCaseResponse_caseArn:
+			v.CaseArn = new(string)
+			return d.ReadString(schemas.GetCaseResponse_caseArn, v.CaseArn)
+		case schemas.GetCaseResponse_caseAttachments:
+			return deserializeCaseAttachmentsList(d, schemas.GetCaseResponse_caseAttachments, &v.CaseAttachments)
+		case schemas.GetCaseResponse_caseMetadata:
+			return deserializeCaseMetadata(d, schemas.GetCaseResponse_caseMetadata, &v.CaseMetadata)
+		case schemas.GetCaseResponse_caseStatus:
+			var ev string
+			if err := d.ReadString(schemas.GetCaseResponse_caseStatus, &ev); err != nil {
+				return err
+			}
+			v.CaseStatus = types.CaseStatus(ev)
+			return nil
+		case schemas.GetCaseResponse_closedDate:
+			v.ClosedDate = new(time.Time)
+			return d.ReadTime(schemas.GetCaseResponse_closedDate, v.ClosedDate)
+		case schemas.GetCaseResponse_closureCode:
+			var ev string
+			if err := d.ReadString(schemas.GetCaseResponse_closureCode, &ev); err != nil {
+				return err
+			}
+			v.ClosureCode = types.ClosureCode(ev)
+			return nil
+		case schemas.GetCaseResponse_createdDate:
+			v.CreatedDate = new(time.Time)
+			return d.ReadTime(schemas.GetCaseResponse_createdDate, v.CreatedDate)
+		case schemas.GetCaseResponse_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.GetCaseResponse_description, v.Description)
+		case schemas.GetCaseResponse_engagementType:
+			var ev string
+			if err := d.ReadString(schemas.GetCaseResponse_engagementType, &ev); err != nil {
+				return err
+			}
+			v.EngagementType = types.EngagementType(ev)
+			return nil
+		case schemas.GetCaseResponse_impactedAccounts:
+			return deserializeImpactedAccounts(d, schemas.GetCaseResponse_impactedAccounts, &v.ImpactedAccounts)
+		case schemas.GetCaseResponse_impactedAwsRegions:
+			return deserializeImpactedAwsRegionList(d, schemas.GetCaseResponse_impactedAwsRegions, &v.ImpactedAwsRegions)
+		case schemas.GetCaseResponse_impactedServices:
+			return deserializeImpactedServicesList(d, schemas.GetCaseResponse_impactedServices, &v.ImpactedServices)
+		case schemas.GetCaseResponse_lastUpdatedDate:
+			v.LastUpdatedDate = new(time.Time)
+			return d.ReadTime(schemas.GetCaseResponse_lastUpdatedDate, v.LastUpdatedDate)
+		case schemas.GetCaseResponse_pendingAction:
+			var ev string
+			if err := d.ReadString(schemas.GetCaseResponse_pendingAction, &ev); err != nil {
+				return err
+			}
+			v.PendingAction = types.PendingAction(ev)
+			return nil
+		case schemas.GetCaseResponse_reportedIncidentStartDate:
+			v.ReportedIncidentStartDate = new(time.Time)
+			return d.ReadTime(schemas.GetCaseResponse_reportedIncidentStartDate, v.ReportedIncidentStartDate)
+		case schemas.GetCaseResponse_resolverType:
+			var ev string
+			if err := d.ReadString(schemas.GetCaseResponse_resolverType, &ev); err != nil {
+				return err
+			}
+			v.ResolverType = types.ResolverType(ev)
+			return nil
+		case schemas.GetCaseResponse_threatActorIpAddresses:
+			return deserializeThreatActorIpList(d, schemas.GetCaseResponse_threatActorIpAddresses, &v.ThreatActorIpAddresses)
+		case schemas.GetCaseResponse_title:
+			v.Title = new(string)
+			return d.ReadString(schemas.GetCaseResponse_title, v.Title)
+		case schemas.GetCaseResponse_watchers:
+			return deserializeWatchers(d, schemas.GetCaseResponse_watchers, &v.Watchers)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetCaseMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetCase, schemas.GetCaseRequest, schemas.GetCaseResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetCase{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetCase, schemas.GetCaseRequest, schemas.GetCaseResponse), output: &GetCaseOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetCase{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetCase"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetCaseValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetCase(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -199,22 +308,8 @@ func (c *Client) addOperationGetCaseMiddlewares(stack *middleware.Stack, options
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetCase(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetCase",
-	}
 }

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateFlowLogsResponse><clientToken>__ClientToken__</clientToken><flowLogIdSet><item>__Member__</item><item>__Member__</item></flowLogIdSet><unsuccessful><item><error><code>__Code__</code><message>__Message__</message></error><resourceId>__ResourceId__</resourceId></item><item><error><code>__Code__</code><message>__Message__</message></error><resourceId>__ResourceId__</resourceId></item></unsuccessful></CreateFlowLogsResponse>

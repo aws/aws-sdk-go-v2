@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -67,6 +67,39 @@ type DescribeNetworkInsightsAnalysesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeNetworkInsightsAnalysesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeNetworkInsightsAnalysesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeNetworkInsightsAnalysesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnalysisEndTime != nil {
+		s.WriteTime(schemas.DescribeNetworkInsightsAnalysesRequest_AnalysisEndTime, *v.AnalysisEndTime)
+	}
+	if v.AnalysisStartTime != nil {
+		s.WriteTime(schemas.DescribeNetworkInsightsAnalysesRequest_AnalysisStartTime, *v.AnalysisStartTime)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeNetworkInsightsAnalysesRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeNetworkInsightsAnalysesRequest_Filters, v.Filters)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeNetworkInsightsAnalysesRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NetworkInsightsAnalysisIds != nil {
+		serializeNetworkInsightsAnalysisIdList(s, schemas.DescribeNetworkInsightsAnalysesRequest_NetworkInsightsAnalysisIds, v.NetworkInsightsAnalysisIds)
+	}
+	if v.NetworkInsightsPathId != nil {
+		s.WriteString(schemas.DescribeNetworkInsightsAnalysesRequest_NetworkInsightsPathId, *v.NetworkInsightsPathId)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeNetworkInsightsAnalysesRequest_NextToken, *v.NextToken)
+	}
+}
+
 type DescribeNetworkInsightsAnalysesOutput struct {
 
 	// Information about the network insights analyses.
@@ -82,74 +115,50 @@ type DescribeNetworkInsightsAnalysesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeNetworkInsightsAnalysesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeNetworkInsightsAnalysesResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeNetworkInsightsAnalysesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NetworkInsightsAnalyses != nil {
+		serializeNetworkInsightsAnalysisList(s, schemas.DescribeNetworkInsightsAnalysesResult_NetworkInsightsAnalyses, v.NetworkInsightsAnalyses)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeNetworkInsightsAnalysesResult_NextToken, *v.NextToken)
+	}
+}
+func (v *DescribeNetworkInsightsAnalysesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeNetworkInsightsAnalysesResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeNetworkInsightsAnalysesResult_NetworkInsightsAnalyses:
+			return deserializeNetworkInsightsAnalysisList(d, schemas.DescribeNetworkInsightsAnalysesResult_NetworkInsightsAnalyses, &v.NetworkInsightsAnalyses)
+		case schemas.DescribeNetworkInsightsAnalysesResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeNetworkInsightsAnalysesResult_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeNetworkInsightsAnalysesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeNetworkInsightsAnalyses, schemas.DescribeNetworkInsightsAnalysesRequest, schemas.DescribeNetworkInsightsAnalysesResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeNetworkInsightsAnalyses{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeNetworkInsightsAnalyses, schemas.DescribeNetworkInsightsAnalysesRequest, schemas.DescribeNetworkInsightsAnalysesResult), output: &DescribeNetworkInsightsAnalysesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeNetworkInsightsAnalyses{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeNetworkInsightsAnalyses"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeNetworkInsightsAnalyses(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -162,12 +171,6 @@ func (c *Client) addOperationDescribeNetworkInsightsAnalysesMiddlewares(stack *m
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -272,11 +275,3 @@ type DescribeNetworkInsightsAnalysesAPIClient interface {
 }
 
 var _ DescribeNetworkInsightsAnalysesAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeNetworkInsightsAnalyses(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeNetworkInsightsAnalyses",
-	}
-}

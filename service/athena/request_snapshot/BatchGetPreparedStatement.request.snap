@@ -1,0 +1,5 @@
+POST /workgroups/__WorkGroup__/batch-get-prepared-statements
+
+Content-Type: application/json
+
+{"PreparedStatementNames":["__Member__","__Member__"]}

@@ -1,0 +1,5 @@
+PATCH /capacity-reservations/__Name__
+
+Content-Type: application/json
+
+{"TargetDpus":1}

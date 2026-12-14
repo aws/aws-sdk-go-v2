@@ -7,7 +7,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
-	"io/ioutil"
+	"io"
 	"net/http"
 	"strings"
 	"testing"
@@ -18,7 +18,7 @@ func TestClient_resolveRetryOptions(t *testing.T) {
 		return &http.Response{
 			StatusCode: 200,
 			Header:     http.Header{},
-			Body:       ioutil.NopCloser(strings.NewReader("")),
+			Body:       io.NopCloser(strings.NewReader("")),
 		}, nil
 	})
 
@@ -35,8 +35,8 @@ func TestClient_resolveRetryOptions(t *testing.T) {
 		"defaults": {
 			defaultsMode:            aws.DefaultsModeStandard,
 			expectClientRetryMode:   aws.RetryModeStandard,
-			expectClientMaxAttempts: 3,
-			expectOpMaxAttempts:     3,
+			expectClientMaxAttempts: 4,
+			expectOpMaxAttempts:     4,
 		},
 		"custom default retry": {
 			retryMode:               aws.RetryModeAdaptive,

@@ -4,15 +4,30 @@ package ssoadmin
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ssoadmin/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ssoadmin/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Update the details for the instance of IAM Identity Center that is owned by the
 // Amazon Web Services account.
+//
+// In a single UpdateInstance request, you can perform only one of the following
+// operations:
+//
+//   - Update the encryption configuration of the instance by specifying
+//     EncryptionConfiguration .
+//
+//   - Enable permission sets for the instance by specifying PermissionSetsEnabled .
+//
+//   - Update the network configuration of the instance by specifying
+//     NetworkConfiguration .
+//
+// A request that specifies more than one of EncryptionConfiguration ,
+// PermissionSetsEnabled , and NetworkConfiguration returns a ValidationException .
+// To perform more than one of these operations, call UpdateInstance separately
+// for each. The calls can be made in parallel.
 func (c *Client) UpdateInstance(ctx context.Context, params *UpdateInstanceInput, optFns ...func(*Options)) (*UpdateInstanceOutput, error) {
 	if params == nil {
 		params = &UpdateInstanceInput{}
@@ -40,12 +55,61 @@ type UpdateInstanceInput struct {
 	// Specifies the encryption configuration for your IAM Identity Center instance.
 	// You can use this to configure customer managed KMS keys or Amazon Web Services
 	// owned KMS keys for encrypting your instance data.
+	//
+	// You can't set more than one of EncryptionConfiguration , PermissionSetsEnabled ,
+	// and NetworkConfiguration in the same request. To configure more than one of
+	// them, make a separate UpdateInstance call for each. These calls can be made in
+	// parallel.
 	EncryptionConfiguration *types.EncryptionConfiguration
 
 	// Updates the instance name.
 	Name *string
 
+	// Specifies the network access controls for your Identity Center instance. Use
+	// this to require that access to your instance and to applications originates from
+	// VPC endpoints, and to optionally restrict which VPCs are permitted, allow
+	// specific IP address ranges that bypass the VPC endpoint requirement, or exempt
+	// specific applications from the controls.
+	//
+	// If you omit NetworkConfiguration , the stored network configuration is
+	// preserved. If you specify NetworkConfiguration , it replaces the stored network
+	// configuration in its entirety. Any list that you omit from the object, or
+	// include as an empty list, is cleared.
+	NetworkConfiguration *types.NetworkConfigurationInfo
+
+	// Enables permission sets for this Identity Center instance. The only accepted
+	// value is true . After permission sets are enabled, they cannot be disabled.
+	PermissionSetsEnabled *bool
+
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateInstanceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateInstanceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateInstanceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionConfiguration != nil {
+		s.WriteStruct(schemas.UpdateInstanceRequest_EncryptionConfiguration)
+		v.EncryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.InstanceArn != nil {
+		s.WriteString(schemas.UpdateInstanceRequest_InstanceArn, *v.InstanceArn)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.UpdateInstanceRequest_Name, *v.Name)
+	}
+	if v.NetworkConfiguration != nil {
+		s.WriteStruct(schemas.UpdateInstanceRequest_NetworkConfiguration)
+		v.NetworkConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PermissionSetsEnabled != nil {
+		s.WriteBool(schemas.UpdateInstanceRequest_PermissionSetsEnabled, *v.PermissionSetsEnabled)
+	}
 }
 
 type UpdateInstanceOutput struct {
@@ -55,77 +119,42 @@ type UpdateInstanceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateInstanceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateInstanceResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateInstanceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *UpdateInstanceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateInstanceResponse, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateInstanceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateInstance, schemas.UpdateInstanceRequest, schemas.UpdateInstanceResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpUpdateInstance{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateInstance, schemas.UpdateInstanceRequest, schemas.UpdateInstanceResponse), output: &UpdateInstanceOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpUpdateInstance{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateInstance"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateInstanceValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateInstance(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -140,22 +169,8 @@ func (c *Client) addOperationUpdateInstanceMiddlewares(stack *middleware.Stack, 
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateInstance(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateInstance",
-	}
 }

@@ -1,0 +1,5 @@
+POST /
+
+Content-Type: application/x-www-form-urlencoded
+
+Action=PutWorkloadIdentityProviderResourcePolicy&PolicyDocument=__PolicyDocument__&Version=2010-05-08&WorkloadIdentityProviderArn=__WorkloadIdentityProviderArn__

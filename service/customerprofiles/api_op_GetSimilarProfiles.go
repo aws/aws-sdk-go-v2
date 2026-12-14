@@ -5,10 +5,10 @@ package customerprofiles
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/customerprofiles/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns a set of profiles that belong to the same matching group using the
@@ -61,6 +61,33 @@ type GetSimilarProfilesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetSimilarProfilesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetSimilarProfilesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetSimilarProfilesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainName != nil {
+		s.WriteString(schemas.GetSimilarProfilesRequest_DomainName, *v.DomainName)
+	}
+	if v.MatchType != "" {
+		s.WriteString(schemas.GetSimilarProfilesRequest_MatchType, string(v.MatchType))
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.GetSimilarProfilesRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetSimilarProfilesRequest_NextToken, *v.NextToken)
+	}
+	if v.SearchKey != nil {
+		s.WriteString(schemas.GetSimilarProfilesRequest_SearchKey, *v.SearchKey)
+	}
+	if v.SearchValue != nil {
+		s.WriteString(schemas.GetSimilarProfilesRequest_SearchValue, *v.SearchValue)
+	}
+}
+
 type GetSimilarProfilesOutput struct {
 
 	// It only has value when the MatchType is ML_BASED_MATCHING .A number between 0
@@ -95,77 +122,81 @@ type GetSimilarProfilesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetSimilarProfilesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetSimilarProfilesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetSimilarProfilesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConfidenceScore != nil {
+		s.WriteFloat64(schemas.GetSimilarProfilesResponse_ConfidenceScore, *v.ConfidenceScore)
+	}
+	if v.MatchId != nil {
+		s.WriteString(schemas.GetSimilarProfilesResponse_MatchId, *v.MatchId)
+	}
+	if v.MatchType != "" {
+		s.WriteString(schemas.GetSimilarProfilesResponse_MatchType, string(v.MatchType))
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetSimilarProfilesResponse_NextToken, *v.NextToken)
+	}
+	if v.ProfileIds != nil {
+		serializeProfileIdList(s, schemas.GetSimilarProfilesResponse_ProfileIds, v.ProfileIds)
+	}
+	if v.RuleLevel != nil {
+		s.WriteInt32(schemas.GetSimilarProfilesResponse_RuleLevel, *v.RuleLevel)
+	}
+}
+func (v *GetSimilarProfilesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetSimilarProfilesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetSimilarProfilesResponse_ConfidenceScore:
+			v.ConfidenceScore = new(float64)
+			return d.ReadFloat64(schemas.GetSimilarProfilesResponse_ConfidenceScore, v.ConfidenceScore)
+		case schemas.GetSimilarProfilesResponse_MatchId:
+			v.MatchId = new(string)
+			return d.ReadString(schemas.GetSimilarProfilesResponse_MatchId, v.MatchId)
+		case schemas.GetSimilarProfilesResponse_MatchType:
+			var ev string
+			if err := d.ReadString(schemas.GetSimilarProfilesResponse_MatchType, &ev); err != nil {
+				return err
+			}
+			v.MatchType = types.MatchType(ev)
+			return nil
+		case schemas.GetSimilarProfilesResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.GetSimilarProfilesResponse_NextToken, v.NextToken)
+		case schemas.GetSimilarProfilesResponse_ProfileIds:
+			return deserializeProfileIdList(d, schemas.GetSimilarProfilesResponse_ProfileIds, &v.ProfileIds)
+		case schemas.GetSimilarProfilesResponse_RuleLevel:
+			v.RuleLevel = new(int32)
+			return d.ReadInt32(schemas.GetSimilarProfilesResponse_RuleLevel, v.RuleLevel)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetSimilarProfilesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetSimilarProfiles, schemas.GetSimilarProfilesRequest, schemas.GetSimilarProfilesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetSimilarProfiles{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetSimilarProfiles, schemas.GetSimilarProfilesRequest, schemas.GetSimilarProfilesResponse), output: &GetSimilarProfilesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetSimilarProfiles{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetSimilarProfiles"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetSimilarProfilesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetSimilarProfiles(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -178,12 +209,6 @@ func (c *Client) addOperationGetSimilarProfilesMiddlewares(stack *middleware.Sta
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -285,11 +310,3 @@ type GetSimilarProfilesAPIClient interface {
 }
 
 var _ GetSimilarProfilesAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opGetSimilarProfiles(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetSimilarProfiles",
-	}
-}

@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Accepts the Convertible Reserved Instance exchange quote described in the GetReservedInstancesExchangeQuote call.
@@ -49,6 +48,24 @@ type AcceptReservedInstancesExchangeQuoteInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AcceptReservedInstancesExchangeQuoteInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcceptReservedInstancesExchangeQuoteRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AcceptReservedInstancesExchangeQuoteInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.AcceptReservedInstancesExchangeQuoteRequest_DryRun, *v.DryRun)
+	}
+	if v.ReservedInstanceIds != nil {
+		serializeReservedInstanceIdSet(s, schemas.AcceptReservedInstancesExchangeQuoteRequest_ReservedInstanceIds, v.ReservedInstanceIds)
+	}
+	if v.TargetConfigurations != nil {
+		serializeTargetConfigurationRequestSet(s, schemas.AcceptReservedInstancesExchangeQuoteRequest_TargetConfigurations, v.TargetConfigurations)
+	}
+}
+
 // The result of the exchange and whether it was successful .
 type AcceptReservedInstancesExchangeQuoteOutput struct {
 
@@ -61,77 +78,48 @@ type AcceptReservedInstancesExchangeQuoteOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AcceptReservedInstancesExchangeQuoteOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcceptReservedInstancesExchangeQuoteResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AcceptReservedInstancesExchangeQuoteOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExchangeId != nil {
+		s.WriteString(schemas.AcceptReservedInstancesExchangeQuoteResult_ExchangeId, *v.ExchangeId)
+	}
+}
+func (v *AcceptReservedInstancesExchangeQuoteOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AcceptReservedInstancesExchangeQuoteResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AcceptReservedInstancesExchangeQuoteResult_ExchangeId:
+			v.ExchangeId = new(string)
+			return d.ReadString(schemas.AcceptReservedInstancesExchangeQuoteResult_ExchangeId, v.ExchangeId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationAcceptReservedInstancesExchangeQuoteMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AcceptReservedInstancesExchangeQuote, schemas.AcceptReservedInstancesExchangeQuoteRequest, schemas.AcceptReservedInstancesExchangeQuoteResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpAcceptReservedInstancesExchangeQuote{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AcceptReservedInstancesExchangeQuote, schemas.AcceptReservedInstancesExchangeQuoteRequest, schemas.AcceptReservedInstancesExchangeQuoteResult), output: &AcceptReservedInstancesExchangeQuoteOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpAcceptReservedInstancesExchangeQuote{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "AcceptReservedInstancesExchangeQuote"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpAcceptReservedInstancesExchangeQuoteValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opAcceptReservedInstancesExchangeQuote(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -146,22 +134,8 @@ func (c *Client) addOperationAcceptReservedInstancesExchangeQuoteMiddlewares(sta
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opAcceptReservedInstancesExchangeQuote(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "AcceptReservedInstancesExchangeQuote",
-	}
 }

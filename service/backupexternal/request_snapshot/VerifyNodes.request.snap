@@ -1,0 +1,5 @@
+POST /appliances/node/verify-nodes
+
+Content-Type: application/json
+
+{"ApplianceArn":"__ApplianceArn__","NodeArns":["__Member__","__Member__"]}

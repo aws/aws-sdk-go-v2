@@ -4,10 +4,9 @@ package rdsdata
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/rdsdata/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Performs a rollback of a transaction. Rolling back a transaction cancels its
@@ -49,6 +48,40 @@ type RollbackTransactionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RollbackTransactionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RollbackTransactionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RollbackTransactionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.RollbackTransactionRequest_resourceArn, *v.ResourceArn)
+	}
+	if v.SecretArn != nil {
+		s.WriteString(schemas.RollbackTransactionRequest_secretArn, *v.SecretArn)
+	}
+	if v.TransactionId != nil {
+		s.WriteString(schemas.RollbackTransactionRequest_transactionId, *v.TransactionId)
+	}
+}
+func (v *RollbackTransactionInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RollbackTransactionRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RollbackTransactionRequest_resourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.RollbackTransactionRequest_resourceArn, v.ResourceArn)
+		case schemas.RollbackTransactionRequest_secretArn:
+			v.SecretArn = new(string)
+			return d.ReadString(schemas.RollbackTransactionRequest_secretArn, v.SecretArn)
+		case schemas.RollbackTransactionRequest_transactionId:
+			v.TransactionId = new(string)
+			return d.ReadString(schemas.RollbackTransactionRequest_transactionId, v.TransactionId)
+		}
+		return nil
+	})
+}
+
 // The response elements represent the output of a request to perform a rollback
 // of a transaction.
 type RollbackTransactionOutput struct {
@@ -62,77 +95,48 @@ type RollbackTransactionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RollbackTransactionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RollbackTransactionResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RollbackTransactionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TransactionStatus != nil {
+		s.WriteString(schemas.RollbackTransactionResponse_transactionStatus, *v.TransactionStatus)
+	}
+}
+func (v *RollbackTransactionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RollbackTransactionResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RollbackTransactionResponse_transactionStatus:
+			v.TransactionStatus = new(string)
+			return d.ReadString(schemas.RollbackTransactionResponse_transactionStatus, v.TransactionStatus)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationRollbackTransactionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RollbackTransaction, schemas.RollbackTransactionRequest, schemas.RollbackTransactionResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpRollbackTransaction{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RollbackTransaction, schemas.RollbackTransactionRequest, schemas.RollbackTransactionResponse), output: &RollbackTransactionOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpRollbackTransaction{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "RollbackTransaction"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpRollbackTransactionValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opRollbackTransaction(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -147,22 +151,8 @@ func (c *Client) addOperationRollbackTransactionMiddlewares(stack *middleware.St
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opRollbackTransaction(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "RollbackTransaction",
-	}
 }

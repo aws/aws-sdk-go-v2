@@ -3,6 +3,8 @@
 package types
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/route53globalresolver/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
 	"time"
 )
@@ -14,11 +16,6 @@ type AccessSourcesItem struct {
 	//
 	// This member is required.
 	Arn *string
-
-	// The CIDR block that defines the IP address range for the access source.
-	//
-	// This member is required.
-	Cidr *string
 
 	// The date and time when the access source was created.
 	//
@@ -35,11 +32,6 @@ type AccessSourcesItem struct {
 	// This member is required.
 	Id *string
 
-	// The IP address type of the access source.
-	//
-	// This member is required.
-	IpAddressType IpAddressType
-
 	// The protocol used by the access source.
 	//
 	// This member is required.
@@ -55,10 +47,122 @@ type AccessSourcesItem struct {
 	// This member is required.
 	UpdatedAt *time.Time
 
+	// The CIDR block that defines the IP address range for the access source.
+	Cidr *string
+
+	// The ID of the core network endpoint associated with this access source.
+	CoreNetworkEndpointId *string
+
+	// The IP address type of the access source.
+	IpAddressType IpAddressType
+
 	// The name of the access source.
 	Name *string
 
+	// The name of the segment associated with this access source.
+	Segment *string
+
 	noSmithyDocumentSerde
+}
+
+func (v *AccessSourcesItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccessSourcesItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccessSourcesItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.AccessSourcesItem_arn, *v.Arn)
+	}
+	if v.Cidr != nil {
+		s.WriteString(schemas.AccessSourcesItem_cidr, *v.Cidr)
+	}
+	if v.CoreNetworkEndpointId != nil {
+		s.WriteString(schemas.AccessSourcesItem_coreNetworkEndpointId, *v.CoreNetworkEndpointId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.AccessSourcesItem_createdAt, *v.CreatedAt)
+	}
+	if v.DnsViewId != nil {
+		s.WriteString(schemas.AccessSourcesItem_dnsViewId, *v.DnsViewId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AccessSourcesItem_id, *v.Id)
+	}
+	if v.IpAddressType != "" {
+		s.WriteString(schemas.AccessSourcesItem_ipAddressType, string(v.IpAddressType))
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AccessSourcesItem_name, *v.Name)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.AccessSourcesItem_protocol, string(v.Protocol))
+	}
+	if v.Segment != nil {
+		s.WriteString(schemas.AccessSourcesItem_segment, *v.Segment)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.AccessSourcesItem_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.AccessSourcesItem_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *AccessSourcesItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccessSourcesItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccessSourcesItem_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.AccessSourcesItem_arn, v.Arn)
+		case schemas.AccessSourcesItem_cidr:
+			v.Cidr = new(string)
+			return d.ReadString(schemas.AccessSourcesItem_cidr, v.Cidr)
+		case schemas.AccessSourcesItem_coreNetworkEndpointId:
+			v.CoreNetworkEndpointId = new(string)
+			return d.ReadString(schemas.AccessSourcesItem_coreNetworkEndpointId, v.CoreNetworkEndpointId)
+		case schemas.AccessSourcesItem_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.AccessSourcesItem_createdAt, v.CreatedAt)
+		case schemas.AccessSourcesItem_dnsViewId:
+			v.DnsViewId = new(string)
+			return d.ReadString(schemas.AccessSourcesItem_dnsViewId, v.DnsViewId)
+		case schemas.AccessSourcesItem_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AccessSourcesItem_id, v.Id)
+		case schemas.AccessSourcesItem_ipAddressType:
+			var ev string
+			if err := d.ReadString(schemas.AccessSourcesItem_ipAddressType, &ev); err != nil {
+				return err
+			}
+			v.IpAddressType = IpAddressType(ev)
+			return nil
+		case schemas.AccessSourcesItem_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AccessSourcesItem_name, v.Name)
+		case schemas.AccessSourcesItem_protocol:
+			var ev string
+			if err := d.ReadString(schemas.AccessSourcesItem_protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = DnsProtocol(ev)
+			return nil
+		case schemas.AccessSourcesItem_segment:
+			v.Segment = new(string)
+			return d.ReadString(schemas.AccessSourcesItem_segment, v.Segment)
+		case schemas.AccessSourcesItem_status:
+			var ev string
+			if err := d.ReadString(schemas.AccessSourcesItem_status, &ev); err != nil {
+				return err
+			}
+			v.Status = CRResourceStatus(ev)
+			return nil
+		case schemas.AccessSourcesItem_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.AccessSourcesItem_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
 }
 
 // Summary information about a token.
@@ -108,6 +212,80 @@ type AccessTokenItem struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *AccessTokenItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccessTokenItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccessTokenItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.AccessTokenItem_arn, *v.Arn)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.AccessTokenItem_createdAt, *v.CreatedAt)
+	}
+	if v.DnsViewId != nil {
+		s.WriteString(schemas.AccessTokenItem_dnsViewId, *v.DnsViewId)
+	}
+	if v.ExpiresAt != nil {
+		s.WriteTime(schemas.AccessTokenItem_expiresAt, *v.ExpiresAt)
+	}
+	if v.GlobalResolverId != nil {
+		s.WriteString(schemas.AccessTokenItem_globalResolverId, *v.GlobalResolverId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AccessTokenItem_id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AccessTokenItem_name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.AccessTokenItem_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.AccessTokenItem_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *AccessTokenItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccessTokenItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccessTokenItem_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.AccessTokenItem_arn, v.Arn)
+		case schemas.AccessTokenItem_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.AccessTokenItem_createdAt, v.CreatedAt)
+		case schemas.AccessTokenItem_dnsViewId:
+			v.DnsViewId = new(string)
+			return d.ReadString(schemas.AccessTokenItem_dnsViewId, v.DnsViewId)
+		case schemas.AccessTokenItem_expiresAt:
+			v.ExpiresAt = new(time.Time)
+			return d.ReadTime(schemas.AccessTokenItem_expiresAt, v.ExpiresAt)
+		case schemas.AccessTokenItem_globalResolverId:
+			v.GlobalResolverId = new(string)
+			return d.ReadString(schemas.AccessTokenItem_globalResolverId, v.GlobalResolverId)
+		case schemas.AccessTokenItem_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AccessTokenItem_id, v.Id)
+		case schemas.AccessTokenItem_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AccessTokenItem_name, v.Name)
+		case schemas.AccessTokenItem_status:
+			var ev string
+			if err := d.ReadString(schemas.AccessTokenItem_status, &ev); err != nil {
+				return err
+			}
+			v.Status = TokenStatus(ev)
+			return nil
+		case schemas.AccessTokenItem_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.AccessTokenItem_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
 }
 
 // Information about a DNS Firewall rule to create in a batch operation.
@@ -166,6 +344,126 @@ type BatchCreateFirewallRuleInputItem struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchCreateFirewallRuleInputItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchCreateFirewallRuleInputItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchCreateFirewallRuleInputItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.BatchCreateFirewallRuleInputItem_action, string(v.Action))
+	}
+	if v.BlockOverrideDnsType != "" {
+		s.WriteString(schemas.BatchCreateFirewallRuleInputItem_blockOverrideDnsType, string(v.BlockOverrideDnsType))
+	}
+	if v.BlockOverrideDomain != nil {
+		s.WriteString(schemas.BatchCreateFirewallRuleInputItem_blockOverrideDomain, *v.BlockOverrideDomain)
+	}
+	if v.BlockOverrideTtl != nil {
+		s.WriteInt32(schemas.BatchCreateFirewallRuleInputItem_blockOverrideTtl, *v.BlockOverrideTtl)
+	}
+	if v.BlockResponse != "" {
+		s.WriteString(schemas.BatchCreateFirewallRuleInputItem_blockResponse, string(v.BlockResponse))
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.BatchCreateFirewallRuleInputItem_clientToken, *v.ClientToken)
+	}
+	if v.ConfidenceThreshold != "" {
+		s.WriteString(schemas.BatchCreateFirewallRuleInputItem_confidenceThreshold, string(v.ConfidenceThreshold))
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.BatchCreateFirewallRuleInputItem_description, *v.Description)
+	}
+	if v.DnsAdvancedProtection != "" {
+		s.WriteString(schemas.BatchCreateFirewallRuleInputItem_dnsAdvancedProtection, string(v.DnsAdvancedProtection))
+	}
+	if v.DnsViewId != nil {
+		s.WriteString(schemas.BatchCreateFirewallRuleInputItem_dnsViewId, *v.DnsViewId)
+	}
+	if v.FirewallDomainListId != nil {
+		s.WriteString(schemas.BatchCreateFirewallRuleInputItem_firewallDomainListId, *v.FirewallDomainListId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.BatchCreateFirewallRuleInputItem_name, *v.Name)
+	}
+	if v.Priority != nil {
+		s.WriteInt64(schemas.BatchCreateFirewallRuleInputItem_priority, *v.Priority)
+	}
+	if v.QType != nil {
+		s.WriteString(schemas.BatchCreateFirewallRuleInputItem_qType, *v.QType)
+	}
+}
+func (v *BatchCreateFirewallRuleInputItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchCreateFirewallRuleInputItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchCreateFirewallRuleInputItem_action:
+			var ev string
+			if err := d.ReadString(schemas.BatchCreateFirewallRuleInputItem_action, &ev); err != nil {
+				return err
+			}
+			v.Action = FirewallRuleAction(ev)
+			return nil
+		case schemas.BatchCreateFirewallRuleInputItem_blockOverrideDnsType:
+			var ev string
+			if err := d.ReadString(schemas.BatchCreateFirewallRuleInputItem_blockOverrideDnsType, &ev); err != nil {
+				return err
+			}
+			v.BlockOverrideDnsType = BlockOverrideDnsQueryType(ev)
+			return nil
+		case schemas.BatchCreateFirewallRuleInputItem_blockOverrideDomain:
+			v.BlockOverrideDomain = new(string)
+			return d.ReadString(schemas.BatchCreateFirewallRuleInputItem_blockOverrideDomain, v.BlockOverrideDomain)
+		case schemas.BatchCreateFirewallRuleInputItem_blockOverrideTtl:
+			v.BlockOverrideTtl = new(int32)
+			return d.ReadInt32(schemas.BatchCreateFirewallRuleInputItem_blockOverrideTtl, v.BlockOverrideTtl)
+		case schemas.BatchCreateFirewallRuleInputItem_blockResponse:
+			var ev string
+			if err := d.ReadString(schemas.BatchCreateFirewallRuleInputItem_blockResponse, &ev); err != nil {
+				return err
+			}
+			v.BlockResponse = FirewallBlockResponse(ev)
+			return nil
+		case schemas.BatchCreateFirewallRuleInputItem_clientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.BatchCreateFirewallRuleInputItem_clientToken, v.ClientToken)
+		case schemas.BatchCreateFirewallRuleInputItem_confidenceThreshold:
+			var ev string
+			if err := d.ReadString(schemas.BatchCreateFirewallRuleInputItem_confidenceThreshold, &ev); err != nil {
+				return err
+			}
+			v.ConfidenceThreshold = ConfidenceThreshold(ev)
+			return nil
+		case schemas.BatchCreateFirewallRuleInputItem_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.BatchCreateFirewallRuleInputItem_description, v.Description)
+		case schemas.BatchCreateFirewallRuleInputItem_dnsAdvancedProtection:
+			var ev string
+			if err := d.ReadString(schemas.BatchCreateFirewallRuleInputItem_dnsAdvancedProtection, &ev); err != nil {
+				return err
+			}
+			v.DnsAdvancedProtection = DnsAdvancedProtection(ev)
+			return nil
+		case schemas.BatchCreateFirewallRuleInputItem_dnsViewId:
+			v.DnsViewId = new(string)
+			return d.ReadString(schemas.BatchCreateFirewallRuleInputItem_dnsViewId, v.DnsViewId)
+		case schemas.BatchCreateFirewallRuleInputItem_firewallDomainListId:
+			v.FirewallDomainListId = new(string)
+			return d.ReadString(schemas.BatchCreateFirewallRuleInputItem_firewallDomainListId, v.FirewallDomainListId)
+		case schemas.BatchCreateFirewallRuleInputItem_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.BatchCreateFirewallRuleInputItem_name, v.Name)
+		case schemas.BatchCreateFirewallRuleInputItem_priority:
+			v.Priority = new(int64)
+			return d.ReadInt64(schemas.BatchCreateFirewallRuleInputItem_priority, v.Priority)
+		case schemas.BatchCreateFirewallRuleInputItem_qType:
+			v.QType = new(string)
+			return d.ReadString(schemas.BatchCreateFirewallRuleInputItem_qType, v.QType)
+		}
+		return nil
+	})
+}
+
 // Information about the result of creating a DNS Firewall rule in a batch
 // operation.
 type BatchCreateFirewallRuleOutputItem struct {
@@ -185,6 +483,42 @@ type BatchCreateFirewallRuleOutputItem struct {
 	Message *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *BatchCreateFirewallRuleOutputItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchCreateFirewallRuleOutputItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchCreateFirewallRuleOutputItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != nil {
+		s.WriteInt32(schemas.BatchCreateFirewallRuleOutputItem_code, *v.Code)
+	}
+	if v.FirewallRule != nil {
+		s.WriteStruct(schemas.BatchCreateFirewallRuleOutputItem_firewallRule)
+		v.FirewallRule.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.BatchCreateFirewallRuleOutputItem_message, *v.Message)
+	}
+}
+func (v *BatchCreateFirewallRuleOutputItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchCreateFirewallRuleOutputItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchCreateFirewallRuleOutputItem_code:
+			v.Code = new(int32)
+			return d.ReadInt32(schemas.BatchCreateFirewallRuleOutputItem_code, v.Code)
+		case schemas.BatchCreateFirewallRuleOutputItem_firewallRule:
+			v.FirewallRule = &BatchCreateFirewallRuleResult{}
+			return v.FirewallRule.Deserialize(d)
+		case schemas.BatchCreateFirewallRuleOutputItem_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.BatchCreateFirewallRuleOutputItem_message, v.Message)
+		}
+		return nil
+	})
 }
 
 // The result of creating a firewall rule in a batch operation.
@@ -260,6 +594,160 @@ type BatchCreateFirewallRuleResult struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchCreateFirewallRuleResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchCreateFirewallRuleResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchCreateFirewallRuleResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.BatchCreateFirewallRuleResult_action, string(v.Action))
+	}
+	if v.BlockOverrideDnsType != "" {
+		s.WriteString(schemas.BatchCreateFirewallRuleResult_blockOverrideDnsType, string(v.BlockOverrideDnsType))
+	}
+	if v.BlockOverrideDomain != nil {
+		s.WriteString(schemas.BatchCreateFirewallRuleResult_blockOverrideDomain, *v.BlockOverrideDomain)
+	}
+	if v.BlockOverrideTtl != nil {
+		s.WriteInt32(schemas.BatchCreateFirewallRuleResult_blockOverrideTtl, *v.BlockOverrideTtl)
+	}
+	if v.BlockResponse != "" {
+		s.WriteString(schemas.BatchCreateFirewallRuleResult_blockResponse, string(v.BlockResponse))
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.BatchCreateFirewallRuleResult_clientToken, *v.ClientToken)
+	}
+	if v.ConfidenceThreshold != "" {
+		s.WriteString(schemas.BatchCreateFirewallRuleResult_confidenceThreshold, string(v.ConfidenceThreshold))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.BatchCreateFirewallRuleResult_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.BatchCreateFirewallRuleResult_description, *v.Description)
+	}
+	if v.DnsAdvancedProtection != "" {
+		s.WriteString(schemas.BatchCreateFirewallRuleResult_dnsAdvancedProtection, string(v.DnsAdvancedProtection))
+	}
+	if v.DnsViewId != nil {
+		s.WriteString(schemas.BatchCreateFirewallRuleResult_dnsViewId, *v.DnsViewId)
+	}
+	if v.FirewallDomainListId != nil {
+		s.WriteString(schemas.BatchCreateFirewallRuleResult_firewallDomainListId, *v.FirewallDomainListId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.BatchCreateFirewallRuleResult_id, *v.Id)
+	}
+	if v.ManagedDomainListName != nil {
+		s.WriteString(schemas.BatchCreateFirewallRuleResult_managedDomainListName, *v.ManagedDomainListName)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.BatchCreateFirewallRuleResult_name, *v.Name)
+	}
+	if v.Priority != nil {
+		s.WriteInt64(schemas.BatchCreateFirewallRuleResult_priority, *v.Priority)
+	}
+	if v.QueryType != nil {
+		s.WriteString(schemas.BatchCreateFirewallRuleResult_queryType, *v.QueryType)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.BatchCreateFirewallRuleResult_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.BatchCreateFirewallRuleResult_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *BatchCreateFirewallRuleResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchCreateFirewallRuleResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchCreateFirewallRuleResult_action:
+			var ev string
+			if err := d.ReadString(schemas.BatchCreateFirewallRuleResult_action, &ev); err != nil {
+				return err
+			}
+			v.Action = FirewallRuleAction(ev)
+			return nil
+		case schemas.BatchCreateFirewallRuleResult_blockOverrideDnsType:
+			var ev string
+			if err := d.ReadString(schemas.BatchCreateFirewallRuleResult_blockOverrideDnsType, &ev); err != nil {
+				return err
+			}
+			v.BlockOverrideDnsType = BlockOverrideDnsQueryType(ev)
+			return nil
+		case schemas.BatchCreateFirewallRuleResult_blockOverrideDomain:
+			v.BlockOverrideDomain = new(string)
+			return d.ReadString(schemas.BatchCreateFirewallRuleResult_blockOverrideDomain, v.BlockOverrideDomain)
+		case schemas.BatchCreateFirewallRuleResult_blockOverrideTtl:
+			v.BlockOverrideTtl = new(int32)
+			return d.ReadInt32(schemas.BatchCreateFirewallRuleResult_blockOverrideTtl, v.BlockOverrideTtl)
+		case schemas.BatchCreateFirewallRuleResult_blockResponse:
+			var ev string
+			if err := d.ReadString(schemas.BatchCreateFirewallRuleResult_blockResponse, &ev); err != nil {
+				return err
+			}
+			v.BlockResponse = FirewallBlockResponse(ev)
+			return nil
+		case schemas.BatchCreateFirewallRuleResult_clientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.BatchCreateFirewallRuleResult_clientToken, v.ClientToken)
+		case schemas.BatchCreateFirewallRuleResult_confidenceThreshold:
+			var ev string
+			if err := d.ReadString(schemas.BatchCreateFirewallRuleResult_confidenceThreshold, &ev); err != nil {
+				return err
+			}
+			v.ConfidenceThreshold = ConfidenceThreshold(ev)
+			return nil
+		case schemas.BatchCreateFirewallRuleResult_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.BatchCreateFirewallRuleResult_createdAt, v.CreatedAt)
+		case schemas.BatchCreateFirewallRuleResult_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.BatchCreateFirewallRuleResult_description, v.Description)
+		case schemas.BatchCreateFirewallRuleResult_dnsAdvancedProtection:
+			var ev string
+			if err := d.ReadString(schemas.BatchCreateFirewallRuleResult_dnsAdvancedProtection, &ev); err != nil {
+				return err
+			}
+			v.DnsAdvancedProtection = DnsAdvancedProtection(ev)
+			return nil
+		case schemas.BatchCreateFirewallRuleResult_dnsViewId:
+			v.DnsViewId = new(string)
+			return d.ReadString(schemas.BatchCreateFirewallRuleResult_dnsViewId, v.DnsViewId)
+		case schemas.BatchCreateFirewallRuleResult_firewallDomainListId:
+			v.FirewallDomainListId = new(string)
+			return d.ReadString(schemas.BatchCreateFirewallRuleResult_firewallDomainListId, v.FirewallDomainListId)
+		case schemas.BatchCreateFirewallRuleResult_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.BatchCreateFirewallRuleResult_id, v.Id)
+		case schemas.BatchCreateFirewallRuleResult_managedDomainListName:
+			v.ManagedDomainListName = new(string)
+			return d.ReadString(schemas.BatchCreateFirewallRuleResult_managedDomainListName, v.ManagedDomainListName)
+		case schemas.BatchCreateFirewallRuleResult_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.BatchCreateFirewallRuleResult_name, v.Name)
+		case schemas.BatchCreateFirewallRuleResult_priority:
+			v.Priority = new(int64)
+			return d.ReadInt64(schemas.BatchCreateFirewallRuleResult_priority, v.Priority)
+		case schemas.BatchCreateFirewallRuleResult_queryType:
+			v.QueryType = new(string)
+			return d.ReadString(schemas.BatchCreateFirewallRuleResult_queryType, v.QueryType)
+		case schemas.BatchCreateFirewallRuleResult_status:
+			var ev string
+			if err := d.ReadString(schemas.BatchCreateFirewallRuleResult_status, &ev); err != nil {
+				return err
+			}
+			v.Status = CRResourceStatus(ev)
+			return nil
+		case schemas.BatchCreateFirewallRuleResult_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.BatchCreateFirewallRuleResult_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // Information about a DNS Firewall rule to delete in a batch operation.
 type BatchDeleteFirewallRuleInputItem struct {
 
@@ -269,6 +757,28 @@ type BatchDeleteFirewallRuleInputItem struct {
 	FirewallRuleId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *BatchDeleteFirewallRuleInputItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchDeleteFirewallRuleInputItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchDeleteFirewallRuleInputItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FirewallRuleId != nil {
+		s.WriteString(schemas.BatchDeleteFirewallRuleInputItem_firewallRuleId, *v.FirewallRuleId)
+	}
+}
+func (v *BatchDeleteFirewallRuleInputItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchDeleteFirewallRuleInputItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchDeleteFirewallRuleInputItem_firewallRuleId:
+			v.FirewallRuleId = new(string)
+			return d.ReadString(schemas.BatchDeleteFirewallRuleInputItem_firewallRuleId, v.FirewallRuleId)
+		}
+		return nil
+	})
 }
 
 // The result of deleting a firewall rule in a batch operation.
@@ -290,6 +800,42 @@ type BatchDeleteFirewallRuleOutputItem struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchDeleteFirewallRuleOutputItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchDeleteFirewallRuleOutputItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchDeleteFirewallRuleOutputItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != nil {
+		s.WriteInt32(schemas.BatchDeleteFirewallRuleOutputItem_code, *v.Code)
+	}
+	if v.FirewallRule != nil {
+		s.WriteStruct(schemas.BatchDeleteFirewallRuleOutputItem_firewallRule)
+		v.FirewallRule.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.BatchDeleteFirewallRuleOutputItem_message, *v.Message)
+	}
+}
+func (v *BatchDeleteFirewallRuleOutputItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchDeleteFirewallRuleOutputItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchDeleteFirewallRuleOutputItem_code:
+			v.Code = new(int32)
+			return d.ReadInt32(schemas.BatchDeleteFirewallRuleOutputItem_code, v.Code)
+		case schemas.BatchDeleteFirewallRuleOutputItem_firewallRule:
+			v.FirewallRule = &BatchDeleteFirewallRuleResult{}
+			return v.FirewallRule.Deserialize(d)
+		case schemas.BatchDeleteFirewallRuleOutputItem_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.BatchDeleteFirewallRuleOutputItem_message, v.Message)
+		}
+		return nil
+	})
+}
+
 // Information about a firewall rule that was deleted in a batch operation.
 type BatchDeleteFirewallRuleResult struct {
 
@@ -308,6 +854,50 @@ type BatchDeleteFirewallRuleResult struct {
 	Status CRResourceStatus
 
 	noSmithyDocumentSerde
+}
+
+func (v *BatchDeleteFirewallRuleResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchDeleteFirewallRuleResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchDeleteFirewallRuleResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.BatchDeleteFirewallRuleResult_clientToken, *v.ClientToken)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.BatchDeleteFirewallRuleResult_id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.BatchDeleteFirewallRuleResult_name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.BatchDeleteFirewallRuleResult_status, string(v.Status))
+	}
+}
+func (v *BatchDeleteFirewallRuleResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchDeleteFirewallRuleResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchDeleteFirewallRuleResult_clientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.BatchDeleteFirewallRuleResult_clientToken, v.ClientToken)
+		case schemas.BatchDeleteFirewallRuleResult_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.BatchDeleteFirewallRuleResult_id, v.Id)
+		case schemas.BatchDeleteFirewallRuleResult_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.BatchDeleteFirewallRuleResult_name, v.Name)
+		case schemas.BatchDeleteFirewallRuleResult_status:
+			var ev string
+			if err := d.ReadString(schemas.BatchDeleteFirewallRuleResult_status, &ev); err != nil {
+				return err
+			}
+			v.Status = CRResourceStatus(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Information for updating a firewall rule in a batch operation.
@@ -351,6 +941,108 @@ type BatchUpdateFirewallRuleInputItem struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchUpdateFirewallRuleInputItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchUpdateFirewallRuleInputItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchUpdateFirewallRuleInputItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.BatchUpdateFirewallRuleInputItem_action, string(v.Action))
+	}
+	if v.BlockOverrideDnsType != "" {
+		s.WriteString(schemas.BatchUpdateFirewallRuleInputItem_blockOverrideDnsType, string(v.BlockOverrideDnsType))
+	}
+	if v.BlockOverrideDomain != nil {
+		s.WriteString(schemas.BatchUpdateFirewallRuleInputItem_blockOverrideDomain, *v.BlockOverrideDomain)
+	}
+	if v.BlockOverrideTtl != nil {
+		s.WriteInt32(schemas.BatchUpdateFirewallRuleInputItem_blockOverrideTtl, *v.BlockOverrideTtl)
+	}
+	if v.BlockResponse != "" {
+		s.WriteString(schemas.BatchUpdateFirewallRuleInputItem_blockResponse, string(v.BlockResponse))
+	}
+	if v.ConfidenceThreshold != "" {
+		s.WriteString(schemas.BatchUpdateFirewallRuleInputItem_confidenceThreshold, string(v.ConfidenceThreshold))
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.BatchUpdateFirewallRuleInputItem_description, *v.Description)
+	}
+	if v.DnsAdvancedProtection != "" {
+		s.WriteString(schemas.BatchUpdateFirewallRuleInputItem_dnsAdvancedProtection, string(v.DnsAdvancedProtection))
+	}
+	if v.FirewallRuleId != nil {
+		s.WriteString(schemas.BatchUpdateFirewallRuleInputItem_firewallRuleId, *v.FirewallRuleId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.BatchUpdateFirewallRuleInputItem_name, *v.Name)
+	}
+	if v.Priority != nil {
+		s.WriteInt64(schemas.BatchUpdateFirewallRuleInputItem_priority, *v.Priority)
+	}
+}
+func (v *BatchUpdateFirewallRuleInputItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchUpdateFirewallRuleInputItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchUpdateFirewallRuleInputItem_action:
+			var ev string
+			if err := d.ReadString(schemas.BatchUpdateFirewallRuleInputItem_action, &ev); err != nil {
+				return err
+			}
+			v.Action = FirewallRuleAction(ev)
+			return nil
+		case schemas.BatchUpdateFirewallRuleInputItem_blockOverrideDnsType:
+			var ev string
+			if err := d.ReadString(schemas.BatchUpdateFirewallRuleInputItem_blockOverrideDnsType, &ev); err != nil {
+				return err
+			}
+			v.BlockOverrideDnsType = BlockOverrideDnsQueryType(ev)
+			return nil
+		case schemas.BatchUpdateFirewallRuleInputItem_blockOverrideDomain:
+			v.BlockOverrideDomain = new(string)
+			return d.ReadString(schemas.BatchUpdateFirewallRuleInputItem_blockOverrideDomain, v.BlockOverrideDomain)
+		case schemas.BatchUpdateFirewallRuleInputItem_blockOverrideTtl:
+			v.BlockOverrideTtl = new(int32)
+			return d.ReadInt32(schemas.BatchUpdateFirewallRuleInputItem_blockOverrideTtl, v.BlockOverrideTtl)
+		case schemas.BatchUpdateFirewallRuleInputItem_blockResponse:
+			var ev string
+			if err := d.ReadString(schemas.BatchUpdateFirewallRuleInputItem_blockResponse, &ev); err != nil {
+				return err
+			}
+			v.BlockResponse = FirewallBlockResponse(ev)
+			return nil
+		case schemas.BatchUpdateFirewallRuleInputItem_confidenceThreshold:
+			var ev string
+			if err := d.ReadString(schemas.BatchUpdateFirewallRuleInputItem_confidenceThreshold, &ev); err != nil {
+				return err
+			}
+			v.ConfidenceThreshold = ConfidenceThreshold(ev)
+			return nil
+		case schemas.BatchUpdateFirewallRuleInputItem_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.BatchUpdateFirewallRuleInputItem_description, v.Description)
+		case schemas.BatchUpdateFirewallRuleInputItem_dnsAdvancedProtection:
+			var ev string
+			if err := d.ReadString(schemas.BatchUpdateFirewallRuleInputItem_dnsAdvancedProtection, &ev); err != nil {
+				return err
+			}
+			v.DnsAdvancedProtection = DnsAdvancedProtection(ev)
+			return nil
+		case schemas.BatchUpdateFirewallRuleInputItem_firewallRuleId:
+			v.FirewallRuleId = new(string)
+			return d.ReadString(schemas.BatchUpdateFirewallRuleInputItem_firewallRuleId, v.FirewallRuleId)
+		case schemas.BatchUpdateFirewallRuleInputItem_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.BatchUpdateFirewallRuleInputItem_name, v.Name)
+		case schemas.BatchUpdateFirewallRuleInputItem_priority:
+			v.Priority = new(int64)
+			return d.ReadInt64(schemas.BatchUpdateFirewallRuleInputItem_priority, v.Priority)
+		}
+		return nil
+	})
+}
+
 // The result of updating a firewall rule in a batch operation.
 type BatchUpdateFirewallRuleOutputItem struct {
 
@@ -368,6 +1060,42 @@ type BatchUpdateFirewallRuleOutputItem struct {
 	Message *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *BatchUpdateFirewallRuleOutputItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchUpdateFirewallRuleOutputItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchUpdateFirewallRuleOutputItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != nil {
+		s.WriteInt32(schemas.BatchUpdateFirewallRuleOutputItem_code, *v.Code)
+	}
+	if v.FirewallRule != nil {
+		s.WriteStruct(schemas.BatchUpdateFirewallRuleOutputItem_firewallRule)
+		v.FirewallRule.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.BatchUpdateFirewallRuleOutputItem_message, *v.Message)
+	}
+}
+func (v *BatchUpdateFirewallRuleOutputItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchUpdateFirewallRuleOutputItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchUpdateFirewallRuleOutputItem_code:
+			v.Code = new(int32)
+			return d.ReadInt32(schemas.BatchUpdateFirewallRuleOutputItem_code, v.Code)
+		case schemas.BatchUpdateFirewallRuleOutputItem_firewallRule:
+			v.FirewallRule = &BatchUpdateFirewallRuleResult{}
+			return v.FirewallRule.Deserialize(d)
+		case schemas.BatchUpdateFirewallRuleOutputItem_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.BatchUpdateFirewallRuleOutputItem_message, v.Message)
+		}
+		return nil
+	})
 }
 
 // Information about a firewall rule that was updated in a batch operation.
@@ -434,6 +1162,461 @@ type BatchUpdateFirewallRuleResult struct {
 	noSmithyDocumentSerde
 }
 
+func (v *BatchUpdateFirewallRuleResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchUpdateFirewallRuleResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchUpdateFirewallRuleResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.BatchUpdateFirewallRuleResult_action, string(v.Action))
+	}
+	if v.BlockOverrideDnsType != "" {
+		s.WriteString(schemas.BatchUpdateFirewallRuleResult_blockOverrideDnsType, string(v.BlockOverrideDnsType))
+	}
+	if v.BlockOverrideDomain != nil {
+		s.WriteString(schemas.BatchUpdateFirewallRuleResult_blockOverrideDomain, *v.BlockOverrideDomain)
+	}
+	if v.BlockOverrideTtl != nil {
+		s.WriteInt32(schemas.BatchUpdateFirewallRuleResult_blockOverrideTtl, *v.BlockOverrideTtl)
+	}
+	if v.BlockResponse != "" {
+		s.WriteString(schemas.BatchUpdateFirewallRuleResult_blockResponse, string(v.BlockResponse))
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.BatchUpdateFirewallRuleResult_clientToken, *v.ClientToken)
+	}
+	if v.ConfidenceThreshold != "" {
+		s.WriteString(schemas.BatchUpdateFirewallRuleResult_confidenceThreshold, string(v.ConfidenceThreshold))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.BatchUpdateFirewallRuleResult_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.BatchUpdateFirewallRuleResult_description, *v.Description)
+	}
+	if v.DnsAdvancedProtection != "" {
+		s.WriteString(schemas.BatchUpdateFirewallRuleResult_dnsAdvancedProtection, string(v.DnsAdvancedProtection))
+	}
+	if v.DnsViewId != nil {
+		s.WriteString(schemas.BatchUpdateFirewallRuleResult_dnsViewId, *v.DnsViewId)
+	}
+	if v.FirewallDomainListId != nil {
+		s.WriteString(schemas.BatchUpdateFirewallRuleResult_firewallDomainListId, *v.FirewallDomainListId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.BatchUpdateFirewallRuleResult_id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.BatchUpdateFirewallRuleResult_name, *v.Name)
+	}
+	if v.Priority != nil {
+		s.WriteInt64(schemas.BatchUpdateFirewallRuleResult_priority, *v.Priority)
+	}
+	if v.QueryType != nil {
+		s.WriteString(schemas.BatchUpdateFirewallRuleResult_queryType, *v.QueryType)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.BatchUpdateFirewallRuleResult_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.BatchUpdateFirewallRuleResult_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *BatchUpdateFirewallRuleResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchUpdateFirewallRuleResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchUpdateFirewallRuleResult_action:
+			var ev string
+			if err := d.ReadString(schemas.BatchUpdateFirewallRuleResult_action, &ev); err != nil {
+				return err
+			}
+			v.Action = FirewallRuleAction(ev)
+			return nil
+		case schemas.BatchUpdateFirewallRuleResult_blockOverrideDnsType:
+			var ev string
+			if err := d.ReadString(schemas.BatchUpdateFirewallRuleResult_blockOverrideDnsType, &ev); err != nil {
+				return err
+			}
+			v.BlockOverrideDnsType = BlockOverrideDnsQueryType(ev)
+			return nil
+		case schemas.BatchUpdateFirewallRuleResult_blockOverrideDomain:
+			v.BlockOverrideDomain = new(string)
+			return d.ReadString(schemas.BatchUpdateFirewallRuleResult_blockOverrideDomain, v.BlockOverrideDomain)
+		case schemas.BatchUpdateFirewallRuleResult_blockOverrideTtl:
+			v.BlockOverrideTtl = new(int32)
+			return d.ReadInt32(schemas.BatchUpdateFirewallRuleResult_blockOverrideTtl, v.BlockOverrideTtl)
+		case schemas.BatchUpdateFirewallRuleResult_blockResponse:
+			var ev string
+			if err := d.ReadString(schemas.BatchUpdateFirewallRuleResult_blockResponse, &ev); err != nil {
+				return err
+			}
+			v.BlockResponse = FirewallBlockResponse(ev)
+			return nil
+		case schemas.BatchUpdateFirewallRuleResult_clientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.BatchUpdateFirewallRuleResult_clientToken, v.ClientToken)
+		case schemas.BatchUpdateFirewallRuleResult_confidenceThreshold:
+			var ev string
+			if err := d.ReadString(schemas.BatchUpdateFirewallRuleResult_confidenceThreshold, &ev); err != nil {
+				return err
+			}
+			v.ConfidenceThreshold = ConfidenceThreshold(ev)
+			return nil
+		case schemas.BatchUpdateFirewallRuleResult_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.BatchUpdateFirewallRuleResult_createdAt, v.CreatedAt)
+		case schemas.BatchUpdateFirewallRuleResult_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.BatchUpdateFirewallRuleResult_description, v.Description)
+		case schemas.BatchUpdateFirewallRuleResult_dnsAdvancedProtection:
+			var ev string
+			if err := d.ReadString(schemas.BatchUpdateFirewallRuleResult_dnsAdvancedProtection, &ev); err != nil {
+				return err
+			}
+			v.DnsAdvancedProtection = DnsAdvancedProtection(ev)
+			return nil
+		case schemas.BatchUpdateFirewallRuleResult_dnsViewId:
+			v.DnsViewId = new(string)
+			return d.ReadString(schemas.BatchUpdateFirewallRuleResult_dnsViewId, v.DnsViewId)
+		case schemas.BatchUpdateFirewallRuleResult_firewallDomainListId:
+			v.FirewallDomainListId = new(string)
+			return d.ReadString(schemas.BatchUpdateFirewallRuleResult_firewallDomainListId, v.FirewallDomainListId)
+		case schemas.BatchUpdateFirewallRuleResult_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.BatchUpdateFirewallRuleResult_id, v.Id)
+		case schemas.BatchUpdateFirewallRuleResult_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.BatchUpdateFirewallRuleResult_name, v.Name)
+		case schemas.BatchUpdateFirewallRuleResult_priority:
+			v.Priority = new(int64)
+			return d.ReadInt64(schemas.BatchUpdateFirewallRuleResult_priority, v.Priority)
+		case schemas.BatchUpdateFirewallRuleResult_queryType:
+			v.QueryType = new(string)
+			return d.ReadString(schemas.BatchUpdateFirewallRuleResult_queryType, v.QueryType)
+		case schemas.BatchUpdateFirewallRuleResult_status:
+			var ev string
+			if err := d.ReadString(schemas.BatchUpdateFirewallRuleResult_status, &ev); err != nil {
+				return err
+			}
+			v.Status = CRResourceStatus(ev)
+			return nil
+		case schemas.BatchUpdateFirewallRuleResult_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.BatchUpdateFirewallRuleResult_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// A DNS IP address configuration that you provide when you create a core network
+// endpoint. Each item specifies an IP address for the endpoint to receive DNS
+// queries, along with its DNS label, and the scope and Amazon Web Services Regions
+// in which the address applies.
+type CoreNetworkEndpointDnsIpInputItem struct {
+
+	// The DNS label to associate with the IP address.
+	//
+	// This member is required.
+	DnsLabel *string
+
+	// Indicates whether the IP address applies to all Amazon Web Services Regions or
+	// only to the specific Regions that you identify. When the value is REGIONAL , the
+	// Regions are listed in the regions field.
+	//
+	// This member is required.
+	RegionScope RegionScopeType
+
+	// The IPv4 address for the core network endpoint to receive DNS queries.
+	Ipv4Address *string
+
+	// The IPv6 address for the core network endpoint to receive DNS queries.
+	Ipv6Address *string
+
+	// The Amazon Web Services Regions in which the IP address applies when the region
+	// scope is REGIONAL .
+	Regions []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CoreNetworkEndpointDnsIpInputItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoreNetworkEndpointDnsIpInputItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoreNetworkEndpointDnsIpInputItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DnsLabel != nil {
+		s.WriteString(schemas.CoreNetworkEndpointDnsIpInputItem_dnsLabel, *v.DnsLabel)
+	}
+	if v.Ipv4Address != nil {
+		s.WriteString(schemas.CoreNetworkEndpointDnsIpInputItem_ipv4Address, *v.Ipv4Address)
+	}
+	if v.Ipv6Address != nil {
+		s.WriteString(schemas.CoreNetworkEndpointDnsIpInputItem_ipv6Address, *v.Ipv6Address)
+	}
+	if v.RegionScope != "" {
+		s.WriteString(schemas.CoreNetworkEndpointDnsIpInputItem_regionScope, string(v.RegionScope))
+	}
+	if v.Regions != nil {
+		serializeRegions(s, schemas.CoreNetworkEndpointDnsIpInputItem_regions, v.Regions)
+	}
+}
+func (v *CoreNetworkEndpointDnsIpInputItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoreNetworkEndpointDnsIpInputItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoreNetworkEndpointDnsIpInputItem_dnsLabel:
+			v.DnsLabel = new(string)
+			return d.ReadString(schemas.CoreNetworkEndpointDnsIpInputItem_dnsLabel, v.DnsLabel)
+		case schemas.CoreNetworkEndpointDnsIpInputItem_ipv4Address:
+			v.Ipv4Address = new(string)
+			return d.ReadString(schemas.CoreNetworkEndpointDnsIpInputItem_ipv4Address, v.Ipv4Address)
+		case schemas.CoreNetworkEndpointDnsIpInputItem_ipv6Address:
+			v.Ipv6Address = new(string)
+			return d.ReadString(schemas.CoreNetworkEndpointDnsIpInputItem_ipv6Address, v.Ipv6Address)
+		case schemas.CoreNetworkEndpointDnsIpInputItem_regionScope:
+			var ev string
+			if err := d.ReadString(schemas.CoreNetworkEndpointDnsIpInputItem_regionScope, &ev); err != nil {
+				return err
+			}
+			v.RegionScope = RegionScopeType(ev)
+			return nil
+		case schemas.CoreNetworkEndpointDnsIpInputItem_regions:
+			return deserializeRegions(d, schemas.CoreNetworkEndpointDnsIpInputItem_regions, &v.Regions)
+		}
+		return nil
+	})
+}
+
+// A DNS IP address configuration returned for a core network endpoint. Each item
+// describes an IP address that the endpoint uses to receive DNS queries, along
+// with its DNS label and name, and the scope and Amazon Web Services Regions in
+// which the address applies.
+type CoreNetworkEndpointDnsIpItem struct {
+
+	// The DNS label associated with the IP address.
+	//
+	// This member is required.
+	DnsLabel *string
+
+	// Indicates whether the IP address applies to all Amazon Web Services Regions or
+	// only to the specific Regions that you identify. When the value is REGIONAL , the
+	// Regions are listed in the regions field.
+	//
+	// This member is required.
+	RegionScope RegionScopeType
+
+	// The fully qualified DNS name associated with the IP address.
+	DnsName *string
+
+	// The IPv4 address that the core network endpoint uses to receive DNS queries.
+	Ipv4Address *string
+
+	// The IPv6 address that the core network endpoint uses to receive DNS queries.
+	Ipv6Address *string
+
+	// The Amazon Web Services Regions in which the IP address applies when the region
+	// scope is REGIONAL .
+	Regions []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CoreNetworkEndpointDnsIpItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoreNetworkEndpointDnsIpItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoreNetworkEndpointDnsIpItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DnsLabel != nil {
+		s.WriteString(schemas.CoreNetworkEndpointDnsIpItem_dnsLabel, *v.DnsLabel)
+	}
+	if v.DnsName != nil {
+		s.WriteString(schemas.CoreNetworkEndpointDnsIpItem_dnsName, *v.DnsName)
+	}
+	if v.Ipv4Address != nil {
+		s.WriteString(schemas.CoreNetworkEndpointDnsIpItem_ipv4Address, *v.Ipv4Address)
+	}
+	if v.Ipv6Address != nil {
+		s.WriteString(schemas.CoreNetworkEndpointDnsIpItem_ipv6Address, *v.Ipv6Address)
+	}
+	if v.RegionScope != "" {
+		s.WriteString(schemas.CoreNetworkEndpointDnsIpItem_regionScope, string(v.RegionScope))
+	}
+	if v.Regions != nil {
+		serializeRegions(s, schemas.CoreNetworkEndpointDnsIpItem_regions, v.Regions)
+	}
+}
+func (v *CoreNetworkEndpointDnsIpItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoreNetworkEndpointDnsIpItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoreNetworkEndpointDnsIpItem_dnsLabel:
+			v.DnsLabel = new(string)
+			return d.ReadString(schemas.CoreNetworkEndpointDnsIpItem_dnsLabel, v.DnsLabel)
+		case schemas.CoreNetworkEndpointDnsIpItem_dnsName:
+			v.DnsName = new(string)
+			return d.ReadString(schemas.CoreNetworkEndpointDnsIpItem_dnsName, v.DnsName)
+		case schemas.CoreNetworkEndpointDnsIpItem_ipv4Address:
+			v.Ipv4Address = new(string)
+			return d.ReadString(schemas.CoreNetworkEndpointDnsIpItem_ipv4Address, v.Ipv4Address)
+		case schemas.CoreNetworkEndpointDnsIpItem_ipv6Address:
+			v.Ipv6Address = new(string)
+			return d.ReadString(schemas.CoreNetworkEndpointDnsIpItem_ipv6Address, v.Ipv6Address)
+		case schemas.CoreNetworkEndpointDnsIpItem_regionScope:
+			var ev string
+			if err := d.ReadString(schemas.CoreNetworkEndpointDnsIpItem_regionScope, &ev); err != nil {
+				return err
+			}
+			v.RegionScope = RegionScopeType(ev)
+			return nil
+		case schemas.CoreNetworkEndpointDnsIpItem_regions:
+			return deserializeRegions(d, schemas.CoreNetworkEndpointDnsIpItem_regions, &v.Regions)
+		}
+		return nil
+	})
+}
+
+// Summary information about a core network endpoint. Route 53 Global Resolver
+// returns one of these items for each endpoint in the response to a
+// ListCoreNetworkEndpoints request. Each item describes the endpoint's
+// identifiers, the Global Resolver and Cloud WAN core network that it connects,
+// its DNS IP addresses, and its current status.
+type CoreNetworkEndpointsItem struct {
+
+	// The Amazon Resource Name (ARN) of the core network endpoint.
+	//
+	// This member is required.
+	Arn *string
+
+	// The Amazon Web Services Regions in which the core network endpoint is available.
+	//
+	// This member is required.
+	AvailableRegions []string
+
+	// The Amazon Resource Name (ARN) of the Cloud WAN core network that the endpoint
+	// connects to.
+	//
+	// This member is required.
+	CoreNetworkArn *string
+
+	// The date and time when the core network endpoint was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The identifier of the Route 53 Global Resolver that the core network endpoint
+	// is associated with.
+	//
+	// This member is required.
+	GlobalResolverId *string
+
+	// The unique identifier of the core network endpoint.
+	//
+	// This member is required.
+	Id *string
+
+	// The DNS IP addresses that the core network endpoint uses to receive DNS queries.
+	//
+	// This member is required.
+	IpAddresses []CoreNetworkEndpointDnsIpItem
+
+	// The current status of the core network endpoint.
+	//
+	// This member is required.
+	Status CRResourceStatus
+
+	// The date and time when the core network endpoint was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The name of the core network endpoint.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CoreNetworkEndpointsItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CoreNetworkEndpointsItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CoreNetworkEndpointsItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.CoreNetworkEndpointsItem_arn, *v.Arn)
+	}
+	if v.AvailableRegions != nil {
+		serializeRegions(s, schemas.CoreNetworkEndpointsItem_availableRegions, v.AvailableRegions)
+	}
+	if v.CoreNetworkArn != nil {
+		s.WriteString(schemas.CoreNetworkEndpointsItem_coreNetworkArn, *v.CoreNetworkArn)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.CoreNetworkEndpointsItem_createdAt, *v.CreatedAt)
+	}
+	if v.GlobalResolverId != nil {
+		s.WriteString(schemas.CoreNetworkEndpointsItem_globalResolverId, *v.GlobalResolverId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.CoreNetworkEndpointsItem_id, *v.Id)
+	}
+	if v.IpAddresses != nil {
+		serializeCoreNetworkEndpointDnsIpItems(s, schemas.CoreNetworkEndpointsItem_ipAddresses, v.IpAddresses)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CoreNetworkEndpointsItem_name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CoreNetworkEndpointsItem_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.CoreNetworkEndpointsItem_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *CoreNetworkEndpointsItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CoreNetworkEndpointsItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CoreNetworkEndpointsItem_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.CoreNetworkEndpointsItem_arn, v.Arn)
+		case schemas.CoreNetworkEndpointsItem_availableRegions:
+			return deserializeRegions(d, schemas.CoreNetworkEndpointsItem_availableRegions, &v.AvailableRegions)
+		case schemas.CoreNetworkEndpointsItem_coreNetworkArn:
+			v.CoreNetworkArn = new(string)
+			return d.ReadString(schemas.CoreNetworkEndpointsItem_coreNetworkArn, v.CoreNetworkArn)
+		case schemas.CoreNetworkEndpointsItem_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.CoreNetworkEndpointsItem_createdAt, v.CreatedAt)
+		case schemas.CoreNetworkEndpointsItem_globalResolverId:
+			v.GlobalResolverId = new(string)
+			return d.ReadString(schemas.CoreNetworkEndpointsItem_globalResolverId, v.GlobalResolverId)
+		case schemas.CoreNetworkEndpointsItem_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CoreNetworkEndpointsItem_id, v.Id)
+		case schemas.CoreNetworkEndpointsItem_ipAddresses:
+			return deserializeCoreNetworkEndpointDnsIpItems(d, schemas.CoreNetworkEndpointsItem_ipAddresses, &v.IpAddresses)
+		case schemas.CoreNetworkEndpointsItem_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CoreNetworkEndpointsItem_name, v.Name)
+		case schemas.CoreNetworkEndpointsItem_status:
+			var ev string
+			if err := d.ReadString(schemas.CoreNetworkEndpointsItem_status, &ev); err != nil {
+				return err
+			}
+			v.Status = CRResourceStatus(ev)
+			return nil
+		case schemas.CoreNetworkEndpointsItem_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.CoreNetworkEndpointsItem_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // Summary information about a DNS view.
 type DNSViewSummary struct {
 
@@ -498,6 +1681,110 @@ type DNSViewSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DNSViewSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DNSViewSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DNSViewSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.DNSViewSummary_arn, *v.Arn)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.DNSViewSummary_clientToken, *v.ClientToken)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.DNSViewSummary_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.DNSViewSummary_description, *v.Description)
+	}
+	if v.DnssecValidation != "" {
+		s.WriteString(schemas.DNSViewSummary_dnssecValidation, string(v.DnssecValidation))
+	}
+	if v.EdnsClientSubnet != "" {
+		s.WriteString(schemas.DNSViewSummary_ednsClientSubnet, string(v.EdnsClientSubnet))
+	}
+	if v.FirewallRulesFailOpen != "" {
+		s.WriteString(schemas.DNSViewSummary_firewallRulesFailOpen, string(v.FirewallRulesFailOpen))
+	}
+	if v.GlobalResolverId != nil {
+		s.WriteString(schemas.DNSViewSummary_globalResolverId, *v.GlobalResolverId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.DNSViewSummary_id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.DNSViewSummary_name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.DNSViewSummary_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.DNSViewSummary_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *DNSViewSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DNSViewSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DNSViewSummary_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.DNSViewSummary_arn, v.Arn)
+		case schemas.DNSViewSummary_clientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.DNSViewSummary_clientToken, v.ClientToken)
+		case schemas.DNSViewSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.DNSViewSummary_createdAt, v.CreatedAt)
+		case schemas.DNSViewSummary_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.DNSViewSummary_description, v.Description)
+		case schemas.DNSViewSummary_dnssecValidation:
+			var ev string
+			if err := d.ReadString(schemas.DNSViewSummary_dnssecValidation, &ev); err != nil {
+				return err
+			}
+			v.DnssecValidation = DnsSecValidationType(ev)
+			return nil
+		case schemas.DNSViewSummary_ednsClientSubnet:
+			var ev string
+			if err := d.ReadString(schemas.DNSViewSummary_ednsClientSubnet, &ev); err != nil {
+				return err
+			}
+			v.EdnsClientSubnet = EdnsClientSubnetType(ev)
+			return nil
+		case schemas.DNSViewSummary_firewallRulesFailOpen:
+			var ev string
+			if err := d.ReadString(schemas.DNSViewSummary_firewallRulesFailOpen, &ev); err != nil {
+				return err
+			}
+			v.FirewallRulesFailOpen = FirewallRulesFailOpenType(ev)
+			return nil
+		case schemas.DNSViewSummary_globalResolverId:
+			v.GlobalResolverId = new(string)
+			return d.ReadString(schemas.DNSViewSummary_globalResolverId, v.GlobalResolverId)
+		case schemas.DNSViewSummary_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.DNSViewSummary_id, v.Id)
+		case schemas.DNSViewSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.DNSViewSummary_name, v.Name)
+		case schemas.DNSViewSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.DNSViewSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = ProfileResourceStatus(ev)
+			return nil
+		case schemas.DNSViewSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.DNSViewSummary_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // Summary information about a firewall domain list.
 type FirewallDomainListsItem struct {
 
@@ -540,6 +1827,74 @@ type FirewallDomainListsItem struct {
 	Description *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *FirewallDomainListsItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FirewallDomainListsItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FirewallDomainListsItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.FirewallDomainListsItem_arn, *v.Arn)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.FirewallDomainListsItem_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.FirewallDomainListsItem_description, *v.Description)
+	}
+	if v.GlobalResolverId != nil {
+		s.WriteString(schemas.FirewallDomainListsItem_globalResolverId, *v.GlobalResolverId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.FirewallDomainListsItem_id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.FirewallDomainListsItem_name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.FirewallDomainListsItem_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.FirewallDomainListsItem_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *FirewallDomainListsItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FirewallDomainListsItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FirewallDomainListsItem_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.FirewallDomainListsItem_arn, v.Arn)
+		case schemas.FirewallDomainListsItem_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.FirewallDomainListsItem_createdAt, v.CreatedAt)
+		case schemas.FirewallDomainListsItem_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.FirewallDomainListsItem_description, v.Description)
+		case schemas.FirewallDomainListsItem_globalResolverId:
+			v.GlobalResolverId = new(string)
+			return d.ReadString(schemas.FirewallDomainListsItem_globalResolverId, v.GlobalResolverId)
+		case schemas.FirewallDomainListsItem_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.FirewallDomainListsItem_id, v.Id)
+		case schemas.FirewallDomainListsItem_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.FirewallDomainListsItem_name, v.Name)
+		case schemas.FirewallDomainListsItem_status:
+			var ev string
+			if err := d.ReadString(schemas.FirewallDomainListsItem_status, &ev); err != nil {
+				return err
+			}
+			v.Status = CRResourceStatus(ev)
+			return nil
+		case schemas.FirewallDomainListsItem_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.FirewallDomainListsItem_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
 }
 
 // Summary information about a firewall rule.
@@ -616,6 +1971,148 @@ type FirewallRulesItem struct {
 	noSmithyDocumentSerde
 }
 
+func (v *FirewallRulesItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FirewallRulesItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FirewallRulesItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.FirewallRulesItem_action, string(v.Action))
+	}
+	if v.BlockOverrideDnsType != "" {
+		s.WriteString(schemas.FirewallRulesItem_blockOverrideDnsType, string(v.BlockOverrideDnsType))
+	}
+	if v.BlockOverrideDomain != nil {
+		s.WriteString(schemas.FirewallRulesItem_blockOverrideDomain, *v.BlockOverrideDomain)
+	}
+	if v.BlockOverrideTtl != nil {
+		s.WriteInt32(schemas.FirewallRulesItem_blockOverrideTtl, *v.BlockOverrideTtl)
+	}
+	if v.BlockResponse != "" {
+		s.WriteString(schemas.FirewallRulesItem_blockResponse, string(v.BlockResponse))
+	}
+	if v.ConfidenceThreshold != "" {
+		s.WriteString(schemas.FirewallRulesItem_confidenceThreshold, string(v.ConfidenceThreshold))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.FirewallRulesItem_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.FirewallRulesItem_description, *v.Description)
+	}
+	if v.DnsAdvancedProtection != "" {
+		s.WriteString(schemas.FirewallRulesItem_dnsAdvancedProtection, string(v.DnsAdvancedProtection))
+	}
+	if v.DnsViewId != nil {
+		s.WriteString(schemas.FirewallRulesItem_dnsViewId, *v.DnsViewId)
+	}
+	if v.FirewallDomainListId != nil {
+		s.WriteString(schemas.FirewallRulesItem_firewallDomainListId, *v.FirewallDomainListId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.FirewallRulesItem_id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.FirewallRulesItem_name, *v.Name)
+	}
+	if v.Priority != nil {
+		s.WriteInt64(schemas.FirewallRulesItem_priority, *v.Priority)
+	}
+	if v.QueryType != nil {
+		s.WriteString(schemas.FirewallRulesItem_queryType, *v.QueryType)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.FirewallRulesItem_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.FirewallRulesItem_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *FirewallRulesItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FirewallRulesItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FirewallRulesItem_action:
+			var ev string
+			if err := d.ReadString(schemas.FirewallRulesItem_action, &ev); err != nil {
+				return err
+			}
+			v.Action = FirewallRuleAction(ev)
+			return nil
+		case schemas.FirewallRulesItem_blockOverrideDnsType:
+			var ev string
+			if err := d.ReadString(schemas.FirewallRulesItem_blockOverrideDnsType, &ev); err != nil {
+				return err
+			}
+			v.BlockOverrideDnsType = BlockOverrideDnsQueryType(ev)
+			return nil
+		case schemas.FirewallRulesItem_blockOverrideDomain:
+			v.BlockOverrideDomain = new(string)
+			return d.ReadString(schemas.FirewallRulesItem_blockOverrideDomain, v.BlockOverrideDomain)
+		case schemas.FirewallRulesItem_blockOverrideTtl:
+			v.BlockOverrideTtl = new(int32)
+			return d.ReadInt32(schemas.FirewallRulesItem_blockOverrideTtl, v.BlockOverrideTtl)
+		case schemas.FirewallRulesItem_blockResponse:
+			var ev string
+			if err := d.ReadString(schemas.FirewallRulesItem_blockResponse, &ev); err != nil {
+				return err
+			}
+			v.BlockResponse = FirewallBlockResponse(ev)
+			return nil
+		case schemas.FirewallRulesItem_confidenceThreshold:
+			var ev string
+			if err := d.ReadString(schemas.FirewallRulesItem_confidenceThreshold, &ev); err != nil {
+				return err
+			}
+			v.ConfidenceThreshold = ConfidenceThreshold(ev)
+			return nil
+		case schemas.FirewallRulesItem_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.FirewallRulesItem_createdAt, v.CreatedAt)
+		case schemas.FirewallRulesItem_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.FirewallRulesItem_description, v.Description)
+		case schemas.FirewallRulesItem_dnsAdvancedProtection:
+			var ev string
+			if err := d.ReadString(schemas.FirewallRulesItem_dnsAdvancedProtection, &ev); err != nil {
+				return err
+			}
+			v.DnsAdvancedProtection = DnsAdvancedProtection(ev)
+			return nil
+		case schemas.FirewallRulesItem_dnsViewId:
+			v.DnsViewId = new(string)
+			return d.ReadString(schemas.FirewallRulesItem_dnsViewId, v.DnsViewId)
+		case schemas.FirewallRulesItem_firewallDomainListId:
+			v.FirewallDomainListId = new(string)
+			return d.ReadString(schemas.FirewallRulesItem_firewallDomainListId, v.FirewallDomainListId)
+		case schemas.FirewallRulesItem_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.FirewallRulesItem_id, v.Id)
+		case schemas.FirewallRulesItem_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.FirewallRulesItem_name, v.Name)
+		case schemas.FirewallRulesItem_priority:
+			v.Priority = new(int64)
+			return d.ReadInt64(schemas.FirewallRulesItem_priority, v.Priority)
+		case schemas.FirewallRulesItem_queryType:
+			v.QueryType = new(string)
+			return d.ReadString(schemas.FirewallRulesItem_queryType, v.QueryType)
+		case schemas.FirewallRulesItem_status:
+			var ev string
+			if err := d.ReadString(schemas.FirewallRulesItem_status, &ev); err != nil {
+				return err
+			}
+			v.Status = CRResourceStatus(ev)
+			return nil
+		case schemas.FirewallRulesItem_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.FirewallRulesItem_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // Summary information about a global resolver.
 type GlobalResolversItem struct {
 
@@ -683,7 +2180,136 @@ type GlobalResolversItem struct {
 	// global resolver.
 	ObservabilityRegion *string
 
+	// The public IP connectivity configured for the Route 53 Global Resolver. Public
+	// IP addresses let DNS clients send queries to the resolver over the internet.
+	// Valid values are the following:
+	//
+	//   - ENABLED_RESERVED - Public IP connectivity is enabled, and the global anycast
+	//   public IP addresses are reserved for the Route 53 Global Resolver.
+	//
+	//   - DISABLED_RESERVED - Public IP connectivity is disabled, and the global
+	//   anycast public IP addresses remain reserved for the Route 53 Global Resolver.
+	//
+	//   - DISABLED_RELEASED - Public IP connectivity is disabled, and the global
+	//   anycast public IP addresses are released.
+	PublicIpStatus PublicIpStatus
+
 	noSmithyDocumentSerde
+}
+
+func (v *GlobalResolversItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GlobalResolversItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GlobalResolversItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.GlobalResolversItem_arn, *v.Arn)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.GlobalResolversItem_clientToken, *v.ClientToken)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GlobalResolversItem_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.GlobalResolversItem_description, *v.Description)
+	}
+	if v.DnsName != nil {
+		s.WriteString(schemas.GlobalResolversItem_dnsName, *v.DnsName)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.GlobalResolversItem_id, *v.Id)
+	}
+	if v.IpAddressType != "" {
+		s.WriteString(schemas.GlobalResolversItem_ipAddressType, string(v.IpAddressType))
+	}
+	if v.Ipv4Addresses != nil {
+		serializeIPv4Addresses(s, schemas.GlobalResolversItem_ipv4Addresses, v.Ipv4Addresses)
+	}
+	if v.Ipv6Addresses != nil {
+		serializeIPv6Addresses(s, schemas.GlobalResolversItem_ipv6Addresses, v.Ipv6Addresses)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GlobalResolversItem_name, *v.Name)
+	}
+	if v.ObservabilityRegion != nil {
+		s.WriteString(schemas.GlobalResolversItem_observabilityRegion, *v.ObservabilityRegion)
+	}
+	if v.PublicIpStatus != "" {
+		s.WriteString(schemas.GlobalResolversItem_publicIpStatus, string(v.PublicIpStatus))
+	}
+	if v.Regions != nil {
+		serializeRegions(s, schemas.GlobalResolversItem_regions, v.Regions)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GlobalResolversItem_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.GlobalResolversItem_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *GlobalResolversItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GlobalResolversItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GlobalResolversItem_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.GlobalResolversItem_arn, v.Arn)
+		case schemas.GlobalResolversItem_clientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.GlobalResolversItem_clientToken, v.ClientToken)
+		case schemas.GlobalResolversItem_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GlobalResolversItem_createdAt, v.CreatedAt)
+		case schemas.GlobalResolversItem_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.GlobalResolversItem_description, v.Description)
+		case schemas.GlobalResolversItem_dnsName:
+			v.DnsName = new(string)
+			return d.ReadString(schemas.GlobalResolversItem_dnsName, v.DnsName)
+		case schemas.GlobalResolversItem_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.GlobalResolversItem_id, v.Id)
+		case schemas.GlobalResolversItem_ipAddressType:
+			var ev string
+			if err := d.ReadString(schemas.GlobalResolversItem_ipAddressType, &ev); err != nil {
+				return err
+			}
+			v.IpAddressType = GlobalResolverIpAddressType(ev)
+			return nil
+		case schemas.GlobalResolversItem_ipv4Addresses:
+			return deserializeIPv4Addresses(d, schemas.GlobalResolversItem_ipv4Addresses, &v.Ipv4Addresses)
+		case schemas.GlobalResolversItem_ipv6Addresses:
+			return deserializeIPv6Addresses(d, schemas.GlobalResolversItem_ipv6Addresses, &v.Ipv6Addresses)
+		case schemas.GlobalResolversItem_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GlobalResolversItem_name, v.Name)
+		case schemas.GlobalResolversItem_observabilityRegion:
+			v.ObservabilityRegion = new(string)
+			return d.ReadString(schemas.GlobalResolversItem_observabilityRegion, v.ObservabilityRegion)
+		case schemas.GlobalResolversItem_publicIpStatus:
+			var ev string
+			if err := d.ReadString(schemas.GlobalResolversItem_publicIpStatus, &ev); err != nil {
+				return err
+			}
+			v.PublicIpStatus = PublicIpStatus(ev)
+			return nil
+		case schemas.GlobalResolversItem_regions:
+			return deserializeRegions(d, schemas.GlobalResolversItem_regions, &v.Regions)
+		case schemas.GlobalResolversItem_status:
+			var ev string
+			if err := d.ReadString(schemas.GlobalResolversItem_status, &ev); err != nil {
+				return err
+			}
+			v.Status = CRResourceStatus(ev)
+			return nil
+		case schemas.GlobalResolversItem_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.GlobalResolversItem_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
 }
 
 // Summary information about a hosted zone association.
@@ -732,6 +2358,74 @@ type HostedZoneAssociationSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *HostedZoneAssociationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HostedZoneAssociationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HostedZoneAssociationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.HostedZoneAssociationSummary_createdAt, *v.CreatedAt)
+	}
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.HostedZoneAssociationSummary_hostedZoneId, *v.HostedZoneId)
+	}
+	if v.HostedZoneName != nil {
+		s.WriteString(schemas.HostedZoneAssociationSummary_hostedZoneName, *v.HostedZoneName)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.HostedZoneAssociationSummary_id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.HostedZoneAssociationSummary_name, *v.Name)
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.HostedZoneAssociationSummary_resourceArn, *v.ResourceArn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.HostedZoneAssociationSummary_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.HostedZoneAssociationSummary_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *HostedZoneAssociationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HostedZoneAssociationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HostedZoneAssociationSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.HostedZoneAssociationSummary_createdAt, v.CreatedAt)
+		case schemas.HostedZoneAssociationSummary_hostedZoneId:
+			v.HostedZoneId = new(string)
+			return d.ReadString(schemas.HostedZoneAssociationSummary_hostedZoneId, v.HostedZoneId)
+		case schemas.HostedZoneAssociationSummary_hostedZoneName:
+			v.HostedZoneName = new(string)
+			return d.ReadString(schemas.HostedZoneAssociationSummary_hostedZoneName, v.HostedZoneName)
+		case schemas.HostedZoneAssociationSummary_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.HostedZoneAssociationSummary_id, v.Id)
+		case schemas.HostedZoneAssociationSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.HostedZoneAssociationSummary_name, v.Name)
+		case schemas.HostedZoneAssociationSummary_resourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.HostedZoneAssociationSummary_resourceArn, v.ResourceArn)
+		case schemas.HostedZoneAssociationSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.HostedZoneAssociationSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = HostedZoneAssociationStatus(ev)
+			return nil
+		case schemas.HostedZoneAssociationSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.HostedZoneAssociationSummary_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // Summary information about a managed firewall domain list.
 type ManagedFirewallDomainListsItem struct {
 
@@ -756,6 +2450,318 @@ type ManagedFirewallDomainListsItem struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ManagedFirewallDomainListsItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ManagedFirewallDomainListsItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ManagedFirewallDomainListsItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.ManagedFirewallDomainListsItem_description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ManagedFirewallDomainListsItem_id, *v.Id)
+	}
+	if v.ManagedListType != nil {
+		s.WriteString(schemas.ManagedFirewallDomainListsItem_managedListType, *v.ManagedListType)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ManagedFirewallDomainListsItem_name, *v.Name)
+	}
+}
+func (v *ManagedFirewallDomainListsItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ManagedFirewallDomainListsItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ManagedFirewallDomainListsItem_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ManagedFirewallDomainListsItem_description, v.Description)
+		case schemas.ManagedFirewallDomainListsItem_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ManagedFirewallDomainListsItem_id, v.Id)
+		case schemas.ManagedFirewallDomainListsItem_managedListType:
+			v.ManagedListType = new(string)
+			return d.ReadString(schemas.ManagedFirewallDomainListsItem_managedListType, v.ManagedListType)
+		case schemas.ManagedFirewallDomainListsItem_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ManagedFirewallDomainListsItem_name, v.Name)
+		}
+		return nil
+	})
+}
+
+// Summary information about a DNS view that has been shared with your Amazon Web
+// Services account through Amazon Web Services RAM.
+type SharedDNSViewSummary struct {
+
+	// The Amazon Resource Name (ARN) of the DNS view.
+	//
+	// This member is required.
+	Arn *string
+
+	// The unique string that identifies the request and ensures idempotency.
+	//
+	// This member is required.
+	ClientToken *string
+
+	// The date and time when the DNS view was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// Whether DNSSEC validation is enabled for the DNS view.
+	//
+	// This member is required.
+	DnssecValidation DnsSecValidationType
+
+	// Whether EDNS Client Subnet injection is enabled for the DNS view.
+	//
+	// This member is required.
+	EdnsClientSubnet EdnsClientSubnetType
+
+	// Whether firewall rules fail open when they cannot be evaluated.
+	//
+	// This member is required.
+	FirewallRulesFailOpen FirewallRulesFailOpenType
+
+	// The ID of the global resolver that the DNS view is associated with.
+	//
+	// This member is required.
+	GlobalResolverId *string
+
+	// The unique identifier of the DNS view.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the DNS view.
+	//
+	// This member is required.
+	Name *string
+
+	// The ID of the Amazon Web Services account that owns the DNS view and shared it
+	// with your Amazon Web Services account.
+	//
+	// This member is required.
+	OwnerAccountId *string
+
+	// The current status of the DNS view.
+	//
+	// This member is required.
+	Status ProfileResourceStatus
+
+	// The date and time when the DNS view was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// A description of the DNS view.
+	Description *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SharedDNSViewSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SharedDNSViewSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SharedDNSViewSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.SharedDNSViewSummary_arn, *v.Arn)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.SharedDNSViewSummary_clientToken, *v.ClientToken)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.SharedDNSViewSummary_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.SharedDNSViewSummary_description, *v.Description)
+	}
+	if v.DnssecValidation != "" {
+		s.WriteString(schemas.SharedDNSViewSummary_dnssecValidation, string(v.DnssecValidation))
+	}
+	if v.EdnsClientSubnet != "" {
+		s.WriteString(schemas.SharedDNSViewSummary_ednsClientSubnet, string(v.EdnsClientSubnet))
+	}
+	if v.FirewallRulesFailOpen != "" {
+		s.WriteString(schemas.SharedDNSViewSummary_firewallRulesFailOpen, string(v.FirewallRulesFailOpen))
+	}
+	if v.GlobalResolverId != nil {
+		s.WriteString(schemas.SharedDNSViewSummary_globalResolverId, *v.GlobalResolverId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.SharedDNSViewSummary_id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.SharedDNSViewSummary_name, *v.Name)
+	}
+	if v.OwnerAccountId != nil {
+		s.WriteString(schemas.SharedDNSViewSummary_ownerAccountId, *v.OwnerAccountId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.SharedDNSViewSummary_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.SharedDNSViewSummary_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *SharedDNSViewSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SharedDNSViewSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SharedDNSViewSummary_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.SharedDNSViewSummary_arn, v.Arn)
+		case schemas.SharedDNSViewSummary_clientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.SharedDNSViewSummary_clientToken, v.ClientToken)
+		case schemas.SharedDNSViewSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.SharedDNSViewSummary_createdAt, v.CreatedAt)
+		case schemas.SharedDNSViewSummary_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.SharedDNSViewSummary_description, v.Description)
+		case schemas.SharedDNSViewSummary_dnssecValidation:
+			var ev string
+			if err := d.ReadString(schemas.SharedDNSViewSummary_dnssecValidation, &ev); err != nil {
+				return err
+			}
+			v.DnssecValidation = DnsSecValidationType(ev)
+			return nil
+		case schemas.SharedDNSViewSummary_ednsClientSubnet:
+			var ev string
+			if err := d.ReadString(schemas.SharedDNSViewSummary_ednsClientSubnet, &ev); err != nil {
+				return err
+			}
+			v.EdnsClientSubnet = EdnsClientSubnetType(ev)
+			return nil
+		case schemas.SharedDNSViewSummary_firewallRulesFailOpen:
+			var ev string
+			if err := d.ReadString(schemas.SharedDNSViewSummary_firewallRulesFailOpen, &ev); err != nil {
+				return err
+			}
+			v.FirewallRulesFailOpen = FirewallRulesFailOpenType(ev)
+			return nil
+		case schemas.SharedDNSViewSummary_globalResolverId:
+			v.GlobalResolverId = new(string)
+			return d.ReadString(schemas.SharedDNSViewSummary_globalResolverId, v.GlobalResolverId)
+		case schemas.SharedDNSViewSummary_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.SharedDNSViewSummary_id, v.Id)
+		case schemas.SharedDNSViewSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.SharedDNSViewSummary_name, v.Name)
+		case schemas.SharedDNSViewSummary_ownerAccountId:
+			v.OwnerAccountId = new(string)
+			return d.ReadString(schemas.SharedDNSViewSummary_ownerAccountId, v.OwnerAccountId)
+		case schemas.SharedDNSViewSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.SharedDNSViewSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = ProfileResourceStatus(ev)
+			return nil
+		case schemas.SharedDNSViewSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.SharedDNSViewSummary_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// A single change to apply to the DNS IP addresses of a core network endpoint
+// when you update it. Each entry specifies the operation to perform and the IP
+// address details that the operation acts on.
+type UpdateIpAddressEntry struct {
+
+	// The operation to perform on the IP address. Valid values are ADD , REMOVE , and
+	// UPDATE .
+	//
+	// This member is required.
+	Operation UpdateIpAddressOperation
+
+	// The DNS label associated with the IP address.
+	DnsLabel *string
+
+	// The IPv4 address that the operation acts on.
+	Ipv4Address *string
+
+	// The IPv6 address that the operation acts on.
+	Ipv6Address *string
+
+	// Indicates whether the IP address applies to all Amazon Web Services Regions or
+	// only to the specific Regions that you identify. When the value is REGIONAL , the
+	// Regions are listed in the regions field.
+	RegionScope RegionScopeType
+
+	// The Amazon Web Services Regions in which the IP address applies when the region
+	// scope is REGIONAL .
+	Regions []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *UpdateIpAddressEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateIpAddressEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateIpAddressEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DnsLabel != nil {
+		s.WriteString(schemas.UpdateIpAddressEntry_dnsLabel, *v.DnsLabel)
+	}
+	if v.Ipv4Address != nil {
+		s.WriteString(schemas.UpdateIpAddressEntry_ipv4Address, *v.Ipv4Address)
+	}
+	if v.Ipv6Address != nil {
+		s.WriteString(schemas.UpdateIpAddressEntry_ipv6Address, *v.Ipv6Address)
+	}
+	if v.Operation != "" {
+		s.WriteString(schemas.UpdateIpAddressEntry_operation, string(v.Operation))
+	}
+	if v.RegionScope != "" {
+		s.WriteString(schemas.UpdateIpAddressEntry_regionScope, string(v.RegionScope))
+	}
+	if v.Regions != nil {
+		serializeRegions(s, schemas.UpdateIpAddressEntry_regions, v.Regions)
+	}
+}
+func (v *UpdateIpAddressEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateIpAddressEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateIpAddressEntry_dnsLabel:
+			v.DnsLabel = new(string)
+			return d.ReadString(schemas.UpdateIpAddressEntry_dnsLabel, v.DnsLabel)
+		case schemas.UpdateIpAddressEntry_ipv4Address:
+			v.Ipv4Address = new(string)
+			return d.ReadString(schemas.UpdateIpAddressEntry_ipv4Address, v.Ipv4Address)
+		case schemas.UpdateIpAddressEntry_ipv6Address:
+			v.Ipv6Address = new(string)
+			return d.ReadString(schemas.UpdateIpAddressEntry_ipv6Address, v.Ipv6Address)
+		case schemas.UpdateIpAddressEntry_operation:
+			var ev string
+			if err := d.ReadString(schemas.UpdateIpAddressEntry_operation, &ev); err != nil {
+				return err
+			}
+			v.Operation = UpdateIpAddressOperation(ev)
+			return nil
+		case schemas.UpdateIpAddressEntry_regionScope:
+			var ev string
+			if err := d.ReadString(schemas.UpdateIpAddressEntry_regionScope, &ev); err != nil {
+				return err
+			}
+			v.RegionScope = RegionScopeType(ev)
+			return nil
+		case schemas.UpdateIpAddressEntry_regions:
+			return deserializeRegions(d, schemas.UpdateIpAddressEntry_regions, &v.Regions)
+		}
+		return nil
+	})
+}
+
 // Information about a field that failed validation.
 type ValidationExceptionField struct {
 
@@ -770,6 +2776,34 @@ type ValidationExceptionField struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ValidationExceptionField) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ValidationExceptionField)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ValidationExceptionField) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.ValidationExceptionField_message, *v.Message)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ValidationExceptionField_name, *v.Name)
+	}
+}
+func (v *ValidationExceptionField) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ValidationExceptionField, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ValidationExceptionField_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_message, v.Message)
+		case schemas.ValidationExceptionField_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_name, v.Name)
+		}
+		return nil
+	})
 }
 
 type noSmithyDocumentSerde = smithydocument.NoSerde

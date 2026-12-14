@@ -1,0 +1,7 @@
+POST /service/BaldrApiService/operation/DescribeBackups
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿gFilters¿dkey0Ÿj__Member__j__Member__ÿÿjMaxResultsiNextTokenm__NextToken__fSharedõmSortAscendingõÿ

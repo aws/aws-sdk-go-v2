@@ -4,11 +4,10 @@ package marketplacediscovery
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/marketplacediscovery/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/marketplacediscovery/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -36,12 +35,33 @@ type GetOfferInput struct {
 	// This member is required.
 	OfferId *string
 
+	// The preferred locale for response content, as a Best Current Practice 47 (BCP
+	// 47) language tag or a comma-separated priority list of language tags. See Locale
+	// for supported values, constraints, fallback behavior, and the default locale. If
+	// you omit this field, the service returns content in the default locale.
+	Locale *string
+
 	noSmithyDocumentSerde
+}
+
+func (v *GetOfferInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetOfferInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetOfferInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Locale != nil {
+		s.WriteString(schemas.GetOfferInput_locale, *v.Locale)
+	}
+	if v.OfferId != nil {
+		s.WriteString(schemas.GetOfferInput_offerId, *v.OfferId)
+	}
 }
 
 type GetOfferOutput struct {
 
-	// An encoded string to be passed by the acceptor of the terms when creating an
+	// An encoded string that you pass when you accept the terms and create an
 	// agreement.
 	//
 	// This member is required.
@@ -53,7 +73,7 @@ type GetOfferOutput struct {
 	AssociatedEntities []types.OfferAssociatedEntity
 
 	// Badges indicating special attributes of the offer, such as private pricing,
-	// future dated, or replacement offer.
+	// future-dated, or replacement offer.
 	//
 	// This member is required.
 	Badges []types.PurchaseOptionBadge
@@ -68,8 +88,8 @@ type GetOfferOutput struct {
 	// This member is required.
 	OfferId *string
 
-	// The pricing model that determines how buyers are charged, such as usage-based,
-	// contract, BYOL, or free.
+	// The pricing model that determines how you are charged, such as usage-based,
+	// contract, Bring Your Own License (BYOL), or free.
 	//
 	// This member is required.
 	PricingModel *types.PricingModel
@@ -79,19 +99,29 @@ type GetOfferOutput struct {
 	// This member is required.
 	SellerOfRecord *types.SellerInformation
 
-	// The date and time when the offer became available to the buyer.
+	// The identifier of the existing agreement that this offer would amend.
+	AmendmentAgreementId *string
+
+	// The date and time when the offer became available to you.
 	AvailableFromTime *time.Time
 
-	// The date and time until when the offer can be procured. This value is null for
+	// The date and time until which you can procure the offer. This value is null for
 	// offers that never expire.
 	ExpirationTime *time.Time
 
-	// The display name of the offer. This is free-form text provided by the seller.
+	// The locale of the returned content. This value indicates whether the response
+	// contains content in the requested locale or fell back to the default locale. See
+	// Locale for details.
+	Locale *string
+
+	// The display name of the offer. The seller provides this free-form text.
 	OfferName *string
 
-	// The identifier of the existing agreement that this offer would replace. Enables
-	// agreement-based offer functionality.
+	// The identifier of the existing agreement that this offer would replace.
 	ReplacementAgreementId *string
+
+	// Compliance documents provided by the seller.
+	SellerComplianceDocuments map[string][]types.SellerComplianceDocument
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -99,77 +129,127 @@ type GetOfferOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetOfferOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetOfferOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetOfferOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgreementProposalId != nil {
+		s.WriteString(schemas.GetOfferOutput_agreementProposalId, *v.AgreementProposalId)
+	}
+	if v.AmendmentAgreementId != nil {
+		s.WriteString(schemas.GetOfferOutput_amendmentAgreementId, *v.AmendmentAgreementId)
+	}
+	if v.AssociatedEntities != nil {
+		serializeOfferAssociatedEntityList(s, schemas.GetOfferOutput_associatedEntities, v.AssociatedEntities)
+	}
+	if v.AvailableFromTime != nil {
+		s.WriteTime(schemas.GetOfferOutput_availableFromTime, *v.AvailableFromTime)
+	}
+	if v.Badges != nil {
+		serializePurchaseOptionBadgeList(s, schemas.GetOfferOutput_badges, v.Badges)
+	}
+	if v.Catalog != nil {
+		s.WriteString(schemas.GetOfferOutput_catalog, *v.Catalog)
+	}
+	if v.ExpirationTime != nil {
+		s.WriteTime(schemas.GetOfferOutput_expirationTime, *v.ExpirationTime)
+	}
+	if v.Locale != nil {
+		s.WriteString(schemas.GetOfferOutput_locale, *v.Locale)
+	}
+	if v.OfferId != nil {
+		s.WriteString(schemas.GetOfferOutput_offerId, *v.OfferId)
+	}
+	if v.OfferName != nil {
+		s.WriteString(schemas.GetOfferOutput_offerName, *v.OfferName)
+	}
+	if v.PricingModel != nil {
+		s.WriteStruct(schemas.GetOfferOutput_pricingModel)
+		v.PricingModel.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ReplacementAgreementId != nil {
+		s.WriteString(schemas.GetOfferOutput_replacementAgreementId, *v.ReplacementAgreementId)
+	}
+	if v.SellerComplianceDocuments != nil {
+		serializeSellerComplianceDocumentMap(s, schemas.GetOfferOutput_sellerComplianceDocuments, v.SellerComplianceDocuments)
+	}
+	if v.SellerOfRecord != nil {
+		s.WriteStruct(schemas.GetOfferOutput_sellerOfRecord)
+		v.SellerOfRecord.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetOfferOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetOfferOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetOfferOutput_agreementProposalId:
+			v.AgreementProposalId = new(string)
+			return d.ReadString(schemas.GetOfferOutput_agreementProposalId, v.AgreementProposalId)
+		case schemas.GetOfferOutput_amendmentAgreementId:
+			v.AmendmentAgreementId = new(string)
+			return d.ReadString(schemas.GetOfferOutput_amendmentAgreementId, v.AmendmentAgreementId)
+		case schemas.GetOfferOutput_associatedEntities:
+			return deserializeOfferAssociatedEntityList(d, schemas.GetOfferOutput_associatedEntities, &v.AssociatedEntities)
+		case schemas.GetOfferOutput_availableFromTime:
+			v.AvailableFromTime = new(time.Time)
+			return d.ReadTime(schemas.GetOfferOutput_availableFromTime, v.AvailableFromTime)
+		case schemas.GetOfferOutput_badges:
+			return deserializePurchaseOptionBadgeList(d, schemas.GetOfferOutput_badges, &v.Badges)
+		case schemas.GetOfferOutput_catalog:
+			v.Catalog = new(string)
+			return d.ReadString(schemas.GetOfferOutput_catalog, v.Catalog)
+		case schemas.GetOfferOutput_expirationTime:
+			v.ExpirationTime = new(time.Time)
+			return d.ReadTime(schemas.GetOfferOutput_expirationTime, v.ExpirationTime)
+		case schemas.GetOfferOutput_locale:
+			v.Locale = new(string)
+			return d.ReadString(schemas.GetOfferOutput_locale, v.Locale)
+		case schemas.GetOfferOutput_offerId:
+			v.OfferId = new(string)
+			return d.ReadString(schemas.GetOfferOutput_offerId, v.OfferId)
+		case schemas.GetOfferOutput_offerName:
+			v.OfferName = new(string)
+			return d.ReadString(schemas.GetOfferOutput_offerName, v.OfferName)
+		case schemas.GetOfferOutput_pricingModel:
+			v.PricingModel = &types.PricingModel{}
+			return v.PricingModel.Deserialize(d)
+		case schemas.GetOfferOutput_replacementAgreementId:
+			v.ReplacementAgreementId = new(string)
+			return d.ReadString(schemas.GetOfferOutput_replacementAgreementId, v.ReplacementAgreementId)
+		case schemas.GetOfferOutput_sellerComplianceDocuments:
+			return deserializeSellerComplianceDocumentMap(d, schemas.GetOfferOutput_sellerComplianceDocuments, &v.SellerComplianceDocuments)
+		case schemas.GetOfferOutput_sellerOfRecord:
+			v.SellerOfRecord = &types.SellerInformation{}
+			return v.SellerOfRecord.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetOfferMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetOffer, schemas.GetOfferInput, schemas.GetOfferOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetOffer{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetOffer, schemas.GetOfferInput, schemas.GetOfferOutput), output: &GetOfferOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetOffer{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "GetOffer"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetOfferValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opGetOffer(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -184,22 +264,8 @@ func (c *Client) addOperationGetOfferMiddlewares(stack *middleware.Stack, option
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opGetOffer(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "GetOffer",
-	}
 }

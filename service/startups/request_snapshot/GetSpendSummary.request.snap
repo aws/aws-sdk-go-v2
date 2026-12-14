@@ -1,0 +1,5 @@
+POST /service/Startups/operation/GetSpendSummary
+
+Accept: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+

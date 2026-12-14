@@ -5,10 +5,10 @@ package configservice
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/configservice/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/configservice/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Provides one or more conformance packs deployment status.
@@ -34,6 +34,11 @@ type DescribeConformancePackStatusInput struct {
 	// Comma-separated list of conformance pack names.
 	ConformancePackNames []string
 
+	// Returns a filtered list of custom or managed conformance pack statuses. By
+	// default, if the filter is not defined, Config returns details for all your
+	// conformance packs.
+	Filters *types.DescribeConformancePacksFilters
+
 	// The maximum number of conformance packs status returned on each page.
 	Limit int32
 
@@ -42,6 +47,29 @@ type DescribeConformancePackStatusInput struct {
 	NextToken *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DescribeConformancePackStatusInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeConformancePackStatusRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeConformancePackStatusInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConformancePackNames != nil {
+		serializeConformancePackNamesList(s, schemas.DescribeConformancePackStatusRequest_ConformancePackNames, v.ConformancePackNames)
+	}
+	if v.Filters != nil {
+		s.WriteStruct(schemas.DescribeConformancePackStatusRequest_Filters)
+		v.Filters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Limit != 0 {
+		s.WriteInt32(schemas.DescribeConformancePackStatusRequest_Limit, v.Limit)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeConformancePackStatusRequest_NextToken, *v.NextToken)
+	}
 }
 
 type DescribeConformancePackStatusOutput struct {
@@ -59,74 +87,50 @@ type DescribeConformancePackStatusOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeConformancePackStatusOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeConformancePackStatusResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeConformancePackStatusOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConformancePackStatusDetails != nil {
+		serializeConformancePackStatusDetailsList(s, schemas.DescribeConformancePackStatusResponse_ConformancePackStatusDetails, v.ConformancePackStatusDetails)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeConformancePackStatusResponse_NextToken, *v.NextToken)
+	}
+}
+func (v *DescribeConformancePackStatusOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeConformancePackStatusResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeConformancePackStatusResponse_ConformancePackStatusDetails:
+			return deserializeConformancePackStatusDetailsList(d, schemas.DescribeConformancePackStatusResponse_ConformancePackStatusDetails, &v.ConformancePackStatusDetails)
+		case schemas.DescribeConformancePackStatusResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeConformancePackStatusResponse_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeConformancePackStatusMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeConformancePackStatus, schemas.DescribeConformancePackStatusRequest, schemas.DescribeConformancePackStatusResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpDescribeConformancePackStatus{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeConformancePackStatus, schemas.DescribeConformancePackStatusRequest, schemas.DescribeConformancePackStatusResponse), output: &DescribeConformancePackStatusOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpDescribeConformancePackStatus{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeConformancePackStatus"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeConformancePackStatus(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -139,12 +143,6 @@ func (c *Client) addOperationDescribeConformancePackStatusMiddlewares(stack *mid
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -244,11 +242,3 @@ type DescribeConformancePackStatusAPIClient interface {
 }
 
 var _ DescribeConformancePackStatusAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeConformancePackStatus(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeConformancePackStatus",
-	}
-}

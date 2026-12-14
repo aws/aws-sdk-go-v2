@@ -5,8 +5,9 @@ package iotsitewise
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/iotsitewise/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/iotsitewise/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
@@ -59,6 +60,24 @@ type DescribeAssetModelCompositeModelInput struct {
 	AssetModelVersion *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DescribeAssetModelCompositeModelInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeAssetModelCompositeModelRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeAssetModelCompositeModelInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssetModelCompositeModelId != nil {
+		s.WriteString(schemas.DescribeAssetModelCompositeModelRequest_assetModelCompositeModelId, *v.AssetModelCompositeModelId)
+	}
+	if v.AssetModelId != nil {
+		s.WriteString(schemas.DescribeAssetModelCompositeModelRequest_assetModelId, *v.AssetModelId)
+	}
+	if v.AssetModelVersion != nil {
+		s.WriteString(schemas.DescribeAssetModelCompositeModelRequest_assetModelVersion, *v.AssetModelVersion)
+	}
 }
 
 type DescribeAssetModelCompositeModelOutput struct {
@@ -123,65 +142,100 @@ type DescribeAssetModelCompositeModelOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeAssetModelCompositeModelOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeAssetModelCompositeModelResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeAssetModelCompositeModelOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActionDefinitions != nil {
+		serializeActionDefinitions(s, schemas.DescribeAssetModelCompositeModelResponse_actionDefinitions, v.ActionDefinitions)
+	}
+	if v.AssetModelCompositeModelDescription != nil {
+		s.WriteString(schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelDescription, *v.AssetModelCompositeModelDescription)
+	}
+	if v.AssetModelCompositeModelExternalId != nil {
+		s.WriteString(schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelExternalId, *v.AssetModelCompositeModelExternalId)
+	}
+	if v.AssetModelCompositeModelId != nil {
+		s.WriteString(schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelId, *v.AssetModelCompositeModelId)
+	}
+	if v.AssetModelCompositeModelName != nil {
+		s.WriteString(schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelName, *v.AssetModelCompositeModelName)
+	}
+	if v.AssetModelCompositeModelPath != nil {
+		serializeAssetModelCompositeModelPath(s, schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelPath, v.AssetModelCompositeModelPath)
+	}
+	if v.AssetModelCompositeModelProperties != nil {
+		serializeAssetModelProperties(s, schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelProperties, v.AssetModelCompositeModelProperties)
+	}
+	if v.AssetModelCompositeModelSummaries != nil {
+		serializeAssetModelCompositeModelSummaries(s, schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelSummaries, v.AssetModelCompositeModelSummaries)
+	}
+	if v.AssetModelCompositeModelType != nil {
+		s.WriteString(schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelType, *v.AssetModelCompositeModelType)
+	}
+	if v.AssetModelId != nil {
+		s.WriteString(schemas.DescribeAssetModelCompositeModelResponse_assetModelId, *v.AssetModelId)
+	}
+	if v.CompositionDetails != nil {
+		s.WriteStruct(schemas.DescribeAssetModelCompositeModelResponse_compositionDetails)
+		v.CompositionDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DescribeAssetModelCompositeModelOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeAssetModelCompositeModelResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeAssetModelCompositeModelResponse_actionDefinitions:
+			return deserializeActionDefinitions(d, schemas.DescribeAssetModelCompositeModelResponse_actionDefinitions, &v.ActionDefinitions)
+		case schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelDescription:
+			v.AssetModelCompositeModelDescription = new(string)
+			return d.ReadString(schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelDescription, v.AssetModelCompositeModelDescription)
+		case schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelExternalId:
+			v.AssetModelCompositeModelExternalId = new(string)
+			return d.ReadString(schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelExternalId, v.AssetModelCompositeModelExternalId)
+		case schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelId:
+			v.AssetModelCompositeModelId = new(string)
+			return d.ReadString(schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelId, v.AssetModelCompositeModelId)
+		case schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelName:
+			v.AssetModelCompositeModelName = new(string)
+			return d.ReadString(schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelName, v.AssetModelCompositeModelName)
+		case schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelPath:
+			return deserializeAssetModelCompositeModelPath(d, schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelPath, &v.AssetModelCompositeModelPath)
+		case schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelProperties:
+			return deserializeAssetModelProperties(d, schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelProperties, &v.AssetModelCompositeModelProperties)
+		case schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelSummaries:
+			return deserializeAssetModelCompositeModelSummaries(d, schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelSummaries, &v.AssetModelCompositeModelSummaries)
+		case schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelType:
+			v.AssetModelCompositeModelType = new(string)
+			return d.ReadString(schemas.DescribeAssetModelCompositeModelResponse_assetModelCompositeModelType, v.AssetModelCompositeModelType)
+		case schemas.DescribeAssetModelCompositeModelResponse_assetModelId:
+			v.AssetModelId = new(string)
+			return d.ReadString(schemas.DescribeAssetModelCompositeModelResponse_assetModelId, v.AssetModelId)
+		case schemas.DescribeAssetModelCompositeModelResponse_compositionDetails:
+			v.CompositionDetails = &types.CompositionDetails{}
+			return v.CompositionDetails.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeAssetModelCompositeModelMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeAssetModelCompositeModel, schemas.DescribeAssetModelCompositeModelRequest, schemas.DescribeAssetModelCompositeModelResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpDescribeAssetModelCompositeModel{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeAssetModelCompositeModel, schemas.DescribeAssetModelCompositeModelRequest, schemas.DescribeAssetModelCompositeModelResponse), output: &DescribeAssetModelCompositeModelOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpDescribeAssetModelCompositeModel{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeAssetModelCompositeModel"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -191,12 +245,6 @@ func (c *Client) addOperationDescribeAssetModelCompositeModelMiddlewares(stack *
 		return err
 	}
 	if err = addOpDescribeAssetModelCompositeModelValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeAssetModelCompositeModel(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -209,12 +257,6 @@ func (c *Client) addOperationDescribeAssetModelCompositeModelMiddlewares(stack *
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -248,12 +290,4 @@ func (m *endpointPrefix_opDescribeAssetModelCompositeModelMiddleware) HandleFina
 }
 func addEndpointPrefix_opDescribeAssetModelCompositeModelMiddleware(stack *middleware.Stack) error {
 	return stack.Finalize.Insert(&endpointPrefix_opDescribeAssetModelCompositeModelMiddleware{}, "ResolveEndpointV2", middleware.After)
-}
-
-func newServiceMetadataMiddleware_opDescribeAssetModelCompositeModel(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeAssetModelCompositeModel",
-	}
 }

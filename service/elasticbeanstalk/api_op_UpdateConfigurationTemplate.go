@@ -4,11 +4,10 @@ package elasticbeanstalk
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/elasticbeanstalk/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elasticbeanstalk/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -71,6 +70,30 @@ type UpdateConfigurationTemplateInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateConfigurationTemplateInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateConfigurationTemplateMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateConfigurationTemplateInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplicationName != nil {
+		s.WriteString(schemas.UpdateConfigurationTemplateMessage_ApplicationName, *v.ApplicationName)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.UpdateConfigurationTemplateMessage_Description, *v.Description)
+	}
+	if v.OptionSettings != nil {
+		serializeConfigurationOptionSettingsList(s, schemas.UpdateConfigurationTemplateMessage_OptionSettings, v.OptionSettings)
+	}
+	if v.OptionsToRemove != nil {
+		serializeOptionsSpecifierList(s, schemas.UpdateConfigurationTemplateMessage_OptionsToRemove, v.OptionsToRemove)
+	}
+	if v.TemplateName != nil {
+		s.WriteString(schemas.UpdateConfigurationTemplateMessage_TemplateName, *v.TemplateName)
+	}
+}
+
 // Describes the settings for a configuration set.
 type UpdateConfigurationTemplateOutput struct {
 
@@ -123,77 +146,105 @@ type UpdateConfigurationTemplateOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateConfigurationTemplateOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConfigurationSettingsDescription)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateConfigurationTemplateOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplicationName != nil {
+		s.WriteString(schemas.ConfigurationSettingsDescription_ApplicationName, *v.ApplicationName)
+	}
+	if v.DateCreated != nil {
+		s.WriteTime(schemas.ConfigurationSettingsDescription_DateCreated, *v.DateCreated)
+	}
+	if v.DateUpdated != nil {
+		s.WriteTime(schemas.ConfigurationSettingsDescription_DateUpdated, *v.DateUpdated)
+	}
+	if v.DeploymentStatus != "" {
+		s.WriteString(schemas.ConfigurationSettingsDescription_DeploymentStatus, string(v.DeploymentStatus))
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ConfigurationSettingsDescription_Description, *v.Description)
+	}
+	if v.EnvironmentName != nil {
+		s.WriteString(schemas.ConfigurationSettingsDescription_EnvironmentName, *v.EnvironmentName)
+	}
+	if v.OptionSettings != nil {
+		serializeConfigurationOptionSettingsList(s, schemas.ConfigurationSettingsDescription_OptionSettings, v.OptionSettings)
+	}
+	if v.PlatformArn != nil {
+		s.WriteString(schemas.ConfigurationSettingsDescription_PlatformArn, *v.PlatformArn)
+	}
+	if v.SolutionStackName != nil {
+		s.WriteString(schemas.ConfigurationSettingsDescription_SolutionStackName, *v.SolutionStackName)
+	}
+	if v.TemplateName != nil {
+		s.WriteString(schemas.ConfigurationSettingsDescription_TemplateName, *v.TemplateName)
+	}
+}
+func (v *UpdateConfigurationTemplateOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConfigurationSettingsDescription, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConfigurationSettingsDescription_ApplicationName:
+			v.ApplicationName = new(string)
+			return d.ReadString(schemas.ConfigurationSettingsDescription_ApplicationName, v.ApplicationName)
+		case schemas.ConfigurationSettingsDescription_DateCreated:
+			v.DateCreated = new(time.Time)
+			return d.ReadTime(schemas.ConfigurationSettingsDescription_DateCreated, v.DateCreated)
+		case schemas.ConfigurationSettingsDescription_DateUpdated:
+			v.DateUpdated = new(time.Time)
+			return d.ReadTime(schemas.ConfigurationSettingsDescription_DateUpdated, v.DateUpdated)
+		case schemas.ConfigurationSettingsDescription_DeploymentStatus:
+			var ev string
+			if err := d.ReadString(schemas.ConfigurationSettingsDescription_DeploymentStatus, &ev); err != nil {
+				return err
+			}
+			v.DeploymentStatus = types.ConfigurationDeploymentStatus(ev)
+			return nil
+		case schemas.ConfigurationSettingsDescription_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ConfigurationSettingsDescription_Description, v.Description)
+		case schemas.ConfigurationSettingsDescription_EnvironmentName:
+			v.EnvironmentName = new(string)
+			return d.ReadString(schemas.ConfigurationSettingsDescription_EnvironmentName, v.EnvironmentName)
+		case schemas.ConfigurationSettingsDescription_OptionSettings:
+			return deserializeConfigurationOptionSettingsList(d, schemas.ConfigurationSettingsDescription_OptionSettings, &v.OptionSettings)
+		case schemas.ConfigurationSettingsDescription_PlatformArn:
+			v.PlatformArn = new(string)
+			return d.ReadString(schemas.ConfigurationSettingsDescription_PlatformArn, v.PlatformArn)
+		case schemas.ConfigurationSettingsDescription_SolutionStackName:
+			v.SolutionStackName = new(string)
+			return d.ReadString(schemas.ConfigurationSettingsDescription_SolutionStackName, v.SolutionStackName)
+		case schemas.ConfigurationSettingsDescription_TemplateName:
+			v.TemplateName = new(string)
+			return d.ReadString(schemas.ConfigurationSettingsDescription_TemplateName, v.TemplateName)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateConfigurationTemplateMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateConfigurationTemplate, schemas.UpdateConfigurationTemplateMessage, schemas.ConfigurationSettingsDescription)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpUpdateConfigurationTemplate{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateConfigurationTemplate, schemas.UpdateConfigurationTemplateMessage, schemas.ConfigurationSettingsDescription), output: &UpdateConfigurationTemplateOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpUpdateConfigurationTemplate{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateConfigurationTemplate"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateConfigurationTemplateValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateConfigurationTemplate(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -208,22 +259,8 @@ func (c *Client) addOperationUpdateConfigurationTemplateMiddlewares(stack *middl
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateConfigurationTemplate(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateConfigurationTemplate",
-	}
 }

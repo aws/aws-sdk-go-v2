@@ -1,0 +1,5 @@
+PATCH /notebooks/__NotebookId__
+
+Content-Type: application/json
+
+{"ClientRequestToken":"__ClientRequestToken__","Payload":"__Payload__","SessionId":"__SessionId__","Type":"IPYNB"}

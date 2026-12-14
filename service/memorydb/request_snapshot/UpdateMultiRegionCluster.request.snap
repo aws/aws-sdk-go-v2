@@ -1,0 +1,7 @@
+POST /service/AmazonMemoryDB/operation/UpdateMultiRegionCluster
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kDescriptiono__Description__mEngineVersionq__EngineVersion__vMultiRegionClusterNamex__MultiRegionClusterName__xMultiRegionParameterGroupNamex!__MultiRegionParameterGroupName__hNodeTypel__NodeType__rShardConfiguration¿jShardCountÿnUpdateStrategykcoordinatedÿ

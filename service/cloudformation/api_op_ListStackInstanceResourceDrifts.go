@@ -4,11 +4,10 @@ package cloudformation
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudformation/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns drift information for resources in a stack instance.
@@ -101,6 +100,39 @@ type ListStackInstanceResourceDriftsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListStackInstanceResourceDriftsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListStackInstanceResourceDriftsInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListStackInstanceResourceDriftsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CallAs != "" {
+		s.WriteString(schemas.ListStackInstanceResourceDriftsInput_CallAs, string(v.CallAs))
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListStackInstanceResourceDriftsInput_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListStackInstanceResourceDriftsInput_NextToken, *v.NextToken)
+	}
+	if v.OperationId != nil {
+		s.WriteString(schemas.ListStackInstanceResourceDriftsInput_OperationId, *v.OperationId)
+	}
+	if v.StackInstanceAccount != nil {
+		s.WriteString(schemas.ListStackInstanceResourceDriftsInput_StackInstanceAccount, *v.StackInstanceAccount)
+	}
+	if v.StackInstanceRegion != nil {
+		s.WriteString(schemas.ListStackInstanceResourceDriftsInput_StackInstanceRegion, *v.StackInstanceRegion)
+	}
+	if v.StackInstanceResourceDriftStatuses != nil {
+		serializeStackResourceDriftStatusFilters(s, schemas.ListStackInstanceResourceDriftsInput_StackInstanceResourceDriftStatuses, v.StackInstanceResourceDriftStatuses)
+	}
+	if v.StackSetName != nil {
+		s.WriteString(schemas.ListStackInstanceResourceDriftsInput_StackSetName, *v.StackSetName)
+	}
+}
+
 type ListStackInstanceResourceDriftsOutput struct {
 
 	// If the previous paginated request didn't return all of the remaining results,
@@ -120,77 +152,53 @@ type ListStackInstanceResourceDriftsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListStackInstanceResourceDriftsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListStackInstanceResourceDriftsOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListStackInstanceResourceDriftsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListStackInstanceResourceDriftsOutput_NextToken, *v.NextToken)
+	}
+	if v.Summaries != nil {
+		serializeStackInstanceResourceDriftsSummaries(s, schemas.ListStackInstanceResourceDriftsOutput_Summaries, v.Summaries)
+	}
+}
+func (v *ListStackInstanceResourceDriftsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListStackInstanceResourceDriftsOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListStackInstanceResourceDriftsOutput_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListStackInstanceResourceDriftsOutput_NextToken, v.NextToken)
+		case schemas.ListStackInstanceResourceDriftsOutput_Summaries:
+			return deserializeStackInstanceResourceDriftsSummaries(d, schemas.ListStackInstanceResourceDriftsOutput_Summaries, &v.Summaries)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListStackInstanceResourceDriftsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListStackInstanceResourceDrifts, schemas.ListStackInstanceResourceDriftsInput, schemas.ListStackInstanceResourceDriftsOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpListStackInstanceResourceDrifts{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListStackInstanceResourceDrifts, schemas.ListStackInstanceResourceDriftsInput, schemas.ListStackInstanceResourceDriftsOutput), output: &ListStackInstanceResourceDriftsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpListStackInstanceResourceDrifts{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ListStackInstanceResourceDrifts"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpListStackInstanceResourceDriftsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opListStackInstanceResourceDrifts(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -205,22 +213,8 @@ func (c *Client) addOperationListStackInstanceResourceDriftsMiddlewares(stack *m
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opListStackInstanceResourceDrifts(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ListStackInstanceResourceDrifts",
-	}
 }

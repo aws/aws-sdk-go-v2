@@ -1,0 +1,5 @@
+PUT /table-bucket-replication?tableBucketARN=__TableBucketARN__&versionToken=__VersionToken__
+
+Content-Type: application/json
+
+{"configuration":{"role":"__Role__","rules":[{"destinations":[{"destinationTableBucketARN":"__DestinationTableBucketARN__","metrics":{"status":"enabled"}},{"destinationTableBucketARN":"__DestinationTableBucketARN__","metrics":{"status":"enabled"}}]},{"destinations":[{"destinationTableBucketARN":"__DestinationTableBucketARN__","metrics":{"status":"enabled"}},{"destinationTableBucketARN":"__DestinationTableBucketARN__","metrics":{"status":"enabled"}}]}]}}

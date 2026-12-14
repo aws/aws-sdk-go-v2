@@ -4,11 +4,10 @@ package gameliftstreams
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/gameliftstreams/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/gameliftstreams/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -57,11 +56,25 @@ type UpdateApplicationInput struct {
 	ApplicationLogOutputUri *string
 
 	// Locations of log files that your content generates during a stream session.
-	// Enter path values that are relative to the ApplicationSourceUri location. You
-	// can specify up to 10 log paths. Amazon GameLift Streams uploads designated log
-	// files to the Amazon S3 bucket that you specify in ApplicationLogOutputUri at
-	// the end of a stream session. To retrieve stored log files, call [GetStreamSession]and get the
-	// LogFileLocationUri .
+	// Enter path values that are relative to the ApplicationSourceUri location, or
+	// relative to the user's home directory when using a supported path variable. You
+	// can specify up to 10 log paths. Each individual log file cannot exceed 50 MB in
+	// size.
+	//
+	// Each path can be a directory or an exact file path. When you specify a
+	// directory, Amazon GameLift Streams collects only files with the following
+	// extensions: .txt , .log , and .utrace . To collect files with other extensions,
+	// specify the exact file path. The copy operation is not performed recursively in
+	// subfolders.
+	//
+	// The following path variables are recognized when they appear as the first
+	// component of a path: %USERPROFILE% (Windows and Proton), $HOME or ~ (Linux).
+	// Use a path variable when your application writes logs outside of the application
+	// directory.
+	//
+	// Amazon GameLift Streams uploads designated log files to the Amazon S3 bucket
+	// that you specify in ApplicationLogOutputUri at the end of a stream session. To
+	// retrieve stored log files, call [GetStreamSession]and get the LogFileLocationUri .
 	//
 	// [GetStreamSession]: https://docs.aws.amazon.com/gameliftstreams/latest/apireference/API_GetStreamSession.html
 	ApplicationLogPaths []string
@@ -70,6 +83,27 @@ type UpdateApplicationInput struct {
 	Description *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateApplicationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateApplicationInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateApplicationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplicationLogOutputUri != nil {
+		s.WriteString(schemas.UpdateApplicationInput_ApplicationLogOutputUri, *v.ApplicationLogOutputUri)
+	}
+	if v.ApplicationLogPaths != nil {
+		serializeFilePaths(s, schemas.UpdateApplicationInput_ApplicationLogPaths, v.ApplicationLogPaths)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.UpdateApplicationInput_Description, *v.Description)
+	}
+	if v.Identifier != nil {
+		s.WriteString(schemas.UpdateApplicationInput_Identifier, *v.Identifier)
+	}
 }
 
 type UpdateApplicationOutput struct {
@@ -180,77 +214,133 @@ type UpdateApplicationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateApplicationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateApplicationOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateApplicationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplicationLogOutputUri != nil {
+		s.WriteString(schemas.UpdateApplicationOutput_ApplicationLogOutputUri, *v.ApplicationLogOutputUri)
+	}
+	if v.ApplicationLogPaths != nil {
+		serializeFilePaths(s, schemas.UpdateApplicationOutput_ApplicationLogPaths, v.ApplicationLogPaths)
+	}
+	if v.ApplicationSourceUri != nil {
+		s.WriteString(schemas.UpdateApplicationOutput_ApplicationSourceUri, *v.ApplicationSourceUri)
+	}
+	if v.Arn != nil {
+		s.WriteString(schemas.UpdateApplicationOutput_Arn, *v.Arn)
+	}
+	if v.AssociatedStreamGroups != nil {
+		serializeArnList(s, schemas.UpdateApplicationOutput_AssociatedStreamGroups, v.AssociatedStreamGroups)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.UpdateApplicationOutput_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.UpdateApplicationOutput_Description, *v.Description)
+	}
+	if v.ExecutablePath != nil {
+		s.WriteString(schemas.UpdateApplicationOutput_ExecutablePath, *v.ExecutablePath)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.UpdateApplicationOutput_Id, *v.Id)
+	}
+	if v.LastUpdatedAt != nil {
+		s.WriteTime(schemas.UpdateApplicationOutput_LastUpdatedAt, *v.LastUpdatedAt)
+	}
+	if v.ReplicationStatuses != nil {
+		serializeReplicationStatuses(s, schemas.UpdateApplicationOutput_ReplicationStatuses, v.ReplicationStatuses)
+	}
+	if v.RuntimeEnvironment != nil {
+		s.WriteStruct(schemas.UpdateApplicationOutput_RuntimeEnvironment)
+		v.RuntimeEnvironment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.UpdateApplicationOutput_Status, string(v.Status))
+	}
+	if v.StatusReason != "" {
+		s.WriteString(schemas.UpdateApplicationOutput_StatusReason, string(v.StatusReason))
+	}
+}
+func (v *UpdateApplicationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateApplicationOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateApplicationOutput_ApplicationLogOutputUri:
+			v.ApplicationLogOutputUri = new(string)
+			return d.ReadString(schemas.UpdateApplicationOutput_ApplicationLogOutputUri, v.ApplicationLogOutputUri)
+		case schemas.UpdateApplicationOutput_ApplicationLogPaths:
+			return deserializeFilePaths(d, schemas.UpdateApplicationOutput_ApplicationLogPaths, &v.ApplicationLogPaths)
+		case schemas.UpdateApplicationOutput_ApplicationSourceUri:
+			v.ApplicationSourceUri = new(string)
+			return d.ReadString(schemas.UpdateApplicationOutput_ApplicationSourceUri, v.ApplicationSourceUri)
+		case schemas.UpdateApplicationOutput_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.UpdateApplicationOutput_Arn, v.Arn)
+		case schemas.UpdateApplicationOutput_AssociatedStreamGroups:
+			return deserializeArnList(d, schemas.UpdateApplicationOutput_AssociatedStreamGroups, &v.AssociatedStreamGroups)
+		case schemas.UpdateApplicationOutput_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.UpdateApplicationOutput_CreatedAt, v.CreatedAt)
+		case schemas.UpdateApplicationOutput_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.UpdateApplicationOutput_Description, v.Description)
+		case schemas.UpdateApplicationOutput_ExecutablePath:
+			v.ExecutablePath = new(string)
+			return d.ReadString(schemas.UpdateApplicationOutput_ExecutablePath, v.ExecutablePath)
+		case schemas.UpdateApplicationOutput_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.UpdateApplicationOutput_Id, v.Id)
+		case schemas.UpdateApplicationOutput_LastUpdatedAt:
+			v.LastUpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.UpdateApplicationOutput_LastUpdatedAt, v.LastUpdatedAt)
+		case schemas.UpdateApplicationOutput_ReplicationStatuses:
+			return deserializeReplicationStatuses(d, schemas.UpdateApplicationOutput_ReplicationStatuses, &v.ReplicationStatuses)
+		case schemas.UpdateApplicationOutput_RuntimeEnvironment:
+			v.RuntimeEnvironment = &types.RuntimeEnvironment{}
+			return v.RuntimeEnvironment.Deserialize(d)
+		case schemas.UpdateApplicationOutput_Status:
+			var ev string
+			if err := d.ReadString(schemas.UpdateApplicationOutput_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.ApplicationStatus(ev)
+			return nil
+		case schemas.UpdateApplicationOutput_StatusReason:
+			var ev string
+			if err := d.ReadString(schemas.UpdateApplicationOutput_StatusReason, &ev); err != nil {
+				return err
+			}
+			v.StatusReason = types.ApplicationStatusReason(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateApplicationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateApplication, schemas.UpdateApplicationInput, schemas.UpdateApplicationOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpUpdateApplication{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateApplication, schemas.UpdateApplicationInput, schemas.UpdateApplicationOutput), output: &UpdateApplicationOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpUpdateApplication{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "UpdateApplication"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateApplicationValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opUpdateApplication(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -265,22 +355,8 @@ func (c *Client) addOperationUpdateApplicationMiddlewares(stack *middleware.Stac
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opUpdateApplication(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "UpdateApplication",
-	}
 }

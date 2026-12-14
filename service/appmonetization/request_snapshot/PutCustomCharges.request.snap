@@ -1,0 +1,5 @@
+PUT /apps/__AppId__/users/__UserId__/custom-charges?scope=sandbox
+
+Content-Type: application/json
+
+{"charges":[{"amount":"__Amount__","chargeId":"__ChargeId__","currency":"__Currency__","description":"__Description__","metricId":"__MetricId__","taxCode":"__TaxCode__"},{"amount":"__Amount__","chargeId":"__ChargeId__","currency":"__Currency__","description":"__Description__","metricId":"__MetricId__","taxCode":"__TaxCode__"}]}

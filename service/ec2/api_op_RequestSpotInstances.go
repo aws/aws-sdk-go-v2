@@ -4,11 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -142,6 +141,56 @@ type RequestSpotInstancesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RequestSpotInstancesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RequestSpotInstancesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RequestSpotInstancesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZoneGroup != nil {
+		s.WriteString(schemas.RequestSpotInstancesRequest_AvailabilityZoneGroup, *v.AvailabilityZoneGroup)
+	}
+	if v.BlockDurationMinutes != nil {
+		s.WriteInt32(schemas.RequestSpotInstancesRequest_BlockDurationMinutes, *v.BlockDurationMinutes)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.RequestSpotInstancesRequest_ClientToken, *v.ClientToken)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.RequestSpotInstancesRequest_DryRun, *v.DryRun)
+	}
+	if v.InstanceCount != nil {
+		s.WriteInt32(schemas.RequestSpotInstancesRequest_InstanceCount, *v.InstanceCount)
+	}
+	if v.InstanceInterruptionBehavior != "" {
+		s.WriteString(schemas.RequestSpotInstancesRequest_InstanceInterruptionBehavior, string(v.InstanceInterruptionBehavior))
+	}
+	if v.LaunchGroup != nil {
+		s.WriteString(schemas.RequestSpotInstancesRequest_LaunchGroup, *v.LaunchGroup)
+	}
+	if v.LaunchSpecification != nil {
+		s.WriteStruct(schemas.RequestSpotInstancesRequest_LaunchSpecification)
+		v.LaunchSpecification.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SpotPrice != nil {
+		s.WriteString(schemas.RequestSpotInstancesRequest_SpotPrice, *v.SpotPrice)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.RequestSpotInstancesRequest_TagSpecifications, v.TagSpecifications)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.RequestSpotInstancesRequest_Type, string(v.Type))
+	}
+	if v.ValidFrom != nil {
+		s.WriteTime(schemas.RequestSpotInstancesRequest_ValidFrom, *v.ValidFrom)
+	}
+	if v.ValidUntil != nil {
+		s.WriteTime(schemas.RequestSpotInstancesRequest_ValidUntil, *v.ValidUntil)
+	}
+}
+
 // Contains the output of RequestSpotInstances.
 type RequestSpotInstancesOutput struct {
 
@@ -154,77 +203,47 @@ type RequestSpotInstancesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RequestSpotInstancesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RequestSpotInstancesResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RequestSpotInstancesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SpotInstanceRequests != nil {
+		serializeSpotInstanceRequestList(s, schemas.RequestSpotInstancesResult_SpotInstanceRequests, v.SpotInstanceRequests)
+	}
+}
+func (v *RequestSpotInstancesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RequestSpotInstancesResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RequestSpotInstancesResult_SpotInstanceRequests:
+			return deserializeSpotInstanceRequestList(d, schemas.RequestSpotInstancesResult_SpotInstanceRequests, &v.SpotInstanceRequests)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationRequestSpotInstancesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RequestSpotInstances, schemas.RequestSpotInstancesRequest, schemas.RequestSpotInstancesResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpRequestSpotInstances{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RequestSpotInstances, schemas.RequestSpotInstancesRequest, schemas.RequestSpotInstancesResult), output: &RequestSpotInstancesOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpRequestSpotInstances{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "RequestSpotInstances"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options, c); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpRequestSpotInstancesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opRequestSpotInstances(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -239,22 +258,8 @@ func (c *Client) addOperationRequestSpotInstancesMiddlewares(stack *middleware.S
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opRequestSpotInstances(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "RequestSpotInstances",
-	}
 }

@@ -1,0 +1,7 @@
+POST /service/AWS242ServiceCatalogService/operation/DescribeProvisioningArtifact
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nAcceptLanguager__AcceptLanguage__x%IncludeProvisioningArtifactParametersõiProductIdm__ProductId__kProductNameo__ProductName__vProvisioningArtifactIdx__ProvisioningArtifactId__xProvisioningArtifactNamex__ProvisioningArtifactName__gVerboseõÿ

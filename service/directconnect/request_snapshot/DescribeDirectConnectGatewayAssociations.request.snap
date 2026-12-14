@@ -1,0 +1,7 @@
+POST /service/OvertureService/operation/DescribeDirectConnectGatewayAssociations
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿sassociatedGatewayIdw__AssociatedGatewayId__massociationIdq__AssociationId__vdirectConnectGatewayIdx__DirectConnectGatewayId__jmaxResultsinextTokenm__NextToken__pvirtualGatewayIdt__VirtualGatewayId__ÿ
