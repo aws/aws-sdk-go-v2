@@ -1,8 +1,0 @@
-{
-    "id": "24d04100-fd50-4672-93af-c0ec4916ec35",
-    "type": "feature",
-    "description": "Adds support for DK (ZKA) session key derivation to the GenerateMac, VerifyMac, EncryptData and DecryptData APIs, and DK (ZKA) PAC session key derivation to the TranslatePinData API.",
-    "modules": [
-        "service/paymentcryptographydata"
-    ]
-}

@@ -1,3 +1,64 @@
+# Release (2026-12-14)
+
+## General Highlights
+* **Feature**: Add new cred caching refresh/invalidate behavior for in scope credential providers
+* **Dependency Update**: Update to smithy-go v1.30.0.
+* **Dependency Update**: Update to smithy-go v1.30.1.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2`: v1.50.0
+  * **Bug Fix**: Use the request ID from an XML error response body, when the response has no request ID header, for services using schema serde with the restXml, awsQuery or ec2Query protocols.
+* `github.com/aws/aws-sdk-go-v2/service/cloudfront`: [v1.80.0](service/cloudfront/CHANGELOG.md#v1800-2026-12-14)
+  * **Feature**: Enable schema-based (de)serialization for this service.
+* `github.com/aws/aws-sdk-go-v2/service/continuum`: [v1.3.0](service/continuum/CHANGELOG.md#v130-2026-12-14)
+  * **Feature**: Adds support for Continuum for penetration testing in the Continuum SDK
+* `github.com/aws/aws-sdk-go-v2/service/costexplorer`: [v1.78.0](service/costexplorer/CHANGELOG.md#v1780-2026-12-14)
+  * **Documentation**: Adds the SERVICE dimension and product attributes to Cost Category rules, for categorizing costs by service name and by Amazon Bedrock model, provider, inference type, and feature.
+* `github.com/aws/aws-sdk-go-v2/service/deadline`: [v1.47.0](service/deadline/CHANGELOG.md#v1470-2026-12-14)
+  * **Feature**: Adds support for multi-Region fleets. Service-managed fleets can launch workers in additional AWS Regions when Amazon EC2 capacity is unavailable, queues can store job attachments in those Regions, and usage statistics can be grouped by Region.
+* `github.com/aws/aws-sdk-go-v2/service/detective`: [v1.49.0](service/detective/CHANGELOG.md#v1490-2026-12-14)
+  * **Feature**: Documentation update release for AWS service
+* `github.com/aws/aws-sdk-go-v2/service/dsql`: [v1.26.0](service/dsql/CHANGELOG.md#v1260-2026-12-14)
+  * **Documentation**: Update the documentation of the point-in-time recover feature.
+* `github.com/aws/aws-sdk-go-v2/service/eks`: [v1.108.0](service/eks/CHANGELOG.md#v11080-2026-12-14)
+  * **Feature**: Adds the PlatformVersionUpdate update type and the PreviousPlatformVersion update parameter to the Amazon EKS ListUpdates and DescribeUpdate APIs.
+* `github.com/aws/aws-sdk-go-v2/service/inspectorscan`: [v1.25.0](service/inspectorscan/CHANGELOG.md#v1250-2026-12-14)
+  * **Feature**: Adds optional scanDuplicates, truncated, and useVendorAdvisories parameters to the ScanSbom request.
+* `github.com/aws/aws-sdk-go-v2/service/ivschat`: [v1.33.0](service/ivschat/CHANGELOG.md#v1330-2026-12-14)
+  * **Feature**: Documentation update release for AWS service
+* `github.com/aws/aws-sdk-go-v2/service/kinesisanalyticsv2`: [v1.50.0](service/kinesisanalyticsv2/CHANGELOG.md#v1500-2026-12-14)
+  * **Feature**: Documentation update release for AWS service
+* `github.com/aws/aws-sdk-go-v2/service/licensemanager`: [v1.50.0](service/licensemanager/CHANGELOG.md#v1500-2026-12-14)
+  * **Feature**: Documentation update release for AWS service
+* `github.com/aws/aws-sdk-go-v2/service/licensemanagerlinuxsubscriptions`: [v1.31.0](service/licensemanagerlinuxsubscriptions/CHANGELOG.md#v1310-2026-12-14)
+  * **Feature**: Documentation update release for AWS service
+* `github.com/aws/aws-sdk-go-v2/service/networkfirewall`: [v1.84.0](service/networkfirewall/CHANGELOG.md#v1840-2026-12-14)
+  * **Feature**: Adds support for Logical Operators in Container Associations. Customer can now combine conditions with AND, OR and NOT to build more precise filters and rules.
+* `github.com/aws/aws-sdk-go-v2/service/observabilityadmin`: [v1.37.0](service/observabilityadmin/CHANGELOG.md#v1370-2026-12-14)
+  * **Feature**: Added new TagFieldSpecifications field support in VPCFlowLogParameters for Observability Admin Telemetry Rule for account and organization level
+* `github.com/aws/aws-sdk-go-v2/service/omics`: [v1.63.0](service/omics/CHANGELOG.md#v1630-2026-12-14)
+  * **Feature**: Amazon HealthOmics adds support for task level VPC Configurations
+* `github.com/aws/aws-sdk-go-v2/service/paymentcryptography`: [v1.41.0](service/paymentcryptography/CHANGELOG.md#v1410-2026-12-14)
+  * **Feature**: Adds new TR-31 key usage 11 to CreateKey and ImportKey, for keys used to derive DK (ZKA) PIN, MAC and data session keys.
+* `github.com/aws/aws-sdk-go-v2/service/paymentcryptographydata`: [v1.39.0](service/paymentcryptographydata/CHANGELOG.md#v1390-2026-12-14)
+  * **Feature**: Adds support for DK (ZKA) session key derivation to the GenerateMac, VerifyMac, EncryptData and DecryptData APIs, and DK (ZKA) PAC session key derivation to the TranslatePinData API.
+* `github.com/aws/aws-sdk-go-v2/service/resiliencehubv2`: [v1.17.0](service/resiliencehubv2/CHANGELOG.md#v1170-2026-12-14)
+  * **Feature**: Adding support for custom test templates and on-demand test reports in AWS Resilience Hub.
+* `github.com/aws/aws-sdk-go-v2/service/route53`: [v1.75.0](service/route53/CHANGELOG.md#v1750-2026-12-14)
+  * **Feature**: Add paginator for ListHostedZonesByVPC API
+  * **Feature**: Enable schema-based (de)serialization for this service.
+* `github.com/aws/aws-sdk-go-v2/service/s3`: [v1.119.0](service/s3/CHANGELOG.md#v11190-2026-12-14)
+  * **Feature**: Enable schema-based (de)serialization for this service.
+  * **Bug Fix**: Apply `PresignPostOptions.ClientOptions` in `PresignPostObject`. Per-call client options, such as credentials, region or endpoint, were ignored and the POST policy was signed with the presign client's own configuration.
+  * **Documentation**: Update the GetPart API reference, that objects in Archive Access tier or Deep Archive Access tier of the Intelligent Tiering storage class specifically are not supported.
+* `github.com/aws/aws-sdk-go-v2/service/s3control`: [v1.84.0](service/s3control/CHANGELOG.md#v1840-2026-12-14)
+  * **Feature**: Enable schema-based (de)serialization for this service.
+* `github.com/aws/aws-sdk-go-v2/service/sagemaker`: [v1.298.0](service/sagemaker/CHANGELOG.md#v12980-2026-12-14)
+  * **Feature**: Add support for DetailedObservabilityConfig in SageMaker AI Training Jobs to publish detailed GPU (DCGM), host, network, and NCCL OpenTelemetry metrics from training instances to Amazon CloudWatch
+* `github.com/aws/aws-sdk-go-v2/service/vpclattice`: [v1.36.0](service/vpclattice/CHANGELOG.md#v1360-2026-12-14)
+  * **Feature**: Amazon VPC Lattice now supports mutable max request duration on VPC Lattice Services
+
 # Release (2026-12-10)
 
 ## General Highlights

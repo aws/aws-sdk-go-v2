@@ -1,8 +1,0 @@
-{
-    "id": "d4801b3a-20d1-47f2-a9fc-fd2b1689af74",
-    "type": "feature",
-    "description": "Add support for DetailedObservabilityConfig in SageMaker AI Training Jobs to publish detailed GPU (DCGM), host, network, and NCCL OpenTelemetry metrics from training instances to Amazon CloudWatch",
-    "modules": [
-        "service/sagemaker"
-    ]
-}

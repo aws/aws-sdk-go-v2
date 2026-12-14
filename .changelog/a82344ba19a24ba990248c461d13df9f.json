@@ -1,8 +1,0 @@
-{
-    "id": "a82344ba-19a2-4ba9-9024-8c461d13df9f",
-    "type": "feature",
-    "description": "Documentation update release for AWS service",
-    "modules": [
-        "service/ivschat"
-    ]
-}

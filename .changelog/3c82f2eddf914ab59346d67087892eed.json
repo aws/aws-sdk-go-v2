@@ -1,8 +1,0 @@
-{
-    "id": "3c82f2ed-df91-4ab5-9346-d67087892eed",
-    "type": "feature",
-    "description": "Added new TagFieldSpecifications field support in VPCFlowLogParameters for Observability Admin Telemetry Rule for account and organization level",
-    "modules": [
-        "service/observabilityadmin"
-    ]
-}

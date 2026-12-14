@@ -1,8 +1,0 @@
-{
-    "id": "8046fd79-b0f2-4825-ade6-89cc18058fa9",
-    "type": "feature",
-    "description": "Adds optional scanDuplicates, truncated, and useVendorAdvisories parameters to the ScanSbom request.",
-    "modules": [
-        "service/inspectorscan"
-    ]
-}

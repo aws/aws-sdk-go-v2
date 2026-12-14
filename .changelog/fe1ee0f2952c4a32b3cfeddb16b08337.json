@@ -1,8 +1,0 @@
-{
-    "id": "fe1ee0f2-952c-4a32-b3cf-eddb16b08337",
-    "type": "feature",
-    "description": "Amazon HealthOmics adds support for task level VPC Configurations",
-    "modules": [
-        "service/omics"
-    ]
-}

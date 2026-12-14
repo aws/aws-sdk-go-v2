@@ -3,11 +3,11 @@ module github.com/aws/aws-sdk-go-v2/internal/protocoltest/awsrestjson
 go 1.24
 
 require (
-	github.com/aws/aws-sdk-go-v2 v1.49.1
-	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.30
-	github.com/aws/aws-sdk-go-v2/credentials v1.21.11
-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.16
-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.16
+	github.com/aws/aws-sdk-go-v2 v1.50.0
+	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.31
+	github.com/aws/aws-sdk-go-v2/credentials v1.22.0
+	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.17
+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.17
 	github.com/aws/smithy-go v1.30.1
 )
 

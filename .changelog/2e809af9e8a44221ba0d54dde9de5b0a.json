@@ -1,8 +1,0 @@
-{
-    "id": "2e809af9-e8a4-4221-ba0d-54dde9de5b0a",
-    "type": "feature",
-    "description": "Add paginator for ListHostedZonesByVPC API",
-    "modules": [
-        "service/route53"
-    ]
-}

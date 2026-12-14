@@ -1,8 +1,0 @@
-{
-    "id": "52b874fb-6c5a-4f51-bac6-6ff74816fea9",
-    "type": "documentation",
-    "description": "Update the documentation of the point-in-time recover feature.",
-    "modules": [
-        "service/dsql"
-    ]
-}

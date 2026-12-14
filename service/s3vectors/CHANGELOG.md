@@ -1,3 +1,10 @@
+# v1.21.0 (2026-12-14)
+
+* **Feature**: Add new cred caching refresh/invalidate behavior for in scope credential providers
+* **Dependency Update**: Update to smithy-go v1.30.0.
+* **Dependency Update**: Update to smithy-go v1.30.1.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.20.0 (2026-12-10)
 
 * **Feature**: Amazon S3 Vectors now supports server access logging, providing you detailed records of the requests made to your vector buckets.

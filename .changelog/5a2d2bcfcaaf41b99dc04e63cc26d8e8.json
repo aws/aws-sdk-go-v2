@@ -1,8 +1,0 @@
-{
-    "id": "5a2d2bcf-caaf-41b9-9dc0-4e63cc26d8e8",
-    "type": "feature",
-    "description": "Adds the PlatformVersionUpdate update type and the PreviousPlatformVersion update parameter to the Amazon EKS ListUpdates and DescribeUpdate APIs.",
-    "modules": [
-        "service/eks"
-    ]
-}

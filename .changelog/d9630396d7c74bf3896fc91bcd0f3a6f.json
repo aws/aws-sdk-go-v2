@@ -1,8 +1,0 @@
-{
-    "id": "d9630396-d7c7-4bf3-896f-c91bcd0f3a6f",
-    "type": "feature",
-    "description": "Documentation update release for AWS service",
-    "modules": [
-        "service/licensemanager"
-    ]
-}
