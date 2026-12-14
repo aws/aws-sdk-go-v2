@@ -1,0 +1,7 @@
+POST /service/RpcV2JsonProtocol/operation/SparseNullsOperation
+
+Accept: application/json
+Content-Type: application/json
+Smithy-Protocol: rpc-v2-json
+
+{"sparseStringList":["__Member__","__Member__"],"sparseStringMap":{"key0":"__Value__"}}

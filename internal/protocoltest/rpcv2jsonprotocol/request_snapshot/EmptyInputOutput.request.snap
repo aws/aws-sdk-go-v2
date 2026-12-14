@@ -1,0 +1,7 @@
+POST /service/RpcV2JsonProtocol/operation/EmptyInputOutput
+
+Accept: application/json
+Content-Type: application/json
+Smithy-Protocol: rpc-v2-json
+
+{}
