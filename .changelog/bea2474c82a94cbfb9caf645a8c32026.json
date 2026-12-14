@@ -1,0 +1,8 @@
+{
+    "id": "bea2474c-82a9-4cbf-b9ca-f645a8c32026",
+    "type": "bugfix",
+    "description": "Treat a shared config or credentials file path that is a directory as a missing file, instead of failing `LoadDefaultConfig` with a `read all` error.",
+    "modules": [
+        "config"
+    ]
+}
