@@ -8,6 +8,8 @@ import (
 
 // ErrorComponents represents the error response fields
 // that will be deserialized from an xml error response body
+//
+// Deprecated: Generated clients no longer use this.
 type ErrorComponents struct {
 	Code      string
 	Message   string
@@ -15,6 +17,8 @@ type ErrorComponents struct {
 }
 
 // GetErrorResponseComponents returns the error fields from an xml error response body
+//
+// Deprecated: Generated clients no longer use this.
 func GetErrorResponseComponents(r io.Reader, noErrorWrapping bool) (ErrorComponents, error) {
 	if noErrorWrapping {
 		var errResponse noWrappedErrorResponse

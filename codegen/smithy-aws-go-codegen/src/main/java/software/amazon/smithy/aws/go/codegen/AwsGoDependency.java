@@ -24,22 +24,17 @@ import software.amazon.smithy.go.codegen.SmithyGoDependency;
 public class AwsGoDependency {
     public static final String AWS_SOURCE_PATH = "github.com/aws/aws-sdk-go-v2";
 
-    public static final GoDependency AWS_REST_JSON_PROTOCOL = aws("aws/protocol/restjson");
     public static final GoDependency AWS_QUERY_PROTOCOL = aws("aws/protocol/query");
-    public static final GoDependency AWS_EC2QUERY_PROTOCOL = aws("aws/protocol/ec2query");
     public static final GoDependency AWS_CORE = aws("aws");
     public static final GoDependency AWS_MIDDLEWARE = aws("aws/middleware", "awsmiddleware");
     public static final GoDependency AWS_RETRY = aws("aws/retry");
     public static final GoDependency AWS_SIGNER_V4 = aws("aws/signer/v4");
-    public static final GoDependency AWS_XML = aws("aws/protocol/xml", "awsxml");
     public static final GoDependency AWS_HTTP_TRANSPORT = aws("aws/transport/http", "awshttp");
     public static final GoDependency INTERNAL_TIMEOUTS = aws("internal/timeouts");
     public static final GoDependency INTERNAL_CREDENTIALS = aws("internal/credentials", "internalcreds");
     public static final GoDependency AWSTESTING_UNIT = aws("internal/awstesting/unit");
     public static final GoDependency SERVICE_INTERNAL_EVENTSTREAM = awsModuleDep("aws/protocol/eventstream",
             null, Versions.AWS_PROTOCOL_EVENTSTREAM, "eventstream");
-    public static final GoDependency SERVICE_INTERNAL_EVENTSTREAMAPI = awsModuleDep("aws/protocol/eventstream",
-            "eventstreamapi", Versions.AWS_PROTOCOL_EVENTSTREAM, "eventstreamapi");
     public static final GoDependency CONFIG = aws("config");
 
     public static final GoDependency AWS_ENDPOINT_RULESFN = aws("internal/endpoints/awsrulesfn");

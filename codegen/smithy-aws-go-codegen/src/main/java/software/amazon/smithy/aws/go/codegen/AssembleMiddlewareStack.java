@@ -189,20 +189,6 @@ public class AssembleMiddlewareStack implements GoIntegration {
                                 .build())
                         .servicePredicate((model, serviceShape) ->
                                 AdjustAwsRestJsonContentType.isServiceOnShameList(serviceShape))
-                        .build(),
-
-                // Add Event Stream Input Writer (must be added AFTER retryer)
-                RuntimeClientPlugin.builder()
-                        .operationPredicate((model, service, operation) ->
-                                // if !useLegacySerde then the smithy-go version is already added instead
-                                useLegacySerde && EventStreamIndex.of(model).getInputInfo(operation).isPresent()
-                        )
-                        .registerMiddleware(MiddlewareRegistrar.builder()
-                                .resolvedFunction(SymbolUtils.createValueSymbolBuilder(
-                                                "AddInitializeStreamWriter",
-                                                AwsGoDependency.SERVICE_INTERNAL_EVENTSTREAMAPI)
-                                        .build())
-                                .build())
                         .build()
         );
     }
@@ -215,14 +201,6 @@ public class AssembleMiddlewareStack implements GoIntegration {
                 writer.write(addSigV4XMiddleware());
             }
         });
-    }
-
-    private boolean useLegacySerde;
-
-    // cheat for schema-serde to capture whether we're using it so we can not add the event stream writer setup
-    @Override
-    public void processFinalizedModel(GoSettings settings, Model model) {
-        useLegacySerde = settings.useLegacySerde();
     }
 
     private Writable addMiddleware() {

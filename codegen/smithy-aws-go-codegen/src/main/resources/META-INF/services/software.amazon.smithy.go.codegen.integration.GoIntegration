@@ -1,12 +1,10 @@
 software.amazon.smithy.aws.go.codegen.customization.AwsWaiters
 software.amazon.smithy.aws.go.codegen.customization.AwsPaginators
 software.amazon.smithy.aws.go.codegen.customization.auth.BackfillSigV4ATrait
-software.amazon.smithy.aws.go.codegen.AddProtocols
 software.amazon.smithy.aws.go.codegen.ClientResolvedDefaultsMode
 software.amazon.smithy.aws.go.codegen.AddAwsConfigFields
 software.amazon.smithy.aws.go.codegen.AwsHttpChecksumGenerator
 software.amazon.smithy.aws.go.codegen.RegisterServiceMetadataMiddleware
-software.amazon.smithy.aws.go.codegen.AwsEventStreamIntegration
 software.amazon.smithy.aws.go.codegen.AssembleMiddlewareStack
 software.amazon.smithy.aws.go.codegen.AwsEndpointGenerator
 software.amazon.smithy.aws.go.codegen.AwsSignatureVersion4
