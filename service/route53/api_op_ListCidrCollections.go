@@ -5,7 +5,9 @@ package route53
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -40,6 +42,21 @@ type ListCidrCollectionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListCidrCollectionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListCidrCollectionsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListCidrCollectionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListCidrCollectionsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListCidrCollectionsRequest_NextToken, *v.NextToken)
+	}
+}
+
 type ListCidrCollectionsOutput struct {
 
 	// A complex type with information about the CIDR collection.
@@ -57,13 +74,37 @@ type ListCidrCollectionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListCidrCollectionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListCidrCollectionsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListCidrCollectionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CidrCollections != nil {
+		serializeCollectionSummaries(s, schemas.ListCidrCollectionsResponse_CidrCollections, v.CidrCollections)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListCidrCollectionsResponse_NextToken, *v.NextToken)
+	}
+}
+func (v *ListCidrCollectionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListCidrCollectionsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListCidrCollectionsResponse_CidrCollections:
+			return deserializeCollectionSummaries(d, schemas.ListCidrCollectionsResponse_CidrCollections, &v.CidrCollections)
+		case schemas.ListCidrCollectionsResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListCidrCollectionsResponse_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListCidrCollectionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListCidrCollections{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListCidrCollections, schemas.ListCidrCollectionsRequest, schemas.ListCidrCollectionsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListCidrCollections{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListCidrCollections, schemas.ListCidrCollectionsRequest, schemas.ListCidrCollectionsResponse), output: &ListCidrCollectionsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

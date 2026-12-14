@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -47,6 +49,24 @@ type UpdateTrafficPolicyCommentInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateTrafficPolicyCommentInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateTrafficPolicyCommentRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateTrafficPolicyCommentInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.UpdateTrafficPolicyCommentRequest_Comment, *v.Comment)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.UpdateTrafficPolicyCommentRequest_Id, *v.Id)
+	}
+	if v.Version != nil {
+		s.WriteInt32(schemas.UpdateTrafficPolicyCommentRequest_Version, *v.Version)
+	}
+}
+
 // A complex type that contains the response information for the traffic policy.
 type UpdateTrafficPolicyCommentOutput struct {
 
@@ -61,13 +81,34 @@ type UpdateTrafficPolicyCommentOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateTrafficPolicyCommentOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateTrafficPolicyCommentResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateTrafficPolicyCommentOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TrafficPolicy != nil {
+		s.WriteStruct(schemas.UpdateTrafficPolicyCommentResponse_TrafficPolicy)
+		v.TrafficPolicy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateTrafficPolicyCommentOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateTrafficPolicyCommentResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateTrafficPolicyCommentResponse_TrafficPolicy:
+			v.TrafficPolicy = &types.TrafficPolicy{}
+			return v.TrafficPolicy.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateTrafficPolicyCommentMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpUpdateTrafficPolicyComment{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateTrafficPolicyComment, schemas.UpdateTrafficPolicyCommentRequest, schemas.UpdateTrafficPolicyCommentResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpUpdateTrafficPolicyComment{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateTrafficPolicyComment, schemas.UpdateTrafficPolicyCommentRequest, schemas.UpdateTrafficPolicyCommentResponse), output: &UpdateTrafficPolicyCommentOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

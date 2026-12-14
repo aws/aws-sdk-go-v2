@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -34,6 +36,18 @@ type DescribeKeyValueStoreInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeKeyValueStoreInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeKeyValueStoreRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeKeyValueStoreInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.DescribeKeyValueStoreRequest_Name, *v.Name)
+	}
+}
+
 type DescribeKeyValueStoreOutput struct {
 
 	// The ETag of the resulting key value store.
@@ -48,13 +62,40 @@ type DescribeKeyValueStoreOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeKeyValueStoreOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeKeyValueStoreResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeKeyValueStoreOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.DescribeKeyValueStoreResult_ETag, *v.ETag)
+	}
+	if v.KeyValueStore != nil {
+		s.WriteStruct(schemas.DescribeKeyValueStoreResult_KeyValueStore)
+		v.KeyValueStore.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DescribeKeyValueStoreOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeKeyValueStoreResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeKeyValueStoreResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.DescribeKeyValueStoreResult_ETag, v.ETag)
+		case schemas.DescribeKeyValueStoreResult_KeyValueStore:
+			v.KeyValueStore = &types.KeyValueStore{}
+			return v.KeyValueStore.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeKeyValueStoreMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDescribeKeyValueStore{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeKeyValueStore, schemas.DescribeKeyValueStoreRequest, schemas.DescribeKeyValueStoreResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDescribeKeyValueStore{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeKeyValueStore, schemas.DescribeKeyValueStoreRequest, schemas.DescribeKeyValueStoreResult), output: &DescribeKeyValueStoreOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

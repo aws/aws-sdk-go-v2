@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -69,6 +70,23 @@ type UpdateAccessGrantsLocationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateAccessGrantsLocationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateAccessGrantsLocationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateAccessGrantsLocationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessGrantsLocationId != nil {
+		s.WriteString(schemas.UpdateAccessGrantsLocationRequest_AccessGrantsLocationId, *v.AccessGrantsLocationId)
+	}
+	if v.AccountId != nil {
+		s.WriteString(schemas.UpdateAccessGrantsLocationRequest_AccountId, *v.AccountId)
+	}
+	if v.IAMRoleArn != nil {
+		s.WriteString(schemas.UpdateAccessGrantsLocationRequest_IAMRoleArn, *v.IAMRoleArn)
+	}
+}
 func (in *UpdateAccessGrantsLocationInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -106,13 +124,56 @@ type UpdateAccessGrantsLocationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateAccessGrantsLocationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateAccessGrantsLocationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateAccessGrantsLocationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessGrantsLocationArn != nil {
+		s.WriteString(schemas.UpdateAccessGrantsLocationResult_AccessGrantsLocationArn, *v.AccessGrantsLocationArn)
+	}
+	if v.AccessGrantsLocationId != nil {
+		s.WriteString(schemas.UpdateAccessGrantsLocationResult_AccessGrantsLocationId, *v.AccessGrantsLocationId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.UpdateAccessGrantsLocationResult_CreatedAt, *v.CreatedAt)
+	}
+	if v.IAMRoleArn != nil {
+		s.WriteString(schemas.UpdateAccessGrantsLocationResult_IAMRoleArn, *v.IAMRoleArn)
+	}
+	if v.LocationScope != nil {
+		s.WriteString(schemas.UpdateAccessGrantsLocationResult_LocationScope, *v.LocationScope)
+	}
+}
+func (v *UpdateAccessGrantsLocationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateAccessGrantsLocationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateAccessGrantsLocationResult_AccessGrantsLocationArn:
+			v.AccessGrantsLocationArn = new(string)
+			return d.ReadString(schemas.UpdateAccessGrantsLocationResult_AccessGrantsLocationArn, v.AccessGrantsLocationArn)
+		case schemas.UpdateAccessGrantsLocationResult_AccessGrantsLocationId:
+			v.AccessGrantsLocationId = new(string)
+			return d.ReadString(schemas.UpdateAccessGrantsLocationResult_AccessGrantsLocationId, v.AccessGrantsLocationId)
+		case schemas.UpdateAccessGrantsLocationResult_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.UpdateAccessGrantsLocationResult_CreatedAt, v.CreatedAt)
+		case schemas.UpdateAccessGrantsLocationResult_IAMRoleArn:
+			v.IAMRoleArn = new(string)
+			return d.ReadString(schemas.UpdateAccessGrantsLocationResult_IAMRoleArn, v.IAMRoleArn)
+		case schemas.UpdateAccessGrantsLocationResult_LocationScope:
+			v.LocationScope = new(string)
+			return d.ReadString(schemas.UpdateAccessGrantsLocationResult_LocationScope, v.LocationScope)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateAccessGrantsLocationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpUpdateAccessGrantsLocation{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateAccessGrantsLocation, schemas.UpdateAccessGrantsLocationRequest, schemas.UpdateAccessGrantsLocationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpUpdateAccessGrantsLocation{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateAccessGrantsLocation, schemas.UpdateAccessGrantsLocationRequest, schemas.UpdateAccessGrantsLocationResult), output: &UpdateAccessGrantsLocationOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -39,6 +41,21 @@ type PublishConnectionFunctionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PublishConnectionFunctionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PublishConnectionFunctionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublishConnectionFunctionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.PublishConnectionFunctionRequest_Id, *v.Id)
+	}
+	if v.IfMatch != nil {
+		s.WriteString(schemas.PublishConnectionFunctionRequest_IfMatch, *v.IfMatch)
+	}
+}
+
 type PublishConnectionFunctionOutput struct {
 
 	// The connection function summary.
@@ -50,13 +67,34 @@ type PublishConnectionFunctionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PublishConnectionFunctionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PublishConnectionFunctionResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublishConnectionFunctionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectionFunctionSummary != nil {
+		s.WriteStruct(schemas.PublishConnectionFunctionResult_ConnectionFunctionSummary)
+		v.ConnectionFunctionSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *PublishConnectionFunctionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PublishConnectionFunctionResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PublishConnectionFunctionResult_ConnectionFunctionSummary:
+			v.ConnectionFunctionSummary = &types.ConnectionFunctionSummary{}
+			return v.ConnectionFunctionSummary.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationPublishConnectionFunctionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpPublishConnectionFunction{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PublishConnectionFunction, schemas.PublishConnectionFunctionRequest, schemas.PublishConnectionFunctionResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpPublishConnectionFunction{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PublishConnectionFunction, schemas.PublishConnectionFunctionRequest, schemas.PublishConnectionFunctionResult), output: &PublishConnectionFunctionOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

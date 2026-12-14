@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -51,6 +53,24 @@ type ListFunctionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListFunctionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListFunctionsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListFunctionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.ListFunctionsRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListFunctionsRequest_MaxItems, *v.MaxItems)
+	}
+	if v.Stage != "" {
+		s.WriteString(schemas.ListFunctionsRequest_Stage, string(v.Stage))
+	}
+}
+
 type ListFunctionsOutput struct {
 
 	// A list of CloudFront functions.
@@ -62,13 +82,34 @@ type ListFunctionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListFunctionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListFunctionsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListFunctionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FunctionList != nil {
+		s.WriteStruct(schemas.ListFunctionsResult_FunctionList)
+		v.FunctionList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListFunctionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListFunctionsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListFunctionsResult_FunctionList:
+			v.FunctionList = &types.FunctionList{}
+			return v.FunctionList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListFunctionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListFunctions{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListFunctions, schemas.ListFunctionsRequest, schemas.ListFunctionsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListFunctions{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListFunctions, schemas.ListFunctionsRequest, schemas.ListFunctionsResult), output: &ListFunctionsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -86,6 +88,30 @@ type CreateKeySigningKeyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateKeySigningKeyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateKeySigningKeyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateKeySigningKeyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CallerReference != nil {
+		s.WriteString(schemas.CreateKeySigningKeyRequest_CallerReference, *v.CallerReference)
+	}
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.CreateKeySigningKeyRequest_HostedZoneId, *v.HostedZoneId)
+	}
+	if v.KeyManagementServiceArn != nil {
+		s.WriteString(schemas.CreateKeySigningKeyRequest_KeyManagementServiceArn, *v.KeyManagementServiceArn)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateKeySigningKeyRequest_Name, *v.Name)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.CreateKeySigningKeyRequest_Status, *v.Status)
+	}
+}
+
 type CreateKeySigningKeyOutput struct {
 
 	// A complex type that describes change information about changes made to your
@@ -110,13 +136,48 @@ type CreateKeySigningKeyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateKeySigningKeyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateKeySigningKeyResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateKeySigningKeyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeInfo != nil {
+		s.WriteStruct(schemas.CreateKeySigningKeyResponse_ChangeInfo)
+		v.ChangeInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.KeySigningKey != nil {
+		s.WriteStruct(schemas.CreateKeySigningKeyResponse_KeySigningKey)
+		v.KeySigningKey.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Location != nil {
+		s.WriteString(schemas.CreateKeySigningKeyResponse_Location, *v.Location)
+	}
+}
+func (v *CreateKeySigningKeyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateKeySigningKeyResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateKeySigningKeyResponse_ChangeInfo:
+			v.ChangeInfo = &types.ChangeInfo{}
+			return v.ChangeInfo.Deserialize(d)
+		case schemas.CreateKeySigningKeyResponse_KeySigningKey:
+			v.KeySigningKey = &types.KeySigningKey{}
+			return v.KeySigningKey.Deserialize(d)
+		case schemas.CreateKeySigningKeyResponse_Location:
+			v.Location = new(string)
+			return d.ReadString(schemas.CreateKeySigningKeyResponse_Location, v.Location)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateKeySigningKeyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateKeySigningKey{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateKeySigningKey, schemas.CreateKeySigningKeyRequest, schemas.CreateKeySigningKeyResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateKeySigningKey{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateKeySigningKey, schemas.CreateKeySigningKeyRequest, schemas.CreateKeySigningKeyResponse), output: &CreateKeySigningKeyOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

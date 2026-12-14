@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -119,6 +120,53 @@ type CreateJobInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateJobInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateJobRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateJobInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.CreateJobRequest_AccountId, *v.AccountId)
+	}
+	if v.ClientRequestToken != nil {
+		s.WriteString(schemas.CreateJobRequest_ClientRequestToken, *v.ClientRequestToken)
+	}
+	if v.ConfirmationRequired != nil {
+		s.WriteBool(schemas.CreateJobRequest_ConfirmationRequired, *v.ConfirmationRequired)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateJobRequest_Description, *v.Description)
+	}
+	if v.Manifest != nil {
+		s.WriteStruct(schemas.CreateJobRequest_Manifest)
+		v.Manifest.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ManifestGenerator != nil {
+		serializeJobManifestGenerator(s, schemas.CreateJobRequest_ManifestGenerator, v.ManifestGenerator)
+	}
+	if v.Operation != nil {
+		s.WriteStruct(schemas.CreateJobRequest_Operation)
+		v.Operation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Priority != nil {
+		s.WriteInt32(schemas.CreateJobRequest_Priority, *v.Priority)
+	}
+	if v.Report != nil {
+		s.WriteStruct(schemas.CreateJobRequest_Report)
+		v.Report.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.CreateJobRequest_RoleArn, *v.RoleArn)
+	}
+	if v.Tags != nil {
+		serializeS3TagSet(s, schemas.CreateJobRequest_Tags, v.Tags)
+	}
+}
 func (in *CreateJobInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -137,13 +185,32 @@ type CreateJobOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateJobOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateJobResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateJobOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.JobId != nil {
+		s.WriteString(schemas.CreateJobResult_JobId, *v.JobId)
+	}
+}
+func (v *CreateJobOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateJobResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateJobResult_JobId:
+			v.JobId = new(string)
+			return d.ReadString(schemas.CreateJobResult_JobId, v.JobId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateJobMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateJob{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateJob, schemas.CreateJobRequest, schemas.CreateJobResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateJob{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateJob, schemas.CreateJobRequest, schemas.CreateJobResult), output: &CreateJobOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

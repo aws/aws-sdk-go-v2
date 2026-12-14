@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -68,6 +70,18 @@ type GetAccountLimitInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetAccountLimitInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetAccountLimitRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetAccountLimitInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Type != "" {
+		s.WriteString(schemas.GetAccountLimitRequest_Type, string(v.Type))
+	}
+}
+
 // A complex type that contains the requested limit.
 type GetAccountLimitOutput struct {
 
@@ -93,13 +107,37 @@ type GetAccountLimitOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetAccountLimitOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetAccountLimitResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetAccountLimitOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	s.WriteInt64(schemas.GetAccountLimitResponse_Count, v.Count)
+	if v.Limit != nil {
+		s.WriteStruct(schemas.GetAccountLimitResponse_Limit)
+		v.Limit.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetAccountLimitOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetAccountLimitResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetAccountLimitResponse_Count:
+			return d.ReadInt64(schemas.GetAccountLimitResponse_Count, &v.Count)
+		case schemas.GetAccountLimitResponse_Limit:
+			v.Limit = &types.AccountLimit{}
+			return v.Limit.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetAccountLimitMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetAccountLimit{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetAccountLimit, schemas.GetAccountLimitRequest, schemas.GetAccountLimitResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetAccountLimit{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetAccountLimit, schemas.GetAccountLimitRequest, schemas.GetAccountLimitResponse), output: &GetAccountLimitOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

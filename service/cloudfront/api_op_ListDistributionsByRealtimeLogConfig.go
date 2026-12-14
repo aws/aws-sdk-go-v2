@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -58,6 +60,27 @@ type ListDistributionsByRealtimeLogConfigInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsByRealtimeLogConfigInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsByRealtimeLogConfigRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsByRealtimeLogConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.ListDistributionsByRealtimeLogConfigRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListDistributionsByRealtimeLogConfigRequest_MaxItems, *v.MaxItems)
+	}
+	if v.RealtimeLogConfigArn != nil {
+		s.WriteString(schemas.ListDistributionsByRealtimeLogConfigRequest_RealtimeLogConfigArn, *v.RealtimeLogConfigArn)
+	}
+	if v.RealtimeLogConfigName != nil {
+		s.WriteString(schemas.ListDistributionsByRealtimeLogConfigRequest_RealtimeLogConfigName, *v.RealtimeLogConfigName)
+	}
+}
+
 type ListDistributionsByRealtimeLogConfigOutput struct {
 
 	// A distribution list.
@@ -69,13 +92,34 @@ type ListDistributionsByRealtimeLogConfigOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsByRealtimeLogConfigOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsByRealtimeLogConfigResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsByRealtimeLogConfigOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionList != nil {
+		s.WriteStruct(schemas.ListDistributionsByRealtimeLogConfigResult_DistributionList)
+		v.DistributionList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListDistributionsByRealtimeLogConfigOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListDistributionsByRealtimeLogConfigResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListDistributionsByRealtimeLogConfigResult_DistributionList:
+			v.DistributionList = &types.DistributionList{}
+			return v.DistributionList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListDistributionsByRealtimeLogConfigMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListDistributionsByRealtimeLogConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionsByRealtimeLogConfig, schemas.ListDistributionsByRealtimeLogConfigRequest, schemas.ListDistributionsByRealtimeLogConfigResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListDistributionsByRealtimeLogConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionsByRealtimeLogConfig, schemas.ListDistributionsByRealtimeLogConfigRequest, schemas.ListDistributionsByRealtimeLogConfigResult), output: &ListDistributionsByRealtimeLogConfigOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -50,6 +51,20 @@ type GetAccessPointPolicyStatusForObjectLambdaInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetAccessPointPolicyStatusForObjectLambdaInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetAccessPointPolicyStatusForObjectLambdaRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetAccessPointPolicyStatusForObjectLambdaInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.GetAccessPointPolicyStatusForObjectLambdaRequest_AccountId, *v.AccountId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GetAccessPointPolicyStatusForObjectLambdaRequest_Name, *v.Name)
+	}
+}
 func (in *GetAccessPointPolicyStatusForObjectLambdaInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -71,13 +86,34 @@ type GetAccessPointPolicyStatusForObjectLambdaOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetAccessPointPolicyStatusForObjectLambdaOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetAccessPointPolicyStatusForObjectLambdaResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetAccessPointPolicyStatusForObjectLambdaOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PolicyStatus != nil {
+		s.WriteStruct(schemas.GetAccessPointPolicyStatusForObjectLambdaResult_PolicyStatus)
+		v.PolicyStatus.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetAccessPointPolicyStatusForObjectLambdaOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetAccessPointPolicyStatusForObjectLambdaResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetAccessPointPolicyStatusForObjectLambdaResult_PolicyStatus:
+			v.PolicyStatus = &types.PolicyStatus{}
+			return v.PolicyStatus.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetAccessPointPolicyStatusForObjectLambdaMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetAccessPointPolicyStatusForObjectLambda{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetAccessPointPolicyStatusForObjectLambda, schemas.GetAccessPointPolicyStatusForObjectLambdaRequest, schemas.GetAccessPointPolicyStatusForObjectLambdaResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetAccessPointPolicyStatusForObjectLambda{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetAccessPointPolicyStatusForObjectLambda, schemas.GetAccessPointPolicyStatusForObjectLambdaRequest, schemas.GetAccessPointPolicyStatusForObjectLambdaResult), output: &GetAccessPointPolicyStatusForObjectLambdaOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

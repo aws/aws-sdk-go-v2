@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -65,6 +67,27 @@ type TestFunctionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TestFunctionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TestFunctionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TestFunctionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EventObject != nil {
+		s.WriteBlob(schemas.TestFunctionRequest_EventObject, v.EventObject)
+	}
+	if v.IfMatch != nil {
+		s.WriteString(schemas.TestFunctionRequest_IfMatch, *v.IfMatch)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.TestFunctionRequest_Name, *v.Name)
+	}
+	if v.Stage != "" {
+		s.WriteString(schemas.TestFunctionRequest_Stage, string(v.Stage))
+	}
+}
+
 type TestFunctionOutput struct {
 
 	// An object that represents the result of running the function with the provided
@@ -77,13 +100,34 @@ type TestFunctionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TestFunctionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TestFunctionResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TestFunctionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TestResult != nil {
+		s.WriteStruct(schemas.TestFunctionResult_TestResult)
+		v.TestResult.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *TestFunctionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TestFunctionResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TestFunctionResult_TestResult:
+			v.TestResult = &types.TestResult{}
+			return v.TestResult.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationTestFunctionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpTestFunction{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.TestFunction, schemas.TestFunctionRequest, schemas.TestFunctionResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpTestFunction{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.TestFunction, schemas.TestFunctionRequest, schemas.TestFunctionResult), output: &TestFunctionOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

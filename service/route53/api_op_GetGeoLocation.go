@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -85,6 +87,24 @@ type GetGeoLocationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetGeoLocationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetGeoLocationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetGeoLocationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContinentCode != nil {
+		s.WriteString(schemas.GetGeoLocationRequest_ContinentCode, *v.ContinentCode)
+	}
+	if v.CountryCode != nil {
+		s.WriteString(schemas.GetGeoLocationRequest_CountryCode, *v.CountryCode)
+	}
+	if v.SubdivisionCode != nil {
+		s.WriteString(schemas.GetGeoLocationRequest_SubdivisionCode, *v.SubdivisionCode)
+	}
+}
+
 // A complex type that contains the response information for the specified
 // geolocation code.
 type GetGeoLocationOutput struct {
@@ -101,13 +121,34 @@ type GetGeoLocationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetGeoLocationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetGeoLocationResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetGeoLocationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GeoLocationDetails != nil {
+		s.WriteStruct(schemas.GetGeoLocationResponse_GeoLocationDetails)
+		v.GeoLocationDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetGeoLocationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetGeoLocationResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetGeoLocationResponse_GeoLocationDetails:
+			v.GeoLocationDetails = &types.GeoLocationDetails{}
+			return v.GeoLocationDetails.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetGeoLocationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetGeoLocation{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetGeoLocation, schemas.GetGeoLocationRequest, schemas.GetGeoLocationResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetGeoLocation{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetGeoLocation, schemas.GetGeoLocationRequest, schemas.GetGeoLocationResponse), output: &GetGeoLocationOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

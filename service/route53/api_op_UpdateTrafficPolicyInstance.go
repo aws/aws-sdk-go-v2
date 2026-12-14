@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -77,6 +79,27 @@ type UpdateTrafficPolicyInstanceInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateTrafficPolicyInstanceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateTrafficPolicyInstanceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateTrafficPolicyInstanceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.UpdateTrafficPolicyInstanceRequest_Id, *v.Id)
+	}
+	if v.TTL != nil {
+		s.WriteInt64(schemas.UpdateTrafficPolicyInstanceRequest_TTL, *v.TTL)
+	}
+	if v.TrafficPolicyId != nil {
+		s.WriteString(schemas.UpdateTrafficPolicyInstanceRequest_TrafficPolicyId, *v.TrafficPolicyId)
+	}
+	if v.TrafficPolicyVersion != nil {
+		s.WriteInt32(schemas.UpdateTrafficPolicyInstanceRequest_TrafficPolicyVersion, *v.TrafficPolicyVersion)
+	}
+}
+
 // A complex type that contains information about the resource record sets that
 // Amazon Route 53 created based on a specified traffic policy.
 type UpdateTrafficPolicyInstanceOutput struct {
@@ -92,13 +115,34 @@ type UpdateTrafficPolicyInstanceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateTrafficPolicyInstanceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateTrafficPolicyInstanceResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateTrafficPolicyInstanceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TrafficPolicyInstance != nil {
+		s.WriteStruct(schemas.UpdateTrafficPolicyInstanceResponse_TrafficPolicyInstance)
+		v.TrafficPolicyInstance.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateTrafficPolicyInstanceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateTrafficPolicyInstanceResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateTrafficPolicyInstanceResponse_TrafficPolicyInstance:
+			v.TrafficPolicyInstance = &types.TrafficPolicyInstance{}
+			return v.TrafficPolicyInstance.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateTrafficPolicyInstanceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpUpdateTrafficPolicyInstance{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateTrafficPolicyInstance, schemas.UpdateTrafficPolicyInstanceRequest, schemas.UpdateTrafficPolicyInstanceResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpUpdateTrafficPolicyInstance{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateTrafficPolicyInstance, schemas.UpdateTrafficPolicyInstanceRequest, schemas.UpdateTrafficPolicyInstanceResponse), output: &UpdateTrafficPolicyInstanceOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

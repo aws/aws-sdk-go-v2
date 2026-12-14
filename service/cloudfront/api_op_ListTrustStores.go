@@ -5,7 +5,9 @@ package cloudfront
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -39,6 +41,21 @@ type ListTrustStoresInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListTrustStoresInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListTrustStoresRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListTrustStoresInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.ListTrustStoresRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListTrustStoresRequest_MaxItems, *v.MaxItems)
+	}
+}
+
 type ListTrustStoresOutput struct {
 
 	// Indicates the next page of trust stores. To get the next page of the list, use
@@ -54,13 +71,37 @@ type ListTrustStoresOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListTrustStoresOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListTrustStoresResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListTrustStoresOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextMarker != nil {
+		s.WriteString(schemas.ListTrustStoresResult_NextMarker, *v.NextMarker)
+	}
+	if v.TrustStoreList != nil {
+		serializeTrustStoreList(s, schemas.ListTrustStoresResult_TrustStoreList, v.TrustStoreList)
+	}
+}
+func (v *ListTrustStoresOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListTrustStoresResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListTrustStoresResult_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.ListTrustStoresResult_NextMarker, v.NextMarker)
+		case schemas.ListTrustStoresResult_TrustStoreList:
+			return deserializeTrustStoreList(d, schemas.ListTrustStoresResult_TrustStoreList, &v.TrustStoreList)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListTrustStoresMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListTrustStores{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListTrustStores, schemas.ListTrustStoresRequest, schemas.ListTrustStoresResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListTrustStores{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListTrustStores, schemas.ListTrustStoresRequest, schemas.ListTrustStoresResult), output: &ListTrustStoresOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

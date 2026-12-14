@@ -5,7 +5,9 @@ package route53
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -63,6 +65,30 @@ type ListResourceRecordSetProtectionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListResourceRecordSetProtectionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListResourceRecordSetProtectionsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListResourceRecordSetProtectionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.ListResourceRecordSetProtectionsRequest_HostedZoneId, *v.HostedZoneId)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListResourceRecordSetProtectionsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListResourceRecordSetProtectionsRequest_NextToken, *v.NextToken)
+	}
+	if v.StartRecordName != nil {
+		s.WriteString(schemas.ListResourceRecordSetProtectionsRequest_StartRecordName, *v.StartRecordName)
+	}
+	if v.StartRecordType != "" {
+		s.WriteString(schemas.ListResourceRecordSetProtectionsRequest_StartRecordType, string(v.StartRecordType))
+	}
+}
+
 type ListResourceRecordSetProtectionsOutput struct {
 
 	// The protections in the hosted zone. The list is empty if the hosted zone has no
@@ -82,13 +108,37 @@ type ListResourceRecordSetProtectionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListResourceRecordSetProtectionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListResourceRecordSetProtectionsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListResourceRecordSetProtectionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListResourceRecordSetProtectionsResponse_NextToken, *v.NextToken)
+	}
+	if v.ResourceRecordSetProtections != nil {
+		serializeResourceRecordSetProtections(s, schemas.ListResourceRecordSetProtectionsResponse_ResourceRecordSetProtections, v.ResourceRecordSetProtections)
+	}
+}
+func (v *ListResourceRecordSetProtectionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListResourceRecordSetProtectionsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListResourceRecordSetProtectionsResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListResourceRecordSetProtectionsResponse_NextToken, v.NextToken)
+		case schemas.ListResourceRecordSetProtectionsResponse_ResourceRecordSetProtections:
+			return deserializeResourceRecordSetProtections(d, schemas.ListResourceRecordSetProtectionsResponse_ResourceRecordSetProtections, &v.ResourceRecordSetProtections)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListResourceRecordSetProtectionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListResourceRecordSetProtections{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListResourceRecordSetProtections, schemas.ListResourceRecordSetProtectionsRequest, schemas.ListResourceRecordSetProtectionsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListResourceRecordSetProtections{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListResourceRecordSetProtections, schemas.ListResourceRecordSetProtectionsRequest, schemas.ListResourceRecordSetProtectionsResponse), output: &ListResourceRecordSetProtectionsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -34,6 +36,18 @@ type GetOriginAccessControlConfigInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetOriginAccessControlConfigInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetOriginAccessControlConfigRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetOriginAccessControlConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.GetOriginAccessControlConfigRequest_Id, *v.Id)
+	}
+}
+
 type GetOriginAccessControlConfigOutput struct {
 
 	// The version identifier for the current version of the origin access control.
@@ -48,13 +62,40 @@ type GetOriginAccessControlConfigOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetOriginAccessControlConfigOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetOriginAccessControlConfigResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetOriginAccessControlConfigOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.GetOriginAccessControlConfigResult_ETag, *v.ETag)
+	}
+	if v.OriginAccessControlConfig != nil {
+		s.WriteStruct(schemas.GetOriginAccessControlConfigResult_OriginAccessControlConfig)
+		v.OriginAccessControlConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetOriginAccessControlConfigOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetOriginAccessControlConfigResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetOriginAccessControlConfigResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.GetOriginAccessControlConfigResult_ETag, v.ETag)
+		case schemas.GetOriginAccessControlConfigResult_OriginAccessControlConfig:
+			v.OriginAccessControlConfig = &types.OriginAccessControlConfig{}
+			return v.OriginAccessControlConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetOriginAccessControlConfigMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetOriginAccessControlConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetOriginAccessControlConfig, schemas.GetOriginAccessControlConfigRequest, schemas.GetOriginAccessControlConfigResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetOriginAccessControlConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetOriginAccessControlConfig, schemas.GetOriginAccessControlConfigRequest, schemas.GetOriginAccessControlConfigResult), output: &GetOriginAccessControlConfigOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

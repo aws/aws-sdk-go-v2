@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -35,6 +37,18 @@ type GetMonitoringSubscriptionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetMonitoringSubscriptionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetMonitoringSubscriptionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetMonitoringSubscriptionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionId != nil {
+		s.WriteString(schemas.GetMonitoringSubscriptionRequest_DistributionId, *v.DistributionId)
+	}
+}
+
 type GetMonitoringSubscriptionOutput struct {
 
 	// A monitoring subscription. This structure contains information about whether
@@ -47,13 +61,34 @@ type GetMonitoringSubscriptionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetMonitoringSubscriptionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetMonitoringSubscriptionResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetMonitoringSubscriptionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MonitoringSubscription != nil {
+		s.WriteStruct(schemas.GetMonitoringSubscriptionResult_MonitoringSubscription)
+		v.MonitoringSubscription.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetMonitoringSubscriptionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetMonitoringSubscriptionResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetMonitoringSubscriptionResult_MonitoringSubscription:
+			v.MonitoringSubscription = &types.MonitoringSubscription{}
+			return v.MonitoringSubscription.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetMonitoringSubscriptionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetMonitoringSubscription{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetMonitoringSubscription, schemas.GetMonitoringSubscriptionRequest, schemas.GetMonitoringSubscriptionResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetMonitoringSubscription{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetMonitoringSubscription, schemas.GetMonitoringSubscriptionRequest, schemas.GetMonitoringSubscriptionResult), output: &GetMonitoringSubscriptionOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

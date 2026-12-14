@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -82,6 +83,25 @@ type DeleteMultiRegionAccessPointInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteMultiRegionAccessPointInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteMultiRegionAccessPointRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteMultiRegionAccessPointInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.DeleteMultiRegionAccessPointRequest_AccountId, *v.AccountId)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.DeleteMultiRegionAccessPointRequest_ClientToken, *v.ClientToken)
+	}
+	if v.Details != nil {
+		s.WriteStruct(schemas.DeleteMultiRegionAccessPointRequest_Details)
+		v.Details.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
 func (in *DeleteMultiRegionAccessPointInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -102,13 +122,32 @@ type DeleteMultiRegionAccessPointOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteMultiRegionAccessPointOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteMultiRegionAccessPointResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteMultiRegionAccessPointOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RequestTokenARN != nil {
+		s.WriteString(schemas.DeleteMultiRegionAccessPointResult_RequestTokenARN, *v.RequestTokenARN)
+	}
+}
+func (v *DeleteMultiRegionAccessPointOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeleteMultiRegionAccessPointResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeleteMultiRegionAccessPointResult_RequestTokenARN:
+			v.RequestTokenARN = new(string)
+			return d.ReadString(schemas.DeleteMultiRegionAccessPointResult_RequestTokenARN, v.RequestTokenARN)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteMultiRegionAccessPointMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDeleteMultiRegionAccessPoint{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteMultiRegionAccessPoint, schemas.DeleteMultiRegionAccessPointRequest, schemas.DeleteMultiRegionAccessPointResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDeleteMultiRegionAccessPoint{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteMultiRegionAccessPoint, schemas.DeleteMultiRegionAccessPointRequest, schemas.DeleteMultiRegionAccessPointResult), output: &DeleteMultiRegionAccessPointOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

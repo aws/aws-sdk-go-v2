@@ -5,7 +5,9 @@ package cloudfront
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithytime "github.com/aws/smithy-go/time"
 	smithywaiter "github.com/aws/smithy-go/waiter"
@@ -44,6 +46,21 @@ type GetInvalidationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetInvalidationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetInvalidationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetInvalidationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionId != nil {
+		s.WriteString(schemas.GetInvalidationRequest_DistributionId, *v.DistributionId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.GetInvalidationRequest_Id, *v.Id)
+	}
+}
+
 // The returned result of the corresponding request.
 type GetInvalidationOutput struct {
 
@@ -58,13 +75,34 @@ type GetInvalidationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetInvalidationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetInvalidationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetInvalidationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Invalidation != nil {
+		s.WriteStruct(schemas.GetInvalidationResult_Invalidation)
+		v.Invalidation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetInvalidationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetInvalidationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetInvalidationResult_Invalidation:
+			v.Invalidation = &types.Invalidation{}
+			return v.Invalidation.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetInvalidationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetInvalidation{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetInvalidation, schemas.GetInvalidationRequest, schemas.GetInvalidationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetInvalidation{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetInvalidation, schemas.GetInvalidationRequest, schemas.GetInvalidationResult), output: &GetInvalidationOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -73,6 +74,23 @@ type ListMultiRegionAccessPointsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListMultiRegionAccessPointsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListMultiRegionAccessPointsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListMultiRegionAccessPointsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.ListMultiRegionAccessPointsRequest_AccountId, *v.AccountId)
+	}
+	if v.MaxResults != 0 {
+		s.WriteInt32(schemas.ListMultiRegionAccessPointsRequest_MaxResults, v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListMultiRegionAccessPointsRequest_NextToken, *v.NextToken)
+	}
+}
 func (in *ListMultiRegionAccessPointsInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -96,13 +114,37 @@ type ListMultiRegionAccessPointsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListMultiRegionAccessPointsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListMultiRegionAccessPointsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListMultiRegionAccessPointsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessPoints != nil {
+		serializeMultiRegionAccessPointReportList(s, schemas.ListMultiRegionAccessPointsResult_AccessPoints, v.AccessPoints)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListMultiRegionAccessPointsResult_NextToken, *v.NextToken)
+	}
+}
+func (v *ListMultiRegionAccessPointsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListMultiRegionAccessPointsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListMultiRegionAccessPointsResult_AccessPoints:
+			return deserializeMultiRegionAccessPointReportList(d, schemas.ListMultiRegionAccessPointsResult_AccessPoints, &v.AccessPoints)
+		case schemas.ListMultiRegionAccessPointsResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListMultiRegionAccessPointsResult_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListMultiRegionAccessPointsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListMultiRegionAccessPoints{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListMultiRegionAccessPoints, schemas.ListMultiRegionAccessPointsRequest, schemas.ListMultiRegionAccessPointsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListMultiRegionAccessPoints{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListMultiRegionAccessPoints, schemas.ListMultiRegionAccessPointsRequest, schemas.ListMultiRegionAccessPointsResult), output: &ListMultiRegionAccessPointsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -572,9 +572,9 @@ tasks.register("generate-smithy-build") {
             //addAll(w20_awsQuery)
             //addAll(w21_ec2Query)
 
-            addAll(w22_restXml)
+            //addAll(w22_restXml)
 
-            addAll(w23_s3)
+            //addAll(w23_s3)
 
             addAll(w99_deprecated)
         }

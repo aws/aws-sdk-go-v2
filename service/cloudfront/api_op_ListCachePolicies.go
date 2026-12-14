@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -56,6 +58,24 @@ type ListCachePoliciesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListCachePoliciesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListCachePoliciesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListCachePoliciesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.ListCachePoliciesRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListCachePoliciesRequest_MaxItems, *v.MaxItems)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.ListCachePoliciesRequest_Type, string(v.Type))
+	}
+}
+
 type ListCachePoliciesOutput struct {
 
 	// A list of cache policies.
@@ -67,13 +87,34 @@ type ListCachePoliciesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListCachePoliciesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListCachePoliciesResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListCachePoliciesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CachePolicyList != nil {
+		s.WriteStruct(schemas.ListCachePoliciesResult_CachePolicyList)
+		v.CachePolicyList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListCachePoliciesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListCachePoliciesResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListCachePoliciesResult_CachePolicyList:
+			v.CachePolicyList = &types.CachePolicyList{}
+			return v.CachePolicyList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListCachePoliciesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListCachePolicies{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListCachePolicies, schemas.ListCachePoliciesRequest, schemas.ListCachePoliciesResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListCachePolicies{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListCachePolicies, schemas.ListCachePoliciesRequest, schemas.ListCachePoliciesResult), output: &ListCachePoliciesOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

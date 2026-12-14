@@ -5,7 +5,9 @@ package route53
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -50,6 +52,21 @@ type ListHealthChecksInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListHealthChecksInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListHealthChecksRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListHealthChecksInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.ListHealthChecksRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListHealthChecksRequest_MaxItems, *v.MaxItems)
+	}
+}
+
 // A complex type that contains the response to a ListHealthChecks request.
 type ListHealthChecksOutput struct {
 
@@ -90,13 +107,52 @@ type ListHealthChecksOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListHealthChecksOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListHealthChecksResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListHealthChecksOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HealthChecks != nil {
+		serializeHealthChecks(s, schemas.ListHealthChecksResponse_HealthChecks, v.HealthChecks)
+	}
+	s.WriteBool(schemas.ListHealthChecksResponse_IsTruncated, v.IsTruncated)
+	if v.Marker != nil {
+		s.WriteString(schemas.ListHealthChecksResponse_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListHealthChecksResponse_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.ListHealthChecksResponse_NextMarker, *v.NextMarker)
+	}
+}
+func (v *ListHealthChecksOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListHealthChecksResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListHealthChecksResponse_HealthChecks:
+			return deserializeHealthChecks(d, schemas.ListHealthChecksResponse_HealthChecks, &v.HealthChecks)
+		case schemas.ListHealthChecksResponse_IsTruncated:
+			return d.ReadBool(schemas.ListHealthChecksResponse_IsTruncated, &v.IsTruncated)
+		case schemas.ListHealthChecksResponse_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.ListHealthChecksResponse_Marker, v.Marker)
+		case schemas.ListHealthChecksResponse_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.ListHealthChecksResponse_MaxItems, v.MaxItems)
+		case schemas.ListHealthChecksResponse_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.ListHealthChecksResponse_NextMarker, v.NextMarker)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListHealthChecksMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListHealthChecks{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListHealthChecks, schemas.ListHealthChecksRequest, schemas.ListHealthChecksResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListHealthChecks{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListHealthChecks, schemas.ListHealthChecksRequest, schemas.ListHealthChecksResponse), output: &ListHealthChecksOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

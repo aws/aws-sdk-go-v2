@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -44,6 +46,24 @@ type ListDistributionsByAnycastIpListIdInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsByAnycastIpListIdInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsByAnycastIpListIdRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsByAnycastIpListIdInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnycastIpListId != nil {
+		s.WriteString(schemas.ListDistributionsByAnycastIpListIdRequest_AnycastIpListId, *v.AnycastIpListId)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.ListDistributionsByAnycastIpListIdRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListDistributionsByAnycastIpListIdRequest_MaxItems, *v.MaxItems)
+	}
+}
+
 type ListDistributionsByAnycastIpListIdOutput struct {
 
 	// A distribution list.
@@ -55,13 +75,34 @@ type ListDistributionsByAnycastIpListIdOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsByAnycastIpListIdOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsByAnycastIpListIdResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsByAnycastIpListIdOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionList != nil {
+		s.WriteStruct(schemas.ListDistributionsByAnycastIpListIdResult_DistributionList)
+		v.DistributionList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListDistributionsByAnycastIpListIdOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListDistributionsByAnycastIpListIdResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListDistributionsByAnycastIpListIdResult_DistributionList:
+			v.DistributionList = &types.DistributionList{}
+			return v.DistributionList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListDistributionsByAnycastIpListIdMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListDistributionsByAnycastIpListId{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionsByAnycastIpListId, schemas.ListDistributionsByAnycastIpListIdRequest, schemas.ListDistributionsByAnycastIpListIdResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListDistributionsByAnycastIpListId{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionsByAnycastIpListId, schemas.ListDistributionsByAnycastIpListIdRequest, schemas.ListDistributionsByAnycastIpListIdResult), output: &ListDistributionsByAnycastIpListIdOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

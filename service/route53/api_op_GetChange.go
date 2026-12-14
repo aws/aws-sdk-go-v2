@@ -5,7 +5,9 @@ package route53
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithytime "github.com/aws/smithy-go/time"
 	smithywaiter "github.com/aws/smithy-go/waiter"
@@ -49,6 +51,18 @@ type GetChangeInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetChangeInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetChangeRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetChangeInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.GetChangeRequest_Id, *v.Id)
+	}
+}
+
 // A complex type that contains the ChangeInfo element.
 type GetChangeOutput struct {
 
@@ -63,13 +77,34 @@ type GetChangeOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetChangeOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetChangeResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetChangeOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeInfo != nil {
+		s.WriteStruct(schemas.GetChangeResponse_ChangeInfo)
+		v.ChangeInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetChangeOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetChangeResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetChangeResponse_ChangeInfo:
+			v.ChangeInfo = &types.ChangeInfo{}
+			return v.ChangeInfo.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetChangeMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetChange{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetChange, schemas.GetChangeRequest, schemas.GetChangeResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetChange{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetChange, schemas.GetChangeRequest, schemas.GetChangeResponse), output: &GetChangeOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

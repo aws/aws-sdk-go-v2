@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -67,6 +69,30 @@ type UpdateRealtimeLogConfigInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateRealtimeLogConfigInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateRealtimeLogConfigRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateRealtimeLogConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.UpdateRealtimeLogConfigRequest_ARN, *v.ARN)
+	}
+	if v.EndPoints != nil {
+		serializeEndPointList(s, schemas.UpdateRealtimeLogConfigRequest_EndPoints, v.EndPoints)
+	}
+	if v.Fields != nil {
+		serializeFieldList(s, schemas.UpdateRealtimeLogConfigRequest_Fields, v.Fields)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.UpdateRealtimeLogConfigRequest_Name, *v.Name)
+	}
+	if v.SamplingRate != nil {
+		s.WriteInt64(schemas.UpdateRealtimeLogConfigRequest_SamplingRate, *v.SamplingRate)
+	}
+}
+
 type UpdateRealtimeLogConfigOutput struct {
 
 	// A real-time log configuration.
@@ -78,13 +104,34 @@ type UpdateRealtimeLogConfigOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateRealtimeLogConfigOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateRealtimeLogConfigResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateRealtimeLogConfigOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RealtimeLogConfig != nil {
+		s.WriteStruct(schemas.UpdateRealtimeLogConfigResult_RealtimeLogConfig)
+		v.RealtimeLogConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateRealtimeLogConfigOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateRealtimeLogConfigResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateRealtimeLogConfigResult_RealtimeLogConfig:
+			v.RealtimeLogConfig = &types.RealtimeLogConfig{}
+			return v.RealtimeLogConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateRealtimeLogConfigMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpUpdateRealtimeLogConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateRealtimeLogConfig, schemas.UpdateRealtimeLogConfigRequest, schemas.UpdateRealtimeLogConfigResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpUpdateRealtimeLogConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateRealtimeLogConfig, schemas.UpdateRealtimeLogConfigRequest, schemas.UpdateRealtimeLogConfigResult), output: &UpdateRealtimeLogConfigOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

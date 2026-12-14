@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -44,6 +46,26 @@ type UpdateStreamingDistributionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateStreamingDistributionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateStreamingDistributionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateStreamingDistributionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.UpdateStreamingDistributionRequest_Id, *v.Id)
+	}
+	if v.IfMatch != nil {
+		s.WriteString(schemas.UpdateStreamingDistributionRequest_IfMatch, *v.IfMatch)
+	}
+	if v.StreamingDistributionConfig != nil {
+		s.WriteStruct(schemas.UpdateStreamingDistributionRequest_StreamingDistributionConfig)
+		v.StreamingDistributionConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 // The returned result of the corresponding request.
 type UpdateStreamingDistributionOutput struct {
 
@@ -59,13 +81,40 @@ type UpdateStreamingDistributionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateStreamingDistributionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateStreamingDistributionResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateStreamingDistributionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.UpdateStreamingDistributionResult_ETag, *v.ETag)
+	}
+	if v.StreamingDistribution != nil {
+		s.WriteStruct(schemas.UpdateStreamingDistributionResult_StreamingDistribution)
+		v.StreamingDistribution.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateStreamingDistributionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateStreamingDistributionResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateStreamingDistributionResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.UpdateStreamingDistributionResult_ETag, v.ETag)
+		case schemas.UpdateStreamingDistributionResult_StreamingDistribution:
+			v.StreamingDistribution = &types.StreamingDistribution{}
+			return v.StreamingDistribution.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateStreamingDistributionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpUpdateStreamingDistribution{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateStreamingDistribution, schemas.UpdateStreamingDistributionRequest, schemas.UpdateStreamingDistributionResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpUpdateStreamingDistribution{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateStreamingDistribution, schemas.UpdateStreamingDistributionRequest, schemas.UpdateStreamingDistributionResult), output: &UpdateStreamingDistributionOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

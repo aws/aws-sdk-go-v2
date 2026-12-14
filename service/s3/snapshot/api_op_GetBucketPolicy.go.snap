@@ -35,5 +35,6 @@ GetBucketPolicy
 		ResponseErrorWrapper
 		S3MetadataRetriever
 		OperationDeserializer
+		S3:ErrorCodeFromStatus
 		RecordResponseTiming
 		RequestResponseLogger

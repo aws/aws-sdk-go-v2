@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -34,6 +36,18 @@ type EnableHostedZoneDNSSECInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EnableHostedZoneDNSSECInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EnableHostedZoneDNSSECRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EnableHostedZoneDNSSECInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.EnableHostedZoneDNSSECRequest_HostedZoneId, *v.HostedZoneId)
+	}
+}
+
 type EnableHostedZoneDNSSECOutput struct {
 
 	// A complex type that describes change information about changes made to your
@@ -48,13 +62,34 @@ type EnableHostedZoneDNSSECOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EnableHostedZoneDNSSECOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EnableHostedZoneDNSSECResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EnableHostedZoneDNSSECOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeInfo != nil {
+		s.WriteStruct(schemas.EnableHostedZoneDNSSECResponse_ChangeInfo)
+		v.ChangeInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *EnableHostedZoneDNSSECOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EnableHostedZoneDNSSECResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EnableHostedZoneDNSSECResponse_ChangeInfo:
+			v.ChangeInfo = &types.ChangeInfo{}
+			return v.ChangeInfo.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationEnableHostedZoneDNSSECMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpEnableHostedZoneDNSSEC{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.EnableHostedZoneDNSSEC, schemas.EnableHostedZoneDNSSECRequest, schemas.EnableHostedZoneDNSSECResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpEnableHostedZoneDNSSEC{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.EnableHostedZoneDNSSEC, schemas.EnableHostedZoneDNSSECRequest, schemas.EnableHostedZoneDNSSECResponse), output: &EnableHostedZoneDNSSECOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

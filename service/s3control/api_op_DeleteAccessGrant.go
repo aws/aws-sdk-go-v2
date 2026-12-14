@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -50,6 +51,20 @@ type DeleteAccessGrantInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteAccessGrantInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteAccessGrantRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteAccessGrantInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessGrantId != nil {
+		s.WriteString(schemas.DeleteAccessGrantRequest_AccessGrantId, *v.AccessGrantId)
+	}
+	if v.AccountId != nil {
+		s.WriteString(schemas.DeleteAccessGrantRequest_AccountId, *v.AccountId)
+	}
+}
 func (in *DeleteAccessGrantInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -63,13 +78,26 @@ type DeleteAccessGrantOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteAccessGrantOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteAccessGrantOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DeleteAccessGrantOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteAccessGrantMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDeleteAccessGrant{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteAccessGrant, schemas.DeleteAccessGrantRequest, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDeleteAccessGrant{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteAccessGrant, schemas.DeleteAccessGrantRequest, nil), output: &DeleteAccessGrantOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

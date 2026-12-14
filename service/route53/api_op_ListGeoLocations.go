@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -76,6 +78,27 @@ type ListGeoLocationsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListGeoLocationsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListGeoLocationsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListGeoLocationsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListGeoLocationsRequest_MaxItems, *v.MaxItems)
+	}
+	if v.StartContinentCode != nil {
+		s.WriteString(schemas.ListGeoLocationsRequest_StartContinentCode, *v.StartContinentCode)
+	}
+	if v.StartCountryCode != nil {
+		s.WriteString(schemas.ListGeoLocationsRequest_StartCountryCode, *v.StartCountryCode)
+	}
+	if v.StartSubdivisionCode != nil {
+		s.WriteString(schemas.ListGeoLocationsRequest_StartSubdivisionCode, *v.StartSubdivisionCode)
+	}
+}
+
 // A complex type containing the response information for the request.
 type ListGeoLocationsOutput struct {
 
@@ -120,13 +143,58 @@ type ListGeoLocationsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListGeoLocationsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListGeoLocationsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListGeoLocationsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GeoLocationDetailsList != nil {
+		serializeGeoLocationDetailsList(s, schemas.ListGeoLocationsResponse_GeoLocationDetailsList, v.GeoLocationDetailsList)
+	}
+	s.WriteBool(schemas.ListGeoLocationsResponse_IsTruncated, v.IsTruncated)
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListGeoLocationsResponse_MaxItems, *v.MaxItems)
+	}
+	if v.NextContinentCode != nil {
+		s.WriteString(schemas.ListGeoLocationsResponse_NextContinentCode, *v.NextContinentCode)
+	}
+	if v.NextCountryCode != nil {
+		s.WriteString(schemas.ListGeoLocationsResponse_NextCountryCode, *v.NextCountryCode)
+	}
+	if v.NextSubdivisionCode != nil {
+		s.WriteString(schemas.ListGeoLocationsResponse_NextSubdivisionCode, *v.NextSubdivisionCode)
+	}
+}
+func (v *ListGeoLocationsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListGeoLocationsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListGeoLocationsResponse_GeoLocationDetailsList:
+			return deserializeGeoLocationDetailsList(d, schemas.ListGeoLocationsResponse_GeoLocationDetailsList, &v.GeoLocationDetailsList)
+		case schemas.ListGeoLocationsResponse_IsTruncated:
+			return d.ReadBool(schemas.ListGeoLocationsResponse_IsTruncated, &v.IsTruncated)
+		case schemas.ListGeoLocationsResponse_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.ListGeoLocationsResponse_MaxItems, v.MaxItems)
+		case schemas.ListGeoLocationsResponse_NextContinentCode:
+			v.NextContinentCode = new(string)
+			return d.ReadString(schemas.ListGeoLocationsResponse_NextContinentCode, v.NextContinentCode)
+		case schemas.ListGeoLocationsResponse_NextCountryCode:
+			v.NextCountryCode = new(string)
+			return d.ReadString(schemas.ListGeoLocationsResponse_NextCountryCode, v.NextCountryCode)
+		case schemas.ListGeoLocationsResponse_NextSubdivisionCode:
+			v.NextSubdivisionCode = new(string)
+			return d.ReadString(schemas.ListGeoLocationsResponse_NextSubdivisionCode, v.NextSubdivisionCode)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListGeoLocationsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListGeoLocations{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListGeoLocations, schemas.ListGeoLocationsRequest, schemas.ListGeoLocationsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListGeoLocations{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListGeoLocations, schemas.ListGeoLocationsRequest, schemas.ListGeoLocationsResponse), output: &ListGeoLocationsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
