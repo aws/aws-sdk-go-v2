@@ -533,3 +533,122 @@ func isTimeEqual(t1s string, t2 time.Time) (bool, error) {
 	areEqual := t1.Format(time.RFC3339) == t2.Format(time.RFC3339)
 	return areEqual, nil
 }
+
+// Per-call PresignPostOptions.ClientOptions must be applied to the operation,
+// the same way PresignOptions.ClientOptions are for PresignPutObject.
+func TestPresignPostObject_PerCallClientOptions(t *testing.T) {
+	fixedTime := time.Date(2022, time.February, 1, 0, 0, 0, 0, time.UTC)
+	defer mockTime(fixedTime)()
+
+	static := func(akid, secret string) aws.CredentialsProvider {
+		return aws.CredentialsProviderFunc(func(context.Context) (aws.Credentials, error) {
+			return aws.Credentials{AccessKeyID: akid, SecretAccessKey: secret}, nil
+		})
+	}
+	newPresignClient := func(optFns ...func(*PresignOptions)) *PresignClient {
+		return NewPresignClient(New(Options{
+			Region:      "us-west-2",
+			Credentials: static("AKIDCLIENT", "client-secret"),
+		}), optFns...)
+	}
+	input := &PutObjectInput{Bucket: aws.String("bucket"), Key: aws.String("key")}
+
+	cases := map[string]struct {
+		presignOptions []func(*PresignOptions)
+		postOptions    []func(*PresignPostOptions)
+		expectAKID     string
+		expectSecret   string
+		expectRegion   string
+		expectURL      string
+	}{
+		"no overrides": {
+			expectAKID: "AKIDCLIENT", expectSecret: "client-secret", expectRegion: "us-west-2",
+			expectURL: "https://bucket.s3.us-west-2.amazonaws.com",
+		},
+		"per-call credentials": {
+			postOptions: []func(*PresignPostOptions){func(o *PresignPostOptions) {
+				o.ClientOptions = append(o.ClientOptions, func(o *Options) {
+					o.Credentials = static("AKIDTENANT", "tenant-secret")
+				})
+			}},
+			expectAKID: "AKIDTENANT", expectSecret: "tenant-secret", expectRegion: "us-west-2",
+			expectURL: "https://bucket.s3.us-west-2.amazonaws.com",
+		},
+		"per-call region and endpoint": {
+			postOptions: []func(*PresignPostOptions){func(o *PresignPostOptions) {
+				o.ClientOptions = append(o.ClientOptions, func(o *Options) {
+					o.Region = "eu-west-1"
+					o.UsePathStyle = true
+					o.BaseEndpoint = aws.String("https://s3.custom-domain.com")
+				})
+			}},
+			expectAKID: "AKIDCLIENT", expectSecret: "client-secret", expectRegion: "eu-west-1",
+			expectURL: "https://s3.custom-domain.com/bucket",
+		},
+		"presign client options still apply": {
+			presignOptions: []func(*PresignOptions){func(o *PresignOptions) {
+				o.ClientOptions = append(o.ClientOptions, func(o *Options) {
+					o.Credentials = static("AKIDPRESIGN", "presign-secret")
+				})
+			}},
+			expectAKID: "AKIDPRESIGN", expectSecret: "presign-secret", expectRegion: "us-west-2",
+			expectURL: "https://bucket.s3.us-west-2.amazonaws.com",
+		},
+		"per-call options run after presign client options": {
+			presignOptions: []func(*PresignOptions){func(o *PresignOptions) {
+				o.ClientOptions = append(o.ClientOptions, func(o *Options) {
+					o.Credentials = static("AKIDPRESIGN", "presign-secret")
+				})
+			}},
+			postOptions: []func(*PresignPostOptions){func(o *PresignPostOptions) {
+				o.ClientOptions = append(o.ClientOptions, func(o *Options) {
+					o.Credentials = static("AKIDTENANT", "tenant-secret")
+				})
+			}},
+			expectAKID: "AKIDTENANT", expectSecret: "tenant-secret", expectRegion: "us-west-2",
+			expectURL: "https://bucket.s3.us-west-2.amazonaws.com",
+		},
+	}
+
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			out, err := newPresignClient(tc.presignOptions...).PresignPostObject(context.Background(), input, tc.postOptions...)
+			if err != nil {
+				t.Fatalf("expect no error, got %v", err)
+			}
+			if e, a := tc.expectURL, out.URL; e != a {
+				t.Errorf("expect URL %q, got %q", e, a)
+			}
+
+			expectCred := tc.expectAKID + "/20220201/" + tc.expectRegion + "/s3/aws4_request"
+			if e, a := expectCred, out.Values["X-Amz-Credential"]; e != a {
+				t.Errorf("expect X-Amz-Credential %q, got %q", e, a)
+			}
+
+			decoded, err := base64.StdEncoding.DecodeString(out.Values["policy"])
+			if err != nil {
+				t.Fatalf("expect base64 policy, got %v", err)
+			}
+			var policy struct{ Conditions []any }
+			if err := json.Unmarshal(decoded, &policy); err != nil {
+				t.Fatalf("expect JSON policy, got %v", err)
+			}
+			var policyCred any
+			for _, c := range policy.Conditions {
+				if m, ok := c.(map[string]any); ok {
+					if v, ok := m["X-Amz-Credential"]; ok {
+						policyCred = v
+					}
+				}
+			}
+			if e, a := expectCred, policyCred; e != a {
+				t.Errorf("expect policy X-Amz-Credential condition %q, got %v", e, a)
+			}
+
+			expectSig := buildSignature(out.Values["policy"], tc.expectSecret, "s3", tc.expectRegion, fixedTime)
+			if e, a := expectSig, out.Values["X-Amz-Signature"]; e != a {
+				t.Errorf("expect policy signed with %q, signature mismatch: expect %q, got %q", tc.expectSecret, e, a)
+			}
+		})
+	}
+}
