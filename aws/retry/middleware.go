@@ -420,8 +420,12 @@ func (r MetricsHeader) HandleFinalize(ctx context.Context, in smithymiddle.Final
 		ttl = deadline
 	}
 
-	// Only append the TTL if it can be determined.
-	if !ttl.IsZero() && retryMetadata.AttemptClockSkew > 0 {
+	// Only append the TTL if it can be determined, which requires an attempt
+	// deadline and a recorded server clock skew estimate to express it in
+	// server time. A skew of zero means no estimate has been recorded. Any
+	// non-zero estimate applies, including a negative one (the client clock
+	// is ahead of the server's).
+	if !ttl.IsZero() && retryMetadata.AttemptClockSkew != 0 {
 		const unixTimeFormat = "20060102T150405Z"
 		ttl = ttl.Add(retryMetadata.AttemptClockSkew)
 		parts = append(parts, "ttl="+ttl.Format(unixTimeFormat))
@@ -455,8 +459,12 @@ func setRetryMetricsHeader(ctx context.Context, req *http.Request) {
 		ttl = deadline
 	}
 
-	// Only append the TTL if it can be determined.
-	if !ttl.IsZero() && retryMetadata.AttemptClockSkew > 0 {
+	// Only append the TTL if it can be determined, which requires an attempt
+	// deadline and a recorded server clock skew estimate to express it in
+	// server time. A skew of zero means no estimate has been recorded. Any
+	// non-zero estimate applies, including a negative one (the client clock
+	// is ahead of the server's).
+	if !ttl.IsZero() && retryMetadata.AttemptClockSkew != 0 {
 		const unixTimeFormat = "20060102T150405Z"
 		ttl = ttl.Add(retryMetadata.AttemptClockSkew)
 		parts = append(parts, "ttl="+ttl.Format(unixTimeFormat))

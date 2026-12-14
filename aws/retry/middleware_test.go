@@ -55,6 +55,49 @@ func TestMetricsHeaderMiddleware(t *testing.T) {
 			expectedHeader: "attempt=1; max=5; ttl=20200102T030506Z",
 		},
 		{
+			input: middleware.FinalizeInput{Request: &smithyhttp.Request{Request: &http.Request{Header: make(http.Header)}}},
+			ctx: func() context.Context {
+				attemptTime := time.Date(2020, 01, 02, 03, 04, 05, 0, time.UTC)
+				ctx, cancel := context.WithDeadline(context.Background(), attemptTime.Add(time.Minute))
+				defer cancel()
+				return setRetryMetadata(ctx, retryMetadata{
+					AttemptNum:       1,
+					AttemptTime:      attemptTime,
+					MaxAttempts:      5,
+					AttemptClockSkew: -time.Second,
+				})
+			}(),
+			expectedHeader: "attempt=1; max=5; ttl=20200102T030504Z",
+		},
+		{
+			input: middleware.FinalizeInput{Request: &smithyhttp.Request{Request: &http.Request{Header: make(http.Header)}}},
+			ctx: func() context.Context {
+				attemptTime := time.Date(2020, 01, 02, 03, 04, 05, 0, time.UTC)
+				ctx, cancel := context.WithDeadline(context.Background(), attemptTime.Add(time.Minute))
+				defer cancel()
+				return setRetryMetadata(ctx, retryMetadata{
+					AttemptNum:       1,
+					AttemptTime:      attemptTime,
+					MaxAttempts:      5,
+					AttemptClockSkew: 0,
+				})
+			}(),
+			expectedHeader: "attempt=1; max=5",
+		},
+		{
+			input: middleware.FinalizeInput{Request: &smithyhttp.Request{Request: &http.Request{Header: make(http.Header)}}},
+			ctx: func() context.Context {
+				attemptTime := time.Date(2020, 01, 02, 03, 04, 05, 0, time.UTC)
+				return setRetryMetadata(context.Background(), retryMetadata{
+					AttemptNum:       1,
+					AttemptTime:      attemptTime,
+					MaxAttempts:      5,
+					AttemptClockSkew: -time.Second,
+				})
+			}(),
+			expectedHeader: "attempt=1; max=5",
+		},
+		{
 			ctx: func() context.Context {
 				return setRetryMetadata(context.Background(), retryMetadata{})
 			}(),
@@ -89,6 +132,104 @@ func TestMetricsHeaderMiddleware(t *testing.T) {
 			}
 		})
 	}
+}
+
+// TestAttemptMiddlewareRetryMetricsHeader verifies the Amz-Sdk-Request header
+// the Attempt middleware sets on each attempt, including the TTL derived from
+// the attempt deadline and the server clock skew estimate.
+func TestAttemptMiddlewareRetryMetricsHeader(t *testing.T) {
+	restoreSleep := sdk.TestingUseNopSleep()
+	defer restoreSleep()
+
+	// The deadline has to be in the future: the Attempt middleware short
+	// circuits on an already-expired context.
+	deadline := time.Now().Add(time.Minute)
+	ttl := func(skew time.Duration) string {
+		return "attempt=1; max=3; ttl=" + deadline.Add(skew).UTC().Format("20060102T150405Z")
+	}
+
+	cases := map[string]struct {
+		// clientSkew is the recorded server clock skew estimate, or nil when
+		// the client has no skew source.
+		clientSkew *time.Duration
+		disabled   bool
+		deadline   bool
+		expect     string
+	}{
+		"negative skew": {
+			clientSkew: durationPtr(-time.Second),
+			deadline:   true,
+			expect:     ttl(-time.Second),
+		},
+		"negative skew without deadline": {
+			clientSkew: durationPtr(-time.Second),
+			expect:     "attempt=1; max=3",
+		},
+		"positive skew": {
+			clientSkew: durationPtr(time.Second),
+			deadline:   true,
+			expect:     ttl(time.Second),
+		},
+		"no skew recorded": {
+			clientSkew: durationPtr(0),
+			deadline:   true,
+			expect:     "attempt=1; max=3",
+		},
+		"no skew source": {
+			deadline: true,
+			expect:   "attempt=1; max=3",
+		},
+		"skew correction disabled": {
+			clientSkew: durationPtr(-time.Second),
+			disabled:   true,
+			deadline:   true,
+			expect:     "attempt=1; max=3",
+		},
+	}
+
+	for name, tt := range cases {
+		t.Run(name, func(t *testing.T) {
+			am := NewAttemptMiddleware(NewStandard(func(s *StandardOptions) {
+				s.MaxAttempts = 3
+			}), func(i interface{}) interface{} {
+				return i
+			}, func(m *Attempt) {
+				if tt.clientSkew != nil {
+					skew := &atomic.Int64{}
+					skew.Store(tt.clientSkew.Nanoseconds())
+					m.ClientSkew = skew
+				}
+				m.DisableClockSkewCorrection = tt.disabled
+			})
+
+			ctx := context.Background()
+			if tt.deadline {
+				var cancel context.CancelFunc
+				ctx, cancel = context.WithDeadline(ctx, deadline)
+				defer cancel()
+			}
+
+			var got string
+			_, _, err := am.HandleFinalize(ctx, middleware.FinalizeInput{
+				Request: &smithyhttp.Request{Request: &http.Request{Header: make(http.Header)}},
+			}, middleware.FinalizeHandlerFunc(func(ctx context.Context, in middleware.FinalizeInput) (
+				out middleware.FinalizeOutput, metadata middleware.Metadata, err error,
+			) {
+				got = in.Request.(*smithyhttp.Request).Header.Get("Amz-Sdk-Request")
+				return out, metadata, err
+			}))
+			if err != nil {
+				t.Fatalf("expect no error, got %v", err)
+			}
+			if e, a := tt.expect, got; e != a {
+				t.Errorf("expected %q, got %q", e, a)
+			}
+		})
+	}
+}
+
+func durationPtr(v time.Duration) *time.Duration {
+	return &v
 }
 
 type testRequest struct {
