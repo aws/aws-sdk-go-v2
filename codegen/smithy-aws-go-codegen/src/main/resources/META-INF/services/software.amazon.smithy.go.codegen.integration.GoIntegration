@@ -34,6 +34,7 @@ software.amazon.smithy.aws.go.codegen.customization.service.s3.BackfillS3ObjectS
 software.amazon.smithy.aws.go.codegen.customization.service.machinelearning.MachineLearningCustomizations
 software.amazon.smithy.aws.go.codegen.customization.service.s3.S3AcceptEncodingGzip
 software.amazon.smithy.aws.go.codegen.customization.service.s3.S3ErrorWith200Status
+software.amazon.smithy.aws.go.codegen.customization.service.s3.S3ErrorCodeFromStatus
 software.amazon.smithy.aws.go.codegen.customization.service.route53.Route53Customizations
 software.amazon.smithy.aws.go.codegen.customization.PresignURLAutoFill
 software.amazon.smithy.aws.go.codegen.customization.service.s3.S3ExportInternalFeatures
