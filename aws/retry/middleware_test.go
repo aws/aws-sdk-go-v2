@@ -55,6 +55,23 @@ func TestMetricsHeaderMiddleware(t *testing.T) {
 			expectedHeader: "attempt=1; max=5; ttl=20200102T030506Z",
 		},
 		{
+			// deadline in a non-UTC location must still be serialized as UTC
+			input: middleware.FinalizeInput{Request: &smithyhttp.Request{Request: &http.Request{Header: make(http.Header)}}},
+			ctx: func() context.Context {
+				attemptTime := time.Date(2020, 01, 02, 03, 04, 05, 0, time.UTC)
+				deadline := attemptTime.Add(time.Minute).In(time.FixedZone("UTC-8", -8*60*60))
+				ctx, cancel := context.WithDeadline(context.Background(), deadline)
+				defer cancel()
+				return setRetryMetadata(ctx, retryMetadata{
+					AttemptNum:       1,
+					AttemptTime:      attemptTime,
+					MaxAttempts:      5,
+					AttemptClockSkew: time.Second * 1,
+				})
+			}(),
+			expectedHeader: "attempt=1; max=5; ttl=20200102T030506Z",
+		},
+		{
 			ctx: func() context.Context {
 				return setRetryMetadata(context.Background(), retryMetadata{})
 			}(),
@@ -86,6 +103,64 @@ func TestMetricsHeaderMiddleware(t *testing.T) {
 				}
 			} else if err == nil && len(tt.expectedErr) != 0 {
 				t.Fatalf("expected error, got nil")
+			}
+		})
+	}
+}
+
+func TestSetRetryMetricsHeader(t *testing.T) {
+	attemptTime := time.Date(2020, 01, 02, 03, 04, 05, 0, time.UTC)
+
+	cases := map[string]struct {
+		deadline       time.Time
+		skew           time.Duration
+		expectedHeader string
+	}{
+		"no deadline": {
+			skew:           time.Second,
+			expectedHeader: "attempt=1; max=5",
+		},
+		"no skew": {
+			deadline:       attemptTime.Add(time.Minute),
+			expectedHeader: "attempt=1; max=5",
+		},
+		"UTC deadline": {
+			deadline:       attemptTime.Add(time.Minute),
+			skew:           time.Second,
+			expectedHeader: "attempt=1; max=5; ttl=20200102T030506Z",
+		},
+		"deadline west of UTC": {
+			deadline:       attemptTime.Add(time.Minute).In(time.FixedZone("UTC-8", -8*60*60)),
+			skew:           time.Second,
+			expectedHeader: "attempt=1; max=5; ttl=20200102T030506Z",
+		},
+		"deadline east of UTC": {
+			deadline:       attemptTime.Add(time.Minute).In(time.FixedZone("UTC+5:30", 5*60*60+30*60)),
+			skew:           time.Second,
+			expectedHeader: "attempt=1; max=5; ttl=20200102T030506Z",
+		},
+	}
+
+	for name, tt := range cases {
+		t.Run(name, func(t *testing.T) {
+			ctx := context.Background()
+			if !tt.deadline.IsZero() {
+				var cancel context.CancelFunc
+				ctx, cancel = context.WithDeadline(ctx, tt.deadline)
+				defer cancel()
+			}
+			ctx = setRetryMetadata(ctx, retryMetadata{
+				AttemptNum:       1,
+				AttemptTime:      attemptTime,
+				MaxAttempts:      5,
+				AttemptClockSkew: tt.skew,
+			})
+
+			req := &smithyhttp.Request{Request: &http.Request{Header: make(http.Header)}}
+			setRetryMetricsHeader(ctx, req)
+
+			if e, a := tt.expectedHeader, req.Header.Get("amz-sdk-request"); e != a {
+				t.Errorf("expected %v, got %v", e, a)
 			}
 		})
 	}
