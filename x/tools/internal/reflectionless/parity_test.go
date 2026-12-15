@@ -38,6 +38,8 @@ func TestParityFixtureGeneratedSourceIsCurrent(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
+		// Windows checkouts may convert the committed file to CRLF.
+		want = bytes.ReplaceAll(want, []byte("\r\n"), []byte("\n"))
 		if !bytes.Equal(got, want) {
 			t.Fatalf("%s_gen.go is stale; run go generate ./internal/reflectionless/internal/testfixture", name)
 		}

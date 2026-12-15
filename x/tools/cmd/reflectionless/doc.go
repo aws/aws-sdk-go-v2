@@ -66,9 +66,14 @@
 // Go promotes methods through embedded fields, so adding generated methods to
 // a struct also changes how every struct that embeds it is encoded. Generation
 // fails when a struct in the same package embeds a generated struct and is not
-// itself covered by a reflectionless directive or its own marshaler methods.
-// The generator cannot see embedders in other packages: generate methods for
-// them too, or they will be encoded with the embedded struct's methods.
+// itself covered by a reflectionless directive or by its own marshal and
+// unmarshal methods.
+//
+// The generator cannot see embedders in other packages, and generating methods
+// for them does not help: a struct that embeds a type from another package is
+// encoded by attributevalue as a whole, so it keeps that type's promoted
+// methods. Do not generate methods for a struct that is embedded by types in
+// other packages.
 //
 // Generation also fails for a struct that already implements the target
 // interfaces, either directly or through an embedded field declared in the

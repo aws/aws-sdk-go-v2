@@ -4,7 +4,6 @@
     "collapse": true,
     "description": "Add reflectionless DynamoDB code generation",
     "modules": [
-        "x/tools/cmd/reflectionless",
-        "x/tools/pkg/reflectionless"
+        "x/tools"
     ]
 }

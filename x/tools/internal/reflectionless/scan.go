@@ -319,13 +319,13 @@ func (s *packageScan) structModes(selected []Struct, targets []string) (map[stri
 			}
 			return "", false
 		}
-		hasMethods := func(name string) bool {
+		hasBothMethods := func(name string) bool {
 			for _, method := range methodNames {
-				if s.methods[name][method] != "" {
-					return true
+				if s.methods[name][method] == "" {
+					return false
 				}
 			}
-			return false
+			return true
 		}
 		generated := func(name string) bool {
 			if selectedNames[name] || s.covered[targetName][name] {
@@ -361,7 +361,7 @@ func (s *packageScan) structModes(selected []Struct, targets []string) (map[stri
 		}
 
 		for _, name := range s.structs {
-			if selectedNames[name] || hasMethods(name) || s.covered[targetName][name] {
+			if selectedNames[name] || hasBothMethods(name) || s.covered[targetName][name] {
 				continue
 			}
 			found := ""

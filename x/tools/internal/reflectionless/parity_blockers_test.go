@@ -186,6 +186,19 @@ func TestGenerateRejectsUncoveredEmbedder(t *testing.T) {
 		t.Fatalf("covered embedder: %v", err)
 	}
 
+	files["order.go"] = `package p
+import "github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
+type Order struct {
+	Base
+	Total int
+}
+func (*Order) MarshalDynamoDBAttributeValue() (types.AttributeValue, error) { return nil, nil }
+`
+	dir = writeGenerateSources(t, files)
+	if err := Generate(Options{Source: filepath.Join(dir, "model.go")}); err == nil || !strings.Contains(err.Error(), "Order (order.go) embeds Base") {
+		t.Fatalf("embedder with only one hand-written method should be rejected, got %v", err)
+	}
+
 	files["order.go"] = "package p\n//go:generate reflectionless -target streams\ntype Order struct {\n\tBase\n\tTotal int\n}\n"
 	dir = writeGenerateSources(t, files)
 	if err := Generate(Options{Source: filepath.Join(dir, "model.go")}); err == nil {
