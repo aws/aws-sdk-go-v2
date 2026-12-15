@@ -594,6 +594,96 @@ func (OwnershipType) Values() []OwnershipType {
 	}
 }
 
+type PrincipalOfferAcceptanceStrategyString string
+
+// Enum values for PrincipalOfferAcceptanceStrategyString
+const (
+	PrincipalOfferAcceptanceStrategyStringAutoAcceptance PrincipalOfferAcceptanceStrategyString = "AutoAcceptance"
+)
+
+// Values returns all known values for PrincipalOfferAcceptanceStrategyString.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PrincipalOfferAcceptanceStrategyString) Values() []PrincipalOfferAcceptanceStrategyString {
+	return []PrincipalOfferAcceptanceStrategyString{
+		"AutoAcceptance",
+	}
+}
+
+type PrincipalOfferSortBy string
+
+// Enum values for PrincipalOfferSortBy
+const (
+	PrincipalOfferSortByEntityId              PrincipalOfferSortBy = "EntityId"
+	PrincipalOfferSortByName                  PrincipalOfferSortBy = "Name"
+	PrincipalOfferSortByReleaseDate           PrincipalOfferSortBy = "ReleaseDate"
+	PrincipalOfferSortByAvailabilityEndDate   PrincipalOfferSortBy = "AvailabilityEndDate"
+	PrincipalOfferSortByBuyerAccounts         PrincipalOfferSortBy = "BuyerAccounts"
+	PrincipalOfferSortByState                 PrincipalOfferSortBy = "State"
+	PrincipalOfferSortByLastModifiedDate      PrincipalOfferSortBy = "LastModifiedDate"
+	PrincipalOfferSortByTargetAgreementId     PrincipalOfferSortBy = "TargetAgreementId"
+	PrincipalOfferSortByTargetAgreementIntent PrincipalOfferSortBy = "TargetAgreementIntent"
+	PrincipalOfferSortByAcceptanceStrategy    PrincipalOfferSortBy = "AcceptanceStrategy"
+)
+
+// Values returns all known values for PrincipalOfferSortBy. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PrincipalOfferSortBy) Values() []PrincipalOfferSortBy {
+	return []PrincipalOfferSortBy{
+		"EntityId",
+		"Name",
+		"ReleaseDate",
+		"AvailabilityEndDate",
+		"BuyerAccounts",
+		"State",
+		"LastModifiedDate",
+		"TargetAgreementId",
+		"TargetAgreementIntent",
+		"AcceptanceStrategy",
+	}
+}
+
+type PrincipalOfferStateString string
+
+// Enum values for PrincipalOfferStateString
+const (
+	PrincipalOfferStateStringDraft    PrincipalOfferStateString = "Draft"
+	PrincipalOfferStateStringReleased PrincipalOfferStateString = "Released"
+)
+
+// Values returns all known values for PrincipalOfferStateString. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PrincipalOfferStateString) Values() []PrincipalOfferStateString {
+	return []PrincipalOfferStateString{
+		"Draft",
+		"Released",
+	}
+}
+
+type PrincipalOfferTargetAgreementIntentString string
+
+// Enum values for PrincipalOfferTargetAgreementIntentString
+const (
+	PrincipalOfferTargetAgreementIntentStringAmend PrincipalOfferTargetAgreementIntentString = "Amend"
+)
+
+// Values returns all known values for PrincipalOfferTargetAgreementIntentString.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PrincipalOfferTargetAgreementIntentString) Values() []PrincipalOfferTargetAgreementIntentString {
+	return []PrincipalOfferTargetAgreementIntentString{
+		"Amend",
+	}
+}
+
 type RecommendationSeverity string
 
 // Enum values for RecommendationSeverity

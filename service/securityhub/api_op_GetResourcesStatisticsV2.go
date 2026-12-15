@@ -22,6 +22,9 @@ import (
 // ResourceInfo.AIDetails.HostResourceType , or ResourceInfo.AIDetails.CanonicalId
 // , you must include a ResourceCategory string filter with comparison set to
 // EQUALS and value AI/ML in the corresponding ResourceGroupByRule .
+//
+// If the Security Hub Essentials plan isn't enabled for your account, this
+// operation returns an AccessDeniedException .
 func (c *Client) GetResourcesStatisticsV2(ctx context.Context, params *GetResourcesStatisticsV2Input, optFns ...func(*Options)) (*GetResourcesStatisticsV2Output, error) {
 	if params == nil {
 		params = &GetResourcesStatisticsV2Input{}

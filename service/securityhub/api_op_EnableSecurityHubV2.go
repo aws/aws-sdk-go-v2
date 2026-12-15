@@ -5,6 +5,7 @@ package securityhub
 import (
 	"context"
 	"github.com/aws/aws-sdk-go-v2/service/securityhub/schemas"
+	"github.com/aws/aws-sdk-go-v2/service/securityhub/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
@@ -28,6 +29,23 @@ func (c *Client) EnableSecurityHubV2(ctx context.Context, params *EnableSecurity
 
 type EnableSecurityHubV2Input struct {
 
+	// The Security Hub plan to enable for the account in the current Amazon Web
+	// Services Region. Valid values are the following:
+	//
+	//   - SECURITYHUB - The standard Security Hub plan.
+	//
+	//   - SECURITYHUB_ESSENTIALS - The Security Hub Essentials plan, which includes
+	//   opt-in capabilities you can use, such as network scanning ( NETWORK_SCANNING
+	//   ), that aren't available with the SECURITYHUB plan.
+	//
+	// If you omit this parameter, the default is SECURITYHUB_ESSENTIALS .
+	//
+	// If Security Hub is already enabled with a different plan, the request fails
+	// with a ConflictException . To change the plan of an enabled account, use
+	// UpdateSecurityHubV2 . If an organization policy sets a plan for the account in
+	// the current Amazon Web Services Region, the plan that you specify must match it.
+	SecurityHubPlan types.SecurityHubPlan
+
 	// The tags to add to the hub V2 resource when you enable Security Hub.
 	Tags map[string]string
 
@@ -41,6 +59,9 @@ func (v *EnableSecurityHubV2Input) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *EnableSecurityHubV2Input) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SecurityHubPlan != "" {
+		s.WriteString(schemas.EnableSecurityHubV2Request_SecurityHubPlan, string(v.SecurityHubPlan))
+	}
 	if v.Tags != nil {
 		serializeTagMap(s, schemas.EnableSecurityHubV2Request_Tags, v.Tags)
 	}

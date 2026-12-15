@@ -73,6 +73,10 @@ type CreateAppBlockBuilderInput struct {
 
 	// Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce
 	// IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.
+	//
+	// Starting July 8, 2026, app block builders default to IMDSv2 only when this
+	// parameter is not explicitly set. To retain IMDSv1 access, explicitly set this
+	// parameter to false.
 	DisableIMDSV1 *bool
 
 	// The display name of the app block builder.
@@ -160,7 +164,7 @@ func (v *CreateAppBlockBuilderInput) SerializeMembers(s smithy.ShapeSerializer) 
 
 type CreateAppBlockBuilderOutput struct {
 
-	// Describes an app block builder.
+	// The app block builder.
 	AppBlockBuilder *types.AppBlockBuilder
 
 	// Metadata pertaining to the operation's result.

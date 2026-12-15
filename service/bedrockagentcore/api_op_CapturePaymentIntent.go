@@ -11,22 +11,23 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Capture previously-authorized funds for a payment intent (FUTURE capture
-// strategy).
+// Captures funds for a payment intent. For the FUTURE capture strategy, this
+// operation captures funds that were held at authorization. For the SETUP capture
+// strategy, it charges the saved payment method off-session. You don't call this
+// operation for the INSTANT capture strategy, which captures the funds at
+// authorization.
 //
-// Settles funds held at Authorize using the intent's
-// partnerAuthorizationReference. Transitions the intent to CAPTURED (full/final)
-// or PARTIALLY_CAPTURED. Not used for INSTANT intents (already captured at
-// Authorize). Supported for Stripe and PayPal.
+// The payment intent moves to CAPTURED when the full amount is captured, or to
+// PARTIALLY_CAPTURED when part of it is. Supported for Stripe, PayPal, and Amazon
+// Pay payment connectors. Amazon Pay supports one capture per authorization.
 //
-// If the provider accepts the capture but has not settled it yet (e.g. PayPal
-// capture status PENDING), the capture is returned with status CAPTURE_PENDING, it
-// is not counted in the intent's capturedAmount, and the intent status is
-// unchanged. Do not retry with a new clientToken: the capture already exists at
-// the provider. Any later CapturePaymentIntent call first refreshes pending
-// captures, and GetPaymentIntent lists them.
-//
-// Authentication: IAM or OAuth
+// If the payment provider accepts the capture but hasn't settled it yet, for
+// example a PayPal capture with the status PENDING , the capture is returned with
+// the status CAPTURE_PENDING . A pending capture isn't counted in the payment
+// intent's capturedAmount , and the payment intent status doesn't change. Don't
+// retry with a new clientToken , because the capture already exists with the
+// payment provider. Later CapturePaymentIntent calls refresh pending captures,
+// and GetPaymentIntent lists them.
 func (c *Client) CapturePaymentIntent(ctx context.Context, params *CapturePaymentIntentInput, optFns ...func(*Options)) (*CapturePaymentIntentOutput, error) {
 	if params == nil {
 		params = &CapturePaymentIntentInput{}
@@ -42,11 +43,12 @@ func (c *Client) CapturePaymentIntent(ctx context.Context, params *CapturePaymen
 	return out, nil
 }
 
-// Request structure for capturing a payment intent
+// Request structure for capturing a payment intent.
 type CapturePaymentIntentInput struct {
 
-	// The ID of the payment intent to capture (must be in AUTHORIZED or
-	// PARTIALLY_CAPTURED status).
+	// The ID of the payment intent to capture. The payment intent must be in the
+	// AUTHORIZED or PARTIALLY_CAPTURED status, or, for the SETUP capture strategy, in
+	// the SAVED status.
 	//
 	// This member is required.
 	PaymentIntentId *string
@@ -59,17 +61,18 @@ type CapturePaymentIntentInput struct {
 	// The agent name associated with this request, used for observability.
 	AgentName *string
 
-	// The amount to capture. Omit to capture the remaining authorized amount.
+	// The amount to capture. If you omit it, the service captures the remaining
+	// authorized amount, or, for the SETUP capture strategy, charges the rest of the
+	// total amount.
 	CaptureAmount *types.PaymentIntentAmount
 
-	// Idempotency token identifying this capture. AWS SDKs and the CLI generate one
-	// automatically.
+	// A unique, case-sensitive identifier for this capture. The Amazon Web Services
+	// SDKs and the Amazon Web Services CLI generate one automatically.
 	//
-	// An intent can be captured more than once (partial captures), so the service
-	// cannot tell a retry from a new capture on its own: the token is what makes them
-	// distinguishable. Reuse the same clientToken when retrying the same capture (the
-	// original result is returned and the provider is not charged again); a new
-	// clientToken always requests a new capture.
+	// Because you can capture a payment intent more than once, the token is what
+	// distinguishes a retry from a new capture. To retry a capture, use the same
+	// clientToken : the original result is returned, and the payment provider doesn't
+	// charge the buyer again. A new clientToken always requests a new capture.
 	ClientToken *string
 
 	// The user ID associated with this payment intent.
@@ -107,7 +110,7 @@ func (v *CapturePaymentIntentInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 }
 
-// Response structure for capturing a payment intent
+// Response structure for capturing a payment intent.
 type CapturePaymentIntentOutput struct {
 
 	// The capture that was created.
@@ -115,8 +118,8 @@ type CapturePaymentIntentOutput struct {
 	// This member is required.
 	Capture *types.Capture
 
-	// The updated payment intent (status CAPTURED or PARTIALLY_CAPTURED;
-	// capturedAmount rolled up).
+	// The updated payment intent, with the status CAPTURED or PARTIALLY_CAPTURED and
+	// the updated capturedAmount .
 	//
 	// This member is required.
 	PaymentIntent *types.PaymentIntent

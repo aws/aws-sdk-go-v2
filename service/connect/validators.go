@@ -9937,6 +9937,57 @@ func validateCaseSlaConfiguration(v *types.CaseSlaConfiguration) error {
 	}
 }
 
+func validateChannelsConfig(v *types.ChannelsConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ChannelsConfig"}
+	if v.Distributions == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Distributions"))
+	} else if v.Distributions != nil {
+		if err := validateChannelsDistributionList(v.Distributions); err != nil {
+			invalidParams.AddNested("Distributions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateChannelsDistribution(v *types.ChannelsDistribution) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ChannelsDistribution"}
+	if v.Region == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Region"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateChannelsDistributionList(v []types.ChannelsDistribution) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ChannelsDistributionList"}
+	for i := range v {
+		if err := validateChannelsDistribution(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateChatEvent(v *types.ChatEvent) error {
 	if v == nil {
 		return nil
@@ -21719,6 +21770,11 @@ func validateOpUpdateTrafficDistributionInput(v *UpdateTrafficDistributionInput)
 	if v.AgentConfig != nil {
 		if err := validateAgentConfig(v.AgentConfig); err != nil {
 			invalidParams.AddNested("AgentConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.ChannelsConfig != nil {
+		if err := validateChannelsConfig(v.ChannelsConfig); err != nil {
+			invalidParams.AddNested("ChannelsConfig", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

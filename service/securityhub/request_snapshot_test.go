@@ -7060,6 +7060,7 @@ func TestCheckRequestSnapshot_EnableSecurityHubV2(t *testing.T) {
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
+		SecurityHubPlan: types.SecurityHubPlan("SECURITYHUB"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -15114,6 +15115,33 @@ func TestCheckRequestSnapshot_UpdateSecurityHubConfiguration(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_UpdateSecurityHubV2(t *testing.T) {
+	input := &UpdateSecurityHubV2Input{
+		SecurityHubPlan: types.SecurityHubPlan("SECURITYHUB"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateSecurityHubV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateSecurityHubV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_UpdateStandardsControl(t *testing.T) {
 	input := &UpdateStandardsControlInput{
 		StandardsControlArn: ptr.String("__StandardsControlArn__"),
@@ -21995,6 +22023,7 @@ func TestUpdateRequestSnapshot_EnableSecurityHubV2(t *testing.T) {
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
+		SecurityHubPlan: types.SecurityHubPlan("SECURITYHUB"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -30045,6 +30074,33 @@ func TestUpdateRequestSnapshot_UpdateSecurityHubConfiguration(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateSecurityHubConfiguration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateSecurityHubV2(t *testing.T) {
+	input := &UpdateSecurityHubV2Input{
+		SecurityHubPlan: types.SecurityHubPlan("SECURITYHUB"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateSecurityHubV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateSecurityHubV2"); err != nil {
 		t.Fatal(err)
 	}
 }

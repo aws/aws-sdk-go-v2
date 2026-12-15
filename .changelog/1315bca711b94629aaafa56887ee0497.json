@@ -1,0 +1,8 @@
+{
+    "id": "1315bca7-11b9-4629-aaaf-a56887ee0497",
+    "type": "feature",
+    "description": "Adds EventBridgeConfiguration to the ApplicationConfig of SageMaker Partner AI Apps, so customers can choose the Amazon EventBridge event bus that a Comet app publishes alert events to.",
+    "modules": [
+        "service/sagemaker"
+    ]
+}

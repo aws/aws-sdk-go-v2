@@ -1365,6 +1365,7 @@ var eNPrG,
 	epG99, eMZQj, e3b4w,
 	eMslO, esqCU, ehGnI, efO7t,
 	exNUL,
+	e0pdO,
 	efPtJ, ecHW5,
 	eHUnT,
 	eAKW3, eHtv1, eS09W, eaJ1H, eQZ0b, eKucu, edD9f,
@@ -2333,7 +2334,8 @@ var eNPrG,
 	egjcM, eXN26, eDdO5,
 	eUJwt,
 	e7HKT, erZeH, evNwg,
-	eVNxq, eU4N7, ep5IE, eJpQh, e0FMx,
+	eVNxq, eU4N7, ep5IE, eJpQh, e0FMx, ejj4s,
+	e7co3, e4SMt,
 	e16kf, ewSnB,
 	eAfVQ,
 	eZAZC, eornG, e71rh, eUkra, epK7z, ecPBD, eeZGF, eodBd,
@@ -5246,6 +5248,7 @@ var iN5dA = n("EvalCriteriaConfigList")
 var ipG99 = n("EvaluationConfig")
 var iMslO = n("EvaluationType")
 var ixNUL = n("EvaluatorArn")
+var i0pdO = n("EventBusName")
 var ifPtJ = n("EventDetails")
 var iHUnT = n("EventId")
 var iAKW3 = n("EventMetadata")
@@ -6215,6 +6218,7 @@ var igjcM = n("PartnerAppArguments")
 var iUJwt = n("PartnerAppArn")
 var i7HKT = n("PartnerAppAuthType")
 var iVNxq = n("PartnerAppConfig")
+var i7co3 = n("PartnerAppEventBridgeConfiguration")
 var i16kf = n("PartnerAppMaintenanceConfig")
 var iAfVQ = n("PartnerAppName")
 var iZAZC = n("PartnerAppStatus")
@@ -9061,7 +9065,8 @@ var mSdRd = l(&spEnI)
 var mqiO3 = l(&sBrBj)
 var mgjcM = l(&sXN26, &sDdO5)
 var m7HKT = l(&srZeH, &svNwg)
-var mVNxq = l(&sU4N7, &sp5IE, &sJpQh, &s0FMx)
+var mVNxq = l(&sU4N7, &sp5IE, &sJpQh, &s0FMx, &sjj4s)
+var m7co3 = l(&s4SMt)
 var m16kf = l(&swSnB)
 var mZAZC = l(&sornG, &s71rh, &sUkra, &spK7z, &scPBD, &seZGF, &sodBd)
 var mgI86 = l(&s5R9f)
@@ -15789,6 +15794,7 @@ var ssqCU = f("LLMAJ_EVALUATION", &pUnit, nil, nil, kT, &esqCU)
 var shGnI = f("CUSTOM_SCORER_EVALUATION", &pUnit, nil, nil, kT, &ehGnI)
 var sfO7t = f("BENCHMARK_EVALUATION", &pUnit, nil, nil, kT, &efO7t)
 var sxNUL = s(&ixNUL, nil, nil, ks, &exNUL)
+var s0pdO = s(&i0pdO, nil, nil, ks, &e0pdO)
 var sfPtJ = s(&ifPtJ, &mfPtJ, nil, kT, &efPtJ)
 var scHW5 = f("EventMetadata", &iAKW3, &mAKW3, nil, kU, &ecHW5)
 var sHUnT = s(&iHUnT, nil, nil, ks, &eHUnT)
@@ -18955,6 +18961,9 @@ var sU4N7 = f("AdminUsers", &iqiO3, &mqiO3, nil, kL, &eU4N7)
 var sp5IE = f("Arguments", &igjcM, &mgjcM, nil, kM, &ep5IE)
 var sJpQh = f("AssignedGroupPatterns", &iGSgD, &mGSgD, nil, kL, &eJpQh)
 var s0FMx = f("RoleGroupAssignments", &i33F5, &m33F5, nil, kL, &e0FMx)
+var sjj4s = f("EventBridgeConfiguration", &i7co3, &m7co3, nil, kT, &ejj4s)
+var s7co3 = s(&i7co3, &m7co3, nil, kT, &e7co3)
+var s4SMt = f("EventBusName", &i0pdO, nil, nil, ks, &e4SMt)
 var s16kf = s(&i16kf, &m16kf, nil, kT, &e16kf)
 var swSnB = f("MaintenanceWindowStart", &iRH7x, nil, nil, ks, &ewSnB)
 var sAfVQ = s(&iAfVQ, nil, nil, ks, &eAfVQ)
@@ -31635,6 +31644,8 @@ var EvaluationType_BENCHMARK_EVALUATION = &sfO7t
 
 var _EvaluatorArn = &sxNUL
 
+var _EventBusName = &s0pdO
+
 var EventDetails = &sfPtJ
 var EventDetails_EventMetadata = &scHW5
 
@@ -35769,6 +35780,10 @@ var PartnerAppConfig_AdminUsers = &sU4N7
 var PartnerAppConfig_Arguments = &sp5IE
 var PartnerAppConfig_AssignedGroupPatterns = &sJpQh
 var PartnerAppConfig_RoleGroupAssignments = &s0FMx
+var PartnerAppConfig_EventBridgeConfiguration = &sjj4s
+
+var PartnerAppEventBridgeConfiguration = &s7co3
+var PartnerAppEventBridgeConfiguration_EventBusName = &s4SMt
 
 var PartnerAppMaintenanceConfig = &s16kf
 var PartnerAppMaintenanceConfig_MaintenanceWindowStart = &swSnB

@@ -824,6 +824,7 @@ var e6Z7Q,
 	eAQmF, ed23g, ePn3w,
 	eWYdm, eHwHS,
 	eEBU6, eIUzQ,
+	ec5U7, eUJ3W, eDhxH,
 	eTYpd, eOlQM, eVmaq,
 	eWvs3, eplLb, ei5zX, eEJMW,
 	eYR4D, eOLjy, eOpYu, eERrD,
@@ -850,7 +851,7 @@ var e6Z7Q,
 	eXYwW,
 	eZ2yn,
 	em6wp, euHoD, eqbr9,
-	egF2t, e3Tvg, ee9Nc, ehrOw, eEMSE, ev90x, et7VV,
+	egF2t, e3Tvg, ee9Nc, ehrOw, eEMSE, ev90x, et7VV, eTEo2,
 	e5Q4B,
 	er05A, eBWpD, evLgP,
 	e7LVk, efJ9l, e01EG, eyW7f, e7q6r,
@@ -929,12 +930,13 @@ var e6Z7Q,
 	ey7Vq, eeBNa, ercO7,
 	e7j0F, e06cp, eOxNF, eEJnt, ed6ku, eS8ew, e8GIY, e7ENr, eTrsN, eMFG6,
 	espcI, e5yK9, estGU, ehgtU, e6YFG, eYSVd, eSKqa, eqQUg, e3ZpR, eRtLY,
-	eoykr, eN6Pn, eZwdo, emX2Q, eo9yV, eUl99,
+	eoykr, eN6Pn, eZwdo, emX2Q, eo9yV, eUl99, en9uE,
 	e9q74,
 	eohtF, eH2J4, e6JPV,
 	ePu5e,
 	ePmks,
 	ePJa9,
+	eRuja,
 	eMsUq, euERo, enVIq, eB3za,
 	eQDRT,
 	eHm5N, eCMM0,
@@ -2475,6 +2477,7 @@ var isG2F = n("LinuxOperatingSystemConfiguration")
 var iAQmF = n("ListDatasetExamplesFilter")
 var iWYdm = n("ListDatasetsFilter")
 var iEBU6 = n("ListDatasetVersionsFilter")
+var ic5U7 = n("ListingFailureMode")
 var iTYpd = n("ListingMode")
 var iWvs3 = n("LlmAsAJudgeEvaluatorConfig")
 var iYR4D = n("LlmExtractionConfig")
@@ -2586,6 +2589,7 @@ var iohtF = n("OAuthCustomParameters")
 var iPu5e = n("OAuthCustomParametersKey")
 var iPmks = n("OAuthCustomParametersValue")
 var iPJa9 = n("OAuthDefaultReturnUrl")
+var iRuja = n("OAuthEnableScopeDiscovery")
 var iMsUq = n("OAuthGrantType")
 var iQDRT = n("OAuthScope")
 var iHm5N = n("OAuthScopes")
@@ -4330,6 +4334,7 @@ var msG2F = l(&sJY9T)
 var mAQmF = l(&sd23g, &sPn3w)
 var mWYdm = l(&sHwHS)
 var mEBU6 = l(&sIUzQ)
+var mc5U7 = l(&sUJ3W, &sDhxH)
 var mTYpd = l(&sOlQM, &sVmaq)
 var mWvs3 = l(&splLb, &si5zX, &sEJMW)
 var mYR4D = l(&sOLjy, &sOpYu, &sERrD)
@@ -4348,7 +4353,7 @@ var m1JYN = l(&sd4Vl)
 var m8lvw = l(&sqEZf)
 var mUA4j = l(&s82Dn)
 var mm6wp = l(&suHoD, &sqbr9)
-var mgF2t = l(&s3Tvg, &se9Nc, &shrOw, &sEMSE, &sv90x, &st7VV)
+var mgF2t = l(&s3Tvg, &se9Nc, &shrOw, &sEMSE, &sv90x, &st7VV, &sTEo2)
 var mr05A = l(&sBWpD, &svLgP)
 var m7LVk = l(&sfJ9l, &s01EG, &syW7f, &s7q6r)
 var mNtLA = l(&sQAVl)
@@ -4406,7 +4411,7 @@ var mOyXi = l(&s0STy)
 var my7Vq = l(&seBNa, &srcO7)
 var m7j0F = lh(&h7j0F, &s06cp, &sOxNF, &sEJnt, &sd6ku, &sS8ew, &s8GIY, &s7ENr, &sTrsN, &sMFG6)
 var mspcI = lh(&hspcI, &s5yK9, &sstGU, &shgtU, &s6YFG, &sYSVd, &sSKqa, &sqQUg, &s3ZpR, &sRtLY)
-var moykr = l(&sN6Pn, &sZwdo, &smX2Q, &so9yV, &sUl99)
+var moykr = l(&sN6Pn, &sZwdo, &smX2Q, &so9yV, &sUl99, &sn9uE)
 var mohtF = l(&sH2J4, &s6JPV)
 var mMsUq = l(&suERo, &snVIq, &sB3za)
 var mHm5N = l(&sCMM0)
@@ -7377,6 +7382,9 @@ var sWYdm = s(&iWYdm, &mWYdm, nil, kT, &eWYdm)
 var sHwHS = f("exampleCountByField", &ihZJ4, &mhZJ4, nil, kL, &eHwHS)
 var sEBU6 = s(&iEBU6, &mEBU6, nil, kT, &eEBU6)
 var sIUzQ = f("exampleCountByField", &ihZJ4, &mhZJ4, nil, kL, &eIUzQ)
+var sc5U7 = s(&ic5U7, &mc5U7, nil, ke, &ec5U7)
+var sUJ3W = f("FAIL_FAST", &pUnit, nil, nil, kT, &eUJ3W)
+var sDhxH = f("SKIP_FAILED", &pUnit, nil, nil, kT, &eDhxH)
 var sTYpd = s(&iTYpd, &mTYpd, nil, ke, &eTYpd)
 var sOlQM = f("DEFAULT", &pUnit, nil, nil, kT, &eOlQM)
 var sVmaq = f("DYNAMIC", &pUnit, nil, nil, kT, &eVmaq)
@@ -7443,6 +7451,7 @@ var shrOw = f("searchType", &inoEf, &mnoEf, nil, ke, &ehrOw)
 var sEMSE = f("sessionConfiguration", &ik4ea, &mk4ea, nil, kT, &eEMSE)
 var sv90x = f("streamingConfiguration", &idVr8, &mdVr8, nil, kT, &ev90x)
 var st7VV = f("disableMcpListToolsPagination", &pBoolean, nil, nil, kz, &et7VV)
+var sTEo2 = f("listingFailureMode", &ic5U7, &mc5U7, nil, ke, &eTEo2)
 var s5Q4B = s(&i5Q4B, nil, &t178, ks, &e5Q4B)
 var sr05A = s(&ir05A, &mr05A, nil, kT, &er05A)
 var sBWpD = f("lambdaArn", &iooAp, nil, nil, ks, &eBWpD)
@@ -7703,6 +7712,7 @@ var sZwdo = f("scopes", &iHm5N, &mHm5N, nil, kL, &eZwdo)
 var smX2Q = f("customParameters", &iohtF, &mohtF, nil, kM, &emX2Q)
 var so9yV = f("grantType", &iMsUq, &mMsUq, nil, ke, &eo9yV)
 var sUl99 = f("defaultReturnUrl", &iPJa9, nil, nil, ks, &eUl99)
+var sn9uE = f("enableScopeDiscovery", &iRuja, nil, nil, kz, &en9uE)
 var s9q74 = s(&i9q74, nil, nil, ks, &e9q74)
 var sohtF = s(&iohtF, &mohtF, nil, kM, &eohtF)
 var sH2J4 = f("key", &iPu5e, nil, nil, ks, &eH2J4)
@@ -7710,6 +7720,7 @@ var s6JPV = f("value", &iPmks, nil, &t177, ks, &e6JPV)
 var sPu5e = s(&iPu5e, nil, nil, ks, &ePu5e)
 var sPmks = s(&iPmks, nil, &t178, ks, &ePmks)
 var sPJa9 = s(&iPJa9, nil, nil, ks, &ePJa9)
+var sRuja = s(&iRuja, nil, nil, kz, &eRuja)
 var sMsUq = s(&iMsUq, &mMsUq, nil, ke, &eMsUq)
 var suERo = f("CLIENT_CREDENTIALS", &pUnit, nil, nil, kT, &euERo)
 var snVIq = f("AUTHORIZATION_CODE", &pUnit, nil, nil, kT, &enVIq)
@@ -13619,6 +13630,10 @@ var ListDatasetsFilter_exampleCountByField = &sHwHS
 var ListDatasetVersionsFilter = &sEBU6
 var ListDatasetVersionsFilter_exampleCountByField = &sIUzQ
 
+var ListingFailureMode = &sc5U7
+var ListingFailureMode_FAIL_FAST = &sUJ3W
+var ListingFailureMode_SKIP_FAILED = &sDhxH
+
 var ListingMode = &sTYpd
 var ListingMode_DEFAULT = &sOlQM
 var ListingMode_DYNAMIC = &sVmaq
@@ -13711,6 +13726,7 @@ var MCPGatewayConfiguration_searchType = &shrOw
 var MCPGatewayConfiguration_sessionConfiguration = &sEMSE
 var MCPGatewayConfiguration_streamingConfiguration = &sv90x
 var MCPGatewayConfiguration_disableMcpListToolsPagination = &st7VV
+var MCPGatewayConfiguration_listingFailureMode = &sTEo2
 
 var _McpInstructions = &s5Q4B
 
@@ -14050,6 +14066,7 @@ var OAuthCredentialProvider_scopes = &sZwdo
 var OAuthCredentialProvider_customParameters = &smX2Q
 var OAuthCredentialProvider_grantType = &so9yV
 var OAuthCredentialProvider_defaultReturnUrl = &sUl99
+var OAuthCredentialProvider_enableScopeDiscovery = &sn9uE
 
 var _OAuthCredentialProviderArn = &s9q74
 
@@ -14062,6 +14079,8 @@ var _OAuthCustomParametersKey = &sPu5e
 var _OAuthCustomParametersValue = &sPmks
 
 var _OAuthDefaultReturnUrl = &sPJa9
+
+var _OAuthEnableScopeDiscovery = &sRuja
 
 var OAuthGrantType = &sMsUq
 var OAuthGrantType_CLIENT_CREDENTIALS = &suERo

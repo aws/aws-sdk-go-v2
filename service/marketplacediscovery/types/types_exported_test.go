@@ -7,6 +7,50 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/marketplacediscovery/types"
 )
 
+func ExampleApiAccessConfiguration_outputUsage() {
+	var union types.ApiAccessConfiguration
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ApiAccessConfigurationMemberAgenticCommerce:
+		_ = v.Value // Value is types.ApiAgenticCommerceConfiguration
+
+	case *types.ApiAccessConfigurationMemberRegistrationWithSeller:
+		_ = v.Value // Value is types.ApiRegistrationWithSellerConfiguration
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.ApiAgenticCommerceConfiguration
+var _ *types.ApiRegistrationWithSellerConfiguration
+
+func ExampleApiPublicKeySource_outputUsage() {
+	var union types.ApiPublicKeySource
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ApiPublicKeySourceMemberJwksKeySource:
+		_ = v.Value // Value is types.ApiJwksKeySource
+
+	case *types.ApiPublicKeySourceMemberKmsKeySource:
+		_ = v.Value // Value is types.ApiKmsKeySource
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.ApiJwksKeySource
+var _ *types.ApiKmsKeySource
+
 func ExampleFulfillmentOption_outputUsage() {
 	var union types.FulfillmentOption
 	// type switches can be used to check the union value
@@ -138,6 +182,9 @@ func ExampleOfferTerm_outputUsage() {
 	case *types.OfferTermMemberByolPricingTerm:
 		_ = v.Value // Value is types.ByolPricingTerm
 
+	case *types.OfferTermMemberCommitmentTerm:
+		_ = v.Value // Value is types.CommitmentTerm
+
 	case *types.OfferTermMemberConfigurableUpfrontPricingTerm:
 		_ = v.Value // Value is types.ConfigurableUpfrontPricingTerm
 
@@ -191,6 +238,7 @@ var _ *types.ByolPricingTerm
 var _ *types.FixedUpfrontPricingTerm
 var _ *types.LegalTerm
 var _ *types.SupportTerm
+var _ *types.CommitmentTerm
 var _ *types.FreeTrialPricingTerm
 var _ *types.RenewalTerm
 var _ *types.ConfigurableUpfrontPricingTerm
@@ -218,6 +266,32 @@ func ExamplePriceIncrease_outputUsage() {
 
 var _ *types.PercentageRange
 var _ *types.FixedPercentage
+
+func ExamplePrincipalOfferTerm_outputUsage() {
+	var union types.PrincipalOfferTerm
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.PrincipalOfferTermMemberDiscountPricingTerm:
+		_ = v.Value // Value is types.DiscountPricingTerm
+
+	case *types.PrincipalOfferTermMemberLegalTerm:
+		_ = v.Value // Value is types.LegalTerm
+
+	case *types.PrincipalOfferTermMemberValidityTerm:
+		_ = v.Value // Value is types.ValidityTerm
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.ValidityTerm
+var _ *types.DiscountPricingTerm
+var _ *types.LegalTerm
 
 func ExamplePromotionalMedia_outputUsage() {
 	var union types.PromotionalMedia

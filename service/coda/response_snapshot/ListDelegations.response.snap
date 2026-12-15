@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: CODA_20261007.ListDelegations
+
+{"Delegations":[{"AcceptedAt":946684800,"CreatedAt":946684800,"DelegationArn":"__DelegationArn__","Description":"__Description__","ExpiresAt":946684800,"PackageArn":"__PackageArn__","RenewalStatus":"PENDING_RENEWAL","RevokedAt":946684800,"Status":"REQUESTED","StatusReason":"__StatusReason__","Tags":{"key0":"__Value__"},"TargetAccountId":"__TargetAccountId__","TargetName":"__TargetName__","UpdatedAt":946684800},{"AcceptedAt":946684800,"CreatedAt":946684800,"DelegationArn":"__DelegationArn__","Description":"__Description__","ExpiresAt":946684800,"PackageArn":"__PackageArn__","RenewalStatus":"PENDING_RENEWAL","RevokedAt":946684800,"Status":"REQUESTED","StatusReason":"__StatusReason__","Tags":{"key0":"__Value__"},"TargetAccountId":"__TargetAccountId__","TargetName":"__TargetName__","UpdatedAt":946684800}],"NextToken":"__NextToken__"}

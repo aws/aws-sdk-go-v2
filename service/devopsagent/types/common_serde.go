@@ -1396,6 +1396,30 @@ func serializeNewRelicEntityGuids(s smithy.ShapeSerializer, schema *smithy.Schem
 	s.CloseList()
 }
 
+func serializeNotificationFilterAssociationIdList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeNotificationFilterPriorityList(s smithy.ShapeSerializer, schema *smithy.Schema, v []NotificationFilterPriority) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeNotificationFilterTriageOutcomeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []NotificationFilterTriageOutcome) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeOrgSourceIssueList(s smithy.ShapeSerializer, schema *smithy.Schema, v []OrgSourceIssue) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -2103,6 +2127,69 @@ func deserializeNewRelicEntityGuids(d smithy.ShapeDeserializer, s *smithy.Schema
 		}
 
 		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeNotificationFilterAssociationIdList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeNotificationFilterPriorityList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]NotificationFilterPriority) error {
+	*v = make([]NotificationFilterPriority, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero NotificationFilterPriority
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, NotificationFilterPriority(vv))
+		return nil
+	})
+}
+
+func deserializeNotificationFilterTriageOutcomeList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]NotificationFilterTriageOutcome) error {
+	*v = make([]NotificationFilterTriageOutcome, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero NotificationFilterTriageOutcome
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, NotificationFilterTriageOutcome(vv))
 		return nil
 	})
 }

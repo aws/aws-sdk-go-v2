@@ -51,6 +51,8 @@ type SearchFacetsInput struct {
 	// NUMBER_OF_PRODUCTS SINGLE_PRODUCT for single-product listings and MULTI_PRODUCT
 	// for multi-product solutions.
 	//
+	// PAYMENT_PROTOCOL PaymentProtocolType values, such as X402 .
+	//
 	// PRICING_MODEL Pricing models, such as BYOL or USAGE .
 	//
 	// PRICING_UNIT Pricing units, such as USERS , HOSTS , or REQUESTS .

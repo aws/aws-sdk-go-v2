@@ -15,7 +15,9 @@ import (
 // The following types satisfy this interface:
 //
 //	AcceptedTermMemberByolPricingTerm
+//	AcceptedTermMemberCommitmentTerm
 //	AcceptedTermMemberConfigurableUpfrontPricingTerm
+//	AcceptedTermMemberDiscountPricingTerm
 //	AcceptedTermMemberFixedUpfrontPricingTerm
 //	AcceptedTermMemberFreeTrialPricingTerm
 //	AcceptedTermMemberLegalTerm
@@ -50,6 +52,26 @@ func (v *AcceptedTermMemberByolPricingTerm) Deserialize(d smithy.ShapeDeserializ
 	return v.Value.Deserialize(d)
 }
 
+// Defines the total pre-tax amount that the acceptor commits to spend over the
+// duration of the agreement. Charges under the other accepted terms count toward
+// the commitment. If those charges' total is less than the commitment by the end
+// of the agreement, the acceptor is billed for the difference.
+type AcceptedTermMemberCommitmentTerm struct {
+	Value CommitmentTerm
+
+	noSmithyDocumentSerde
+}
+
+func (*AcceptedTermMemberCommitmentTerm) isAcceptedTerm() {}
+func (v *AcceptedTermMemberCommitmentTerm) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcceptedTerm_commitmentTerm)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AcceptedTermMemberCommitmentTerm) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // Defines a prepaid payment model that allows buyers to configure the
 // entitlements they want to purchase and the duration.
 type AcceptedTermMemberConfigurableUpfrontPricingTerm struct {
@@ -65,6 +87,24 @@ func (v *AcceptedTermMemberConfigurableUpfrontPricingTerm) Serialize(s smithy.Sh
 	s.CloseStruct()
 }
 func (v *AcceptedTermMemberConfigurableUpfrontPricingTerm) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The percentage discounts that a PrincipalPurchaseAgreement applies to the
+// buyer's base-offer prices for the covered products and dimensions.
+type AcceptedTermMemberDiscountPricingTerm struct {
+	Value DiscountPricingTerm
+
+	noSmithyDocumentSerde
+}
+
+func (*AcceptedTermMemberDiscountPricingTerm) isAcceptedTerm() {}
+func (v *AcceptedTermMemberDiscountPricingTerm) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcceptedTerm_discountPricingTerm)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AcceptedTermMemberDiscountPricingTerm) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -1199,7 +1239,9 @@ func (v *AgreementRequestSummary) Deserialize(d smithy.ShapeDeserializer) error 
 // The following types satisfy this interface:
 //
 //	AgreementRequestTermMemberByolPricingTerm
+//	AgreementRequestTermMemberCommitmentTerm
 //	AgreementRequestTermMemberConfigurableUpfrontPricingTerm
+//	AgreementRequestTermMemberDiscountPricingTerm
 //	AgreementRequestTermMemberFixedUpfrontPricingTerm
 //	AgreementRequestTermMemberFreeTrialPricingTerm
 //	AgreementRequestTermMemberLegalTerm
@@ -1234,6 +1276,26 @@ func (v *AgreementRequestTermMemberByolPricingTerm) Deserialize(d smithy.ShapeDe
 	return v.Value.Deserialize(d)
 }
 
+// Defines the total pre-tax amount that the acceptor commits to spend over the
+// duration of the agreement. Charges under the other accepted terms count toward
+// the commitment. If those charges' total is less than the commitment by the end
+// of the agreement, the acceptor is billed for the difference.
+type AgreementRequestTermMemberCommitmentTerm struct {
+	Value CommitmentTerm
+
+	noSmithyDocumentSerde
+}
+
+func (*AgreementRequestTermMemberCommitmentTerm) isAgreementRequestTerm() {}
+func (v *AgreementRequestTermMemberCommitmentTerm) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgreementRequestTerm_commitmentTerm)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AgreementRequestTermMemberCommitmentTerm) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // Defines a prepaid payment model that allows buyers to configure the
 // entitlements they want to purchase and the duration.
 type AgreementRequestTermMemberConfigurableUpfrontPricingTerm struct {
@@ -1249,6 +1311,24 @@ func (v *AgreementRequestTermMemberConfigurableUpfrontPricingTerm) Serialize(s s
 	s.CloseStruct()
 }
 func (v *AgreementRequestTermMemberConfigurableUpfrontPricingTerm) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The percentage discounts that a PrincipalPurchaseAgreement applies to the
+// buyer's base-offer prices for the covered products and dimensions.
+type AgreementRequestTermMemberDiscountPricingTerm struct {
+	Value DiscountPricingTerm
+
+	noSmithyDocumentSerde
+}
+
+func (*AgreementRequestTermMemberDiscountPricingTerm) isAgreementRequestTerm() {}
+func (v *AgreementRequestTermMemberDiscountPricingTerm) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgreementRequestTerm_discountPricingTerm)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AgreementRequestTermMemberDiscountPricingTerm) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -3283,6 +3363,70 @@ func (v *ChargeSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Defines the total pre-tax amount that the acceptor commits to spend over the
+// duration of the agreement. Charges under the other accepted terms count toward
+// the commitment. If those charges' total is less than the commitment by the end
+// of the agreement, the acceptor is billed for the difference.
+type CommitmentTerm struct {
+
+	// Type of the term.
+	//
+	// This member is required.
+	Type *string
+
+	// The currency of the committed pre-tax amount.
+	CurrencyCode *string
+
+	// The unique identifier for the term.
+	Id *string
+
+	// The total amount committed for the duration of the agreement, before tax, in
+	// the currency given by currencyCode .
+	TotalAmount *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CommitmentTerm) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CommitmentTerm)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CommitmentTerm) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CurrencyCode != nil {
+		s.WriteString(schemas.CommitmentTerm_currencyCode, *v.CurrencyCode)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.CommitmentTerm_id, *v.Id)
+	}
+	if v.TotalAmount != nil {
+		s.WriteString(schemas.CommitmentTerm_totalAmount, *v.TotalAmount)
+	}
+	if v.Type != nil {
+		s.WriteString(schemas.CommitmentTerm_type, *v.Type)
+	}
+}
+func (v *CommitmentTerm) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CommitmentTerm, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CommitmentTerm_currencyCode:
+			v.CurrencyCode = new(string)
+			return d.ReadString(schemas.CommitmentTerm_currencyCode, v.CurrencyCode)
+		case schemas.CommitmentTerm_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CommitmentTerm_id, v.Id)
+		case schemas.CommitmentTerm_totalAmount:
+			v.TotalAmount = new(string)
+			return d.ReadString(schemas.CommitmentTerm_totalAmount, v.TotalAmount)
+		case schemas.CommitmentTerm_type:
+			v.Type = new(string)
+			return d.ReadString(schemas.CommitmentTerm_type, v.Type)
+		}
+		return nil
+	})
+}
+
 // Defines a prepaid payment model that allows buyers to configure the
 // entitlements they want to purchase and the duration.
 type ConfigurableUpfrontPricingTerm struct {
@@ -3539,6 +3683,227 @@ func (v *Dimension) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadString(schemas.Dimension_dimensionKey, v.DimensionKey)
 		case schemas.Dimension_dimensionValue:
 			return d.ReadInt32(schemas.Dimension_dimensionValue, &v.DimensionValue)
+		}
+		return nil
+	})
+}
+
+// The discount for one dimension.
+type DimensionDiscount struct {
+
+	// The key of the dimension that the discount applies to.
+	DimensionKey *string
+
+	// The discount percentage, from 0 to 100 with up to two decimal places (for
+	// example, 30.00 ).
+	DiscountPercentage *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DimensionDiscount) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DimensionDiscount)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DimensionDiscount) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DimensionKey != nil {
+		s.WriteString(schemas.DimensionDiscount_dimensionKey, *v.DimensionKey)
+	}
+	if v.DiscountPercentage != nil {
+		s.WriteString(schemas.DimensionDiscount_discountPercentage, *v.DiscountPercentage)
+	}
+}
+func (v *DimensionDiscount) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DimensionDiscount, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DimensionDiscount_dimensionKey:
+			v.DimensionKey = new(string)
+			return d.ReadString(schemas.DimensionDiscount_dimensionKey, v.DimensionKey)
+		case schemas.DimensionDiscount_discountPercentage:
+			v.DiscountPercentage = new(string)
+			return d.ReadString(schemas.DimensionDiscount_discountPercentage, v.DiscountPercentage)
+		}
+		return nil
+	})
+}
+
+// The scope of a discount rule.
+type DiscountAppliesTo struct {
+
+	// The products that the discount rule applies to.
+	Products []DiscountProduct
+
+	noSmithyDocumentSerde
+}
+
+func (v *DiscountAppliesTo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DiscountAppliesTo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DiscountAppliesTo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Products != nil {
+		serializeProductList(s, schemas.DiscountAppliesTo_products, v.Products)
+	}
+}
+func (v *DiscountAppliesTo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DiscountAppliesTo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DiscountAppliesTo_products:
+			return deserializeProductList(d, schemas.DiscountAppliesTo_products, &v.Products)
+		}
+		return nil
+	})
+}
+
+// The discounts of a PrincipalPurchaseAgreement . Each discount rule applies
+// percentage discounts to dimensions of one or more products. The discount applies
+// to the price of the offer that the buyer buys each product through (the base
+// offer). If no rule covers a dimension, its price isn't discounted.
+type DiscountPricingTerm struct {
+
+	// Type of the term.
+	//
+	// This member is required.
+	Type *string
+
+	// The discount rules of the term. If more than one rule covers the same product
+	// and dimension pair, the largest discount percentage among them applies.
+	Discounts []DiscountRule
+
+	// The unique identifier for the term.
+	Id *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DiscountPricingTerm) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DiscountPricingTerm)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DiscountPricingTerm) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Discounts != nil {
+		serializeDiscountRuleList(s, schemas.DiscountPricingTerm_discounts, v.Discounts)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.DiscountPricingTerm_id, *v.Id)
+	}
+	if v.Type != nil {
+		s.WriteString(schemas.DiscountPricingTerm_type, *v.Type)
+	}
+}
+func (v *DiscountPricingTerm) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DiscountPricingTerm, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DiscountPricingTerm_discounts:
+			return deserializeDiscountRuleList(d, schemas.DiscountPricingTerm_discounts, &v.Discounts)
+		case schemas.DiscountPricingTerm_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.DiscountPricingTerm_id, v.Id)
+		case schemas.DiscountPricingTerm_type:
+			v.Type = new(string)
+			return d.ReadString(schemas.DiscountPricingTerm_type, v.Type)
+		}
+		return nil
+	})
+}
+
+// A product that a discount rule applies to.
+type DiscountProduct struct {
+
+	// The unique identifier of the product.
+	Id *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DiscountProduct) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DiscountProduct)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DiscountProduct) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.DiscountProduct_id, *v.Id)
+	}
+}
+func (v *DiscountProduct) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DiscountProduct, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DiscountProduct_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.DiscountProduct_id, v.Id)
+		}
+		return nil
+	})
+}
+
+// A discount rule that applies per-dimension discounts to a set of products.
+type DiscountRule struct {
+
+	// The products that the discount rule applies to.
+	//
+	// This member is required.
+	AppliesTo *DiscountAppliesTo
+
+	// The discount percentage for each dimension that the rule covers.
+	//
+	// This member is required.
+	DimensionDiscounts []DimensionDiscount
+
+	// Whether price protection applies to the rule. Price protection covers whole
+	// products rather than only the discounted dimensions. When Enabled , the
+	// base-offer price at acceptance becomes the maximum price for every dimension
+	// that the base offer prices at acceptance, including dimensions that no rule
+	// discounts. A later price increase doesn't apply to those dimensions, and a later
+	// price decrease does.
+	//
+	// This member is required.
+	PriceProtection PriceProtection
+
+	noSmithyDocumentSerde
+}
+
+func (v *DiscountRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DiscountRule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DiscountRule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AppliesTo != nil {
+		s.WriteStruct(schemas.DiscountRule_appliesTo)
+		v.AppliesTo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DimensionDiscounts != nil {
+		serializeDimensionDiscountList(s, schemas.DiscountRule_dimensionDiscounts, v.DimensionDiscounts)
+	}
+	if v.PriceProtection != "" {
+		s.WriteString(schemas.DiscountRule_priceProtection, string(v.PriceProtection))
+	}
+}
+func (v *DiscountRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DiscountRule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DiscountRule_appliesTo:
+			v.AppliesTo = &DiscountAppliesTo{}
+			return v.AppliesTo.Deserialize(d)
+		case schemas.DiscountRule_dimensionDiscounts:
+			return deserializeDimensionDiscountList(d, schemas.DiscountRule_dimensionDiscounts, &v.DimensionDiscounts)
+		case schemas.DiscountRule_priceProtection:
+			var ev string
+			if err := d.ReadString(schemas.DiscountRule_priceProtection, &ev); err != nil {
+				return err
+			}
+			v.PriceProtection = PriceProtection(ev)
+			return nil
 		}
 		return nil
 	})
@@ -3894,27 +4259,21 @@ func (v *Entitlement) Deserialize(d smithy.ShapeDeserializer) error {
 // Estimated cost of the agreement.
 type EstimatedCharges struct {
 
-	// The total known amount customer has to pay across the lifecycle of the
-	// agreement.
+	// The total known pre-tax amount the customer has to pay across the lifecycle of
+	// the agreement.
 	//
-	// This is the total contract value if accepted terms contain
-	// ConfigurableUpfrontPricingTerm or FixedUpfrontPricingTerm . In the case of pure
-	// contract pricing, this will be the total value of the contract. In the case of
-	// contracts with consumption pricing, this will only include the committed value
-	// and not include any overages that occur.
+	// This is the sum of the upfront and scheduled charges across the agreement's
+	// revisions, such as those under ConfigurableUpfrontPricingTerm ,
+	// FixedUpfrontPricingTerm , and PaymentScheduleTerm . If the accepted terms
+	// contain VariablePaymentTerm , this sum also includes that term's
+	// maxTotalChargeAmount , which is the maximum possible charge via payment
+	// requests, not an actual scheduled or upfront charge.
 	//
-	// If the accepted terms contain PaymentScheduleTerm , it will be the total payment
-	// schedule amount. This occurs when flexible payment schedule is used, and is the
-	// sum of all invoice charges in the payment schedule.
+	// If the accepted terms contain CommitmentTerm , the agreement value is the
+	// greater of that sum and the commitment's totalAmount .
 	//
-	// In case a customer has amended an agreement, by purchasing more units of any
-	// dimension, this will include both the original cost as well as the added cost
-	// incurred due to addition of new units.
-	//
-	// This is 0 if the accepted terms contain UsageBasedPricingTerm without
-	// ConfigurableUpfrontPricingTerm or RecurringPaymentTerm . This occurs for
-	// usage-based pricing (such as SaaS metered or AMI/container hourly or monthly),
-	// because the exact usage is not known upfront.
+	// The agreement value doesn't include charges under UsageBasedPricingTerm or
+	// RecurringPaymentTerm , because their value isn't specified upfront.
 	AgreementValue *string
 
 	// Defines the currency code for the charge.
@@ -5192,14 +5551,21 @@ func (v *ProcurementToolApproverOutcome) Deserialize(d smithy.ShapeDeserializer)
 // A summary of the proposal received from the proposer.
 type ProposalSummary struct {
 
-	// The unique identifier of the offer in AWS Marketplace.
+	// The unique identifier of the offer in AWS Marketplace. This field is present
+	// only for a PurchaseAgreement .
 	OfferId *string
 
 	// A unique identifier for the offer set containing this offer. All agreements
-	// created from offers in this set include this identifier as context.
+	// created from offers in this set include this identifier as context. This field
+	// is present only for a PurchaseAgreement .
 	OfferSetId *string
 
-	// The list of resources involved in the agreement.
+	// The unique identifier of the principal offer that the agreement comes from.
+	// This field is present only for a PrincipalPurchaseAgreement .
+	PrincipalOfferId *string
+
+	// The list of resources involved in the agreement. The list is empty for a
+	// PrincipalPurchaseAgreement , which covers no resources.
 	Resources []Resource
 
 	noSmithyDocumentSerde
@@ -5218,6 +5584,9 @@ func (v *ProposalSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.OfferSetId != nil {
 		s.WriteString(schemas.ProposalSummary_offerSetId, *v.OfferSetId)
 	}
+	if v.PrincipalOfferId != nil {
+		s.WriteString(schemas.ProposalSummary_principalOfferId, *v.PrincipalOfferId)
+	}
 	if v.Resources != nil {
 		serializeResources(s, schemas.ProposalSummary_resources, v.Resources)
 	}
@@ -5231,6 +5600,9 @@ func (v *ProposalSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ProposalSummary_offerSetId:
 			v.OfferSetId = new(string)
 			return d.ReadString(schemas.ProposalSummary_offerSetId, v.OfferSetId)
+		case schemas.ProposalSummary_principalOfferId:
+			v.PrincipalOfferId = new(string)
+			return d.ReadString(schemas.ProposalSummary_principalOfferId, v.PrincipalOfferId)
 		case schemas.ProposalSummary_resources:
 			return deserializeResources(d, schemas.ProposalSummary_resources, &v.Resources)
 		}

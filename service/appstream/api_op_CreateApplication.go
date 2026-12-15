@@ -135,7 +135,7 @@ func (v *CreateApplicationInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type CreateApplicationOutput struct {
 
-	// Describes an application in the application catalog.
+	// The application.
 	Application *types.Application
 
 	// Metadata pertaining to the operation's result.

@@ -488,6 +488,35 @@ type RestoreDBInstanceFromDBSnapshotInput struct {
 	// [Amazon RDS Provisioned IOPS storage]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html#USER_PIOPS
 	Iops *int32
 
+	// The Amazon Web Services KMS key identifier to use to encrypt the restored DB
+	// instance.
+	//
+	// The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN,
+	// or alias name for the KMS key. To use a KMS key in a different Amazon Web
+	// Services account, specify the key ARN or alias ARN.
+	//
+	// If you specify a value for the KmsKeyId parameter, Amazon RDS encrypts the
+	// restored DB instance with the specified KMS key. You can use this parameter to
+	// do the following:
+	//
+	//   - Encrypt a DB instance that you restore from an unencrypted DB snapshot.
+	//
+	//   - Re-encrypt the restored DB instance with a different KMS key from the one
+	//   that encrypts the DB snapshot.
+	//
+	// If you don't specify a value for the KmsKeyId parameter, the following occurs:
+	//
+	//   - If the DB snapshot in DBSnapshotIdentifier is encrypted, then Amazon RDS
+	//   encrypts the restored DB instance with the KMS key that was used to encrypt the
+	//   DB snapshot.
+	//
+	//   - If the DB snapshot in DBSnapshotIdentifier isn't encrypted, then the
+	//   restored DB instance isn't encrypted.
+	//
+	// If you restore from an encrypted DB snapshot that's shared from another Amazon
+	// Web Services account, then you must specify a value for this parameter.
+	KmsKeyId *string
+
 	// License model information for the restored DB instance.
 	//
 	// License models for RDS for Db2 require additional configuration. The bring your
@@ -790,6 +819,9 @@ func (v *RestoreDBInstanceFromDBSnapshotInput) SerializeMembers(s smithy.ShapeSe
 	}
 	if v.Iops != nil {
 		s.WriteInt32(schemas.RestoreDBInstanceFromDBSnapshotMessage_Iops, *v.Iops)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.RestoreDBInstanceFromDBSnapshotMessage_KmsKeyId, *v.KmsKeyId)
 	}
 	if v.LicenseModel != nil {
 		s.WriteString(schemas.RestoreDBInstanceFromDBSnapshotMessage_LicenseModel, *v.LicenseModel)

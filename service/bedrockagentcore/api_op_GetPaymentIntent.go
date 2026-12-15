@@ -10,11 +10,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Get a payment intent by ID.
-//
-// Returns the full payment intent record from the database.
-//
-// Authentication: IAM or OAuth
+// Gets a payment intent, including its checkout details, status, and captures.
 func (c *Client) GetPaymentIntent(ctx context.Context, params *GetPaymentIntentInput, optFns ...func(*Options)) (*GetPaymentIntentOutput, error) {
 	if params == nil {
 		params = &GetPaymentIntentInput{}
@@ -30,10 +26,10 @@ func (c *Client) GetPaymentIntent(ctx context.Context, params *GetPaymentIntentI
 	return out, nil
 }
 
-// Request structure for getting a payment intent
+// Request structure for getting a payment intent.
 type GetPaymentIntentInput struct {
 
-	// The ID of the payment intent to retrieve.
+	// The ID of the payment intent to get.
 	//
 	// This member is required.
 	PaymentIntentId *string
@@ -73,7 +69,7 @@ func (v *GetPaymentIntentInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 }
 
-// Response structure for getting a payment intent
+// Response structure for getting a payment intent.
 type GetPaymentIntentOutput struct {
 
 	// The requested payment intent.

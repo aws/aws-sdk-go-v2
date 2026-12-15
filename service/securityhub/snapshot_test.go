@@ -1562,6 +1562,18 @@ func TestCheckSnapshot_UpdateSecurityHubConfiguration(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateSecurityHubV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateSecurityHubV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateSecurityHubV2")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateStandardsControl(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateStandardsControl(context.Background(), nil, func(o *Options) {
@@ -3066,6 +3078,18 @@ func TestUpdateSnapshot_UpdateSecurityHubConfiguration(t *testing.T) {
 	_, err := svc.UpdateSecurityHubConfiguration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateSecurityHubConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateSecurityHubV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateSecurityHubV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateSecurityHubV2")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

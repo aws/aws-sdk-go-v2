@@ -45325,6 +45325,11 @@ type PartnerAppConfig struct {
 	// All groups specified in RoleGroupAssignments must match patterns in this list.
 	AssignedGroupPatterns []string
 
+	// The Amazon EventBridge event bus that the SageMaker Partner AI App publishes
+	// alert events to. Supported only for Comet apps. If you don't specify this
+	// parameter, the app publishes to the default event bus in your account.
+	EventBridgeConfiguration *PartnerAppEventBridgeConfiguration
+
 	// A map of in-app roles to Amazon Web Services IAM Identity Center group
 	// patterns. Groups assigned to specific roles receive those permissions, while
 	// groups in AssignedGroupPatterns but not in this map receive default in-app role
@@ -45352,6 +45357,11 @@ func (v *PartnerAppConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AssignedGroupPatterns != nil {
 		serializeAssignedGroupPatternsList(s, schemas.PartnerAppConfig_AssignedGroupPatterns, v.AssignedGroupPatterns)
 	}
+	if v.EventBridgeConfiguration != nil {
+		s.WriteStruct(schemas.PartnerAppConfig_EventBridgeConfiguration)
+		v.EventBridgeConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.RoleGroupAssignments != nil {
 		serializeRoleGroupAssignmentsList(s, schemas.PartnerAppConfig_RoleGroupAssignments, v.RoleGroupAssignments)
 	}
@@ -45365,8 +45375,48 @@ func (v *PartnerAppConfig) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializePartnerAppArguments(d, schemas.PartnerAppConfig_Arguments, &v.Arguments)
 		case schemas.PartnerAppConfig_AssignedGroupPatterns:
 			return deserializeAssignedGroupPatternsList(d, schemas.PartnerAppConfig_AssignedGroupPatterns, &v.AssignedGroupPatterns)
+		case schemas.PartnerAppConfig_EventBridgeConfiguration:
+			v.EventBridgeConfiguration = &PartnerAppEventBridgeConfiguration{}
+			return v.EventBridgeConfiguration.Deserialize(d)
 		case schemas.PartnerAppConfig_RoleGroupAssignments:
 			return deserializeRoleGroupAssignmentsList(d, schemas.PartnerAppConfig_RoleGroupAssignments, &v.RoleGroupAssignments)
+		}
+		return nil
+	})
+}
+
+// Specifies the Amazon EventBridge event bus that a SageMaker Partner AI App
+// publishes alert events to.
+type PartnerAppEventBridgeConfiguration struct {
+
+	// The name of an event bus in the same Amazon Web Services account and Region as
+	// the SageMaker Partner AI App. Specify the name, not the ARN. SageMaker doesn't
+	// check that the event bus exists, so create the event bus and allow the app's
+	// execution role to call events:PutEvents on it before you specify it.
+	//
+	// This member is required.
+	EventBusName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PartnerAppEventBridgeConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PartnerAppEventBridgeConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PartnerAppEventBridgeConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EventBusName != nil {
+		s.WriteString(schemas.PartnerAppEventBridgeConfiguration_EventBusName, *v.EventBusName)
+	}
+}
+func (v *PartnerAppEventBridgeConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PartnerAppEventBridgeConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PartnerAppEventBridgeConfiguration_EventBusName:
+			v.EventBusName = new(string)
+			return d.ReadString(schemas.PartnerAppEventBridgeConfiguration_EventBusName, v.EventBusName)
 		}
 		return nil
 	})

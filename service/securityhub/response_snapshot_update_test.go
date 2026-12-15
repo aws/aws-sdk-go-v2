@@ -2824,6 +2824,7 @@ func TestUpdateResponseSnapshot_DescribeSecurityHubV2(t *testing.T) {
 				UpdatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
+		SecurityHubPlan: types.SecurityHubPlan("SECURITYHUB"),
 	}
 	proto := restjson1.New(schemas.SecurityHubAPIService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeSecurityHubV2, schemas.DescribeSecurityHubV2Response, schemas.DescribeSecurityHubV2Response)
@@ -11217,6 +11218,30 @@ func TestUpdateResponseSnapshot_UpdateSecurityHubConfiguration(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("UpdateSecurityHubConfiguration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateSecurityHubV2(t *testing.T) {
+	want := &UpdateSecurityHubV2Output{
+		HubV2Arn: ptr.String("__HubV2Arn__"),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateSecurityHubV2, schemas.UpdateSecurityHubV2Response, schemas.UpdateSecurityHubV2Response)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateSecurityHubV2.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

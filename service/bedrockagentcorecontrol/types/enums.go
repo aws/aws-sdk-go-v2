@@ -1620,6 +1620,31 @@ func (KeyType) Values() []KeyType {
 	}
 }
 
+type ListingFailureMode string
+
+// Enum values for ListingFailureMode
+const (
+	// The gateway stops listing at the failed target and returns an error without a
+	// pagination cursor. Targets after the failed target aren't listed.
+	ListingFailureModeFailFast ListingFailureMode = "FAIL_FAST"
+	// The gateway skips the failed target and continues listing the remaining
+	// targets. The response that skips a target returns no items for that target,
+	// includes a pagination cursor, and identifies the skipped target in
+	// _meta.skippedTargets .
+	ListingFailureModeSkipFailed ListingFailureMode = "SKIP_FAILED"
+)
+
+// Values returns all known values for ListingFailureMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ListingFailureMode) Values() []ListingFailureMode {
+	return []ListingFailureMode{
+		"FAIL_FAST",
+		"SKIP_FAILED",
+	}
+}
+
 type ListingMode string
 
 // Enum values for ListingMode
@@ -2072,10 +2097,13 @@ type PaymentConnectorType string
 const (
 	PaymentConnectorTypeCoinbaseCdp PaymentConnectorType = "CoinbaseCDP"
 	PaymentConnectorTypeStripePrivy PaymentConnectorType = "StripePrivy"
-	PaymentConnectorTypeStripe      PaymentConnectorType = "Stripe"
-	PaymentConnectorTypePaypal      PaymentConnectorType = "PayPal"
-	PaymentConnectorTypeAmazonPay   PaymentConnectorType = "AmazonPay"
-	PaymentConnectorTypeAwsBilling  PaymentConnectorType = "AwsBilling"
+	// A Stripe payment connector.
+	PaymentConnectorTypeStripe PaymentConnectorType = "Stripe"
+	// A PayPal payment connector.
+	PaymentConnectorTypePaypal PaymentConnectorType = "PayPal"
+	// An Amazon Pay payment connector.
+	PaymentConnectorTypeAmazonPay  PaymentConnectorType = "AmazonPay"
+	PaymentConnectorTypeAwsBilling PaymentConnectorType = "AwsBilling"
 )
 
 // Values returns all known values for PaymentConnectorType. Note that this can be
@@ -2187,7 +2215,9 @@ type PayPalEnvironmentType string
 
 // Enum values for PayPalEnvironmentType
 const (
-	PayPalEnvironmentTypeLive    PayPalEnvironmentType = "LIVE"
+	// The PayPal production environment.
+	PayPalEnvironmentTypeLive PayPalEnvironmentType = "LIVE"
+	// The PayPal sandbox environment, for testing.
 	PayPalEnvironmentTypeSandbox PayPalEnvironmentType = "SANDBOX"
 )
 

@@ -1,0 +1,8 @@
+{
+    "id": "7dab57b3-3588-4995-861a-39354d5fb797",
+    "type": "feature",
+    "description": "Adds the KmsKeyId parameter to RestoreDbInstanceFromDbSnapshot and RestoreDbInstanceToPointInTime RDS APIs. This will allow for applicable source snapshot resources to specify a different encryption context onto the restoring target instance, independent of the original encryption context and key.",
+    "modules": [
+        "service/rds"
+    ]
+}

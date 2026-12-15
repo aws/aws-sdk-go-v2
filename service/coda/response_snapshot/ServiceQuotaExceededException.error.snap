@@ -1,0 +1,5 @@
+400
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: CODA_20261007.AcceptDelegation
+
+{"__type":"ServiceQuotaExceededException","Message":"__Message__","QuotaCode":"__QuotaCode__","ResourceType":"ACCESS_GROUP","ServiceCode":"__ServiceCode__"}

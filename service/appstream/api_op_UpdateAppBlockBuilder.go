@@ -145,7 +145,7 @@ func (v *UpdateAppBlockBuilderInput) SerializeMembers(s smithy.ShapeSerializer) 
 
 type UpdateAppBlockBuilderOutput struct {
 
-	// Describes an app block builder.
+	// The app block builder.
 	AppBlockBuilder *types.AppBlockBuilder
 
 	// Metadata pertaining to the operation's result.

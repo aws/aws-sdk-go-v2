@@ -8870,6 +8870,9 @@ func TestCheckResponseSnapshot_CreatePartnerApp(t *testing.T) {
 					},
 				},
 			},
+			EventBridgeConfiguration: &types.PartnerAppEventBridgeConfiguration{
+				EventBusName: ptr.String("__EventBusName__"),
+			},
 		},
 		IdcConfig: &types.IdcConfigInput{
 			InstanceArn: ptr.String("__InstanceArn__"),
@@ -22304,6 +22307,9 @@ func TestCheckResponseSnapshot_DescribePartnerApp(t *testing.T) {
 						"__Member__",
 					},
 				},
+			},
+			EventBridgeConfiguration: &types.PartnerAppEventBridgeConfiguration{
+				EventBusName: ptr.String("__EventBusName__"),
 			},
 		},
 		AuthType:                      types.PartnerAppAuthType("IAM"),
@@ -47067,6 +47073,9 @@ func TestCheckResponseSnapshot_UpdatePartnerApp(t *testing.T) {
 						"__Member__",
 					},
 				},
+			},
+			EventBridgeConfiguration: &types.PartnerAppEventBridgeConfiguration{
+				EventBusName: ptr.String("__EventBusName__"),
 			},
 		},
 		IdcConfig: &types.IdcConfigInput{

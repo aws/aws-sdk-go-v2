@@ -779,10 +779,10 @@ func TestUpdateResponseSnapshot_CreateFleet(t *testing.T) {
 				S3Key:    ptr.String("__S3Key__"),
 			},
 			MaxSessionsPerInstance: ptr.Int32(1),
+			DisableIMDSV1:          ptr.Bool(true),
 			RootVolumeConfig: &types.VolumeConfig{
 				VolumeSizeInGb: ptr.Int32(1),
 			},
-			DisableIMDSV1: ptr.Bool(true),
 		},
 	}
 	proto := rpcv2.NewCBOR(schemas.PhotonAdminProxyService)
@@ -871,8 +871,8 @@ func TestUpdateResponseSnapshot_CreateImageBuilder(t *testing.T) {
 			RootVolumeConfig: &types.VolumeConfig{
 				VolumeSizeInGb: ptr.Int32(1),
 			},
-			LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
 			DisableIMDSV1:               ptr.Bool(true),
+			LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
 			AgentAccessConfig: &types.ImageBuilderAgentAccessConfig{
 				Settings: []types.AgentAccessSetting{
 					{
@@ -1019,6 +1019,9 @@ func TestUpdateResponseSnapshot_CreateImportedImage(t *testing.T) {
 				AllowFleet:        ptr.Bool(true),
 				AllowImageBuilder: ptr.Bool(true),
 			},
+			RootVolumeConfig: &types.VolumeConfig{
+				VolumeSizeInGb: ptr.Int32(1),
+			},
 			ImageErrors: []types.ResourceError{
 				{
 					ErrorCode:      types.FleetErrorCode("IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION"),
@@ -1038,11 +1041,11 @@ func TestUpdateResponseSnapshot_CreateImportedImage(t *testing.T) {
 			},
 			DynamicAppProvidersEnabled: types.DynamicAppProvidersEnabled("ENABLED"),
 			ImageSharedWithOthers:      types.ImageSharedWithOthers("TRUE"),
-			ManagedSoftwareIncluded:    ptr.Bool(true),
 			ImageType:                  types.ImageType("CUSTOM"),
 			ImageSoftwareMetadata: &types.ImageSoftwareMetadata{
 				NvidiaGridDriverVersion: ptr.String("__NvidiaGridDriverVersion__"),
 			},
+			ManagedSoftwareIncluded: ptr.Bool(true),
 		},
 	}
 	proto := rpcv2.NewCBOR(schemas.PhotonAdminProxyService)
@@ -1185,6 +1188,9 @@ func TestUpdateResponseSnapshot_CreateStack(t *testing.T) {
 				UserControlMode:          types.UserControlMode("VIEW_ONLY"),
 			},
 			StorageConnectorAuthentication: types.StorageConnectorAuthentication("FORCE_REAUTHENTICATION"),
+			NetworkOptimizerConfiguration: &types.NetworkOptimizerConfiguration{
+				Status: types.NetworkOptimizerStatus("ENABLED"),
+			},
 		},
 	}
 	proto := rpcv2.NewCBOR(schemas.PhotonAdminProxyService)
@@ -1356,6 +1362,9 @@ func TestUpdateResponseSnapshot_CreateUpdatedImage(t *testing.T) {
 				AllowFleet:        ptr.Bool(true),
 				AllowImageBuilder: ptr.Bool(true),
 			},
+			RootVolumeConfig: &types.VolumeConfig{
+				VolumeSizeInGb: ptr.Int32(1),
+			},
 			ImageErrors: []types.ResourceError{
 				{
 					ErrorCode:      types.FleetErrorCode("IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION"),
@@ -1375,11 +1384,11 @@ func TestUpdateResponseSnapshot_CreateUpdatedImage(t *testing.T) {
 			},
 			DynamicAppProvidersEnabled: types.DynamicAppProvidersEnabled("ENABLED"),
 			ImageSharedWithOthers:      types.ImageSharedWithOthers("TRUE"),
-			ManagedSoftwareIncluded:    ptr.Bool(true),
 			ImageType:                  types.ImageType("CUSTOM"),
 			ImageSoftwareMetadata: &types.ImageSoftwareMetadata{
 				NvidiaGridDriverVersion: ptr.String("__NvidiaGridDriverVersion__"),
 			},
+			ManagedSoftwareIncluded: ptr.Bool(true),
 		},
 		CanUpdateImage: ptr.Bool(true),
 	}
@@ -1664,6 +1673,9 @@ func TestUpdateResponseSnapshot_DeleteImage(t *testing.T) {
 				AllowFleet:        ptr.Bool(true),
 				AllowImageBuilder: ptr.Bool(true),
 			},
+			RootVolumeConfig: &types.VolumeConfig{
+				VolumeSizeInGb: ptr.Int32(1),
+			},
 			ImageErrors: []types.ResourceError{
 				{
 					ErrorCode:      types.FleetErrorCode("IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION"),
@@ -1683,11 +1695,11 @@ func TestUpdateResponseSnapshot_DeleteImage(t *testing.T) {
 			},
 			DynamicAppProvidersEnabled: types.DynamicAppProvidersEnabled("ENABLED"),
 			ImageSharedWithOthers:      types.ImageSharedWithOthers("TRUE"),
-			ManagedSoftwareIncluded:    ptr.Bool(true),
 			ImageType:                  types.ImageType("CUSTOM"),
 			ImageSoftwareMetadata: &types.ImageSoftwareMetadata{
 				NvidiaGridDriverVersion: ptr.String("__NvidiaGridDriverVersion__"),
 			},
+			ManagedSoftwareIncluded: ptr.Bool(true),
 		},
 	}
 	proto := rpcv2.NewCBOR(schemas.PhotonAdminProxyService)
@@ -1776,8 +1788,8 @@ func TestUpdateResponseSnapshot_DeleteImageBuilder(t *testing.T) {
 			RootVolumeConfig: &types.VolumeConfig{
 				VolumeSizeInGb: ptr.Int32(1),
 			},
-			LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
 			DisableIMDSV1:               ptr.Bool(true),
+			LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
 			AgentAccessConfig: &types.ImageBuilderAgentAccessConfig{
 				Settings: []types.AgentAccessSetting{
 					{
@@ -2541,10 +2553,10 @@ func TestUpdateResponseSnapshot_DescribeFleets(t *testing.T) {
 					S3Key:    ptr.String("__S3Key__"),
 				},
 				MaxSessionsPerInstance: ptr.Int32(1),
+				DisableIMDSV1:          ptr.Bool(true),
 				RootVolumeConfig: &types.VolumeConfig{
 					VolumeSizeInGb: ptr.Int32(1),
 				},
-				DisableIMDSV1: ptr.Bool(true),
 			},
 			{
 				Arn:          ptr.String("__Arn__"),
@@ -2611,10 +2623,10 @@ func TestUpdateResponseSnapshot_DescribeFleets(t *testing.T) {
 					S3Key:    ptr.String("__S3Key__"),
 				},
 				MaxSessionsPerInstance: ptr.Int32(1),
+				DisableIMDSV1:          ptr.Bool(true),
 				RootVolumeConfig: &types.VolumeConfig{
 					VolumeSizeInGb: ptr.Int32(1),
 				},
-				DisableIMDSV1: ptr.Bool(true),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -2706,8 +2718,8 @@ func TestUpdateResponseSnapshot_DescribeImageBuilders(t *testing.T) {
 				RootVolumeConfig: &types.VolumeConfig{
 					VolumeSizeInGb: ptr.Int32(1),
 				},
-				LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
 				DisableIMDSV1:               ptr.Bool(true),
+				LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
 				AgentAccessConfig: &types.ImageBuilderAgentAccessConfig{
 					Settings: []types.AgentAccessSetting{
 						{
@@ -2790,8 +2802,8 @@ func TestUpdateResponseSnapshot_DescribeImageBuilders(t *testing.T) {
 				RootVolumeConfig: &types.VolumeConfig{
 					VolumeSizeInGb: ptr.Int32(1),
 				},
-				LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
 				DisableIMDSV1:               ptr.Bool(true),
+				LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
 				AgentAccessConfig: &types.ImageBuilderAgentAccessConfig{
 					Settings: []types.AgentAccessSetting{
 						{
@@ -2957,6 +2969,9 @@ func TestUpdateResponseSnapshot_DescribeImages(t *testing.T) {
 					AllowFleet:        ptr.Bool(true),
 					AllowImageBuilder: ptr.Bool(true),
 				},
+				RootVolumeConfig: &types.VolumeConfig{
+					VolumeSizeInGb: ptr.Int32(1),
+				},
 				ImageErrors: []types.ResourceError{
 					{
 						ErrorCode:      types.FleetErrorCode("IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION"),
@@ -2976,11 +2991,11 @@ func TestUpdateResponseSnapshot_DescribeImages(t *testing.T) {
 				},
 				DynamicAppProvidersEnabled: types.DynamicAppProvidersEnabled("ENABLED"),
 				ImageSharedWithOthers:      types.ImageSharedWithOthers("TRUE"),
-				ManagedSoftwareIncluded:    ptr.Bool(true),
 				ImageType:                  types.ImageType("CUSTOM"),
 				ImageSoftwareMetadata: &types.ImageSoftwareMetadata{
 					NvidiaGridDriverVersion: ptr.String("__NvidiaGridDriverVersion__"),
 				},
+				ManagedSoftwareIncluded: ptr.Bool(true),
 			},
 			{
 				Name:                  ptr.String("__Name__"),
@@ -3062,6 +3077,9 @@ func TestUpdateResponseSnapshot_DescribeImages(t *testing.T) {
 					AllowFleet:        ptr.Bool(true),
 					AllowImageBuilder: ptr.Bool(true),
 				},
+				RootVolumeConfig: &types.VolumeConfig{
+					VolumeSizeInGb: ptr.Int32(1),
+				},
 				ImageErrors: []types.ResourceError{
 					{
 						ErrorCode:      types.FleetErrorCode("IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION"),
@@ -3081,11 +3099,11 @@ func TestUpdateResponseSnapshot_DescribeImages(t *testing.T) {
 				},
 				DynamicAppProvidersEnabled: types.DynamicAppProvidersEnabled("ENABLED"),
 				ImageSharedWithOthers:      types.ImageSharedWithOthers("TRUE"),
-				ManagedSoftwareIncluded:    ptr.Bool(true),
 				ImageType:                  types.ImageType("CUSTOM"),
 				ImageSoftwareMetadata: &types.ImageSoftwareMetadata{
 					NvidiaGridDriverVersion: ptr.String("__NvidiaGridDriverVersion__"),
 				},
+				ManagedSoftwareIncluded: ptr.Bool(true),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -3354,6 +3372,9 @@ func TestUpdateResponseSnapshot_DescribeStacks(t *testing.T) {
 					UserControlMode:          types.UserControlMode("VIEW_ONLY"),
 				},
 				StorageConnectorAuthentication: types.StorageConnectorAuthentication("FORCE_REAUTHENTICATION"),
+				NetworkOptimizerConfiguration: &types.NetworkOptimizerConfiguration{
+					Status: types.NetworkOptimizerStatus("ENABLED"),
+				},
 			},
 			{
 				Arn:         ptr.String("__Arn__"),
@@ -3473,6 +3494,9 @@ func TestUpdateResponseSnapshot_DescribeStacks(t *testing.T) {
 					UserControlMode:          types.UserControlMode("VIEW_ONLY"),
 				},
 				StorageConnectorAuthentication: types.StorageConnectorAuthentication("FORCE_REAUTHENTICATION"),
+				NetworkOptimizerConfiguration: &types.NetworkOptimizerConfiguration{
+					Status: types.NetworkOptimizerStatus("ENABLED"),
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -4266,8 +4290,8 @@ func TestUpdateResponseSnapshot_StartImageBuilder(t *testing.T) {
 			RootVolumeConfig: &types.VolumeConfig{
 				VolumeSizeInGb: ptr.Int32(1),
 			},
-			LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
 			DisableIMDSV1:               ptr.Bool(true),
+			LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
 			AgentAccessConfig: &types.ImageBuilderAgentAccessConfig{
 				Settings: []types.AgentAccessSetting{
 					{
@@ -4489,8 +4513,8 @@ func TestUpdateResponseSnapshot_StopImageBuilder(t *testing.T) {
 			RootVolumeConfig: &types.VolumeConfig{
 				VolumeSizeInGb: ptr.Int32(1),
 			},
-			LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
 			DisableIMDSV1:               ptr.Bool(true),
+			LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
 			AgentAccessConfig: &types.ImageBuilderAgentAccessConfig{
 				Settings: []types.AgentAccessSetting{
 					{
@@ -4844,10 +4868,10 @@ func TestUpdateResponseSnapshot_UpdateFleet(t *testing.T) {
 				S3Key:    ptr.String("__S3Key__"),
 			},
 			MaxSessionsPerInstance: ptr.Int32(1),
+			DisableIMDSV1:          ptr.Bool(true),
 			RootVolumeConfig: &types.VolumeConfig{
 				VolumeSizeInGb: ptr.Int32(1),
 			},
-			DisableIMDSV1: ptr.Bool(true),
 		},
 	}
 	proto := rpcv2.NewCBOR(schemas.PhotonAdminProxyService)
@@ -4936,8 +4960,8 @@ func TestUpdateResponseSnapshot_UpdateImageBuilder(t *testing.T) {
 			RootVolumeConfig: &types.VolumeConfig{
 				VolumeSizeInGb: ptr.Int32(1),
 			},
-			LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
 			DisableIMDSV1:               ptr.Bool(true),
+			LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
 			AgentAccessConfig: &types.ImageBuilderAgentAccessConfig{
 				Settings: []types.AgentAccessSetting{
 					{
@@ -5119,6 +5143,9 @@ func TestUpdateResponseSnapshot_UpdateStack(t *testing.T) {
 				UserControlMode:          types.UserControlMode("VIEW_ONLY"),
 			},
 			StorageConnectorAuthentication: types.StorageConnectorAuthentication("FORCE_REAUTHENTICATION"),
+			NetworkOptimizerConfiguration: &types.NetworkOptimizerConfiguration{
+				Status: types.NetworkOptimizerStatus("ENABLED"),
+			},
 		},
 	}
 	proto := rpcv2.NewCBOR(schemas.PhotonAdminProxyService)
@@ -5438,7 +5465,7 @@ func TestUpdateResponseSnapshot_Error_RequestLimitExceededException(t *testing.T
 		Message: ptr.String("__Message__"),
 	}
 	proto := rpcv2.NewCBOR(schemas.PhotonAdminProxyService)
-	opSchema := smithy.NewOperationSchema(schemas.CreateAppBlockBuilder, schemas.RequestLimitExceededException, schemas.RequestLimitExceededException)
+	opSchema := smithy.NewOperationSchema(schemas.CopyImage, schemas.RequestLimitExceededException, schemas.RequestLimitExceededException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)

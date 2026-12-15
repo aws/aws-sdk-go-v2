@@ -2238,7 +2238,7 @@ type Fleet struct {
 	// connected to their previous session. Otherwise, they are connected to a new
 	// session with a new streaming instance.
 	//
-	// Specify a value between 60 and 36000.
+	// Specify a value between 60 and 432000.
 	DisconnectTimeoutInSeconds *int32
 
 	// The fleet name to display.
@@ -2319,7 +2319,7 @@ type Fleet struct {
 	// before being disconnected. After this time elapses, the instance is terminated
 	// and replaced by a new instance.
 	//
-	// Specify a value between 600 and 360000.
+	// Specify a value between 600 and 432000.
 	MaxUserDurationInSeconds *int32
 
 	// The platform of the fleet.
@@ -2671,6 +2671,10 @@ type Image struct {
 	// release date of the base image from which the image was created.
 	PublicBaseImageReleasedDate *time.Time
 
+	// The configuration of the root volume for the image, including the storage size
+	// in GB.
+	RootVolumeConfig *VolumeConfig
+
 	// The image starts in the PENDING state. If image creation succeeds, the state is
 	// AVAILABLE . If image creation fails, the state is FAILED .
 	State ImageState
@@ -2772,6 +2776,11 @@ func (v *Image) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PublicBaseImageReleasedDate != nil {
 		s.WriteTime(schemas.Image_PublicBaseImageReleasedDate, *v.PublicBaseImageReleasedDate)
 	}
+	if v.RootVolumeConfig != nil {
+		s.WriteStruct(schemas.Image_RootVolumeConfig)
+		v.RootVolumeConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.State != "" {
 		s.WriteString(schemas.Image_State, string(v.State))
 	}
@@ -2868,6 +2877,9 @@ func (v *Image) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Image_PublicBaseImageReleasedDate:
 			v.PublicBaseImageReleasedDate = new(time.Time)
 			return d.ReadTime(schemas.Image_PublicBaseImageReleasedDate, v.PublicBaseImageReleasedDate)
+		case schemas.Image_RootVolumeConfig:
+			v.RootVolumeConfig = &VolumeConfig{}
+			return v.RootVolumeConfig.Deserialize(d)
 		case schemas.Image_State:
 			var ev string
 			if err := d.ReadString(schemas.Image_State, &ev); err != nil {
@@ -3066,7 +3078,7 @@ type ImageBuilder struct {
 	// agent version or not.
 	LatestAppstreamAgentVersion LatestAppstreamAgentVersion
 
-	// Describes the network details of the fleet or image builder instance.
+	// The network details for the image builder.
 	NetworkAccessConfiguration *NetworkAccessConfiguration
 
 	// The operating system platform of the image builder.
@@ -3737,6 +3749,50 @@ func (v *NetworkAccessConfiguration) Deserialize(d smithy.ShapeDeserializer) err
 	})
 }
 
+// Describes the network optimization configuration for a stack. When network
+// optimization is enabled, WorkSpaces Applications automatically routes streaming
+// traffic over the AWS global network if the connection can benefit. Traffic may
+// be routed through other AWS Regions, including commercial and opt-in Regions.
+//
+// If you don't specify a network optimization configuration for a stack, the AWS
+// default applies. The AWS default is currently disabled.
+type NetworkOptimizerConfiguration struct {
+
+	// Specifies whether network optimization is enabled for the stack. ENABLED
+	// corresponds to Always on in the console, and DISABLED corresponds to Always off.
+	//
+	// This member is required.
+	Status NetworkOptimizerStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *NetworkOptimizerConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkOptimizerConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkOptimizerConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.NetworkOptimizerConfiguration_Status, string(v.Status))
+	}
+}
+func (v *NetworkOptimizerConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkOptimizerConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkOptimizerConfiguration_Status:
+			var ev string
+			if err := d.ReadString(schemas.NetworkOptimizerConfiguration_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = NetworkOptimizerStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Describes a resource error.
 type ResourceError struct {
 
@@ -4356,6 +4412,11 @@ type Stack struct {
 	// If no URL is specified, no Send Feedback link is displayed.
 	FeedbackURL *string
 
+	// The network optimization configuration of the stack. This value is returned
+	// only if network optimization is configured for the stack. If it isn't returned,
+	// the AWS default applies.
+	NetworkOptimizerConfiguration *NetworkOptimizerConfiguration
+
 	// The URL that users are redirected to after their streaming session ends.
 	RedirectURL *string
 
@@ -4434,6 +4495,11 @@ func (v *Stack) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.Stack_Name, *v.Name)
 	}
+	if v.NetworkOptimizerConfiguration != nil {
+		s.WriteStruct(schemas.Stack_NetworkOptimizerConfiguration)
+		v.NetworkOptimizerConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.RedirectURL != nil {
 		s.WriteString(schemas.Stack_RedirectURL, *v.RedirectURL)
 	}
@@ -4494,6 +4560,9 @@ func (v *Stack) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Stack_Name:
 			v.Name = new(string)
 			return d.ReadString(schemas.Stack_Name, v.Name)
+		case schemas.Stack_NetworkOptimizerConfiguration:
+			v.NetworkOptimizerConfiguration = &NetworkOptimizerConfiguration{}
+			return v.NetworkOptimizerConfiguration.Deserialize(d)
 		case schemas.Stack_RedirectURL:
 			v.RedirectURL = new(string)
 			return d.ReadString(schemas.Stack_RedirectURL, v.RedirectURL)

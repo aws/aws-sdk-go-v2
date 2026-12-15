@@ -18835,6 +18835,18 @@ func TestCheckRequestSnapshot_UpdateTrafficDistribution(t *testing.T) {
 				},
 			},
 		},
+		ChannelsConfig: &types.ChannelsConfig{
+			Distributions: []types.ChannelsDistribution{
+				{
+					Region:  ptr.String("__Region__"),
+					Enabled: true,
+				},
+				{
+					Region:  ptr.String("__Region__"),
+					Enabled: true,
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -38150,6 +38162,18 @@ func TestUpdateRequestSnapshot_UpdateTrafficDistribution(t *testing.T) {
 				{
 					Region:     ptr.String("__Region__"),
 					Percentage: 1,
+				},
+			},
+		},
+		ChannelsConfig: &types.ChannelsConfig{
+			Distributions: []types.ChannelsDistribution{
+				{
+					Region:  ptr.String("__Region__"),
+					Enabled: true,
+				},
+				{
+					Region:  ptr.String("__Region__"),
+					Enabled: true,
 				},
 			},
 		},

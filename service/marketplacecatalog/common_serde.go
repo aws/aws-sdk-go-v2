@@ -86,6 +86,12 @@ func serializeEntityTypeFilters(s smithy.ShapeSerializer, schema *smithy.Schema,
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
+	case *types.EntityTypeFiltersMemberPrincipalOfferFilters:
+		s.WriteUnion(schema, schemas.EntityTypeFilters_PrincipalOfferFilters)
+		s.WriteStruct(schemas.EntityTypeFilters_PrincipalOfferFilters)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
 	case *types.EntityTypeFiltersMemberResaleAuthorizationFilters:
 		s.WriteUnion(schema, schemas.EntityTypeFilters_ResaleAuthorizationFilters)
 		s.WriteStruct(schemas.EntityTypeFilters_ResaleAuthorizationFilters)
@@ -148,6 +154,12 @@ func serializeEntityTypeSort(s smithy.ShapeSerializer, schema *smithy.Schema, v 
 	case *types.EntityTypeSortMemberOfferSort:
 		s.WriteUnion(schema, schemas.EntityTypeSort_OfferSort)
 		s.WriteStruct(schemas.EntityTypeSort_OfferSort)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.EntityTypeSortMemberPrincipalOfferSort:
+		s.WriteUnion(schema, schemas.EntityTypeSort_PrincipalOfferSort)
+		s.WriteStruct(schemas.EntityTypeSort_PrincipalOfferSort)
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
@@ -312,6 +324,10 @@ func deserializeEntityTypeFilters(d smithy.ShapeDeserializer, s *smithy.Schema, 
 			vv := &types.EntityTypeFiltersMemberOfferSetFilters{}
 			*v = vv
 			return vv.Deserialize(d)
+		case schemas.EntityTypeFilters_PrincipalOfferFilters:
+			vv := &types.EntityTypeFiltersMemberPrincipalOfferFilters{}
+			*v = vv
+			return vv.Deserialize(d)
 		case schemas.EntityTypeFilters_ResaleAuthorizationFilters:
 			vv := &types.EntityTypeFiltersMemberResaleAuthorizationFilters{}
 			*v = vv
@@ -358,6 +374,10 @@ func deserializeEntityTypeSort(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 			return vv.Deserialize(d)
 		case schemas.EntityTypeSort_OfferSort:
 			vv := &types.EntityTypeSortMemberOfferSort{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.EntityTypeSort_PrincipalOfferSort:
+			vv := &types.EntityTypeSortMemberPrincipalOfferSort{}
 			*v = vv
 			return vv.Deserialize(d)
 		case schemas.EntityTypeSort_ResaleAuthorizationSort:
@@ -908,6 +928,62 @@ func serializeOfferTargetingFilterValueList(s smithy.ShapeSerializer, schema *sm
 }
 
 func serializeOfferTargetingList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.OfferTargetingString) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePrincipalOfferAcceptanceStrategyFilterValueList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.PrincipalOfferAcceptanceStrategyString) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePrincipalOfferBuyerAccountsList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePrincipalOfferEntityIdFilterValueList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePrincipalOfferNameFilterValueList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePrincipalOfferStateFilterValueList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.PrincipalOfferStateString) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePrincipalOfferTargetAgreementIdFilterValueList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePrincipalOfferTargetAgreementIntentFilterValueList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.PrincipalOfferTargetAgreementIntentString) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -2371,6 +2447,153 @@ func deserializeOfferTargetingList(d smithy.ShapeDeserializer, s *smithy.Schema,
 		}
 
 		*v = append(*v, types.OfferTargetingString(vv))
+		return nil
+	})
+}
+
+func deserializePrincipalOfferAcceptanceStrategyFilterValueList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.PrincipalOfferAcceptanceStrategyString) error {
+	*v = make([]types.PrincipalOfferAcceptanceStrategyString, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.PrincipalOfferAcceptanceStrategyString
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, types.PrincipalOfferAcceptanceStrategyString(vv))
+		return nil
+	})
+}
+
+func deserializePrincipalOfferBuyerAccountsList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePrincipalOfferEntityIdFilterValueList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePrincipalOfferNameFilterValueList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePrincipalOfferStateFilterValueList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.PrincipalOfferStateString) error {
+	*v = make([]types.PrincipalOfferStateString, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.PrincipalOfferStateString
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, types.PrincipalOfferStateString(vv))
+		return nil
+	})
+}
+
+func deserializePrincipalOfferTargetAgreementIdFilterValueList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePrincipalOfferTargetAgreementIntentFilterValueList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.PrincipalOfferTargetAgreementIntentString) error {
+	*v = make([]types.PrincipalOfferTargetAgreementIntentString, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.PrincipalOfferTargetAgreementIntentString
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, types.PrincipalOfferTargetAgreementIntentString(vv))
 		return nil
 	})
 }

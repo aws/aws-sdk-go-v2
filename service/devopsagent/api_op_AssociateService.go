@@ -50,6 +50,10 @@ type AssociateServiceInput struct {
 	// Enabled capabilities for this association.
 	Capabilities map[string]types.CapabilityConfiguration
 
+	// The notification policy to set on the new association. If you omit it, the
+	// association receives every notification.
+	NotificationPolicy *types.NotificationPolicy
+
 	noSmithyDocumentSerde
 }
 
@@ -68,6 +72,11 @@ func (v *AssociateServiceInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Configuration != nil {
 		serializeServiceConfiguration(s, schemas.AssociateServiceInput_configuration, v.Configuration)
+	}
+	if v.NotificationPolicy != nil {
+		s.WriteStruct(schemas.AssociateServiceInput_notificationPolicy)
+		v.NotificationPolicy.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.ServiceId != nil {
 		s.WriteString(schemas.AssociateServiceInput_serviceId, *v.ServiceId)

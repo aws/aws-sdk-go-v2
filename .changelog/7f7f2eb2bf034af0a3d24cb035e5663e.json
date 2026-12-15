@@ -1,0 +1,8 @@
+{
+    "id": "7f7f2eb2-bf03-4af0-a3d2-4cb035e5663e",
+    "type": "feature",
+    "description": "Support for PrincipalPurchaseAgreement type and Commitment term",
+    "modules": [
+        "service/marketplaceagreement"
+    ]
+}

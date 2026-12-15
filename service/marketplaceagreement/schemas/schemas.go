@@ -76,7 +76,7 @@ var egLzC,
 	egoZU,
 	e9Zxj,
 	eite1,
-	eIqV8, eBVYZ, eCZue, e53Ah, e16gG, evyYV, elXid, eexTn, eipFV, ePe0d, enhd6, eKuC2, eer5h, eyuBD,
+	eIqV8, eBVYZ, eCZue, e53Ah, e16gG, evyYV, elXid, eexTn, eipFV, ePe0d, enhd6, eKuC2, eer5h, eyuBD, eOi07, e0p0J,
 	eU2nd, ewBgn,
 	eD2uo, evk4S,
 	eCaxq, eVy83, e5KVX, e50HE, ein7M, eZCLi,
@@ -122,7 +122,7 @@ var egLzC,
 	ek3vp, eKKL1, eW5r1, e43BO, eLRmT, eK1gj, ed3v0,
 	e5NjC, eYBlj,
 	eUVT2, e3HtB, eUFhL, eOw2G, eAVHR, eu6Oq,
-	eggOY, evsxq, eMGTs, eTNcI, eywoo, ezH2v, eWIZK, eTSfA, egGFw, e5tza,
+	eggOY, evsxq, eMGTs, eTNcI, eywoo, ezH2v, eWIZK, eTSfA, egGFw, e5tza, euLXC,
 	eVBGh,
 	e8jJF, eisws,
 	e9YBO, epU6D, ePjcJ, eq0tE, enifc, e8qAs, ekPZ3, eBroP,
@@ -131,7 +131,7 @@ var egLzC,
 	eur7H, eMe9f, e8f9C, esEgC, epgyj, eUuA6, e03Ba,
 	eaduZ, eYdmX, elOpI, e1gKF, e4q1J, ezOV4,
 	eTgUG, epkfE,
-	exsxh, e0TIh, elnQD, esnK3, eojL6, ef8qq, euNCd, e6W0L, emMPv, ehhbo, ekjOr, eGIJQ, eIC0f, emq3h,
+	exsxh, e0TIh, elnQD, esnK3, eojL6, ef8qq, euNCd, e6W0L, emMPv, ehhbo, ekjOr, eGIJQ, eIC0f, emq3h, ebisr, eLKaM,
 	eEHtP, erKSy,
 	e2Wtg,
 	eLswi,
@@ -198,6 +198,8 @@ var egLzC,
 	eaYUV, eiF2A,
 	eBZJI, ek7Tp, etDBO, e0hD1, eoMjQ, exH8n, egefc, e8kTm,
 	eMQq9,
+	eYUxh,
+	e9x42, e6CFg, e8qRJ, eR5Ie, emWrH,
 	eOtwp, ecyXx, ebnMb, eUbkl, eU0rh, elty4,
 	e4Afe, eMjdy, eKSt3,
 	eMtHM, eYUKa, enDlO, eNBTo,
@@ -211,7 +213,16 @@ var egLzC,
 	equlV,
 	eAP8O,
 	eDAGq, eh4Ys, exktr,
+	e1T4z, ejBff, eRAL3,
+	etJEs, eA8ma,
 	ebW6L, ezDLs,
+	e9Vsn, eaAMV,
+	em3uk,
+	eiQMC, eBBJ4, eevhs, eQlOf,
+	e2NxW, e49TN,
+	e89BM,
+	e0vqy, e09jX, el4Gq, euEmb,
+	emDZU, ejTbm,
 	eJVeb, e6RWA, eii95, e83ns,
 	eWrvw, e2gfn,
 	ejfig,
@@ -280,11 +291,14 @@ var egLzC,
 	etaQF,
 	et4bx, ejb3B, eIOqM,
 	eV3G7,
+	emce5, eVHdl, eYxMz,
 	eJyVl, eo2vm, epXQS, eLcDu,
 	eZeYj,
+	eYQj9,
 	euFwq, ejLVa,
 	eXkeT, eRrAM, eW5OX, eUA00, eAG6f, eokmi, e6GWB, eSIN9,
-	ehYRi, eaDAp, etPOS, efwlP,
+	ecbWB, e4a36,
+	ehYRi, eaDAp, etPOS, efwlP, eLPfx,
 	ehz42, e6ItQ,
 	e44JW,
 	elxFK, esLLW, eySD0, eJAeR, eR4x8,
@@ -570,6 +584,8 @@ var itfb6 = n("ChargeRevision")
 var iaYUV = n("Charges")
 var iBZJI = n("ChargeSummary")
 var iMQq9 = n("ClientToken")
+var iYUxh = n("CommitmentAmount")
+var i9x42 = n("CommitmentTerm")
 var iOtwp = n("ConfigurableUpfrontPricingTerm")
 var i4Afe = n("ConfigurableUpfrontPricingTermConfiguration")
 var iMtHM = n("ConfigurableUpfrontRateCardItem")
@@ -583,7 +599,16 @@ var iMJqC = n("CountryCode")
 var iqulV = n("CurrencyCode")
 var iAP8O = n("DayDuration")
 var iDAGq = n("Dimension")
+var i1T4z = n("DimensionDiscount")
+var itJEs = n("DimensionDiscountList")
 var ibW6L = n("DimensionList")
+var i9Vsn = n("DiscountAppliesTo")
+var im3uk = n("DiscountPercentage")
+var iiQMC = n("DiscountPricingTerm")
+var i2NxW = n("DiscountProduct")
+var i89BM = n("DiscountProductId")
+var i0vqy = n("DiscountRule")
+var imDZU = n("DiscountRuleList")
 var iJVeb = n("DocumentItem")
 var iWrvw = n("DocumentList")
 var ijfig = n("EmailAddress")
@@ -652,10 +677,13 @@ var iOqrb = n("PositiveAmountUpto8Decimals")
 var itaQF = n("PositiveIntegerWithDefaultValueOne")
 var it4bx = n("PriceIncrease")
 var iV3G7 = n("PriceIncreasePercentage")
+var imce5 = n("PriceProtection")
 var iJyVl = n("PricingCurrencyAmount")
 var iZeYj = n("PrincipalArn")
+var iYQj9 = n("PrincipalOfferId")
 var iuFwq = n("ProcurementToolApprover")
 var iXkeT = n("ProcurementToolApproverOutcome")
+var icbWB = n("ProductList")
 var ihYRi = n("ProposalSummary")
 var ihz42 = n("Proposer")
 var i44JW = n("ProposerLegalName")
@@ -797,7 +825,7 @@ var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var mIqV8 = lh(&hIqV8, &sBVYZ, &sCZue, &s53Ah, &s16gG, &svyYV, &slXid, &sexTn, &sipFV, &sPe0d, &snhd6, &sKuC2, &ser5h, &syuBD)
+var mIqV8 = lh(&hIqV8, &sBVYZ, &sCZue, &s53Ah, &s16gG, &svyYV, &slXid, &sexTn, &sipFV, &sPe0d, &snhd6, &sKuC2, &ser5h, &syuBD, &sOi07, &s0p0J)
 var mU2nd = l(&swBgn)
 var mD2uo = l(&svk4S)
 var mCaxq = l(&sVy83, &s5KVX, &s50HE, &sin7M, &sZCLi)
@@ -826,13 +854,13 @@ var mxbAC = l(&sxMBE)
 var mk3vp = l(&sKKL1, &sW5r1, &s43BO, &sLRmT, &sK1gj, &sd3v0)
 var m5NjC = l(&sYBlj)
 var mUVT2 = l(&s3HtB, &sUFhL, &sOw2G, &sAVHR, &su6Oq)
-var mggOY = lh(&hggOY, &svsxq, &sMGTs, &sTNcI, &sywoo, &szH2v, &sWIZK, &sTSfA, &sgGFw, &s5tza)
+var mggOY = lh(&hggOY, &svsxq, &sMGTs, &sTNcI, &sywoo, &szH2v, &sWIZK, &sTSfA, &sgGFw, &s5tza, &suLXC)
 var m8jJF = l(&sisws)
 var m9YBO = l(&spU6D, &sPjcJ, &sq0tE, &snifc, &s8qAs, &skPZ3, &sBroP)
 var mur7H = l(&sMe9f, &s8f9C, &ssEgC, &spgyj, &sUuA6, &s03Ba)
 var maduZ = l(&sYdmX, &slOpI, &s1gKF, &s4q1J, &szOV4)
 var mTgUG = l(&spkfE)
-var mxsxh = lh(&hxsxh, &s0TIh, &slnQD, &ssnK3, &sojL6, &sf8qq, &suNCd, &s6W0L, &smMPv, &shhbo, &skjOr, &sGIJQ, &sIC0f, &smq3h)
+var mxsxh = lh(&hxsxh, &s0TIh, &slnQD, &ssnK3, &sojL6, &sf8qq, &suNCd, &s6W0L, &smMPv, &shhbo, &skjOr, &sGIJQ, &sIC0f, &smq3h, &sbisr, &sLKaM)
 var mEHtP = l(&srKSy)
 var mnsSL = lh(&hnsSL, &shseu, &sV6Sc, &s6VwX, &sbqRs, &sGWXQ, &smuRC, &sdCk5, &sEow5, &sUXmW)
 var mn2yK = lh(&hn2yK, &suzMn, &sB55Y, &sa9Eq, &sqtig, &sFnRC, &sW8tE, &sLRLz, &sPc0j, &smXLr, &soPgf, &svdem, &sVMVi, &sxCct, &sjRUh, &sYBoG, &su0A7)
@@ -878,6 +906,7 @@ var mnDRh = l(&sjjX6)
 var muEBO = l(&sBcaB, &sMYnN, &sG5VL, &srYNZ, &sKVAE, &svp7E, &s3lvf, &sivtg)
 var maYUV = l(&siF2A)
 var mBZJI = l(&sk7Tp, &stDBO, &s0hD1, &soMjQ, &sxH8n, &sgefc, &s8kTm)
+var m9x42 = l(&s6CFg, &s8qRJ, &sR5Ie, &smWrH)
 var mOtwp = l(&scyXx, &sbnMb, &sUbkl, &sU0rh, &slty4)
 var m4Afe = l(&sMjdy, &sKSt3)
 var mMtHM = l(&sYUKa, &snDlO, &sNBTo)
@@ -887,7 +916,14 @@ var mevUt = l(&ss0a0, &sUOG4)
 var mUnLO = l(&sO00h)
 var mQAcS = l(&spbfH)
 var mDAGq = l(&sh4Ys, &sxktr)
+var m1T4z = l(&sjBff, &sRAL3)
+var mtJEs = l(&sA8ma)
 var mbW6L = l(&szDLs)
+var m9Vsn = l(&saAMV)
+var miQMC = l(&sBBJ4, &sevhs, &sQlOf)
+var m2NxW = l(&s49TN)
+var m0vqy = l(&s09jX, &sl4Gq, &suEmb)
+var mmDZU = l(&sjTbm)
 var mJVeb = l(&s6RWA, &sii95, &s83ns)
 var mWrvw = l(&s2gfn)
 var mVIBJ = l(&sBrFL, &s5FHs)
@@ -932,10 +968,12 @@ var mD7QU = l(&s8ksv, &sq6Dw, &s5Nou, &sIOM9)
 var mRAPA = l(&sDfcr)
 var mmN9c = l(&sXWy2, &sjz0z, &sVdmD)
 var mt4bx = l(&sjb3B, &sIOqM)
+var mmce5 = l(&sVHdl, &sYxMz)
 var mJyVl = l(&so2vm, &spXQS, &sLcDu)
 var muFwq = l(&sjLVa)
 var mXkeT = l(&sRrAM, &sW5OX, &sUA00, &sAG6f, &sokmi, &s6GWB, &sSIN9)
-var mhYRi = l(&saDAp, &stPOS, &sfwlP)
+var mcbWB = l(&s4a36)
+var mhYRi = l(&saDAp, &stPOS, &sfwlP, &sLPfx)
 var mhz42 = l(&s6ItQ)
 var mlxFK = l(&ssLLW, &sySD0, &sJAeR, &sR4x8)
 var m2QlW = l(&svPtK)
@@ -1047,9 +1085,9 @@ var m1Des = l(&sXwHC, &sRjVh, &sTd8o)
 var mZJET = l(&shxG4)
 var ml3o6 = l(&sLVoS)
 
-var hIqV8 = smithy.MemberHash{Seed: 2, Slots: []uint16{
-	0, 13, 9, 0, 0, 0, 10, 11, 0, 6, 7, 2, 0, 0, 8, 0, 12, 0, 5, 0, 0, 0, 0, 0,
-	0, 0, 1, 3, 0, 4, 0, 0,
+var hIqV8 = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	13, 11, 7, 6, 0, 0, 15, 3, 0, 0, 14, 8, 0, 0, 0, 0, 12, 0, 0, 10, 2, 9, 0, 4,
+	0, 0, 0, 0, 1, 0, 0, 5,
 }}
 var hFjqx = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 3, 4, 0, 0, 1, 0, 0, 0, 0, 5, 9, 0, 0, 0, 0, 0, 0, 0, 0, 2,
@@ -1057,11 +1095,11 @@ var hFjqx = smithy.MemberHash{Seed: 3, Slots: []uint16{
 }}
 var hggOY = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 6, 0, 0, 5, 0, 0, 0, 0, 0, 8, 0, 0, 0, 1, 9, 2, 0, 4, 0, 0, 0,
-	7, 3, 0, 0, 0, 0, 0, 0,
+	7, 3, 0, 0, 0, 0, 10, 0,
 }}
-var hxsxh = smithy.MemberHash{Seed: 2, Slots: []uint16{
-	0, 13, 9, 0, 0, 0, 10, 11, 0, 6, 7, 2, 0, 0, 8, 0, 12, 0, 5, 0, 0, 0, 0, 0,
-	0, 0, 1, 3, 0, 4, 0, 0,
+var hxsxh = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	13, 11, 7, 6, 0, 0, 15, 3, 0, 0, 14, 8, 0, 0, 0, 0, 12, 0, 0, 10, 2, 9, 0, 4,
+	0, 0, 0, 0, 1, 0, 0, 5,
 }}
 var hnsSL = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 8, 0, 5, 2, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 7, 0, 0, 0, 1,
@@ -1199,6 +1237,8 @@ var snhd6 = f("freeTrialPricingTerm", &ifSg6, &mfSg6, nil, kT, &enhd6)
 var sKuC2 = f("fixedUpfrontPricingTerm", &igUYQ, &mgUYQ, nil, kT, &eKuC2)
 var ser5h = f("variablePaymentTerm", &iNRDV, &mNRDV, nil, kT, &eer5h)
 var syuBD = f("netPaymentTerm", &i2YuN, &m2YuN, nil, kT, &eyuBD)
+var sOi07 = f("discountPricingTerm", &iiQMC, &miQMC, nil, kT, &eOi07)
+var s0p0J = f("commitmentTerm", &i9x42, &m9x42, nil, kT, &e0p0J)
 var sU2nd = s(&iU2nd, &mU2nd, nil, kL, &eU2nd)
 var swBgn = f("member", &iIqV8, &mIqV8, nil, kU, &ewBgn)
 var sD2uo = s(&iD2uo, &mD2uo, nil, kT, &eD2uo)
@@ -1341,6 +1381,7 @@ var sWIZK = f("UNSUPPORTED_OPERATION", &pUnit, nil, nil, kT, &eWIZK)
 var sTSfA = f("AGREEMENT_INACTIVE", &pUnit, nil, nil, kT, &eTSfA)
 var sgGFw = f("AGREEMENT_ACTIVE", &pUnit, nil, nil, kT, &egGFw)
 var s5tza = f("PRODUCT_RESTRICTED", &pUnit, nil, nil, kT, &e5tza)
+var suLXC = f("DEPROVISIONING_IN_PROGRESS", &pUnit, nil, nil, kT, &euLXC)
 var sVBGh = s(&iVBGh, nil, nil, ks, &eVBGh)
 var s8jJF = s(&i8jJF, &m8jJF, nil, kL, &e8jJF)
 var sisws = f("member", &i9YBO, &m9YBO, nil, kT, &eisws)
@@ -1383,6 +1424,8 @@ var skjOr = f("freeTrialPricingTerm", &ifSg6, &mfSg6, nil, kT, &ekjOr)
 var sGIJQ = f("fixedUpfrontPricingTerm", &igUYQ, &mgUYQ, nil, kT, &eGIJQ)
 var sIC0f = f("variablePaymentTerm", &iNRDV, &mNRDV, nil, kT, &eIC0f)
 var smq3h = f("netPaymentTerm", &i2YuN, &m2YuN, nil, kT, &emq3h)
+var sbisr = f("discountPricingTerm", &iiQMC, &miQMC, nil, kT, &ebisr)
+var sLKaM = f("commitmentTerm", &i9x42, &m9x42, nil, kT, &eLKaM)
 var sEHtP = s(&iEHtP, &mEHtP, nil, kL, &eEHtP)
 var srKSy = f("member", &ixsxh, &mxsxh, nil, kU, &erKSy)
 var s2Wtg = s(&i2Wtg, nil, nil, ki, &e2Wtg)
@@ -1603,6 +1646,12 @@ var sxH8n = f("estimatedTaxes", &iBtM1, &mBtM1, nil, kT, &exH8n)
 var sgefc = f("itemizedCharges", &iyBaK, &myBaK, nil, kL, &egefc)
 var s8kTm = f("invoicingEntity", &iDqpS, &mDqpS, nil, kT, &e8kTm)
 var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sYUxh = s(&iYUxh, nil, nil, ks, &eYUxh)
+var s9x42 = s(&i9x42, &m9x42, nil, kT, &e9x42)
+var s6CFg = f("type", &icc4b, nil, nil, ks, &e6CFg)
+var s8qRJ = f("id", &ivKub, nil, nil, ks, &e8qRJ)
+var sR5Ie = f("totalAmount", &iYUxh, nil, nil, ks, &eR5Ie)
+var smWrH = f("currencyCode", &iqulV, nil, nil, ks, &emWrH)
 var sOtwp = s(&iOtwp, &mOtwp, nil, kT, &eOtwp)
 var scyXx = f("type", &icc4b, nil, nil, ks, &ecyXx)
 var sbnMb = f("id", &ivKub, nil, nil, ks, &ebnMb)
@@ -1637,8 +1686,29 @@ var sAP8O = s(&iAP8O, nil, nil, ks, &eAP8O)
 var sDAGq = s(&iDAGq, &mDAGq, nil, kT, &eDAGq)
 var sh4Ys = f("dimensionKey", &iFXf9, nil, nil, ks, &eh4Ys)
 var sxktr = f("dimensionValue", &iZQ79, nil, nil, ki, &exktr)
+var s1T4z = s(&i1T4z, &m1T4z, nil, kT, &e1T4z)
+var sjBff = f("dimensionKey", &iFXf9, nil, nil, ks, &ejBff)
+var sRAL3 = f("discountPercentage", &im3uk, nil, nil, ks, &eRAL3)
+var stJEs = s(&itJEs, &mtJEs, nil, kL, &etJEs)
+var sA8ma = f("member", &i1T4z, &m1T4z, nil, kT, &eA8ma)
 var sbW6L = s(&ibW6L, &mbW6L, nil, kL, &ebW6L)
 var szDLs = f("member", &iDAGq, &mDAGq, nil, kT, &ezDLs)
+var s9Vsn = s(&i9Vsn, &m9Vsn, nil, kT, &e9Vsn)
+var saAMV = f("products", &icbWB, &mcbWB, nil, kL, &eaAMV)
+var sm3uk = s(&im3uk, nil, nil, ks, &em3uk)
+var siQMC = s(&iiQMC, &miQMC, nil, kT, &eiQMC)
+var sBBJ4 = f("type", &icc4b, nil, nil, ks, &eBBJ4)
+var sevhs = f("id", &ivKub, nil, nil, ks, &eevhs)
+var sQlOf = f("discounts", &imDZU, &mmDZU, nil, kL, &eQlOf)
+var s2NxW = s(&i2NxW, &m2NxW, nil, kT, &e2NxW)
+var s49TN = f("id", &i89BM, nil, nil, ks, &e49TN)
+var s89BM = s(&i89BM, nil, nil, ks, &e89BM)
+var s0vqy = s(&i0vqy, &m0vqy, nil, kT, &e0vqy)
+var s09jX = f("appliesTo", &i9Vsn, &m9Vsn, nil, kT, &e09jX)
+var sl4Gq = f("dimensionDiscounts", &itJEs, &mtJEs, nil, kL, &el4Gq)
+var suEmb = f("priceProtection", &imce5, &mmce5, nil, ke, &euEmb)
+var smDZU = s(&imDZU, &mmDZU, nil, kL, &emDZU)
+var sjTbm = f("member", &i0vqy, &m0vqy, nil, kT, &ejTbm)
 var sJVeb = s(&iJVeb, &mJVeb, nil, kT, &eJVeb)
 var s6RWA = f("type", &iFXf9, nil, nil, ks, &e6RWA)
 var sii95 = f("url", &iFXf9, nil, nil, ks, &eii95)
@@ -1825,11 +1895,15 @@ var st4bx = s(&it4bx, &mt4bx, nil, kU, &et4bx)
 var sjb3B = f("fixedPercentage", &i6TJD, &m6TJD, nil, kT, &ejb3B)
 var sIOqM = f("percentageRange", &imN9c, &mmN9c, nil, kT, &eIOqM)
 var sV3G7 = s(&iV3G7, nil, nil, ks, &eV3G7)
+var smce5 = s(&imce5, &mmce5, nil, ke, &emce5)
+var sVHdl = f("ENABLED", &pUnit, nil, nil, kT, &eVHdl)
+var sYxMz = f("DISABLED", &pUnit, nil, nil, kT, &eYxMz)
 var sJyVl = s(&iJyVl, &mJyVl, nil, kT, &eJyVl)
 var so2vm = f("amount", &iFXf9, nil, nil, ks, &eo2vm)
 var spXQS = f("maxAdjustmentAmount", &iFXf9, nil, nil, ks, &epXQS)
 var sLcDu = f("currencyCode", &iqulV, nil, nil, ks, &eLcDu)
 var sZeYj = s(&iZeYj, nil, nil, ks, &eZeYj)
+var sYQj9 = s(&iYQj9, nil, nil, ks, &eYQj9)
 var suFwq = s(&iuFwq, &muFwq, nil, kT, &euFwq)
 var sjLVa = f("name", &ivr5S, nil, &t2, ks, &ejLVa)
 var sXkeT = s(&iXkeT, &mXkeT, nil, kT, &eXkeT)
@@ -1840,10 +1914,13 @@ var sAG6f = f("approverOutcomeId", &iANL5, nil, nil, ks, &eAG6f)
 var sokmi = f("name", &ivr5S, nil, &t2, ks, &eokmi)
 var s6GWB = f("purchaseOrders", &itmxe, &mtmxe, nil, kL, &e6GWB)
 var sSIN9 = f("overriddenBy", &inDRh, &mnDRh, nil, kT, &eSIN9)
+var scbWB = s(&icbWB, &mcbWB, nil, kL, &ecbWB)
+var s4a36 = f("member", &i2NxW, &m2NxW, nil, kT, &e4a36)
 var shYRi = s(&ihYRi, &mhYRi, nil, kT, &ehYRi)
 var saDAp = f("resources", &isDox, &msDox, nil, kL, &eaDAp)
 var stPOS = f("offerId", &iYCBk, nil, nil, ks, &etPOS)
 var sfwlP = f("offerSetId", &iGts6, nil, nil, ks, &efwlP)
+var sLPfx = f("principalOfferId", &iYQj9, nil, nil, ks, &eLPfx)
 var shz42 = s(&ihz42, &mhz42, nil, kT, &ehz42)
 var s6ItQ = f("accountId", &iGvNC, nil, nil, ks, &e6ItQ)
 var s44JW = s(&i44JW, nil, nil, ks, &e44JW)
@@ -2547,6 +2624,8 @@ var AcceptedTerm_freeTrialPricingTerm = &snhd6
 var AcceptedTerm_fixedUpfrontPricingTerm = &sKuC2
 var AcceptedTerm_variablePaymentTerm = &ser5h
 var AcceptedTerm_netPaymentTerm = &syuBD
+var AcceptedTerm_discountPricingTerm = &sOi07
+var AcceptedTerm_commitmentTerm = &s0p0J
 
 var _AcceptedTermList = &sU2nd
 var _AcceptedTermList_member = &swBgn
@@ -2735,6 +2814,7 @@ var AgreementEntitlementStatusReasonCode_UNSUPPORTED_OPERATION = &sWIZK
 var AgreementEntitlementStatusReasonCode_AGREEMENT_INACTIVE = &sTSfA
 var AgreementEntitlementStatusReasonCode_AGREEMENT_ACTIVE = &sgGFw
 var AgreementEntitlementStatusReasonCode_PRODUCT_RESTRICTED = &s5tza
+var AgreementEntitlementStatusReasonCode_DEPROVISIONING_IN_PROGRESS = &suLXC
 
 var _AgreementId = &sVBGh
 
@@ -2786,6 +2866,8 @@ var AgreementRequestTerm_freeTrialPricingTerm = &skjOr
 var AgreementRequestTerm_fixedUpfrontPricingTerm = &sGIJQ
 var AgreementRequestTerm_variablePaymentTerm = &sIC0f
 var AgreementRequestTerm_netPaymentTerm = &smq3h
+var AgreementRequestTerm_discountPricingTerm = &sbisr
+var AgreementRequestTerm_commitmentTerm = &sLKaM
 
 var _AgreementRequestTermList = &sEHtP
 var _AgreementRequestTermList_member = &srKSy
@@ -3073,6 +3155,14 @@ var ChargeSummary_invoicingEntity = &s8kTm
 
 var _ClientToken = &sMQq9
 
+var _CommitmentAmount = &sYUxh
+
+var CommitmentTerm = &s9x42
+var CommitmentTerm_type = &s6CFg
+var CommitmentTerm_id = &s8qRJ
+var CommitmentTerm_totalAmount = &sR5Ie
+var CommitmentTerm_currencyCode = &smWrH
+
 var ConfigurableUpfrontPricingTerm = &sOtwp
 var ConfigurableUpfrontPricingTerm_type = &scyXx
 var ConfigurableUpfrontPricingTerm_id = &sbnMb
@@ -3120,8 +3210,38 @@ var Dimension = &sDAGq
 var Dimension_dimensionKey = &sh4Ys
 var Dimension_dimensionValue = &sxktr
 
+var DimensionDiscount = &s1T4z
+var DimensionDiscount_dimensionKey = &sjBff
+var DimensionDiscount_discountPercentage = &sRAL3
+
+var _DimensionDiscountList = &stJEs
+var _DimensionDiscountList_member = &sA8ma
+
 var _DimensionList = &sbW6L
 var _DimensionList_member = &szDLs
+
+var DiscountAppliesTo = &s9Vsn
+var DiscountAppliesTo_products = &saAMV
+
+var _DiscountPercentage = &sm3uk
+
+var DiscountPricingTerm = &siQMC
+var DiscountPricingTerm_type = &sBBJ4
+var DiscountPricingTerm_id = &sevhs
+var DiscountPricingTerm_discounts = &sQlOf
+
+var DiscountProduct = &s2NxW
+var DiscountProduct_id = &s49TN
+
+var _DiscountProductId = &s89BM
+
+var DiscountRule = &s0vqy
+var DiscountRule_appliesTo = &s09jX
+var DiscountRule_dimensionDiscounts = &sl4Gq
+var DiscountRule_priceProtection = &suEmb
+
+var _DiscountRuleList = &smDZU
+var _DiscountRuleList_member = &sjTbm
 
 var DocumentItem = &sJVeb
 var DocumentItem_type = &s6RWA
@@ -3377,12 +3497,18 @@ var PriceIncrease_percentageRange = &sIOqM
 
 var _PriceIncreasePercentage = &sV3G7
 
+var PriceProtection = &smce5
+var PriceProtection_ENABLED = &sVHdl
+var PriceProtection_DISABLED = &sYxMz
+
 var PricingCurrencyAmount = &sJyVl
 var PricingCurrencyAmount_amount = &so2vm
 var PricingCurrencyAmount_maxAdjustmentAmount = &spXQS
 var PricingCurrencyAmount_currencyCode = &sLcDu
 
 var _PrincipalArn = &sZeYj
+
+var _PrincipalOfferId = &sYQj9
 
 var ProcurementToolApprover = &suFwq
 var ProcurementToolApprover_name = &sjLVa
@@ -3396,10 +3522,14 @@ var ProcurementToolApproverOutcome_name = &sokmi
 var ProcurementToolApproverOutcome_purchaseOrders = &s6GWB
 var ProcurementToolApproverOutcome_overriddenBy = &sSIN9
 
+var _ProductList = &scbWB
+var _ProductList_member = &s4a36
+
 var ProposalSummary = &shYRi
 var ProposalSummary_resources = &saDAp
 var ProposalSummary_offerId = &stPOS
 var ProposalSummary_offerSetId = &sfwlP
+var ProposalSummary_principalOfferId = &sLPfx
 
 var Proposer = &shz42
 var Proposer_accountId = &s6ItQ

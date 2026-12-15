@@ -13,6 +13,10 @@ import (
 
 // Retrieves the exposure findings tied to a specific remediation target. Results
 // are sorted by previous severity, highest first, and are paginated.
+//
+// If the Security Hub Essentials plan isn't enabled for your account, or for the
+// account that owns the remediation target, this operation returns an
+// AccessDeniedException .
 func (c *Client) ListExposuresByRemediationV2(ctx context.Context, params *ListExposuresByRemediationV2Input, optFns ...func(*Options)) (*ListExposuresByRemediationV2Output, error) {
 	if params == nil {
 		params = &ListExposuresByRemediationV2Input{}

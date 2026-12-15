@@ -8418,6 +8418,7 @@ func TestCheckRequestSnapshot_RestoreDBInstanceFromDBSnapshot(t *testing.T) {
 				},
 			},
 		},
+		KmsKeyId:                 ptr.String("__KmsKeyId__"),
 		ManageMasterUserPassword: ptr.Bool(true),
 		MasterUserSecretKmsKeyId: ptr.String("__MasterUserSecretKmsKeyId__"),
 	}
@@ -8720,6 +8721,7 @@ func TestCheckRequestSnapshot_RestoreDBInstanceToPointInTime(t *testing.T) {
 				},
 			},
 		},
+		KmsKeyId:                 ptr.String("__KmsKeyId__"),
 		ManageMasterUserPassword: ptr.Bool(true),
 		MasterUserSecretKmsKeyId: ptr.String("__MasterUserSecretKmsKeyId__"),
 	}
@@ -17399,6 +17401,7 @@ func TestUpdateRequestSnapshot_RestoreDBInstanceFromDBSnapshot(t *testing.T) {
 				},
 			},
 		},
+		KmsKeyId:                 ptr.String("__KmsKeyId__"),
 		ManageMasterUserPassword: ptr.Bool(true),
 		MasterUserSecretKmsKeyId: ptr.String("__MasterUserSecretKmsKeyId__"),
 	}
@@ -17701,6 +17704,7 @@ func TestUpdateRequestSnapshot_RestoreDBInstanceToPointInTime(t *testing.T) {
 				},
 			},
 		},
+		KmsKeyId:                 ptr.String("__KmsKeyId__"),
 		ManageMasterUserPassword: ptr.Bool(true),
 		MasterUserSecretKmsKeyId: ptr.String("__MasterUserSecretKmsKeyId__"),
 	}

@@ -2,6 +2,164 @@
 
 package types
 
+type ApiAuthorizationType string
+
+// Enum values for ApiAuthorizationType
+const (
+	ApiAuthorizationTypeApiKey       ApiAuthorizationType = "API_KEY"
+	ApiAuthorizationTypeOauth2       ApiAuthorizationType = "OAUTH2"
+	ApiAuthorizationTypePaymentToken ApiAuthorizationType = "PAYMENT_TOKEN"
+)
+
+// Values returns all known values for ApiAuthorizationType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ApiAuthorizationType) Values() []ApiAuthorizationType {
+	return []ApiAuthorizationType{
+		"API_KEY",
+		"OAUTH2",
+		"PAYMENT_TOKEN",
+	}
+}
+
+type ApiEndpointSchemaType string
+
+// Enum values for ApiEndpointSchemaType
+const (
+	ApiEndpointSchemaTypeOpenApi   ApiEndpointSchemaType = "OPEN_API"
+	ApiEndpointSchemaTypeSmithyAst ApiEndpointSchemaType = "SMITHY_AST"
+)
+
+// Values returns all known values for ApiEndpointSchemaType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ApiEndpointSchemaType) Values() []ApiEndpointSchemaType {
+	return []ApiEndpointSchemaType{
+		"OPEN_API",
+		"SMITHY_AST",
+	}
+}
+
+type ApiEndpointType string
+
+// Enum values for ApiEndpointType
+const (
+	ApiEndpointTypeStatic  ApiEndpointType = "STATIC"
+	ApiEndpointTypeDynamic ApiEndpointType = "DYNAMIC"
+)
+
+// Values returns all known values for ApiEndpointType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ApiEndpointType) Values() []ApiEndpointType {
+	return []ApiEndpointType{
+		"STATIC",
+		"DYNAMIC",
+	}
+}
+
+type ApiIntegrationProtocolType string
+
+// Enum values for ApiIntegrationProtocolType
+const (
+	ApiIntegrationProtocolTypeA2a ApiIntegrationProtocolType = "A2A"
+	ApiIntegrationProtocolTypeMcp ApiIntegrationProtocolType = "MCP"
+)
+
+// Values returns all known values for ApiIntegrationProtocolType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ApiIntegrationProtocolType) Values() []ApiIntegrationProtocolType {
+	return []ApiIntegrationProtocolType{
+		"A2A",
+		"MCP",
+	}
+}
+
+type ApiPaymentProtocol string
+
+// Enum values for ApiPaymentProtocol
+const (
+	ApiPaymentProtocolX402 ApiPaymentProtocol = "X402"
+)
+
+// Values returns all known values for ApiPaymentProtocol. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ApiPaymentProtocol) Values() []ApiPaymentProtocol {
+	return []ApiPaymentProtocol{
+		"X402",
+	}
+}
+
+type ApiQuickLaunchStatus string
+
+// Enum values for ApiQuickLaunchStatus
+const (
+	ApiQuickLaunchStatusEnabled  ApiQuickLaunchStatus = "ENABLED"
+	ApiQuickLaunchStatusDisabled ApiQuickLaunchStatus = "DISABLED"
+)
+
+// Values returns all known values for ApiQuickLaunchStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ApiQuickLaunchStatus) Values() []ApiQuickLaunchStatus {
+	return []ApiQuickLaunchStatus{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
+type ApiType string
+
+// Enum values for ApiType
+const (
+	ApiTypeAgent         ApiType = "AGENT"
+	ApiTypeGuardrail     ApiType = "GUARDRAIL"
+	ApiTypeKnowledgeBase ApiType = "KNOWLEDGE_BASE"
+	ApiTypeMcpServer     ApiType = "MCP_SERVER"
+	ApiTypeOther         ApiType = "OTHER"
+)
+
+// Values returns all known values for ApiType. Note that this can be expanded in
+// the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ApiType) Values() []ApiType {
+	return []ApiType{
+		"AGENT",
+		"GUARDRAIL",
+		"KNOWLEDGE_BASE",
+		"MCP_SERVER",
+		"OTHER",
+	}
+}
+
+type BatchGetErrorCode string
+
+// Enum values for BatchGetErrorCode
+const (
+	BatchGetErrorCodeResourceNotFound     BatchGetErrorCode = "RESOURCE_NOT_FOUND"
+	BatchGetErrorCodeInternalServiceError BatchGetErrorCode = "INTERNAL_SERVICE_ERROR"
+)
+
+// Values returns all known values for BatchGetErrorCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BatchGetErrorCode) Values() []BatchGetErrorCode {
+	return []BatchGetErrorCode{
+		"RESOURCE_NOT_FOUND",
+		"INTERNAL_SERVICE_ERROR",
+	}
+}
+
 type BillingPeriodType string
 
 // Enum values for BillingPeriodType
@@ -204,6 +362,42 @@ func (ListingBadgeType) Values() []ListingBadgeType {
 	}
 }
 
+type PaymentProtocolType string
+
+// Enum values for PaymentProtocolType
+const (
+	PaymentProtocolTypeX402 PaymentProtocolType = "X402"
+)
+
+// Values returns all known values for PaymentProtocolType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PaymentProtocolType) Values() []PaymentProtocolType {
+	return []PaymentProtocolType{
+		"X402",
+	}
+}
+
+type PriceProtection string
+
+// Enum values for PriceProtection
+const (
+	PriceProtectionEnabled  PriceProtection = "Enabled"
+	PriceProtectionDisabled PriceProtection = "Disabled"
+)
+
+// Values returns all known values for PriceProtection. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PriceProtection) Values() []PriceProtection {
+	return []PriceProtection{
+		"Enabled",
+		"Disabled",
+	}
+}
+
 type PricingModelType string
 
 // Enum values for PricingModelType
@@ -329,8 +523,9 @@ type PurchaseOptionType string
 
 // Enum values for PurchaseOptionType
 const (
-	PurchaseOptionTypeOffer    PurchaseOptionType = "OFFER"
-	PurchaseOptionTypeOfferset PurchaseOptionType = "OFFERSET"
+	PurchaseOptionTypeOffer          PurchaseOptionType = "OFFER"
+	PurchaseOptionTypeOfferset       PurchaseOptionType = "OFFERSET"
+	PurchaseOptionTypePrincipalOffer PurchaseOptionType = "PRINCIPAL_OFFER"
 )
 
 // Values returns all known values for PurchaseOptionType. Note that this can be
@@ -341,6 +536,7 @@ func (PurchaseOptionType) Values() []PurchaseOptionType {
 	return []PurchaseOptionType{
 		"OFFER",
 		"OFFERSET",
+		"PRINCIPAL_OFFER",
 	}
 }
 
@@ -461,6 +657,7 @@ const (
 	SearchFacetTypeSpecialization         SearchFacetType = "SPECIALIZATION"
 	SearchFacetTypeSpecializationCategory SearchFacetType = "SPECIALIZATION_CATEGORY"
 	SearchFacetTypeSellerEngagement       SearchFacetType = "SELLER_ENGAGEMENT"
+	SearchFacetTypePaymentProtocol        SearchFacetType = "PAYMENT_PROTOCOL"
 	SearchFacetTypeTrustCenter            SearchFacetType = "TRUST_CENTER"
 )
 
@@ -482,6 +679,7 @@ func (SearchFacetType) Values() []SearchFacetType {
 		"SPECIALIZATION",
 		"SPECIALIZATION_CATEGORY",
 		"SELLER_ENGAGEMENT",
+		"PAYMENT_PROTOCOL",
 		"TRUST_CENTER",
 	}
 }
@@ -504,6 +702,7 @@ const (
 	SearchFilterTypeSpecialization           SearchFilterType = "SPECIALIZATION"
 	SearchFilterTypeSpecializationCategory   SearchFilterType = "SPECIALIZATION_CATEGORY"
 	SearchFilterTypeSellerEngagement         SearchFilterType = "SELLER_ENGAGEMENT"
+	SearchFilterTypePaymentProtocol          SearchFilterType = "PAYMENT_PROTOCOL"
 	SearchFilterTypeTrustCenter              SearchFilterType = "TRUST_CENTER"
 )
 
@@ -527,6 +726,7 @@ func (SearchFilterType) Values() []SearchFilterType {
 		"SPECIALIZATION",
 		"SPECIALIZATION_CATEGORY",
 		"SELLER_ENGAGEMENT",
+		"PAYMENT_PROTOCOL",
 		"TRUST_CENTER",
 	}
 }
@@ -688,6 +888,8 @@ const (
 	TermTypeValidityTerm                   TermType = "ValidityTerm"
 	TermTypeVariablePaymentTerm            TermType = "VariablePaymentTerm"
 	TermTypeNetPaymentTerm                 TermType = "NetPaymentTerm"
+	TermTypeDiscountPricingTerm            TermType = "DiscountPricingTerm"
+	TermTypeCommitmentTerm                 TermType = "CommitmentTerm"
 )
 
 // Values returns all known values for TermType. Note that this can be expanded in
@@ -709,6 +911,8 @@ func (TermType) Values() []TermType {
 		"ValidityTerm",
 		"VariablePaymentTerm",
 		"NetPaymentTerm",
+		"DiscountPricingTerm",
+		"CommitmentTerm",
 	}
 }
 

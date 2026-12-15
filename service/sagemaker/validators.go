@@ -16054,6 +16054,26 @@ func validatePartnerAppConfig(v *types.PartnerAppConfig) error {
 			invalidParams.AddNested("RoleGroupAssignments", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.EventBridgeConfiguration != nil {
+		if err := validatePartnerAppEventBridgeConfiguration(v.EventBridgeConfiguration); err != nil {
+			invalidParams.AddNested("EventBridgeConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePartnerAppEventBridgeConfiguration(v *types.PartnerAppEventBridgeConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PartnerAppEventBridgeConfiguration"}
+	if v.EventBusName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EventBusName"))
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {

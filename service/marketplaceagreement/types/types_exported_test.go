@@ -14,8 +14,14 @@ func ExampleAcceptedTerm_outputUsage() {
 	case *types.AcceptedTermMemberByolPricingTerm:
 		_ = v.Value // Value is types.ByolPricingTerm
 
+	case *types.AcceptedTermMemberCommitmentTerm:
+		_ = v.Value // Value is types.CommitmentTerm
+
 	case *types.AcceptedTermMemberConfigurableUpfrontPricingTerm:
 		_ = v.Value // Value is types.ConfigurableUpfrontPricingTerm
+
+	case *types.AcceptedTermMemberDiscountPricingTerm:
+		_ = v.Value // Value is types.DiscountPricingTerm
 
 	case *types.AcceptedTermMemberFixedUpfrontPricingTerm:
 		_ = v.Value // Value is types.FixedUpfrontPricingTerm
@@ -70,7 +76,9 @@ var _ *types.PaymentScheduleTerm
 var _ *types.ValidityTerm
 var _ *types.RecurringPaymentTerm
 var _ *types.NetPaymentTerm
+var _ *types.DiscountPricingTerm
 var _ *types.VariablePaymentTerm
+var _ *types.CommitmentTerm
 var _ *types.ConfigurableUpfrontPricingTerm
 
 func ExampleAgreementApprovalPlan_outputUsage() {
@@ -116,8 +124,14 @@ func ExampleAgreementRequestTerm_outputUsage() {
 	case *types.AgreementRequestTermMemberByolPricingTerm:
 		_ = v.Value // Value is types.ByolPricingTerm
 
+	case *types.AgreementRequestTermMemberCommitmentTerm:
+		_ = v.Value // Value is types.CommitmentTerm
+
 	case *types.AgreementRequestTermMemberConfigurableUpfrontPricingTerm:
 		_ = v.Value // Value is types.ConfigurableUpfrontPricingTerm
+
+	case *types.AgreementRequestTermMemberDiscountPricingTerm:
+		_ = v.Value // Value is types.DiscountPricingTerm
 
 	case *types.AgreementRequestTermMemberFixedUpfrontPricingTerm:
 		_ = v.Value // Value is types.FixedUpfrontPricingTerm
@@ -172,7 +186,9 @@ var _ *types.PaymentScheduleTerm
 var _ *types.ValidityTerm
 var _ *types.RecurringPaymentTerm
 var _ *types.NetPaymentTerm
+var _ *types.DiscountPricingTerm
 var _ *types.VariablePaymentTerm
+var _ *types.CommitmentTerm
 var _ *types.ConfigurableUpfrontPricingTerm
 
 func ExampleApprover_outputUsage() {

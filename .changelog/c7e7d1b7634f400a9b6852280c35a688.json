@@ -1,0 +1,8 @@
+{
+    "id": "c7e7d1b7-634f-400a-9b68-52280c35a688",
+    "type": "feature",
+    "description": "Adds WNO (Workspace Network Optimizer) Stack Level Setting to Workspaces Applications",
+    "modules": [
+        "service/appstream"
+    ]
+}

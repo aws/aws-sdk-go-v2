@@ -1750,6 +1750,26 @@ func (m *validateOpUpdateSecurityControl) HandleInitialize(ctx context.Context, 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateSecurityHubV2 struct {
+}
+
+func (*validateOpUpdateSecurityHubV2) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateSecurityHubV2) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateSecurityHubV2Input)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateSecurityHubV2Input(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateStandardsControl struct {
 }
 
@@ -2116,6 +2136,10 @@ func addOpUpdateOrganizationConfigurationValidationMiddleware(stack *middleware.
 
 func addOpUpdateSecurityControlValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateSecurityControl{}, middleware.After)
+}
+
+func addOpUpdateSecurityHubV2ValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateSecurityHubV2{}, middleware.After)
 }
 
 func addOpUpdateStandardsControlValidationMiddleware(stack *middleware.Stack) error {
@@ -4983,6 +5007,21 @@ func validateOpUpdateSecurityControlInput(v *UpdateSecurityControlInput) error {
 		if err := validateParameters(v.Parameters); err != nil {
 			invalidParams.AddNested("Parameters", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateSecurityHubV2Input(v *UpdateSecurityHubV2Input) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateSecurityHubV2Input"}
+	if len(v.SecurityHubPlan) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("SecurityHubPlan"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

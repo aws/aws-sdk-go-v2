@@ -2406,6 +2406,9 @@ type EntitySummary struct {
 	// An object that contains summary information about the offer.
 	OfferSummary *OfferSummary
 
+	// An object that contains summary information about the principal offer.
+	PrincipalOfferSummary *PrincipalOfferSummary
+
 	// An object that contains summary information about the Resale Authorization.
 	ResaleAuthorizationSummary *ResaleAuthorizationSummary
 
@@ -2483,6 +2486,11 @@ func (v *EntitySummary) SerializeMembers(s smithy.ShapeSerializer) {
 		v.OfferSummary.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.PrincipalOfferSummary != nil {
+		s.WriteStruct(schemas.EntitySummary_PrincipalOfferSummary)
+		v.PrincipalOfferSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.ResaleAuthorizationSummary != nil {
 		s.WriteStruct(schemas.EntitySummary_ResaleAuthorizationSummary)
 		v.ResaleAuthorizationSummary.SerializeMembers(s)
@@ -2541,6 +2549,9 @@ func (v *EntitySummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.EntitySummary_OfferSummary:
 			v.OfferSummary = &OfferSummary{}
 			return v.OfferSummary.Deserialize(d)
+		case schemas.EntitySummary_PrincipalOfferSummary:
+			v.PrincipalOfferSummary = &PrincipalOfferSummary{}
+			return v.PrincipalOfferSummary.Deserialize(d)
 		case schemas.EntitySummary_ResaleAuthorizationSummary:
 			v.ResaleAuthorizationSummary = &ResaleAuthorizationSummary{}
 			return v.ResaleAuthorizationSummary.Deserialize(d)
@@ -2569,6 +2580,7 @@ func (v *EntitySummary) Deserialize(d smithy.ShapeDeserializer) error {
 //	EntityTypeFiltersMemberMachineLearningProductFilters
 //	EntityTypeFiltersMemberOfferFilters
 //	EntityTypeFiltersMemberOfferSetFilters
+//	EntityTypeFiltersMemberPrincipalOfferFilters
 //	EntityTypeFiltersMemberResaleAuthorizationFilters
 //	EntityTypeFiltersMemberSaaSProductFilters
 //	EntityTypeFiltersMemberSubsidiaryAuthorizationFilters
@@ -2697,6 +2709,23 @@ func (v *EntityTypeFiltersMemberOfferSetFilters) Deserialize(d smithy.ShapeDeser
 	return v.Value.Deserialize(d)
 }
 
+// A filter for principal offers.
+type EntityTypeFiltersMemberPrincipalOfferFilters struct {
+	Value PrincipalOfferFilters
+
+	noSmithyDocumentSerde
+}
+
+func (*EntityTypeFiltersMemberPrincipalOfferFilters) isEntityTypeFilters() {}
+func (v *EntityTypeFiltersMemberPrincipalOfferFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeFilters_PrincipalOfferFilters)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeFiltersMemberPrincipalOfferFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // A filter for Resale Authorizations.
 type EntityTypeFiltersMemberResaleAuthorizationFilters struct {
 	Value ResaleAuthorizationFilters
@@ -2759,6 +2788,7 @@ func (v *EntityTypeFiltersMemberSubsidiaryAuthorizationFilters) Deserialize(d sm
 //	EntityTypeSortMemberMachineLearningProductSort
 //	EntityTypeSortMemberOfferSetSort
 //	EntityTypeSortMemberOfferSort
+//	EntityTypeSortMemberPrincipalOfferSort
 //	EntityTypeSortMemberResaleAuthorizationSort
 //	EntityTypeSortMemberSaaSProductSort
 //	EntityTypeSortMemberSubsidiaryAuthorizationSort
@@ -2882,6 +2912,23 @@ func (v *EntityTypeSortMemberOfferSort) Serialize(s smithy.ShapeSerializer) {
 	s.CloseStruct()
 }
 func (v *EntityTypeSortMemberOfferSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A sort for principal offers.
+type EntityTypeSortMemberPrincipalOfferSort struct {
+	Value PrincipalOfferSort
+
+	noSmithyDocumentSerde
+}
+
+func (*EntityTypeSortMemberPrincipalOfferSort) isEntityTypeSort() {}
+func (v *EntityTypeSortMemberPrincipalOfferSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityTypeSort_PrincipalOfferSort)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EntityTypeSortMemberPrincipalOfferSort) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -5878,6 +5925,739 @@ func (v *OfferTargetingFilter) Deserialize(d smithy.ShapeDeserializer) error {
 		switch s {
 		case schemas.OfferTargetingFilter_ValueList:
 			return deserializeOfferTargetingFilterValueList(d, schemas.OfferTargetingFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
+// Allows filtering on the AcceptanceStrategy of a principal offer.
+type PrincipalOfferAcceptanceStrategyFilter struct {
+
+	// Allows filtering on the AcceptanceStrategy of a principal offer with list input.
+	ValueList []PrincipalOfferAcceptanceStrategyString
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrincipalOfferAcceptanceStrategyFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalOfferAcceptanceStrategyFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrincipalOfferAcceptanceStrategyFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializePrincipalOfferAcceptanceStrategyFilterValueList(s, schemas.PrincipalOfferAcceptanceStrategyFilter_ValueList, v.ValueList)
+	}
+}
+func (v *PrincipalOfferAcceptanceStrategyFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrincipalOfferAcceptanceStrategyFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrincipalOfferAcceptanceStrategyFilter_ValueList:
+			return deserializePrincipalOfferAcceptanceStrategyFilterValueList(d, schemas.PrincipalOfferAcceptanceStrategyFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
+// Allows filtering on the AvailabilityEndDate of a principal offer.
+type PrincipalOfferAvailabilityEndDateFilter struct {
+
+	// Allows filtering on the AvailabilityEndDate of a principal offer with date
+	// range as input.
+	DateRange *PrincipalOfferAvailabilityEndDateFilterDateRange
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrincipalOfferAvailabilityEndDateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalOfferAvailabilityEndDateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrincipalOfferAvailabilityEndDateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DateRange != nil {
+		s.WriteStruct(schemas.PrincipalOfferAvailabilityEndDateFilter_DateRange)
+		v.DateRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *PrincipalOfferAvailabilityEndDateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrincipalOfferAvailabilityEndDateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrincipalOfferAvailabilityEndDateFilter_DateRange:
+			v.DateRange = &PrincipalOfferAvailabilityEndDateFilterDateRange{}
+			return v.DateRange.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Allows filtering on the AvailabilityEndDate of a principal offer with date
+// range as input.
+type PrincipalOfferAvailabilityEndDateFilterDateRange struct {
+
+	// Allows filtering on the AvailabilityEndDate of a principal offer after a date.
+	AfterValue *string
+
+	// Allows filtering on the AvailabilityEndDate of a principal offer before a date.
+	BeforeValue *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrincipalOfferAvailabilityEndDateFilterDateRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalOfferAvailabilityEndDateFilterDateRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrincipalOfferAvailabilityEndDateFilterDateRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AfterValue != nil {
+		s.WriteString(schemas.PrincipalOfferAvailabilityEndDateFilterDateRange_AfterValue, *v.AfterValue)
+	}
+	if v.BeforeValue != nil {
+		s.WriteString(schemas.PrincipalOfferAvailabilityEndDateFilterDateRange_BeforeValue, *v.BeforeValue)
+	}
+}
+func (v *PrincipalOfferAvailabilityEndDateFilterDateRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrincipalOfferAvailabilityEndDateFilterDateRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrincipalOfferAvailabilityEndDateFilterDateRange_AfterValue:
+			v.AfterValue = new(string)
+			return d.ReadString(schemas.PrincipalOfferAvailabilityEndDateFilterDateRange_AfterValue, v.AfterValue)
+		case schemas.PrincipalOfferAvailabilityEndDateFilterDateRange_BeforeValue:
+			v.BeforeValue = new(string)
+			return d.ReadString(schemas.PrincipalOfferAvailabilityEndDateFilterDateRange_BeforeValue, v.BeforeValue)
+		}
+		return nil
+	})
+}
+
+// Allows filtering on the BuyerAccounts of a principal offer.
+type PrincipalOfferBuyerAccountsFilter struct {
+
+	// Allows filtering on the BuyerAccounts of a principal offer with wild card input.
+	WildCardValue *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrincipalOfferBuyerAccountsFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalOfferBuyerAccountsFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrincipalOfferBuyerAccountsFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.WildCardValue != nil {
+		s.WriteString(schemas.PrincipalOfferBuyerAccountsFilter_WildCardValue, *v.WildCardValue)
+	}
+}
+func (v *PrincipalOfferBuyerAccountsFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrincipalOfferBuyerAccountsFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrincipalOfferBuyerAccountsFilter_WildCardValue:
+			v.WildCardValue = new(string)
+			return d.ReadString(schemas.PrincipalOfferBuyerAccountsFilter_WildCardValue, v.WildCardValue)
+		}
+		return nil
+	})
+}
+
+// Allows filtering on the entity id of a principal offer.
+type PrincipalOfferEntityIdFilter struct {
+
+	// Allows filtering on entity id of a principal offer with list input.
+	ValueList []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrincipalOfferEntityIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalOfferEntityIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrincipalOfferEntityIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializePrincipalOfferEntityIdFilterValueList(s, schemas.PrincipalOfferEntityIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *PrincipalOfferEntityIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrincipalOfferEntityIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrincipalOfferEntityIdFilter_ValueList:
+			return deserializePrincipalOfferEntityIdFilterValueList(d, schemas.PrincipalOfferEntityIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
+// Object containing all the filter fields for principal offers entity. Client can
+// add only one wildcard filter and a maximum of 8 filters in a single ListEntities
+// request.
+type PrincipalOfferFilters struct {
+
+	// Allows filtering on the AcceptanceStrategy of a principal offer.
+	AcceptanceStrategy *PrincipalOfferAcceptanceStrategyFilter
+
+	// Allows filtering on the AvailabilityEndDate of a principal offer.
+	AvailabilityEndDate *PrincipalOfferAvailabilityEndDateFilter
+
+	// Allows filtering on the BuyerAccounts of a principal offer.
+	BuyerAccounts *PrincipalOfferBuyerAccountsFilter
+
+	// Allows filtering on EntityId of a principal offer.
+	EntityId *PrincipalOfferEntityIdFilter
+
+	// Allows filtering on the LastModifiedDate of a principal offer.
+	LastModifiedDate *PrincipalOfferLastModifiedDateFilter
+
+	// Allows filtering on the Name of a principal offer.
+	Name *PrincipalOfferNameFilter
+
+	// Allows filtering on the ReleaseDate of a principal offer.
+	ReleaseDate *PrincipalOfferReleaseDateFilter
+
+	// Allows filtering on the State of a principal offer.
+	State *PrincipalOfferStateFilter
+
+	// Allows filtering on the TargetAgreementId of a principal offer.
+	TargetAgreementId *PrincipalOfferTargetAgreementIdFilter
+
+	// Allows filtering on the TargetAgreementIntent of a principal offer.
+	TargetAgreementIntent *PrincipalOfferTargetAgreementIntentFilter
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrincipalOfferFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalOfferFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrincipalOfferFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceptanceStrategy != nil {
+		s.WriteStruct(schemas.PrincipalOfferFilters_AcceptanceStrategy)
+		v.AcceptanceStrategy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AvailabilityEndDate != nil {
+		s.WriteStruct(schemas.PrincipalOfferFilters_AvailabilityEndDate)
+		v.AvailabilityEndDate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.BuyerAccounts != nil {
+		s.WriteStruct(schemas.PrincipalOfferFilters_BuyerAccounts)
+		v.BuyerAccounts.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EntityId != nil {
+		s.WriteStruct(schemas.PrincipalOfferFilters_EntityId)
+		v.EntityId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastModifiedDate != nil {
+		s.WriteStruct(schemas.PrincipalOfferFilters_LastModifiedDate)
+		v.LastModifiedDate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteStruct(schemas.PrincipalOfferFilters_Name)
+		v.Name.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ReleaseDate != nil {
+		s.WriteStruct(schemas.PrincipalOfferFilters_ReleaseDate)
+		v.ReleaseDate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.State != nil {
+		s.WriteStruct(schemas.PrincipalOfferFilters_State)
+		v.State.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TargetAgreementId != nil {
+		s.WriteStruct(schemas.PrincipalOfferFilters_TargetAgreementId)
+		v.TargetAgreementId.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TargetAgreementIntent != nil {
+		s.WriteStruct(schemas.PrincipalOfferFilters_TargetAgreementIntent)
+		v.TargetAgreementIntent.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *PrincipalOfferFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrincipalOfferFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrincipalOfferFilters_AcceptanceStrategy:
+			v.AcceptanceStrategy = &PrincipalOfferAcceptanceStrategyFilter{}
+			return v.AcceptanceStrategy.Deserialize(d)
+		case schemas.PrincipalOfferFilters_AvailabilityEndDate:
+			v.AvailabilityEndDate = &PrincipalOfferAvailabilityEndDateFilter{}
+			return v.AvailabilityEndDate.Deserialize(d)
+		case schemas.PrincipalOfferFilters_BuyerAccounts:
+			v.BuyerAccounts = &PrincipalOfferBuyerAccountsFilter{}
+			return v.BuyerAccounts.Deserialize(d)
+		case schemas.PrincipalOfferFilters_EntityId:
+			v.EntityId = &PrincipalOfferEntityIdFilter{}
+			return v.EntityId.Deserialize(d)
+		case schemas.PrincipalOfferFilters_LastModifiedDate:
+			v.LastModifiedDate = &PrincipalOfferLastModifiedDateFilter{}
+			return v.LastModifiedDate.Deserialize(d)
+		case schemas.PrincipalOfferFilters_Name:
+			v.Name = &PrincipalOfferNameFilter{}
+			return v.Name.Deserialize(d)
+		case schemas.PrincipalOfferFilters_ReleaseDate:
+			v.ReleaseDate = &PrincipalOfferReleaseDateFilter{}
+			return v.ReleaseDate.Deserialize(d)
+		case schemas.PrincipalOfferFilters_State:
+			v.State = &PrincipalOfferStateFilter{}
+			return v.State.Deserialize(d)
+		case schemas.PrincipalOfferFilters_TargetAgreementId:
+			v.TargetAgreementId = &PrincipalOfferTargetAgreementIdFilter{}
+			return v.TargetAgreementId.Deserialize(d)
+		case schemas.PrincipalOfferFilters_TargetAgreementIntent:
+			v.TargetAgreementIntent = &PrincipalOfferTargetAgreementIntentFilter{}
+			return v.TargetAgreementIntent.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Allows filtering on the LastModifiedDate of a principal offer.
+type PrincipalOfferLastModifiedDateFilter struct {
+
+	// Allows filtering on the LastModifiedDate of a principal offer with date range
+	// as input.
+	DateRange *PrincipalOfferLastModifiedDateFilterDateRange
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrincipalOfferLastModifiedDateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalOfferLastModifiedDateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrincipalOfferLastModifiedDateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DateRange != nil {
+		s.WriteStruct(schemas.PrincipalOfferLastModifiedDateFilter_DateRange)
+		v.DateRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *PrincipalOfferLastModifiedDateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrincipalOfferLastModifiedDateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrincipalOfferLastModifiedDateFilter_DateRange:
+			v.DateRange = &PrincipalOfferLastModifiedDateFilterDateRange{}
+			return v.DateRange.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Allows filtering on the LastModifiedDate of a principal offer with date range
+// as input.
+type PrincipalOfferLastModifiedDateFilterDateRange struct {
+
+	// Allows filtering on the LastModifiedDate of a principal offer after a date.
+	AfterValue *string
+
+	// Allows filtering on the LastModifiedDate of a principal offer before a date.
+	BeforeValue *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrincipalOfferLastModifiedDateFilterDateRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalOfferLastModifiedDateFilterDateRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrincipalOfferLastModifiedDateFilterDateRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AfterValue != nil {
+		s.WriteString(schemas.PrincipalOfferLastModifiedDateFilterDateRange_AfterValue, *v.AfterValue)
+	}
+	if v.BeforeValue != nil {
+		s.WriteString(schemas.PrincipalOfferLastModifiedDateFilterDateRange_BeforeValue, *v.BeforeValue)
+	}
+}
+func (v *PrincipalOfferLastModifiedDateFilterDateRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrincipalOfferLastModifiedDateFilterDateRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrincipalOfferLastModifiedDateFilterDateRange_AfterValue:
+			v.AfterValue = new(string)
+			return d.ReadString(schemas.PrincipalOfferLastModifiedDateFilterDateRange_AfterValue, v.AfterValue)
+		case schemas.PrincipalOfferLastModifiedDateFilterDateRange_BeforeValue:
+			v.BeforeValue = new(string)
+			return d.ReadString(schemas.PrincipalOfferLastModifiedDateFilterDateRange_BeforeValue, v.BeforeValue)
+		}
+		return nil
+	})
+}
+
+// Allows filtering on the Name of a principal offer.
+type PrincipalOfferNameFilter struct {
+
+	// Allows filtering on the Name of a principal offer with list input.
+	ValueList []string
+
+	// Allows filtering on the Name of a principal offer with wild card input.
+	WildCardValue *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrincipalOfferNameFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalOfferNameFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrincipalOfferNameFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializePrincipalOfferNameFilterValueList(s, schemas.PrincipalOfferNameFilter_ValueList, v.ValueList)
+	}
+	if v.WildCardValue != nil {
+		s.WriteString(schemas.PrincipalOfferNameFilter_WildCardValue, *v.WildCardValue)
+	}
+}
+func (v *PrincipalOfferNameFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrincipalOfferNameFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrincipalOfferNameFilter_ValueList:
+			return deserializePrincipalOfferNameFilterValueList(d, schemas.PrincipalOfferNameFilter_ValueList, &v.ValueList)
+		case schemas.PrincipalOfferNameFilter_WildCardValue:
+			v.WildCardValue = new(string)
+			return d.ReadString(schemas.PrincipalOfferNameFilter_WildCardValue, v.WildCardValue)
+		}
+		return nil
+	})
+}
+
+// Allows filtering on the ReleaseDate of a principal offer.
+type PrincipalOfferReleaseDateFilter struct {
+
+	// Allows filtering on the ReleaseDate of a principal offer with date range as
+	// input.
+	DateRange *PrincipalOfferReleaseDateFilterDateRange
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrincipalOfferReleaseDateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalOfferReleaseDateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrincipalOfferReleaseDateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DateRange != nil {
+		s.WriteStruct(schemas.PrincipalOfferReleaseDateFilter_DateRange)
+		v.DateRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *PrincipalOfferReleaseDateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrincipalOfferReleaseDateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrincipalOfferReleaseDateFilter_DateRange:
+			v.DateRange = &PrincipalOfferReleaseDateFilterDateRange{}
+			return v.DateRange.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Allows filtering on the ReleaseDate of a principal offer with date range as
+// input.
+type PrincipalOfferReleaseDateFilterDateRange struct {
+
+	// Allows filtering on the ReleaseDate of principal offers after a date.
+	AfterValue *string
+
+	// Allows filtering on the ReleaseDate of principal offers before a date.
+	BeforeValue *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrincipalOfferReleaseDateFilterDateRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalOfferReleaseDateFilterDateRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrincipalOfferReleaseDateFilterDateRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AfterValue != nil {
+		s.WriteString(schemas.PrincipalOfferReleaseDateFilterDateRange_AfterValue, *v.AfterValue)
+	}
+	if v.BeforeValue != nil {
+		s.WriteString(schemas.PrincipalOfferReleaseDateFilterDateRange_BeforeValue, *v.BeforeValue)
+	}
+}
+func (v *PrincipalOfferReleaseDateFilterDateRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrincipalOfferReleaseDateFilterDateRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrincipalOfferReleaseDateFilterDateRange_AfterValue:
+			v.AfterValue = new(string)
+			return d.ReadString(schemas.PrincipalOfferReleaseDateFilterDateRange_AfterValue, v.AfterValue)
+		case schemas.PrincipalOfferReleaseDateFilterDateRange_BeforeValue:
+			v.BeforeValue = new(string)
+			return d.ReadString(schemas.PrincipalOfferReleaseDateFilterDateRange_BeforeValue, v.BeforeValue)
+		}
+		return nil
+	})
+}
+
+// Allows to sort principal offers.
+type PrincipalOfferSort struct {
+
+	// Allows to sort principal offers.
+	SortBy PrincipalOfferSortBy
+
+	// Allows to sort principal offers.
+	SortOrder SortOrder
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrincipalOfferSort) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalOfferSort)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrincipalOfferSort) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SortBy != "" {
+		s.WriteString(schemas.PrincipalOfferSort_SortBy, string(v.SortBy))
+	}
+	if v.SortOrder != "" {
+		s.WriteString(schemas.PrincipalOfferSort_SortOrder, string(v.SortOrder))
+	}
+}
+func (v *PrincipalOfferSort) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrincipalOfferSort, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrincipalOfferSort_SortBy:
+			var ev string
+			if err := d.ReadString(schemas.PrincipalOfferSort_SortBy, &ev); err != nil {
+				return err
+			}
+			v.SortBy = PrincipalOfferSortBy(ev)
+			return nil
+		case schemas.PrincipalOfferSort_SortOrder:
+			var ev string
+			if err := d.ReadString(schemas.PrincipalOfferSort_SortOrder, &ev); err != nil {
+				return err
+			}
+			v.SortOrder = SortOrder(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Allows filtering on the State of a principal offer.
+type PrincipalOfferStateFilter struct {
+
+	// Allows filtering on the State of a principal offer with list input.
+	ValueList []PrincipalOfferStateString
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrincipalOfferStateFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalOfferStateFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrincipalOfferStateFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializePrincipalOfferStateFilterValueList(s, schemas.PrincipalOfferStateFilter_ValueList, v.ValueList)
+	}
+}
+func (v *PrincipalOfferStateFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrincipalOfferStateFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrincipalOfferStateFilter_ValueList:
+			return deserializePrincipalOfferStateFilterValueList(d, schemas.PrincipalOfferStateFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
+// Summarized information about a principal offer.
+type PrincipalOfferSummary struct {
+
+	// The acceptance strategy of the principal offer.
+	AcceptanceStrategy PrincipalOfferAcceptanceStrategyString
+
+	// The availability end date of the principal offer.
+	AvailabilityEndDate *string
+
+	// The buyer accounts in the principal offer.
+	BuyerAccounts []string
+
+	// The name of the principal offer.
+	Name *string
+
+	// The release date of the principal offer.
+	ReleaseDate *string
+
+	// The status of the principal offer.
+	State PrincipalOfferStateString
+
+	// The target agreement ID of the principal offer.
+	TargetAgreementId *string
+
+	// The target agreement intent of the principal offer.
+	TargetAgreementIntent PrincipalOfferTargetAgreementIntentString
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrincipalOfferSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalOfferSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrincipalOfferSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceptanceStrategy != "" {
+		s.WriteString(schemas.PrincipalOfferSummary_AcceptanceStrategy, string(v.AcceptanceStrategy))
+	}
+	if v.AvailabilityEndDate != nil {
+		s.WriteString(schemas.PrincipalOfferSummary_AvailabilityEndDate, *v.AvailabilityEndDate)
+	}
+	if v.BuyerAccounts != nil {
+		serializePrincipalOfferBuyerAccountsList(s, schemas.PrincipalOfferSummary_BuyerAccounts, v.BuyerAccounts)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.PrincipalOfferSummary_Name, *v.Name)
+	}
+	if v.ReleaseDate != nil {
+		s.WriteString(schemas.PrincipalOfferSummary_ReleaseDate, *v.ReleaseDate)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.PrincipalOfferSummary_State, string(v.State))
+	}
+	if v.TargetAgreementId != nil {
+		s.WriteString(schemas.PrincipalOfferSummary_TargetAgreementId, *v.TargetAgreementId)
+	}
+	if v.TargetAgreementIntent != "" {
+		s.WriteString(schemas.PrincipalOfferSummary_TargetAgreementIntent, string(v.TargetAgreementIntent))
+	}
+}
+func (v *PrincipalOfferSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrincipalOfferSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrincipalOfferSummary_AcceptanceStrategy:
+			var ev string
+			if err := d.ReadString(schemas.PrincipalOfferSummary_AcceptanceStrategy, &ev); err != nil {
+				return err
+			}
+			v.AcceptanceStrategy = PrincipalOfferAcceptanceStrategyString(ev)
+			return nil
+		case schemas.PrincipalOfferSummary_AvailabilityEndDate:
+			v.AvailabilityEndDate = new(string)
+			return d.ReadString(schemas.PrincipalOfferSummary_AvailabilityEndDate, v.AvailabilityEndDate)
+		case schemas.PrincipalOfferSummary_BuyerAccounts:
+			return deserializePrincipalOfferBuyerAccountsList(d, schemas.PrincipalOfferSummary_BuyerAccounts, &v.BuyerAccounts)
+		case schemas.PrincipalOfferSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.PrincipalOfferSummary_Name, v.Name)
+		case schemas.PrincipalOfferSummary_ReleaseDate:
+			v.ReleaseDate = new(string)
+			return d.ReadString(schemas.PrincipalOfferSummary_ReleaseDate, v.ReleaseDate)
+		case schemas.PrincipalOfferSummary_State:
+			var ev string
+			if err := d.ReadString(schemas.PrincipalOfferSummary_State, &ev); err != nil {
+				return err
+			}
+			v.State = PrincipalOfferStateString(ev)
+			return nil
+		case schemas.PrincipalOfferSummary_TargetAgreementId:
+			v.TargetAgreementId = new(string)
+			return d.ReadString(schemas.PrincipalOfferSummary_TargetAgreementId, v.TargetAgreementId)
+		case schemas.PrincipalOfferSummary_TargetAgreementIntent:
+			var ev string
+			if err := d.ReadString(schemas.PrincipalOfferSummary_TargetAgreementIntent, &ev); err != nil {
+				return err
+			}
+			v.TargetAgreementIntent = PrincipalOfferTargetAgreementIntentString(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Allows filtering on the TargetAgreementId of a principal offer.
+type PrincipalOfferTargetAgreementIdFilter struct {
+
+	// Allows filtering on the TargetAgreementId of a principal offer with list input.
+	ValueList []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrincipalOfferTargetAgreementIdFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalOfferTargetAgreementIdFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrincipalOfferTargetAgreementIdFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializePrincipalOfferTargetAgreementIdFilterValueList(s, schemas.PrincipalOfferTargetAgreementIdFilter_ValueList, v.ValueList)
+	}
+}
+func (v *PrincipalOfferTargetAgreementIdFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrincipalOfferTargetAgreementIdFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrincipalOfferTargetAgreementIdFilter_ValueList:
+			return deserializePrincipalOfferTargetAgreementIdFilterValueList(d, schemas.PrincipalOfferTargetAgreementIdFilter_ValueList, &v.ValueList)
+		}
+		return nil
+	})
+}
+
+// Allows filtering on the TargetAgreementIntent of a principal offer.
+type PrincipalOfferTargetAgreementIntentFilter struct {
+
+	// Allows filtering on the TargetAgreementIntent of a principal offer with list
+	// input.
+	ValueList []PrincipalOfferTargetAgreementIntentString
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrincipalOfferTargetAgreementIntentFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalOfferTargetAgreementIntentFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrincipalOfferTargetAgreementIntentFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueList != nil {
+		serializePrincipalOfferTargetAgreementIntentFilterValueList(s, schemas.PrincipalOfferTargetAgreementIntentFilter_ValueList, v.ValueList)
+	}
+}
+func (v *PrincipalOfferTargetAgreementIntentFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrincipalOfferTargetAgreementIntentFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrincipalOfferTargetAgreementIntentFilter_ValueList:
+			return deserializePrincipalOfferTargetAgreementIntentFilterValueList(d, schemas.PrincipalOfferTargetAgreementIntentFilter_ValueList, &v.ValueList)
 		}
 		return nil
 	})

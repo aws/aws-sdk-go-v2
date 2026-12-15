@@ -14419,6 +14419,9 @@ func TestUpdateResponseSnapshot_DescribePartnerApp(t *testing.T) {
 					},
 				},
 			},
+			EventBridgeConfiguration: &types.PartnerAppEventBridgeConfiguration{
+				EventBusName: ptr.String("__EventBusName__"),
+			},
 		},
 		AuthType:                      types.PartnerAppAuthType("IAM"),
 		EnableIamSessionBasedIdentity: ptr.Bool(true),

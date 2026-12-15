@@ -2394,6 +2394,25 @@ func (SecurityHubFeature) Values() []SecurityHubFeature {
 	}
 }
 
+type SecurityHubPlan string
+
+// Enum values for SecurityHubPlan
+const (
+	SecurityHubPlanSecurityhub           SecurityHubPlan = "SECURITYHUB"
+	SecurityHubPlanSecurityhubEssentials SecurityHubPlan = "SECURITYHUB_ESSENTIALS"
+)
+
+// Values returns all known values for SecurityHubPlan. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecurityHubPlan) Values() []SecurityHubPlan {
+	return []SecurityHubPlan{
+		"SECURITYHUB",
+		"SECURITYHUB_ESSENTIALS",
+	}
+}
+
 type SeverityLabel string
 
 // Enum values for SeverityLabel

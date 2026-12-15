@@ -1275,6 +1275,19 @@ func TestUpdateResponseSnapshot_ListEntities(t *testing.T) {
 					TargetAgreementIntent: types.OfferTargetAgreementIntentString("Renew"),
 					CreatedBySource:       types.OfferCreatedBySourceString("Seller"),
 				},
+				PrincipalOfferSummary: &types.PrincipalOfferSummary{
+					Name:                ptr.String("__Name__"),
+					ReleaseDate:         ptr.String("__ReleaseDate__"),
+					AvailabilityEndDate: ptr.String("__AvailabilityEndDate__"),
+					BuyerAccounts: []string{
+						"__Member__",
+						"__Member__",
+					},
+					State:                 types.PrincipalOfferStateString("Draft"),
+					TargetAgreementId:     ptr.String("__TargetAgreementId__"),
+					TargetAgreementIntent: types.PrincipalOfferTargetAgreementIntentString("Amend"),
+					AcceptanceStrategy:    types.PrincipalOfferAcceptanceStrategyString("AutoAcceptance"),
+				},
 				ResaleAuthorizationSummary: &types.ResaleAuthorizationSummary{
 					Name:                  ptr.String("__Name__"),
 					ProductId:             ptr.String("__ProductId__"),
@@ -1361,6 +1374,19 @@ func TestUpdateResponseSnapshot_ListEntities(t *testing.T) {
 					TargetAgreementId:     ptr.String("__TargetAgreementId__"),
 					TargetAgreementIntent: types.OfferTargetAgreementIntentString("Renew"),
 					CreatedBySource:       types.OfferCreatedBySourceString("Seller"),
+				},
+				PrincipalOfferSummary: &types.PrincipalOfferSummary{
+					Name:                ptr.String("__Name__"),
+					ReleaseDate:         ptr.String("__ReleaseDate__"),
+					AvailabilityEndDate: ptr.String("__AvailabilityEndDate__"),
+					BuyerAccounts: []string{
+						"__Member__",
+						"__Member__",
+					},
+					State:                 types.PrincipalOfferStateString("Draft"),
+					TargetAgreementId:     ptr.String("__TargetAgreementId__"),
+					TargetAgreementIntent: types.PrincipalOfferTargetAgreementIntentString("Amend"),
+					AcceptanceStrategy:    types.PrincipalOfferAcceptanceStrategyString("AutoAcceptance"),
 				},
 				ResaleAuthorizationSummary: &types.ResaleAuthorizationSummary{
 					Name:                  ptr.String("__Name__"),

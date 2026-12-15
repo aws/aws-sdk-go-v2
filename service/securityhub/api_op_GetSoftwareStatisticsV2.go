@@ -24,6 +24,9 @@ import (
 //
 // This operation doesn't paginate. Use MaxStatisticResults to control how many
 // grouping values are returned.
+//
+// If the Security Hub Essentials plan isn't enabled for your account, this
+// operation returns an AccessDeniedException .
 func (c *Client) GetSoftwareStatisticsV2(ctx context.Context, params *GetSoftwareStatisticsV2Input, optFns ...func(*Options)) (*GetSoftwareStatisticsV2Output, error) {
 	if params == nil {
 		params = &GetSoftwareStatisticsV2Input{}

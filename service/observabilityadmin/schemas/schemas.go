@@ -242,7 +242,7 @@ var esLTM,
 	eSxCD, ePogd, ePr0Y,
 	ehavq, epzj9, eZLAL, eSz3w, er0q3,
 	ervi8,
-	eRHSF, eZ0az, eZm0T, eWnwh, eLpDz, ePSkQ, eGxHM, ebzS2, ep7Ow, eevlR, edMac, eOzg6, e2g9U,
+	eRHSF, eZ0az, eZm0T, eWnwh, eLpDz, ePSkQ, eGxHM, ebzS2, ep7Ow, eevlR, edMac, eOzg6, e2g9U, eQCCu,
 	ewDhQ, exn57,
 	eWhrg,
 	eeGvk, e5QMt,
@@ -273,7 +273,7 @@ var esLTM,
 	ePXC9,
 	e1BKE,
 	evunP, eYgrR, ePVt0, ezgDS,
-	e7i0o, eka0t, eSbOh, ejThS, eiG5u, eXZbf, euJ0o, emUW5, eiuQ1, eCA20, eZzyK, eCfwJ, ecWWT, e5q4R, elYPt, edI4T, eSwJR, eA3ru, eI4aH, eWVla, eZMF0, ehV38, ejEnQ, ePCah, egKLA, ejVHn,
+	e7i0o, eka0t, eSbOh, ejThS, eiG5u, eXZbf, euJ0o, emUW5, eiuQ1, eCA20, eZzyK, eCfwJ, ecWWT, e5q4R, elYPt, edI4T, eSwJR, eA3ru, eI4aH, eWVla, eZMF0, ehV38, ejEnQ, ePCah, egKLA, ejVHn, e3piE,
 	eI62q, eOoS1,
 	eJj7y,
 	eRsV6,
@@ -1176,7 +1176,7 @@ var mPuJp = l(&sFEoo, &sFwii)
 var mcoZx = l(&sCT1v)
 var mSxCD = l(&sPogd, &sPr0Y)
 var mhavq = l(&spzj9, &sZLAL, &sSz3w, &sr0q3)
-var mRHSF = lh(&hRHSF, &sZ0az, &sZm0T, &sWnwh, &sLpDz, &sPSkQ, &sGxHM, &sbzS2, &sp7Ow, &sevlR, &sdMac, &sOzg6, &s2g9U)
+var mRHSF = lh(&hRHSF, &sZ0az, &sZm0T, &sWnwh, &sLpDz, &sPSkQ, &sGxHM, &sbzS2, &sp7Ow, &sevlR, &sdMac, &sOzg6, &s2g9U, &sQCCu)
 var mwDhQ = l(&sxn57)
 var meGvk = l(&s5QMt)
 var m3I1o = l(&sXsll, &sadyN, &sujJn, &s5G17)
@@ -1197,7 +1197,7 @@ var mDPiO = l(&ssKBJ)
 var mkdpw = l(&sPjhX, &sr5xU, &s56qQ, &sgHvZ)
 var mu5qg = l(&sVNJa)
 var mvunP = l(&sYgrR, &sPVt0, &szgDS)
-var m7i0o = lh(&h7i0o, &ska0t, &sSbOh, &sjThS, &siG5u, &sXZbf, &suJ0o, &smUW5, &siuQ1, &sCA20, &sZzyK, &sCfwJ, &scWWT, &s5q4R, &slYPt, &sdI4T, &sSwJR, &sA3ru, &sI4aH, &sWVla, &sZMF0, &shV38, &sjEnQ, &sPCah, &sgKLA, &sjVHn)
+var m7i0o = lh(&h7i0o, &ska0t, &sSbOh, &sjThS, &siG5u, &sXZbf, &suJ0o, &smUW5, &siuQ1, &sCA20, &sZzyK, &sCfwJ, &scWWT, &s5q4R, &slYPt, &sdI4T, &sSwJR, &sA3ru, &sI4aH, &sWVla, &sZMF0, &shV38, &sjEnQ, &sPCah, &sgKLA, &sjVHn, &s3piE)
 var mI62q = l(&sOoS1)
 var mRRBi = l(&sTl1z, &seq9j, &s7UO8)
 var m0a0b = l(&sCqnO, &sqrVz, &sMaID, &sXda2, &se66I, &s9Gup)
@@ -1364,12 +1364,12 @@ var h9OJC = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	0, 12, 13, 0, 1, 9, 0, 0,
 }}
 var hRHSF = smithy.MemberHash{Seed: 8, Slots: []uint16{
-	0, 10, 2, 0, 0, 1, 0, 0, 3, 0, 0, 8, 0, 0, 4, 0, 0, 0, 6, 7, 9, 0, 11, 5,
+	0, 10, 2, 0, 0, 1, 0, 13, 3, 0, 0, 8, 0, 0, 4, 0, 0, 0, 6, 7, 9, 0, 11, 5,
 	0, 0, 0, 12, 0, 0, 0, 0,
 }}
 var h7i0o = smithy.MemberHash{Seed: 310, Slots: []uint16{
 	0, 22, 0, 1, 0, 0, 0, 0, 0, 25, 0, 23, 0, 10, 8, 0, 6, 11, 13, 0, 0, 0, 0, 0,
-	0, 0, 9, 15, 0, 0, 2, 17, 24, 0, 4, 0, 0, 0, 0, 0, 20, 0, 7, 0, 12, 19, 0, 5,
+	0, 0, 9, 15, 0, 0, 2, 17, 24, 0, 4, 0, 0, 0, 0, 26, 20, 0, 7, 0, 12, 19, 0, 5,
 	3, 0, 18, 0, 0, 0, 0, 21, 0, 0, 0, 14, 0, 0, 16, 0,
 }}
 var hNTbC = smithy.MemberHash{Seed: 4, Slots: []uint16{
@@ -1841,6 +1841,7 @@ var sevlR = f("ALB_HEALTH_CHECK", &pUnit, nil, nil, kT, &eevlR)
 var sdMac = f("FLOW", &pUnit, nil, nil, kT, &edMac)
 var sOzg6 = f("ALERT", &pUnit, nil, nil, kT, &eOzg6)
 var s2g9U = f("TLS", &pUnit, nil, nil, kT, &e2g9U)
+var sQCCu = f("AWS_CONFIG_CONFIGURATION_ITEM", &pUnit, nil, nil, kT, &eQCCu)
 var swDhQ = s(&iwDhQ, &mwDhQ, nil, kL, &ewDhQ)
 var sxn57 = f("member", &iRHSF, &mRHSF, nil, ke, &exn57)
 var sWhrg = s(&iWhrg, nil, nil, ks, &eWhrg)
@@ -1929,6 +1930,7 @@ var sjEnQ = f("AWS_BEDROCK_KNOWLEDGEBASE", &pUnit, nil, nil, kT, &ejEnQ)
 var sPCah = f("AWS_XRAY_TRANSACTION_SEARCH_CONFIG", &pUnit, nil, nil, kT, &ePCah)
 var sgKLA = f("AWS_CLOUDWATCH_OMNI", &pUnit, nil, nil, kT, &egKLA)
 var sjVHn = f("AWS_NETWORK_FIREWALL_FIREWALL", &pUnit, nil, nil, kT, &ejVHn)
+var s3piE = f("AWS_CONFIG_CONFIGURATION_RECORDER", &pUnit, nil, nil, kT, &e3piE)
 var sI62q = s(&iI62q, &mI62q, nil, kL, &eI62q)
 var sOoS1 = f("member", &i7i0o, &m7i0o, nil, ke, &eOoS1)
 var sJj7y = s(&iJj7y, nil, nil, ki, &eJj7y)
@@ -3180,6 +3182,7 @@ var LogType_ALB_HEALTH_CHECK = &sevlR
 var LogType_FLOW = &sdMac
 var LogType_ALERT = &sOzg6
 var LogType_TLS = &s2g9U
+var LogType_AWS_CONFIG_CONFIGURATION_ITEM = &sQCCu
 
 var _LogTypes = &swDhQ
 var _LogTypes_member = &sxn57
@@ -3299,6 +3302,7 @@ var ResourceType_AWS_BEDROCK_KNOWLEDGEBASE = &sjEnQ
 var ResourceType_AWS_XRAY_TRANSACTION_SEARCH_CONFIG = &sPCah
 var ResourceType_AWS_CLOUDWATCH_OMNI = &sgKLA
 var ResourceType_AWS_NETWORK_FIREWALL_FIREWALL = &sjVHn
+var ResourceType_AWS_CONFIG_CONFIGURATION_RECORDER = &s3piE
 
 var _ResourceTypes = &sI62q
 var _ResourceTypes_member = &sOoS1

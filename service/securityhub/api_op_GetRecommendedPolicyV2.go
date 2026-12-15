@@ -13,6 +13,9 @@ import (
 
 // Retrieves the recommended policy to remediate a Security Hub finding.
 // GetRecommendedPolicyV2 only supports findings for unused permissions.
+//
+// If the Security Hub Essentials plan isn't enabled for your account, or for the
+// account that owns the finding, this operation returns an AccessDeniedException .
 func (c *Client) GetRecommendedPolicyV2(ctx context.Context, params *GetRecommendedPolicyV2Input, optFns ...func(*Options)) (*GetRecommendedPolicyV2Output, error) {
 	if params == nil {
 		params = &GetRecommendedPolicyV2Input{}

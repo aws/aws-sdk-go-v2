@@ -3876,10 +3876,12 @@ func TestUpdateResponseSnapshot_DescribeContact(t *testing.T) {
 				{
 					CaseId:              ptr.String("__CaseId__"),
 					CaseReferenceNumber: ptr.String("__CaseReferenceNumber__"),
+					CaseReferenceId:     ptr.String("__CaseReferenceId__"),
 				},
 				{
 					CaseId:              ptr.String("__CaseId__"),
 					CaseReferenceNumber: ptr.String("__CaseReferenceNumber__"),
+					CaseReferenceId:     ptr.String("__CaseReferenceId__"),
 				},
 			},
 			ContactDetails: &types.ContactDetails{
@@ -9787,6 +9789,18 @@ func TestUpdateResponseSnapshot_GetTrafficDistribution(t *testing.T) {
 				{
 					Region:     ptr.String("__Region__"),
 					Percentage: 1,
+				},
+			},
+		},
+		ChannelsConfig: &types.ChannelsConfig{
+			Distributions: []types.ChannelsDistribution{
+				{
+					Region:  ptr.String("__Region__"),
+					Enabled: true,
+				},
+				{
+					Region:  ptr.String("__Region__"),
+					Enabled: true,
 				},
 			},
 		},

@@ -157,7 +157,7 @@ var ehQ7p,
 	eni3y, eSkHB,
 	e3Scv, eTr7r,
 	edWT4, ebgvb, eZjCd,
-	eYh4U, eTGX8, ePGvu, egmlO, e9K7J, es33L, eATb6, eB7Nj, eRfE9,
+	eYh4U, eTGX8, ePGvu, egmlO, e9K7J, es33L, eATb6, eB7Nj, eRfE9, eSLXB,
 	eSkTv, ewXdJ, ewPDf,
 	ehqkc,
 	epLWC, eNAuQ,
@@ -288,6 +288,14 @@ var ehQ7p,
 	eaYcB, e1fq9,
 	emC5Z, ewsnA,
 	eEW8R,
+	eNqPc, eAZAi, eojaT,
+	e03Rj, eD9pm, esC5D, eREfY,
+	e5Ux5, eYkTZ,
+	eptAb, eFHlZ, eVVFk, eaCTB, eIp43, ehlup,
+	ebK0H, eKoTE,
+	egiEp, ePQnX, eyIsh,
+	eETgC, eqDMj,
+	eNoS4, eMcuP, ea2I6,
 	eryjo, eWCkJ,
 	eQDRT,
 	exb0i,
@@ -457,7 +465,7 @@ var ehQ7p,
 	ecwqW, e2ysP, eu4m8, eevPr, eNIms,
 	e74DX, etavN,
 	ecnpf, etaCM,
-	eXybe, eJkaj, e9cNq, etQoi, e9NdH,
+	eXybe, eJkaj, e9cNq, etQoi, e9NdH, eV2pJ,
 	ea5Rh, eas5V, ec90F,
 	eGtcg, esKT4, eqqFO, eacip, eF2PR, eMZ1g, e9rJC, eGmuq, eHjMp,
 	ejsQw, ed9nZ, engo8,
@@ -568,7 +576,7 @@ var ehQ7p,
 	e1Rjn, eL09Y,
 	eFabh, eM67l, e8ood, ea6nH, eoGZx, eGlDN,
 	eFofj, eQIg2,
-	eKwpH, ecbSR, e1h23, ePNCi, ePNzG,
+	eKwpH, ecbSR, e1h23, ePNCi, ePNzG, eGbE1,
 	edqJg, eRWmA, eJIrJ,
 	eucB2, egCTc, e9F9Q, eZ1lJ, eFDwv,
 	eBuuy, eBfZg,
@@ -832,6 +840,14 @@ var ikXyX = n("NewRelicRegion")
 var iaYcB = n("NewRelicServiceAuthorizationConfig")
 var imC5Z = n("NewRelicServiceDetails")
 var iEW8R = n("NextToken")
+var iNqPc = n("NotificationDeliveryStatus")
+var i03Rj = n("NotificationFilter")
+var i5Ux5 = n("NotificationFilterAssociationIdList")
+var iptAb = n("NotificationFilterPriority")
+var ibK0H = n("NotificationFilterPriorityList")
+var igiEp = n("NotificationFilterTriageOutcome")
+var iETgC = n("NotificationFilterTriageOutcomeList")
+var iNoS4 = n("NotificationPolicy")
 var iryjo = n("OAuthAdditionalStepDetails")
 var iQDRT = n("OAuthScope")
 var ixb0i = n("OperatorAppUrl")
@@ -1400,7 +1416,7 @@ var mBGjj = l(&stGyk)
 var mni3y = l(&sSkHB)
 var m3Scv = l(&sTr7r)
 var mdWT4 = l(&sbgvb, &sZjCd)
-var mYh4U = l(&sTGX8, &sPGvu, &sgmlO, &s9K7J, &ss33L, &sATb6, &sB7Nj, &sRfE9)
+var mYh4U = lh(&hYh4U, &sTGX8, &sPGvu, &sgmlO, &s9K7J, &ss33L, &sATb6, &sB7Nj, &sRfE9, &sSLXB)
 var mSkTv = l(&swXdJ, &swPDf)
 var mpLWC = l(&sNAuQ)
 var m7qmM = l(&siF6a, &sfOPn, &silMt)
@@ -1494,6 +1510,14 @@ var mxjzT = l(&soQdp)
 var mkXyX = l(&sTBAx, &sAaLw, &shb6R)
 var maYcB = l(&s1fq9)
 var mmC5Z = l(&swsnA)
+var mNqPc = l(&sAZAi, &sojaT)
+var m03Rj = l(&sD9pm, &ssC5D, &sREfY)
+var m5Ux5 = l(&sYkTZ)
+var mptAb = l(&sFHlZ, &sVVFk, &saCTB, &sIp43, &shlup)
+var mbK0H = l(&sKoTE)
+var mgiEp = l(&sPQnX, &syIsh)
+var mETgC = l(&sqDMj)
+var mNoS4 = l(&sMcuP, &sa2I6)
 var mryjo = l(&sWCkJ)
 var mLNP6 = l(&si9fP, &sZudw)
 var maU4W = l(&s62VT, &sfTeZ, &sRRF0, &sqjqG, &s4XTv, &sk42o, &sYgLD)
@@ -1628,7 +1652,7 @@ var mptIR = l(&sLTki)
 var mcwqW = l(&s2ysP, &su4m8, &sevPr, &sNIms)
 var m74DX = l(&stavN)
 var mcnpf = l(&staCM)
-var mXybe = l(&sJkaj, &s9cNq, &stQoi, &s9NdH)
+var mXybe = l(&sJkaj, &s9cNq, &stQoi, &s9NdH, &sV2pJ)
 var ma5Rh = l(&sas5V, &sc90F)
 var mGtcg = l(&ssKT4, &sqqFO, &sacip, &sF2PR, &sMZ1g, &s9rJC, &sGmuq, &sHjMp)
 var mjsQw = l(&sd9nZ, &sngo8)
@@ -1729,7 +1753,7 @@ var mszAc = l(&s4hz6, &sFCyb, &srHHg, &sEkQX, &sBots, &sg80b)
 var m1Rjn = l(&sL09Y)
 var mFabh = l(&sM67l, &s8ood, &sa6nH, &soGZx, &sGlDN)
 var mFofj = l(&sQIg2)
-var mKwpH = l(&scbSR, &s1h23, &sPNCi, &sPNzG)
+var mKwpH = l(&scbSR, &s1h23, &sPNCi, &sPNzG, &sGbE1)
 var mdqJg = l(&sRWmA, &sJIrJ)
 var mucB2 = l(&sgCTc, &s9F9Q, &sZ1lJ, &sFDwv)
 var mBuuy = l(&sBfZg)
@@ -1754,6 +1778,10 @@ var hQQqP = smithy.MemberHash{Seed: 90, Slots: []uint16{
 var hTM2R = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	6, 0, 0, 1, 0, 8, 0, 0, 0, 0, 0, 7, 0, 2, 0, 0, 0, 3, 5, 0, 0, 0, 4, 0,
 	0, 0, 0, 0, 0, 9, 0, 0,
+}}
+var hYh4U = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 7, 2, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 8, 0, 0, 9, 0, 0, 0, 4, 6,
+	1, 0, 0, 0, 0, 0, 5, 0,
 }}
 var hnuHe = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 5, 0, 0, 0, 0, 0, 6, 0, 4, 0, 0, 3, 0, 0, 0, 0, 8, 2, 7, 0, 0,
@@ -2047,6 +2075,7 @@ var ss33L = f("associationId", &ihqkc, nil, nil, ks, &es33L)
 var sATb6 = f("serviceId", &iyqf5, nil, nil, ks, &eATb6)
 var sB7Nj = f("configuration", &iJZll, &mJZll, nil, kU, &eB7Nj)
 var sRfE9 = f("capabilities", &iSkTv, &mSkTv, nil, kM, &eRfE9)
+var sSLXB = f("notificationPolicy", &iNoS4, &mNoS4, nil, kT, &eSLXB)
 var sSkTv = s(&iSkTv, &mSkTv, nil, kM, &eSkTv)
 var swXdJ = f("key", &iocnl, &mocnl, nil, ke, &ewXdJ)
 var swPDf = f("value", &iOcCL, &mOcCL, nil, kT, &ewPDf)
@@ -2437,6 +2466,31 @@ var s1fq9 = f("apiKey", &ifoUt, &mfoUt, nil, kT, &e1fq9)
 var smC5Z = s(&imC5Z, &mmC5Z, nil, kT, &emC5Z)
 var swsnA = f("authorizationConfig", &iaYcB, &maYcB, nil, kU, &ewsnA)
 var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sNqPc = s(&iNqPc, &mNqPc, nil, ke, &eNqPc)
+var sAZAi = f("ENABLED", &pUnit, nil, nil, kT, &eAZAi)
+var sojaT = f("DISABLED", &pUnit, nil, nil, kT, &eojaT)
+var s03Rj = s(&i03Rj, &m03Rj, nil, kT, &e03Rj)
+var sD9pm = f("priorities", &ibK0H, &mbK0H, nil, kL, &eD9pm)
+var ssC5D = f("sourceAssociationIds", &i5Ux5, &m5Ux5, nil, kL, &esC5D)
+var sREfY = f("excludedTriageOutcomes", &iETgC, &mETgC, nil, kL, &eREfY)
+var s5Ux5 = s(&i5Ux5, &m5Ux5, nil, kL, &e5Ux5)
+var sYkTZ = f("member", &ihqkc, nil, nil, ks, &eYkTZ)
+var sptAb = s(&iptAb, &mptAb, nil, ke, &eptAb)
+var sFHlZ = f("CRITICAL", &pUnit, nil, nil, kT, &eFHlZ)
+var sVVFk = f("HIGH", &pUnit, nil, nil, kT, &eVVFk)
+var saCTB = f("MEDIUM", &pUnit, nil, nil, kT, &eaCTB)
+var sIp43 = f("LOW", &pUnit, nil, nil, kT, &eIp43)
+var shlup = f("MINIMAL", &pUnit, nil, nil, kT, &ehlup)
+var sbK0H = s(&ibK0H, &mbK0H, nil, kL, &ebK0H)
+var sKoTE = f("member", &iptAb, &mptAb, nil, ke, &eKoTE)
+var sgiEp = s(&igiEp, &mgiEp, nil, ke, &egiEp)
+var sPQnX = f("LINKED", &pUnit, nil, nil, kT, &ePQnX)
+var syIsh = f("SKIPPED", &pUnit, nil, nil, kT, &eyIsh)
+var sETgC = s(&iETgC, &mETgC, nil, kL, &eETgC)
+var sqDMj = f("member", &igiEp, &mgiEp, nil, ke, &eqDMj)
+var sNoS4 = s(&iNoS4, &mNoS4, nil, kT, &eNoS4)
+var sMcuP = f("delivery", &iNqPc, &mNqPc, nil, ke, &eMcuP)
+var sa2I6 = f("filter", &i03Rj, &m03Rj, nil, kT, &ea2I6)
 var sryjo = s(&iryjo, &mryjo, nil, kT, &eryjo)
 var sWCkJ = f("authorizationUrl", &pString, nil, nil, ks, &eWCkJ)
 var sQDRT = s(&iQDRT, nil, nil, ks, &eQDRT)
@@ -3075,6 +3129,7 @@ var sJkaj = f("agentSpaceId", &iliOp, nil, &t80, ks, &eJkaj)
 var s9cNq = f("serviceId", &iyqf5, nil, nil, ks, &e9cNq)
 var stQoi = f("configuration", &iJZll, &mJZll, nil, kU, &etQoi)
 var s9NdH = f("capabilities", &iSkTv, &mSkTv, nil, kM, &e9NdH)
+var sV2pJ = f("notificationPolicy", &iNoS4, &mNoS4, nil, kT, &eV2pJ)
 var sa5Rh = s(&ia5Rh, &ma5Rh, nil, kT, &ea5Rh)
 var sas5V = f("association", &iYh4U, &mYh4U, nil, kT, &eas5V)
 var sc90F = f("webhook", &iOlCm, &mOlCm, nil, kT, &ec90F)
@@ -3501,6 +3556,7 @@ var scbSR = f("agentSpaceId", &iliOp, nil, &t80, ks, &ecbSR)
 var s1h23 = f("associationId", &ihqkc, nil, &t80, ks, &e1h23)
 var sPNCi = f("configuration", &iJZll, &mJZll, nil, kU, &ePNCi)
 var sPNzG = f("capabilities", &iSkTv, &mSkTv, nil, kM, &ePNzG)
+var sGbE1 = f("notificationPolicy", &iNoS4, &mNoS4, nil, kT, &eGbE1)
 var sdqJg = s(&idqJg, &mdqJg, nil, kT, &edqJg)
 var sRWmA = f("association", &iYh4U, &mYh4U, nil, kT, &eRWmA)
 var sJIrJ = f("webhook", &iOlCm, &mOlCm, nil, kT, &eJIrJ)
@@ -3902,6 +3958,7 @@ var Association_associationId = &ss33L
 var Association_serviceId = &sATb6
 var Association_configuration = &sB7Nj
 var Association_capabilities = &sRfE9
+var Association_notificationPolicy = &sSLXB
 
 var _AssociationCapabilities = &sSkTv
 var _AssociationCapabilities_key = &swXdJ
@@ -4422,6 +4479,39 @@ var NewRelicServiceDetails = &smC5Z
 var NewRelicServiceDetails_authorizationConfig = &swsnA
 
 var _NextToken = &sEW8R
+
+var NotificationDeliveryStatus = &sNqPc
+var NotificationDeliveryStatus_ENABLED = &sAZAi
+var NotificationDeliveryStatus_DISABLED = &sojaT
+
+var NotificationFilter = &s03Rj
+var NotificationFilter_priorities = &sD9pm
+var NotificationFilter_sourceAssociationIds = &ssC5D
+var NotificationFilter_excludedTriageOutcomes = &sREfY
+
+var _NotificationFilterAssociationIdList = &s5Ux5
+var _NotificationFilterAssociationIdList_member = &sYkTZ
+
+var NotificationFilterPriority = &sptAb
+var NotificationFilterPriority_CRITICAL = &sFHlZ
+var NotificationFilterPriority_HIGH = &sVVFk
+var NotificationFilterPriority_MEDIUM = &saCTB
+var NotificationFilterPriority_LOW = &sIp43
+var NotificationFilterPriority_MINIMAL = &shlup
+
+var _NotificationFilterPriorityList = &sbK0H
+var _NotificationFilterPriorityList_member = &sKoTE
+
+var NotificationFilterTriageOutcome = &sgiEp
+var NotificationFilterTriageOutcome_LINKED = &sPQnX
+var NotificationFilterTriageOutcome_SKIPPED = &syIsh
+
+var _NotificationFilterTriageOutcomeList = &sETgC
+var _NotificationFilterTriageOutcomeList_member = &sqDMj
+
+var NotificationPolicy = &sNoS4
+var NotificationPolicy_delivery = &sMcuP
+var NotificationPolicy_filter = &sa2I6
 
 var OAuthAdditionalStepDetails = &sryjo
 var OAuthAdditionalStepDetails_authorizationUrl = &sWCkJ
@@ -5230,6 +5320,7 @@ var AssociateServiceInput_agentSpaceId = &sJkaj
 var AssociateServiceInput_serviceId = &s9cNq
 var AssociateServiceInput_configuration = &stQoi
 var AssociateServiceInput_capabilities = &s9NdH
+var AssociateServiceInput_notificationPolicy = &sV2pJ
 
 var AssociateServiceOutput = &sa5Rh
 var AssociateServiceOutput_association = &sas5V
@@ -5767,6 +5858,7 @@ var UpdateAssociationInput_agentSpaceId = &scbSR
 var UpdateAssociationInput_associationId = &s1h23
 var UpdateAssociationInput_configuration = &sPNCi
 var UpdateAssociationInput_capabilities = &sPNzG
+var UpdateAssociationInput_notificationPolicy = &sGbE1
 
 var UpdateAssociationOutput = &sdqJg
 var UpdateAssociationOutput_association = &sRWmA

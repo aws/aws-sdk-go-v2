@@ -793,10 +793,10 @@ func TestCheckRequestSnapshot_CreateFleet(t *testing.T) {
 			S3Key:    ptr.String("__S3Key__"),
 		},
 		MaxSessionsPerInstance: ptr.Int32(1),
+		DisableIMDSV1:          ptr.Bool(true),
 		RootVolumeConfig: &types.VolumeConfig{
 			VolumeSizeInGb: ptr.Int32(1),
 		},
-		DisableIMDSV1: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -862,6 +862,7 @@ func TestCheckRequestSnapshot_CreateImageBuilder(t *testing.T) {
 		RootVolumeConfig: &types.VolumeConfig{
 			VolumeSizeInGb: ptr.Int32(1),
 		},
+		DisableIMDSV1: ptr.Bool(true),
 		SoftwaresToInstall: []string{
 			"__Member__",
 			"__Member__",
@@ -870,7 +871,6 @@ func TestCheckRequestSnapshot_CreateImageBuilder(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
-		DisableIMDSV1: ptr.Bool(true),
 		AgentAccessConfig: &types.ImageBuilderAgentAccessConfig{
 			Settings: []types.AgentAccessSetting{
 				{
@@ -1109,6 +1109,9 @@ func TestCheckRequestSnapshot_CreateStack(t *testing.T) {
 			UserControlMode:          types.UserControlMode("VIEW_ONLY"),
 		},
 		StorageConnectorAuthentication: types.StorageConnectorAuthentication("FORCE_REAUTHENTICATION"),
+		NetworkOptimizerConfiguration: &types.NetworkOptimizerConfiguration{
+			Status: types.NetworkOptimizerStatus("ENABLED"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3158,10 +3161,10 @@ func TestCheckRequestSnapshot_UpdateFleet(t *testing.T) {
 			S3Key:    ptr.String("__S3Key__"),
 		},
 		MaxSessionsPerInstance: ptr.Int32(1),
+		DisableIMDSV1:          ptr.Bool(true),
 		RootVolumeConfig: &types.VolumeConfig{
 			VolumeSizeInGb: ptr.Int32(1),
 		},
-		DisableIMDSV1: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3379,6 +3382,9 @@ func TestCheckRequestSnapshot_UpdateStack(t *testing.T) {
 			UserControlMode:          types.UserControlMode("VIEW_ONLY"),
 		},
 		StorageConnectorAuthentication: types.StorageConnectorAuthentication("FORCE_REAUTHENTICATION"),
+		NetworkOptimizerConfiguration: &types.NetworkOptimizerConfiguration{
+			Status: types.NetworkOptimizerStatus("ENABLED"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4055,10 +4061,10 @@ func TestUpdateRequestSnapshot_CreateFleet(t *testing.T) {
 			S3Key:    ptr.String("__S3Key__"),
 		},
 		MaxSessionsPerInstance: ptr.Int32(1),
+		DisableIMDSV1:          ptr.Bool(true),
 		RootVolumeConfig: &types.VolumeConfig{
 			VolumeSizeInGb: ptr.Int32(1),
 		},
-		DisableIMDSV1: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4124,6 +4130,7 @@ func TestUpdateRequestSnapshot_CreateImageBuilder(t *testing.T) {
 		RootVolumeConfig: &types.VolumeConfig{
 			VolumeSizeInGb: ptr.Int32(1),
 		},
+		DisableIMDSV1: ptr.Bool(true),
 		SoftwaresToInstall: []string{
 			"__Member__",
 			"__Member__",
@@ -4132,7 +4139,6 @@ func TestUpdateRequestSnapshot_CreateImageBuilder(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
-		DisableIMDSV1: ptr.Bool(true),
 		AgentAccessConfig: &types.ImageBuilderAgentAccessConfig{
 			Settings: []types.AgentAccessSetting{
 				{
@@ -4371,6 +4377,9 @@ func TestUpdateRequestSnapshot_CreateStack(t *testing.T) {
 			UserControlMode:          types.UserControlMode("VIEW_ONLY"),
 		},
 		StorageConnectorAuthentication: types.StorageConnectorAuthentication("FORCE_REAUTHENTICATION"),
+		NetworkOptimizerConfiguration: &types.NetworkOptimizerConfiguration{
+			Status: types.NetworkOptimizerStatus("ENABLED"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -6420,10 +6429,10 @@ func TestUpdateRequestSnapshot_UpdateFleet(t *testing.T) {
 			S3Key:    ptr.String("__S3Key__"),
 		},
 		MaxSessionsPerInstance: ptr.Int32(1),
+		DisableIMDSV1:          ptr.Bool(true),
 		RootVolumeConfig: &types.VolumeConfig{
 			VolumeSizeInGb: ptr.Int32(1),
 		},
-		DisableIMDSV1: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -6641,6 +6650,9 @@ func TestUpdateRequestSnapshot_UpdateStack(t *testing.T) {
 			UserControlMode:          types.UserControlMode("VIEW_ONLY"),
 		},
 		StorageConnectorAuthentication: types.StorageConnectorAuthentication("FORCE_REAUTHENTICATION"),
+		NetworkOptimizerConfiguration: &types.NetworkOptimizerConfiguration{
+			Status: types.NetworkOptimizerStatus("ENABLED"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""

@@ -141,6 +141,420 @@ func serdeRespXMLErrorEnvelope(body []byte, code string) []byte {
 	}
 	return []byte("<ErrorResponse><Error><Code>" + code + "</Code>" + inner + "</Error></ErrorResponse>")
 }
+func TestUpdateResponseSnapshot_BatchGetOffer(t *testing.T) {
+	want := &BatchGetOfferOutput{
+		Offers: []types.GetOfferResult{
+			{
+				Locale:            ptr.String("__Locale__"),
+				OfferId:           ptr.String("__OfferId__"),
+				Catalog:           ptr.String("__Catalog__"),
+				OfferName:         ptr.String("__OfferName__"),
+				ExpirationTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AvailableFromTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SellerOfRecord: &types.SellerInformation{
+					SellerProfileId: ptr.String("__SellerProfileId__"),
+					DisplayName:     ptr.String("__DisplayName__"),
+				},
+				AssociatedEntities: []types.OfferAssociatedEntity{
+					{
+						Product: &types.ProductInformation{
+							ProductId:   ptr.String("__ProductId__"),
+							ProductName: ptr.String("__ProductName__"),
+							Manufacturer: &types.SellerInformation{
+								SellerProfileId: ptr.String("__SellerProfileId__"),
+								DisplayName:     ptr.String("__DisplayName__"),
+							},
+						},
+						OfferSet: &types.OfferSetInformation{
+							OfferSetId: ptr.String("__OfferSetId__"),
+							SellerOfRecord: &types.SellerInformation{
+								SellerProfileId: ptr.String("__SellerProfileId__"),
+								DisplayName:     ptr.String("__DisplayName__"),
+							},
+						},
+					},
+					{
+						Product: &types.ProductInformation{
+							ProductId:   ptr.String("__ProductId__"),
+							ProductName: ptr.String("__ProductName__"),
+							Manufacturer: &types.SellerInformation{
+								SellerProfileId: ptr.String("__SellerProfileId__"),
+								DisplayName:     ptr.String("__DisplayName__"),
+							},
+						},
+						OfferSet: &types.OfferSetInformation{
+							OfferSetId: ptr.String("__OfferSetId__"),
+							SellerOfRecord: &types.SellerInformation{
+								SellerProfileId: ptr.String("__SellerProfileId__"),
+								DisplayName:     ptr.String("__DisplayName__"),
+							},
+						},
+					},
+				},
+				AgreementProposalId:    ptr.String("__AgreementProposalId__"),
+				ReplacementAgreementId: ptr.String("__ReplacementAgreementId__"),
+				AmendmentAgreementId:   ptr.String("__AmendmentAgreementId__"),
+				PricingModel: &types.PricingModel{
+					PricingModelType: types.PricingModelType("USAGE"),
+					DisplayName:      ptr.String("__DisplayName__"),
+				},
+				Badges: []types.PurchaseOptionBadge{
+					{
+						DisplayName: ptr.String("__DisplayName__"),
+						BadgeType:   types.PurchaseOptionBadgeType("PRIVATE_PRICING"),
+					},
+					{
+						DisplayName: ptr.String("__DisplayName__"),
+						BadgeType:   types.PurchaseOptionBadgeType("PRIVATE_PRICING"),
+					},
+				},
+				SellerComplianceDocuments: map[string][]types.SellerComplianceDocument{
+					"key0": {
+						{
+							ContentType:  types.ResourceContentType("EMAIL"),
+							Value:        ptr.String("__Value__"),
+							DisplayName:  ptr.String("__DisplayName__"),
+							DocumentType: types.SellerComplianceDocumentType("IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION"),
+						},
+						{
+							ContentType:  types.ResourceContentType("EMAIL"),
+							Value:        ptr.String("__Value__"),
+							DisplayName:  ptr.String("__DisplayName__"),
+							DocumentType: types.SellerComplianceDocumentType("IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION"),
+						},
+					},
+				},
+			},
+			{
+				Locale:            ptr.String("__Locale__"),
+				OfferId:           ptr.String("__OfferId__"),
+				Catalog:           ptr.String("__Catalog__"),
+				OfferName:         ptr.String("__OfferName__"),
+				ExpirationTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AvailableFromTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SellerOfRecord: &types.SellerInformation{
+					SellerProfileId: ptr.String("__SellerProfileId__"),
+					DisplayName:     ptr.String("__DisplayName__"),
+				},
+				AssociatedEntities: []types.OfferAssociatedEntity{
+					{
+						Product: &types.ProductInformation{
+							ProductId:   ptr.String("__ProductId__"),
+							ProductName: ptr.String("__ProductName__"),
+							Manufacturer: &types.SellerInformation{
+								SellerProfileId: ptr.String("__SellerProfileId__"),
+								DisplayName:     ptr.String("__DisplayName__"),
+							},
+						},
+						OfferSet: &types.OfferSetInformation{
+							OfferSetId: ptr.String("__OfferSetId__"),
+							SellerOfRecord: &types.SellerInformation{
+								SellerProfileId: ptr.String("__SellerProfileId__"),
+								DisplayName:     ptr.String("__DisplayName__"),
+							},
+						},
+					},
+					{
+						Product: &types.ProductInformation{
+							ProductId:   ptr.String("__ProductId__"),
+							ProductName: ptr.String("__ProductName__"),
+							Manufacturer: &types.SellerInformation{
+								SellerProfileId: ptr.String("__SellerProfileId__"),
+								DisplayName:     ptr.String("__DisplayName__"),
+							},
+						},
+						OfferSet: &types.OfferSetInformation{
+							OfferSetId: ptr.String("__OfferSetId__"),
+							SellerOfRecord: &types.SellerInformation{
+								SellerProfileId: ptr.String("__SellerProfileId__"),
+								DisplayName:     ptr.String("__DisplayName__"),
+							},
+						},
+					},
+				},
+				AgreementProposalId:    ptr.String("__AgreementProposalId__"),
+				ReplacementAgreementId: ptr.String("__ReplacementAgreementId__"),
+				AmendmentAgreementId:   ptr.String("__AmendmentAgreementId__"),
+				PricingModel: &types.PricingModel{
+					PricingModelType: types.PricingModelType("USAGE"),
+					DisplayName:      ptr.String("__DisplayName__"),
+				},
+				Badges: []types.PurchaseOptionBadge{
+					{
+						DisplayName: ptr.String("__DisplayName__"),
+						BadgeType:   types.PurchaseOptionBadgeType("PRIVATE_PRICING"),
+					},
+					{
+						DisplayName: ptr.String("__DisplayName__"),
+						BadgeType:   types.PurchaseOptionBadgeType("PRIVATE_PRICING"),
+					},
+				},
+				SellerComplianceDocuments: map[string][]types.SellerComplianceDocument{
+					"key0": {
+						{
+							ContentType:  types.ResourceContentType("EMAIL"),
+							Value:        ptr.String("__Value__"),
+							DisplayName:  ptr.String("__DisplayName__"),
+							DocumentType: types.SellerComplianceDocumentType("IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION"),
+						},
+						{
+							ContentType:  types.ResourceContentType("EMAIL"),
+							Value:        ptr.String("__Value__"),
+							DisplayName:  ptr.String("__DisplayName__"),
+							DocumentType: types.SellerComplianceDocumentType("IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION"),
+						},
+					},
+				},
+			},
+		},
+		Errors: []types.BatchGetError{
+			{
+				Identifier: ptr.String("__Identifier__"),
+				Code:       types.BatchGetErrorCode("RESOURCE_NOT_FOUND"),
+				Message:    ptr.String("__Message__"),
+			},
+			{
+				Identifier: ptr.String("__Identifier__"),
+				Code:       types.BatchGetErrorCode("RESOURCE_NOT_FOUND"),
+				Message:    ptr.String("__Message__"),
+			},
+		},
+	}
+	proto := restjson1.New(schemas.AWSMarketplaceDiscovery)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetOffer, schemas.BatchGetOfferOutput, schemas.BatchGetOfferOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("BatchGetOffer.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_BatchGetProduct(t *testing.T) {
+	want := &BatchGetProductOutput{
+		Products: []types.GetProductResult{
+			{
+				Locale:      ptr.String("__Locale__"),
+				ProductId:   ptr.String("__ProductId__"),
+				Catalog:     ptr.String("__Catalog__"),
+				ProductName: ptr.String("__ProductName__"),
+				Manufacturer: &types.SellerInformation{
+					SellerProfileId: ptr.String("__SellerProfileId__"),
+					DisplayName:     ptr.String("__DisplayName__"),
+				},
+				DeployedOnAws:    types.DeployedOnAwsStatus("DEPLOYED"),
+				ShortDescription: ptr.String("__ShortDescription__"),
+				LongDescription:  ptr.String("__LongDescription__"),
+				LogoThumbnailUrl: ptr.String("__LogoThumbnailUrl__"),
+				FulfillmentOptionSummaries: []types.FulfillmentOptionSummary{
+					{
+						FulfillmentOptionType: types.FulfillmentOptionType("AMAZON_MACHINE_IMAGE"),
+						DisplayName:           ptr.String("__DisplayName__"),
+					},
+					{
+						FulfillmentOptionType: types.FulfillmentOptionType("AMAZON_MACHINE_IMAGE"),
+						DisplayName:           ptr.String("__DisplayName__"),
+					},
+				},
+				Categories: []types.Category{
+					{
+						CategoryId:  ptr.String("__CategoryId__"),
+						DisplayName: ptr.String("__DisplayName__"),
+					},
+					{
+						CategoryId:  ptr.String("__CategoryId__"),
+						DisplayName: ptr.String("__DisplayName__"),
+					},
+				},
+				Highlights: []string{
+					"__Member__",
+					"__Member__",
+				},
+				PromotionalMedia: []types.PromotionalMedia{
+					&types.PromotionalMediaMemberEmbeddedImage{
+						Value: types.PromotionalEmbeddedImage{
+							Title:       ptr.String("__Title__"),
+							Url:         ptr.String("__Url__"),
+							Description: ptr.String("__Description__"),
+						},
+					},
+					&types.PromotionalMediaMemberEmbeddedImage{
+						Value: types.PromotionalEmbeddedImage{
+							Title:       ptr.String("__Title__"),
+							Url:         ptr.String("__Url__"),
+							Description: ptr.String("__Description__"),
+						},
+					},
+				},
+				Resources: []types.Resource{
+					{
+						ResourceType: types.ResourceType("MANUFACTURER_SUPPORT"),
+						ContentType:  types.ResourceContentType("EMAIL"),
+						Value:        ptr.String("__Value__"),
+						DisplayName:  ptr.String("__DisplayName__"),
+					},
+					{
+						ResourceType: types.ResourceType("MANUFACTURER_SUPPORT"),
+						ContentType:  types.ResourceContentType("EMAIL"),
+						Value:        ptr.String("__Value__"),
+						DisplayName:  ptr.String("__DisplayName__"),
+					},
+				},
+				SellerEngagements: []types.SellerEngagement{
+					{
+						EngagementType: types.SellerEngagementType("REQUEST_FOR_PRIVATE_OFFER"),
+						ContentType:    types.SellerEngagementContentType("LINK"),
+						Value:          ptr.String("__Value__"),
+					},
+					{
+						EngagementType: types.SellerEngagementType("REQUEST_FOR_PRIVATE_OFFER"),
+						ContentType:    types.SellerEngagementContentType("LINK"),
+						Value:          ptr.String("__Value__"),
+					},
+				},
+				ListingId: ptr.String("__ListingId__"),
+				PurchaseIndicators: []types.PurchaseIndicator{
+					{
+						IndicatorType: types.PurchaseIndicatorType("NOT_AVAILABLE_FOR_SUBSCRIPTION"),
+					},
+					{
+						IndicatorType: types.PurchaseIndicatorType("NOT_AVAILABLE_FOR_SUBSCRIPTION"),
+					},
+				},
+			},
+			{
+				Locale:      ptr.String("__Locale__"),
+				ProductId:   ptr.String("__ProductId__"),
+				Catalog:     ptr.String("__Catalog__"),
+				ProductName: ptr.String("__ProductName__"),
+				Manufacturer: &types.SellerInformation{
+					SellerProfileId: ptr.String("__SellerProfileId__"),
+					DisplayName:     ptr.String("__DisplayName__"),
+				},
+				DeployedOnAws:    types.DeployedOnAwsStatus("DEPLOYED"),
+				ShortDescription: ptr.String("__ShortDescription__"),
+				LongDescription:  ptr.String("__LongDescription__"),
+				LogoThumbnailUrl: ptr.String("__LogoThumbnailUrl__"),
+				FulfillmentOptionSummaries: []types.FulfillmentOptionSummary{
+					{
+						FulfillmentOptionType: types.FulfillmentOptionType("AMAZON_MACHINE_IMAGE"),
+						DisplayName:           ptr.String("__DisplayName__"),
+					},
+					{
+						FulfillmentOptionType: types.FulfillmentOptionType("AMAZON_MACHINE_IMAGE"),
+						DisplayName:           ptr.String("__DisplayName__"),
+					},
+				},
+				Categories: []types.Category{
+					{
+						CategoryId:  ptr.String("__CategoryId__"),
+						DisplayName: ptr.String("__DisplayName__"),
+					},
+					{
+						CategoryId:  ptr.String("__CategoryId__"),
+						DisplayName: ptr.String("__DisplayName__"),
+					},
+				},
+				Highlights: []string{
+					"__Member__",
+					"__Member__",
+				},
+				PromotionalMedia: []types.PromotionalMedia{
+					&types.PromotionalMediaMemberEmbeddedImage{
+						Value: types.PromotionalEmbeddedImage{
+							Title:       ptr.String("__Title__"),
+							Url:         ptr.String("__Url__"),
+							Description: ptr.String("__Description__"),
+						},
+					},
+					&types.PromotionalMediaMemberEmbeddedImage{
+						Value: types.PromotionalEmbeddedImage{
+							Title:       ptr.String("__Title__"),
+							Url:         ptr.String("__Url__"),
+							Description: ptr.String("__Description__"),
+						},
+					},
+				},
+				Resources: []types.Resource{
+					{
+						ResourceType: types.ResourceType("MANUFACTURER_SUPPORT"),
+						ContentType:  types.ResourceContentType("EMAIL"),
+						Value:        ptr.String("__Value__"),
+						DisplayName:  ptr.String("__DisplayName__"),
+					},
+					{
+						ResourceType: types.ResourceType("MANUFACTURER_SUPPORT"),
+						ContentType:  types.ResourceContentType("EMAIL"),
+						Value:        ptr.String("__Value__"),
+						DisplayName:  ptr.String("__DisplayName__"),
+					},
+				},
+				SellerEngagements: []types.SellerEngagement{
+					{
+						EngagementType: types.SellerEngagementType("REQUEST_FOR_PRIVATE_OFFER"),
+						ContentType:    types.SellerEngagementContentType("LINK"),
+						Value:          ptr.String("__Value__"),
+					},
+					{
+						EngagementType: types.SellerEngagementType("REQUEST_FOR_PRIVATE_OFFER"),
+						ContentType:    types.SellerEngagementContentType("LINK"),
+						Value:          ptr.String("__Value__"),
+					},
+				},
+				ListingId: ptr.String("__ListingId__"),
+				PurchaseIndicators: []types.PurchaseIndicator{
+					{
+						IndicatorType: types.PurchaseIndicatorType("NOT_AVAILABLE_FOR_SUBSCRIPTION"),
+					},
+					{
+						IndicatorType: types.PurchaseIndicatorType("NOT_AVAILABLE_FOR_SUBSCRIPTION"),
+					},
+				},
+			},
+		},
+		Errors: []types.BatchGetError{
+			{
+				Identifier: ptr.String("__Identifier__"),
+				Code:       types.BatchGetErrorCode("RESOURCE_NOT_FOUND"),
+				Message:    ptr.String("__Message__"),
+			},
+			{
+				Identifier: ptr.String("__Identifier__"),
+				Code:       types.BatchGetErrorCode("RESOURCE_NOT_FOUND"),
+				Message:    ptr.String("__Message__"),
+			},
+		},
+	}
+	proto := restjson1.New(schemas.AWSMarketplaceDiscovery)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetProduct, schemas.BatchGetProductOutput, schemas.BatchGetProductOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("BatchGetProduct.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetListing(t *testing.T) {
 	want := &GetListingOutput{
 		Locale: ptr.String("__Locale__"),
@@ -571,6 +985,201 @@ func TestUpdateResponseSnapshot_GetOfferTerms(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetOfferTerms.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetPrincipalOffer(t *testing.T) {
+	want := &GetPrincipalOfferOutput{
+		Locale:             ptr.String("__Locale__"),
+		PrincipalOfferId:   ptr.String("__PrincipalOfferId__"),
+		Catalog:            ptr.String("__Catalog__"),
+		PrincipalOfferName: ptr.String("__PrincipalOfferName__"),
+		AvailableFromTime:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ExpirationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		SellerOfRecord: &types.SellerInformation{
+			SellerProfileId: ptr.String("__SellerProfileId__"),
+			DisplayName:     ptr.String("__DisplayName__"),
+		},
+		AgreementProposalId: ptr.String("__AgreementProposalId__"),
+		Badges: []types.PurchaseOptionBadge{
+			{
+				DisplayName: ptr.String("__DisplayName__"),
+				BadgeType:   types.PurchaseOptionBadgeType("PRIVATE_PRICING"),
+			},
+			{
+				DisplayName: ptr.String("__DisplayName__"),
+				BadgeType:   types.PurchaseOptionBadgeType("PRIVATE_PRICING"),
+			},
+		},
+	}
+	proto := restjson1.New(schemas.AWSMarketplaceDiscovery)
+	opSchema := smithy.NewOperationSchema(schemas.GetPrincipalOffer, schemas.GetPrincipalOfferOutput, schemas.GetPrincipalOfferOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetPrincipalOffer.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetPrincipalOfferTerms(t *testing.T) {
+	want := &GetPrincipalOfferTermsOutput{
+		Locale: ptr.String("__Locale__"),
+		Terms: []types.PrincipalOfferTerm{
+			&types.PrincipalOfferTermMemberDiscountPricingTerm{
+				Value: types.DiscountPricingTerm{
+					Id:   ptr.String("__Id__"),
+					Type: types.TermType("ByolPricingTerm"),
+					Discounts: []types.DiscountRule{
+						{
+							AppliesTo: &types.DiscountAppliesTo{
+								Products: []types.DiscountProduct{
+									{
+										Id:          ptr.String("__Id__"),
+										ProductName: ptr.String("__ProductName__"),
+									},
+									{
+										Id:          ptr.String("__Id__"),
+										ProductName: ptr.String("__ProductName__"),
+									},
+								},
+							},
+							DimensionDiscounts: []types.DimensionDiscount{
+								{
+									DimensionKey:       ptr.String("__DimensionKey__"),
+									DisplayName:        ptr.String("__DisplayName__"),
+									DiscountPercentage: ptr.String("__DiscountPercentage__"),
+								},
+								{
+									DimensionKey:       ptr.String("__DimensionKey__"),
+									DisplayName:        ptr.String("__DisplayName__"),
+									DiscountPercentage: ptr.String("__DiscountPercentage__"),
+								},
+							},
+							PriceProtection: types.PriceProtection("Enabled"),
+						},
+						{
+							AppliesTo: &types.DiscountAppliesTo{
+								Products: []types.DiscountProduct{
+									{
+										Id:          ptr.String("__Id__"),
+										ProductName: ptr.String("__ProductName__"),
+									},
+									{
+										Id:          ptr.String("__Id__"),
+										ProductName: ptr.String("__ProductName__"),
+									},
+								},
+							},
+							DimensionDiscounts: []types.DimensionDiscount{
+								{
+									DimensionKey:       ptr.String("__DimensionKey__"),
+									DisplayName:        ptr.String("__DisplayName__"),
+									DiscountPercentage: ptr.String("__DiscountPercentage__"),
+								},
+								{
+									DimensionKey:       ptr.String("__DimensionKey__"),
+									DisplayName:        ptr.String("__DisplayName__"),
+									DiscountPercentage: ptr.String("__DiscountPercentage__"),
+								},
+							},
+							PriceProtection: types.PriceProtection("Enabled"),
+						},
+					},
+				},
+			},
+			&types.PrincipalOfferTermMemberDiscountPricingTerm{
+				Value: types.DiscountPricingTerm{
+					Id:   ptr.String("__Id__"),
+					Type: types.TermType("ByolPricingTerm"),
+					Discounts: []types.DiscountRule{
+						{
+							AppliesTo: &types.DiscountAppliesTo{
+								Products: []types.DiscountProduct{
+									{
+										Id:          ptr.String("__Id__"),
+										ProductName: ptr.String("__ProductName__"),
+									},
+									{
+										Id:          ptr.String("__Id__"),
+										ProductName: ptr.String("__ProductName__"),
+									},
+								},
+							},
+							DimensionDiscounts: []types.DimensionDiscount{
+								{
+									DimensionKey:       ptr.String("__DimensionKey__"),
+									DisplayName:        ptr.String("__DisplayName__"),
+									DiscountPercentage: ptr.String("__DiscountPercentage__"),
+								},
+								{
+									DimensionKey:       ptr.String("__DimensionKey__"),
+									DisplayName:        ptr.String("__DisplayName__"),
+									DiscountPercentage: ptr.String("__DiscountPercentage__"),
+								},
+							},
+							PriceProtection: types.PriceProtection("Enabled"),
+						},
+						{
+							AppliesTo: &types.DiscountAppliesTo{
+								Products: []types.DiscountProduct{
+									{
+										Id:          ptr.String("__Id__"),
+										ProductName: ptr.String("__ProductName__"),
+									},
+									{
+										Id:          ptr.String("__Id__"),
+										ProductName: ptr.String("__ProductName__"),
+									},
+								},
+							},
+							DimensionDiscounts: []types.DimensionDiscount{
+								{
+									DimensionKey:       ptr.String("__DimensionKey__"),
+									DisplayName:        ptr.String("__DisplayName__"),
+									DiscountPercentage: ptr.String("__DiscountPercentage__"),
+								},
+								{
+									DimensionKey:       ptr.String("__DimensionKey__"),
+									DisplayName:        ptr.String("__DisplayName__"),
+									DiscountPercentage: ptr.String("__DiscountPercentage__"),
+								},
+							},
+							PriceProtection: types.PriceProtection("Enabled"),
+						},
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.AWSMarketplaceDiscovery)
+	opSchema := smithy.NewOperationSchema(schemas.GetPrincipalOfferTerms, schemas.GetPrincipalOfferTermsOutput, schemas.GetPrincipalOfferTermsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetPrincipalOfferTerms.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1292,6 +1901,16 @@ func TestUpdateResponseSnapshot_SearchListings(t *testing.T) {
 						Value:          ptr.String("__Value__"),
 					},
 				},
+				PaymentProtocols: []types.PaymentProtocol{
+					{
+						PaymentProtocolType: types.PaymentProtocolType("X402"),
+						DisplayName:         ptr.String("__DisplayName__"),
+					},
+					{
+						PaymentProtocolType: types.PaymentProtocolType("X402"),
+						DisplayName:         ptr.String("__DisplayName__"),
+					},
+				},
 			},
 			{
 				ListingId:   ptr.String("__ListingId__"),
@@ -1453,6 +2072,16 @@ func TestUpdateResponseSnapshot_SearchListings(t *testing.T) {
 						Value:          ptr.String("__Value__"),
 					},
 				},
+				PaymentProtocols: []types.PaymentProtocol{
+					{
+						PaymentProtocolType: types.PaymentProtocolType("X402"),
+						DisplayName:         ptr.String("__DisplayName__"),
+					},
+					{
+						PaymentProtocolType: types.PaymentProtocolType("X402"),
+						DisplayName:         ptr.String("__DisplayName__"),
+					},
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -1482,7 +2111,7 @@ func TestUpdateResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.AWSMarketplaceDiscovery)
-	opSchema := smithy.NewOperationSchema(schemas.GetListing, schemas.AccessDeniedException, schemas.AccessDeniedException)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetOffer, schemas.AccessDeniedException, schemas.AccessDeniedException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1507,7 +2136,7 @@ func TestUpdateResponseSnapshot_Error_InternalServerException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.AWSMarketplaceDiscovery)
-	opSchema := smithy.NewOperationSchema(schemas.GetListing, schemas.InternalServerException, schemas.InternalServerException)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetOffer, schemas.InternalServerException, schemas.InternalServerException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1557,7 +2186,7 @@ func TestUpdateResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.AWSMarketplaceDiscovery)
-	opSchema := smithy.NewOperationSchema(schemas.GetListing, schemas.ThrottlingException, schemas.ThrottlingException)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetOffer, schemas.ThrottlingException, schemas.ThrottlingException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1583,7 +2212,7 @@ func TestUpdateResponseSnapshot_Error_ValidationException(t *testing.T) {
 		Reason:  types.ValidationExceptionReason("INVALID_PAGINATION_TOKEN"),
 	}
 	proto := restjson1.New(schemas.AWSMarketplaceDiscovery)
-	opSchema := smithy.NewOperationSchema(schemas.GetListing, schemas.ValidationException, schemas.ValidationException)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetOffer, schemas.ValidationException, schemas.ValidationException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)

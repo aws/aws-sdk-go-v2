@@ -133,6 +133,7 @@
         "api_op_UpdateOrganizationConfiguration.go",
         "api_op_UpdateSecurityControl.go",
         "api_op_UpdateSecurityHubConfiguration.go",
+        "api_op_UpdateSecurityHubV2.go",
         "api_op_UpdateStandardsControl.go",
         "auth.go",
         "common_serde.go",

@@ -4362,6 +4362,8 @@ type DBClusterGroup struct {
 	//
 	//   - modifying - Amazon RDS is applying a change to the DB cluster group.
 	//
+	//   - upgrading - Amazon RDS is upgrading the DB cluster group.
+	//
 	//   - deleting - Amazon RDS is deleting the DB cluster group.
 	//
 	//   - incompatible-restore - Amazon RDS couldn't restore the DB cluster group.

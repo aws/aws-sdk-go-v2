@@ -130,7 +130,7 @@ func (v *CreateImportedImageInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type CreateImportedImageOutput struct {
 
-	// Describes an image.
+	// Information about the image.
 	Image *types.Image
 
 	// Metadata pertaining to the operation's result.

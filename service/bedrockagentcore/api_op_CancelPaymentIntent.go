@@ -11,14 +11,13 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Cancel a payment intent.
+// Cancels a payment intent that hasn't been captured. You can cancel a payment
+// intent in the CREATED , INITIATED , or AUTHORIZED status. A payment intent that
+// the payment provider has authorized has its authorization released (voided). The
+// payment intent moves to CANCELLED .
 //
-// Cancels an intent that has not been captured: a pre-authorization intent is
-// abandoned (CANCELLED), and an authorized (held) intent has its authorization
-// released / voided. Terminal intents (CAPTURED, FAILED, already CANCELLED) cannot
-// be cancelled.
-//
-// Authentication: IAM or OAuth
+// Supported for Stripe, PayPal, and Amazon Pay payment connectors. For the SETUP
+// capture strategy, cancellation is supported for Stripe only.
 func (c *Client) CancelPaymentIntent(ctx context.Context, params *CancelPaymentIntentInput, optFns ...func(*Options)) (*CancelPaymentIntentOutput, error) {
 	if params == nil {
 		params = &CancelPaymentIntentInput{}
@@ -34,7 +33,7 @@ func (c *Client) CancelPaymentIntent(ctx context.Context, params *CancelPaymentI
 	return out, nil
 }
 
-// Request structure for cancelling a payment intent
+// Request structure for cancelling a payment intent.
 type CancelPaymentIntentInput struct {
 
 	// The ID of the payment intent to cancel.
@@ -50,7 +49,8 @@ type CancelPaymentIntentInput struct {
 	// The agent name associated with this request, used for observability.
 	AgentName *string
 
-	// Idempotency token to ensure request uniqueness.
+	// A unique, case-sensitive identifier that you provide to ensure the idempotency
+	// of the request.
 	ClientToken *string
 
 	// The user ID associated with this payment intent.
@@ -83,10 +83,10 @@ func (v *CancelPaymentIntentInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 }
 
-// Response structure for cancelling a payment intent
+// Response structure for cancelling a payment intent.
 type CancelPaymentIntentOutput struct {
 
-	// The updated payment intent (status CANCELLED).
+	// The updated payment intent, with the status CANCELLED .
 	//
 	// This member is required.
 	PaymentIntent *types.PaymentIntent

@@ -8051,6 +8051,7 @@ func TestCheckResponseSnapshot_DescribeSecurityHubV2(t *testing.T) {
 				UpdatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
+		SecurityHubPlan: types.SecurityHubPlan("SECURITYHUB"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeSecurityHubV2.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -8452,6 +8453,7 @@ func TestCheckResponseSnapshot_EnableSecurityHubV2(t *testing.T) {
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
+		SecurityHubPlan: types.SecurityHubPlan("SECURITYHUB"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -22591,6 +22593,29 @@ func TestCheckResponseSnapshot_UpdateSecurityHubConfiguration(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateSecurityHubConfiguration.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateSecurityHubV2(t *testing.T) {
+	want := &UpdateSecurityHubV2Output{
+		HubV2Arn: ptr.String("__HubV2Arn__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateSecurityHubV2.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateSecurityHubV2(context.Background(), &UpdateSecurityHubV2Input{
+		SecurityHubPlan: types.SecurityHubPlan("SECURITYHUB"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateSecurityHubV2.response", err)
 	}
 }
 

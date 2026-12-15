@@ -11,10 +11,9 @@ import (
 	"time"
 )
 
-// Create an opaque URL for collecting buyer approval of the current PaymentIntent
-// version.
-//
-// Authentication: IAM or OAuth
+// Creates a URL that the buyer opens to approve the current version of a payment
+// intent. The URL is opaque, and it must first be opened before the time in
+// expiresAt .
 func (c *Client) CreateBuyerApprovalUrl(ctx context.Context, params *CreateBuyerApprovalUrlInput, optFns ...func(*Options)) (*CreateBuyerApprovalUrlOutput, error) {
 	if params == nil {
 		params = &CreateBuyerApprovalUrlInput{}
@@ -30,15 +29,16 @@ func (c *Client) CreateBuyerApprovalUrl(ctx context.Context, params *CreateBuyer
 	return out, nil
 }
 
-// Request structure for creating a Buyer Approval URL.
+// Request structure for creating a buyer approval URL.
 type CreateBuyerApprovalUrlInput struct {
 
-	// The exact origin that is permitted to embed the Buyer Approval widget.
+	// The exact origin of the web page that is permitted to embed the buyer approval
+	// widget.
 	//
 	// This member is required.
 	ParentOrigin *string
 
-	// The ID of the payment intent whose current version requires approval.
+	// The ID of the payment intent whose current version the buyer approves.
 	//
 	// This member is required.
 	PaymentIntentId *string
@@ -51,7 +51,8 @@ type CreateBuyerApprovalUrlInput struct {
 	// The agent name associated with this request, used for observability.
 	AgentName *string
 
-	// Idempotency token used to replay the original created URL response.
+	// A unique, case-sensitive identifier that you provide to ensure the idempotency
+	// of the request. A retry with the same token returns the original URL.
 	ClientToken *string
 
 	// The user ID associated with this payment intent.
@@ -87,7 +88,7 @@ func (v *CreateBuyerApprovalUrlInput) SerializeMembers(s smithy.ShapeSerializer)
 	}
 }
 
-// Response structure containing the opaque Buyer Approval URL.
+// Response structure for creating a buyer approval URL.
 type CreateBuyerApprovalUrlOutput struct {
 
 	// The URL that opens buyer approval for the payment intent.
@@ -95,12 +96,12 @@ type CreateBuyerApprovalUrlOutput struct {
 	// This member is required.
 	BuyerApprovalUrl *string
 
-	// Deadline for the first redemption of this URL.
+	// The time by which the URL must first be opened.
 	//
 	// This member is required.
 	ExpiresAt *time.Time
 
-	// The ID of the payment intent the buyer approval URL is for.
+	// The ID of the payment intent that the buyer approval URL is for.
 	//
 	// This member is required.
 	PaymentIntentId *string

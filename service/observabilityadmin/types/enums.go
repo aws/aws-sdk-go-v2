@@ -325,18 +325,19 @@ type LogType string
 
 // Enum values for LogType
 const (
-	LogTypeApplication     LogType = "APPLICATION_LOGS"
-	LogTypeUsage           LogType = "USAGE_LOGS"
-	LogTypeSecurityFinding LogType = "SECURITY_FINDING_LOGS"
-	LogTypeAccess          LogType = "ACCESS_LOGS"
-	LogTypeConnection      LogType = "CONNECTION_LOGS"
-	LogTypeS3ServerAccess  LogType = "S3_SERVER_ACCESS_LOGS"
-	LogTypeAlbAccess       LogType = "ALB_ACCESS_LOGS"
-	LogTypeAlbConnection   LogType = "ALB_CONNECTION_LOGS"
-	LogTypeAlbHealthCheck  LogType = "ALB_HEALTH_CHECK_LOGS"
-	LogTypeFlow            LogType = "FLOW_LOGS"
-	LogTypeAlert           LogType = "ALERT_LOGS"
-	LogTypeTls             LogType = "TLS_LOGS"
+	LogTypeApplication                LogType = "APPLICATION_LOGS"
+	LogTypeUsage                      LogType = "USAGE_LOGS"
+	LogTypeSecurityFinding            LogType = "SECURITY_FINDING_LOGS"
+	LogTypeAccess                     LogType = "ACCESS_LOGS"
+	LogTypeConnection                 LogType = "CONNECTION_LOGS"
+	LogTypeS3ServerAccess             LogType = "S3_SERVER_ACCESS_LOGS"
+	LogTypeAlbAccess                  LogType = "ALB_ACCESS_LOGS"
+	LogTypeAlbConnection              LogType = "ALB_CONNECTION_LOGS"
+	LogTypeAlbHealthCheck             LogType = "ALB_HEALTH_CHECK_LOGS"
+	LogTypeFlow                       LogType = "FLOW_LOGS"
+	LogTypeAlert                      LogType = "ALERT_LOGS"
+	LogTypeTls                        LogType = "TLS_LOGS"
+	LogTypeAwsConfigConfigurationItem LogType = "AWS_CONFIG_CONFIGURATION_ITEM_LOGS"
 )
 
 // Values returns all known values for LogType. Note that this can be expanded in
@@ -357,6 +358,7 @@ func (LogType) Values() []LogType {
 		"FLOW_LOGS",
 		"ALERT_LOGS",
 		"TLS_LOGS",
+		"AWS_CONFIG_CONFIGURATION_ITEM_LOGS",
 	}
 }
 
@@ -450,6 +452,7 @@ const (
 	ResourceTypeAwsXrayTransactionSearchConfig      ResourceType = "AWS::XRay::TransactionSearchConfig"
 	ResourceTypeAwsCloudwatchOmni                   ResourceType = "AWS::CloudWatchOmni"
 	ResourceTypeAwsNetworkFirewallFirewall          ResourceType = "AWS::NetworkFirewall::Firewall"
+	ResourceTypeAwsConfigConfigurationRecorder      ResourceType = "AWS::Config::ConfigurationRecorder"
 )
 
 // Values returns all known values for ResourceType. Note that this can be
@@ -483,6 +486,7 @@ func (ResourceType) Values() []ResourceType {
 		"AWS::XRay::TransactionSearchConfig",
 		"AWS::CloudWatchOmni",
 		"AWS::NetworkFirewall::Firewall",
+		"AWS::Config::ConfigurationRecorder",
 	}
 }
 

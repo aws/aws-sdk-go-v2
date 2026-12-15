@@ -1,0 +1,8 @@
+{
+    "id": "2788af1d-abe2-471f-aed9-ee520e519665",
+    "type": "feature",
+    "description": "Adds listingFailureMode to gateway MCP configurations to skip targets that fail during list operations. Adds enableScopeDiscovery to discover the OAuth scopes that an MCP server target requires.",
+    "modules": [
+        "service/bedrockagentcorecontrol"
+    ]
+}

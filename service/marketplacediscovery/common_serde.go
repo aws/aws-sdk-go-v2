@@ -8,6 +8,40 @@ import (
 	smithy "github.com/aws/smithy-go"
 )
 
+func serializeApiAccessConfiguration(s smithy.ShapeSerializer, schema *smithy.Schema, v types.ApiAccessConfiguration) {
+	switch vv := v.(type) {
+	case *types.ApiAccessConfigurationMemberAgenticCommerce:
+		s.WriteUnion(schema, schemas.ApiAccessConfiguration_agenticCommerce)
+		s.WriteStruct(schemas.ApiAccessConfiguration_agenticCommerce)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.ApiAccessConfigurationMemberRegistrationWithSeller:
+		s.WriteUnion(schema, schemas.ApiAccessConfiguration_registrationWithSeller)
+		s.WriteStruct(schemas.ApiAccessConfiguration_registrationWithSeller)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
+func serializeApiPublicKeySource(s smithy.ShapeSerializer, schema *smithy.Schema, v types.ApiPublicKeySource) {
+	switch vv := v.(type) {
+	case *types.ApiPublicKeySourceMemberJwksKeySource:
+		s.WriteUnion(schema, schemas.ApiPublicKeySource_jwksKeySource)
+		s.WriteStruct(schemas.ApiPublicKeySource_jwksKeySource)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.ApiPublicKeySourceMemberKmsKeySource:
+		s.WriteUnion(schema, schemas.ApiPublicKeySource_kmsKeySource)
+		s.WriteStruct(schemas.ApiPublicKeySource_kmsKeySource)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
 func serializeFulfillmentOption(s smithy.ShapeSerializer, schema *smithy.Schema, v types.FulfillmentOption) {
 	switch vv := v.(type) {
 	case *types.FulfillmentOptionMemberAmazonMachineImageFulfillmentOption:
@@ -168,6 +202,12 @@ func serializeOfferTerm(s smithy.ShapeSerializer, schema *smithy.Schema, v types
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
+	case *types.OfferTermMemberCommitmentTerm:
+		s.WriteUnion(schema, schemas.OfferTerm_commitmentTerm)
+		s.WriteStruct(schemas.OfferTerm_commitmentTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
 	case *types.OfferTermMemberConfigurableUpfrontPricingTerm:
 		s.WriteUnion(schema, schemas.OfferTerm_configurableUpfrontPricingTerm)
 		s.WriteStruct(schemas.OfferTerm_configurableUpfrontPricingTerm)
@@ -260,6 +300,29 @@ func serializePriceIncrease(s smithy.ShapeSerializer, schema *smithy.Schema, v t
 	}
 }
 
+func serializePrincipalOfferTerm(s smithy.ShapeSerializer, schema *smithy.Schema, v types.PrincipalOfferTerm) {
+	switch vv := v.(type) {
+	case *types.PrincipalOfferTermMemberDiscountPricingTerm:
+		s.WriteUnion(schema, schemas.PrincipalOfferTerm_discountPricingTerm)
+		s.WriteStruct(schemas.PrincipalOfferTerm_discountPricingTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.PrincipalOfferTermMemberLegalTerm:
+		s.WriteUnion(schema, schemas.PrincipalOfferTerm_legalTerm)
+		s.WriteStruct(schemas.PrincipalOfferTerm_legalTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.PrincipalOfferTermMemberValidityTerm:
+		s.WriteUnion(schema, schemas.PrincipalOfferTerm_validityTerm)
+		s.WriteStruct(schemas.PrincipalOfferTerm_validityTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
 func serializePromotionalMedia(s smithy.ShapeSerializer, schema *smithy.Schema, v types.PromotionalMedia) {
 	switch vv := v.(type) {
 	case *types.PromotionalMediaMemberEmbeddedImage:
@@ -314,6 +377,38 @@ func serializeTermTemplate(s smithy.ShapeSerializer, schema *smithy.Schema, v ty
 		s.CloseStruct()
 		s.CloseUnion()
 	}
+}
+
+func deserializeApiAccessConfiguration(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.ApiAccessConfiguration) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.ApiAccessConfiguration_agenticCommerce:
+			vv := &types.ApiAccessConfigurationMemberAgenticCommerce{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.ApiAccessConfiguration_registrationWithSeller:
+			vv := &types.ApiAccessConfigurationMemberRegistrationWithSeller{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeApiPublicKeySource(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.ApiPublicKeySource) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.ApiPublicKeySource_jwksKeySource:
+			vv := &types.ApiPublicKeySourceMemberJwksKeySource{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.ApiPublicKeySource_kmsKeySource:
+			vv := &types.ApiPublicKeySourceMemberKmsKeySource{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 func deserializeFulfillmentOption(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.FulfillmentOption) error {
@@ -435,6 +530,10 @@ func deserializeOfferTerm(d smithy.ShapeDeserializer, s *smithy.Schema, v *types
 			vv := &types.OfferTermMemberByolPricingTerm{}
 			*v = vv
 			return vv.Deserialize(d)
+		case schemas.OfferTerm_commitmentTerm:
+			vv := &types.OfferTermMemberCommitmentTerm{}
+			*v = vv
+			return vv.Deserialize(d)
 		case schemas.OfferTerm_configurableUpfrontPricingTerm:
 			vv := &types.OfferTermMemberConfigurableUpfrontPricingTerm{}
 			*v = vv
@@ -497,6 +596,26 @@ func deserializePriceIncrease(d smithy.ShapeDeserializer, s *smithy.Schema, v *t
 			return vv.Deserialize(d)
 		case schemas.PriceIncrease_percentageRange:
 			vv := &types.PriceIncreaseMemberPercentageRange{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializePrincipalOfferTerm(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.PrincipalOfferTerm) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.PrincipalOfferTerm_discountPricingTerm:
+			vv := &types.PrincipalOfferTermMemberDiscountPricingTerm{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.PrincipalOfferTerm_legalTerm:
+			vv := &types.PrincipalOfferTermMemberLegalTerm{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.PrincipalOfferTerm_validityTerm:
+			vv := &types.PrincipalOfferTermMemberValidityTerm{}
 			*v = vv
 			return vv.Deserialize(d)
 		}
@@ -596,7 +715,121 @@ func serializeAmazonMachineImageSecurityGroupList(s smithy.ShapeSerializer, sche
 	s.CloseList()
 }
 
+func serializeApiAccessConfigurationList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ApiAccessConfiguration) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		serializeApiAccessConfiguration(s, schema.ListMember(), vv)
+	}
+	s.CloseList()
+}
+
+func serializeApiAuthorizationTypeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ApiAuthorizationType) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeApiEndpointList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ApiEndpoint) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeApiEndpointSchemaList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ApiEndpointSchema) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeApiEndpointUrlParameterList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ApiEndpointUrlParameter) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeApiIntegrationProtocolList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ApiIntegrationProtocol) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeApiPaymentProtocolList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ApiPaymentProtocol) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeAwsSupportedServiceList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.AwsSupportedService) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeBatchGetErrorList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.BatchGetError) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeBatchGetOfferRequestEntryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.BatchGetOfferRequestEntry) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeBatchGetOfferResultList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.GetOfferResult) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeBatchGetProductRequestEntryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.BatchGetProductRequestEntry) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeBatchGetProductResultList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.GetProductResult) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -664,7 +897,27 @@ func serializeDataArtifactList(s smithy.ShapeSerializer, schema *smithy.Schema, 
 	s.CloseList()
 }
 
+func serializeDimensionDiscountList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.DimensionDiscount) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeDimensionLabelList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.DimensionLabel) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeDiscountRuleList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.DiscountRule) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -842,6 +1095,16 @@ func serializeOfferTermsList(s smithy.ShapeSerializer, schema *smithy.Schema, v 
 	s.CloseList()
 }
 
+func serializePaymentProtocolList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.PaymentProtocol) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializePaymentScheduleEntryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.PaymentScheduleEntry) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -863,6 +1126,24 @@ func serializePricingModelList(s smithy.ShapeSerializer, schema *smithy.Schema, 
 }
 
 func serializePricingUnitList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.PricingUnit) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePrincipalOfferTermsList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.PrincipalOfferTerm) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		serializePrincipalOfferTerm(s, schema.ListMember(), vv)
+	}
+	s.CloseList()
+}
+
+func serializeProductList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.DiscountProduct) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -1220,6 +1501,157 @@ func deserializeAmazonMachineImageSecurityGroupList(d smithy.ShapeDeserializer, 
 	})
 }
 
+func deserializeApiAccessConfigurationList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ApiAccessConfiguration) error {
+	*v = make([]types.ApiAccessConfiguration, 0)
+	var vv types.ApiAccessConfiguration
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ApiAccessConfiguration
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := deserializeApiAccessConfiguration(d, s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeApiAuthorizationTypeList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ApiAuthorizationType) error {
+	*v = make([]types.ApiAuthorizationType, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ApiAuthorizationType
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, types.ApiAuthorizationType(vv))
+		return nil
+	})
+}
+
+func deserializeApiEndpointList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ApiEndpoint) error {
+	*v = make([]types.ApiEndpoint, 0)
+	var vv types.ApiEndpoint
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ApiEndpoint
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.ApiEndpoint{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeApiEndpointSchemaList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ApiEndpointSchema) error {
+	*v = make([]types.ApiEndpointSchema, 0)
+	var vv types.ApiEndpointSchema
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ApiEndpointSchema
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.ApiEndpointSchema{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeApiEndpointUrlParameterList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ApiEndpointUrlParameter) error {
+	*v = make([]types.ApiEndpointUrlParameter, 0)
+	var vv types.ApiEndpointUrlParameter
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ApiEndpointUrlParameter
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.ApiEndpointUrlParameter{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeApiIntegrationProtocolList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ApiIntegrationProtocol) error {
+	*v = make([]types.ApiIntegrationProtocol, 0)
+	var vv types.ApiIntegrationProtocol
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ApiIntegrationProtocol
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.ApiIntegrationProtocol{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeApiPaymentProtocolList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ApiPaymentProtocol) error {
+	*v = make([]types.ApiPaymentProtocol, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ApiPaymentProtocol
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, types.ApiPaymentProtocol(vv))
+		return nil
+	})
+}
+
 func deserializeAwsSupportedServiceList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.AwsSupportedService) error {
 	*v = make([]types.AwsSupportedService, 0)
 	var vv types.AwsSupportedService
@@ -1233,6 +1665,116 @@ func deserializeAwsSupportedServiceList(d smithy.ShapeDeserializer, s *smithy.Sc
 		}
 
 		vv = types.AwsSupportedService{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBatchGetErrorList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.BatchGetError) error {
+	*v = make([]types.BatchGetError, 0)
+	var vv types.BatchGetError
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.BatchGetError
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.BatchGetError{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBatchGetOfferRequestEntryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.BatchGetOfferRequestEntry) error {
+	*v = make([]types.BatchGetOfferRequestEntry, 0)
+	var vv types.BatchGetOfferRequestEntry
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.BatchGetOfferRequestEntry
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.BatchGetOfferRequestEntry{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBatchGetOfferResultList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.GetOfferResult) error {
+	*v = make([]types.GetOfferResult, 0)
+	var vv types.GetOfferResult
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.GetOfferResult
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.GetOfferResult{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBatchGetProductRequestEntryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.BatchGetProductRequestEntry) error {
+	*v = make([]types.BatchGetProductRequestEntry, 0)
+	var vv types.BatchGetProductRequestEntry
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.BatchGetProductRequestEntry
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.BatchGetProductRequestEntry{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBatchGetProductResultList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.GetProductResult) error {
+	*v = make([]types.GetProductResult, 0)
+	var vv types.GetProductResult
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.GetProductResult
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.GetProductResult{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
@@ -1373,6 +1915,28 @@ func deserializeDataArtifactList(d smithy.ShapeDeserializer, s *smithy.Schema, v
 	})
 }
 
+func deserializeDimensionDiscountList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.DimensionDiscount) error {
+	*v = make([]types.DimensionDiscount, 0)
+	var vv types.DimensionDiscount
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.DimensionDiscount
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.DimensionDiscount{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeDimensionLabelList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.DimensionLabel) error {
 	*v = make([]types.DimensionLabel, 0)
 	var vv types.DimensionLabel
@@ -1386,6 +1950,28 @@ func deserializeDimensionLabelList(d smithy.ShapeDeserializer, s *smithy.Schema,
 		}
 
 		vv = types.DimensionLabel{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeDiscountRuleList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.DiscountRule) error {
+	*v = make([]types.DiscountRule, 0)
+	var vv types.DiscountRule
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.DiscountRule
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.DiscountRule{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
@@ -1785,6 +2371,28 @@ func deserializeOfferTermsList(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 	})
 }
 
+func deserializePaymentProtocolList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.PaymentProtocol) error {
+	*v = make([]types.PaymentProtocol, 0)
+	var vv types.PaymentProtocol
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.PaymentProtocol
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.PaymentProtocol{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializePaymentScheduleEntryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.PaymentScheduleEntry) error {
 	*v = make([]types.PaymentScheduleEntry, 0)
 	var vv types.PaymentScheduleEntry
@@ -1842,6 +2450,49 @@ func deserializePricingUnitList(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 		}
 
 		vv = types.PricingUnit{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePrincipalOfferTermsList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.PrincipalOfferTerm) error {
+	*v = make([]types.PrincipalOfferTerm, 0)
+	var vv types.PrincipalOfferTerm
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.PrincipalOfferTerm
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := deserializePrincipalOfferTerm(d, s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeProductList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.DiscountProduct) error {
+	*v = make([]types.DiscountProduct, 0)
+	var vv types.DiscountProduct
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.DiscountProduct
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.DiscountProduct{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
