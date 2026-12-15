@@ -1,8 +1,0 @@
-{
-    "id": "d538e68b-83d8-4293-a98f-bc9c1c6ae545",
-    "type": "feature",
-    "description": "Enablement for AWS Config Configuration Recorder via Observability Admin Telemetry Rule for account and organization level.",
-    "modules": [
-        "service/observabilityadmin"
-    ]
-}

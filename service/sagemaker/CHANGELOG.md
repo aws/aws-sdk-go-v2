@@ -1,3 +1,9 @@
+# v1.299.0 (2026-12-15)
+
+* **Feature**: Adds EventBridgeConfiguration to the ApplicationConfig of SageMaker Partner AI Apps, so customers can choose the Amazon EventBridge event bus that a Comet app publishes alert events to.
+* **Dependency Update**: Update to smithy-go v1.31.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.298.0 (2026-12-14)
 
 * **Feature**: Add new cred caching refresh/invalidate behavior for in scope credential providers

@@ -1,8 +1,0 @@
-{
-    "id": "49b17afa-2d6a-4b90-bee0-5d347703fc36",
-    "type": "feature",
-    "description": "Deprecated the AppRegistryArn field in the GetApplication request and in the Application object. Use ApplicationId or ApplicationArn in requests, and Id or Arn in responses.",
-    "modules": [
-        "service/ssmsap"
-    ]
-}

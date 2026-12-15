@@ -1,8 +1,0 @@
-{
-    "id": "b341c227-c9ac-4b4e-9a93-48d342265ce5",
-    "type": "feature",
-    "description": "This release adds ChannelsConfig to UpdateTrafficDistribution and GetTrafficDistribution, and CaseReferenceId, a unique identifier for a case, to the CaseEntry object in the Cases field of the Contact object returned by DescribeContact.",
-    "modules": [
-        "service/connect"
-    ]
-}

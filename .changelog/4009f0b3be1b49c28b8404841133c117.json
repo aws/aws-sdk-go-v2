@@ -1,8 +1,0 @@
-{
-    "id": "4009f0b3-be1b-49c2-8b84-04841133c117",
-    "type": "feature",
-    "description": "Adds NullCount and TailCount to DistributionData in AWS Glue Data Quality results. NullCount reports the number of null values in the column, and TailCount reports the number of values outside the listed categories of a categorical distribution.",
-    "modules": [
-        "service/glue"
-    ]
-}

@@ -1,8 +1,0 @@
-{
-    "id": "94e22bf8-3d07-4b62-b98b-7bef0e4cb3d2",
-    "type": "feature",
-    "description": "Added GetPrincipalOffer and GetPrincipalOfferTerms APIs to retrieve principal offers and their terms, and BatchGetProduct and BatchGetOffer APIs for batch retrieval.ListPurchaseOptions now returns principal offers, GetOfferTerms added commitment terms, and ListFulfillmentOptions added access models.",
-    "modules": [
-        "service/marketplacediscovery"
-    ]
-}

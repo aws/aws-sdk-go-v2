@@ -1,3 +1,9 @@
+# v1.181.0 (2026-12-15)
+
+* **Feature**: Adds NullCount and TailCount to DistributionData in AWS Glue Data Quality results. NullCount reports the number of null values in the column, and TailCount reports the number of values outside the listed categories of a categorical distribution.
+* **Dependency Update**: Update to smithy-go v1.31.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.180.0 (2026-12-14)
 
 * **Feature**: Add new cred caching refresh/invalidate behavior for in scope credential providers

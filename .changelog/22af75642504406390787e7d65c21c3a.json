@@ -1,8 +1,0 @@
-{
-    "id": "22af7564-2504-4063-9078-7e7d65c21c3a",
-    "type": "bugfix",
-    "description": "Remove the S3 Express session token, SSE-C customer key, and SSO bearer token headers, in addition to X-Amz-Security-Token, when a 307 or 308 redirect leaves the original host, and keep them removed on later redirects in the chain.",
-    "modules": [
-        "."
-    ]
-}

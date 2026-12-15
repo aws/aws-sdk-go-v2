@@ -1,3 +1,9 @@
+# v1.79.0 (2026-12-15)
+
+* **Feature**: Adds WNO (Workspace Network Optimizer) Stack Level Setting to Workspaces Applications
+* **Dependency Update**: Update to smithy-go v1.31.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.78.0 (2026-12-14)
 
 * **Feature**: Add new cred caching refresh/invalidate behavior for in scope credential providers

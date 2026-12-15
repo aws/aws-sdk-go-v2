@@ -1,8 +1,0 @@
-{
-    "id": "f206b645-525e-4bdf-8fd7-90472481d5a3",
-    "type": "feature",
-    "description": "This release enhances the ListEntities API to support  EntityId, Name, ReleaseDate, AvailabilityEndDate, BuyerAccounts, State, LastModifiedDate, TargetAgreementId, TargetAgreementIntent, AcceptanceStrategy  filters for the Principal Offer entity type.",
-    "modules": [
-        "service/marketplacecatalog"
-    ]
-}

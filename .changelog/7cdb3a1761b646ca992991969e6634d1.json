@@ -1,8 +1,0 @@
-{
-    "id": "7cdb3a17-61b6-46ca-9929-91969e6634d1",
-    "type": "feature",
-    "description": "This release adds the UpdateSecurityHubV2 operation to change a  Security Hub plan, and adds the SecurityHubPlan parameter to the EnableSecurityHubV2 and DescribeSecurityHubV2 operations.",
-    "modules": [
-        "service/securityhub"
-    ]
-}

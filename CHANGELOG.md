@@ -1,3 +1,63 @@
+# Release (2026-12-15)
+
+## General Highlights
+* **Dependency Update**: Update to smithy-go v1.31.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2`: v1.51.0
+  * **Feature**: Deprecate the `aws/protocol/ec2query`, `aws/protocol/xml`, `aws/protocol/restjson`, `aws/protocol/eventstream` and `aws/protocol/eventstream/eventstreamapi` packages and the S3 XML error helpers in `service/internal/s3shared`. Generated clients no longer use them.
+  * **Bug Fix**: Remove the S3 Express session token, SSE-C customer key, and SSO bearer token headers, in addition to X-Amz-Security-Token, when a 307 or 308 redirect leaves the original host, and keep them removed on later redirects in the chain.
+  * **Bug Fix**: Serialize the `ttl` in the `amz-sdk-request` header as UTC. Previously it was formatted in the context deadline's location (typically local time) while carrying a `Z` suffix.
+* `github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream`: [v1.8.0](aws/protocol/eventstream/CHANGELOG.md#v180-2026-12-15)
+  * **Feature**: Deprecate the `aws/protocol/ec2query`, `aws/protocol/xml`, `aws/protocol/restjson`, `aws/protocol/eventstream` and `aws/protocol/eventstream/eventstreamapi` packages and the S3 XML error helpers in `service/internal/s3shared`. Generated clients no longer use them.
+* `github.com/aws/aws-sdk-go-v2/config`: [v1.34.1](config/CHANGELOG.md#v1341-2026-12-15)
+  * **Bug Fix**: Treat a shared config or credentials file path that is a directory as a missing file, instead of failing `LoadDefaultConfig` with a `read all` error.
+* `github.com/aws/aws-sdk-go-v2/service/appstream`: [v1.79.0](service/appstream/CHANGELOG.md#v1790-2026-12-15)
+  * **Feature**: Adds WNO (Workspace Network Optimizer) Stack Level Setting to Workspaces Applications
+* `github.com/aws/aws-sdk-go-v2/service/bedrockagentcore`: [v1.65.0](service/bedrockagentcore/CHANGELOG.md#v1650-2026-12-15)
+  * **Feature**: Adds enableScopeDiscovery to the shared OAuth credential provider configuration. Scope discovery isn't supported for outbound authentication from a harness to a gateway.
+* `github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol`: [v1.89.0](service/bedrockagentcorecontrol/CHANGELOG.md#v1890-2026-12-15)
+  * **Feature**: Adds listingFailureMode to gateway MCP configurations to skip targets that fail during list operations. Adds enableScopeDiscovery to discover the OAuth scopes that an MCP server target requires.
+* `github.com/aws/aws-sdk-go-v2/service/coda`: [v1.0.0](service/coda/CHANGELOG.md#v100-2026-12-15)
+  * **Release**: New AWS service client module
+  * **Feature**: Introducing AWS IAM CODA, a multi-account access service that lets service providers operate across customer accounts and AWS Organizations through customer-approved delegations.
+* `github.com/aws/aws-sdk-go-v2/service/codaaccess`: [v1.0.0](service/codaaccess/CHANGELOG.md#v100-2026-12-15)
+  * **Release**: New AWS service client module
+  * **Feature**: Introducing AWS IAM CODA Access, which gives service providers scoped, short-term access to the customer accounts delegated to them, with CloudTrail audit visibility.
+* `github.com/aws/aws-sdk-go-v2/service/connect`: [v1.224.0](service/connect/CHANGELOG.md#v12240-2026-12-15)
+  * **Feature**: This release adds ChannelsConfig to UpdateTrafficDistribution and GetTrafficDistribution, and CaseReferenceId, a unique identifier for a case, to the CaseEntry object in the Cases field of the Contact object returned by DescribeContact.
+* `github.com/aws/aws-sdk-go-v2/service/devopsagent`: [v1.29.0](service/devopsagent/CHANGELOG.md#v1290-2026-12-15)
+  * **Feature**: Adds notification policies. Set notificationPolicy on AssociateService or UpdateAssociation to turn off an integration's notifications or filter them by priority, triage outcome and source.
+* `github.com/aws/aws-sdk-go-v2/service/glue`: [v1.181.0](service/glue/CHANGELOG.md#v11810-2026-12-15)
+  * **Feature**: Adds NullCount and TailCount to DistributionData in AWS Glue Data Quality results. NullCount reports the number of null values in the column, and TailCount reports the number of values outside the listed categories of a categorical distribution.
+* `github.com/aws/aws-sdk-go-v2/service/internal/s3shared`: [v1.21.0](service/internal/s3shared/CHANGELOG.md#v1210-2026-12-15)
+  * **Feature**: Deprecate the `aws/protocol/ec2query`, `aws/protocol/xml`, `aws/protocol/restjson`, `aws/protocol/eventstream` and `aws/protocol/eventstream/eventstreamapi` packages and the S3 XML error helpers in `service/internal/s3shared`. Generated clients no longer use them.
+* `github.com/aws/aws-sdk-go-v2/service/marketplaceagreement`: [v1.37.0](service/marketplaceagreement/CHANGELOG.md#v1370-2026-12-15)
+  * **Feature**: Support for PrincipalPurchaseAgreement type and Commitment term
+* `github.com/aws/aws-sdk-go-v2/service/marketplacecatalog`: [v1.59.0](service/marketplacecatalog/CHANGELOG.md#v1590-2026-12-15)
+  * **Feature**: This release enhances the ListEntities API to support  EntityId, Name, ReleaseDate, AvailabilityEndDate, BuyerAccounts, State, LastModifiedDate, TargetAgreementId, TargetAgreementIntent, AcceptanceStrategy  filters for the Principal Offer entity type.
+* `github.com/aws/aws-sdk-go-v2/service/marketplacediscovery`: [v1.18.0](service/marketplacediscovery/CHANGELOG.md#v1180-2026-12-15)
+  * **Feature**: Added GetPrincipalOffer and GetPrincipalOfferTerms APIs to retrieve principal offers and their terms, and BatchGetProduct and BatchGetOffer APIs for batch retrieval.ListPurchaseOptions now returns principal offers, GetOfferTerms added commitment terms, and ListFulfillmentOptions added access models.
+* `github.com/aws/aws-sdk-go-v2/service/observabilityadmin`: [v1.38.0](service/observabilityadmin/CHANGELOG.md#v1380-2026-12-15)
+  * **Feature**: Enablement for AWS Config Configuration Recorder via Observability Admin Telemetry Rule for account and organization level.
+* `github.com/aws/aws-sdk-go-v2/service/pinpointsmsvoicev2`: [v1.45.0](service/pinpointsmsvoicev2/CHANGELOG.md#v1450-2026-12-15)
+  * **Feature**: Added the PartiallyApproved value to RegistrationVersionStatus, which indicates that some, but not all, carriers approved the registration. Added the Archived value to RegistrationStatus, which is used to mark a registration which has not had any activity for a long period of time.
+* `github.com/aws/aws-sdk-go-v2/service/rds`: [v1.139.0](service/rds/CHANGELOG.md#v11390-2026-12-15)
+  * **Feature**: Adds the KmsKeyId parameter to RestoreDbInstanceFromDbSnapshot and RestoreDbInstanceToPointInTime RDS APIs. This will allow for applicable source snapshot resources to specify a different encryption context onto the restoring target instance, independent of the original encryption context and key.
+* `github.com/aws/aws-sdk-go-v2/service/s3`: [v1.119.1](service/s3/CHANGELOG.md#v11191-2026-12-15)
+  * **Bug Fix**: Fix deserialization of flattened lists and maps dropping earlier elements when other members are interleaved between them in the response, such as `ListObjectVersions` dropping `Version` elements that precede a `DeleteMarker`.
+* `github.com/aws/aws-sdk-go-v2/service/s3control`: [v1.84.1](service/s3control/CHANGELOG.md#v1841-2026-12-15)
+  * **Bug Fix**: Fix deserialization of flattened lists and maps dropping earlier elements when other members are interleaved between them in the response, such as `ListObjectVersions` dropping `Version` elements that precede a `DeleteMarker`.
+* `github.com/aws/aws-sdk-go-v2/service/sagemaker`: [v1.299.0](service/sagemaker/CHANGELOG.md#v12990-2026-12-15)
+  * **Feature**: Adds EventBridgeConfiguration to the ApplicationConfig of SageMaker Partner AI Apps, so customers can choose the Amazon EventBridge event bus that a Comet app publishes alert events to.
+* `github.com/aws/aws-sdk-go-v2/service/securityhub`: [v1.91.0](service/securityhub/CHANGELOG.md#v1910-2026-12-15)
+  * **Feature**: This release adds the UpdateSecurityHubV2 operation to change a  Security Hub plan, and adds the SecurityHubPlan parameter to the EnableSecurityHubV2 and DescribeSecurityHubV2 operations.
+* `github.com/aws/aws-sdk-go-v2/service/sqs`: [v1.55.1](service/sqs/CHANGELOG.md#v1551-2026-12-15)
+  * **Bug Fix**: Fix deserialization of flattened lists and maps dropping earlier elements when other members are interleaved between them in the response, such as `ListObjectVersions` dropping `Version` elements that precede a `DeleteMarker`.
+* `github.com/aws/aws-sdk-go-v2/service/ssmsap`: [v1.38.0](service/ssmsap/CHANGELOG.md#v1380-2026-12-15)
+  * **Feature**: Deprecated the AppRegistryArn field in the GetApplication request and in the Application object. Use ApplicationId or ApplicationArn in requests, and Id or Arn in responses.
+
 # Release (2026-12-14)
 
 ## General Highlights

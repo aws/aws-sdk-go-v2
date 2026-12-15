@@ -1,8 +1,0 @@
-{
-    "id": "55e228c8-6080-4a6f-8753-2605e7b44518",
-    "type": "feature",
-    "description": "Adds notification policies. Set notificationPolicy on AssociateService or UpdateAssociation to turn off an integration's notifications or filter them by priority, triage outcome and source.",
-    "modules": [
-        "service/devopsagent"
-    ]
-}

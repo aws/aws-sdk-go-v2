@@ -1,8 +1,0 @@
-{
-    "id": "5a3bc5f8-632a-45a8-a211-d03ed7185073",
-    "type": "feature",
-    "description": "Adds enableScopeDiscovery to the shared OAuth credential provider configuration. Scope discovery isn't supported for outbound authentication from a harness to a gateway.",
-    "modules": [
-        "service/bedrockagentcore"
-    ]
-}
