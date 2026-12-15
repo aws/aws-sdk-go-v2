@@ -1,0 +1,53 @@
+name: Notify
+
+on:
+  issues:
+    types:
+      - opened
+      - closed
+  issue_comment:
+    types:
+      - created
+  pull_request:
+    types:
+      - opened
+      - closed
+      - ready_for_review
+
+permissions: {}
+
+jobs:
+  notify:
+    name: Notify
+    if: >-
+      github.repository == 'aws/aws-sdk-go-v2' &&
+      (github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # exchanged for AWS credentials that can only send to the events queue
+    steps:
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::798070830813:role/sdk-github-notifier
+          aws-region: us-west-2
+
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          QUEUE_URL: https://sqs.us-west-2.amazonaws.com/798070830813/sdk-github-events
+        with:
+          script: |
+            const payload = context.payload;
+            const message = {
+              repo: `${context.repo.owner}/${context.repo.repo}`,
+              event: context.eventName,
+              action: payload.action,
+              number: (payload.issue ?? payload.pull_request).number,
+              commentId: payload.comment?.id,
+            };
+
+            await exec.exec('aws', [
+              'sqs', 'send-message',
+              '--queue-url', process.env.QUEUE_URL,
+              '--message-body', JSON.stringify(message),
+            ]);
