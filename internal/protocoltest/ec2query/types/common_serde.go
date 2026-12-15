@@ -148,7 +148,9 @@ func serializeTimestampList(s smithy.ShapeSerializer, schema *smithy.Schema, v [
 }
 
 func deserializeListWithMemberNamespace(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
-	*v = make([]string, 0)
+	if *v == nil {
+		*v = make([]string, 0)
+	}
 	var vv string
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -169,7 +171,9 @@ func deserializeListWithMemberNamespace(d smithy.ShapeDeserializer, s *smithy.Sc
 }
 
 func deserializeListWithNamespace(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
-	*v = make([]string, 0)
+	if *v == nil {
+		*v = make([]string, 0)
+	}
 	var vv string
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -211,7 +215,9 @@ func deserializeListWithXmlName(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 }
 
 func deserializeRenamedListMembers(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
-	*v = make([]string, 0)
+	if *v == nil {
+		*v = make([]string, 0)
+	}
 	var vv string
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {

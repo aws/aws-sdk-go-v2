@@ -169,7 +169,9 @@ func serializeTagKeyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []st
 }
 
 func deserializeActionNameList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
-	*v = make([]string, 0)
+	if *v == nil {
+		*v = make([]string, 0)
+	}
 	var vv string
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -190,7 +192,9 @@ func deserializeActionNameList(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 }
 
 func deserializeAttributeNameList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]QueueAttributeName) error {
-	*v = make([]QueueAttributeName, 0)
+	if *v == nil {
+		*v = make([]QueueAttributeName, 0)
+	}
 	var vv string
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -211,7 +215,9 @@ func deserializeAttributeNameList(d smithy.ShapeDeserializer, s *smithy.Schema, 
 }
 
 func deserializeAWSAccountIdList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
-	*v = make([]string, 0)
+	if *v == nil {
+		*v = make([]string, 0)
+	}
 	var vv string
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -232,7 +238,9 @@ func deserializeAWSAccountIdList(d smithy.ShapeDeserializer, s *smithy.Schema, v
 }
 
 func deserializeBatchResultErrorEntryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]BatchResultErrorEntry) error {
-	*v = make([]BatchResultErrorEntry, 0)
+	if *v == nil {
+		*v = make([]BatchResultErrorEntry, 0)
+	}
 	var vv BatchResultErrorEntry
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -254,7 +262,9 @@ func deserializeBatchResultErrorEntryList(d smithy.ShapeDeserializer, s *smithy.
 }
 
 func deserializeBinaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[][]byte) error {
-	*v = make([][]byte, 0)
+	if *v == nil {
+		*v = make([][]byte, 0)
+	}
 	var vv []byte
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -275,7 +285,9 @@ func deserializeBinaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[][]
 }
 
 func deserializeChangeMessageVisibilityBatchRequestEntryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]ChangeMessageVisibilityBatchRequestEntry) error {
-	*v = make([]ChangeMessageVisibilityBatchRequestEntry, 0)
+	if *v == nil {
+		*v = make([]ChangeMessageVisibilityBatchRequestEntry, 0)
+	}
 	var vv ChangeMessageVisibilityBatchRequestEntry
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -297,7 +309,9 @@ func deserializeChangeMessageVisibilityBatchRequestEntryList(d smithy.ShapeDeser
 }
 
 func deserializeChangeMessageVisibilityBatchResultEntryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]ChangeMessageVisibilityBatchResultEntry) error {
-	*v = make([]ChangeMessageVisibilityBatchResultEntry, 0)
+	if *v == nil {
+		*v = make([]ChangeMessageVisibilityBatchResultEntry, 0)
+	}
 	var vv ChangeMessageVisibilityBatchResultEntry
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -319,7 +333,9 @@ func deserializeChangeMessageVisibilityBatchResultEntryList(d smithy.ShapeDeseri
 }
 
 func deserializeDeleteMessageBatchRequestEntryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DeleteMessageBatchRequestEntry) error {
-	*v = make([]DeleteMessageBatchRequestEntry, 0)
+	if *v == nil {
+		*v = make([]DeleteMessageBatchRequestEntry, 0)
+	}
 	var vv DeleteMessageBatchRequestEntry
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -341,7 +357,9 @@ func deserializeDeleteMessageBatchRequestEntryList(d smithy.ShapeDeserializer, s
 }
 
 func deserializeDeleteMessageBatchResultEntryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DeleteMessageBatchResultEntry) error {
-	*v = make([]DeleteMessageBatchResultEntry, 0)
+	if *v == nil {
+		*v = make([]DeleteMessageBatchResultEntry, 0)
+	}
 	var vv DeleteMessageBatchResultEntry
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -363,7 +381,9 @@ func deserializeDeleteMessageBatchResultEntryList(d smithy.ShapeDeserializer, s 
 }
 
 func deserializeListMessageMoveTasksResultEntryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]ListMessageMoveTasksResultEntry) error {
-	*v = make([]ListMessageMoveTasksResultEntry, 0)
+	if *v == nil {
+		*v = make([]ListMessageMoveTasksResultEntry, 0)
+	}
 	var vv ListMessageMoveTasksResultEntry
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -385,7 +405,9 @@ func deserializeListMessageMoveTasksResultEntryList(d smithy.ShapeDeserializer, 
 }
 
 func deserializeMessageAttributeNameList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
-	*v = make([]string, 0)
+	if *v == nil {
+		*v = make([]string, 0)
+	}
 	var vv string
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -406,7 +428,9 @@ func deserializeMessageAttributeNameList(d smithy.ShapeDeserializer, s *smithy.S
 }
 
 func deserializeMessageList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Message) error {
-	*v = make([]Message, 0)
+	if *v == nil {
+		*v = make([]Message, 0)
+	}
 	var vv Message
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -428,7 +452,9 @@ func deserializeMessageList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]M
 }
 
 func deserializeMessageSystemAttributeList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]MessageSystemAttributeName) error {
-	*v = make([]MessageSystemAttributeName, 0)
+	if *v == nil {
+		*v = make([]MessageSystemAttributeName, 0)
+	}
 	var vv string
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -449,7 +475,9 @@ func deserializeMessageSystemAttributeList(d smithy.ShapeDeserializer, s *smithy
 }
 
 func deserializeQueueUrlList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
-	*v = make([]string, 0)
+	if *v == nil {
+		*v = make([]string, 0)
+	}
 	var vv string
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -470,7 +498,9 @@ func deserializeQueueUrlList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]
 }
 
 func deserializeSendMessageBatchRequestEntryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]SendMessageBatchRequestEntry) error {
-	*v = make([]SendMessageBatchRequestEntry, 0)
+	if *v == nil {
+		*v = make([]SendMessageBatchRequestEntry, 0)
+	}
 	var vv SendMessageBatchRequestEntry
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -492,7 +522,9 @@ func deserializeSendMessageBatchRequestEntryList(d smithy.ShapeDeserializer, s *
 }
 
 func deserializeSendMessageBatchResultEntryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]SendMessageBatchResultEntry) error {
-	*v = make([]SendMessageBatchResultEntry, 0)
+	if *v == nil {
+		*v = make([]SendMessageBatchResultEntry, 0)
+	}
 	var vv SendMessageBatchResultEntry
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -514,7 +546,9 @@ func deserializeSendMessageBatchResultEntryList(d smithy.ShapeDeserializer, s *s
 }
 
 func deserializeStringList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
-	*v = make([]string, 0)
+	if *v == nil {
+		*v = make([]string, 0)
+	}
 	var vv string
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -535,7 +569,9 @@ func deserializeStringList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]st
 }
 
 func deserializeTagKeyList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
-	*v = make([]string, 0)
+	if *v == nil {
+		*v = make([]string, 0)
+	}
 	var vv string
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -605,7 +641,9 @@ func serializeTagMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[stri
 }
 
 func deserializeMessageBodyAttributeMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]MessageAttributeValue) error {
-	*v = make(map[string]MessageAttributeValue)
+	if *v == nil {
+		*v = make(map[string]MessageAttributeValue)
+	}
 	var vv MessageAttributeValue
 	return smithy.ReadMap(d, s, func(k string) error {
 		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
@@ -627,7 +665,9 @@ func deserializeMessageBodyAttributeMap(d smithy.ShapeDeserializer, s *smithy.Sc
 }
 
 func deserializeMessageBodySystemAttributeMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]MessageSystemAttributeValue) error {
-	*v = make(map[string]MessageSystemAttributeValue)
+	if *v == nil {
+		*v = make(map[string]MessageSystemAttributeValue)
+	}
 	var vv MessageSystemAttributeValue
 	return smithy.ReadMap(d, s, func(k string) error {
 		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
@@ -649,7 +689,9 @@ func deserializeMessageBodySystemAttributeMap(d smithy.ShapeDeserializer, s *smi
 }
 
 func deserializeMessageSystemAttributeMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]string) error {
-	*v = make(map[string]string)
+	if *v == nil {
+		*v = make(map[string]string)
+	}
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
 		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
@@ -670,7 +712,9 @@ func deserializeMessageSystemAttributeMap(d smithy.ShapeDeserializer, s *smithy.
 }
 
 func deserializeQueueAttributeMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]string) error {
-	*v = make(map[string]string)
+	if *v == nil {
+		*v = make(map[string]string)
+	}
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
 		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
@@ -691,7 +735,9 @@ func deserializeQueueAttributeMap(d smithy.ShapeDeserializer, s *smithy.Schema, 
 }
 
 func deserializeTagMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]string) error {
-	*v = make(map[string]string)
+	if *v == nil {
+		*v = make(map[string]string)
+	}
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
 		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
