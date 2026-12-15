@@ -7,24 +7,29 @@
 //
 // # Generate methods with go generate
 //
-// Install the command:
+// Add the command to your module as a tool (Go 1.24 or later):
 //
-//	go install github.com/aws/aws-sdk-go-v2/x/tools/cmd/reflectionless@latest
+//	go get -tool github.com/aws/aws-sdk-go-v2/x/tools/cmd/reflectionless@latest
+//
+// The module's go.mod has replace directives for local development in the SDK
+// repository, so `go install` and `go run` with a version suffix reject it.
+// Tool dependencies ignore those directives.
 //
 // Add a go:generate directive to a Go file in the package with the model. The
 // command reads the source filename from go generate and writes the generated
-// file beside it by default:
+// file beside it:
 //
-//	//go:generate reflectionless
+//	//go:generate go tool reflectionless
 //
 // Run generation from the module root with `go generate ./...`. Choose a
 // target in the directive:
 //
-//   - `//go:generate reflectionless` generates DynamoDB methods (the default).
-//   - `//go:generate reflectionless -target streams` generates DynamoDB Streams
-//     methods.
-//   - `//go:generate reflectionless -target dynamodb,streams` generates both
-//     method sets.
+//   - `//go:generate go tool reflectionless` generates DynamoDB methods (the
+//     default).
+//   - `//go:generate go tool reflectionless -target streams` generates DynamoDB
+//     Streams methods.
+//   - `//go:generate go tool reflectionless -target dynamodb,streams` generates
+//     both method sets.
 //
 // A model can combine directly generated fields with SDK-supported custom
 // types. For example, scalar and slice fields are handled by generated code;

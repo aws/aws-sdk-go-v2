@@ -1,24 +1,24 @@
 # Reflectionless examples
 
-Install the published command with
-`go install github.com/aws/aws-sdk-go-v2/x/tools/cmd/reflectionless@latest`. Add a
-directive to a model source file, then run `go generate ./...` from the module
-root. The default target generates DynamoDB methods:
+Add the command to your module as a tool (Go 1.24 or later) with
+`go get -tool github.com/aws/aws-sdk-go-v2/x/tools/cmd/reflectionless@latest`.
+Add a directive to a model source file, then run `go generate ./...` from the
+module root. The default target generates DynamoDB methods:
 
 ```go
-//go:generate reflectionless
+//go:generate go tool reflectionless
 ```
 
 To generate DynamoDB Streams methods only, use:
 
 ```go
-//go:generate reflectionless -target streams
+//go:generate go tool reflectionless -target streams
 ```
 
 To generate both method sets, use:
 
 ```go
-//go:generate reflectionless -target dynamodb,streams
+//go:generate go tool reflectionless -target dynamodb,streams
 ```
 
 - `data_types.go` shows all directly supported scalar types: strings, booleans,
