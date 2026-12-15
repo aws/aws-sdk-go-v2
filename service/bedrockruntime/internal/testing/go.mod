@@ -7,7 +7,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.31
 	github.com/aws/aws-sdk-go-v2/service/bedrockruntime v1.66.0
 	github.com/aws/aws-sdk-go-v2/service/internal/eventstreamtesting v1.7.31
-	github.com/aws/smithy-go v1.30.1
+	github.com/aws/smithy-go v1.31.0
 )
 
 require (

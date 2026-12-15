@@ -1,7 +1,0 @@
-POST /service/RpcV2JsonProtocol/operation/RpcV2JsonDenseMaps
-
-Accept: application/json
-Content-Type: application/json
-Smithy-Protocol: rpc-v2-json
-
-{"denseBooleanMap":{"key0":true},"denseNumberMap":{"key0":1},"denseSetMap":{"key0":["__Member__","__Member__"]},"denseStringMap":{"key0":"__Value__"},"denseStructMap":{"key0":{"hi":"__Hi__"}}}

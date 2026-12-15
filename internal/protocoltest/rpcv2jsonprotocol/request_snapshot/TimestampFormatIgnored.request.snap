@@ -1,7 +1,0 @@
-POST /service/RpcV2JsonProtocol/operation/TimestampFormatIgnored
-
-Accept: application/json
-Content-Type: application/json
-Smithy-Protocol: rpc-v2-json
-
-{"dateTime":946684800,"epochSeconds":946684800,"httpDate":946684800,"normal":946684800}

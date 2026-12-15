@@ -1,7 +1,0 @@
-POST /service/RpcV2JsonProtocol/operation/RpcV2JsonLists
-
-Accept: application/json
-Content-Type: application/json
-Smithy-Protocol: rpc-v2-json
-
-{"blobList":["YmxvYg==","YmxvYg=="],"booleanList":[true,true],"enumList":["Foo","Foo"],"intEnumList":[1,1],"integerList":[1,1],"nestedStringList":[["__Member__","__Member__"],["__Member__","__Member__"]],"stringList":["__Member__","__Member__"],"stringSet":["__Member__","__Member__"],"structureList":[{"a":"__A__","b":"__B__"},{"a":"__A__","b":"__B__"}],"timestampList":[946684800,946684800]}
