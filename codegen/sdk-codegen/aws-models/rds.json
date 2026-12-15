@@ -8651,7 +8651,53 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Creates a data group in an Aurora DB cluster. A data group is a container for one or more databases in an Aurora DB cluster that you manage as a single unit.</p> <p>Creating a data group is asynchronous. The data group has the status <code>creating</code> until it becomes <code>active</code>.</p>"
+                "smithy.api#documentation": "<p>Creates a data group in an Aurora DB cluster. A data group is a container for one or more databases in an Aurora DB cluster that you manage as a single unit.</p> <p>Creating a data group is asynchronous. The data group has the status <code>creating</code> until it becomes <code>active</code>.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To create a data group in a DB cluster",
+                        "documentation": "The following AWS CLI example creates a data group named tenanta in the Aurora PostgreSQL DB cluster my-cluster. The data group is encrypted with its own AWS KMS key and has an endpoint named tenantaep.",
+                        "input": {
+                            "DBClusterIdentifier": "my-cluster",
+                            "DataGroupName": "tenanta",
+                            "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+                            "AdditionalEncryptionContext": {
+                                "team": "dev"
+                            },
+                            "EnableEndpoint": true,
+                            "DataGroupEndpointName": "tenantaep",
+                            "Tags": [
+                                {
+                                    "Key": "tenant",
+                                    "Value": "a"
+                                }
+                            ]
+                        },
+                        "output": {
+                            "DataGroup": {
+                                "DBClusterIdentifier": "my-cluster",
+                                "DataGroupName": "tenanta",
+                                "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+                                "DataGroupArn": "arn:aws:rds:aa-example-1:111122223333:data-group:dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+                                "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+                                "AdditionalEncryptionContext": {
+                                    "team": "dev"
+                                },
+                                "Status": "creating",
+                                "Endpoint": "tenantaep.abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+                                "ReaderEndpoint": "tenantaep.ro-abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+                                "HostedZoneId": "Z2R2ITUGPM61AM",
+                                "TagList": [
+                                    {
+                                        "Key": "tenant",
+                                        "Value": "a"
+                                    }
+                                ],
+                                "DataGroupCreateTime": "2026-12-02T17:20:20.629Z",
+                                "StorageEncryptionType": "sse-kms"
+                            }
+                        }
+                    }
+                ]
             }
         },
         "com.amazonaws.rds#CreateDataGroupMessage": {
@@ -10846,7 +10892,7 @@
                 "Status": {
                     "target": "com.amazonaws.rds#DBClusterGroupStatus",
                     "traits": {
-                        "smithy.api#documentation": "<p>The status of the DB cluster group.</p> <p>Valid Values:</p> <ul> <li> <p> <code>creating</code> - Amazon RDS is creating the DB cluster group.</p> </li> <li> <p> <code>available</code> - The DB cluster group is ready to use.</p> </li> <li> <p> <code>modifying</code> - Amazon RDS is applying a change to the DB cluster group.</p> </li> <li> <p> <code>deleting</code> - Amazon RDS is deleting the DB cluster group.</p> </li> <li> <p> <code>incompatible-restore</code> - Amazon RDS couldn't restore the DB cluster group.</p> </li> </ul>"
+                        "smithy.api#documentation": "<p>The status of the DB cluster group.</p> <p>Valid Values:</p> <ul> <li> <p> <code>creating</code> - Amazon RDS is creating the DB cluster group.</p> </li> <li> <p> <code>available</code> - The DB cluster group is ready to use.</p> </li> <li> <p> <code>modifying</code> - Amazon RDS is applying a change to the DB cluster group.</p> </li> <li> <p> <code>upgrading</code> - Amazon RDS is upgrading the DB cluster group.</p> </li> <li> <p> <code>deleting</code> - Amazon RDS is deleting the DB cluster group.</p> </li> <li> <p> <code>incompatible-restore</code> - Amazon RDS couldn't restore the DB cluster group.</p> </li> </ul>"
                     }
                 },
                 "Engine": {
@@ -11651,6 +11697,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "incompatible-restore"
+                    }
+                },
+                "UPGRADING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "upgrading"
                     }
                 }
             }
@@ -17886,7 +17938,40 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Deletes a data group. Before you delete a data group, drop the databases in it.</p> <p>You can delete a data group only when its status is <code>active</code>, <code>create-failed</code>, or <code>inaccessible-encryption-credentials</code>.</p>"
+                "smithy.api#documentation": "<p>Deletes a data group. Before you delete a data group, drop the databases in it.</p> <p>You can delete a data group only when its status is <code>active</code>, <code>create-failed</code>, or <code>inaccessible-encryption-credentials</code>.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To delete a data group",
+                        "documentation": "The following AWS CLI example deletes the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab.",
+                        "input": {
+                            "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab"
+                        },
+                        "output": {
+                            "DataGroup": {
+                                "DBClusterIdentifier": "my-cluster",
+                                "DataGroupName": "tenanta",
+                                "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+                                "DataGroupArn": "arn:aws:rds:aa-example-1:111122223333:data-group:dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+                                "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+                                "AdditionalEncryptionContext": {
+                                    "team": "dev"
+                                },
+                                "Status": "deleting",
+                                "Endpoint": "tenantaep.abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+                                "ReaderEndpoint": "tenantaep.ro-abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+                                "HostedZoneId": "Z2R2ITUGPM61AM",
+                                "TagList": [
+                                    {
+                                        "Key": "tenant",
+                                        "Value": "a"
+                                    }
+                                ],
+                                "DataGroupCreateTime": "2026-12-02T17:20:20.629Z",
+                                "StorageEncryptionType": "sse-kms"
+                            }
+                        }
+                    }
+                ]
             }
         },
         "com.amazonaws.rds#DeleteDataGroupMessage": {
@@ -18754,7 +18839,87 @@
                     "items": "Branches",
                     "pageSize": "MaxRecords"
                 },
-                "smithy.api#readonly": {}
+                "smithy.api#readonly": {},
+                "smithy.waiters#waitable": {
+                    "BranchAvailable": {
+                        "acceptors": [
+                            {
+                                "state": "success",
+                                "matcher": {
+                                    "output": {
+                                        "path": "Branches[].Status",
+                                        "expected": "available",
+                                        "comparator": "allStringEquals"
+                                    }
+                                }
+                            },
+                            {
+                                "state": "failure",
+                                "matcher": {
+                                    "output": {
+                                        "path": "Branches[].Status",
+                                        "expected": "deleting",
+                                        "comparator": "anyStringEquals"
+                                    }
+                                }
+                            },
+                            {
+                                "state": "failure",
+                                "matcher": {
+                                    "output": {
+                                        "path": "Branches[].Status",
+                                        "expected": "failed",
+                                        "comparator": "anyStringEquals"
+                                    }
+                                }
+                            },
+                            {
+                                "state": "failure",
+                                "matcher": {
+                                    "output": {
+                                        "path": "Branches[].Status",
+                                        "expected": "insufficient-capacity",
+                                        "comparator": "anyStringEquals"
+                                    }
+                                }
+                            },
+                            {
+                                "state": "failure",
+                                "matcher": {
+                                    "output": {
+                                        "path": "Branches[].Status",
+                                        "expected": "incompatible-network",
+                                        "comparator": "anyStringEquals"
+                                    }
+                                }
+                            }
+                        ],
+                        "minDelay": 1,
+                        "maxDelay": 60
+                    },
+                    "BranchDeleted": {
+                        "acceptors": [
+                            {
+                                "state": "success",
+                                "matcher": {
+                                    "output": {
+                                        "path": "length(Branches) == `0`",
+                                        "expected": "true",
+                                        "comparator": "booleanEquals"
+                                    }
+                                }
+                            },
+                            {
+                                "state": "success",
+                                "matcher": {
+                                    "errorType": "BranchNotFoundFault"
+                                }
+                            }
+                        ],
+                        "minDelay": 1,
+                        "maxDelay": 60
+                    }
+                }
             }
         },
         "com.amazonaws.rds#DescribeBranchesMessage": {
@@ -20121,6 +20286,31 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Returns information about the data groups in DB cluster snapshots.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To describe the data groups in a DB cluster snapshot",
+                        "documentation": "The following AWS CLI example describes the data groups in the DB cluster snapshot my-cluster-snapshot.",
+                        "input": {
+                            "DBClusterSnapshotIdentifier": "my-cluster-snapshot"
+                        },
+                        "output": {
+                            "DBClusterSnapshotDataGroups": [
+                                {
+                                    "DBClusterSnapshotIdentifier": "my-cluster-snapshot",
+                                    "DBClusterIdentifier": "my-cluster",
+                                    "DataGroupName": "tenanta",
+                                    "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+                                    "DBClusterSnapshotCreateTime": "2026-12-02T18:05:42.117Z",
+                                    "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+                                    "AdditionalEncryptionContext": {
+                                        "team": "dev"
+                                    },
+                                    "StorageEncryptionType": "sse-kms"
+                                }
+                            ]
+                        }
+                    }
+                ],
                 "smithy.api#paginated": {
                     "inputToken": "Marker",
                     "outputToken": "Marker",
@@ -22772,6 +22962,32 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Returns the times to which you can restore a data group.</p> <p>Specify <code>DataGroupIdentifier</code> to return the restore windows of a data group. To return only the restore window that contains a specific time, also specify <code>RestoreToTime</code>. Or specify <code>DBClusterAutomatedBackupsArn</code> and <code>RestoreToTime</code> to return the data groups that an automated backup contains at that time.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To describe the restore window of a data group",
+                        "documentation": "The following AWS CLI example describes the times that the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab can be restored to.",
+                        "input": {
+                            "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab"
+                        },
+                        "output": {
+                            "DataGroupRestoreWindows": [
+                                {
+                                    "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+                                    "DBClusterAutomatedBackupsArn": "arn:aws:rds:aa-example-1:111122223333:cluster-auto-backup:cluster-backup-EXAMPLEa1b2c3d4e5f6a7b8c9d0",
+                                    "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+                                    "StorageEncryptionType": "sse-kms",
+                                    "AdditionalEncryptionContext": {
+                                        "team": "dev"
+                                    },
+                                    "RestoreWindow": {
+                                        "EarliestTime": "2026-12-02T17:20:20.629Z",
+                                        "LatestTime": "2026-12-03T09:45:00.000Z"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ],
                 "smithy.api#paginated": {
                     "inputToken": "Marker",
                     "outputToken": "Marker",
@@ -22857,13 +23073,118 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Returns information about data groups.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To describe a data group",
+                        "documentation": "The following AWS CLI example describes the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab.",
+                        "input": {
+                            "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab"
+                        },
+                        "output": {
+                            "DataGroups": [
+                                {
+                                    "DBClusterIdentifier": "my-cluster",
+                                    "DataGroupName": "tenanta",
+                                    "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+                                    "DataGroupArn": "arn:aws:rds:aa-example-1:111122223333:data-group:dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+                                    "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+                                    "AdditionalEncryptionContext": {
+                                        "team": "dev"
+                                    },
+                                    "Status": "active",
+                                    "Endpoint": "tenantaep.abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+                                    "ReaderEndpoint": "tenantaep.ro-abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+                                    "HostedZoneId": "Z2R2ITUGPM61AM",
+                                    "TagList": [
+                                        {
+                                            "Key": "tenant",
+                                            "Value": "a"
+                                        }
+                                    ],
+                                    "DataGroupCreateTime": "2026-12-02T17:20:20.629Z",
+                                    "StorageEncryptionType": "sse-kms"
+                                }
+                            ]
+                        }
+                    }
+                ],
                 "smithy.api#paginated": {
                     "inputToken": "Marker",
                     "outputToken": "Marker",
                     "pageSize": "MaxRecords",
                     "items": "DataGroups"
                 },
-                "smithy.api#readonly": {}
+                "smithy.api#readonly": {},
+                "smithy.waiters#waitable": {
+                    "DataGroupActive": {
+                        "acceptors": [
+                            {
+                                "state": "success",
+                                "matcher": {
+                                    "output": {
+                                        "path": "DataGroups[].Status",
+                                        "expected": "active",
+                                        "comparator": "allStringEquals"
+                                    }
+                                }
+                            },
+                            {
+                                "state": "failure",
+                                "matcher": {
+                                    "output": {
+                                        "path": "DataGroups[].Status",
+                                        "expected": "create-failed",
+                                        "comparator": "anyStringEquals"
+                                    }
+                                }
+                            },
+                            {
+                                "state": "failure",
+                                "matcher": {
+                                    "output": {
+                                        "path": "DataGroups[].Status",
+                                        "expected": "inaccessible-encryption-credentials",
+                                        "comparator": "anyStringEquals"
+                                    }
+                                }
+                            },
+                            {
+                                "state": "failure",
+                                "matcher": {
+                                    "output": {
+                                        "path": "DataGroups[].Status",
+                                        "expected": "deleting",
+                                        "comparator": "anyStringEquals"
+                                    }
+                                }
+                            }
+                        ],
+                        "minDelay": 15,
+                        "maxDelay": 1800
+                    },
+                    "DataGroupDeleted": {
+                        "acceptors": [
+                            {
+                                "state": "success",
+                                "matcher": {
+                                    "output": {
+                                        "path": "length(DataGroups) == `0`",
+                                        "expected": "true",
+                                        "comparator": "booleanEquals"
+                                    }
+                                }
+                            },
+                            {
+                                "state": "success",
+                                "matcher": {
+                                    "errorType": "DataGroupNotFoundFault"
+                                }
+                            }
+                        ],
+                        "minDelay": 15,
+                        "maxDelay": 1800
+                    }
+                }
             }
         },
         "com.amazonaws.rds#DescribeDataGroupsMessage": {
@@ -31007,7 +31328,42 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Modifies the settings of a data group. You can enable the data group endpoint, rename it, or disable it.</p> <p>You can modify a data group only when its status is <code>active</code>. To move a data group to another DB cluster, use <code>MoveDataGroup</code>.</p>"
+                "smithy.api#documentation": "<p>Modifies the settings of a data group. You can enable the data group endpoint, rename it, or disable it.</p> <p>You can modify a data group only when its status is <code>active</code>. To move a data group to another DB cluster, use <code>MoveDataGroup</code>.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To enable the endpoint of a data group",
+                        "documentation": "The following AWS CLI example enables an endpoint named tenantaep for the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab.",
+                        "input": {
+                            "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+                            "EnableEndpoint": true,
+                            "DataGroupEndpointName": "tenantaep"
+                        },
+                        "output": {
+                            "DataGroup": {
+                                "DBClusterIdentifier": "my-cluster",
+                                "DataGroupName": "tenanta",
+                                "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+                                "DataGroupArn": "arn:aws:rds:aa-example-1:111122223333:data-group:dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+                                "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+                                "AdditionalEncryptionContext": {
+                                    "team": "dev"
+                                },
+                                "Status": "modifying",
+                                "Endpoint": "tenantaep.abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+                                "ReaderEndpoint": "tenantaep.ro-abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+                                "HostedZoneId": "Z2R2ITUGPM61AM",
+                                "TagList": [
+                                    {
+                                        "Key": "tenant",
+                                        "Value": "a"
+                                    }
+                                ],
+                                "DataGroupCreateTime": "2026-12-02T17:20:20.629Z",
+                                "StorageEncryptionType": "sse-kms"
+                            }
+                        }
+                    }
+                ]
             }
         },
         "com.amazonaws.rds#ModifyDataGroupMessage": {
@@ -31559,7 +31915,43 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Runs one step of moving a data group from its DB cluster to another Aurora DB cluster in the same Amazon Web Services account and Amazon Web Services Region.</p> <p>A move has two steps. First, run <code>prepare-move</code>. When the data group status is <code>ready-to-move</code>, run <code>execute-move</code> with the same target DB cluster to complete the move. To cancel a move before you execute it, run <code>cancel-move</code>.</p>"
+                "smithy.api#documentation": "<p>Runs one step of moving a data group from its DB cluster to another Aurora DB cluster in the same Amazon Web Services account and Amazon Web Services Region.</p> <p>A move has two steps. First, run <code>prepare-move</code>. When the data group status is <code>ready-to-move</code>, run <code>execute-move</code> with the same target DB cluster to complete the move. To cancel a move before you execute it, run <code>cancel-move</code>.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To prepare to move a data group to another DB cluster",
+                        "documentation": "The following AWS CLI example prepares to move the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab from the DB cluster my-cluster to the DB cluster my-target-cluster. Preparing the move typically takes a few minutes. When the data group status is ready-to-move, run the command again with the execute-move operation to complete the move.",
+                        "input": {
+                            "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+                            "MoveOperation": "prepare-move",
+                            "TargetDBClusterIdentifier": "my-target-cluster"
+                        },
+                        "output": {
+                            "DataGroup": {
+                                "DBClusterIdentifier": "my-cluster",
+                                "TargetDBClusterIdentifier": "my-target-cluster",
+                                "DataGroupName": "tenanta",
+                                "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+                                "DataGroupArn": "arn:aws:rds:aa-example-1:111122223333:data-group:dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+                                "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+                                "AdditionalEncryptionContext": {
+                                    "team": "dev"
+                                },
+                                "Status": "preparing-for-move",
+                                "Endpoint": "tenantaep.abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+                                "ReaderEndpoint": "tenantaep.ro-abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+                                "HostedZoneId": "Z2R2ITUGPM61AM",
+                                "TagList": [
+                                    {
+                                        "Key": "tenant",
+                                        "Value": "a"
+                                    }
+                                ],
+                                "DataGroupCreateTime": "2026-12-02T17:20:20.629Z",
+                                "StorageEncryptionType": "sse-kms"
+                            }
+                        }
+                    }
+                ]
             }
         },
         "com.amazonaws.rds#MoveDataGroupMessage": {
@@ -36967,6 +37359,12 @@
                         "smithy.api#documentation": "<p>Tags to assign to resources associated with the DB instance.</p> <p>Valid Values: </p> <ul> <li> <p> <code>auto-backup</code> - The DB instance's automated backup.</p> </li> </ul>"
                     }
                 },
+                "KmsKeyId": {
+                    "target": "com.amazonaws.rds#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services KMS key identifier to use to encrypt the restored DB instance.</p> <p>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. To use a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN.</p> <p>If you specify a value for the <code>KmsKeyId</code> parameter, Amazon RDS encrypts the restored DB instance with the specified KMS key. You can use this parameter to do the following:</p> <ul> <li> <p>Encrypt a DB instance that you restore from an unencrypted DB snapshot.</p> </li> <li> <p>Re-encrypt the restored DB instance with a different KMS key from the one that encrypts the DB snapshot.</p> </li> </ul> <p>If you don't specify a value for the <code>KmsKeyId</code> parameter, the following occurs:</p> <ul> <li> <p>If the DB snapshot in <code>DBSnapshotIdentifier</code> is encrypted, then Amazon RDS encrypts the restored DB instance with the KMS key that was used to encrypt the DB snapshot.</p> </li> <li> <p>If the DB snapshot in <code>DBSnapshotIdentifier</code> isn't encrypted, then the restored DB instance isn't encrypted.</p> </li> </ul> <note> <p>If you restore from an encrypted DB snapshot that's shared from another Amazon Web Services account, then you must specify a value for this parameter.</p> </note>"
+                    }
+                },
                 "ManageMasterUserPassword": {
                     "target": "com.amazonaws.rds#BooleanOptional",
                     "traits": {
@@ -37933,6 +38331,12 @@
                     "target": "com.amazonaws.rds#TagSpecificationList",
                     "traits": {
                         "smithy.api#documentation": "<p>Tags to assign to resources associated with the DB instance.</p> <p>Valid Values: </p> <ul> <li> <p> <code>auto-backup</code> - The DB instance's automated backup.</p> </li> </ul>"
+                    }
+                },
+                "KmsKeyId": {
+                    "target": "com.amazonaws.rds#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services KMS key identifier to use to encrypt the restored DB instance.</p> <p>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key.</p> <p>If you specify a value for the <code>KmsKeyId</code> parameter, Amazon RDS encrypts the restored DB instance with the specified KMS key. You can use this parameter to do the following:</p> <ul> <li> <p>Encrypt a DB instance that you restore from an unencrypted source DB instance or automated backup.</p> </li> <li> <p>Re-encrypt the restored DB instance with a different KMS key from the one that encrypts the source DB instance or automated backup.</p> </li> </ul> <p>If you don't specify a value for the <code>KmsKeyId</code> parameter, the following occurs:</p> <ul> <li> <p>If the source DB instance in <code>SourceDBInstanceIdentifier</code> is encrypted, then Amazon RDS encrypts the restored DB instance with the KMS key that was used to encrypt the source DB instance.</p> </li> <li> <p>If the source DB instance in <code>SourceDBInstanceIdentifier</code> isn't encrypted, then the restored DB instance isn't encrypted.</p> </li> </ul>"
                     }
                 },
                 "ManageMasterUserPassword": {

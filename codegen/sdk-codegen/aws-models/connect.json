@@ -8012,6 +8012,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>A friendly number for the case. Reference numbers are not guaranteed to be unique.</p>"
                     }
+                },
+                "CaseReferenceId": {
+                    "target": "com.amazonaws.connect#CaseReferenceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the case. Use this field to reference the case; it is stable and unique.</p>"
+                    }
                 }
             },
             "traits": {
@@ -8024,6 +8030,15 @@
                 "smithy.api#length": {
                     "min": 1,
                     "max": 36
+                }
+            }
+        },
+        "com.amazonaws.connect#CaseReferenceId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 50
                 }
             }
         },
@@ -8200,6 +8215,50 @@
                     "min": 0,
                     "max": 4
                 }
+            }
+        },
+        "com.amazonaws.connect#ChannelsConfig": {
+            "type": "structure",
+            "members": {
+                "Distributions": {
+                    "target": "com.amazonaws.connect#ChannelsDistributionList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The two Amazon Web Services Regions of the traffic distribution group and whether each one is enabled. The list must include each\n   Region exactly once, and at least one Region must be enabled.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The distribution of all channels, including queued callbacks, across the Amazon Web Services Regions of the\n   default traffic distribution group. Each Region is marked enabled or disabled.</p>\n         <note>\n            <p>The <code>ChannelsConfig</code> distribution is available only on a default\n    <code>TrafficDistributionGroup</code>.</p>\n         </note>"
+            }
+        },
+        "com.amazonaws.connect#ChannelsDistribution": {
+            "type": "structure",
+            "members": {
+                "Region": {
+                    "target": "com.amazonaws.connect#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region that this channels distribution applies to.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Enabled": {
+                    "target": "com.amazonaws.connect#Boolean",
+                    "traits": {
+                        "smithy.api#default": false,
+                        "smithy.api#documentation": "<p>Specifies whether the Region is enabled. At least one Region must be enabled. The result depends on how many\n   Regions you enable:</p>\n         <ul>\n            <li>\n               <p>If you enable only one Region, that Region receives all telephony and agent traffic, and agent sign-in uses\n     only that Region. That Region also handles customer first callbacks that haven't been dialed yet, and new\n     ones.</p>\n            </li>\n            <li>\n               <p>If you enable both Regions, telephony and agent traffic are split evenly, and agent sign-in uses both\n     Regions. Queued callbacks don't shift. Each one stays in the Region that's handling it.</p>\n            </li>\n         </ul>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies whether an Amazon Web Services Region receives traffic for all channels, including queued\n   callbacks.</p>"
+            }
+        },
+        "com.amazonaws.connect#ChannelsDistributionList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.connect#ChannelsDistribution"
             }
         },
         "com.amazonaws.connect#ChatContactMetrics": {
@@ -33853,6 +33912,12 @@
                     "target": "com.amazonaws.connect#AgentConfig",
                     "traits": {
                         "smithy.api#documentation": "<p>The distribution of agents between the instance and its replica(s).</p>"
+                    }
+                },
+                "ChannelsConfig": {
+                    "target": "com.amazonaws.connect#ChannelsConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Regions that are enabled for all channels, including queued callbacks.</p>"
                     }
                 },
                 "LastFailoverTime": {
@@ -70241,6 +70306,12 @@
                     "target": "com.amazonaws.connect#AgentConfig",
                     "traits": {
                         "smithy.api#documentation": "<p>The distribution of agents between the instance and its replica(s).</p>"
+                    }
+                },
+                "ChannelsConfig": {
+                    "target": "com.amazonaws.connect#ChannelsConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the distribution of every channel, including queued callbacks, in one request. If you also include\n   <code>TelephonyConfig</code>, <code>AgentConfig</code>, or <code>SignInConfig</code>, Amazon Connect uses that\n   distribution for its channel and applies <code>ChannelsConfig</code> to the remaining channels.</p>\n         <p>Use <code>ChannelsConfig</code> to shift customer first callbacks between Regions. It doesn't affect agent\n   first callbacks. You can use it only on a default <code>TrafficDistributionGroup</code>. If you call\n   <code>UpdateTrafficDistribution</code> with <code>ChannelsConfig</code> on a non-default\n   <code>TrafficDistributionGroup</code>, you get an <code>InvalidRequestException</code>.</p>"
                     }
                 }
             },

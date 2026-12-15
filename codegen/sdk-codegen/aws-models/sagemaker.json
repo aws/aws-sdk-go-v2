@@ -42487,6 +42487,16 @@
                 "smithy.api#pattern": ".*"
             }
         },
+        "com.amazonaws.sagemaker#EventBusName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                },
+                "smithy.api#pattern": "^[/\\.\\-_A-Za-z0-9]+$"
+            }
+        },
         "com.amazonaws.sagemaker#EventDetails": {
             "type": "structure",
             "members": {
@@ -74417,10 +74427,31 @@
                     "traits": {
                         "smithy.api#documentation": "<p>A map of in-app roles to Amazon Web Services IAM Identity Center group patterns. Groups assigned to specific roles receive those permissions, while groups in <code>AssignedGroupPatterns</code> but not in this map receive default in-app role depending on app type. Group patterns support wildcard matching using <code>*</code>. Currently supported by Fiddler version 1.3 and later with roles: <code>ORG_MEMBER</code> (default) and <code>ORG_ADMIN</code>.</p>"
                     }
+                },
+                "EventBridgeConfiguration": {
+                    "target": "com.amazonaws.sagemaker#PartnerAppEventBridgeConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon EventBridge event bus that the SageMaker Partner AI App publishes alert events to. Supported only for Comet apps. If you don't specify this parameter, the app publishes to the default event bus in your account.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>Configuration settings for the SageMaker Partner AI App.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#PartnerAppEventBridgeConfiguration": {
+            "type": "structure",
+            "members": {
+                "EventBusName": {
+                    "target": "com.amazonaws.sagemaker#EventBusName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of an event bus in the same Amazon Web Services account and Region as the SageMaker Partner AI App. Specify the name, not the ARN. SageMaker doesn't check that the event bus exists, so create the event bus and allow the app's execution role to call <code>events:PutEvents</code> on it before you specify it.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies the Amazon EventBridge event bus that a SageMaker Partner AI App publishes alert events to.</p>"
             }
         },
         "com.amazonaws.sagemaker#PartnerAppMaintenanceConfig": {

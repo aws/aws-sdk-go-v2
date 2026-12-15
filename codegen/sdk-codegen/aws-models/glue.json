@@ -21654,6 +21654,18 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The data type of the column for the distribution.</p>"
                     }
+                },
+                "NullCount": {
+                    "target": "com.amazonaws.glue#NullableInteger",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of rows with a null value in the column. Null values are not included in\n      any bin.</p>"
+                    }
+                },
+                "TailCount": {
+                    "target": "com.amazonaws.glue#NullableInteger",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of rows in values that are not included in the bins because they are\n      less frequent than the values returned. Applies only to value distributions.</p>"
+                    }
                 }
             },
             "traits": {

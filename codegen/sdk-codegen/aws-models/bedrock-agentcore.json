@@ -1647,24 +1647,26 @@
                 "EXACT": {
                     "target": "smithy.api#Unit",
                     "traits": {
+                        "smithy.api#documentation": "<p>Charges exactly the total amount. This is the default, for a purchase that the buyer completes now.</p>",
                         "smithy.api#enumValue": "EXACT"
                     }
                 },
                 "UPTO": {
                     "target": "smithy.api#Unit",
                     "traits": {
+                        "smithy.api#documentation": "<p>Treats the total amount as a maximum. Off-session charges can add up to this amount, and the service rejects any charge that would take the total above it. Use it with the <code>SETUP</code> capture strategy.</p>",
                         "smithy.api#enumValue": "UPTO"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "How to interpret the checkout amount for a payment intent.\nEXACT charges the exact totalAmount (default, immediate buyer-present purchase).\nUPTO treats totalAmount as a ceiling: off-session charges accumulate up to it, and the service\nrejects any charge that would take the total above it. Used by the save-and-reuse\nstanding-instruction flow."
+                "smithy.api#documentation": "<p>Specifies how the service interprets the total amount of a payment intent.</p>"
             }
         },
         "com.amazonaws.bedrockagentcore#AmountValue": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "The numeric value of a monetary amount, as a plain decimal string.\nBounded to what the service can persist: DynamoDB stores a Number with at most 38\nsignificant digits and rejects anything longer, so an unbounded value fails at the\nwrite with a 400 rather than at the API boundary. At most 18 integer digits and 18\ndecimal places keeps every accepted value inside that limit. Scientific notation is\nnot accepted.\n\nThis shape is shared by request and response amounts, so it is deliberately no\ntighter than the storage limit — the per-operation decimal-place and maximum-value\nrules callers must satisfy are enforced by the service on the request path only.",
+                "smithy.api#documentation": "<p>The numeric value of a monetary amount, as a decimal string with at most 18 digits before the decimal point and at most 18 digits after it. Scientific notation isn't supported. Operations can apply stricter limits on the number of decimal places and on the maximum value.</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 40
@@ -1741,7 +1743,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "Authorize a payment intent with its stored payment connector.\n\nCompletes provider authorization and transitions the intent to AUTHORIZED\n(captureStrategy=FUTURE — funds held) or CAPTURED (captureStrategy=INSTANT — funds captured).\nFor Stripe this is a server-side verify of the browser-confirmed authorization; for\nPayPal/Amazon Pay it is a mandatory server call that produces the authorization/charge-permission.\n\nThe partnerCallbackResult varies by partner:\n- Stripe: not required (confirmed client-side)\n- PayPal: not required\n- Amazon Pay: amazonCheckoutSessionId (required)\n\nAuthentication: IAM or OAuth",
+                "smithy.api#documentation": "<p>Authorizes a payment intent with its payment connector. For the <code>FUTURE</code> capture strategy, the funds are held and the payment intent moves to <code>AUTHORIZED</code>. For the <code>INSTANT</code> capture strategy, the funds are captured and the payment intent moves to <code>CAPTURED</code>.</p> <p>For Stripe, this operation verifies the authorization that the buyer confirmed in the browser. For PayPal and Amazon Pay, this operation creates the authorization with the payment provider.</p>",
                 "smithy.api#http": {
                     "code": 200,
                     "method": "POST",
@@ -1756,47 +1758,47 @@
                 "userId": {
                     "target": "com.amazonaws.bedrockagentcore#UserId",
                     "traits": {
-                        "smithy.api#documentation": "The user ID associated with this payment intent.",
+                        "smithy.api#documentation": "<p>The user ID associated with this payment intent.</p>",
                         "smithy.api#httpHeader": "X-Amzn-Bedrock-AgentCore-Payments-User-Id"
                     }
                 },
                 "agentName": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentAgentName",
                     "traits": {
-                        "smithy.api#documentation": "The agent name associated with this request, used for observability.",
+                        "smithy.api#documentation": "<p>The agent name associated with this request, used for observability.</p>",
                         "smithy.api#httpHeader": "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"
                     }
                 },
                 "paymentManagerArn": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentManagerArn",
                     "traits": {
-                        "smithy.api#documentation": "The ARN of the payment manager that owns this payment intent.",
+                        "smithy.api#documentation": "<p>The ARN of the payment manager that owns this payment intent.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "paymentIntentId": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentId",
                     "traits": {
-                        "smithy.api#documentation": "The ID of the payment intent to authorize (must be in INITIATED status).",
+                        "smithy.api#documentation": "<p>The ID of the payment intent to authorize. The payment intent must be in the <code>INITIATED</code> status.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "partnerCallbackResult": {
                     "target": "com.amazonaws.bedrockagentcore#PartnerCallbackResult",
                     "traits": {
-                        "smithy.api#documentation": "Optional callback result returned by the payment partner after browser interaction.\nStripe and PayPal do not require it in the current flow; Amazon Pay uses it."
+                        "smithy.api#documentation": "<p>The result that the payment provider returns after the buyer completes the provider's checkout. The content depends on the payment provider:</p> <ul> <li> <p>Amazon Pay - Required. The Amazon Pay checkout session ID.</p> </li> <li> <p>PayPal - Not required.</p> </li> <li> <p>Stripe - Not required. The buyer confirms the payment in the browser.</p> </li> </ul>"
                     }
                 },
                 "clientToken": {
                     "target": "com.amazonaws.bedrockagentcore#ClientToken",
                     "traits": {
-                        "smithy.api#documentation": "Idempotency token to ensure request uniqueness.",
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
                         "smithy.api#idempotencyToken": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Request structure for authorizing a payment intent",
+                "smithy.api#documentation": "<p>Request structure for authorizing a payment intent.</p>",
                 "smithy.api#input": {}
             }
         },
@@ -1806,19 +1808,19 @@
                 "paymentIntent": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntent",
                     "traits": {
-                        "smithy.api#documentation": "The updated payment intent (status AUTHORIZED for FUTURE, CAPTURED for INSTANT). For INSTANT,\nif the provider accepted the capture but has not settled it (capture status CAPTURE_PENDING),\nthe intent stays INITIATED; call AuthorizePaymentIntent again to refresh it.\nIts partnerAuthorizationReference carries the provider authorization reference.",
+                        "smithy.api#documentation": "<p>The updated payment intent. Its status is <code>AUTHORIZED</code> for the <code>FUTURE</code> capture strategy and <code>CAPTURED</code> for the <code>INSTANT</code> capture strategy. Its <code>partnerAuthorizationReference</code> contains the payment provider's authorization reference.</p> <p>For the <code>INSTANT</code> capture strategy, if the payment provider accepted the capture but hasn't settled it (capture status <code>CAPTURE_PENDING</code>), the payment intent stays <code>INITIATED</code>. Call <code>AuthorizePaymentIntent</code> again to refresh it.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "capture": {
                     "target": "com.amazonaws.bedrockagentcore#Capture",
                     "traits": {
-                        "smithy.api#documentation": "The capture created when captureStrategy=INSTANT (funds captured at authorization)."
+                        "smithy.api#documentation": "<p>The capture created at authorization, for the <code>INSTANT</code> capture strategy.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Response structure for authorizing a payment intent",
+                "smithy.api#documentation": "<p>Response structure for authorizing a payment intent.</p>",
                 "smithy.api#output": {}
             }
         },
@@ -2957,7 +2959,7 @@
         "com.amazonaws.bedrockagentcore#BuyerApprovalParentOrigin": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "Exact parent origin permitted to embed the Buyer Approval widget.",
+                "smithy.api#documentation": "<p>The exact origin of the web page that is permitted to embed the buyer approval widget.</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 2048
@@ -2970,42 +2972,47 @@
                 "BUYER_APPROVAL_REQUIRED": {
                     "target": "smithy.api#Unit",
                     "traits": {
+                        "smithy.api#documentation": "<p>The buyer hasn't started approving the current version of the payment intent.</p>",
                         "smithy.api#enumValue": "BUYER_APPROVAL_REQUIRED"
                     }
                 },
                 "BUYER_APPROVAL_IN_PROGRESS": {
                     "target": "smithy.api#Unit",
                     "traits": {
+                        "smithy.api#documentation": "<p>The buyer opened the buyer approval URL and hasn't decided yet.</p>",
                         "smithy.api#enumValue": "BUYER_APPROVAL_IN_PROGRESS"
                     }
                 },
                 "BUYER_APPROVAL_CONFIRMED": {
                     "target": "smithy.api#Unit",
                     "traits": {
+                        "smithy.api#documentation": "<p>The buyer approved the current version of the payment intent.</p>",
                         "smithy.api#enumValue": "BUYER_APPROVAL_CONFIRMED"
                     }
                 },
                 "BUYER_APPROVAL_REJECTED": {
                     "target": "smithy.api#Unit",
                     "traits": {
+                        "smithy.api#documentation": "<p>The buyer declined the current version of the payment intent.</p>",
                         "smithy.api#enumValue": "BUYER_APPROVAL_REJECTED"
                     }
                 },
                 "BUYER_APPROVAL_EXPIRED": {
                     "target": "smithy.api#Unit",
                     "traits": {
+                        "smithy.api#documentation": "<p>The buyer approval expired before the buyer decided.</p>",
                         "smithy.api#enumValue": "BUYER_APPROVAL_EXPIRED"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Buyer Approval state for the current PaymentIntent version."
+                "smithy.api#documentation": "<p>The buyer approval status of the current version of a payment intent.</p>"
             }
         },
         "com.amazonaws.bedrockagentcore#BuyerApprovalUrl": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "Opaque URL used to launch Buyer Approval.",
+                "smithy.api#documentation": "<p>An opaque URL that opens buyer approval for a payment intent.</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 4096
@@ -3042,7 +3049,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "Cancel a payment intent.\n\nCancels an intent that has not been captured: a pre-authorization intent is abandoned\n(CANCELLED), and an authorized (held) intent has its authorization released / voided.\nTerminal intents (CAPTURED, FAILED, already CANCELLED) cannot be cancelled.\n\nAuthentication: IAM or OAuth",
+                "smithy.api#documentation": "<p>Cancels a payment intent that hasn't been captured. You can cancel a payment intent in the <code>CREATED</code>, <code>INITIATED</code>, or <code>AUTHORIZED</code> status. A payment intent that the payment provider has authorized has its authorization released (voided). The payment intent moves to <code>CANCELLED</code>.</p> <p>Supported for Stripe, PayPal, and Amazon Pay payment connectors. For the <code>SETUP</code> capture strategy, cancellation is supported for Stripe only.</p>",
                 "smithy.api#http": {
                     "code": 200,
                     "method": "POST",
@@ -3057,41 +3064,41 @@
                 "userId": {
                     "target": "com.amazonaws.bedrockagentcore#UserId",
                     "traits": {
-                        "smithy.api#documentation": "The user ID associated with this payment intent.",
+                        "smithy.api#documentation": "<p>The user ID associated with this payment intent.</p>",
                         "smithy.api#httpHeader": "X-Amzn-Bedrock-AgentCore-Payments-User-Id"
                     }
                 },
                 "agentName": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentAgentName",
                     "traits": {
-                        "smithy.api#documentation": "The agent name associated with this request, used for observability.",
+                        "smithy.api#documentation": "<p>The agent name associated with this request, used for observability.</p>",
                         "smithy.api#httpHeader": "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"
                     }
                 },
                 "paymentManagerArn": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentManagerArn",
                     "traits": {
-                        "smithy.api#documentation": "The ARN of the payment manager that owns this payment intent.",
+                        "smithy.api#documentation": "<p>The ARN of the payment manager that owns this payment intent.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "paymentIntentId": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentId",
                     "traits": {
-                        "smithy.api#documentation": "The ID of the payment intent to cancel.",
+                        "smithy.api#documentation": "<p>The ID of the payment intent to cancel.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "clientToken": {
                     "target": "com.amazonaws.bedrockagentcore#ClientToken",
                     "traits": {
-                        "smithy.api#documentation": "Idempotency token to ensure request uniqueness.",
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
                         "smithy.api#idempotencyToken": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Request structure for cancelling a payment intent",
+                "smithy.api#documentation": "<p>Request structure for cancelling a payment intent.</p>",
                 "smithy.api#input": {}
             }
         },
@@ -3101,13 +3108,13 @@
                 "paymentIntent": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntent",
                     "traits": {
-                        "smithy.api#documentation": "The updated payment intent (status CANCELLED).",
+                        "smithy.api#documentation": "<p>The updated payment intent, with the status <code>CANCELLED</code>.</p>",
                         "smithy.api#required": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Response structure for cancelling a payment intent",
+                "smithy.api#documentation": "<p>Response structure for cancelling a payment intent.</p>",
                 "smithy.api#output": {}
             }
         },
@@ -3191,53 +3198,53 @@
                 "captureId": {
                     "target": "com.amazonaws.bedrockagentcore#CaptureId",
                     "traits": {
-                        "smithy.api#documentation": "The AgentCore identifier for this capture.",
+                        "smithy.api#documentation": "<p>The ID of the capture.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "captureAmount": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentAmount",
                     "traits": {
-                        "smithy.api#documentation": "The amount captured.",
+                        "smithy.api#documentation": "<p>The amount captured.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "status": {
                     "target": "com.amazonaws.bedrockagentcore#CaptureStatus",
                     "traits": {
-                        "smithy.api#documentation": "The status of this capture.",
+                        "smithy.api#documentation": "<p>The status of the capture. Valid values:</p> <ul> <li> <p> <code>CAPTURE_PENDING</code> - The payment provider accepted the capture but hasn't confirmed it yet, for example a PayPal capture with the status <code>PENDING</code> or an Amazon Pay capture with the status <code>Pending</code>. A pending capture isn't counted in the payment intent's <code>capturedAmount</code> until it settles.</p> </li> <li> <p> <code>CAPTURED</code> - The funds were captured.</p> </li> <li> <p> <code>FAILED</code> - The capture failed.</p> </li> </ul>",
                         "smithy.api#required": {}
                     }
                 },
                 "partnerCaptureReference": {
                     "target": "com.amazonaws.bedrockagentcore#PartnerCaptureReference",
                     "traits": {
-                        "smithy.api#documentation": "The provider capture reference (Stripe the pi/charge, PayPal/Amazon Pay capture id)."
+                        "smithy.api#documentation": "<p>The payment provider's reference for the capture, such as the Stripe PaymentIntent or charge ID, or the PayPal or Amazon Pay capture ID.</p>"
                     }
                 },
                 "createdAt": {
                     "target": "com.amazonaws.bedrockagentcore#DateTimestamp",
                     "traits": {
-                        "smithy.api#documentation": "The timestamp when this capture was created.",
+                        "smithy.api#documentation": "<p>The time when the capture was created.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "updatedAt": {
                     "target": "com.amazonaws.bedrockagentcore#DateTimestamp",
                     "traits": {
-                        "smithy.api#documentation": "The timestamp when this capture was last updated.",
+                        "smithy.api#documentation": "<p>The time when the capture was last updated.</p>",
                         "smithy.api#required": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "A capture of previously-authorized funds against a payment intent.\nCreated by CapturePaymentIntent (FUTURE) or at Authorize (INSTANT)."
+                "smithy.api#documentation": "<p>A capture of funds for a payment intent. <code>CapturePaymentIntent</code> creates a capture, and so does <code>AuthorizePaymentIntent</code> for the <code>INSTANT</code> capture strategy.</p>"
             }
         },
         "com.amazonaws.bedrockagentcore#CaptureId": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "AgentCore identifier for a capture (child of a payment intent).",
+                "smithy.api#documentation": "<p>The ID of a capture of a payment intent. It begins with <code>capture-</code>.</p>",
                 "smithy.api#length": {
                     "min": 23,
                     "max": 23
@@ -3251,7 +3258,7 @@
                 "target": "com.amazonaws.bedrockagentcore#Capture"
             },
             "traits": {
-                "smithy.api#documentation": "List of captures against a payment intent.",
+                "smithy.api#documentation": "<p>A list of captures of a payment intent.</p>",
                 "smithy.api#length": {
                     "max": 100
                 }
@@ -3286,7 +3293,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "Capture previously-authorized funds for a payment intent (FUTURE capture strategy).\n\nSettles funds held at Authorize using the intent's partnerAuthorizationReference.\nTransitions the intent to CAPTURED (full/final) or PARTIALLY_CAPTURED. Not used for\nINSTANT intents (already captured at Authorize). Supported for Stripe and PayPal.\n\nIf the provider accepts the capture but has not settled it yet (e.g. PayPal capture status\nPENDING), the capture is returned with status CAPTURE_PENDING, it is not counted in the intent's\ncapturedAmount, and the intent status is unchanged. Do not retry with a new clientToken: the\ncapture already exists at the provider. Any later CapturePaymentIntent call first refreshes\npending captures, and GetPaymentIntent lists them.\n\nAuthentication: IAM or OAuth",
+                "smithy.api#documentation": "<p>Captures funds for a payment intent. For the <code>FUTURE</code> capture strategy, this operation captures funds that were held at authorization. For the <code>SETUP</code> capture strategy, it charges the saved payment method off-session. You don't call this operation for the <code>INSTANT</code> capture strategy, which captures the funds at authorization.</p> <p>The payment intent moves to <code>CAPTURED</code> when the full amount is captured, or to <code>PARTIALLY_CAPTURED</code> when part of it is. Supported for Stripe, PayPal, and Amazon Pay payment connectors. Amazon Pay supports one capture per authorization.</p> <p>If the payment provider accepts the capture but hasn't settled it yet, for example a PayPal capture with the status <code>PENDING</code>, the capture is returned with the status <code>CAPTURE_PENDING</code>. A pending capture isn't counted in the payment intent's <code>capturedAmount</code>, and the payment intent status doesn't change. Don't retry with a new <code>clientToken</code>, because the capture already exists with the payment provider. Later <code>CapturePaymentIntent</code> calls refresh pending captures, and <code>GetPaymentIntent</code> lists them.</p>",
                 "smithy.api#http": {
                     "code": 200,
                     "method": "POST",
@@ -3301,47 +3308,47 @@
                 "userId": {
                     "target": "com.amazonaws.bedrockagentcore#UserId",
                     "traits": {
-                        "smithy.api#documentation": "The user ID associated with this payment intent.",
+                        "smithy.api#documentation": "<p>The user ID associated with this payment intent.</p>",
                         "smithy.api#httpHeader": "X-Amzn-Bedrock-AgentCore-Payments-User-Id"
                     }
                 },
                 "agentName": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentAgentName",
                     "traits": {
-                        "smithy.api#documentation": "The agent name associated with this request, used for observability.",
+                        "smithy.api#documentation": "<p>The agent name associated with this request, used for observability.</p>",
                         "smithy.api#httpHeader": "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"
                     }
                 },
                 "paymentManagerArn": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentManagerArn",
                     "traits": {
-                        "smithy.api#documentation": "The ARN of the payment manager that owns this payment intent.",
+                        "smithy.api#documentation": "<p>The ARN of the payment manager that owns this payment intent.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "paymentIntentId": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentId",
                     "traits": {
-                        "smithy.api#documentation": "The ID of the payment intent to capture (must be in AUTHORIZED or PARTIALLY_CAPTURED status).",
+                        "smithy.api#documentation": "<p>The ID of the payment intent to capture. The payment intent must be in the <code>AUTHORIZED</code> or <code>PARTIALLY_CAPTURED</code> status, or, for the <code>SETUP</code> capture strategy, in the <code>SAVED</code> status.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "captureAmount": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentAmount",
                     "traits": {
-                        "smithy.api#documentation": "The amount to capture. Omit to capture the remaining authorized amount."
+                        "smithy.api#documentation": "<p>The amount to capture. If you omit it, the service captures the remaining authorized amount, or, for the <code>SETUP</code> capture strategy, charges the rest of the total amount.</p>"
                     }
                 },
                 "clientToken": {
                     "target": "com.amazonaws.bedrockagentcore#ClientToken",
                     "traits": {
-                        "smithy.api#documentation": "Idempotency token identifying this capture. AWS SDKs and the CLI generate one automatically.\n\nAn intent can be captured more than once (partial captures), so the service cannot tell a\nretry from a new capture on its own: the token is what makes them distinguishable. Reuse the\nsame clientToken when retrying the same capture (the original result is returned and the\nprovider is not charged again); a new clientToken always requests a new capture.",
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier for this capture. The Amazon Web Services SDKs and the Amazon Web Services CLI generate one automatically.</p> <p>Because you can capture a payment intent more than once, the token is what distinguishes a retry from a new capture. To retry a capture, use the same <code>clientToken</code>: the original result is returned, and the payment provider doesn't charge the buyer again. A new <code>clientToken</code> always requests a new capture.</p>",
                         "smithy.api#idempotencyToken": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Request structure for capturing a payment intent",
+                "smithy.api#documentation": "<p>Request structure for capturing a payment intent.</p>",
                 "smithy.api#input": {}
             }
         },
@@ -3351,20 +3358,20 @@
                 "paymentIntent": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntent",
                     "traits": {
-                        "smithy.api#documentation": "The updated payment intent (status CAPTURED or PARTIALLY_CAPTURED; capturedAmount rolled up).",
+                        "smithy.api#documentation": "<p>The updated payment intent, with the status <code>CAPTURED</code> or <code>PARTIALLY_CAPTURED</code> and the updated <code>capturedAmount</code>.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "capture": {
                     "target": "com.amazonaws.bedrockagentcore#Capture",
                     "traits": {
-                        "smithy.api#documentation": "The capture that was created.",
+                        "smithy.api#documentation": "<p>The capture that was created.</p>",
                         "smithy.api#required": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Response structure for capturing a payment intent",
+                "smithy.api#documentation": "<p>Response structure for capturing a payment intent.</p>",
                 "smithy.api#output": {}
             }
         },
@@ -3374,27 +3381,27 @@
                 "CAPTURE_PENDING": {
                     "target": "smithy.api#Unit",
                     "traits": {
-                        "smithy.api#documentation": "Capture acknowledged by the provider but not yet confirmed (PayPal \"PENDING\", Amazon Pay \"Pending\"). Not counted in the intent's capturedAmount until it settles.",
+                        "smithy.api#documentation": "<p>The payment provider accepted the capture but hasn't confirmed it yet, for example a PayPal capture with the status <code>PENDING</code> or an Amazon Pay capture with the status <code>Pending</code>. A pending capture isn't counted in the payment intent's <code>capturedAmount</code> until it settles.</p>",
                         "smithy.api#enumValue": "CAPTURE_PENDING"
                     }
                 },
                 "CAPTURED": {
                     "target": "smithy.api#Unit",
                     "traits": {
-                        "smithy.api#documentation": "Funds captured.",
+                        "smithy.api#documentation": "<p>The funds were captured.</p>",
                         "smithy.api#enumValue": "CAPTURED"
                     }
                 },
                 "FAILED": {
                     "target": "smithy.api#Unit",
                     "traits": {
-                        "smithy.api#documentation": "Capture failed.",
+                        "smithy.api#documentation": "<p>The capture failed.</p>",
                         "smithy.api#enumValue": "FAILED"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "The status of a capture."
+                "smithy.api#documentation": "<p>The status of a capture.</p>"
             }
         },
         "com.amazonaws.bedrockagentcore#CaptureStrategy": {
@@ -3403,24 +3410,27 @@
                 "INSTANT": {
                     "target": "smithy.api#Unit",
                     "traits": {
+                        "smithy.api#documentation": "<p>Captures the funds when the payment intent is authorized.</p>",
                         "smithy.api#enumValue": "INSTANT"
                     }
                 },
                 "FUTURE": {
                     "target": "smithy.api#Unit",
                     "traits": {
+                        "smithy.api#documentation": "<p>Holds the funds when the payment intent is authorized, so that you can capture them later with <code>CapturePaymentIntent</code>.</p>",
                         "smithy.api#enumValue": "FUTURE"
                     }
                 },
                 "SETUP": {
                     "target": "smithy.api#Unit",
                     "traits": {
+                        "smithy.api#documentation": "<p>Saves a payment method without charging it. The service starts a Stripe-hosted Checkout Session in setup mode. Later <code>CapturePaymentIntent</code> calls charge the saved payment method off-session, one or more times, until the charges reach the total amount. Use it with the <code>UPTO</code> amount mode. Supported for Stripe payment connectors only.</p>",
                         "smithy.api#enumValue": "SETUP"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Capture timing strategy for a payment intent.\nINSTANT captures funds at authorization\nFUTURE holds funds for a later CapturePaymentIntent.\nSETUP saves a payment method with no charge (save-and-reuse). The service starts a\nStripe-hosted Checkout Session in setup mode; later CapturePaymentIntent calls charge the saved\nmethod off-session, one or more times, until the charges total the UPTO ceiling.\nSETUP is supported for Stripe connectors only."
+                "smithy.api#documentation": "<p>Specifies when the funds for a payment intent are captured.</p>"
             }
         },
         "com.amazonaws.bedrockagentcore#Certificate": {
@@ -4679,7 +4689,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "Create an opaque URL for collecting buyer approval of the current PaymentIntent version.\n\nAuthentication: IAM or OAuth",
+                "smithy.api#documentation": "<p>Creates a URL that the buyer opens to approve the current version of a payment intent. The URL is opaque, and it must first be opened before the time in <code>expiresAt</code>.</p>",
                 "smithy.api#http": {
                     "code": 201,
                     "method": "POST",
@@ -4694,48 +4704,48 @@
                 "userId": {
                     "target": "com.amazonaws.bedrockagentcore#UserId",
                     "traits": {
-                        "smithy.api#documentation": "The user ID associated with this payment intent.",
+                        "smithy.api#documentation": "<p>The user ID associated with this payment intent.</p>",
                         "smithy.api#httpHeader": "X-Amzn-Bedrock-AgentCore-Payments-User-Id"
                     }
                 },
                 "agentName": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentAgentName",
                     "traits": {
-                        "smithy.api#documentation": "The agent name associated with this request, used for observability.",
+                        "smithy.api#documentation": "<p>The agent name associated with this request, used for observability.</p>",
                         "smithy.api#httpHeader": "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"
                     }
                 },
                 "paymentManagerArn": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentManagerArn",
                     "traits": {
-                        "smithy.api#documentation": "The ARN of the payment manager that owns this payment intent.",
+                        "smithy.api#documentation": "<p>The ARN of the payment manager that owns this payment intent.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "paymentIntentId": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentId",
                     "traits": {
-                        "smithy.api#documentation": "The ID of the payment intent whose current version requires approval.",
+                        "smithy.api#documentation": "<p>The ID of the payment intent whose current version the buyer approves.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "parentOrigin": {
                     "target": "com.amazonaws.bedrockagentcore#BuyerApprovalParentOrigin",
                     "traits": {
-                        "smithy.api#documentation": "The exact origin that is permitted to embed the Buyer Approval widget.",
+                        "smithy.api#documentation": "<p>The exact origin of the web page that is permitted to embed the buyer approval widget.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "clientToken": {
                     "target": "com.amazonaws.bedrockagentcore#ClientToken",
                     "traits": {
-                        "smithy.api#documentation": "Idempotency token used to replay the original created URL response.",
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. A retry with the same token returns the original URL.</p>",
                         "smithy.api#idempotencyToken": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Request structure for creating a Buyer Approval URL.",
+                "smithy.api#documentation": "<p>Request structure for creating a buyer approval URL.</p>",
                 "smithy.api#input": {}
             }
         },
@@ -4745,34 +4755,34 @@
                 "paymentIntentId": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentId",
                     "traits": {
-                        "smithy.api#documentation": "The ID of the payment intent the buyer approval URL is for.",
+                        "smithy.api#documentation": "<p>The ID of the payment intent that the buyer approval URL is for.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "paymentIntentVersion": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentVersion",
                     "traits": {
-                        "smithy.api#documentation": "The version of the payment intent that the buyer approves through this URL.",
+                        "smithy.api#documentation": "<p>The version of the payment intent that the buyer approves through this URL.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "buyerApprovalUrl": {
                     "target": "com.amazonaws.bedrockagentcore#BuyerApprovalUrl",
                     "traits": {
-                        "smithy.api#documentation": "The URL that opens buyer approval for the payment intent.",
+                        "smithy.api#documentation": "<p>The URL that opens buyer approval for the payment intent.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "expiresAt": {
                     "target": "com.amazonaws.bedrockagentcore#DateTimestamp",
                     "traits": {
-                        "smithy.api#documentation": "Deadline for the first redemption of this URL.",
+                        "smithy.api#documentation": "<p>The time by which the URL must first be opened.</p>",
                         "smithy.api#required": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Response structure containing the opaque Buyer Approval URL.",
+                "smithy.api#documentation": "<p>Response structure for creating a buyer approval URL.</p>",
                 "smithy.api#output": {}
             }
         },
@@ -5059,7 +5069,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "Create a new payment intent.\n\nA payment intent represents a customer's intention to make a payment. It captures the\ncheckout details (line items, total amount, return URL) and serves as the entry point\nfor the traditional payment flow before a specific connector is selected.\n\nAuthentication: IAM or OAuth",
+                "smithy.api#documentation": "<p>Amazon Bedrock AgentCore Payments (AgentCore Payments) lets you create and manage payment intents, which represent a buyer's intention to pay a merchant. <code>CreatePaymentIntent</code> creates a payment intent that records the checkout details, such as the line items, the total amount, and the return URL, and the payment connector that processes the payment.</p> <p>Before the payment can proceed, the buyer approves the payment intent through the URL that <code>CreateBuyerApprovalUrl</code> returns.</p>",
                 "smithy.api#http": {
                     "code": 201,
                     "method": "POST",
@@ -5074,55 +5084,55 @@
                 "userId": {
                     "target": "com.amazonaws.bedrockagentcore#UserId",
                     "traits": {
-                        "smithy.api#documentation": "The user ID associated with this payment intent.",
+                        "smithy.api#documentation": "<p>The user ID associated with this payment intent.</p>",
                         "smithy.api#httpHeader": "X-Amzn-Bedrock-AgentCore-Payments-User-Id"
                     }
                 },
                 "agentName": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentAgentName",
                     "traits": {
-                        "smithy.api#documentation": "The agent name associated with this request, used for observability.",
+                        "smithy.api#documentation": "<p>The agent name associated with this request, used for observability.</p>",
                         "smithy.api#httpHeader": "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"
                     }
                 },
                 "paymentManagerArn": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentManagerArn",
                     "traits": {
-                        "smithy.api#documentation": "The ARN of the payment manager that owns this payment intent.",
+                        "smithy.api#documentation": "<p>The ARN of the payment manager that owns this payment intent.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "paymentConnectorId": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentConnectorId",
                     "traits": {
-                        "smithy.api#documentation": "The connector used for this payment intent.",
+                        "smithy.api#documentation": "<p>The ID of the payment connector that processes this payment intent.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "checkoutDetails": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentCheckoutDetails",
                     "traits": {
-                        "smithy.api#documentation": "The checkout details for this payment intent including line items and total amount.",
+                        "smithy.api#documentation": "<p>The checkout details for this payment intent, including the line items and the total amount.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "captureStrategy": {
                     "target": "com.amazonaws.bedrockagentcore#CaptureStrategy",
                     "traits": {
-                        "smithy.api#documentation": "The capture timing strategy (INSTANT | FUTURE).",
+                        "smithy.api#documentation": "<p>When the funds are captured. Valid values:</p> <ul> <li> <p> <code>INSTANT</code> - Captures the funds when the payment intent is authorized.</p> </li> <li> <p> <code>FUTURE</code> - Holds the funds when the payment intent is authorized, so that you can capture them later with <code>CapturePaymentIntent</code>.</p> </li> <li> <p> <code>SETUP</code> - Saves a payment method without charging it. The service starts a Stripe-hosted Checkout Session in setup mode. Later <code>CapturePaymentIntent</code> calls charge the saved payment method off-session, one or more times, until the charges reach the total amount. Use it with the <code>UPTO</code> amount mode. Supported for Stripe payment connectors only.</p> </li> </ul>",
                         "smithy.api#required": {}
                     }
                 },
                 "clientToken": {
                     "target": "com.amazonaws.bedrockagentcore#ClientToken",
                     "traits": {
-                        "smithy.api#documentation": "Idempotency token to ensure request uniqueness.",
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
                         "smithy.api#idempotencyToken": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Request structure for creating a payment intent",
+                "smithy.api#documentation": "<p>Request structure for creating a payment intent.</p>",
                 "smithy.api#input": {}
             }
         },
@@ -5132,13 +5142,13 @@
                 "paymentIntent": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntent",
                     "traits": {
-                        "smithy.api#documentation": "The payment intent that you created.",
+                        "smithy.api#documentation": "<p>The payment intent that you created.</p>",
                         "smithy.api#required": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Response structure for creating a payment intent",
+                "smithy.api#documentation": "<p>Response structure for creating a payment intent.</p>",
                 "smithy.api#output": {}
             }
         },
@@ -10138,7 +10148,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "Get a payment intent by ID.\n\nReturns the full payment intent record from the database.\n\nAuthentication: IAM or OAuth",
+                "smithy.api#documentation": "<p>Gets a payment intent, including its checkout details, status, and captures.</p>",
                 "smithy.api#http": {
                     "code": 200,
                     "method": "POST",
@@ -10153,34 +10163,34 @@
                 "userId": {
                     "target": "com.amazonaws.bedrockagentcore#UserId",
                     "traits": {
-                        "smithy.api#documentation": "The user ID associated with this payment intent.",
+                        "smithy.api#documentation": "<p>The user ID associated with this payment intent.</p>",
                         "smithy.api#httpHeader": "X-Amzn-Bedrock-AgentCore-Payments-User-Id"
                     }
                 },
                 "agentName": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentAgentName",
                     "traits": {
-                        "smithy.api#documentation": "The agent name associated with this request, used for observability.",
+                        "smithy.api#documentation": "<p>The agent name associated with this request, used for observability.</p>",
                         "smithy.api#httpHeader": "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"
                     }
                 },
                 "paymentManagerArn": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentManagerArn",
                     "traits": {
-                        "smithy.api#documentation": "The ARN of the payment manager that owns this payment intent.",
+                        "smithy.api#documentation": "<p>The ARN of the payment manager that owns this payment intent.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "paymentIntentId": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentId",
                     "traits": {
-                        "smithy.api#documentation": "The ID of the payment intent to retrieve.",
+                        "smithy.api#documentation": "<p>The ID of the payment intent to get.</p>",
                         "smithy.api#required": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Request structure for getting a payment intent",
+                "smithy.api#documentation": "<p>Request structure for getting a payment intent.</p>",
                 "smithy.api#input": {}
             }
         },
@@ -10190,13 +10200,13 @@
                 "paymentIntent": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntent",
                     "traits": {
-                        "smithy.api#documentation": "The requested payment intent.",
+                        "smithy.api#documentation": "<p>The requested payment intent.</p>",
                         "smithy.api#required": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Response structure for getting a payment intent",
+                "smithy.api#documentation": "<p>Response structure for getting a payment intent.</p>",
                 "smithy.api#output": {}
             }
         },
@@ -11423,7 +11433,7 @@
                 "oauth": {
                     "target": "com.amazonaws.bedrockagentcore#OAuthCredentialProvider",
                     "traits": {
-                        "smithy.api#documentation": "<p>OAuth 2.0 authentication via AgentCore Identity.</p> <p>The <code>AUTHORIZATION_CODE</code> grant type is not supported for outbound authentication from a harness to an AgentCore Gateway, even when <code>defaultReturnUrl</code> is specified.</p>"
+                        "smithy.api#documentation": "<p>OAuth 2.0 authentication via AgentCore Identity.</p> <p>The <code>AUTHORIZATION_CODE</code> grant type is not supported for outbound authentication from a harness to an AgentCore Gateway, even when <code>defaultReturnUrl</code> is specified.</p> <p>Scope discovery (<code>enableScopeDiscovery</code>) is not supported for outbound authentication from a harness to an AgentCore Gateway.</p>"
                     }
                 }
             },
@@ -12989,7 +12999,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "Initiate the approved payment intent with its stored payment connector.\n\nCreates a partner-side payment session only after Buyer Approval is confirmed for the current\nPaymentIntent version. The connector is selected at CreatePaymentIntent and loaded by the service.\n\nAuthentication: IAM or OAuth",
+                "smithy.api#documentation": "<p>Initiates a payment intent with its payment connector after the buyer approves it. This operation creates a payment session with the payment provider, and it succeeds only after buyer approval is confirmed for the current version of the payment intent. The payment connector is the one that you specified when you created the payment intent.</p>",
                 "smithy.api#http": {
                     "code": 200,
                     "method": "POST",
@@ -13004,41 +13014,41 @@
                 "userId": {
                     "target": "com.amazonaws.bedrockagentcore#UserId",
                     "traits": {
-                        "smithy.api#documentation": "The user ID associated with this payment intent.",
+                        "smithy.api#documentation": "<p>The user ID associated with this payment intent.</p>",
                         "smithy.api#httpHeader": "X-Amzn-Bedrock-AgentCore-Payments-User-Id"
                     }
                 },
                 "agentName": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentAgentName",
                     "traits": {
-                        "smithy.api#documentation": "The agent name associated with this request, used for observability.",
+                        "smithy.api#documentation": "<p>The agent name associated with this request, used for observability.</p>",
                         "smithy.api#httpHeader": "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"
                     }
                 },
                 "paymentManagerArn": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentManagerArn",
                     "traits": {
-                        "smithy.api#documentation": "The ARN of the payment manager that owns this payment intent.",
+                        "smithy.api#documentation": "<p>The ARN of the payment manager that owns this payment intent.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "paymentIntentId": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentId",
                     "traits": {
-                        "smithy.api#documentation": "The ID of the payment intent to initiate.",
+                        "smithy.api#documentation": "<p>The ID of the payment intent to initiate.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "clientToken": {
                     "target": "com.amazonaws.bedrockagentcore#ClientToken",
                     "traits": {
-                        "smithy.api#documentation": "Idempotency token to ensure request uniqueness.",
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
                         "smithy.api#idempotencyToken": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Request structure for initiating a payment intent with a connector",
+                "smithy.api#documentation": "<p>Request structure for initiating a payment intent.</p>",
                 "smithy.api#input": {}
             }
         },
@@ -13048,41 +13058,41 @@
                 "paymentManagerArn": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentManagerArn",
                     "traits": {
-                        "smithy.api#documentation": "The ARN of the payment manager.",
+                        "smithy.api#documentation": "<p>The ARN of the payment manager.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "paymentConnectorId": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentConnectorId",
                     "traits": {
-                        "smithy.api#documentation": "The ID of the payment connector that was initiated.",
+                        "smithy.api#documentation": "<p>The ID of the payment connector that the payment intent was initiated with.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "paymentIntentId": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentId",
                     "traits": {
-                        "smithy.api#documentation": "The ID of the payment intent that was initiated.",
+                        "smithy.api#documentation": "<p>The ID of the payment intent that was initiated.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "partnerIntentReference": {
                     "target": "com.amazonaws.bedrockagentcore#PartnerIntentReference",
                     "traits": {
-                        "smithy.api#documentation": "The partner reference identifier needed for frontend rendering.",
+                        "smithy.api#documentation": "<p>The payment provider's reference for the payment session, which your checkout page uses to show the provider's payment experience.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "partnerIntentData": {
                     "target": "com.amazonaws.bedrockagentcore#PartnerIntentData",
                     "traits": {
-                        "smithy.api#documentation": "Partner intent data needed for frontend rendering (stringified JSON or encrypted string).\nFor the SETUP capture strategy (save-and-reuse), this carries the Stripe-hosted Checkout\nSession URL the buyer opens to save a payment method with no charge — the setup Checkout\nSession is created here, during InitiatePaymentIntent, not at CreatePaymentIntent.",
+                        "smithy.api#documentation": "<p>The data that your checkout page needs to show the payment provider's payment experience.</p> <p>For the <code>SETUP</code> capture strategy, this contains the URL of the Stripe-hosted Checkout Session where the buyer saves a payment method without being charged. <code>InitiatePaymentIntent</code> creates this Checkout Session; <code>CreatePaymentIntent</code> doesn't.</p>",
                         "smithy.api#required": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Response structure for initiating a payment intent",
+                "smithy.api#documentation": "<p>Response structure for initiating a payment intent.</p>",
                 "smithy.api#output": {}
             }
         },
@@ -17388,25 +17398,25 @@
                 "name": {
                     "target": "com.amazonaws.bedrockagentcore#MerchantName",
                     "traits": {
-                        "smithy.api#documentation": "The merchant name. The widget shows it to the buyer on the Trusted Surface.",
+                        "smithy.api#documentation": "<p>The name of the merchant. The buyer approval widget shows it to the buyer.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "website": {
                     "target": "com.amazonaws.bedrockagentcore#MerchantWebsite",
                     "traits": {
-                        "smithy.api#documentation": "The optional website URL. The widget shows it so the buyer can confirm the payee."
+                        "smithy.api#documentation": "<p>The website URL of the merchant. The buyer approval widget shows it so that the buyer can confirm who they are paying.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "A merchant (payee) that receives the payment. Copied into the Payment Mandate `payee`\nfrom trusted server state when the buyer confirms; the agent does not supply it at\nauthorization."
+                "smithy.api#documentation": "<p>The merchant (payee) that receives a payment.</p>"
             }
         },
         "com.amazonaws.bedrockagentcore#MerchantName": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "The merchant (payee) name. Shown to the buyer on the Trusted Surface.",
+                "smithy.api#documentation": "<p>The name of a merchant (payee).</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 256
@@ -17416,7 +17426,7 @@
         "com.amazonaws.bedrockagentcore#MerchantWebsite": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "The merchant (payee) website URL. Shown so the buyer can confirm the payee.",
+                "smithy.api#documentation": "<p>The website URL of a merchant (payee).</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 2048
@@ -18025,6 +18035,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The default return URL for the OAuth 2.0 authorization flow.</p>"
                     }
+                },
+                "enableScopeDiscovery": {
+                    "target": "com.amazonaws.bedrockagentcore#OAuthEnableScopeDiscovery",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Scope discovery is not supported for outbound authentication from a harness to an AgentCore Gateway.</p>"
+                    }
                 }
             },
             "traits": {
@@ -18080,6 +18096,9 @@
                 },
                 "smithy.api#pattern": "^\\w+:(\\/?\\/?)[^\\s]+$"
             }
+        },
+        "com.amazonaws.bedrockagentcore#OAuthEnableScopeDiscovery": {
+            "type": "boolean"
         },
         "com.amazonaws.bedrockagentcore#OAuthGrantType": {
             "type": "enum",
@@ -18287,7 +18306,7 @@
         "com.amazonaws.bedrockagentcore#PartnerAuthorizationReference": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "Provider authorization reference produced at Authorize and consumed by CapturePaymentIntent\n(Stripe pi_, PayPal authorization_id, Amazon Pay chargeId).",
+                "smithy.api#documentation": "<p>The payment provider's authorization reference, such as the Stripe PaymentIntent ID, the PayPal authorization ID, or the Amazon Pay charge ID. It is created at authorization and used to capture or cancel the payment intent.</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 512
@@ -18297,7 +18316,7 @@
         "com.amazonaws.bedrockagentcore#PartnerCallbackResult": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "Callback result returned by the payment partner after user selection.\nContent varies by partner (e.g., Amazon Pay checkoutSessionId).",
+                "smithy.api#documentation": "<p>The result that the payment provider returns after the buyer completes the provider's checkout. The content depends on the payment provider, for example the Amazon Pay checkout session ID.</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 4096
@@ -18308,7 +18327,7 @@
         "com.amazonaws.bedrockagentcore#PartnerCaptureReference": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "Provider capture reference (Stripe pi/charge, PayPal capture id, Amazon Pay capture id).",
+                "smithy.api#documentation": "<p>The payment provider's reference for a capture, such as the Stripe PaymentIntent or charge ID, or the PayPal or Amazon Pay capture ID.</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 512
@@ -18318,14 +18337,14 @@
         "com.amazonaws.bedrockagentcore#PartnerIntentData": {
             "type": "document",
             "traits": {
-                "smithy.api#documentation": "Partner intent data needed for frontend rendering. Structured JSON document from the partner.\nSensitive: may carry a buyer-facing secret such as a Stripe PaymentIntent client secret.",
+                "smithy.api#documentation": "<p>Data from the payment provider, as a JSON document, that your checkout page uses to show the provider's payment experience. It can contain a secret for the buyer's browser, such as a Stripe PaymentIntent client secret, so don't log it.</p>",
                 "smithy.api#sensitive": {}
             }
         },
         "com.amazonaws.bedrockagentcore#PartnerIntentReference": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "The partner's reference identifier for the intent, needed for frontend rendering.",
+                "smithy.api#documentation": "<p>The payment provider's reference for a payment session, which your checkout page uses to show the provider's payment experience.</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 512
@@ -18383,7 +18402,7 @@
             "type": "structure",
             "members": {},
             "traits": {
-                "smithy.api#documentation": "PayPal token request. Takes no parameters. The service mints a short-lived OAuth2 bearer from\nthe credential provider's PayPal client ID and client secret."
+                "smithy.api#documentation": "<p>PayPal token request parameters. This structure has no members. Set it to request a short-lived PayPal OAuth 2.0 access token, which the service creates from the client ID and client secret that the payment credential provider stores.</p>"
             }
         },
         "com.amazonaws.bedrockagentcore#PayPalTokenResponseOutput": {
@@ -18392,31 +18411,31 @@
                 "bearerToken": {
                     "target": "com.amazonaws.bedrockagentcore#PayPalBearerTokenType",
                     "traits": {
-                        "smithy.api#documentation": "Bearer credential for the Authorization header. A short-lived OAuth2 access token minted\nfrom the merchant's clientId/clientSecret. The caller applies it as\n`Authorization: Bearer <bearerToken>`.",
+                        "smithy.api#documentation": "<p>A short-lived PayPal OAuth 2.0 access token, created from the client ID and client secret that the payment credential provider stores. Send it in the <code>Authorization</code> header of PayPal API requests as a bearer token.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "tokenExpiry": {
                     "target": "smithy.api#Long",
                     "traits": {
-                        "smithy.api#documentation": "Unix timestamp (seconds) when the bearer token expires."
+                        "smithy.api#documentation": "<p>The time when the access token expires, as a Unix timestamp in seconds.</p>"
                     }
                 },
                 "scope": {
                     "target": "com.amazonaws.bedrockagentcore#PayPalScopeType",
                     "traits": {
-                        "smithy.api#documentation": "Space-delimited OAuth2 scopes granted to the token, when PayPal returns them."
+                        "smithy.api#documentation": "<p>The OAuth 2.0 scopes granted to the access token, separated by spaces. Returned when PayPal provides them.</p>"
                     }
                 },
                 "environment": {
                     "target": "com.amazonaws.bedrockagentcore#PayPalEnvironmentType",
                     "traits": {
-                        "smithy.api#documentation": "The provider's PayPal environment. The bearer is valid only against this environment's API:\nhttps://api-m.paypal.com for LIVE, https://api-m.sandbox.paypal.com for SANDBOX."
+                        "smithy.api#documentation": "<p>The PayPal environment that the access token is valid in. Use the token only with that environment's API. Valid values:</p> <ul> <li> <p> <code>LIVE</code> - The PayPal live environment (<code>https://api-m.paypal.com</code>).</p> </li> <li> <p> <code>SANDBOX</code> - The PayPal sandbox environment (<code>https://api-m.sandbox.paypal.com</code>).</p> </li> </ul>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "PayPal token response carrying the short-lived OAuth2 bearer and the environment it is valid in."
+                "smithy.api#documentation": "<p>PayPal token response, containing a short-lived OAuth 2.0 access token and the PayPal environment that the token is valid in.</p>"
             }
         },
         "com.amazonaws.bedrockagentcore#PayloadType": {
@@ -18791,105 +18810,105 @@
                 "paymentIntentId": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentId",
                     "traits": {
-                        "smithy.api#documentation": "The unique identifier for this payment intent.",
+                        "smithy.api#documentation": "<p>The ID of the payment intent.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "paymentManagerArn": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentManagerArn",
                     "traits": {
-                        "smithy.api#documentation": "The ARN of the payment manager that owns this payment intent.",
+                        "smithy.api#documentation": "<p>The ARN of the payment manager that owns this payment intent.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "version": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentVersion",
                     "traits": {
-                        "smithy.api#documentation": "The immutable version represented by this response.",
+                        "smithy.api#documentation": "<p>The version of the payment intent that this response represents. Buyer approval applies to a specific version.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "buyerApprovalStatus": {
                     "target": "com.amazonaws.bedrockagentcore#BuyerApprovalStatus",
                     "traits": {
-                        "smithy.api#documentation": "Buyer Approval state for the current PaymentIntent version.",
+                        "smithy.api#documentation": "<p>The buyer approval status of the current version of the payment intent. Valid values:</p> <ul> <li> <p> <code>BUYER_APPROVAL_REQUIRED</code> - The buyer hasn't started approving the current version of the payment intent.</p> </li> <li> <p> <code>BUYER_APPROVAL_IN_PROGRESS</code> - The buyer opened the buyer approval URL and hasn't decided yet.</p> </li> <li> <p> <code>BUYER_APPROVAL_CONFIRMED</code> - The buyer approved the current version of the payment intent.</p> </li> <li> <p> <code>BUYER_APPROVAL_REJECTED</code> - The buyer declined the current version of the payment intent.</p> </li> <li> <p> <code>BUYER_APPROVAL_EXPIRED</code> - The buyer approval expired before the buyer decided.</p> </li> </ul>",
                         "smithy.api#required": {}
                     }
                 },
                 "paymentConnectorId": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentConnectorId",
                     "traits": {
-                        "smithy.api#documentation": "The single connector selected when this payment intent was created.",
+                        "smithy.api#documentation": "<p>The ID of the payment connector that you specified when you created the payment intent.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "checkoutDetails": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentCheckoutDetails",
                     "traits": {
-                        "smithy.api#documentation": "The checkout details for this payment intent.",
+                        "smithy.api#documentation": "<p>The checkout details for this payment intent.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "status": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentStatus",
                     "traits": {
-                        "smithy.api#documentation": "The current status of this payment intent.",
+                        "smithy.api#documentation": "<p>The status of the payment intent. Valid values:</p> <ul> <li> <p> <code>CREATED</code> - The payment intent was created.</p> </li> <li> <p> <code>INITIATED</code> - The payment intent was initiated with the payment provider.</p> </li> <li> <p> <code>AUTHORIZED</code> - The funds are authorized (held) but not yet captured. Applies to the <code>FUTURE</code> capture strategy.</p> </li> <li> <p> <code>PARTIALLY_CAPTURED</code> - Part of the authorized funds was captured, and more captures can follow. For the <code>SETUP</code> capture strategy, part of the total amount was charged off-session, and more charges can follow until the total amount is reached.</p> </li> <li> <p> <code>CAPTURED</code> - The funds were captured.</p> </li> <li> <p> <code>FAILED</code> - The payment failed, for example because it was declined, the authorization expired, or a terminal error occurred.</p> </li> <li> <p> <code>CANCELLED</code> - The payment intent was cancelled before authorization, or its authorization was voided.</p> </li> <li> <p> <code>SAVE_PENDING</code> - For the <code>SETUP</code> capture strategy, the Stripe-hosted setup Checkout Session was created and is waiting for the buyer to save a payment method.</p> </li> <li> <p> <code>SAVED</code> - For the <code>SETUP</code> capture strategy, a payment method was saved and can be charged off-session.</p> </li> <li> <p> <code>SAVE_FAILED</code> - For the <code>SETUP</code> capture strategy, the buyer abandoned or failed to save a payment method. This status is terminal.</p> </li> <li> <p> <code>REAUTH_REQUIRED</code> - For the <code>SETUP</code> capture strategy, the first off-session charge requires the buyer to authenticate again. This status is terminal. A later charge that requires authentication fails without changing a <code>PARTIALLY_CAPTURED</code> payment intent.</p> </li> <li> <p> <code>PAYMENT_DECLINED</code> - For the <code>SETUP</code> capture strategy, the first off-session charge against the saved payment method was declined. This status is terminal. A later declined charge fails without changing a <code>PARTIALLY_CAPTURED</code> payment intent.</p> </li> </ul>",
                         "smithy.api#required": {}
                     }
                 },
                 "captureStrategy": {
                     "target": "com.amazonaws.bedrockagentcore#CaptureStrategy",
                     "traits": {
-                        "smithy.api#documentation": "The capture timing strategy for this intent (INSTANT | FUTURE). Set at CreatePaymentIntent."
+                        "smithy.api#documentation": "<p>When the funds are captured. You set it when you create the payment intent. Valid values:</p> <ul> <li> <p> <code>INSTANT</code> - Captures the funds when the payment intent is authorized.</p> </li> <li> <p> <code>FUTURE</code> - Holds the funds when the payment intent is authorized, so that you can capture them later with <code>CapturePaymentIntent</code>.</p> </li> <li> <p> <code>SETUP</code> - Saves a payment method without charging it. The service starts a Stripe-hosted Checkout Session in setup mode. Later <code>CapturePaymentIntent</code> calls charge the saved payment method off-session, one or more times, until the charges reach the total amount. Use it with the <code>UPTO</code> amount mode. Supported for Stripe payment connectors only.</p> </li> </ul>"
                     }
                 },
                 "authorizedAmount": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentAmount",
                     "traits": {
-                        "smithy.api#documentation": "The amount held at Authorize (for FUTURE); normally equal to checkoutDetails.totalAmount."
+                        "smithy.api#documentation": "<p>The amount held at authorization, for the <code>FUTURE</code> capture strategy. It is normally equal to <code>checkoutDetails.totalAmount</code>.</p>"
                     }
                 },
                 "capturedAmount": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentAmount",
                     "traits": {
-                        "smithy.api#documentation": "The cumulative amount captured across all captures (aggregate roll-up)."
+                        "smithy.api#documentation": "<p>The total amount captured across all captures.</p>"
                     }
                 },
                 "partnerIntentReference": {
                     "target": "com.amazonaws.bedrockagentcore#PartnerIntentReference",
                     "traits": {
-                        "smithy.api#documentation": "The PSP session reference created by InitiatePaymentIntent."
+                        "smithy.api#documentation": "<p>The payment provider's reference for the payment session that <code>InitiatePaymentIntent</code> created.</p>"
                     }
                 },
                 "partnerAuthorizationReference": {
                     "target": "com.amazonaws.bedrockagentcore#PartnerAuthorizationReference",
                     "traits": {
-                        "smithy.api#documentation": "The provider authorization reference produced at Authorize (Stripe pi_, PayPal authorization_id,\nAmazon Pay chargeId). Consumed by CapturePaymentIntent and CancelPaymentIntent."
+                        "smithy.api#documentation": "<p>The payment provider's authorization reference, such as the Stripe PaymentIntent ID, the PayPal authorization ID, or the Amazon Pay charge ID. It is used to capture or cancel the payment intent.</p>"
                     }
                 },
                 "captures": {
                     "target": "com.amazonaws.bedrockagentcore#CaptureList",
                     "traits": {
-                        "smithy.api#documentation": "The captures created against this intent (populated on Get). Empty until first capture."
+                        "smithy.api#documentation": "<p>The captures of this payment intent, returned by <code>GetPaymentIntent</code>. The list is empty until the first capture.</p>"
                     }
                 },
                 "createdAt": {
                     "target": "com.amazonaws.bedrockagentcore#DateTimestamp",
                     "traits": {
-                        "smithy.api#documentation": "The timestamp when this payment intent was created.",
+                        "smithy.api#documentation": "<p>The time when the payment intent was created.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "updatedAt": {
                     "target": "com.amazonaws.bedrockagentcore#DateTimestamp",
                     "traits": {
-                        "smithy.api#documentation": "The timestamp when this payment intent was last updated.",
+                        "smithy.api#documentation": "<p>The time when the payment intent was last updated.</p>",
                         "smithy.api#required": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Represents a payment intent"
+                "smithy.api#documentation": "<p>A payment intent, which represents a buyer's intention to pay a merchant.</p>"
             }
         },
         "com.amazonaws.bedrockagentcore#PaymentIntentAmount": {
@@ -18898,20 +18917,20 @@
                 "value": {
                     "target": "com.amazonaws.bedrockagentcore#AmountValue",
                     "traits": {
-                        "smithy.api#documentation": "The numeric value of the amount.",
+                        "smithy.api#documentation": "<p>The numeric value of the amount.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "currency": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentCurrency",
                     "traits": {
-                        "smithy.api#documentation": "The currency code for this amount.",
+                        "smithy.api#documentation": "<p>The currency of the amount. Valid values:</p> <ul> <li> <p> <code>USD</code> - US dollar.</p> </li> <li> <p> <code>EUR</code> - Euro.</p> </li> </ul>",
                         "smithy.api#required": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Money amount with currency for payment intents, captures, and the mandates and buyer\napprovals that bind to them. Separate from `Amount`, which payment sessions use, so the\ncurrencies supported for traditional commerce can grow without widening session budgets."
+                "smithy.api#documentation": "<p>A monetary amount and its currency, for a payment intent or a capture.</p>"
             }
         },
         "com.amazonaws.bedrockagentcore#PaymentIntentAmountBreakdown": {
@@ -18920,24 +18939,24 @@
                 "shipping": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentAmount",
                     "traits": {
-                        "smithy.api#documentation": "The shipping charge for the order."
+                        "smithy.api#documentation": "<p>The shipping charge for the order.</p>"
                     }
                 },
                 "tax": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentAmount",
                     "traits": {
-                        "smithy.api#documentation": "The tax charged on the order."
+                        "smithy.api#documentation": "<p>The tax charged on the order.</p>"
                     }
                 },
                 "discount": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentAmount",
                     "traits": {
-                        "smithy.api#documentation": "The discount applied to the order, as a positive amount that is subtracted from the total."
+                        "smithy.api#documentation": "<p>The discount applied to the order, as a positive amount that is subtracted from the total.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "The non-item parts of a payment intent's total. Each amount is optional, must be zero or\nmore, and must be in the same currency as `totalAmount`."
+                "smithy.api#documentation": "<p>The parts of a payment intent's total that aren't line items. Each amount is optional, must be zero or more, and must be in the same currency as <code>totalAmount</code>.</p>"
             }
         },
         "com.amazonaws.bedrockagentcore#PaymentIntentCheckoutDetails": {
@@ -18946,50 +18965,50 @@
                 "lineItems": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentLineItems",
                     "traits": {
-                        "smithy.api#documentation": "The line items included in this payment intent. When present, the service requires\nthe sum of `amount` × `quantity` across them, plus `amountBreakdown.shipping` and\n`amountBreakdown.tax`, minus `amountBreakdown.discount`, to equal `totalAmount`, or,\nfor a SETUP intent whose `totalAmount` is an UPTO ceiling, not to exceed it."
+                        "smithy.api#documentation": "<p>The line items in this payment intent. When you provide line items, the sum of <code>amount</code> × <code>quantity</code> across them, plus <code>amountBreakdown.shipping</code> and <code>amountBreakdown.tax</code>, minus <code>amountBreakdown.discount</code>, must equal <code>totalAmount</code>. For a payment intent that uses the <code>UPTO</code> amount mode, where <code>totalAmount</code> is a maximum, the sum must not exceed it.</p>"
                     }
                 },
                 "totalAmount": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentAmount",
                     "traits": {
-                        "smithy.api#documentation": "The total amount for this payment intent.",
+                        "smithy.api#documentation": "<p>The total amount of this payment intent.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "amountBreakdown": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentAmountBreakdown",
                     "traits": {
-                        "smithy.api#documentation": "The shipping, tax and discount that make up `totalAmount` alongside the line items.\nOptional; absent means none of them apply."
+                        "smithy.api#documentation": "<p>The shipping, tax, and discount that make up <code>totalAmount</code> together with the line items. If you omit it, none of them apply.</p>"
                     }
                 },
                 "amountMode": {
                     "target": "com.amazonaws.bedrockagentcore#AmountMode",
                     "traits": {
-                        "smithy.api#documentation": "How to interpret totalAmount. EXACT (default) charges totalAmount exactly. UPTO treats\ntotalAmount as a ceiling for the save-and-reuse flow: off-session charges accumulate up to it,\nand the service rejects any charge that would take the total above it. Optional; absent means\nEXACT, so existing callers are unaffected."
+                        "smithy.api#documentation": "<p>How the service interprets <code>totalAmount</code>. If you omit it, the default is <code>EXACT</code>. Valid values:</p> <ul> <li> <p> <code>EXACT</code> - Charges exactly the total amount. This is the default, for a purchase that the buyer completes now.</p> </li> <li> <p> <code>UPTO</code> - Treats the total amount as a maximum. Off-session charges can add up to this amount, and the service rejects any charge that would take the total above it. Use it with the <code>SETUP</code> capture strategy.</p> </li> </ul>"
                     }
                 },
                 "returnUrl": {
                     "target": "com.amazonaws.bedrockagentcore#ReturnUrl",
                     "traits": {
-                        "smithy.api#documentation": "The URL to redirect to after payment selection."
+                        "smithy.api#documentation": "<p>The URL to redirect the buyer to after they select a payment method.</p>"
                     }
                 },
                 "referenceId": {
                     "target": "com.amazonaws.bedrockagentcore#ReferenceId",
                     "traits": {
-                        "smithy.api#documentation": "The merchant's reference identifier. The service sends it to the payment provider. Optional."
+                        "smithy.api#documentation": "<p>Your reference for this payment intent, such as an order number. The service sends it to the payment provider.</p>"
                     }
                 },
                 "merchant": {
                     "target": "com.amazonaws.bedrockagentcore#Merchant",
                     "traits": {
-                        "smithy.api#documentation": "The merchant (payee) that receives this payment. The service copies it into the\nPayment Mandate `payee` when the buyer confirms, so the payee is trusted server\nstate — the agent does not supply it at authorization.",
+                        "smithy.api#documentation": "<p>The merchant (payee) that receives this payment. The service records the merchant when the buyer approves the payment intent, so the agent doesn't provide it at authorization.</p>",
                         "smithy.api#required": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Checkout details for a payment intent"
+                "smithy.api#documentation": "<p>The checkout details for a payment intent.</p>"
             }
         },
         "com.amazonaws.bedrockagentcore#PaymentIntentCurrency": {
@@ -18998,23 +19017,26 @@
                 "USD": {
                     "target": "smithy.api#Unit",
                     "traits": {
+                        "smithy.api#documentation": "<p>US dollar.</p>",
                         "smithy.api#enumValue": "USD"
                     }
                 },
                 "EUR": {
                     "target": "smithy.api#Unit",
                     "traits": {
+                        "smithy.api#documentation": "<p>Euro.</p>",
                         "smithy.api#enumValue": "EUR"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Currency codes supported for payment intents. The charge currency must be one the merchant's\npayment partner account accepts."
+                "smithy.api#documentation": "<p>The currencies that payment intents support. The currency must be one that the merchant's payment provider account accepts.</p>"
             }
         },
         "com.amazonaws.bedrockagentcore#PaymentIntentId": {
             "type": "string",
             "traits": {
+                "smithy.api#documentation": "<p>The ID of a payment intent. It begins with <code>payment-intent-</code> followed by 15 characters.</p>",
                 "smithy.api#length": {
                     "min": 30,
                     "max": 30
@@ -19062,96 +19084,96 @@
                 "CREATED": {
                     "target": "smithy.api#Unit",
                     "traits": {
-                        "smithy.api#documentation": "Payment intent has been created.",
+                        "smithy.api#documentation": "<p>The payment intent was created.</p>",
                         "smithy.api#enumValue": "CREATED"
                     }
                 },
                 "INITIATED": {
                     "target": "smithy.api#Unit",
                     "traits": {
-                        "smithy.api#documentation": "Payment intent has been initiated with a partner.",
+                        "smithy.api#documentation": "<p>The payment intent was initiated with the payment provider.</p>",
                         "smithy.api#enumValue": "INITIATED"
                     }
                 },
                 "AUTHORIZED": {
                     "target": "smithy.api#Unit",
                     "traits": {
-                        "smithy.api#documentation": "Funds have been authorized (held) but not yet captured (FUTURE capture strategy).",
+                        "smithy.api#documentation": "<p>The funds are authorized (held) but not yet captured. Applies to the <code>FUTURE</code> capture strategy.</p>",
                         "smithy.api#enumValue": "AUTHORIZED"
                     }
                 },
                 "PARTIALLY_CAPTURED": {
                     "target": "smithy.api#Unit",
                     "traits": {
-                        "smithy.api#documentation": "Part of the authorized funds has been captured; further captures may follow. For SETUP\n(save-and-reuse), part of the UPTO ceiling has been charged off-session; further charges may\nfollow until the ceiling is reached.",
+                        "smithy.api#documentation": "<p>Part of the authorized funds was captured, and more captures can follow. For the <code>SETUP</code> capture strategy, part of the total amount was charged off-session, and more charges can follow until the total amount is reached.</p>",
                         "smithy.api#enumValue": "PARTIALLY_CAPTURED"
                     }
                 },
                 "CAPTURED": {
                     "target": "smithy.api#Unit",
                     "traits": {
-                        "smithy.api#documentation": "Funds have been captured.",
+                        "smithy.api#documentation": "<p>The funds were captured.</p>",
                         "smithy.api#enumValue": "CAPTURED"
                     }
                 },
                 "FAILED": {
                     "target": "smithy.api#Unit",
                     "traits": {
-                        "smithy.api#documentation": "The payment failed (decline, authorization expiry, or terminal error).",
+                        "smithy.api#documentation": "<p>The payment failed, for example because it was declined, the authorization expired, or a terminal error occurred.</p>",
                         "smithy.api#enumValue": "FAILED"
                     }
                 },
                 "CANCELLED": {
                     "target": "smithy.api#Unit",
                     "traits": {
-                        "smithy.api#documentation": "Payment intent has been cancelled (abandoned before authorization, or authorization voided).",
+                        "smithy.api#documentation": "<p>The payment intent was cancelled before authorization, or its authorization was voided.</p>",
                         "smithy.api#enumValue": "CANCELLED"
                     }
                 },
                 "SAVE_PENDING": {
                     "target": "smithy.api#Unit",
                     "traits": {
-                        "smithy.api#documentation": "SETUP (save-and-reuse): the Stripe-hosted setup Checkout Session was created at\nInitiatePaymentIntent and is waiting for the buyer to save a payment method.",
+                        "smithy.api#documentation": "<p>For the <code>SETUP</code> capture strategy, the Stripe-hosted setup Checkout Session was created and is waiting for the buyer to save a payment method.</p>",
                         "smithy.api#enumValue": "SAVE_PENDING"
                     }
                 },
                 "SAVED": {
                     "target": "smithy.api#Unit",
                     "traits": {
-                        "smithy.api#documentation": "SETUP (save-and-reuse): a payment method was saved and can be charged off-session later.",
+                        "smithy.api#documentation": "<p>For the <code>SETUP</code> capture strategy, a payment method was saved and can be charged off-session.</p>",
                         "smithy.api#enumValue": "SAVED"
                     }
                 },
                 "SAVE_FAILED": {
                     "target": "smithy.api#Unit",
                     "traits": {
-                        "smithy.api#documentation": "SETUP (save-and-reuse): the buyer abandoned or failed the hosted save. Terminal.",
+                        "smithy.api#documentation": "<p>For the <code>SETUP</code> capture strategy, the buyer abandoned or failed to save a payment method. This status is terminal.</p>",
                         "smithy.api#enumValue": "SAVE_FAILED"
                     }
                 },
                 "REAUTH_REQUIRED": {
                     "target": "smithy.api#Unit",
                     "traits": {
-                        "smithy.api#documentation": "SETUP (save-and-reuse): the first off-session charge needs the buyer to authenticate again.\nTerminal. A later charge that needs authentication fails without changing a PARTIALLY_CAPTURED\nintent.",
+                        "smithy.api#documentation": "<p>For the <code>SETUP</code> capture strategy, the first off-session charge requires the buyer to authenticate again. This status is terminal. A later charge that requires authentication fails without changing a <code>PARTIALLY_CAPTURED</code> payment intent.</p>",
                         "smithy.api#enumValue": "REAUTH_REQUIRED"
                     }
                 },
                 "PAYMENT_DECLINED": {
                     "target": "smithy.api#Unit",
                     "traits": {
-                        "smithy.api#documentation": "SETUP (save-and-reuse): the first off-session charge against the saved method was declined.\nTerminal. A later declined charge fails without changing a PARTIALLY_CAPTURED intent.",
+                        "smithy.api#documentation": "<p>For the <code>SETUP</code> capture strategy, the first off-session charge against the saved payment method was declined. This status is terminal. A later declined charge fails without changing a <code>PARTIALLY_CAPTURED</code> payment intent.</p>",
                         "smithy.api#enumValue": "PAYMENT_DECLINED"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "The status of a payment intent"
+                "smithy.api#documentation": "<p>The status of a payment intent.</p>"
             }
         },
         "com.amazonaws.bedrockagentcore#PaymentIntentVersion": {
             "type": "integer",
             "traits": {
-                "smithy.api#documentation": "Immutable business version of a PaymentIntent.",
+                "smithy.api#documentation": "<p>The version of a payment intent.</p>",
                 "smithy.api#range": {
                     "min": 1
                 }
@@ -19163,14 +19185,14 @@
                 "sku": {
                     "target": "com.amazonaws.bedrockagentcore#Sku",
                     "traits": {
-                        "smithy.api#documentation": "The SKU identifier for this line item.",
+                        "smithy.api#documentation": "<p>The SKU of this line item.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "quantity": {
                     "target": "smithy.api#Integer",
                     "traits": {
-                        "smithy.api#documentation": "The quantity of this line item. Defaults to 1 if not specified.",
+                        "smithy.api#documentation": "<p>The quantity of this line item. Must be at least 1.</p>",
                         "smithy.api#range": {
                             "min": 1
                         },
@@ -19180,13 +19202,13 @@
                 "amount": {
                     "target": "com.amazonaws.bedrockagentcore#PaymentIntentAmount",
                     "traits": {
-                        "smithy.api#documentation": "The unit price of one item. The line total is `amount` × `quantity`.",
+                        "smithy.api#documentation": "<p>The unit price of one item. The line total is <code>amount</code> × <code>quantity</code>.</p>",
                         "smithy.api#required": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "A line item in a payment intent"
+                "smithy.api#documentation": "<p>A line item in a payment intent.</p>"
             }
         },
         "com.amazonaws.bedrockagentcore#PaymentLineItems": {
@@ -19195,7 +19217,7 @@
                 "target": "com.amazonaws.bedrockagentcore#PaymentLineItem"
             },
             "traits": {
-                "smithy.api#documentation": "List of line items in a payment intent",
+                "smithy.api#documentation": "<p>A list of line items in a payment intent.</p>",
                 "smithy.api#length": {
                     "max": 100
                 }
@@ -19466,13 +19488,13 @@
                 "stripeTokenRequest": {
                     "target": "com.amazonaws.bedrockagentcore#StripeTokenRequestInput",
                     "traits": {
-                        "smithy.api#documentation": "Request for the Stripe restricted key that the credential provider stores."
+                        "smithy.api#documentation": "<p>The Stripe token request. Returns the Stripe restricted key that the payment credential provider stores.</p>"
                     }
                 },
                 "payPalTokenRequest": {
                     "target": "com.amazonaws.bedrockagentcore#PayPalTokenRequestInput",
                     "traits": {
-                        "smithy.api#documentation": "Request for a short-lived PayPal OAuth2 access token."
+                        "smithy.api#documentation": "<p>The PayPal token request. Returns a short-lived PayPal OAuth 2.0 access token.</p>"
                     }
                 }
             },
@@ -19498,13 +19520,13 @@
                 "stripeTokenResponse": {
                     "target": "com.amazonaws.bedrockagentcore#StripeTokenResponseOutput",
                     "traits": {
-                        "smithy.api#documentation": "The Stripe restricted key that the credential provider stores."
+                        "smithy.api#documentation": "<p>The Stripe token response, containing the Stripe restricted key.</p>"
                     }
                 },
                 "payPalTokenResponse": {
                     "target": "com.amazonaws.bedrockagentcore#PayPalTokenResponseOutput",
                     "traits": {
-                        "smithy.api#documentation": "The short-lived PayPal OAuth2 access token and the environment it is valid in."
+                        "smithy.api#documentation": "<p>The PayPal token response, containing a short-lived OAuth 2.0 access token and its PayPal environment.</p>"
                     }
                 }
             },
@@ -20921,7 +20943,7 @@
         "com.amazonaws.bedrockagentcore#ReferenceId": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "The merchant's reference identifier for a payment intent, such as an order number. Some\npayment providers, such as PayPal, reject an identifier already used for a completed or voided\npayment.",
+                "smithy.api#documentation": "<p>Your reference for a payment intent, such as an order number. Some payment providers, such as PayPal, reject a reference that was already used for a completed or voided payment.</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 127
@@ -21497,7 +21519,7 @@
         "com.amazonaws.bedrockagentcore#ReturnUrl": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "URL for redirecting the end user after payment selection.",
+                "smithy.api#documentation": "<p>The URL to redirect the buyer to after they select a payment method.</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 2048
@@ -22576,7 +22598,7 @@
         "com.amazonaws.bedrockagentcore#Sku": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "SKU identifier for a line item in a payment intent.",
+                "smithy.api#documentation": "<p>The SKU of a line item in a payment intent.</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 256
@@ -24228,7 +24250,7 @@
             "type": "structure",
             "members": {},
             "traits": {
-                "smithy.api#documentation": "Stripe token request. Intentionally empty: the vend takes no parameters.\n\nThe member exists because paymentTokenRequest is @required and a union needs exactly one member\nset, so a Stripe caller has to select this one. Nothing about the request varies the result.\n\nNo requestPath: unlike Coinbase and Privy, Stripe is a bearer partner, so the declared path\ncannot constrain anything. A signature is valid only over the call it was computed for; a\nrestricted key is not, and the caller can send it to any path Stripe accepts. What limits a\nrestricted key is the scope the merchant set on it in the Stripe Dashboard.\n\nNo requestHost: there is a single Stripe host, api.stripe.com, in live and test mode alike, and\nthe mode comes from the key rather than from the caller."
+                "smithy.api#documentation": "<p>Stripe token request parameters. This structure has no members. Set it to request the Stripe restricted key that the payment credential provider stores.</p> <p>A Stripe restricted key can access only the resources that the merchant granted it in the Stripe Dashboard.</p>"
             }
         },
         "com.amazonaws.bedrockagentcore#StripeTokenResponseOutput": {
@@ -24237,19 +24259,19 @@
                 "bearerToken": {
                     "target": "com.amazonaws.bedrockagentcore#StripeBearerTokenType",
                     "traits": {
-                        "smithy.api#documentation": "Bearer credential for the Authorization header. A merchant-created restricted key\n(rk_live_* or rk_test_*) for a MANUAL connector. The caller applies it as\n`Authorization: Bearer <bearerToken>`.",
+                        "smithy.api#documentation": "<p>The Stripe restricted key that the payment credential provider stores, with the <code>rk_live_</code> or <code>rk_test_</code> prefix. Send it in the <code>Authorization</code> header of Stripe API requests as a bearer token.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "publishableKey": {
                     "target": "com.amazonaws.bedrockagentcore#StripePublishableKeyType",
                     "traits": {
-                        "smithy.api#documentation": "Stripe publishable key (pk_live_* or pk_test_*). Present only when one is stored on the\nprovider. Public by design, so the caller returns it to the browser for the Payment Element."
+                        "smithy.api#documentation": "<p>The Stripe publishable key, with the <code>pk_live_</code> or <code>pk_test_</code> prefix. Returned only when the payment credential provider stores one. A publishable key is meant for browser code, such as the Stripe Payment Element.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Stripe token response carrying the bearer credential for the Authorization header.\n\nOne member, because that is all a bearer partner needs. A MANUAL restricted key does not expire\nand only the merchant can revoke it, so there is no expiry to report. Task 06's QUICK_CREATE\ntokens do expire; adding an optional expiry member then is additive and breaks no client."
+                "smithy.api#documentation": "<p>Stripe token response, containing the restricted key and, when the payment credential provider stores one, the publishable key.</p>"
             }
         },
         "com.amazonaws.bedrockagentcore#SubscriptionRequiredException": {

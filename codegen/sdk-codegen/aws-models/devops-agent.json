@@ -1182,6 +1182,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Enabled capabilities for this association.</p>"
                     }
+                },
+                "notificationPolicy": {
+                    "target": "com.amazonaws.devopsagent#NotificationPolicy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The notification policy to set on the new association. If you omit it, the association receives every notification.</p>"
+                    }
                 }
             },
             "traits": {
@@ -1276,6 +1282,12 @@
                     "target": "com.amazonaws.devopsagent#AssociationCapabilities",
                     "traits": {
                         "smithy.api#documentation": "<p>Enabled capabilities for this association.</p>"
+                    }
+                },
+                "notificationPolicy": {
+                    "target": "com.amazonaws.devopsagent#NotificationPolicy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The notification policy stored on the association, if it has one.</p>"
                     }
                 }
             },
@@ -9520,6 +9532,160 @@
                 }
             }
         },
+        "com.amazonaws.devopsagent#NotificationDeliveryStatus": {
+            "type": "enum",
+            "members": {
+                "ENABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ENABLED"
+                    }
+                },
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISABLED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationFilter": {
+            "type": "structure",
+            "members": {
+                "priorities": {
+                    "target": "com.amazonaws.devopsagent#NotificationFilterPriorityList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The investigation priorities that post to the integration. AWS DevOps Agent doesn't post updates about an investigation whose priority isn't in this list.</p>"
+                    }
+                },
+                "sourceAssociationIds": {
+                    "target": "com.amazonaws.devopsagent#NotificationFilterAssociationIdList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The IDs of the associations, in the same agent space, whose investigations post to the integration. An investigation's source is the integration that started it. An investigation without a source always matches. Valid only on Slack and Microsoft Teams associations.</p>"
+                    }
+                },
+                "excludedTriageOutcomes": {
+                    "target": "com.amazonaws.devopsagent#NotificationFilterTriageOutcomeList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The triage outcomes whose notices AWS DevOps Agent leaves out. <code>LINKED</code> leaves out notices that triage linked an incident to another investigation, and <code>SKIPPED</code> leaves out notices that triage skipped one. A left-out outcome also leaves out the later notice when the incident is unlinked, unskipped or canceled.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Criteria that choose which investigations post to an integration, by priority, source integration and triage outcome. A field that you omit doesn't filter.</p>"
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationFilterAssociationIdList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.devopsagent#AssociationId"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 25
+                },
+                "smithy.api#uniqueItems": {}
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationFilterPriority": {
+            "type": "enum",
+            "members": {
+                "CRITICAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CRITICAL"
+                    }
+                },
+                "HIGH": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "HIGH"
+                    }
+                },
+                "MEDIUM": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MEDIUM"
+                    }
+                },
+                "LOW": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LOW"
+                    }
+                },
+                "MINIMAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MINIMAL"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationFilterPriorityList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.devopsagent#NotificationFilterPriority"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 5
+                },
+                "smithy.api#uniqueItems": {}
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationFilterTriageOutcome": {
+            "type": "enum",
+            "members": {
+                "LINKED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LINKED"
+                    }
+                },
+                "SKIPPED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SKIPPED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationFilterTriageOutcomeList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.devopsagent#NotificationFilterTriageOutcome"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2
+                },
+                "smithy.api#uniqueItems": {}
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationPolicy": {
+            "type": "structure",
+            "members": {
+                "delivery": {
+                    "target": "com.amazonaws.devopsagent#NotificationDeliveryStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether AWS DevOps Agent posts notifications to the integration. <code>DISABLED</code> stops investigation updates, mitigation updates, custom agent notifications and triage notices. If you omit this field, notifications are on.</p>"
+                    }
+                },
+                "filter": {
+                    "target": "com.amazonaws.devopsagent#NotificationFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Chooses which investigations post to the integration. A post goes to the integration only when it matches every field that you set. If you omit this field, every investigation posts. The filter doesn't apply to custom agent notifications.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Controls the notifications that AWS DevOps Agent posts to an integration: whether it posts, and which investigations it posts. An association without a notification policy receives every notification.</p>"
+            }
+        },
         "com.amazonaws.devopsagent#OAuthAdditionalStepDetails": {
             "type": "structure",
             "members": {
@@ -14709,6 +14875,12 @@
                     "target": "com.amazonaws.devopsagent#AssociationCapabilities",
                     "traits": {
                         "smithy.api#documentation": "<p>Enabled capabilities for this association.</p>"
+                    }
+                },
+                "notificationPolicy": {
+                    "target": "com.amazonaws.devopsagent#NotificationPolicy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The notification policy to set on the association. It replaces the stored policy: a policy without <code>delivery</code> turns notifications on, and one without <code>filter</code> removes the filter. If you omit this field, the stored policy doesn't change.</p>"
                     }
                 }
             },

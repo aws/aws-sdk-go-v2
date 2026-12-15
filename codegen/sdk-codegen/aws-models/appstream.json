@@ -506,6 +506,12 @@
                 "smithy.api#documentation": "<p>Describes an app block.</p>\n         <p>App blocks are a WorkSpaces Applications resource that stores the details about the\n           virtual hard disk in an S3 bucket. It also stores the setup script with details about\n           how to mount the virtual hard disk. The virtual hard disk includes the application\n           binaries and other files necessary to launch your applications. Multiple applications\n           can be assigned to a single app block.</p>\n         <p>This is only supported for Elastic fleets.</p>"
             }
         },
+        "com.amazonaws.appstream#AppBlockArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#pattern": "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:app-block/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$"
+            }
+        },
         "com.amazonaws.appstream#AppBlockBuilder": {
             "type": "structure",
             "members": {
@@ -620,7 +626,7 @@
             "type": "structure",
             "members": {
                 "AppBlockArn": {
-                    "target": "com.amazonaws.appstream#Arn",
+                    "target": "com.amazonaws.appstream#AppBlockArn",
                     "traits": {
                         "smithy.api#clientOptional": {},
                         "smithy.api#documentation": "<p>The ARN of the app block.</p>",
@@ -894,7 +900,7 @@
                     }
                 },
                 "AppBlockArn": {
-                    "target": "com.amazonaws.appstream#Arn",
+                    "target": "com.amazonaws.appstream#AppBlockArn",
                     "traits": {
                         "smithy.api#documentation": "<p>The app block ARN of the application.</p>"
                     }
@@ -1156,7 +1162,7 @@
             "type": "structure",
             "members": {
                 "AppBlockArn": {
-                    "target": "com.amazonaws.appstream#Arn",
+                    "target": "com.amazonaws.appstream#AppBlockArn",
                     "traits": {
                         "smithy.api#clientOptional": {},
                         "smithy.api#documentation": "<p>The ARN of the app block.</p>",
@@ -1780,7 +1786,16 @@
                     "target": "com.amazonaws.appstream#InvalidAccountStatusException"
                 },
                 {
+                    "target": "com.amazonaws.appstream#InvalidParameterCombinationException"
+                },
+                {
                     "target": "com.amazonaws.appstream#LimitExceededException"
+                },
+                {
+                    "target": "com.amazonaws.appstream#OperationNotPermittedException"
+                },
+                {
+                    "target": "com.amazonaws.appstream#RequestLimitExceededException"
                 },
                 {
                     "target": "com.amazonaws.appstream#ResourceAlreadyExistsException"
@@ -1992,7 +2007,7 @@
                 "DisableIMDSV1": {
                     "target": "com.amazonaws.appstream#BooleanObject",
                     "traits": {
-                        "smithy.api#documentation": "<p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>"
+                        "smithy.api#documentation": "<p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>\n         <note>\n            <p>Starting July 8, 2026, app block builders default to IMDSv2 only when this parameter is not explicitly set. To retain IMDSv1 access, explicitly set this parameter to false.</p>\n         </note>"
                     }
                 }
             },
@@ -2004,7 +2019,10 @@
             "type": "structure",
             "members": {
                 "AppBlockBuilder": {
-                    "target": "com.amazonaws.appstream#AppBlockBuilder"
+                    "target": "com.amazonaws.appstream#AppBlockBuilder",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The app block builder.</p>"
+                    }
                 }
             },
             "traits": {
@@ -2244,7 +2262,7 @@
                     }
                 },
                 "AppBlockArn": {
-                    "target": "com.amazonaws.appstream#Arn",
+                    "target": "com.amazonaws.appstream#AppBlockArn",
                     "traits": {
                         "smithy.api#clientOptional": {},
                         "smithy.api#documentation": "<p>The app block ARN to which the application should be associated</p>",
@@ -2266,7 +2284,10 @@
             "type": "structure",
             "members": {
                 "Application": {
-                    "target": "com.amazonaws.appstream#Application"
+                    "target": "com.amazonaws.appstream#Application",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The application.</p>"
+                    }
                 }
             },
             "traits": {
@@ -2284,6 +2305,9 @@
             "errors": [
                 {
                     "target": "com.amazonaws.appstream#InvalidAccountStatusException"
+                },
+                {
+                    "target": "com.amazonaws.appstream#InvalidParameterCombinationException"
                 },
                 {
                     "target": "com.amazonaws.appstream#InvalidRoleException"
@@ -2457,6 +2481,9 @@
                     "target": "com.amazonaws.appstream#InvalidAccountStatusException"
                 },
                 {
+                    "target": "com.amazonaws.appstream#InvalidParameterCombinationException"
+                },
+                {
                     "target": "com.amazonaws.appstream#InvalidRoleException"
                 },
                 {
@@ -2464,6 +2491,9 @@
                 },
                 {
                     "target": "com.amazonaws.appstream#OperationNotPermittedException"
+                },
+                {
+                    "target": "com.amazonaws.appstream#RequestLimitExceededException"
                 },
                 {
                     "target": "com.amazonaws.appstream#ResourceNotAvailableException"
@@ -2639,7 +2669,7 @@
                 "DisconnectTimeoutInSeconds": {
                     "target": "com.amazonaws.appstream#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance. </p>\n         <p>Specify a value between 60 and 36000.</p>"
+                        "smithy.api#documentation": "<p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance. </p>\n         <p>Specify a value between 60 and 432000.</p>"
                     }
                 },
                 "Description": {
@@ -2720,16 +2750,16 @@
                         "smithy.api#documentation": "<p>The maximum number of user sessions on an instance. This only applies to multi-session fleets.</p>"
                     }
                 },
+                "DisableIMDSV1": {
+                    "target": "com.amazonaws.appstream#BooleanObject",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>\n         <note>\n            <p>Starting July 8, 2026, resources default to IMDSv2 only when this parameter is not explicitly set, if the fleet uses a compatible image or is an elastic fleet. A compatible image uses a base image or managed image update released on or after January 16, 2024. Elastic fleets always use compatible base images. To retain IMDSv1 access, explicitly set this parameter to false.</p>\n         </note>"
+                    }
+                },
                 "RootVolumeConfig": {
                     "target": "com.amazonaws.appstream#VolumeConfig",
                     "traits": {
                         "smithy.api#documentation": "<p>The configuration for the root volume of fleet instances. Use this to customize storage capacity from 200 GB up to 500 GB based on your application requirements.</p>"
-                    }
-                },
-                "DisableIMDSV1": {
-                    "target": "com.amazonaws.appstream#BooleanObject",
-                    "traits": {
-                        "smithy.api#documentation": "<p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>\n         <note>\n            <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p>\n         </note>"
                     }
                 }
             },
@@ -2889,6 +2919,12 @@
                         "smithy.api#documentation": "<p>The configuration for the root volume of the image builder. Use this to customize storage capacity from 200 GB up to 500 GB based on your application installation requirements.</p>"
                     }
                 },
+                "DisableIMDSV1": {
+                    "target": "com.amazonaws.appstream#BooleanObject",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>\n         <note>\n            <p>Starting July 8, 2026, resources created with compatible images default to IMDSv2 only when this parameter is not explicitly set. A compatible image uses a base image or managed image update released on or after January 16, 2024. To retain IMDSv1 access, explicitly set this parameter to false.</p>\n         </note>"
+                    }
+                },
                 "SoftwaresToInstall": {
                     "target": "com.amazonaws.appstream#StringList",
                     "traits": {
@@ -2899,12 +2935,6 @@
                     "target": "com.amazonaws.appstream#StringList",
                     "traits": {
                         "smithy.api#documentation": "<p>The list of license included applications to uninstall from the image builder during creation.</p>\n         <p>Possible values include the following:</p>\n         <ul>\n            <li>\n               <p>Microsoft_Office_2021_LTSC_Professional_Plus_32Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Office_2021_LTSC_Professional_Plus_64Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Office_2024_LTSC_Professional_Plus_32Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Office_2024_LTSC_Professional_Plus_64Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Visio_2021_LTSC_Professional_32Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Visio_2021_LTSC_Professional_64Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Visio_2024_LTSC_Professional_32Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Visio_2024_LTSC_Professional_64Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Project_2021_Professional_32Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Project_2021_Professional_64Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Project_2024_Professional_32Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Project_2024_Professional_64Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Office_2021_LTSC_Standard_32Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Office_2021_LTSC_Standard_64Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Office_2024_LTSC_Standard_32Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Office_2024_LTSC_Standard_64Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Visio_2021_LTSC_Standard_32Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Visio_2021_LTSC_Standard_64Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Visio_2024_LTSC_Standard_32Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Visio_2024_LTSC_Standard_64Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Project_2021_Standard_32Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Project_2021_Standard_64Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Project_2024_Standard_32Bit</p>\n            </li>\n            <li>\n               <p>Microsoft_Project_2024_Standard_64Bit</p>\n            </li>\n         </ul>"
-                    }
-                },
-                "DisableIMDSV1": {
-                    "target": "com.amazonaws.appstream#BooleanObject",
-                    "traits": {
-                        "smithy.api#documentation": "<p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>\n         <note>\n            <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p>\n         </note>"
                     }
                 },
                 "AgentAccessConfig": {
@@ -2943,6 +2973,9 @@
             "errors": [
                 {
                     "target": "com.amazonaws.appstream#OperationNotPermittedException"
+                },
+                {
+                    "target": "com.amazonaws.appstream#ResourceNotAvailableException"
                 },
                 {
                     "target": "com.amazonaws.appstream#ResourceNotFoundException"
@@ -3025,7 +3058,13 @@
                     "target": "com.amazonaws.appstream#OperationNotPermittedException"
                 },
                 {
+                    "target": "com.amazonaws.appstream#RequestLimitExceededException"
+                },
+                {
                     "target": "com.amazonaws.appstream#ResourceAlreadyExistsException"
+                },
+                {
+                    "target": "com.amazonaws.appstream#ResourceNotAvailableException"
                 },
                 {
                     "target": "com.amazonaws.appstream#ResourceNotFoundException"
@@ -3115,7 +3154,10 @@
             "type": "structure",
             "members": {
                 "Image": {
-                    "target": "com.amazonaws.appstream#Image"
+                    "target": "com.amazonaws.appstream#Image",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Information about the image.</p>"
+                    }
                 }
             },
             "traits": {
@@ -3238,7 +3280,10 @@
                     }
                 },
                 "ContentRedirection": {
-                    "target": "com.amazonaws.appstream#ContentRedirection"
+                    "target": "com.amazonaws.appstream#ContentRedirection",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Configuration for bidirectional URL redirection between the streaming session and the local client. Use HostToClient to redirect URLs from the remote desktop to the local browser.</p>"
+                    }
                 },
                 "WebAuthnRedirection": {
                     "target": "com.amazonaws.appstream#WebAuthnRedirection",
@@ -3256,6 +3301,12 @@
                     "target": "com.amazonaws.appstream#StorageConnectorAuthentication",
                     "traits": {
                         "smithy.api#documentation": "<p>Specifies whether users' cloud storage authentication persists across streaming sessions. When you specify FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. The default is REUSE_CREDENTIALS.</p>"
+                    }
+                },
+                "NetworkOptimizerConfiguration": {
+                    "target": "com.amazonaws.appstream#NetworkOptimizerConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The network optimization configuration for the stack. If you omit this parameter, the AWS default applies. The AWS default is currently disabled.</p>"
                     }
                 }
             },
@@ -3492,13 +3543,22 @@
                     "target": "com.amazonaws.appstream#InvalidAccountStatusException"
                 },
                 {
+                    "target": "com.amazonaws.appstream#InvalidParameterCombinationException"
+                },
+                {
                     "target": "com.amazonaws.appstream#LimitExceededException"
                 },
                 {
                     "target": "com.amazonaws.appstream#OperationNotPermittedException"
                 },
                 {
+                    "target": "com.amazonaws.appstream#RequestLimitExceededException"
+                },
+                {
                     "target": "com.amazonaws.appstream#ResourceAlreadyExistsException"
+                },
+                {
+                    "target": "com.amazonaws.appstream#ResourceNotAvailableException"
                 },
                 {
                     "target": "com.amazonaws.appstream#ResourceNotFoundException"
@@ -3560,7 +3620,10 @@
             "type": "structure",
             "members": {
                 "image": {
-                    "target": "com.amazonaws.appstream#Image"
+                    "target": "com.amazonaws.appstream#Image",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Information about the image.</p>"
+                    }
                 },
                 "canUpdateImage": {
                     "target": "com.amazonaws.appstream#Boolean",
@@ -4357,7 +4420,7 @@
             "type": "structure",
             "members": {
                 "AppBlockArn": {
-                    "target": "com.amazonaws.appstream#Arn",
+                    "target": "com.amazonaws.appstream#AppBlockArn",
                     "traits": {
                         "smithy.api#documentation": "<p>The ARN of the app block.</p>"
                     }
@@ -5893,7 +5956,7 @@
             "type": "structure",
             "members": {
                 "AppBlockArn": {
-                    "target": "com.amazonaws.appstream#Arn",
+                    "target": "com.amazonaws.appstream#AppBlockArn",
                     "traits": {
                         "smithy.api#clientOptional": {},
                         "smithy.api#documentation": "<p>The ARN of the app block.</p>",
@@ -6296,7 +6359,7 @@
             "traits": {
                 "smithy.api#length": {
                     "min": 1,
-                    "max": 20
+                    "max": 3000
                 }
             }
         },
@@ -6805,13 +6868,13 @@
                 "MaxUserDurationInSeconds": {
                     "target": "com.amazonaws.appstream#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The maximum amount of time that a streaming session can remain active, in seconds. If users are still connected to a streaming instance five minutes before this limit is reached, they are prompted to save any open documents before being disconnected. After this time elapses, the instance is terminated and replaced by a new instance. </p>\n         <p>Specify a value between 600 and 360000.</p>"
+                        "smithy.api#documentation": "<p>The maximum amount of time that a streaming session can remain active, in seconds. If users are still connected to a streaming instance five minutes before this limit is reached, they are prompted to save any open documents before being disconnected. After this time elapses, the instance is terminated and replaced by a new instance. </p>\n         <p>Specify a value between 600 and 432000.</p>"
                     }
                 },
                 "DisconnectTimeoutInSeconds": {
                     "target": "com.amazonaws.appstream#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The amount of time that a streaming session remains active after users disconnect. If they try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.</p>\n         <p>Specify a value between 60 and 36000.</p>"
+                        "smithy.api#documentation": "<p>The amount of time that a streaming session remains active after users disconnect. If they try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.</p>\n         <p>Specify a value between 60 and 432000.</p>"
                     }
                 },
                 "State": {
@@ -6900,16 +6963,16 @@
                         "smithy.api#documentation": "<p>The maximum number of user sessions on an instance. This only applies to multi-session fleets.</p>"
                     }
                 },
-                "RootVolumeConfig": {
-                    "target": "com.amazonaws.appstream#VolumeConfig",
-                    "traits": {
-                        "smithy.api#documentation": "<p>The current configuration of the root volume for fleet instances, including the storage size in GB.</p>"
-                    }
-                },
                 "DisableIMDSV1": {
                     "target": "com.amazonaws.appstream#BooleanObject",
                     "traits": {
                         "smithy.api#documentation": "<p>Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled for the fleet.</p>"
+                    }
+                },
+                "RootVolumeConfig": {
+                    "target": "com.amazonaws.appstream#VolumeConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current configuration of the root volume for fleet instances, including the storage size in GB.</p>"
                     }
                 }
             },
@@ -7099,6 +7162,18 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "IAM_SERVICE_ROLE_MISSING_DESCRIBE_SECURITY_GROUPS_ACTION"
+                    }
+                },
+                "INSUFFICIENT_CAPACITY_ERROR_FLEET_AZ": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INSUFFICIENT_CAPACITY_ERROR_FLEET_AZ"
+                    }
+                },
+                "ON_DEMAND_FLEET_SESSION_RESERVATION_ERROR": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ON_DEMAND_FLEET_SESSION_RESERVATION_ERROR"
                     }
                 },
                 "FLEET_STOPPED": {
@@ -7409,6 +7484,12 @@
                         "smithy.api#documentation": "<p>The permissions to provide to the destination AWS account for the specified image.</p>"
                     }
                 },
+                "RootVolumeConfig": {
+                    "target": "com.amazonaws.appstream#VolumeConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration of the root volume for the image, including the storage size in GB.</p>"
+                    }
+                },
                 "ImageErrors": {
                     "target": "com.amazonaws.appstream#ResourceErrors",
                     "traits": {
@@ -7439,12 +7520,6 @@
                         "smithy.api#documentation": "<p>Indicates whether the image is shared with another account ID.</p>"
                     }
                 },
-                "ManagedSoftwareIncluded": {
-                    "target": "com.amazonaws.appstream#Boolean",
-                    "traits": {
-                        "smithy.api#documentation": "<p>Indicates whether the image includes license-included applications.</p>"
-                    }
-                },
                 "ImageType": {
                     "target": "com.amazonaws.appstream#ImageType",
                     "traits": {
@@ -7455,6 +7530,12 @@
                     "target": "com.amazonaws.appstream#ImageSoftwareMetadata",
                     "traits": {
                         "smithy.api#documentation": "<p>The software metadata associated with the image.</p>"
+                    }
+                },
+                "ManagedSoftwareIncluded": {
+                    "target": "com.amazonaws.appstream#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Indicates whether the image includes license-included applications.</p>"
                     }
                 }
             },
@@ -7552,7 +7633,10 @@
                     }
                 },
                 "NetworkAccessConfiguration": {
-                    "target": "com.amazonaws.appstream#NetworkAccessConfiguration"
+                    "target": "com.amazonaws.appstream#NetworkAccessConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The network details for the image builder.</p>"
+                    }
                 },
                 "ImageBuilderErrors": {
                     "target": "com.amazonaws.appstream#ResourceErrors",
@@ -7578,16 +7662,16 @@
                         "smithy.api#documentation": "<p>The current configuration of the root volume for the image builder, including the storage size in GB.</p>"
                     }
                 },
-                "LatestAppstreamAgentVersion": {
-                    "target": "com.amazonaws.appstream#LatestAppstreamAgentVersion",
-                    "traits": {
-                        "smithy.api#documentation": "<p>Indicates whether the image builder is using the latest WorkSpaces Applications agent version or not.</p>"
-                    }
-                },
                 "DisableIMDSV1": {
                     "target": "com.amazonaws.appstream#BooleanObject",
                     "traits": {
                         "smithy.api#documentation": "<p>Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled for the image builder.</p>"
+                    }
+                },
+                "LatestAppstreamAgentVersion": {
+                    "target": "com.amazonaws.appstream#LatestAppstreamAgentVersion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Indicates whether the image builder is using the latest WorkSpaces Applications agent version or not.</p>"
                     }
                 },
                 "AgentAccessConfig": {
@@ -8590,6 +8674,42 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Describes the network details of the fleet or image builder instance.</p>"
+            }
+        },
+        "com.amazonaws.appstream#NetworkOptimizerConfiguration": {
+            "type": "structure",
+            "members": {
+                "Status": {
+                    "target": "com.amazonaws.appstream#NetworkOptimizerStatus",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>Specifies whether network optimization is enabled for the stack. ENABLED corresponds to Always on in the console, and DISABLED corresponds to Always off.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes the network optimization configuration for a stack. When network optimization is enabled, WorkSpaces Applications automatically routes streaming traffic over the AWS global network if the connection can benefit. Traffic may be routed through other AWS Regions, including commercial and opt-in Regions.</p>\n         <p>If you don't specify a network optimization configuration for a stack, the AWS default applies. The AWS default is currently disabled.</p>"
+            }
+        },
+        "com.amazonaws.appstream#NetworkOptimizerStatus": {
+            "type": "enum",
+            "members": {
+                "ENABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ENABLED"
+                    }
+                },
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISABLED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The status of network optimization for a stack. Valid values are ENABLED (Always on in the console) and DISABLED (Always off in the console). To use the AWS default, don't specify a network optimization configuration.</p>"
             }
         },
         "com.amazonaws.appstream#NvidiaGridDriverVersion": {
@@ -10149,7 +10269,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>WorkSpaces Applications can’t process the request right now because the Describe calls from your AWS account are being throttled by Amazon EC2. Try again later.</p>",
+                "smithy.api#documentation": "<p>WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 400
             }
@@ -10790,6 +10910,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Indicates whether users' cloud storage authentication persists across streaming sessions. When this attribute is FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. The default is REUSE_CREDENTIALS.</p>"
                     }
+                },
+                "NetworkOptimizerConfiguration": {
+                    "target": "com.amazonaws.appstream#NetworkOptimizerConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The network optimization configuration of the stack. This value is returned only if network optimization is configured for the stack. If it isn't returned, the AWS default applies.</p>"
+                    }
                 }
             },
             "traits": {
@@ -10889,21 +11015,27 @@
                         "smithy.api#enumValue": "AGENT_ACCESS_CONFIG"
                     }
                 },
+                "AGENT_ACCESS_CONFIG_KMS_KEY_ARN": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AGENT_ACCESS_CONFIG_KMS_KEY_ARN"
+                    }
+                },
                 "STORAGE_CONNECTOR_AUTHENTICATION": {
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "STORAGE_CONNECTOR_AUTHENTICATION"
                     }
                 },
-                "AGENT_ACCESS_CONFIG_KMS_KEY_ARN": {
+                "NETWORK_OPTIMIZER_CONFIGURATION": {
                     "target": "smithy.api#Unit",
                     "traits": {
-                        "smithy.api#enumValue": "AGENT_ACCESS_CONFIG_KMS_KEY_ARN"
+                        "smithy.api#enumValue": "NETWORK_OPTIMIZER_CONFIGURATION"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>The stack attributes to delete.</p>\n         <ul>\n            <li>\n               <p>STORAGE_CONNECTORS</p>\n            </li>\n            <li>\n               <p>STORAGE_CONNECTOR_HOMEFOLDERS</p>\n            </li>\n            <li>\n               <p>STORAGE_CONNECTOR_GOOGLE_DRIVE</p>\n            </li>\n            <li>\n               <p>STORAGE_CONNECTOR_ONE_DRIVE</p>\n            </li>\n            <li>\n               <p>REDIRECT_URL</p>\n            </li>\n            <li>\n               <p>FEEDBACK_URL</p>\n            </li>\n            <li>\n               <p>THEME_NAME</p>\n            </li>\n            <li>\n               <p>USER_SETTINGS</p>\n            </li>\n            <li>\n               <p>EMBED_HOST_DOMAINS</p>\n            </li>\n            <li>\n               <p>IAM_ROLE_ARN</p>\n            </li>\n            <li>\n               <p>ACCESS_ENDPOINTS</p>\n            </li>\n            <li>\n               <p>STREAMING_EXPERIENCE_SETTINGS</p>\n            </li>\n            <li>\n               <p>AGENT_ACCESS_CONFIG</p>\n            </li>\n            <li>\n               <p>AGENT_ACCESS_CONFIG_KMS_KEY_ARN</p>\n            </li>\n            <li>\n               <p>STORAGE_CONNECTOR_AUTHENTICATION</p>\n            </li>\n            <li>\n               <p>WEB_AUTHN_REDIRECTION</p>\n            </li>\n         </ul>"
+                "smithy.api#documentation": "<p>The stack attributes to delete.</p>\n         <ul>\n            <li>\n               <p>STORAGE_CONNECTORS</p>\n            </li>\n            <li>\n               <p>STORAGE_CONNECTOR_HOMEFOLDERS</p>\n            </li>\n            <li>\n               <p>STORAGE_CONNECTOR_GOOGLE_DRIVE</p>\n            </li>\n            <li>\n               <p>STORAGE_CONNECTOR_ONE_DRIVE</p>\n            </li>\n            <li>\n               <p>REDIRECT_URL</p>\n            </li>\n            <li>\n               <p>FEEDBACK_URL</p>\n            </li>\n            <li>\n               <p>THEME_NAME</p>\n            </li>\n            <li>\n               <p>USER_SETTINGS</p>\n            </li>\n            <li>\n               <p>EMBED_HOST_DOMAINS</p>\n            </li>\n            <li>\n               <p>IAM_ROLE_ARN</p>\n            </li>\n            <li>\n               <p>ACCESS_ENDPOINTS</p>\n            </li>\n            <li>\n               <p>STREAMING_EXPERIENCE_SETTINGS</p>\n            </li>\n            <li>\n               <p>AGENT_ACCESS_CONFIG</p>\n            </li>\n            <li>\n               <p>AGENT_ACCESS_CONFIG_KMS_KEY_ARN</p>\n            </li>\n            <li>\n               <p>STORAGE_CONNECTOR_AUTHENTICATION</p>\n            </li>\n            <li>\n               <p>WEB_AUTHN_REDIRECTION</p>\n            </li>\n            <li>\n               <p>NETWORK_OPTIMIZER_CONFIGURATION</p>\n            </li>\n         </ul>"
             }
         },
         "com.amazonaws.appstream#StackAttributes": {
@@ -11022,7 +11154,10 @@
             "type": "structure",
             "members": {
                 "AppBlockBuilder": {
-                    "target": "com.amazonaws.appstream#AppBlockBuilder"
+                    "target": "com.amazonaws.appstream#AppBlockBuilder",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The app block builder.</p>"
+                    }
                 }
             },
             "traits": {
@@ -11107,6 +11242,15 @@
                 },
                 {
                     "target": "com.amazonaws.appstream#InvalidAccountStatusException"
+                },
+                {
+                    "target": "com.amazonaws.appstream#LimitExceededException"
+                },
+                {
+                    "target": "com.amazonaws.appstream#OperationNotPermittedException"
+                },
+                {
+                    "target": "com.amazonaws.appstream#RequestLimitExceededException"
                 },
                 {
                     "target": "com.amazonaws.appstream#ResourceNotAvailableException"
@@ -11250,7 +11394,10 @@
             "type": "structure",
             "members": {
                 "AppBlockBuilder": {
-                    "target": "com.amazonaws.appstream#AppBlockBuilder"
+                    "target": "com.amazonaws.appstream#AppBlockBuilder",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The app block builder.</p>"
+                    }
                 }
             },
             "traits": {
@@ -11968,7 +12115,10 @@
             "type": "structure",
             "members": {
                 "AppBlockBuilder": {
-                    "target": "com.amazonaws.appstream#AppBlockBuilder"
+                    "target": "com.amazonaws.appstream#AppBlockBuilder",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The app block builder.</p>"
+                    }
                 }
             },
             "traits": {
@@ -12046,7 +12196,7 @@
                     }
                 },
                 "AppBlockArn": {
-                    "target": "com.amazonaws.appstream#Arn",
+                    "target": "com.amazonaws.appstream#AppBlockArn",
                     "traits": {
                         "smithy.api#documentation": "<p>The ARN of the app block.</p>"
                     }
@@ -12066,7 +12216,10 @@
             "type": "structure",
             "members": {
                 "Application": {
-                    "target": "com.amazonaws.appstream#Application"
+                    "target": "com.amazonaws.appstream#Application",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The application.</p>"
+                    }
                 }
             },
             "traits": {
@@ -12087,6 +12240,9 @@
                 },
                 {
                     "target": "com.amazonaws.appstream#IncompatibleImageException"
+                },
+                {
+                    "target": "com.amazonaws.appstream#InvalidParameterCombinationException"
                 },
                 {
                     "target": "com.amazonaws.appstream#InvalidRoleException"
@@ -12279,7 +12435,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Updates the specified fleet.</p>\n         <p>If the fleet is in the <code>STOPPED</code> state, you can update any attribute except\n            the fleet name.</p>\n         <p>If the fleet is in the <code>RUNNING</code> state, you can update the following based\n            on the fleet type:</p>\n         <ul>\n            <li>\n               <p>Always-On and On-Demand fleet types</p>\n               <p>You can update the  <code>DisplayName</code>, <code>ComputeCapacity</code>,\n                        <code>ImageARN</code>, <code>ImageName</code>,\n                        <code>IdleDisconnectTimeoutInSeconds</code>, and\n                        <code>DisconnectTimeoutInSeconds</code> attributes.</p>\n            </li>\n            <li>\n               <p>Elastic fleet type</p>\n               <p>You can update the  <code>DisplayName</code>,\n                        <code>IdleDisconnectTimeoutInSeconds</code>,\n                    <code>DisconnectTimeoutInSeconds</code>, <code>MaxConcurrentSessions</code>, <code>SessionScriptS3Location</code>\n                    and <code>UsbDeviceFilterStrings</code> attributes.</p>\n            </li>\n         </ul>\n         <p>If the fleet is in the <code>STARTING</code> or <code>STOPPED</code> state, you can't update it.</p>"
+                "smithy.api#documentation": "<p>Updates the specified fleet.</p>\n         <p>If the fleet is in the <code>STOPPED</code> state, you can update any attribute except\n            the fleet name.</p>\n         <p>If the fleet is in the <code>RUNNING</code> state, you can update the following based\n            on the fleet type:</p>\n         <ul>\n            <li>\n               <p>Always-On and On-Demand fleet types</p>\n               <p>You can update the  <code>DisplayName</code>, <code>ComputeCapacity</code>,\n                        <code>ImageARN</code>, <code>ImageName</code>,\n                        <code>IdleDisconnectTimeoutInSeconds</code>, and\n                        <code>RootVolumeConfig</code>, and\n                        <code>DisconnectTimeoutInSeconds</code> attributes.</p>\n            </li>\n            <li>\n               <p>Elastic fleet type</p>\n               <p>You can update the  <code>DisplayName</code>,\n                        <code>IdleDisconnectTimeoutInSeconds</code>,\n                    <code>DisconnectTimeoutInSeconds</code>, <code>MaxConcurrentSessions</code>, <code>SessionScriptS3Location</code>\n                    and <code>UsbDeviceFilterStrings</code> attributes.</p>\n            </li>\n         </ul>\n         <p>If the fleet is in the <code>STARTING</code> or <code>STOPPED</code> state, you can't update it.</p>"
             }
         },
         "com.amazonaws.appstream#UpdateFleetRequest": {
@@ -12330,7 +12486,7 @@
                 "DisconnectTimeoutInSeconds": {
                     "target": "com.amazonaws.appstream#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance. </p>\n         <p>Specify a value between 60 and 36000.</p>"
+                        "smithy.api#documentation": "<p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance. </p>\n         <p>Specify a value between 60 and 432000.</p>"
                     }
                 },
                 "DeleteVpcConfig": {
@@ -12418,16 +12574,16 @@
                         "smithy.api#documentation": "<p>The maximum number of user sessions on an instance. This only applies to multi-session fleets.</p>"
                     }
                 },
-                "RootVolumeConfig": {
-                    "target": "com.amazonaws.appstream#VolumeConfig",
-                    "traits": {
-                        "smithy.api#documentation": "<p>The updated configuration for the root volume of fleet instances. Note that volume size cannot be decreased below the image volume size.</p>"
-                    }
-                },
                 "DisableIMDSV1": {
                     "target": "com.amazonaws.appstream#BooleanObject",
                     "traits": {
                         "smithy.api#documentation": "<p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>\n         <note>\n            <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p>\n         </note>"
+                    }
+                },
+                "RootVolumeConfig": {
+                    "target": "com.amazonaws.appstream#VolumeConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The updated configuration for the root volume of fleet instances. Note that volume size cannot be decreased below the image volume size.</p>"
                     }
                 }
             },
@@ -12726,7 +12882,10 @@
                     }
                 },
                 "ContentRedirection": {
-                    "target": "com.amazonaws.appstream#ContentRedirection"
+                    "target": "com.amazonaws.appstream#ContentRedirection",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Configuration for bidirectional URL redirection between the streaming session and the local client. Use HostToClient to redirect URLs from the remote desktop to the local browser.</p>"
+                    }
                 },
                 "WebAuthnRedirection": {
                     "target": "com.amazonaws.appstream#WebAuthnRedirection",
@@ -12744,6 +12903,12 @@
                     "target": "com.amazonaws.appstream#StorageConnectorAuthentication",
                     "traits": {
                         "smithy.api#documentation": "<p>Specifies whether users' cloud storage authentication persists across streaming sessions. When you specify FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. To clear this attribute, add STORAGE_CONNECTOR_AUTHENTICATION to AttributesToDelete.</p>"
+                    }
+                },
+                "NetworkOptimizerConfiguration": {
+                    "target": "com.amazonaws.appstream#NetworkOptimizerConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The network optimization configuration for the stack. If you omit this parameter, the current configuration is unchanged. To return the stack to the AWS default, use AttributesToDelete with the NETWORK_OPTIMIZER_CONFIGURATION value.</p>"
                     }
                 }
             },
@@ -12872,7 +13037,7 @@
         "com.amazonaws.appstream#UrlPattern": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "<p>A glob pattern using wildcards (* for zero or more characters, ? for exactly one character) to match URLs for redirection rules. The pattern must begin with a supported scheme prefix — http://, https://, ftp://, sftp://, or mailto: — and cannot contain whitespace, commas, semicolons, or angle brackets; maximum length 2048 characters. Valid examples: https://*.example.com, , sftp://files.example.com/*, mailto:*@example.com. Invalid examples: *.example.com (no scheme), https://exam ple.com (contains whitespace), empty string.</p>",
+                "smithy.api#documentation": "<p>A glob pattern using wildcards (* for zero or more characters, ? for exactly one character) to match URLs for redirection rules. The pattern must begin with a supported scheme prefix — http://, https://, ftp://, sftp://, or mailto: — and cannot contain whitespace, commas, semicolons, or angle brackets; maximum length 2048 characters. Valid examples: https://*.example.com, sftp://files.example.com/*, mailto:*@example.com. Invalid examples: *.example.com (no scheme), https://exam ple.com (contains whitespace), empty string.</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 2048
