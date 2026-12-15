@@ -199,6 +199,27 @@ func (*Order) MarshalDynamoDBAttributeValue() (types.AttributeValue, error) { re
 		t.Fatalf("embedder with only one hand-written method should be rejected, got %v", err)
 	}
 
+	methods := "package p\nimport \"github.com/aws/aws-sdk-go-v2/service/dynamodb/types\"\n" +
+		"func (*Order) MarshalDynamoDBAttributeValue() (types.AttributeValue, error) { return nil, nil }\n" +
+		"func (*Order) UnmarshalDynamoDBAttributeValue(types.AttributeValue) error { return nil }\n"
+	files["order.go"] = "package p\ntype Order struct {\n\tBase\n\tTotal int\n}\n"
+	for _, conditional := range []map[string]string{
+		{"order_methods_test.go": methods},
+		{"order_methods_linux.go": methods},
+		{"order_methods.go": "//go:build integration\n\n" + methods},
+	} {
+		for name := range conditional {
+			dir = writeGenerateSources(t, map[string]string{"model.go": files["model.go"], "order.go": files["order.go"], name: conditional[name]})
+			if err := Generate(Options{Source: filepath.Join(dir, "model.go")}); err == nil || !strings.Contains(err.Error(), "Order (order.go) embeds Base") {
+				t.Errorf("methods only in %s should not cover Order, got %v", name, err)
+			}
+		}
+	}
+	dir = writeGenerateSources(t, map[string]string{"model.go": files["model.go"], "order.go": files["order.go"], "order_methods.go": methods})
+	if err := Generate(Options{Source: filepath.Join(dir, "model.go")}); err != nil {
+		t.Errorf("methods in an unconstrained file should cover Order: %v", err)
+	}
+
 	files["order.go"] = "package p\n//go:generate reflectionless -target streams\ntype Order struct {\n\tBase\n\tTotal int\n}\n"
 	dir = writeGenerateSources(t, files)
 	if err := Generate(Options{Source: filepath.Join(dir, "model.go")}); err == nil {

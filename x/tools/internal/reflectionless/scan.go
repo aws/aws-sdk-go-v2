@@ -3,6 +3,7 @@ package reflectionless
 import (
 	"fmt"
 	"go/ast"
+	"go/build"
 	"go/parser"
 	"go/token"
 	"os"
@@ -31,7 +32,11 @@ type packageScan struct {
 	methods   map[string]map[string]string
 	generated map[string]bool
 	covered   map[string]map[string]bool
-	structs   []string
+	// always and coveredAlways only count files that are part of every
+	// non-test build of the package.
+	always        map[string]bool
+	coveredAlways map[string]map[string]bool
+	structs       []string
 }
 
 func scanPackage(source, destination, packageName string) (*packageScan, error) {
@@ -41,6 +46,9 @@ func scanPackage(source, destination, packageName string) (*packageScan, error) 
 		methods:   map[string]map[string]string{},
 		generated: map[string]bool{},
 		covered:   map[string]map[string]bool{},
+
+		always:        map[string]bool{},
+		coveredAlways: map[string]map[string]bool{},
 	}
 	dir := filepath.Dir(source)
 	entries, err := os.ReadDir(dir)
@@ -63,9 +71,36 @@ func scanPackage(source, destination, packageName string) (*packageScan, error) 
 		if file.Name == nil || file.Name.Name != packageName {
 			continue
 		}
+		scan.always[path] = inEveryBuild(dir, entry.Name())
 		scan.addFile(fset, file, path)
 	}
 	return scan, nil
+}
+
+var buildContexts = func() []build.Context {
+	var contexts []build.Context
+	for _, platform := range [][2]string{{"linux", "amd64"}, {"darwin", "arm64"}, {"windows", "amd64"}} {
+		ctx := build.Default
+		ctx.GOOS, ctx.GOARCH = platform[0], platform[1]
+		ctx.CgoEnabled = true
+		ctx.BuildTags = nil
+		contexts = append(contexts, ctx)
+	}
+	return contexts
+}()
+
+// inEveryBuild reports whether a file is compiled into the package on every
+// platform without extra build tags. Test files never are.
+func inEveryBuild(dir, name string) bool {
+	if strings.HasSuffix(name, "_test.go") {
+		return false
+	}
+	for _, ctx := range buildContexts {
+		if ok, err := ctx.MatchFile(dir, name); err != nil || !ok {
+			return false
+		}
+	}
+	return true
 }
 
 func (s *packageScan) addFile(fset *token.FileSet, file *ast.File, path string) {
@@ -131,9 +166,13 @@ func (s *packageScan) addFile(fset *token.FileSet, file *ast.File, path string) 
 			for _, target := range targets {
 				if s.covered[target] == nil {
 					s.covered[target] = map[string]bool{}
+					s.coveredAlways[target] = map[string]bool{}
 				}
 				for _, name := range names {
 					s.covered[target][name] = true
+					if s.always[path] {
+						s.coveredAlways[target][name] = true
+					}
 				}
 			}
 		}
@@ -321,7 +360,7 @@ func (s *packageScan) structModes(selected []Struct, targets []string) (map[stri
 		}
 		hasBothMethods := func(name string) bool {
 			for _, method := range methodNames {
-				if s.methods[name][method] == "" {
+				if path := s.methods[name][method]; path == "" || !s.always[path] {
 					return false
 				}
 			}
@@ -361,7 +400,7 @@ func (s *packageScan) structModes(selected []Struct, targets []string) (map[stri
 		}
 
 		for _, name := range s.structs {
-			if selectedNames[name] || hasBothMethods(name) || s.covered[targetName][name] {
+			if selectedNames[name] || hasBothMethods(name) || s.coveredAlways[targetName][name] {
 				continue
 			}
 			found := ""
