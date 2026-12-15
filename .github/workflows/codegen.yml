@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 env:
   # smithy-go is always cloned from the canonical, public aws/smithy-go
   # repository. We never clone or build smithy-go from a fork, so untrusted PR

@@ -1,4 +1,4 @@
-name: Middleware snapshot tests
+name: Snapshot tests
 
 on:
   push:
@@ -13,19 +13,22 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 env:
   EACHMODULE_CONCURRENCY: 2
   SMITHY_GO_REPOSITORY: ${{ github.event.pull_request.head.repo.owner.login }}/smithy-go
   GIT_PAT: ${{ secrets.CI_GIT_PAT}}
 
 jobs:
-  unix-tests:
-    name: Middleware snapshot tests
-    runs-on: ${{ matrix.os }}
+  snapshot-tests:
+    name: Snapshot tests (shard ${{ matrix.shard }})
+    runs-on: ubuntu-latest
     strategy:
       matrix:
-        os: [ubuntu-latest]
-        go-version: ["1.24"]
+        shard: [0, 1]
     env:
       EACHMODULE_SKIP: "internal"
     steps:
@@ -36,7 +39,7 @@ jobs:
     - name: Set up Go
       uses: actions/setup-go@bfdd3570ce990073878bf10f6b2d79082de49492 # v2
       with:
-        go-version: ${{ matrix.go-version }}
+        go-version: "1.24"
 
     - name: Find smithy-go
       env:
@@ -44,4 +47,7 @@ jobs:
       run: ./ci-find-smithy-go.sh
 
     - name: Test
-      run: make test-ci-check-snapshot-service
+      env:
+        EACHMODULE_SHARD_INDEX: ${{ matrix.shard }}
+        EACHMODULE_SHARD_COUNT: 2
+      run: make test-ci-check-all-snapshots-service

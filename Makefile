@@ -26,7 +26,11 @@ EACHMODULE_CONCURRENCY_FLAG=-c ${EACHMODULE_CONCURRENCY}
 EACHMODULE_SKIP ?=
 EACHMODULE_SKIP_FLAG=-skip="${EACHMODULE_SKIP}"
 
-EACHMODULE_FLAGS=${EACHMODULE_CONCURRENCY_FLAG} ${EACHMODULE_FAILFAST_FLAG} ${EACHMODULE_SKIP_FLAG}
+EACHMODULE_SHARD_INDEX ?= 0
+EACHMODULE_SHARD_COUNT ?= 1
+EACHMODULE_SHARD_FLAG=-shard-index ${EACHMODULE_SHARD_INDEX} -shard-count ${EACHMODULE_SHARD_COUNT}
+
+EACHMODULE_FLAGS=${EACHMODULE_CONCURRENCY_FLAG} ${EACHMODULE_FAILFAST_FLAG} ${EACHMODULE_SKIP_FLAG} ${EACHMODULE_SHARD_FLAG}
 
 
 RUN_NONE=-run NONE
@@ -311,6 +315,16 @@ test-race-vet-modules-%:
 		&& go run . -p $(subst _,/,$(subst test-race-vet-modules-,,$@)) ${EACHMODULE_FLAGS} \
 		"go test -timeout=2m ${UNIT_TEST_TAGS} -race -vet=all -cpu=4 ./..."
 
+test-race-novet-modules-%:
+	cd ./internal/repotools/cmd/eachmodule \
+		&& go run . -p $(subst _,/,$(subst test-race-novet-modules-,,$@)) ${EACHMODULE_FLAGS} \
+		"go test -timeout=2m ${UNIT_TEST_TAGS} -race -vet=off -cpu=4 ./..."
+
+test-novet-modules-%:
+	cd ./internal/repotools/cmd/eachmodule \
+		&& go run . -p $(subst _,/,$(subst test-novet-modules-,,$@)) ${EACHMODULE_FLAGS} \
+		"go test -timeout=2m ${UNIT_TEST_TAGS} -vet=off ./..."
+
 test-check-snapshot-%:
 	cd ./internal/repotools/cmd/eachmodule \
 		&& go run . -p $(subst _,/,$(subst test-check-snapshot-,,$@)) ${EACHMODULE_FLAGS} \
@@ -325,6 +339,12 @@ test-ci-check-snapshot-%:
 	cd ./internal/repotools/cmd/eachmodule \
 		&& go run . -p $(subst _,/,$(subst test-ci-check-snapshot-,,$@)) ${EACHMODULE_FLAGS} \
 		"go test ${SNAPSHOT_TAGS} -run TestCheckSnapshot -failfast ./..."
+
+test-ci-check-all-snapshots-%:
+	@# Runs the middleware, request and response snapshot checks in one build
+	cd ./internal/repotools/cmd/eachmodule \
+		&& go run . -p $(subst _,/,$(subst test-ci-check-all-snapshots-,,$@)) ${EACHMODULE_FLAGS} \
+		"go test -tags snapshot,request_snapshot,response_snapshot -run 'TestCheckSnapshot|TestCheckRequestSnapshot|TestCheckResponseSnapshot' -failfast ./..."
 
 test-update-request-snapshot-%:
 	cd ./internal/repotools/cmd/eachmodule \
@@ -386,10 +406,26 @@ api-diff-modules-%:
 ##############
 # CI Testing #
 ##############
-.PHONY: ci-test-no-generate ci-test-no-generate-no-race
+.PHONY: ci-test-no-generate ci-test-no-generate-no-race ci-lint ci-vet ci-vet-cross-os ci-test-race ci-test
 
 ci-test-no-generate: lint build-tagged-modules test-race-vet-modules-.
 ci-test-no-generate-no-race: lint build-tagged-modules unit-modules-.
+
+# GitHub Actions runs lint and vet once on Linux, and the per-OS test jobs
+# run with -vet=off.
+ci-lint: lint build-tagged-modules
+
+ci-vet: BUILD_TAGS=
+ci-vet: vet-modules-.
+
+ci-vet-cross-os:
+	@# Only non-service modules have OS-specific files.
+	cd ./internal/repotools/cmd/eachmodule \
+		&& go run . -p . ${EACHMODULE_CONCURRENCY_FLAG} ${EACHMODULE_FAILFAST_FLAG} -skip=service \
+		"GOOS=windows go vet --all ./..." "GOOS=darwin go vet --all ./..."
+
+ci-test-race: test-race-novet-modules-.
+ci-test: test-novet-modules-.
 
 #######################
 # Integration Testing #
