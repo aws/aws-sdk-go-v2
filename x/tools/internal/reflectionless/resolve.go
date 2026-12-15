@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"go/ast"
 	"go/format"
+	"go/parser"
 	"go/token"
 	"strconv"
 	"strings"
@@ -41,9 +42,35 @@ func pointerDepthAndBaseType(expr ast.Expr) (int, string) {
 			depth++
 			expr = current.X
 		default:
-			return depth, typeExprName(expr)
+			return depth, canonicalTypeName(typeExprName(expr))
 		}
 	}
+}
+
+// canonicalTypeName spells uint8 as byte so that []uint8, which is the same
+// type as []byte, takes the binary paths.
+func canonicalTypeName(name string) string {
+	expr, err := parser.ParseExpr(name)
+	if err != nil {
+		return name
+	}
+	changed := false
+	ast.Inspect(expr, func(node ast.Node) bool {
+		switch n := node.(type) {
+		case *ast.SelectorExpr:
+			return false
+		case *ast.Ident:
+			if n.Name == "uint8" {
+				n.Name = "byte"
+				changed = true
+			}
+		}
+		return true
+	})
+	if !changed {
+		return name
+	}
+	return typeExprName(expr)
 }
 
 func typeExprName(expr ast.Expr) string {

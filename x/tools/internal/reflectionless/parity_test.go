@@ -11,32 +11,36 @@ import (
 
 	"github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
-	"github.com/aws/aws-sdk-go-v2/x/tools/pkg/reflectionless/internal/testfixture"
+	"github.com/aws/aws-sdk-go-v2/x/tools/internal/reflectionless/internal/testfixture"
 )
 
 func TestParityFixtureGeneratedSourceIsCurrent(t *testing.T) {
-	source, err := os.ReadFile(filepath.Join("internal", "testfixture", "generated.go"))
-	if err != nil {
-		t.Fatal(err)
-	}
+	fixtureDir := filepath.Join("internal", "testfixture")
 	dir := t.TempDir()
-	path := filepath.Join(dir, "generated.go")
-	if err := os.WriteFile(path, source, 0600); err != nil {
-		t.Fatal(err)
+	for _, name := range []string{"generated.go", "parity.go", "order.go"} {
+		source, err := os.ReadFile(filepath.Join(fixtureDir, name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, name), source, 0600); err != nil {
+			t.Fatal(err)
+		}
 	}
-	if err := Generate(Options{Source: path}); err != nil {
-		t.Fatal(err)
-	}
-	want, err := os.ReadFile(filepath.Join("internal", "testfixture", "generated_gen.go"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	got, err := os.ReadFile(filepath.Join(dir, "generated_gen.go"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !bytes.Equal(got, want) {
-		t.Fatal("test fixture generated source is stale; run go generate ./pkg/reflectionless/internal/testfixture")
+	for _, name := range []string{"generated", "parity", "order"} {
+		if err := Generate(Options{Source: filepath.Join(dir, name+".go")}); err != nil {
+			t.Fatal(err)
+		}
+		want, err := os.ReadFile(filepath.Join(fixtureDir, name+"_gen.go"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		got, err := os.ReadFile(filepath.Join(dir, name+"_gen.go"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !bytes.Equal(got, want) {
+			t.Fatalf("%s_gen.go is stale; run go generate ./internal/reflectionless/internal/testfixture", name)
+		}
 	}
 }
 

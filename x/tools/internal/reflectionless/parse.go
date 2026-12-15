@@ -44,16 +44,21 @@ type EmbeddedPointerGuard struct {
 }
 
 // Field describes a field in a struct. Type retains the Go syntax tree node.
+// UseSDKFallback marks a field that generated code passes to attributevalue
+// with its original tag options. UnresolvedEmbed marks an embedded field whose
+// type is not declared in the source file, so its promoted fields are unknown.
 type Field struct {
-	Name           string
-	Type           ast.Expr
-	Tag            string
-	OmitEmpty      bool
-	UseSDKFallback bool
-	Index          []int
-	Selector       string
-	NilGuards      []EmbeddedPointerGuard
-	NameFromTag    bool
+	Name            string
+	Type            ast.Expr
+	Tag             string
+	TagOptions      string
+	OmitEmpty       bool
+	UseSDKFallback  bool
+	UnresolvedEmbed bool
+	Index           []int
+	Selector        string
+	NilGuards       []EmbeddedPointerGuard
+	NameFromTag     bool
 }
 
 // ParseFile parses a Go source file and discovers its structs and imports.
@@ -127,7 +132,7 @@ func parseStructs(pf *ParsedFile) {
 			pf.Structs[i].UseSDKFallback = true
 		}
 		for _, field := range pf.Structs[i].Fields {
-			if field.UseSDKFallback {
+			if field.UnresolvedEmbed {
 				pf.Structs[i].UseSDKFallback = true
 				break
 			}

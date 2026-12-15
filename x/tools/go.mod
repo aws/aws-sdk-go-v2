@@ -5,11 +5,11 @@ go 1.24
 require (
 	github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue v1.21.26
 	github.com/aws/aws-sdk-go-v2/feature/dynamodbstreams/attributevalue v1.20.26
-	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.74.4
-	github.com/aws/aws-sdk-go-v2/service/dynamodbstreams v1.48.3
+	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.76.0
+	github.com/aws/aws-sdk-go-v2/service/dynamodbstreams v1.50.0
 )
 
-require github.com/aws/smithy-go v1.28.11 // indirect
+require github.com/aws/smithy-go v1.31.0 // indirect
 
 replace github.com/aws/aws-sdk-go-v2 => ../../
 

@@ -1,4 +1,4 @@
-// Package reflectionless generates DynamoDB marshaler and unmarshaler methods
+// Command reflectionless generates DynamoDB marshaler and unmarshaler methods
 // for Go structs. These methods implement the interfaces used by the AWS SDK's
 // attributevalue packages. Pass generated model pointers to
 // attributevalue.Marshal and attributevalue.Unmarshal; the SDK discovers and
@@ -56,13 +56,30 @@
 // and generated encoding rules; options such as TagKey, EncodeTime,
 // NullEmptySets, and UseNumber do not change their behavior.
 //
-// # Generation options
+// # Embedded structs
 //
-// [Options] selects the target, source structs, output path and filename, and
-// an optional Go template. Set Target to `"dynamodb,streams"` to generate both
-// method sets. Set Mode to `"struct"` and Line to a source line number to
-// generate the next struct at or after that line. The
-// `pkg/reflectionless/example` package contains runnable models for scalar
-// types, one- and two-level pointers, collections, custom types, SDK fallback,
-// and both targets.
-package reflectionless
+// Go promotes methods through embedded fields, so adding generated methods to
+// a struct also changes how every struct that embeds it is encoded. Generation
+// fails when a struct in the same package embeds a generated struct and is not
+// itself covered by a reflectionless directive or its own marshaler methods.
+// The generator cannot see embedders in other packages: generate methods for
+// them too, or they will be encoded with the embedded struct's methods.
+//
+// Generation also fails for a struct that already implements the target
+// interfaces, either directly or through an embedded field declared in the
+// same package.
+//
+// # Flags
+//
+//   - `-target` selects `dynamodb` (the default), `streams`, or
+//     `dynamodb,streams`.
+//   - `-mode struct` generates only the next struct at or after the directive
+//     instead of every struct in the file.
+//   - `-file-name-format` and `-struct-file-name-format` set the output file
+//     name. Both must start with `{{name}}` (the source file name without its
+//     extension) and may use `{{structName}}` and `{{extension}}`.
+//
+// The `internal/reflectionless/example` package contains runnable models for
+// scalar types, one- and two-level pointers, collections, custom types, SDK
+// fallback, and both targets.
+package main

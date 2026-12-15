@@ -50,44 +50,92 @@ func collectionSpecForType(baseType string) (collectionSpec, bool) {
 	return collectionSpec{}, false
 }
 
-func decodeCollectionValueExpr(spec collectionSpec, avExpr, fmtQualifier, typesQualifier, attributeValueQualifier, existingExpr string) string {
-	if fmtQualifier == "" {
-		fmtQualifier = "fmt"
-	}
-	if typesQualifier == "" {
-		typesQualifier = "types"
-	}
+// decodeCollectionValueExpr returns an expression of type (T, bool) that
+// decodes avExpr into the collection. It reports false for any input the
+// generated code does not handle, so the caller can hand the field to
+// attributevalue instead.
+func decodeCollectionValueExpr(spec collectionSpec, avExpr, typesQualifier, existingExpr string) string {
 	suffix, _ := attributeValueMemberFor(spec.ElemType)
+	numberCase := func(target string) string {
+		if spec.ElemType != "string" {
+			return ""
+		}
+		return fmt.Sprintf("case *%s.AttributeValueMemberN: %s = mv.Value\n", typesQualifier, target)
+	}
 	if spec.Kind == "list" {
-		var setCase string
-		if spec.ElemType == "string" {
-			setCase = fmt.Sprintf("case *%s.AttributeValueMemberSS: out := make([]string, len(av.Value)); copy(out, av.Value); return out, nil\ncase *%s.AttributeValueMemberNS: out := make([]string, len(av.Value)); copy(out, av.Value); return out, nil\n", typesQualifier, typesQualifier)
-		} else if suffix == "N" {
-			setDecode := numericDecodeCheck(spec.ElemType, "n", "&"+typesQualifier+".AttributeValueMemberN{Value: n}", "out[i]", 0, typesQualifier, attributeValueQualifier, "out, ")
-			setCase = fmt.Sprintf("case *%s.AttributeValueMemberNS: out := make([]%s, len(av.Value)); for i, n := range av.Value { %s }; return out, nil\n", typesQualifier, spec.ElemType, setDecode)
-		} else if spec.ElemType == "[]byte" {
-			setCase = fmt.Sprintf("case *%s.AttributeValueMemberBS: out := make([][]byte, len(av.Value)); for i, b := range av.Value { out[i] = make([]byte, len(b)); copy(out[i], b) }; return out, nil\n", typesQualifier)
+		elem := func(target string) string {
+			return fmt.Sprintf("switch mv := item.(type) {\ncase nil, *%s.AttributeValueMemberNULL:\ncase *%s.AttributeValueMember%s: %s\n%sdefault: return nil, false\n}",
+				typesQualifier, typesQualifier, suffix, elemDecode(spec.ElemType, "mv.Value", target, "return nil, false"), numberCase(target))
 		}
-		var listDecode string
+		var setCases string
 		if spec.ElemType == "string" {
-			listDecode = fmt.Sprintf("var value string; switch mv := item.(type) { case *%s.AttributeValueMemberS: value = mv.Value; case *%s.AttributeValueMemberN: value = mv.Value; default: return out, %s.Errorf(\"unexpected list element type\") }; out[i] = value", typesQualifier, typesQualifier, fmtQualifier)
+			setCases = fmt.Sprintf("case *%[1]s.AttributeValueMemberSS: if len(av.Value) == 0 && existing != nil { return existing, true }; out := make([]string, len(av.Value)); copy(out, av.Value); return out, true\n"+
+				"case *%[1]s.AttributeValueMemberNS: if len(av.Value) == 0 && existing != nil { return existing, true }; out := make([]string, len(av.Value)); copy(out, av.Value); return out, true\n", typesQualifier)
 		} else if suffix == "N" {
-			listDecode = fmt.Sprintf("mv, ok := item.(*%s.AttributeValueMemberN); if !ok { return out, %s.Errorf(\"unexpected list element type\") }; %s", typesQualifier, fmtQualifier, numericDecodeCheck(spec.ElemType, "mv.Value", "item", "out[i]", 0, typesQualifier, attributeValueQualifier, "out, "))
-		} else {
-			listDecode = fmt.Sprintf("mv, ok := item.(*%s.AttributeValueMember%s); if !ok { return out, %s.Errorf(\"unexpected list element type\") }; out[i] = %s", typesQualifier, suffix, fmtQualifier, decodeMemberValue(spec.ElemType, "mv.Value"))
+			setCases = fmt.Sprintf("case *%s.AttributeValueMemberNS: if len(av.Value) == 0 && existing != nil { return existing, true }; out := make([]%s, len(av.Value)); for i, setValue := range av.Value { %s }; return out, true\n",
+				typesQualifier, spec.ElemType, elemDecode(spec.ElemType, "setValue", "out[i]", "return nil, false"))
 		}
-		return fmt.Sprintf("func() ([]%s, error) { switch av := %s.(type) { case *%s.AttributeValueMemberL: out := make([]%s, len(av.Value)); for i, item := range av.Value { if item == nil { continue }; if _, isNull := item.(*%s.AttributeValueMemberNULL); isNull { continue }; %s }; return out, nil\n%s default: return nil, %s.Errorf(\"expected list or set attribute value\") } }()",
-			spec.ElemType, avExpr, typesQualifier, spec.ElemType, typesQualifier, listDecode, setCase, fmtQualifier)
+		return fmt.Sprintf("func() ([]%[1]s, bool) { existing := %[2]s; switch av := %[3]s.(type) {\ncase *%[4]s.AttributeValueMemberL: if len(av.Value) == 0 && existing != nil { return existing, true }; out := make([]%[1]s, len(av.Value)); for i, item := range av.Value { %[5]s }; return out, true\n%[6]s}; return nil, false }()",
+			spec.ElemType, existingExpr, avExpr, typesQualifier, elem("out[i]"), setCases)
 	}
 
-	var mapDecode string
-	if suffix == "N" {
-		mapDecode = numericDecodeCheck(spec.ElemType, "mv.Value", "item", "out[k]", 0, typesQualifier, attributeValueQualifier, "out, ")
-	} else {
-		mapDecode = fmt.Sprintf("out[k] = %s", decodeMemberValue(spec.ElemType, "mv.Value"))
+	elem := fmt.Sprintf("switch mv := item.(type) {\ncase nil, *%[1]s.AttributeValueMemberNULL: var zero %[2]s; out[k] = zero\ncase *%[1]s.AttributeValueMember%[3]s: %[4]s\n%[5]sdefault: return nil, false\n}",
+		typesQualifier, spec.ElemType, suffix, elemDecode(spec.ElemType, "mv.Value", "out[k]", "return nil, false"), numberCase("out[k]"))
+	return fmt.Sprintf("func() (map[string]%[1]s, bool) { av, ok := %[2]s.(*%[3]s.AttributeValueMemberM); if !ok { return nil, false }; out := make(map[string]%[1]s, len(av.Value)); for k, item := range av.Value { %[4]s }; existing := %[5]s; if existing == nil { return out, true }; for k, v := range out { existing[k] = v }; return existing, true }()",
+		spec.ElemType, avExpr, typesQualifier, elem, existingExpr)
+}
+
+// elemDecode returns statements that decode valueExpr into target and run
+// fail when the value does not parse.
+func elemDecode(baseType, valueExpr, target, fail string) string {
+	call, convert, ok := numberParse(baseType, valueExpr)
+	if !ok {
+		return target + " = " + decodeMemberValue(baseType, valueExpr)
 	}
-	return fmt.Sprintf("func() (map[string]%s, error) { av, ok := %s.(*%s.AttributeValueMemberM); if !ok { return nil, %s.Errorf(\"expected map attribute value\") }; out := %s; if out == nil { out = make(map[string]%s, len(av.Value)) }; for k, item := range av.Value { if item == nil { var zero %s; out[k] = zero; continue }; if _, isNull := item.(*%s.AttributeValueMemberNULL); isNull { var zero %s; out[k] = zero; continue }; mv, ok := item.(*%s.AttributeValueMember%s); if !ok { return out, %s.Errorf(\"unexpected map element type\") }; %s }; return out, nil }()",
-		spec.ElemType, avExpr, typesQualifier, fmtQualifier, existingExpr, spec.ElemType, spec.ElemType, typesQualifier, spec.ElemType, typesQualifier, suffix, fmtQualifier, mapDecode)
+	return fmt.Sprintf("parsed, err := %s; if err != nil { %s }; %s = %s", call, fail, target, convert)
+}
+
+// numberParse returns the strconv call that parses valueExpr into baseType
+// and the conversion from its result, named parsed.
+func numberParse(baseType, valueExpr string) (call, convert string, ok bool) {
+	fn, bits := "", ""
+	switch baseType {
+	case "int":
+		fn, bits = "ParseInt", "strconv.IntSize"
+	case "int8":
+		fn, bits = "ParseInt", "8"
+	case "int16":
+		fn, bits = "ParseInt", "16"
+	case "int32", "rune":
+		fn, bits = "ParseInt", "32"
+	case "int64":
+		fn, bits = "ParseInt", "64"
+	case "uint":
+		fn, bits = "ParseUint", "strconv.IntSize"
+	case "uint8", "byte":
+		fn, bits = "ParseUint", "8"
+	case "uint16":
+		fn, bits = "ParseUint", "16"
+	case "uint32":
+		fn, bits = "ParseUint", "32"
+	case "uint64":
+		fn, bits = "ParseUint", "64"
+	case "float32":
+		fn, bits = "ParseFloat", "32"
+	case "float64":
+		fn, bits = "ParseFloat", "64"
+	default:
+		return "", "", false
+	}
+	call = "strconv." + fn + "(" + valueExpr + ", 10, " + bits + ")"
+	if fn == "ParseFloat" {
+		call = "strconv." + fn + "(" + valueExpr + ", " + bits + ")"
+	}
+	convert = baseType + "(parsed)"
+	if baseType == "int64" || baseType == "uint64" || baseType == "float64" {
+		convert = "parsed"
+	}
+	return call, convert, true
 }
 
 func encodeCollectionValueExpr(spec collectionSpec, valueExpr, typesQualifier string) string {
@@ -115,6 +163,8 @@ type resolvedField struct {
 	OmitEmpty    bool
 	PointerDepth int
 	BaseType     string
+	TagOptions   string
+	Wrapped      bool
 	Imports      []importRequirement
 	NilGuards    []EmbeddedPointerGuard
 }
@@ -165,49 +215,6 @@ func omitEmptyCondition(fieldExpr, baseType string, pointerDepth int) (string, b
 	default:
 		return "", false
 	}
-}
-
-func numericDecodeCheck(baseType, valueExpr, avExpr, assignExpr string, pointerDepth int, typesQualifier, attributeValueQualifier, errorReturn string) string {
-	fn, bits := "", ""
-	switch baseType {
-	case "int":
-		fn, bits = "ParseInt", "strconv.IntSize"
-	case "int8":
-		fn, bits = "ParseInt", "8"
-	case "int16":
-		fn, bits = "ParseInt", "16"
-	case "int32", "rune":
-		fn, bits = "ParseInt", "32"
-	case "int64":
-		fn, bits = "ParseInt", "64"
-	case "uint":
-		fn, bits = "ParseUint", "strconv.IntSize"
-	case "uint8", "byte":
-		fn, bits = "ParseUint", "8"
-	case "uint16":
-		fn, bits = "ParseUint", "16"
-	case "uint32":
-		fn, bits = "ParseUint", "32"
-	case "uint64":
-		fn, bits = "ParseUint", "64"
-	case "float32":
-		fn, bits = "ParseFloat", "32"
-	case "float64":
-		fn, bits = "ParseFloat", "64"
-	default:
-		return ""
-	}
-	parseExpr := "strconv." + fn + "(" + valueExpr + ", 10, " + bits + ")"
-	if fn == "ParseFloat" {
-		parseExpr = "strconv." + fn + "(" + valueExpr + ", " + bits + ")"
-	}
-	if errorReturn == "" {
-		errorReturn = "err"
-	}
-	fastValue := pointerExpr(decodeMemberValue(baseType, valueExpr), baseType, pointerDepth)
-	zeroValue := pointerExpr("zero", baseType, pointerDepth)
-	return fmt.Sprintf("if _, err := %s; err != nil { var zero %s; if decodeErr := %s.Unmarshal(%s, &zero); decodeErr != nil { return %s }; %s = %s } else { %s = %s }",
-		parseExpr, baseType, attributeValueQualifier, avExpr, strings.TrimSuffix(errorReturn, "err")+"decodeErr", assignExpr, zeroValue, assignExpr, fastValue)
 }
 
 func attributeValueMemberFor(baseType string) (string, bool) {

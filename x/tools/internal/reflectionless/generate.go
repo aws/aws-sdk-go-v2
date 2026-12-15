@@ -1,7 +1,6 @@
 package reflectionless
 
 import (
-	"bytes"
 	"fmt"
 	"go/ast"
 	"go/format"
@@ -13,9 +12,9 @@ import (
 )
 
 // Generate parses the source file, selects structs, and writes generated
-// DynamoDB or DynamoDB Streams attribute-value methods beside the source file
-// or in OutputDir. It returns an error when the source, options, or generated
-// Go code cannot be processed.
+// DynamoDB or DynamoDB Streams attribute-value methods beside the source file.
+// It returns an error when the source, options, or generated Go code cannot be
+// processed.
 func Generate(opts Options) error {
 	if opts.Source == "" {
 		return fmt.Errorf("source file is required (set GOFILE by using go generate)")
@@ -27,11 +26,6 @@ func Generate(opts Options) error {
 	if len(parsed.Structs) == 0 {
 		return fmt.Errorf("%s contains no named struct declarations", opts.Source)
 	}
-	sourcePackage := parsed.Name
-	if opts.Package != "" {
-		parsed.Name = opts.Package
-	}
-
 	selected, err := selectStructs(parsed.Structs, opts.Mode, opts.Line)
 	if err != nil {
 		return err
@@ -57,16 +51,21 @@ func Generate(opts Options) error {
 		return fmt.Errorf("filename format must start with {{name}} so the source name is preserved")
 	}
 	suffix = strings.TrimPrefix(suffix, base)
-	outputDir := opts.OutputDir
-	if outputDir == "" {
-		outputDir = filepath.Dir(opts.Source)
-	}
+	outputDir := filepath.Dir(opts.Source)
 	sourceName := base
 	destination := filepath.Join(outputDir, sourceName+suffix+".go")
 	if pathsReferToSameFile(opts.Source, destination) {
 		return fmt.Errorf("output filename resolves to source file %q", opts.Source)
 	}
-	if err := validateTargetMethods(opts.Source, destination, sourcePackage, selected, targets); err != nil {
+	if err := validateTargetMethods(opts.Source, destination, parsed.Name, selected, targets); err != nil {
+		return err
+	}
+	scan, err := scanPackage(opts.Source, destination, parsed.Name)
+	if err != nil {
+		return err
+	}
+	modes, err := scan.structModes(selected, targets)
+	if err != nil {
 		return err
 	}
 	stageDir, err := os.MkdirTemp(outputDir, "."+sourceName+"-reflectionless-*")
@@ -82,7 +81,7 @@ func Generate(opts Options) error {
 			generationSuffix += "_" + target + "_tmp"
 		}
 		generatedPath := filepath.Join(stageDir, sourceName+generationSuffix+".go")
-		if err := writeGeneratedFile(selected, parsed, generatedPath, target); err != nil {
+		if err := writeGeneratedFile(selected, parsed, generatedPath, target, modes); err != nil {
 			return err
 		}
 		content, err := os.ReadFile(generatedPath)
@@ -94,13 +93,6 @@ func Generate(opts Options) error {
 		} else {
 			generated = mergeGenerated(generated, content)
 		}
-	}
-	if opts.Package != "" {
-		generated = bytes.Replace(generated, []byte("package "+sourcePackage+"\n"), []byte("package "+opts.Package+"\n"), 1)
-	}
-	generated, err = renderSource(generated, opts, parsed.Name, selected)
-	if err != nil {
-		return err
 	}
 	generated, err = format.Source(generated)
 	if err != nil {

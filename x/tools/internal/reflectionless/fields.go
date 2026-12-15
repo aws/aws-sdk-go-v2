@@ -80,7 +80,7 @@ func parseStructFields(spec *ast.TypeSpec, typeSpecs map[string]*ast.TypeSpec) [
 					appendParsedField(&fields, level, astField, name, tagName, tagged, tagValue, index)
 					if !tagged && !found {
 						for i := start; i < len(fields); i++ {
-							fields[i].UseSDKFallback = true
+							fields[i].UnresolvedEmbed = true
 						}
 					}
 					continue
@@ -118,6 +118,7 @@ func appendParsedField(fields *[]Field, level fieldLevel, astField *ast.Field, g
 		Name:           name,
 		Type:           astField.Type,
 		Tag:            tagValue,
+		TagOptions:     dynamodbTagOptions(astField.Tag),
 		OmitEmpty:      hasDynamoDBTagOption(astField.Tag, "omitempty"),
 		Index:          index,
 		Selector:       selector,
@@ -145,7 +146,7 @@ func isByteSliceCollection(expr ast.Expr) bool {
 			return false
 		}
 		ident, ok := inner.Elt.(*ast.Ident)
-		return ok && ident.Name == "byte"
+		return ok && (ident.Name == "byte" || ident.Name == "uint8")
 	default:
 		return false
 	}
@@ -266,6 +267,21 @@ func dynamodbTagName(tag *ast.BasicLit) (name string, present, ignored bool) {
 		return "", false, false
 	}
 	return parts[0], true, false
+}
+
+func dynamodbTagOptions(tag *ast.BasicLit) string {
+	if tag == nil {
+		return ""
+	}
+	value, err := strconv.Unquote(tag.Value)
+	if err != nil {
+		return ""
+	}
+	fieldTag := reflect.StructTag(value).Get("dynamodbav")
+	if i := strings.Index(fieldTag, ","); i >= 0 {
+		return fieldTag[i:]
+	}
+	return ""
 }
 
 func hasDynamoDBTagOption(tag *ast.BasicLit, option string) bool {
