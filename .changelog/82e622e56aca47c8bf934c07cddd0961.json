@@ -3,9 +3,6 @@
     "type": "bugfix",
     "description": "Fix deserialization of flattened lists and maps dropping earlier elements when other members are interleaved between them in the response, such as `ListObjectVersions` dropping `Version` elements that precede a `DeleteMarker`.",
     "modules": [
-        "internal/protocoltest/ec2query",
-        "internal/protocoltest/query",
-        "internal/protocoltest/restxml",
         "service/s3",
         "service/s3control",
         "service/sqs"
