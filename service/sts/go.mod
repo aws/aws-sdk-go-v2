@@ -9,7 +9,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.17
 	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.29
 	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.17
-	github.com/aws/smithy-go v1.30.1
+	github.com/aws/smithy-go v1.31.0
 )
 
 replace github.com/aws/aws-sdk-go-v2 => ../../

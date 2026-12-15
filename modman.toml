@@ -1,6 +1,6 @@
 
 [dependencies]
-  "github.com/aws/smithy-go" = "v1.30.1"
+  "github.com/aws/smithy-go" = "v1.31.0"
 
 [modules]
 
@@ -71,6 +71,9 @@
     no_tag = true
 
   [modules."internal/protocoltest/nonquerycompatiblerpcv2protocol"]
+    no_tag = true
+
+  [modules."internal/protocoltest/rpcv2jsonprotocol"]
     no_tag = true
 
   [modules."service/internal/serdebenchmark/jsonrpc10dataplane"]
