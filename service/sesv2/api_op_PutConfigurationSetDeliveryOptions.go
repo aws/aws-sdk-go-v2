@@ -10,9 +10,9 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Associate a configuration set with a dedicated IP pool. You can use dedicated
-// IP pools to create groups of dedicated IP addresses for sending specific types
-// of email.
+// Specify the delivery options for a configuration set. You can associate the
+// configuration set with a dedicated IP pool, and set its TLS policy, maximum
+// delivery time, and shared pool delivery mode.
 func (c *Client) PutConfigurationSetDeliveryOptions(ctx context.Context, params *PutConfigurationSetDeliveryOptionsInput, optFns ...func(*Options)) (*PutConfigurationSetDeliveryOptionsOutput, error) {
 	if params == nil {
 		params = &PutConfigurationSetDeliveryOptionsInput{}
@@ -28,10 +28,10 @@ func (c *Client) PutConfigurationSetDeliveryOptions(ctx context.Context, params 
 	return out, nil
 }
 
-// A request to associate a configuration set with a dedicated IP pool.
+// A request to change the delivery options for a configuration set.
 type PutConfigurationSetDeliveryOptionsInput struct {
 
-	// The name of the configuration set to associate with a dedicated IP pool.
+	// The name of the configuration set to change the delivery options for.
 	//
 	// This member is required.
 	ConfigurationSetName *string

@@ -1,0 +1,8 @@
+{
+    "id": "fae544a6-354f-4b07-ad84-5e90c538a016",
+    "type": "feature",
+    "description": "Amazon Route 53 now supports the South America (Chile) Region (sa-west-1) for latency records, geoproximity records, and private DNS for Amazon VPCs in that region.",
+    "modules": [
+        "service/route53"
+    ]
+}

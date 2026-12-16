@@ -1973,6 +1973,9 @@ func TestUpdateResponseSnapshot_CreateOauth2CredentialProvider(t *testing.T) {
 						ClientAuthenticationMethod: types.OnBehalfOfClientAuthenticationMethod("NO_CLIENT"),
 					},
 				},
+				TokenRefreshConfig: &types.TokenRefreshConfigType{
+					RefreshBeforeExpirySeconds: ptr.Int32(1),
+				},
 				ClientAuthenticationMethod: types.ClientAuthenticationMethodType("CLIENT_SECRET_BASIC"),
 				PrivateEndpoint: &types.PrivateEndpointMemberSelfManagedLatticeResource{
 					Value: &types.SelfManagedLatticeResourceMemberResourceConfigurationIdentifier{
@@ -5926,6 +5929,9 @@ func TestUpdateResponseSnapshot_GetOauth2CredentialProvider(t *testing.T) {
 					OnBehalfOfAuthenticationConfig: &types.OnBehalfOfAuthenticationConfig{
 						ClientAuthenticationMethod: types.OnBehalfOfClientAuthenticationMethod("NO_CLIENT"),
 					},
+				},
+				TokenRefreshConfig: &types.TokenRefreshConfigType{
+					RefreshBeforeExpirySeconds: ptr.Int32(1),
 				},
 				ClientAuthenticationMethod: types.ClientAuthenticationMethodType("CLIENT_SECRET_BASIC"),
 				PrivateEndpoint: &types.PrivateEndpointMemberSelfManagedLatticeResource{
@@ -11434,6 +11440,9 @@ func TestUpdateResponseSnapshot_UpdateOauth2CredentialProvider(t *testing.T) {
 					OnBehalfOfAuthenticationConfig: &types.OnBehalfOfAuthenticationConfig{
 						ClientAuthenticationMethod: types.OnBehalfOfClientAuthenticationMethod("NO_CLIENT"),
 					},
+				},
+				TokenRefreshConfig: &types.TokenRefreshConfigType{
+					RefreshBeforeExpirySeconds: ptr.Int32(1),
 				},
 				ClientAuthenticationMethod: types.ClientAuthenticationMethodType("CLIENT_SECRET_BASIC"),
 				PrivateEndpoint: &types.PrivateEndpointMemberSelfManagedLatticeResource{

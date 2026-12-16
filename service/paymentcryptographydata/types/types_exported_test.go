@@ -372,6 +372,9 @@ func ExamplePinVerificationAttributes_outputUsage() {
 	case *types.PinVerificationAttributesMemberIbm3624Pin:
 		_ = v.Value // Value is types.Ibm3624PinVerification
 
+	case *types.PinVerificationAttributesMemberStoredPinBlock:
+		_ = v.Value // Value is types.StoredPinBlockVerification
+
 	case *types.PinVerificationAttributesMemberVisaPin:
 		_ = v.Value // Value is types.VisaPinVerification
 
@@ -384,6 +387,7 @@ func ExamplePinVerificationAttributes_outputUsage() {
 	}
 }
 
+var _ *types.StoredPinBlockVerification
 var _ *types.Ibm3624PinVerification
 var _ *types.VisaPinVerification
 

@@ -45058,6 +45058,69 @@ func (v *ManagedResourceVisibilitySettings) Deserialize(d smithy.ShapeDeserializ
 	})
 }
 
+// Describes the status and requested value of an update to the maximum number of
+// inbound or outbound rules ( MaxRules ) for a security group.
+type MaxRulesUpdate struct {
+
+	// The reason that the update failed. This value is present only if the status is
+	// modify-failed .
+	Message *string
+
+	// The status of the update can be one of the following:
+	//
+	//   - modify-in-progress : The update is in progress.
+	//
+	//   - modify-complete : The update succeeded.
+	//
+	//   - modify-failed : The update failed. For the reason, see message .
+	Status MaxRulesUpdateStatusCode
+
+	// The requested MaxRules value. This value isn't present if the update removes
+	// MaxRules from the security group, or if you set MaxRules when you created the
+	// security group.
+	Value *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *MaxRulesUpdate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MaxRulesUpdate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MaxRulesUpdate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.MaxRulesUpdate_Message, *v.Message)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.MaxRulesUpdate_Status, string(v.Status))
+	}
+	if v.Value != nil {
+		s.WriteInt32(schemas.MaxRulesUpdate_Value, *v.Value)
+	}
+}
+func (v *MaxRulesUpdate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MaxRulesUpdate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MaxRulesUpdate_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.MaxRulesUpdate_Message, v.Message)
+		case schemas.MaxRulesUpdate_Status:
+			var ev string
+			if err := d.ReadString(schemas.MaxRulesUpdate_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = MaxRulesUpdateStatusCode(ev)
+			return nil
+		case schemas.MaxRulesUpdate_Value:
+			v.Value = new(int32)
+			return d.ReadInt32(schemas.MaxRulesUpdate_Value, v.Value)
+		}
+		return nil
+	})
+}
+
 // Describes the media accelerators for the instance type.
 type MediaAcceleratorInfo struct {
 
@@ -62514,6 +62577,15 @@ type SecurityGroup struct {
 	// The outbound rules associated with the security group.
 	IpPermissionsEgress []IpPermission
 
+	// The maximum number of inbound or outbound rules for the security group.
+	MaxRules *int32
+
+	// The status of the most recent update to MaxRules for the security group. This
+	// information is present while an update is in progress and for a limited time
+	// after it completes or fails. Setting MaxRules when you create a security group
+	// also counts as an update. To find the current value, check maxRules .
+	MaxRulesUpdate *MaxRulesUpdate
+
 	// The Amazon Web Services account ID of the owner of the security group.
 	OwnerId *string
 
@@ -62551,6 +62623,14 @@ func (v *SecurityGroup) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.IpPermissionsEgress != nil {
 		serializeIpPermissionList(s, schemas.SecurityGroup_IpPermissionsEgress, v.IpPermissionsEgress)
 	}
+	if v.MaxRules != nil {
+		s.WriteInt32(schemas.SecurityGroup_MaxRules, *v.MaxRules)
+	}
+	if v.MaxRulesUpdate != nil {
+		s.WriteStruct(schemas.SecurityGroup_MaxRulesUpdate)
+		v.MaxRulesUpdate.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.OwnerId != nil {
 		s.WriteString(schemas.SecurityGroup_OwnerId, *v.OwnerId)
 	}
@@ -62580,6 +62660,12 @@ func (v *SecurityGroup) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeIpPermissionList(d, schemas.SecurityGroup_IpPermissions, &v.IpPermissions)
 		case schemas.SecurityGroup_IpPermissionsEgress:
 			return deserializeIpPermissionList(d, schemas.SecurityGroup_IpPermissionsEgress, &v.IpPermissionsEgress)
+		case schemas.SecurityGroup_MaxRules:
+			v.MaxRules = new(int32)
+			return d.ReadInt32(schemas.SecurityGroup_MaxRules, v.MaxRules)
+		case schemas.SecurityGroup_MaxRulesUpdate:
+			v.MaxRulesUpdate = &MaxRulesUpdate{}
+			return v.MaxRulesUpdate.Deserialize(d)
 		case schemas.SecurityGroup_OwnerId:
 			v.OwnerId = new(string)
 			return d.ReadString(schemas.SecurityGroup_OwnerId, v.OwnerId)
@@ -62607,6 +62693,9 @@ type SecurityGroupForVpc struct {
 
 	// The security group name.
 	GroupName *string
+
+	// The maximum number of inbound or outbound rules for the security group.
+	MaxRules *int32
 
 	// The security group owner ID.
 	OwnerId *string
@@ -62636,6 +62725,9 @@ func (v *SecurityGroupForVpc) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.GroupName != nil {
 		s.WriteString(schemas.SecurityGroupForVpc_GroupName, *v.GroupName)
 	}
+	if v.MaxRules != nil {
+		s.WriteInt32(schemas.SecurityGroupForVpc_MaxRules, *v.MaxRules)
+	}
 	if v.OwnerId != nil {
 		s.WriteString(schemas.SecurityGroupForVpc_OwnerId, *v.OwnerId)
 	}
@@ -62658,6 +62750,9 @@ func (v *SecurityGroupForVpc) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.SecurityGroupForVpc_GroupName:
 			v.GroupName = new(string)
 			return d.ReadString(schemas.SecurityGroupForVpc_GroupName, v.GroupName)
+		case schemas.SecurityGroupForVpc_MaxRules:
+			v.MaxRules = new(int32)
+			return d.ReadInt32(schemas.SecurityGroupForVpc_MaxRules, v.MaxRules)
 		case schemas.SecurityGroupForVpc_OwnerId:
 			v.OwnerId = new(string)
 			return d.ReadString(schemas.SecurityGroupForVpc_OwnerId, v.OwnerId)

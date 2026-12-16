@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ResetSecurityGroupAttributeResponse><groupId>__GroupId__</groupId><maxRulesUpdate><message>__Message__</message><status>modify-in-progress</status><value>1</value></maxRulesUpdate></ResetSecurityGroupAttributeResponse>

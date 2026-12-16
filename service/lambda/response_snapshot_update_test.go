@@ -190,6 +190,32 @@ func TestUpdateResponseSnapshot_AddPermission(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CancelDurableExecutionJob(t *testing.T) {
+	want := &CancelDurableExecutionJobOutput{
+		JobId:     ptr.String("__JobId__"),
+		JobStatus: types.DurableExecutionJobStatus("IN_PROGRESS"),
+		JobType:   types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+	}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.CancelDurableExecutionJob, schemas.CancelDurableExecutionJobResponse, schemas.CancelDurableExecutionJobResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CancelDurableExecutionJob.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CheckpointDurableExecution(t *testing.T) {
 	want := &CheckpointDurableExecutionOutput{
 		CheckpointToken: ptr.String("__CheckpointToken__"),
@@ -2242,6 +2268,47 @@ func TestUpdateResponseSnapshot_GetDurableExecutionHistory(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetDurableExecutionJob(t *testing.T) {
+	want := &GetDurableExecutionJobOutput{
+		JobId:          ptr.String("__JobId__"),
+		JobStatus:      types.DurableExecutionJobStatus("IN_PROGRESS"),
+		JobType:        types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+		StartTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndTimestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		FailureReason:  ptr.String("__FailureReason__"),
+		StopDurableExecutionsByFunctionDetails: &types.StopDurableExecutionsByFunctionDetails{
+			Qualifier: ptr.String("__Qualifier__"),
+			ExecutionStatuses: []types.StopDurableExecutionsByFunctionStatusFilter{
+				types.StopDurableExecutionsByFunctionStatusFilter("RUNNING"),
+				types.StopDurableExecutionsByFunctionStatusFilter("RUNNING"),
+			},
+			StartedBefore:                    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DryRun:                           true,
+			ApproximateExecutionsToStopCount: 1,
+			StoppedExecutionCount:            1,
+			StopReason:                       ptr.String("__StopReason__"),
+		},
+	}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.GetDurableExecutionJob, schemas.GetDurableExecutionJobResponse, schemas.GetDurableExecutionJobResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetDurableExecutionJob.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetDurableExecutionState(t *testing.T) {
 	want := &GetDurableExecutionStateOutput{
 		Operations: []types.Operation{
@@ -3683,6 +3750,50 @@ func TestUpdateResponseSnapshot_ListCodeSigningConfigs(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("ListCodeSigningConfigs.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListDurableExecutionJobs(t *testing.T) {
+	want := &ListDurableExecutionJobsOutput{
+		Jobs: []types.DurableExecutionJob{
+			{
+				JobId:          ptr.String("__JobId__"),
+				JobStatus:      types.DurableExecutionJobStatus("IN_PROGRESS"),
+				JobType:        types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+				StartTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndTimestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Qualifier:      ptr.String("__Qualifier__"),
+				DryRun:         true,
+			},
+			{
+				JobId:          ptr.String("__JobId__"),
+				JobStatus:      types.DurableExecutionJobStatus("IN_PROGRESS"),
+				JobType:        types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+				StartTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndTimestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Qualifier:      ptr.String("__Qualifier__"),
+				DryRun:         true,
+			},
+		},
+		NextMarker: ptr.String("__NextMarker__"),
+	}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.ListDurableExecutionJobs, schemas.ListDurableExecutionJobsResponse, schemas.ListDurableExecutionJobsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListDurableExecutionJobs.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5683,6 +5794,33 @@ func TestUpdateResponseSnapshot_StopDurableExecution(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("StopDurableExecution.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_StopDurableExecutionsByFunction(t *testing.T) {
+	want := &StopDurableExecutionsByFunctionOutput{
+		JobId:          ptr.String("__JobId__"),
+		JobStatus:      types.DurableExecutionJobStatus("IN_PROGRESS"),
+		JobType:        types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+		StartTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.StopDurableExecutionsByFunction, schemas.StopDurableExecutionsByFunctionResponse, schemas.StopDurableExecutionsByFunctionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("StopDurableExecutionsByFunction.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

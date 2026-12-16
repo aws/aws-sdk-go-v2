@@ -377,6 +377,9 @@ func TestCheckRequestSnapshot_CreateConfigurationSet(t *testing.T) {
 				Value: types.DefaultSigningScheme{},
 			},
 		},
+		ContactListOptions: &types.ContactListOptionsMemberNoContactListOptions{
+			Value: types.NoContactListOptions{},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -477,8 +480,9 @@ func TestCheckRequestSnapshot_CreateContact(t *testing.T) {
 				SubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
 			},
 		},
-		UnsubscribeAll: true,
-		AttributesData: ptr.String("__AttributesData__"),
+		UnsubscribeAll:            true,
+		AttributesData:            ptr.String("__AttributesData__"),
+		DefaultSubscriptionStatus: types.DefaultContactSubscriptionStatus("INHERIT"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -512,12 +516,14 @@ func TestCheckRequestSnapshot_CreateContactList(t *testing.T) {
 				DisplayName:               ptr.String("__DisplayName__"),
 				Description:               ptr.String("__Description__"),
 				DefaultSubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
+				SubscriptionManagement:    types.FeatureStatus("ENABLED"),
 			},
 			{
 				TopicName:                 ptr.String("__TopicName__"),
 				DisplayName:               ptr.String("__DisplayName__"),
 				Description:               ptr.String("__Description__"),
 				DefaultSubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
+				SubscriptionManagement:    types.FeatureStatus("ENABLED"),
 			},
 		},
 		Description: ptr.String("__Description__"),
@@ -530,6 +536,9 @@ func TestCheckRequestSnapshot_CreateContactList(t *testing.T) {
 				Key:   ptr.String("__Key__"),
 				Value: ptr.String("__Value__"),
 			},
+		},
+		AttributesSchema: map[string]types.ContactAttributeType{
+			"key0": types.ContactAttributeType("STRING"),
 		},
 	}
 	body := &bytes.Buffer{}
@@ -760,6 +769,43 @@ func TestCheckRequestSnapshot_CreateDeliverabilityTestReport(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateDeliverabilityTestReport"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateDnsSetupUrl(t *testing.T) {
+	input := &CreateDnsSetupUrlInput{
+		EmailIdentity: ptr.String("__EmailIdentity__"),
+		Dkim:          &types.DnsSetupDkim{},
+		MailFrom:      &types.DnsSetupMailFrom{},
+		Dmarc:         &types.DnsSetupDmarc{},
+		Tracking: &types.DnsSetupTracking{
+			SubdomainPrefix: ptr.String("__SubdomainPrefix__"),
+		},
+		Bimi: &types.DnsSetupBimi{
+			LogoUrl:        ptr.String("__LogoUrl__"),
+			CertificateUrl: ptr.String("__CertificateUrl__"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateDnsSetupUrl(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateDnsSetupUrl"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1006,6 +1052,10 @@ func TestCheckRequestSnapshot_CreateImportJob(t *testing.T) {
 			ContactListDestination: &types.ContactListDestination{
 				ContactListName:         ptr.String("__ContactListName__"),
 				ContactListImportAction: types.ContactListImportAction("DELETE"),
+				EmailAddressValidation: &types.EmailAddressValidation{
+					Status:                     types.FeatureStatus("ENABLED"),
+					ConfidenceVerdictThreshold: types.EmailAddressValidationConfidenceVerdictThreshold("MEDIUM"),
+				},
 			},
 		},
 		ImportDataSource: &types.ImportDataSource{
@@ -2056,6 +2106,31 @@ func TestCheckRequestSnapshot_GetExportJob(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetHealth(t *testing.T) {
+	input := &GetHealthInput{}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetHealth(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetHealth"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetImportJob(t *testing.T) {
 	input := &GetImportJobInput{
 		JobId: ptr.String("__JobId__"),
@@ -2133,6 +2208,33 @@ func TestCheckRequestSnapshot_GetMultiRegionEndpoint(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetMultiRegionEndpoint"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetRecommendation(t *testing.T) {
+	input := &GetRecommendationInput{
+		RecommendationId: ptr.String("__RecommendationId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetRecommendation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetRecommendation"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2288,9 +2390,68 @@ func TestCheckRequestSnapshot_ListContacts(t *testing.T) {
 				TopicName:                         ptr.String("__TopicName__"),
 				UseDefaultIfPreferenceUnavailable: true,
 			},
+			AttributeFilter: &types.ContactAttributeFilter{
+				LogicalOperator: types.ContactAttributeLogicalOperator("AND"),
+				FilterGroups: []types.ContactAttributeFilterGroup{
+					{
+						LogicalOperator: types.ContactAttributeLogicalOperator("AND"),
+						Expressions: []types.ContactAttributeExpression{
+							&types.ContactAttributeExpressionMemberStringExpression{
+								Value: types.ContactAttributeStringExpression{
+									AttributeName: ptr.String("__AttributeName__"),
+									Operator:      types.ContactAttributeStringOperator("EQUALS"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							&types.ContactAttributeExpressionMemberStringExpression{
+								Value: types.ContactAttributeStringExpression{
+									AttributeName: ptr.String("__AttributeName__"),
+									Operator:      types.ContactAttributeStringOperator("EQUALS"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+					{
+						LogicalOperator: types.ContactAttributeLogicalOperator("AND"),
+						Expressions: []types.ContactAttributeExpression{
+							&types.ContactAttributeExpressionMemberStringExpression{
+								Value: types.ContactAttributeStringExpression{
+									AttributeName: ptr.String("__AttributeName__"),
+									Operator:      types.ContactAttributeStringOperator("EQUALS"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							&types.ContactAttributeExpressionMemberStringExpression{
+								Value: types.ContactAttributeStringExpression{
+									AttributeName: ptr.String("__AttributeName__"),
+									Operator:      types.ContactAttributeStringOperator("EQUALS"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
 		},
 		PageSize:  ptr.Int32(1),
 		NextToken: ptr.String("__NextToken__"),
+		AttributesToGet: []string{
+			"__Member__",
+			"__Member__",
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2601,6 +2762,37 @@ func TestCheckRequestSnapshot_ListMultiRegionEndpoints(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListMultiRegionEndpoints"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListRecommendationEvents(t *testing.T) {
+	input := &ListRecommendationEventsInput{
+		RecommendationId: ptr.String("__RecommendationId__"),
+		Type:             types.RecommendationEventType("EVIDENCE"),
+		SortOrder:        types.SortOrder("ASCENDING"),
+		NextToken:        ptr.String("__NextToken__"),
+		PageSize:         ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListRecommendationEvents(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListRecommendationEvents"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3011,6 +3203,7 @@ func TestCheckRequestSnapshot_PutAccountVdmAttributes(t *testing.T) {
 			},
 			GuardianAttributes: &types.GuardianAttributes{
 				OptimizedSharedDelivery: types.FeatureStatus("ENABLED"),
+				ActionMode:              types.RecommendationActionMode("MANUAL"),
 			},
 		},
 	}
@@ -4083,6 +4276,9 @@ func TestCheckRequestSnapshot_UpdateConfigurationSet(t *testing.T) {
 				ReplyRuleSetArn:        ptr.String("__ReplyRuleSetArn__"),
 			},
 		},
+		ContactListOptions: &types.ContactListOptionsMemberNoContactListOptions{
+			Value: types.NoContactListOptions{},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4183,8 +4379,9 @@ func TestCheckRequestSnapshot_UpdateContact(t *testing.T) {
 				SubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
 			},
 		},
-		UnsubscribeAll: true,
-		AttributesData: ptr.String("__AttributesData__"),
+		UnsubscribeAll:            true,
+		AttributesData:            ptr.String("__AttributesData__"),
+		DefaultSubscriptionStatus: types.DefaultContactSubscriptionStatus("INHERIT"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4218,15 +4415,20 @@ func TestCheckRequestSnapshot_UpdateContactList(t *testing.T) {
 				DisplayName:               ptr.String("__DisplayName__"),
 				Description:               ptr.String("__Description__"),
 				DefaultSubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
+				SubscriptionManagement:    types.FeatureStatus("ENABLED"),
 			},
 			{
 				TopicName:                 ptr.String("__TopicName__"),
 				DisplayName:               ptr.String("__DisplayName__"),
 				Description:               ptr.String("__Description__"),
 				DefaultSubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
+				SubscriptionManagement:    types.FeatureStatus("ENABLED"),
 			},
 		},
 		Description: ptr.String("__Description__"),
+		AttributesSchema: map[string]types.ContactAttributeType{
+			"key0": types.ContactAttributeType("STRING"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4340,6 +4542,34 @@ func TestCheckRequestSnapshot_UpdateEmailTemplate(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateEmailTemplate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateRecommendation(t *testing.T) {
+	input := &UpdateRecommendationInput{
+		RecommendationId: ptr.String("__RecommendationId__"),
+		Status:           types.RecommendationDecision("ACCEPTED"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateRecommendation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateRecommendation"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4572,6 +4802,9 @@ func TestUpdateRequestSnapshot_CreateConfigurationSet(t *testing.T) {
 				Value: types.DefaultSigningScheme{},
 			},
 		},
+		ContactListOptions: &types.ContactListOptionsMemberNoContactListOptions{
+			Value: types.NoContactListOptions{},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4672,8 +4905,9 @@ func TestUpdateRequestSnapshot_CreateContact(t *testing.T) {
 				SubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
 			},
 		},
-		UnsubscribeAll: true,
-		AttributesData: ptr.String("__AttributesData__"),
+		UnsubscribeAll:            true,
+		AttributesData:            ptr.String("__AttributesData__"),
+		DefaultSubscriptionStatus: types.DefaultContactSubscriptionStatus("INHERIT"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4707,12 +4941,14 @@ func TestUpdateRequestSnapshot_CreateContactList(t *testing.T) {
 				DisplayName:               ptr.String("__DisplayName__"),
 				Description:               ptr.String("__Description__"),
 				DefaultSubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
+				SubscriptionManagement:    types.FeatureStatus("ENABLED"),
 			},
 			{
 				TopicName:                 ptr.String("__TopicName__"),
 				DisplayName:               ptr.String("__DisplayName__"),
 				Description:               ptr.String("__Description__"),
 				DefaultSubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
+				SubscriptionManagement:    types.FeatureStatus("ENABLED"),
 			},
 		},
 		Description: ptr.String("__Description__"),
@@ -4725,6 +4961,9 @@ func TestUpdateRequestSnapshot_CreateContactList(t *testing.T) {
 				Key:   ptr.String("__Key__"),
 				Value: ptr.String("__Value__"),
 			},
+		},
+		AttributesSchema: map[string]types.ContactAttributeType{
+			"key0": types.ContactAttributeType("STRING"),
 		},
 	}
 	body := &bytes.Buffer{}
@@ -4955,6 +5194,43 @@ func TestUpdateRequestSnapshot_CreateDeliverabilityTestReport(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateDeliverabilityTestReport"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateDnsSetupUrl(t *testing.T) {
+	input := &CreateDnsSetupUrlInput{
+		EmailIdentity: ptr.String("__EmailIdentity__"),
+		Dkim:          &types.DnsSetupDkim{},
+		MailFrom:      &types.DnsSetupMailFrom{},
+		Dmarc:         &types.DnsSetupDmarc{},
+		Tracking: &types.DnsSetupTracking{
+			SubdomainPrefix: ptr.String("__SubdomainPrefix__"),
+		},
+		Bimi: &types.DnsSetupBimi{
+			LogoUrl:        ptr.String("__LogoUrl__"),
+			CertificateUrl: ptr.String("__CertificateUrl__"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateDnsSetupUrl(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateDnsSetupUrl"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5201,6 +5477,10 @@ func TestUpdateRequestSnapshot_CreateImportJob(t *testing.T) {
 			ContactListDestination: &types.ContactListDestination{
 				ContactListName:         ptr.String("__ContactListName__"),
 				ContactListImportAction: types.ContactListImportAction("DELETE"),
+				EmailAddressValidation: &types.EmailAddressValidation{
+					Status:                     types.FeatureStatus("ENABLED"),
+					ConfidenceVerdictThreshold: types.EmailAddressValidationConfidenceVerdictThreshold("MEDIUM"),
+				},
 			},
 		},
 		ImportDataSource: &types.ImportDataSource{
@@ -6251,6 +6531,31 @@ func TestUpdateRequestSnapshot_GetExportJob(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetHealth(t *testing.T) {
+	input := &GetHealthInput{}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetHealth(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetHealth"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetImportJob(t *testing.T) {
 	input := &GetImportJobInput{
 		JobId: ptr.String("__JobId__"),
@@ -6328,6 +6633,33 @@ func TestUpdateRequestSnapshot_GetMultiRegionEndpoint(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetMultiRegionEndpoint"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetRecommendation(t *testing.T) {
+	input := &GetRecommendationInput{
+		RecommendationId: ptr.String("__RecommendationId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetRecommendation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetRecommendation"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -6483,9 +6815,68 @@ func TestUpdateRequestSnapshot_ListContacts(t *testing.T) {
 				TopicName:                         ptr.String("__TopicName__"),
 				UseDefaultIfPreferenceUnavailable: true,
 			},
+			AttributeFilter: &types.ContactAttributeFilter{
+				LogicalOperator: types.ContactAttributeLogicalOperator("AND"),
+				FilterGroups: []types.ContactAttributeFilterGroup{
+					{
+						LogicalOperator: types.ContactAttributeLogicalOperator("AND"),
+						Expressions: []types.ContactAttributeExpression{
+							&types.ContactAttributeExpressionMemberStringExpression{
+								Value: types.ContactAttributeStringExpression{
+									AttributeName: ptr.String("__AttributeName__"),
+									Operator:      types.ContactAttributeStringOperator("EQUALS"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							&types.ContactAttributeExpressionMemberStringExpression{
+								Value: types.ContactAttributeStringExpression{
+									AttributeName: ptr.String("__AttributeName__"),
+									Operator:      types.ContactAttributeStringOperator("EQUALS"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+					{
+						LogicalOperator: types.ContactAttributeLogicalOperator("AND"),
+						Expressions: []types.ContactAttributeExpression{
+							&types.ContactAttributeExpressionMemberStringExpression{
+								Value: types.ContactAttributeStringExpression{
+									AttributeName: ptr.String("__AttributeName__"),
+									Operator:      types.ContactAttributeStringOperator("EQUALS"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							&types.ContactAttributeExpressionMemberStringExpression{
+								Value: types.ContactAttributeStringExpression{
+									AttributeName: ptr.String("__AttributeName__"),
+									Operator:      types.ContactAttributeStringOperator("EQUALS"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
 		},
 		PageSize:  ptr.Int32(1),
 		NextToken: ptr.String("__NextToken__"),
+		AttributesToGet: []string{
+			"__Member__",
+			"__Member__",
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -6796,6 +7187,37 @@ func TestUpdateRequestSnapshot_ListMultiRegionEndpoints(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListMultiRegionEndpoints"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListRecommendationEvents(t *testing.T) {
+	input := &ListRecommendationEventsInput{
+		RecommendationId: ptr.String("__RecommendationId__"),
+		Type:             types.RecommendationEventType("EVIDENCE"),
+		SortOrder:        types.SortOrder("ASCENDING"),
+		NextToken:        ptr.String("__NextToken__"),
+		PageSize:         ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListRecommendationEvents(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListRecommendationEvents"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -7206,6 +7628,7 @@ func TestUpdateRequestSnapshot_PutAccountVdmAttributes(t *testing.T) {
 			},
 			GuardianAttributes: &types.GuardianAttributes{
 				OptimizedSharedDelivery: types.FeatureStatus("ENABLED"),
+				ActionMode:              types.RecommendationActionMode("MANUAL"),
 			},
 		},
 	}
@@ -8278,6 +8701,9 @@ func TestUpdateRequestSnapshot_UpdateConfigurationSet(t *testing.T) {
 				ReplyRuleSetArn:        ptr.String("__ReplyRuleSetArn__"),
 			},
 		},
+		ContactListOptions: &types.ContactListOptionsMemberNoContactListOptions{
+			Value: types.NoContactListOptions{},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -8378,8 +8804,9 @@ func TestUpdateRequestSnapshot_UpdateContact(t *testing.T) {
 				SubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
 			},
 		},
-		UnsubscribeAll: true,
-		AttributesData: ptr.String("__AttributesData__"),
+		UnsubscribeAll:            true,
+		AttributesData:            ptr.String("__AttributesData__"),
+		DefaultSubscriptionStatus: types.DefaultContactSubscriptionStatus("INHERIT"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -8413,15 +8840,20 @@ func TestUpdateRequestSnapshot_UpdateContactList(t *testing.T) {
 				DisplayName:               ptr.String("__DisplayName__"),
 				Description:               ptr.String("__Description__"),
 				DefaultSubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
+				SubscriptionManagement:    types.FeatureStatus("ENABLED"),
 			},
 			{
 				TopicName:                 ptr.String("__TopicName__"),
 				DisplayName:               ptr.String("__DisplayName__"),
 				Description:               ptr.String("__Description__"),
 				DefaultSubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
+				SubscriptionManagement:    types.FeatureStatus("ENABLED"),
 			},
 		},
 		Description: ptr.String("__Description__"),
+		AttributesSchema: map[string]types.ContactAttributeType{
+			"key0": types.ContactAttributeType("STRING"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -8535,6 +8967,34 @@ func TestUpdateRequestSnapshot_UpdateEmailTemplate(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateEmailTemplate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateRecommendation(t *testing.T) {
+	input := &UpdateRecommendationInput{
+		RecommendationId: ptr.String("__RecommendationId__"),
+		Status:           types.RecommendationDecision("ACCEPTED"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateRecommendation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateRecommendation"); err != nil {
 		t.Fatal(err)
 	}
 }

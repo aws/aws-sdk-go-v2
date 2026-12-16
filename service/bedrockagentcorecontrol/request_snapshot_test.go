@@ -2423,6 +2423,9 @@ func TestCheckRequestSnapshot_CreateOauth2CredentialProvider(t *testing.T) {
 						ClientAuthenticationMethod: types.OnBehalfOfClientAuthenticationMethod("NO_CLIENT"),
 					},
 				},
+				TokenRefreshConfig: &types.TokenRefreshConfigType{
+					RefreshBeforeExpirySeconds: ptr.Int32(1),
+				},
 				ClientAuthenticationMethod: types.ClientAuthenticationMethodType("CLIENT_SECRET_BASIC"),
 				PrivateKeyJwtConfig: &types.PrivateKeyJwtConfig{
 					PrivateKeySource: &types.PrivateKeySourceMemberKmsKeySource{
@@ -8387,6 +8390,9 @@ func TestCheckRequestSnapshot_UpdateOauth2CredentialProvider(t *testing.T) {
 						ClientAuthenticationMethod: types.OnBehalfOfClientAuthenticationMethod("NO_CLIENT"),
 					},
 				},
+				TokenRefreshConfig: &types.TokenRefreshConfigType{
+					RefreshBeforeExpirySeconds: ptr.Int32(1),
+				},
 				ClientAuthenticationMethod: types.ClientAuthenticationMethodType("CLIENT_SECRET_BASIC"),
 				PrivateKeyJwtConfig: &types.PrivateKeyJwtConfig{
 					PrivateKeySource: &types.PrivateKeySourceMemberKmsKeySource{
@@ -11394,6 +11400,9 @@ func TestUpdateRequestSnapshot_CreateOauth2CredentialProvider(t *testing.T) {
 					OnBehalfOfAuthenticationConfig: &types.OnBehalfOfAuthenticationConfig{
 						ClientAuthenticationMethod: types.OnBehalfOfClientAuthenticationMethod("NO_CLIENT"),
 					},
+				},
+				TokenRefreshConfig: &types.TokenRefreshConfigType{
+					RefreshBeforeExpirySeconds: ptr.Int32(1),
 				},
 				ClientAuthenticationMethod: types.ClientAuthenticationMethodType("CLIENT_SECRET_BASIC"),
 				PrivateKeyJwtConfig: &types.PrivateKeyJwtConfig{
@@ -17358,6 +17367,9 @@ func TestUpdateRequestSnapshot_UpdateOauth2CredentialProvider(t *testing.T) {
 					OnBehalfOfAuthenticationConfig: &types.OnBehalfOfAuthenticationConfig{
 						ClientAuthenticationMethod: types.OnBehalfOfClientAuthenticationMethod("NO_CLIENT"),
 					},
+				},
+				TokenRefreshConfig: &types.TokenRefreshConfigType{
+					RefreshBeforeExpirySeconds: ptr.Int32(1),
 				},
 				ClientAuthenticationMethod: types.ClientAuthenticationMethodType("CLIENT_SECRET_BASIC"),
 				PrivateKeyJwtConfig: &types.PrivateKeyJwtConfig{

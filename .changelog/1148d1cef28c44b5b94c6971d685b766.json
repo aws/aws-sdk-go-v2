@@ -1,0 +1,8 @@
+{
+    "id": "1148d1ce-f28c-44b5-b94c-6971d685b766",
+    "type": "feature",
+    "description": "Adds numeric performance targets to SageMaker AI recommendation jobs. In CreateAIRecommendationJob, set a target for latency, throughput or cost per million tokens and cap accelerators per instance type. Each recommendation reports whether it meets the target, its estimated cost and routing.",
+    "modules": [
+        "service/sagemaker"
+    ]
+}

@@ -806,9 +806,13 @@ func TestCheckRequestSnapshot_CreateAIRecommendationJob(t *testing.T) {
 			Constraints: []types.AIRecommendationConstraint{
 				{
 					Metric: types.AIRecommendationMetric("ttft-ms"),
+					Stat:   types.AIRecommendationStat("average"),
+					Target: ptr.Float32(1.0),
 				},
 				{
 					Metric: types.AIRecommendationMetric("ttft-ms"),
+					Stat:   types.AIRecommendationStat("average"),
+					Target: ptr.Float32(1.0),
 				},
 			},
 		},
@@ -827,6 +831,22 @@ func TestCheckRequestSnapshot_CreateAIRecommendationJob(t *testing.T) {
 				MlReservationArns: []string{
 					"__Member__",
 					"__Member__",
+				},
+			},
+			ResourceLimits: &types.AIRecommendationResourceLimits{
+				AcceleratorLimits: []types.AIRecommendationAcceleratorLimit{
+					{
+						Selector: &types.AIRecommendationNodeSelector{
+							InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+						},
+						MaxAcceleratorDevices: ptr.Int32(1),
+					},
+					{
+						Selector: &types.AIRecommendationNodeSelector{
+							InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+						},
+						MaxAcceleratorDevices: ptr.Int32(1),
+					},
 				},
 			},
 		},
@@ -25340,9 +25360,13 @@ func TestUpdateRequestSnapshot_CreateAIRecommendationJob(t *testing.T) {
 			Constraints: []types.AIRecommendationConstraint{
 				{
 					Metric: types.AIRecommendationMetric("ttft-ms"),
+					Stat:   types.AIRecommendationStat("average"),
+					Target: ptr.Float32(1.0),
 				},
 				{
 					Metric: types.AIRecommendationMetric("ttft-ms"),
+					Stat:   types.AIRecommendationStat("average"),
+					Target: ptr.Float32(1.0),
 				},
 			},
 		},
@@ -25361,6 +25385,22 @@ func TestUpdateRequestSnapshot_CreateAIRecommendationJob(t *testing.T) {
 				MlReservationArns: []string{
 					"__Member__",
 					"__Member__",
+				},
+			},
+			ResourceLimits: &types.AIRecommendationResourceLimits{
+				AcceleratorLimits: []types.AIRecommendationAcceleratorLimit{
+					{
+						Selector: &types.AIRecommendationNodeSelector{
+							InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+						},
+						MaxAcceleratorDevices: ptr.Int32(1),
+					},
+					{
+						Selector: &types.AIRecommendationNodeSelector{
+							InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+						},
+						MaxAcceleratorDevices: ptr.Int32(1),
+					},
 				},
 			},
 		},

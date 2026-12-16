@@ -824,6 +824,16 @@ func serializeAIMlReservationArnList(s smithy.ShapeSerializer, schema *smithy.Sc
 	s.CloseList()
 }
 
+func serializeAIRecommendationAcceleratorLimitList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AIRecommendationAcceleratorLimit) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeAIRecommendationConstraintList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AIRecommendationConstraint) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -883,6 +893,26 @@ func serializeAIRecommendationList(s smithy.ShapeSerializer, schema *smithy.Sche
 }
 
 func serializeAIRecommendationOptimizationDetailList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AIRecommendationOptimizationDetail) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAIRecommendationPriceFilterList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AIRecommendationPriceFilter) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAIRecommendationTargetEvaluationList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AIRecommendationTargetEvaluation) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -4679,6 +4709,28 @@ func deserializeAIMlReservationArnList(d smithy.ShapeDeserializer, s *smithy.Sch
 	})
 }
 
+func deserializeAIRecommendationAcceleratorLimitList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AIRecommendationAcceleratorLimit) error {
+	*v = make([]AIRecommendationAcceleratorLimit, 0)
+	var vv AIRecommendationAcceleratorLimit
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AIRecommendationAcceleratorLimit
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AIRecommendationAcceleratorLimit{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeAIRecommendationConstraintList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AIRecommendationConstraint) error {
 	*v = make([]AIRecommendationConstraint, 0)
 	var vv AIRecommendationConstraint
@@ -4823,6 +4875,50 @@ func deserializeAIRecommendationOptimizationDetailList(d smithy.ShapeDeserialize
 		}
 
 		vv = AIRecommendationOptimizationDetail{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAIRecommendationPriceFilterList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AIRecommendationPriceFilter) error {
+	*v = make([]AIRecommendationPriceFilter, 0)
+	var vv AIRecommendationPriceFilter
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AIRecommendationPriceFilter
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AIRecommendationPriceFilter{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAIRecommendationTargetEvaluationList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AIRecommendationTargetEvaluation) error {
+	*v = make([]AIRecommendationTargetEvaluation, 0)
+	var vv AIRecommendationTargetEvaluation
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AIRecommendationTargetEvaluation
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AIRecommendationTargetEvaluation{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

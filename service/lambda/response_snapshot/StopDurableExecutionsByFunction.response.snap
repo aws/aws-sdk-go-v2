@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"JobId":"__JobId__","JobStatus":"IN_PROGRESS","JobType":"StopDurableExecutionsByFunction","StartTimestamp":946684800}

@@ -9523,6 +9523,62 @@ func validateAIMlflowConfig(v *types.AIMlflowConfig) error {
 	}
 }
 
+func validateAIRecommendationAcceleratorLimit(v *types.AIRecommendationAcceleratorLimit) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AIRecommendationAcceleratorLimit"}
+	if v.Selector == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Selector"))
+	} else if v.Selector != nil {
+		if err := validateAIRecommendationNodeSelector(v.Selector); err != nil {
+			invalidParams.AddNested("Selector", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.MaxAcceleratorDevices == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MaxAcceleratorDevices"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAIRecommendationAcceleratorLimitList(v []types.AIRecommendationAcceleratorLimit) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AIRecommendationAcceleratorLimitList"}
+	for i := range v {
+		if err := validateAIRecommendationAcceleratorLimit(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAIRecommendationComputeSpec(v *types.AIRecommendationComputeSpec) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AIRecommendationComputeSpec"}
+	if v.ResourceLimits != nil {
+		if err := validateAIRecommendationResourceLimits(v.ResourceLimits); err != nil {
+			invalidParams.AddNested("ResourceLimits", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateAIRecommendationConstraint(v *types.AIRecommendationConstraint) error {
 	if v == nil {
 		return nil
@@ -9547,6 +9603,21 @@ func validateAIRecommendationConstraintList(v []types.AIRecommendationConstraint
 		if err := validateAIRecommendationConstraint(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAIRecommendationNodeSelector(v *types.AIRecommendationNodeSelector) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AIRecommendationNodeSelector"}
+	if len(v.InstanceType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceType"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -9582,6 +9653,23 @@ func validateAIRecommendationPerformanceTarget(v *types.AIRecommendationPerforma
 	} else if v.Constraints != nil {
 		if err := validateAIRecommendationConstraintList(v.Constraints); err != nil {
 			invalidParams.AddNested("Constraints", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAIRecommendationResourceLimits(v *types.AIRecommendationResourceLimits) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AIRecommendationResourceLimits"}
+	if v.AcceleratorLimits != nil {
+		if err := validateAIRecommendationAcceleratorLimitList(v.AcceleratorLimits); err != nil {
+			invalidParams.AddNested("AcceleratorLimits", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -18745,6 +18833,11 @@ func validateOpCreateAIRecommendationJobInput(v *CreateAIRecommendationJobInput)
 	}
 	if v.RoleArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("RoleArn"))
+	}
+	if v.ComputeSpec != nil {
+		if err := validateAIRecommendationComputeSpec(v.ComputeSpec); err != nil {
+			invalidParams.AddNested("ComputeSpec", err.(smithy.InvalidParamsError))
+		}
 	}
 	if v.AdapterSource != nil {
 		if err := validateAIAdapterSource(v.AdapterSource); err != nil {

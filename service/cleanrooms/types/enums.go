@@ -1265,6 +1265,7 @@ type ProtectedJobWorkerComputeType string
 const (
 	ProtectedJobWorkerComputeTypeCr1x ProtectedJobWorkerComputeType = "CR.1X"
 	ProtectedJobWorkerComputeTypeCr4x ProtectedJobWorkerComputeType = "CR.4X"
+	ProtectedJobWorkerComputeTypeCr8x ProtectedJobWorkerComputeType = "CR.8X"
 )
 
 // Values returns all known values for ProtectedJobWorkerComputeType. Note that
@@ -1276,6 +1277,7 @@ func (ProtectedJobWorkerComputeType) Values() []ProtectedJobWorkerComputeType {
 	return []ProtectedJobWorkerComputeType{
 		"CR.1X",
 		"CR.4X",
+		"CR.8X",
 	}
 }
 

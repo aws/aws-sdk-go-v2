@@ -11,13 +11,16 @@ import (
 )
 
 // Verifies pin-related data such as PIN and PIN Offset using algorithms including
-// VISA PVV and IBM3624. For more information, see [Verify PIN data]in the Amazon Web Services
-// Payment Cryptography User Guide.
+// VISA PVV, IBM3624, and stored PIN block comparison. For more information, see [Verify PIN data]
+// in the Amazon Web Services Payment Cryptography User Guide.
 //
 // A card holder PIN data is never transmitted in clear to or from Amazon Web
-// Services Payment Cryptography. This operation uses a PIN Verification Key (PVK)
-// for PIN or PIN Offset verification and a PIN Encryption Key (PEK) to decrypt the
-// incoming EncryptedPinBlock .
+// Services Payment Cryptography. For VISA PVV and IBM3624 methods, this operation
+// uses a PIN Verification Key (PVK) for PIN or PIN Offset verification and a PIN
+// Encryption Key (PEK) to decrypt the incoming EncryptedPinBlock . For the stored
+// PIN block comparison method, both keys are PIN Encryption Keys (PEKs), and
+// Amazon Web Services Payment Cryptography compares the PIN in the incoming
+// EncryptedPinBlock with the PIN in the stored encrypted PIN block.
 //
 // For information about valid keys for this operation, see [Understanding key attributes] and [Key types for specific data operations] in the Amazon
 // Web Services Payment Cryptography User Guide.
@@ -59,20 +62,28 @@ type VerifyPinDataInput struct {
 	EncryptedPinBlock *string
 
 	// The keyARN of the encryption key under which the PIN block data is encrypted.
-	// This key type can be PEK or BDK.
+	// This key type can be PEK or BDK. For the StoredPinBlock verification method,
+	// the key under which the PIN block is encrypted must be a PEK.
 	//
 	// This member is required.
 	EncryptionKeyIdentifier *string
 
 	// The PIN encoding format for pin data generation as specified in ISO 9564.
-	// Amazon Web Services Payment Cryptography supports ISO_Format_0 and ISO_Format_3 .
+	// Amazon Web Services Payment Cryptography supports ISO_FORMAT_0 , ISO_FORMAT_3 ,
+	// and ISO_FORMAT_4 .
 	//
-	// The ISO_Format_0 PIN block format is equivalent to the ANSI X9.8, VISA-1, and
+	// The ISO_FORMAT_0 PIN block format is equivalent to the ANSI X9.8, VISA-1, and
 	// ECI-1 PIN block formats. It is similar to a VISA-4 PIN block format. It supports
 	// a PIN from 4 to 12 digits in length.
 	//
-	// The ISO_Format_3 PIN block format is the same as ISO_Format_0 except that the
+	// The ISO_FORMAT_3 PIN block format is the same as ISO_FORMAT_0 except that the
 	// fill digits are random values from 10 to 15.
+	//
+	// The ISO_FORMAT_4 PIN block format is the AES PIN block format, so the key that
+	// encrypts it must be an AES key.
+	//
+	// For the StoredPinBlock verification method, this format can differ from the
+	// format of the stored PIN block.
 	//
 	// This member is required.
 	PinBlockFormat types.PinBlockFormatForPinData
@@ -82,7 +93,10 @@ type VerifyPinDataInput struct {
 	// This member is required.
 	VerificationAttributes types.PinVerificationAttributes
 
-	// The keyARN of the PIN verification key.
+	// The keyARN of the PIN verification key. For VISA PVV and IBM3624 methods, this
+	// is a PIN Verification Key (PVK). For the stored PIN block comparison method (
+	// StoredPinBlock ), this is a PIN Encryption Key (PEK) that corresponds to the
+	// stored encrypted PIN block.
 	//
 	// This member is required.
 	VerificationKeyIdentifier *string
@@ -95,7 +109,8 @@ type VerifyPinDataInput struct {
 
 	// The length of PIN being verified. This value can be from 4 to 12 digits. If you
 	// do not specify this parameter, the entire PIN length that is protected by the
-	// offset value is validated.
+	// offset value is validated. The StoredPinBlock verification method doesn't use
+	// this parameter and always compares the whole PIN.
 	//
 	// If you want to validate only a part of the PIN, use the PinDataLength
 	// parameter. For example, if PinDataLength is set to 4 but the actual PIN is 6
@@ -107,6 +122,16 @@ type VerifyPinDataInput struct {
 
 	// The Primary Account Number (PAN), a unique identifier for a payment credit or
 	// debit card that associates the card with a specific account holder.
+	//
+	// For the PAN field of ISO_FORMAT_0 and ISO_FORMAT_3 PIN blocks, Amazon Web
+	// Services Payment Cryptography assumes that a PAN of exactly 12 digits does not
+	// include a check digit, and uses all 12 digits. ISO_FORMAT_4 PIN blocks use the
+	// full PAN.
+	//
+	// To use the StoredPinBlock verification method, you must specify the PAN.
+	// Specify the card's full PAN, without truncating or padding it. If the PAN is 12
+	// digits, see the PinBlockFormat member of StoredPinBlockVerification for how to
+	// build the PIN blocks.
 	PrimaryAccountNumber *string
 
 	noSmithyDocumentSerde

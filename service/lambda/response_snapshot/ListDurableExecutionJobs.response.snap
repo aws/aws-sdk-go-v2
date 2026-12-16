@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"Jobs":[{"DryRun":true,"EndTimestamp":946684800,"JobId":"__JobId__","JobStatus":"IN_PROGRESS","JobType":"StopDurableExecutionsByFunction","Qualifier":"__Qualifier__","StartTimestamp":946684800},{"DryRun":true,"EndTimestamp":946684800,"JobId":"__JobId__","JobStatus":"IN_PROGRESS","JobType":"StopDurableExecutionsByFunction","Qualifier":"__Qualifier__","StartTimestamp":946684800}],"NextMarker":"__NextMarker__"}

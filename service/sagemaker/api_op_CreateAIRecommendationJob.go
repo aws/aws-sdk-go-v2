@@ -57,8 +57,11 @@ type CreateAIRecommendationJobInput struct {
 	// This member is required.
 	OutputConfig *types.AIRecommendationOutputConfig
 
-	// The performance targets for the recommendation job. Specify constraints on
-	// metrics such as time to first token ( ttft-ms ), throughput , or cost .
+	// The performance targets for the recommendation job. Specify a constraint on a
+	// metric such as time to first token ( ttft-ms ), throughput , or cost . Where
+	// numeric performance targets are enabled, you can also set a Target on the
+	// constraint, such as a p90 ttft-ms of at most 300 milliseconds, and the service
+	// lists the recommendations that meet it first.
 	//
 	// This member is required.
 	PerformanceTarget *types.AIRecommendationPerformanceTarget
@@ -71,12 +74,15 @@ type CreateAIRecommendationJobInput struct {
 
 	// The LoRA adapter source for the recommendation job. Specify either a list of
 	// model package ARNs or Amazon S3 URIs for your LoRA adapters. When this parameter
-	// is absent, the recommendation job runs without LoRA adapter support.
+	// is absent, the recommendation job runs without LoRA adapter support. With LoRA
+	// adapters, a Target on ttft-ms , throughput , or cost isn't applied, and a Target
+	// on any other metric is rejected.
 	AdapterSource types.AIAdapterSource
 
 	// The compute resource specification for the recommendation job. You can specify
 	// up to 3 instance types to consider, and optionally provide capacity reservation
-	// configuration.
+	// configuration. Use ResourceLimits to cap the accelerator devices that a
+	// recommended deployment can use on each instance type.
 	ComputeSpec *types.AIRecommendationComputeSpec
 
 	// The inference framework configuration. Specify the framework (such as LMI or
@@ -84,7 +90,12 @@ type CreateAIRecommendationJobInput struct {
 	InferenceSpecification *types.AIRecommendationInferenceSpecification
 
 	// Whether to allow model optimization techniques such as quantization,
-	// speculative decoding, and kernel tuning. The default is true .
+	// speculative decoding, and kernel tuning. The default is true . For a numeric
+	// performance target on requests-per-second , model optimization can use your
+	// dataset to train a speculative-decoding draft model. Before you set
+	// OptimizeModel to true with such a target, create the AIWorkloadConfig with a
+	// DatasetConfig . Otherwise, the service rejects the request or the job fails. To
+	// run without a dataset, set OptimizeModel to false .
 	OptimizeModel *bool
 
 	// The metadata that you apply to Amazon Web Services resources to help you

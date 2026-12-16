@@ -1461,6 +1461,11 @@ func validatePinVerificationAttributes(v types.PinVerificationAttributes) error 
 			invalidParams.AddNested("[Ibm3624Pin]", err.(smithy.InvalidParamsError))
 		}
 
+	case *types.PinVerificationAttributesMemberStoredPinBlock:
+		if err := validateStoredPinBlockVerification(&uv.Value); err != nil {
+			invalidParams.AddNested("[StoredPinBlock]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.PinVerificationAttributesMemberVisaPin:
 		if err := validateVisaPinVerification(&uv.Value); err != nil {
 			invalidParams.AddNested("[VisaPin]", err.(smithy.InvalidParamsError))
@@ -1657,6 +1662,24 @@ func validateSessionKeyVisa(v *types.SessionKeyVisa) error {
 	}
 	if v.PanSequenceNumber == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("PanSequenceNumber"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateStoredPinBlockVerification(v *types.StoredPinBlockVerification) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StoredPinBlockVerification"}
+	if v.EncryptedPinBlock == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EncryptedPinBlock"))
+	}
+	if len(v.PinBlockFormat) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("PinBlockFormat"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

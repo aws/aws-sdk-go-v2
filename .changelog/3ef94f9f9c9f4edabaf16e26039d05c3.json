@@ -1,0 +1,8 @@
+{
+    "id": "3ef94f9f-9c9f-4eda-baf1-6e26039d05c3",
+    "type": "feature",
+    "description": "Adding Lambda MicroVM as a new compute Option in AWS CodeBuild",
+    "modules": [
+        "service/codebuild"
+    ]
+}

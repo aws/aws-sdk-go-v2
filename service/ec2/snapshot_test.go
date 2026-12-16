@@ -8978,6 +8978,18 @@ func TestCheckSnapshot_ModifyRouteServer(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ModifySecurityGroupAttribute(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ModifySecurityGroupAttribute(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ModifySecurityGroupAttribute")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ModifySecurityGroupRules(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ModifySecurityGroupRules(context.Background(), nil, func(o *Options) {
@@ -10027,6 +10039,18 @@ func TestCheckSnapshot_ResetNetworkInterfaceAttribute(t *testing.T) {
 	_, err := svc.ResetNetworkInterfaceAttribute(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ResetNetworkInterfaceAttribute")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ResetSecurityGroupAttribute(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ResetSecurityGroupAttribute(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ResetSecurityGroupAttribute")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -19381,6 +19405,18 @@ func TestUpdateSnapshot_ModifyRouteServer(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ModifySecurityGroupAttribute(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ModifySecurityGroupAttribute(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ModifySecurityGroupAttribute")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ModifySecurityGroupRules(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ModifySecurityGroupRules(context.Background(), nil, func(o *Options) {
@@ -20430,6 +20466,18 @@ func TestUpdateSnapshot_ResetNetworkInterfaceAttribute(t *testing.T) {
 	_, err := svc.ResetNetworkInterfaceAttribute(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ResetNetworkInterfaceAttribute")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ResetSecurityGroupAttribute(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ResetSecurityGroupAttribute(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ResetSecurityGroupAttribute")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

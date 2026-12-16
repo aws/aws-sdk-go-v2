@@ -1,0 +1,8 @@
+{
+    "id": "3251d112-60ec-4222-b3f9-11d560017260",
+    "type": "feature",
+    "description": "Amazon EC2 adds support for setting the maximum number of inbound or outbound rules for each security group, overriding the account-level quota. Set the MaxRules parameter with CreateSecurityGroup or the new ModifySecurityGroupAttribute API, and use ResetSecurityGroupAttribute to remove it.",
+    "modules": [
+        "service/ec2"
+    ]
+}

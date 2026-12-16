@@ -956,8 +956,69 @@ func (v *ConfigurationOverrides) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// An object that contains the contact list, and optionally the topic, that Amazon
+// SES applies to emails that you send using a configuration set. It has the same
+// members as the ListManagementOptions of a send request.
+type ConfigurationSetListManagementOptions struct {
+
+	// The name of the contact list.
+	//
+	// This member is required.
+	ContactListName *string
+
+	// The name of the topic.
+	TopicName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ConfigurationSetListManagementOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConfigurationSetListManagementOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConfigurationSetListManagementOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContactListName != nil {
+		s.WriteString(schemas.ConfigurationSetListManagementOptions_ContactListName, *v.ContactListName)
+	}
+	if v.TopicName != nil {
+		s.WriteString(schemas.ConfigurationSetListManagementOptions_TopicName, *v.TopicName)
+	}
+}
+func (v *ConfigurationSetListManagementOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConfigurationSetListManagementOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConfigurationSetListManagementOptions_ContactListName:
+			v.ContactListName = new(string)
+			return d.ReadString(schemas.ConfigurationSetListManagementOptions_ContactListName, v.ContactListName)
+		case schemas.ConfigurationSetListManagementOptions_TopicName:
+			v.TopicName = new(string)
+			return d.ReadString(schemas.ConfigurationSetListManagementOptions_TopicName, v.TopicName)
+		}
+		return nil
+	})
+}
+
 // A contact is the end-user who is receiving the email.
 type Contact struct {
+
+	// The attribute data attached to the contact. In a ListContacts response, this
+	// value contains only the attributes that the request names in AttributesToGet .
+	// Without AttributesToGet , ListContacts doesn't return attribute data, even if
+	// the request contains an AttributeFilter .
+	AttributesData *string
+
+	// The time at or after which Amazon SES deletes the contact, unless the contact
+	// opts in to a topic or you set DefaultSubscriptionStatus to INHERIT .
+	// ListContacts can omit this value, so a missing value doesn't mean that Amazon
+	// SES keeps the contact. To check, call GetContact .
+	ContactExpiryTime *time.Time
+
+	// The default subscription status of the contact. ListContacts can omit this
+	// value. A missing value means that the value isn't known. It doesn't mean INHERIT
+	// .
+	DefaultSubscriptionStatus DefaultContactSubscriptionStatus
 
 	// The contact's email address.
 	EmailAddress *string
@@ -965,10 +1026,12 @@ type Contact struct {
 	// A timestamp noting the last time the contact's information was updated.
 	LastUpdatedTimestamp *time.Time
 
-	// The default topic preferences applied to the contact.
+	// The default topic preferences applied to the contact. This list doesn't include
+	// topics whose SubscriptionManagement is DISABLED .
 	TopicDefaultPreferences []TopicPreference
 
-	// The contact's preference for being opted-in to or opted-out of a topic.
+	// The contact's preference for being opted-in to or opted-out of a topic. This
+	// list doesn't include topics whose SubscriptionManagement is DISABLED .
 	TopicPreferences []TopicPreference
 
 	// A boolean value status noting if the contact is unsubscribed from all contact
@@ -985,6 +1048,15 @@ func (v *Contact) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Contact) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributesData != nil {
+		s.WriteString(schemas.Contact_AttributesData, *v.AttributesData)
+	}
+	if v.ContactExpiryTime != nil {
+		s.WriteTime(schemas.Contact_ContactExpiryTime, *v.ContactExpiryTime)
+	}
+	if v.DefaultSubscriptionStatus != "" {
+		s.WriteString(schemas.Contact_DefaultSubscriptionStatus, string(v.DefaultSubscriptionStatus))
+	}
 	if v.EmailAddress != nil {
 		s.WriteString(schemas.Contact_EmailAddress, *v.EmailAddress)
 	}
@@ -1004,6 +1076,19 @@ func (v *Contact) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *Contact) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Contact, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.Contact_AttributesData:
+			v.AttributesData = new(string)
+			return d.ReadString(schemas.Contact_AttributesData, v.AttributesData)
+		case schemas.Contact_ContactExpiryTime:
+			v.ContactExpiryTime = new(time.Time)
+			return d.ReadTime(schemas.Contact_ContactExpiryTime, v.ContactExpiryTime)
+		case schemas.Contact_DefaultSubscriptionStatus:
+			var ev string
+			if err := d.ReadString(schemas.Contact_DefaultSubscriptionStatus, &ev); err != nil {
+				return err
+			}
+			v.DefaultSubscriptionStatus = DefaultContactSubscriptionStatus(ev)
+			return nil
 		case schemas.Contact_EmailAddress:
 			v.EmailAddress = new(string)
 			return d.ReadString(schemas.Contact_EmailAddress, v.EmailAddress)
@@ -1016,6 +1101,598 @@ func (v *Contact) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeTopicPreferenceList(d, schemas.Contact_TopicPreferences, &v.TopicPreferences)
 		case schemas.Contact_UnsubscribeAll:
 			return d.ReadBool(schemas.Contact_UnsubscribeAll, &v.UnsubscribeAll)
+		}
+		return nil
+	})
+}
+
+// An expression that tests the value of a boolean attribute.
+type ContactAttributeBooleanExpression struct {
+
+	// The name of the attribute.
+	//
+	// This member is required.
+	AttributeName *string
+
+	// The operator to apply. IS_TRUE matches contacts whose attribute is true.
+	// IS_FALSE matches contacts that have the attribute and whose attribute is false.
+	//
+	// This member is required.
+	Operator ContactAttributeBooleanOperator
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContactAttributeBooleanExpression) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContactAttributeBooleanExpression)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContactAttributeBooleanExpression) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributeName != nil {
+		s.WriteString(schemas.ContactAttributeBooleanExpression_AttributeName, *v.AttributeName)
+	}
+	if v.Operator != "" {
+		s.WriteString(schemas.ContactAttributeBooleanExpression_Operator, string(v.Operator))
+	}
+}
+func (v *ContactAttributeBooleanExpression) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContactAttributeBooleanExpression, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContactAttributeBooleanExpression_AttributeName:
+			v.AttributeName = new(string)
+			return d.ReadString(schemas.ContactAttributeBooleanExpression_AttributeName, v.AttributeName)
+		case schemas.ContactAttributeBooleanExpression_Operator:
+			var ev string
+			if err := d.ReadString(schemas.ContactAttributeBooleanExpression_Operator, &ev); err != nil {
+				return err
+			}
+			v.Operator = ContactAttributeBooleanOperator(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// An expression that compares a date attribute with a timestamp.
+type ContactAttributeDateExpression struct {
+
+	// The name of the attribute.
+	//
+	// This member is required.
+	AttributeName *string
+
+	// The operator to apply. BEFORE matches contacts whose attribute is before Value .
+	// AFTER matches contacts whose attribute is after Value .
+	//
+	// This member is required.
+	Operator ContactAttributeDateOperator
+
+	// The timestamp to compare the attribute with.
+	//
+	// This member is required.
+	Value *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContactAttributeDateExpression) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContactAttributeDateExpression)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContactAttributeDateExpression) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributeName != nil {
+		s.WriteString(schemas.ContactAttributeDateExpression_AttributeName, *v.AttributeName)
+	}
+	if v.Operator != "" {
+		s.WriteString(schemas.ContactAttributeDateExpression_Operator, string(v.Operator))
+	}
+	if v.Value != nil {
+		s.WriteTime(schemas.ContactAttributeDateExpression_Value, *v.Value)
+	}
+}
+func (v *ContactAttributeDateExpression) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContactAttributeDateExpression, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContactAttributeDateExpression_AttributeName:
+			v.AttributeName = new(string)
+			return d.ReadString(schemas.ContactAttributeDateExpression_AttributeName, v.AttributeName)
+		case schemas.ContactAttributeDateExpression_Operator:
+			var ev string
+			if err := d.ReadString(schemas.ContactAttributeDateExpression_Operator, &ev); err != nil {
+				return err
+			}
+			v.Operator = ContactAttributeDateOperator(ev)
+			return nil
+		case schemas.ContactAttributeDateExpression_Value:
+			v.Value = new(time.Time)
+			return d.ReadTime(schemas.ContactAttributeDateExpression_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// An expression that tests whether a contact has an attribute.
+type ContactAttributeExistenceExpression struct {
+
+	// The name of the attribute.
+	//
+	// This member is required.
+	AttributeName *string
+
+	// The operator to apply. EXISTS matches contacts that have the attribute.
+	// NOT_EXISTS matches contacts that don't have the attribute.
+	//
+	// This member is required.
+	Operator ContactAttributeExistenceOperator
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContactAttributeExistenceExpression) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContactAttributeExistenceExpression)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContactAttributeExistenceExpression) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributeName != nil {
+		s.WriteString(schemas.ContactAttributeExistenceExpression_AttributeName, *v.AttributeName)
+	}
+	if v.Operator != "" {
+		s.WriteString(schemas.ContactAttributeExistenceExpression_Operator, string(v.Operator))
+	}
+}
+func (v *ContactAttributeExistenceExpression) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContactAttributeExistenceExpression, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContactAttributeExistenceExpression_AttributeName:
+			v.AttributeName = new(string)
+			return d.ReadString(schemas.ContactAttributeExistenceExpression_AttributeName, v.AttributeName)
+		case schemas.ContactAttributeExistenceExpression_Operator:
+			var ev string
+			if err := d.ReadString(schemas.ContactAttributeExistenceExpression_Operator, &ev); err != nil {
+				return err
+			}
+			v.Operator = ContactAttributeExistenceOperator(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// An expression on one contact attribute. This is a union type, so you specify
+// exactly one of its members.
+//
+// Every Operator value except NOT_EXISTS matches only contacts that have the
+// attribute. This includes NOT_EQUALS , NOT_CONTAINS , and IS_FALSE . To also
+// match contacts that don't have the attribute, add an ExistenceExpression whose
+// Operator is NOT_EXISTS to the same filter group, and set the LogicalOperator of
+// the filter group to OR .
+//
+// Amazon SES API v2 rejects the request with a BadRequestException , and returns
+// no contacts, if an expression names one of the following attributes:
+//
+//   - An attribute that isn't in the contact attributes schema of the contact
+//     list. If the contact list has no schema, this applies to every attribute.
+//
+//   - An attribute whose status is PENDING .
+//
+//   - An attribute whose type in the schema doesn't match the type of the
+//     expression. An ExistenceExpression accepts an attribute of any type.
+//
+// An attribute name that starts with ses: is an Amazon SES attribute, and the
+// preceding schema rules don't apply to it. The name must be a supported Amazon
+// SES attribute, the expression must match the type of that attribute unless it is
+// an ExistenceExpression , and the attribute must support the Operator value.
+// Otherwise, Amazon SES API v2 rejects the request with a BadRequestException .
+//
+// The following types satisfy this interface:
+//
+//	ContactAttributeExpressionMemberBooleanExpression
+//	ContactAttributeExpressionMemberDateExpression
+//	ContactAttributeExpressionMemberExistenceExpression
+//	ContactAttributeExpressionMemberNumberExpression
+//	ContactAttributeExpressionMemberStringExpression
+type ContactAttributeExpression interface {
+	isContactAttributeExpression()
+}
+
+// An expression on an attribute of type BOOLEAN .
+type ContactAttributeExpressionMemberBooleanExpression struct {
+	Value ContactAttributeBooleanExpression
+
+	noSmithyDocumentSerde
+}
+
+func (*ContactAttributeExpressionMemberBooleanExpression) isContactAttributeExpression() {}
+func (v *ContactAttributeExpressionMemberBooleanExpression) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContactAttributeExpression_BooleanExpression)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ContactAttributeExpressionMemberBooleanExpression) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// An expression on an attribute of type DATE .
+type ContactAttributeExpressionMemberDateExpression struct {
+	Value ContactAttributeDateExpression
+
+	noSmithyDocumentSerde
+}
+
+func (*ContactAttributeExpressionMemberDateExpression) isContactAttributeExpression() {}
+func (v *ContactAttributeExpressionMemberDateExpression) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContactAttributeExpression_DateExpression)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ContactAttributeExpressionMemberDateExpression) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// An expression that tests whether a contact has an attribute, for an attribute
+// of any type.
+type ContactAttributeExpressionMemberExistenceExpression struct {
+	Value ContactAttributeExistenceExpression
+
+	noSmithyDocumentSerde
+}
+
+func (*ContactAttributeExpressionMemberExistenceExpression) isContactAttributeExpression() {}
+func (v *ContactAttributeExpressionMemberExistenceExpression) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContactAttributeExpression_ExistenceExpression)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ContactAttributeExpressionMemberExistenceExpression) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// An expression on an attribute of type NUMBER .
+type ContactAttributeExpressionMemberNumberExpression struct {
+	Value ContactAttributeNumberExpression
+
+	noSmithyDocumentSerde
+}
+
+func (*ContactAttributeExpressionMemberNumberExpression) isContactAttributeExpression() {}
+func (v *ContactAttributeExpressionMemberNumberExpression) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContactAttributeExpression_NumberExpression)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ContactAttributeExpressionMemberNumberExpression) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// An expression on an attribute of type STRING .
+type ContactAttributeExpressionMemberStringExpression struct {
+	Value ContactAttributeStringExpression
+
+	noSmithyDocumentSerde
+}
+
+func (*ContactAttributeExpressionMemberStringExpression) isContactAttributeExpression() {}
+func (v *ContactAttributeExpressionMemberStringExpression) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContactAttributeExpression_StringExpression)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ContactAttributeExpressionMemberStringExpression) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A filter that selects contacts by the values of their contact attributes. The
+// filter contains from 1 to 5 filter groups, and each filter group contains from 1
+// to 30 expressions. If the filter contains more than 30 expressions in total
+// across all of its filter groups, or more than 30 CONTAINS values in total,
+// Amazon SES API v2 rejects the request with a BadRequestException .
+type ContactAttributeFilter struct {
+
+	// The filter groups of the filter. You can specify from 1 to 5 filter groups.
+	//
+	// This member is required.
+	FilterGroups []ContactAttributeFilterGroup
+
+	// The operator that combines the filter groups. If the value is AND , a contact
+	// must match every filter group. If the value is OR , a contact must match at
+	// least one filter group.
+	//
+	// This member is required.
+	LogicalOperator ContactAttributeLogicalOperator
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContactAttributeFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContactAttributeFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContactAttributeFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FilterGroups != nil {
+		serializeContactAttributeFilterGroups(s, schemas.ContactAttributeFilter_FilterGroups, v.FilterGroups)
+	}
+	if v.LogicalOperator != "" {
+		s.WriteString(schemas.ContactAttributeFilter_LogicalOperator, string(v.LogicalOperator))
+	}
+}
+func (v *ContactAttributeFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContactAttributeFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContactAttributeFilter_FilterGroups:
+			return deserializeContactAttributeFilterGroups(d, schemas.ContactAttributeFilter_FilterGroups, &v.FilterGroups)
+		case schemas.ContactAttributeFilter_LogicalOperator:
+			var ev string
+			if err := d.ReadString(schemas.ContactAttributeFilter_LogicalOperator, &ev); err != nil {
+				return err
+			}
+			v.LogicalOperator = ContactAttributeLogicalOperator(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A group of expressions on contact attributes.
+type ContactAttributeFilterGroup struct {
+
+	// The expressions of the filter group. You can specify from 1 to 30 expressions.
+	// The filter can have at most 30 expressions across all of its filter groups.
+	//
+	// This member is required.
+	Expressions []ContactAttributeExpression
+
+	// The operator that combines the expressions of the filter group. If the value is
+	// AND , a contact must match every expression. If the value is OR , a contact must
+	// match at least one expression.
+	//
+	// This member is required.
+	LogicalOperator ContactAttributeLogicalOperator
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContactAttributeFilterGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContactAttributeFilterGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContactAttributeFilterGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Expressions != nil {
+		serializeContactAttributeExpressions(s, schemas.ContactAttributeFilterGroup_Expressions, v.Expressions)
+	}
+	if v.LogicalOperator != "" {
+		s.WriteString(schemas.ContactAttributeFilterGroup_LogicalOperator, string(v.LogicalOperator))
+	}
+}
+func (v *ContactAttributeFilterGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContactAttributeFilterGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContactAttributeFilterGroup_Expressions:
+			return deserializeContactAttributeExpressions(d, schemas.ContactAttributeFilterGroup_Expressions, &v.Expressions)
+		case schemas.ContactAttributeFilterGroup_LogicalOperator:
+			var ev string
+			if err := d.ReadString(schemas.ContactAttributeFilterGroup_LogicalOperator, &ev); err != nil {
+				return err
+			}
+			v.LogicalOperator = ContactAttributeLogicalOperator(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// An expression that compares a number attribute with one or more values.
+//
+// For the EQUALS and NOT_EQUALS operators, specify Values and not Value . For the
+// other operators, specify Value and not Values . Amazon SES API v2 rejects any
+// other combination with a BadRequestException .
+type ContactAttributeNumberExpression struct {
+
+	// The name of the attribute.
+	//
+	// This member is required.
+	AttributeName *string
+
+	// The operator to apply. The following are the possible values:
+	//
+	//   - EQUALS – The attribute equals at least one of the Values .
+	//
+	//   - NOT_EQUALS – The contact has the attribute, and the attribute equals none of
+	//   the Values .
+	//
+	//   - GREATER_THAN , GREATER_THAN_OR_EQUAL , LESS_THAN , and LESS_THAN_OR_EQUAL –
+	//   The attribute is greater than, greater than or equal to, less than, or less than
+	//   or equal to Value , respectively.
+	//
+	// This member is required.
+	Operator ContactAttributeNumberOperator
+
+	// The value to compare the attribute with, for the GREATER_THAN ,
+	// GREATER_THAN_OR_EQUAL , LESS_THAN , and LESS_THAN_OR_EQUAL operators.
+	Value *float64
+
+	// The values to compare the attribute with, for the EQUALS and NOT_EQUALS
+	// operators. You can specify from 1 to 10 values.
+	Values []float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContactAttributeNumberExpression) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContactAttributeNumberExpression)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContactAttributeNumberExpression) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributeName != nil {
+		s.WriteString(schemas.ContactAttributeNumberExpression_AttributeName, *v.AttributeName)
+	}
+	if v.Operator != "" {
+		s.WriteString(schemas.ContactAttributeNumberExpression_Operator, string(v.Operator))
+	}
+	if v.Value != nil {
+		s.WriteFloat64(schemas.ContactAttributeNumberExpression_Value, *v.Value)
+	}
+	if v.Values != nil {
+		serializeContactAttributeNumberValues(s, schemas.ContactAttributeNumberExpression_Values, v.Values)
+	}
+}
+func (v *ContactAttributeNumberExpression) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContactAttributeNumberExpression, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContactAttributeNumberExpression_AttributeName:
+			v.AttributeName = new(string)
+			return d.ReadString(schemas.ContactAttributeNumberExpression_AttributeName, v.AttributeName)
+		case schemas.ContactAttributeNumberExpression_Operator:
+			var ev string
+			if err := d.ReadString(schemas.ContactAttributeNumberExpression_Operator, &ev); err != nil {
+				return err
+			}
+			v.Operator = ContactAttributeNumberOperator(ev)
+			return nil
+		case schemas.ContactAttributeNumberExpression_Value:
+			v.Value = new(float64)
+			return d.ReadFloat64(schemas.ContactAttributeNumberExpression_Value, v.Value)
+		case schemas.ContactAttributeNumberExpression_Values:
+			return deserializeContactAttributeNumberValues(d, schemas.ContactAttributeNumberExpression_Values, &v.Values)
+		}
+		return nil
+	})
+}
+
+// The details of an attribute in the contact attributes schema of a contact list.
+type ContactAttributesSchemaDetail struct {
+
+	// The status of the attribute. The following are the possible values:
+	//
+	//   - PENDING – Amazon SES API v2 is indexing the existing contacts of the contact
+	//   list for this attribute. You can't filter contacts by the attribute yet.
+	//
+	//   - ACTIVE – You can filter contacts by the attribute.
+	//
+	// This member is required.
+	Status ContactAttributesSchemaStatus
+
+	// The type of the attribute: STRING , NUMBER , BOOLEAN , or DATE .
+	//
+	// This member is required.
+	Type ContactAttributeType
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContactAttributesSchemaDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContactAttributesSchemaDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContactAttributesSchemaDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.ContactAttributesSchemaDetail_Status, string(v.Status))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.ContactAttributesSchemaDetail_Type, string(v.Type))
+	}
+}
+func (v *ContactAttributesSchemaDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContactAttributesSchemaDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContactAttributesSchemaDetail_Status:
+			var ev string
+			if err := d.ReadString(schemas.ContactAttributesSchemaDetail_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ContactAttributesSchemaStatus(ev)
+			return nil
+		case schemas.ContactAttributesSchemaDetail_Type:
+			var ev string
+			if err := d.ReadString(schemas.ContactAttributesSchemaDetail_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = ContactAttributeType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// An expression that compares a string attribute with one or more values.
+type ContactAttributeStringExpression struct {
+
+	// The name of the attribute.
+	//
+	// This member is required.
+	AttributeName *string
+
+	// The operator to apply. The following are the possible values:
+	//
+	//   - EQUALS – The attribute equals at least one of the values.
+	//
+	//   - NOT_EQUALS – The contact has the attribute, and the attribute equals none of
+	//   the values.
+	//
+	//   - CONTAINS – The attribute contains at least one of the values. Each value
+	//   must have at least 3 characters, or Amazon SES API v2 rejects the request with a
+	//   BadRequestException .
+	//
+	//   - NOT_CONTAINS – The contact has the attribute, and the attribute contains
+	//   none of the values.
+	//
+	// This member is required.
+	Operator ContactAttributeStringOperator
+
+	// The values to compare the attribute with. You can specify from 1 to 10 values,
+	// and each value can have from 1 to 256 characters.
+	//
+	// This member is required.
+	Values []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContactAttributeStringExpression) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContactAttributeStringExpression)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContactAttributeStringExpression) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributeName != nil {
+		s.WriteString(schemas.ContactAttributeStringExpression_AttributeName, *v.AttributeName)
+	}
+	if v.Operator != "" {
+		s.WriteString(schemas.ContactAttributeStringExpression_Operator, string(v.Operator))
+	}
+	if v.Values != nil {
+		serializeContactAttributeStringValues(s, schemas.ContactAttributeStringExpression_Values, v.Values)
+	}
+}
+func (v *ContactAttributeStringExpression) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContactAttributeStringExpression, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContactAttributeStringExpression_AttributeName:
+			v.AttributeName = new(string)
+			return d.ReadString(schemas.ContactAttributeStringExpression_AttributeName, v.AttributeName)
+		case schemas.ContactAttributeStringExpression_Operator:
+			var ev string
+			if err := d.ReadString(schemas.ContactAttributeStringExpression_Operator, &ev); err != nil {
+				return err
+			}
+			v.Operator = ContactAttributeStringOperator(ev)
+			return nil
+		case schemas.ContactAttributeStringExpression_Values:
+			return deserializeContactAttributeStringValues(d, schemas.ContactAttributeStringExpression_Values, &v.Values)
 		}
 		return nil
 	})
@@ -1081,6 +1758,12 @@ type ContactListDestination struct {
 	// This member is required.
 	ContactListName *string
 
+	// The email address validation options for the import job. Use these options to
+	// import only the contacts whose email addresses meet a confidence threshold. You
+	// can specify these options only when ContactListImportAction is PUT . Otherwise,
+	// Amazon SES API v2 rejects the request with a BadRequestException .
+	EmailAddressValidation *EmailAddressValidation
+
 	noSmithyDocumentSerde
 }
 
@@ -1097,6 +1780,11 @@ func (v *ContactListDestination) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ContactListName != nil {
 		s.WriteString(schemas.ContactListDestination_ContactListName, *v.ContactListName)
 	}
+	if v.EmailAddressValidation != nil {
+		s.WriteStruct(schemas.ContactListDestination_EmailAddressValidation)
+		v.EmailAddressValidation.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *ContactListDestination) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ContactListDestination, func(s *smithy.Schema) error {
@@ -1111,9 +1799,71 @@ func (v *ContactListDestination) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ContactListDestination_ContactListName:
 			v.ContactListName = new(string)
 			return d.ReadString(schemas.ContactListDestination_ContactListName, v.ContactListName)
+		case schemas.ContactListDestination_EmailAddressValidation:
+			v.EmailAddressValidation = &EmailAddressValidation{}
+			return v.EmailAddressValidation.Deserialize(d)
 		}
 		return nil
 	})
+}
+
+// Specifies the contact list, and optionally the topic, that Amazon SES applies
+// to emails that you send using a configuration set. This is a union type, so you
+// specify exactly one of its members.
+//
+// For each email that you send, the SubscriptionManagement setting of the topic
+// determines whether Amazon SES manages subscriptions for the email.
+//
+// While a configuration set uses a contact list, a DeleteContactList request for
+// that list fails with a BadRequestException . While a configuration set uses a
+// topic, an UpdateContactList request that removes that topic fails with a
+// BadRequestException . To release the list, set each configuration set that uses
+// it to NoContactListOptions , or delete the configuration set. To release the
+// topic, set each configuration set that uses it to NoContactListOptions or to a
+// different topic, or delete the configuration set.
+//
+// The following types satisfy this interface:
+//
+//	ContactListOptionsMemberListManagementOptions
+//	ContactListOptionsMemberNoContactListOptions
+type ContactListOptions interface {
+	isContactListOptions()
+}
+
+// The contact list, and optionally the topic, to apply to emails that you send
+// using the configuration set.
+type ContactListOptionsMemberListManagementOptions struct {
+	Value ConfigurationSetListManagementOptions
+
+	noSmithyDocumentSerde
+}
+
+func (*ContactListOptionsMemberListManagementOptions) isContactListOptions() {}
+func (v *ContactListOptionsMemberListManagementOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContactListOptions_ListManagementOptions)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ContactListOptionsMemberListManagementOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Specifies that Amazon SES applies no contact list or topic to emails that you
+// send using the configuration set.
+type ContactListOptionsMemberNoContactListOptions struct {
+	Value NoContactListOptions
+
+	noSmithyDocumentSerde
+}
+
+func (*ContactListOptionsMemberNoContactListOptions) isContactListOptions() {}
+func (v *ContactListOptionsMemberNoContactListOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContactListOptions_NoContactListOptions)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ContactListOptionsMemberNoContactListOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // An object that represents the content of the email, and optionally a character
@@ -1668,7 +2418,9 @@ func (v *DeliveryAttributes) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Used to associate a configuration set with a dedicated IP pool.
+// The delivery options that apply to email that you send with a configuration
+// set. They include the dedicated IP pool, the TLS policy, the maximum delivery
+// time, and the shared pool delivery mode.
 type DeliveryOptions struct {
 
 	// The maximum amount of time, in seconds, that Amazon SES API v2 will attempt
@@ -2128,6 +2880,325 @@ func (v *DkimSigningAttributes) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Requests a BIMI record for the identity, that Amazon SES recommends at
+// default._bimi below the domain identity.
+type DnsSetupBimi struct {
+
+	// The HTTPS URL of the brand logo to reference in the BIMI record. This value is
+	// required when you request a BIMI record.
+	//
+	// This member is required.
+	LogoUrl *string
+
+	// The HTTPS URL of the Verified Mark Certificate (VMC) to reference in the BIMI
+	// record. This value is optional.
+	CertificateUrl *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DnsSetupBimi) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DnsSetupBimi)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DnsSetupBimi) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CertificateUrl != nil {
+		s.WriteString(schemas.DnsSetupBimi_CertificateUrl, *v.CertificateUrl)
+	}
+	if v.LogoUrl != nil {
+		s.WriteString(schemas.DnsSetupBimi_LogoUrl, *v.LogoUrl)
+	}
+}
+func (v *DnsSetupBimi) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DnsSetupBimi, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DnsSetupBimi_CertificateUrl:
+			v.CertificateUrl = new(string)
+			return d.ReadString(schemas.DnsSetupBimi_CertificateUrl, v.CertificateUrl)
+		case schemas.DnsSetupBimi_LogoUrl:
+			v.LogoUrl = new(string)
+			return d.ReadString(schemas.DnsSetupBimi_LogoUrl, v.LogoUrl)
+		}
+		return nil
+	})
+}
+
+// Requests the Easy DKIM CNAME records for the identity. To request these
+// records, include this empty structure in the request.
+type DnsSetupDkim struct {
+	noSmithyDocumentSerde
+}
+
+func (v *DnsSetupDkim) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DnsSetupDkim)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DnsSetupDkim) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DnsSetupDkim) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DnsSetupDkim, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// Requests a DMARC record for the identity. To request this record, include this
+// empty structure in the request.
+type DnsSetupDmarc struct {
+	noSmithyDocumentSerde
+}
+
+func (v *DnsSetupDmarc) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DnsSetupDmarc)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DnsSetupDmarc) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DnsSetupDmarc) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DnsSetupDmarc, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// Requests the MX and SPF records for the identity's custom MAIL FROM domain. To
+// request these records, include this empty structure in the request.
+type DnsSetupMailFrom struct {
+	noSmithyDocumentSerde
+}
+
+func (v *DnsSetupMailFrom) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DnsSetupMailFrom)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DnsSetupMailFrom) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DnsSetupMailFrom) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DnsSetupMailFrom, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// The outcome for each requested record set. There is one entry for each block
+// supplied in the request.
+type DnsSetupRecords struct {
+
+	// The outcome for the BIMI record set. This entry is present only when you
+	// request BIMI. The value can be one of the following:
+	//
+	//   - INCLUDED – No BIMI record exists at default._bimi below the identity or
+	//   inherited from its organizational domain.
+	//
+	//   - SKIPPED with the reason EXISTING_RECORD – A BIMI record already exists there.
+	//
+	//   - SKIPPED with the reason CONFLICT – Amazon SES can't resolve the DNS name.
+	Bimi *DnsSetupRecordsResult
+
+	// The outcome for the Easy DKIM record set. This entry is present only when you
+	// request DKIM. The value can be one of the following:
+	//
+	//   - INCLUDED – The identity uses Easy DKIM.
+	//
+	//   - SKIPPED with the reason EXTERNAL_KEY – The identity doesn't use Easy DKIM
+	//   for signing.
+	//
+	//   - SKIPPED with the reason NOT_CONFIGURED – The identity has no DKIM configured.
+	Dkim *DnsSetupRecordsResult
+
+	// The outcome for the DMARC record set. This entry is present only when you
+	// request DMARC. The value can be one of the following:
+	//
+	//   - INCLUDED – No DMARC record exists at the identity, or at a parent domain
+	//   whose DMARC policy a receiver would apply.
+	//
+	//   - SKIPPED with the reason EXISTING_RECORD – A DMARC record already exists
+	//   there.
+	//
+	//   - SKIPPED with the reason CONFLICT – Amazon SES can't resolve the DNS name.
+	Dmarc *DnsSetupRecordsResult
+
+	// The outcome for the custom MAIL FROM record set. This entry is present only
+	// when you request MAIL FROM. The value can be one of the following:
+	//
+	//   - INCLUDED – The identity has a custom MAIL FROM domain below the identity.
+	//
+	//   - SKIPPED with the reason NOT_CONFIGURED – The identity has no custom MAIL
+	//   FROM domain.
+	//
+	//   - SKIPPED with the reason CONFLICT – The custom MAIL FROM domain isn't below
+	//   the identity.
+	MailFrom *DnsSetupRecordsResult
+
+	// The outcome for the open and click tracking record set. This entry is present
+	// only when you request tracking. The value can be one of the following:
+	//
+	//   - INCLUDED – The tracking subdomain holds no record.
+	//
+	//   - SKIPPED with the reason EXISTING_RECORD – The tracking subdomain already
+	//   holds a record.
+	//
+	//   - SKIPPED with the reason CONFLICT – The tracking subdomain is the same as the
+	//   custom MAIL FROM domain, or Amazon SES can't resolve the DNS name.
+	Tracking *DnsSetupRecordsResult
+
+	noSmithyDocumentSerde
+}
+
+func (v *DnsSetupRecords) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DnsSetupRecords)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DnsSetupRecords) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bimi != nil {
+		s.WriteStruct(schemas.DnsSetupRecords_Bimi)
+		v.Bimi.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Dkim != nil {
+		s.WriteStruct(schemas.DnsSetupRecords_Dkim)
+		v.Dkim.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Dmarc != nil {
+		s.WriteStruct(schemas.DnsSetupRecords_Dmarc)
+		v.Dmarc.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MailFrom != nil {
+		s.WriteStruct(schemas.DnsSetupRecords_MailFrom)
+		v.MailFrom.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tracking != nil {
+		s.WriteStruct(schemas.DnsSetupRecords_Tracking)
+		v.Tracking.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DnsSetupRecords) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DnsSetupRecords, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DnsSetupRecords_Bimi:
+			v.Bimi = &DnsSetupRecordsResult{}
+			return v.Bimi.Deserialize(d)
+		case schemas.DnsSetupRecords_Dkim:
+			v.Dkim = &DnsSetupRecordsResult{}
+			return v.Dkim.Deserialize(d)
+		case schemas.DnsSetupRecords_Dmarc:
+			v.Dmarc = &DnsSetupRecordsResult{}
+			return v.Dmarc.Deserialize(d)
+		case schemas.DnsSetupRecords_MailFrom:
+			v.MailFrom = &DnsSetupRecordsResult{}
+			return v.MailFrom.Deserialize(d)
+		case schemas.DnsSetupRecords_Tracking:
+			v.Tracking = &DnsSetupRecordsResult{}
+			return v.Tracking.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The outcome for a single requested record set. The Reason field is present only
+// when Outcome is SKIPPED .
+type DnsSetupRecordsResult struct {
+
+	// Specifies whether the records for this set are included in the URL.
+	//
+	// This member is required.
+	Outcome DnsSetupRecordsOutcome
+
+	// The reason the record set was skipped. This field is present only when Outcome
+	// is SKIPPED .
+	Reason DnsSetupSkipReason
+
+	noSmithyDocumentSerde
+}
+
+func (v *DnsSetupRecordsResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DnsSetupRecordsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DnsSetupRecordsResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Outcome != "" {
+		s.WriteString(schemas.DnsSetupRecordsResult_Outcome, string(v.Outcome))
+	}
+	if v.Reason != "" {
+		s.WriteString(schemas.DnsSetupRecordsResult_Reason, string(v.Reason))
+	}
+}
+func (v *DnsSetupRecordsResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DnsSetupRecordsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DnsSetupRecordsResult_Outcome:
+			var ev string
+			if err := d.ReadString(schemas.DnsSetupRecordsResult_Outcome, &ev); err != nil {
+				return err
+			}
+			v.Outcome = DnsSetupRecordsOutcome(ev)
+			return nil
+		case schemas.DnsSetupRecordsResult_Reason:
+			var ev string
+			if err := d.ReadString(schemas.DnsSetupRecordsResult_Reason, &ev); err != nil {
+				return err
+			}
+			v.Reason = DnsSetupSkipReason(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Requests the open and click tracking CNAME record for the identity. Amazon SES
+// recommends this record at SubdomainPrefix below the domain identity.
+type DnsSetupTracking struct {
+
+	// The subdomain where the open and click tracking record is published, below the
+	// domain identity.
+	//
+	// This member is required.
+	SubdomainPrefix *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DnsSetupTracking) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DnsSetupTracking)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DnsSetupTracking) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SubdomainPrefix != nil {
+		s.WriteString(schemas.DnsSetupTracking_SubdomainPrefix, *v.SubdomainPrefix)
+	}
+}
+func (v *DnsSetupTracking) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DnsSetupTracking, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DnsSetupTracking_SubdomainPrefix:
+			v.SubdomainPrefix = new(string)
+			return d.ReadString(schemas.DnsSetupTracking_SubdomainPrefix, v.SubdomainPrefix)
+		}
+		return nil
+	})
+}
+
 // An object that contains the deliverability data for a specific campaign. This
 // data is available for a campaign only if the campaign sent email by using a
 // domain that the Deliverability dashboard is enabled for (
@@ -2540,6 +3611,71 @@ func (v *EmailAddressInsightsVerdict) Deserialize(d smithy.ShapeDeserializer) er
 				return err
 			}
 			v.ConfidenceVerdict = EmailAddressInsightsConfidenceVerdict(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// An object that defines the email address validation options for a contact list
+// import job.
+//
+// When validation is enabled, Amazon SES doesn't import a contact whose email
+// address is on the account-level suppression list, or whose email address
+// validation confidence is below ConfidenceVerdictThreshold . Each contact that
+// isn't imported is counted in FailedRecordsCount and listed, with the reason, in
+// the failed records file of the import job.
+//
+// To create an import job with validation enabled, you need permission for
+// ses:GetEmailAddressInsights and ses:GetSuppressedDestination , in addition to
+// ses:CreateImportJob .
+type EmailAddressValidation struct {
+
+	// Specifies whether Amazon SES validates the email addresses of the import job.
+	// If the value is ENABLED , Amazon SES validates each email address before it
+	// imports the contact. If the value is DISABLED , Amazon SES imports the contacts
+	// without validation and ignores ConfidenceVerdictThreshold .
+	//
+	// This member is required.
+	Status FeatureStatus
+
+	// The lowest email address validation confidence for which Amazon SES imports a
+	// contact. If you don't specify a value, Amazon SES uses MANAGED .
+	ConfidenceVerdictThreshold EmailAddressValidationConfidenceVerdictThreshold
+
+	noSmithyDocumentSerde
+}
+
+func (v *EmailAddressValidation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EmailAddressValidation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EmailAddressValidation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConfidenceVerdictThreshold != "" {
+		s.WriteString(schemas.EmailAddressValidation_ConfidenceVerdictThreshold, string(v.ConfidenceVerdictThreshold))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.EmailAddressValidation_Status, string(v.Status))
+	}
+}
+func (v *EmailAddressValidation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EmailAddressValidation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EmailAddressValidation_ConfidenceVerdictThreshold:
+			var ev string
+			if err := d.ReadString(schemas.EmailAddressValidation_ConfidenceVerdictThreshold, &ev); err != nil {
+				return err
+			}
+			v.ConfidenceVerdictThreshold = EmailAddressValidationConfidenceVerdictThreshold(ev)
+			return nil
+		case schemas.EmailAddressValidation_Status:
+			var ev string
+			if err := d.ReadString(schemas.EmailAddressValidation_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = FeatureStatus(ev)
 			return nil
 		}
 		return nil
@@ -3496,6 +4632,15 @@ func (v *FailureInfo) Deserialize(d smithy.ShapeDeserializer) error {
 // applicable to the Guardian.
 type GuardianAttributes struct {
 
+	// Eligible accounts can set the action mode for recommendations.
+	//
+	//   - MANUAL – Every change waits for you to accept it.
+	//
+	//   - AUTO – Amazon SES applies eligible changes itself.
+	//
+	// The default for eligible accounts is MANUAL .
+	ActionMode RecommendationActionMode
+
 	// Specifies the status of your VDM optimized shared delivery. Can be one of the
 	// following:
 	//
@@ -3514,6 +4659,9 @@ func (v *GuardianAttributes) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GuardianAttributes) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActionMode != "" {
+		s.WriteString(schemas.GuardianAttributes_ActionMode, string(v.ActionMode))
+	}
 	if v.OptimizedSharedDelivery != "" {
 		s.WriteString(schemas.GuardianAttributes_OptimizedSharedDelivery, string(v.OptimizedSharedDelivery))
 	}
@@ -3521,6 +4669,13 @@ func (v *GuardianAttributes) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *GuardianAttributes) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GuardianAttributes, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.GuardianAttributes_ActionMode:
+			var ev string
+			if err := d.ReadString(schemas.GuardianAttributes_ActionMode, &ev); err != nil {
+				return err
+			}
+			v.ActionMode = RecommendationActionMode(ev)
+			return nil
 		case schemas.GuardianAttributes_OptimizedSharedDelivery:
 			var ev string
 			if err := d.ReadString(schemas.GuardianAttributes_OptimizedSharedDelivery, &ev); err != nil {
@@ -3570,6 +4725,160 @@ func (v *GuardianOptions) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.OptimizedSharedDelivery = FeatureStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// One problem that lowers a vital.
+type HealthIssue struct {
+
+	// The number of points this issue deducts from the vital's score.
+	//
+	// This member is required.
+	Points *int32
+
+	// Up to 100 IDs of the recommendations that address this problem, one for each
+	// affected resource. ListRecommendations with the VITAL and STATUS filters
+	// returns all matching recommendations for the vital, including recommendations
+	// for other issues.
+	//
+	// This member is required.
+	RecommendationIds []string
+
+	// The problem, in one line.
+	//
+	// This member is required.
+	Title *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *HealthIssue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HealthIssue)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HealthIssue) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Points != nil {
+		s.WriteInt32(schemas.HealthIssue_Points, *v.Points)
+	}
+	if v.RecommendationIds != nil {
+		serializeRecommendationIdList(s, schemas.HealthIssue_RecommendationIds, v.RecommendationIds)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.HealthIssue_Title, *v.Title)
+	}
+}
+func (v *HealthIssue) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HealthIssue, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HealthIssue_Points:
+			v.Points = new(int32)
+			return d.ReadInt32(schemas.HealthIssue_Points, v.Points)
+		case schemas.HealthIssue_RecommendationIds:
+			return deserializeRecommendationIdList(d, schemas.HealthIssue_RecommendationIds, &v.RecommendationIds)
+		case schemas.HealthIssue_Title:
+			v.Title = new(string)
+			return d.ReadString(schemas.HealthIssue_Title, v.Title)
+		}
+		return nil
+	})
+}
+
+// An assessment of one aspect of email deliverability. READINESS covers your
+// sending setup, DELIVERY covers whether messages reach recipients' mail servers,
+// and ENGAGEMENT covers how recipients respond to your messages.
+type HealthVital struct {
+
+	// The issues that lower the vital, one entry for each problem.
+	//
+	// This member is required.
+	Issues []HealthIssue
+
+	// The status of the vital. Amazon SES returns HEALTHY , WARNING , or
+	// INSUFFICIENT_DATA .
+	//
+	// This member is required.
+	Status HealthStatus
+
+	// The name of the vital: READINESS , DELIVERY , or ENGAGEMENT .
+	//
+	// This member is required.
+	VitalName HealthVitalName
+
+	// The maximum possible score for this vital. For a scored vital, the difference
+	// between MaxScore and Score is the total points deducted by its issues.
+	MaxScore *int32
+
+	// When present, explains why the vital has the status INSUFFICIENT_DATA .
+	Reason HealthStatusReason
+
+	// The current score for this vital. Absent when Status is INSUFFICIENT_DATA .
+	Score *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *HealthVital) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HealthVital)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HealthVital) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Issues != nil {
+		serializeHealthIssueList(s, schemas.HealthVital_Issues, v.Issues)
+	}
+	if v.MaxScore != nil {
+		s.WriteInt32(schemas.HealthVital_MaxScore, *v.MaxScore)
+	}
+	if v.Reason != "" {
+		s.WriteString(schemas.HealthVital_Reason, string(v.Reason))
+	}
+	if v.Score != nil {
+		s.WriteInt32(schemas.HealthVital_Score, *v.Score)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.HealthVital_Status, string(v.Status))
+	}
+	if v.VitalName != "" {
+		s.WriteString(schemas.HealthVital_VitalName, string(v.VitalName))
+	}
+}
+func (v *HealthVital) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HealthVital, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HealthVital_Issues:
+			return deserializeHealthIssueList(d, schemas.HealthVital_Issues, &v.Issues)
+		case schemas.HealthVital_MaxScore:
+			v.MaxScore = new(int32)
+			return d.ReadInt32(schemas.HealthVital_MaxScore, v.MaxScore)
+		case schemas.HealthVital_Reason:
+			var ev string
+			if err := d.ReadString(schemas.HealthVital_Reason, &ev); err != nil {
+				return err
+			}
+			v.Reason = HealthStatusReason(ev)
+			return nil
+		case schemas.HealthVital_Score:
+			v.Score = new(int32)
+			return d.ReadInt32(schemas.HealthVital_Score, v.Score)
+		case schemas.HealthVital_Status:
+			var ev string
+			if err := d.ReadString(schemas.HealthVital_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = HealthStatus(ev)
+			return nil
+		case schemas.HealthVital_VitalName:
+			var ev string
+			if err := d.ReadString(schemas.HealthVital_VitalName, &ev); err != nil {
+				return err
+			}
+			v.VitalName = HealthVitalName(ev)
 			return nil
 		}
 		return nil
@@ -4125,6 +5434,20 @@ func (v *KinesisFirehoseDestination) Deserialize(d smithy.ShapeDeserializer) err
 // A filter that can be applied to a list of contacts.
 type ListContactsFilter struct {
 
+	// The filter that selects contacts by the values of their contact attributes. You
+	// can't use this filter together with FilteredStatus or TopicFilter . If you do,
+	// Amazon SES API v2 rejects the request with a BadRequestException .
+	//
+	// This filter selects contacts by their attribute values, so the contacts that it
+	// returns reveal those values. A ListContacts request that contains this filter
+	// therefore also requires permission for ses:GetContact on the contact list, in
+	// addition to ses:ListContacts . Without that permission, the request fails with
+	// an AccessDeniedException .
+	//
+	// This filter doesn't return attribute data. To return attributes, use
+	// AttributesToGet .
+	AttributeFilter *ContactAttributeFilter
+
 	// The status by which you are filtering: OPT_IN or OPT_OUT .
 	FilteredStatus SubscriptionStatus
 
@@ -4141,6 +5464,11 @@ func (v *ListContactsFilter) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListContactsFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributeFilter != nil {
+		s.WriteStruct(schemas.ListContactsFilter_AttributeFilter)
+		v.AttributeFilter.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.FilteredStatus != "" {
 		s.WriteString(schemas.ListContactsFilter_FilteredStatus, string(v.FilteredStatus))
 	}
@@ -4153,6 +5481,9 @@ func (v *ListContactsFilter) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *ListContactsFilter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ListContactsFilter, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.ListContactsFilter_AttributeFilter:
+			v.AttributeFilter = &ContactAttributeFilter{}
+			return v.AttributeFilter.Deserialize(d)
 		case schemas.ListContactsFilter_FilteredStatus:
 			var ev string
 			if err := d.ReadString(schemas.ListContactsFilter_FilteredStatus, &ev); err != nil {
@@ -5114,6 +6445,28 @@ func (v *MultiRegionEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Specifies that Amazon SES applies no contact list or topic to emails that you
+// send using a configuration set.
+type NoContactListOptions struct {
+	noSmithyDocumentSerde
+}
+
+func (v *NoContactListOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoContactListOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoContactListOptions) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *NoContactListOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoContactListOptions, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
 // An object that contains information about email that was sent from the selected
 // domain.
 type OverallVolume struct {
@@ -5383,31 +6736,47 @@ func (v *RawMessage) Deserialize(d smithy.ShapeDeserializer) error {
 }
 
 // A recommendation generated for your account.
+//
+// RecommendationId , Title , and Vital are optional fields.
 type Recommendation struct {
 
 	// The first time this issue was encountered and the recommendation was generated.
 	CreatedTimestamp *time.Time
 
-	// The recommendation description / disambiguator - e.g. DKIM1 and DKIM2 are
-	// different recommendations about your DKIM setup.
+	// A description of the problem or a code identifying the specific issue, such as
+	// DKIM1 or DKIM2 .
 	Description *string
 
-	// The recommendation impact, with values like HIGH or LOW .
+	// How much the recommendation affects your sending. Possible values are NONE , LOW
+	// , MEDIUM , HIGH , and CRITICAL .
 	Impact RecommendationImpact
 
 	// The last time the recommendation was updated.
 	LastUpdatedTimestamp *time.Time
 
-	// The resource affected by the recommendation, with values like
+	// The ID of the recommendation, when available. Use an ID returned by Amazon SES
+	// to call GetRecommendation , UpdateRecommendation , and ListRecommendationEvents
+	// . GetHealth also returns IDs for recommendations associated with a health
+	// issue. The recommendation ID is the only identifier these operations accept.
+	RecommendationId *string
+
+	// The optional ARN of the resource affected by the recommendation, for example
 	// arn:aws:ses:us-east-1:123456789012:identity/example.com .
 	ResourceArn *string
 
-	// The recommendation status, with values like OPEN or FIXED .
+	// The status of the recommendation. See RecommendationStatus for possible values.
 	Status RecommendationStatus
+
+	// A one-line summary of the recommendation.
+	Title *string
 
 	// The recommendation type, with values like DKIM , SPF , DMARC , BIMI , or
 	// COMPLAINT .
 	Type RecommendationType
+
+	// The aspect of email deliverability that the recommendation concerns: READINESS ,
+	// DELIVERY , or ENGAGEMENT .
+	Vital HealthVitalName
 
 	noSmithyDocumentSerde
 }
@@ -5431,14 +6800,23 @@ func (v *Recommendation) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastUpdatedTimestamp != nil {
 		s.WriteTime(schemas.Recommendation_LastUpdatedTimestamp, *v.LastUpdatedTimestamp)
 	}
+	if v.RecommendationId != nil {
+		s.WriteString(schemas.Recommendation_RecommendationId, *v.RecommendationId)
+	}
 	if v.ResourceArn != nil {
 		s.WriteString(schemas.Recommendation_ResourceArn, *v.ResourceArn)
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.Recommendation_Status, string(v.Status))
 	}
+	if v.Title != nil {
+		s.WriteString(schemas.Recommendation_Title, *v.Title)
+	}
 	if v.Type != "" {
 		s.WriteString(schemas.Recommendation_Type, string(v.Type))
+	}
+	if v.Vital != "" {
+		s.WriteString(schemas.Recommendation_Vital, string(v.Vital))
 	}
 }
 func (v *Recommendation) Deserialize(d smithy.ShapeDeserializer) error {
@@ -5460,6 +6838,9 @@ func (v *Recommendation) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Recommendation_LastUpdatedTimestamp:
 			v.LastUpdatedTimestamp = new(time.Time)
 			return d.ReadTime(schemas.Recommendation_LastUpdatedTimestamp, v.LastUpdatedTimestamp)
+		case schemas.Recommendation_RecommendationId:
+			v.RecommendationId = new(string)
+			return d.ReadString(schemas.Recommendation_RecommendationId, v.RecommendationId)
 		case schemas.Recommendation_ResourceArn:
 			v.ResourceArn = new(string)
 			return d.ReadString(schemas.Recommendation_ResourceArn, v.ResourceArn)
@@ -5470,12 +6851,338 @@ func (v *Recommendation) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Status = RecommendationStatus(ev)
 			return nil
+		case schemas.Recommendation_Title:
+			v.Title = new(string)
+			return d.ReadString(schemas.Recommendation_Title, v.Title)
 		case schemas.Recommendation_Type:
 			var ev string
 			if err := d.ReadString(schemas.Recommendation_Type, &ev); err != nil {
 				return err
 			}
 			v.Type = RecommendationType(ev)
+			return nil
+		case schemas.Recommendation_Vital:
+			var ev string
+			if err := d.ReadString(schemas.Recommendation_Vital, &ev); err != nil {
+				return err
+			}
+			v.Vital = HealthVitalName(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The change that Amazon SES proposes to fix a recommendation.
+type RecommendationAction struct {
+
+	// Amazon SES returns SES_MANAGED for changes it can make. CUSTOMER_MANAGED is
+	// reserved.
+	//
+	// This member is required.
+	ActionType RecommendationActionType
+
+	// A description of the proposed change.
+	//
+	// This member is required.
+	Description *string
+
+	// The execution status of the action. Amazon SES returns PENDING , IN_PROGRESS ,
+	// or SUCCESS . FAILED is reserved. SUCCESS means the action completed. The
+	// recommendation becomes FIXED when its success condition is met. The
+	// recommendation's status reflects its lifecycle, including any decision you
+	// record.
+	//
+	// This member is required.
+	Status RecommendationActionStatus
+
+	// Whether the change itself is reversible. Undo through UpdateRecommendation is
+	// unavailable, including for actions marked REVERSIBLE .
+	Reversibility RecommendationActionReversibility
+
+	noSmithyDocumentSerde
+}
+
+func (v *RecommendationAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecommendationAction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecommendationAction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActionType != "" {
+		s.WriteString(schemas.RecommendationAction_ActionType, string(v.ActionType))
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.RecommendationAction_Description, *v.Description)
+	}
+	if v.Reversibility != "" {
+		s.WriteString(schemas.RecommendationAction_Reversibility, string(v.Reversibility))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.RecommendationAction_Status, string(v.Status))
+	}
+}
+func (v *RecommendationAction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RecommendationAction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RecommendationAction_ActionType:
+			var ev string
+			if err := d.ReadString(schemas.RecommendationAction_ActionType, &ev); err != nil {
+				return err
+			}
+			v.ActionType = RecommendationActionType(ev)
+			return nil
+		case schemas.RecommendationAction_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.RecommendationAction_Description, v.Description)
+		case schemas.RecommendationAction_Reversibility:
+			var ev string
+			if err := d.ReadString(schemas.RecommendationAction_Reversibility, &ev); err != nil {
+				return err
+			}
+			v.Reversibility = RecommendationActionReversibility(ev)
+			return nil
+		case schemas.RecommendationAction_Status:
+			var ev string
+			if err := d.ReadString(schemas.RecommendationAction_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = RecommendationActionStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Details about a recommendation, including its deliverability category, success
+// condition, and proposed action.
+type RecommendationDetails struct {
+
+	// The ID of the recommendation.
+	//
+	// This member is required.
+	RecommendationId *string
+
+	// The status of the recommendation.
+	//
+	// This member is required.
+	Status RecommendationStatus
+
+	// The optional change that Amazon SES proposes to fix the recommendation.
+	Action *RecommendationAction
+
+	// The time when Amazon SES first found the problem.
+	CreatedTimestamp *time.Time
+
+	// A description of the problem and how to address it.
+	Description *string
+
+	// How much the problem affects your sending: NONE , LOW , MEDIUM , HIGH , or
+	// CRITICAL .
+	Impact RecommendationImpact
+
+	// The time when the recommendation last changed.
+	LastUpdatedTimestamp *time.Time
+
+	// The optional ARN of the resource affected by the recommendation.
+	ResourceArn *string
+
+	// The condition that must be met for Amazon SES to mark the recommendation FIXED .
+	SuccessCondition *string
+
+	// A one-line summary of the recommendation.
+	Title *string
+
+	// The recommendation type.
+	Type RecommendationType
+
+	// The aspect of email deliverability that the recommendation concerns: READINESS ,
+	// DELIVERY , or ENGAGEMENT .
+	Vital HealthVitalName
+
+	noSmithyDocumentSerde
+}
+
+func (v *RecommendationDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecommendationDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecommendationDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != nil {
+		s.WriteStruct(schemas.RecommendationDetails_Action)
+		v.Action.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CreatedTimestamp != nil {
+		s.WriteTime(schemas.RecommendationDetails_CreatedTimestamp, *v.CreatedTimestamp)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.RecommendationDetails_Description, *v.Description)
+	}
+	if v.Impact != "" {
+		s.WriteString(schemas.RecommendationDetails_Impact, string(v.Impact))
+	}
+	if v.LastUpdatedTimestamp != nil {
+		s.WriteTime(schemas.RecommendationDetails_LastUpdatedTimestamp, *v.LastUpdatedTimestamp)
+	}
+	if v.RecommendationId != nil {
+		s.WriteString(schemas.RecommendationDetails_RecommendationId, *v.RecommendationId)
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.RecommendationDetails_ResourceArn, *v.ResourceArn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.RecommendationDetails_Status, string(v.Status))
+	}
+	if v.SuccessCondition != nil {
+		s.WriteString(schemas.RecommendationDetails_SuccessCondition, *v.SuccessCondition)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.RecommendationDetails_Title, *v.Title)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.RecommendationDetails_Type, string(v.Type))
+	}
+	if v.Vital != "" {
+		s.WriteString(schemas.RecommendationDetails_Vital, string(v.Vital))
+	}
+}
+func (v *RecommendationDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RecommendationDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RecommendationDetails_Action:
+			v.Action = &RecommendationAction{}
+			return v.Action.Deserialize(d)
+		case schemas.RecommendationDetails_CreatedTimestamp:
+			v.CreatedTimestamp = new(time.Time)
+			return d.ReadTime(schemas.RecommendationDetails_CreatedTimestamp, v.CreatedTimestamp)
+		case schemas.RecommendationDetails_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.RecommendationDetails_Description, v.Description)
+		case schemas.RecommendationDetails_Impact:
+			var ev string
+			if err := d.ReadString(schemas.RecommendationDetails_Impact, &ev); err != nil {
+				return err
+			}
+			v.Impact = RecommendationImpact(ev)
+			return nil
+		case schemas.RecommendationDetails_LastUpdatedTimestamp:
+			v.LastUpdatedTimestamp = new(time.Time)
+			return d.ReadTime(schemas.RecommendationDetails_LastUpdatedTimestamp, v.LastUpdatedTimestamp)
+		case schemas.RecommendationDetails_RecommendationId:
+			v.RecommendationId = new(string)
+			return d.ReadString(schemas.RecommendationDetails_RecommendationId, v.RecommendationId)
+		case schemas.RecommendationDetails_ResourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.RecommendationDetails_ResourceArn, v.ResourceArn)
+		case schemas.RecommendationDetails_Status:
+			var ev string
+			if err := d.ReadString(schemas.RecommendationDetails_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = RecommendationStatus(ev)
+			return nil
+		case schemas.RecommendationDetails_SuccessCondition:
+			v.SuccessCondition = new(string)
+			return d.ReadString(schemas.RecommendationDetails_SuccessCondition, v.SuccessCondition)
+		case schemas.RecommendationDetails_Title:
+			v.Title = new(string)
+			return d.ReadString(schemas.RecommendationDetails_Title, v.Title)
+		case schemas.RecommendationDetails_Type:
+			var ev string
+			if err := d.ReadString(schemas.RecommendationDetails_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = RecommendationType(ev)
+			return nil
+		case schemas.RecommendationDetails_Vital:
+			var ev string
+			if err := d.ReadString(schemas.RecommendationDetails_Vital, &ev); err != nil {
+				return err
+			}
+			v.Vital = HealthVitalName(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// An event in the history of a recommendation.
+type RecommendationEvent struct {
+
+	// A sentence that describes the event.
+	//
+	// This member is required.
+	Description *string
+
+	// The ID of the event.
+	//
+	// This member is required.
+	EventId *string
+
+	// The time when the event occurred.
+	//
+	// This member is required.
+	Timestamp *time.Time
+
+	// The type of the event: EVIDENCE , ACTION , or OUTCOME .
+	//
+	// This member is required.
+	Type RecommendationEventType
+
+	// Data about the event that depends on the recommendation type, such as the email
+	// addresses or message IDs in the evidence. Each name has one or more values.
+	Metadata map[string][]string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RecommendationEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecommendationEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecommendationEvent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.RecommendationEvent_Description, *v.Description)
+	}
+	if v.EventId != nil {
+		s.WriteString(schemas.RecommendationEvent_EventId, *v.EventId)
+	}
+	if v.Metadata != nil {
+		serializeRecommendationEventMetadata(s, schemas.RecommendationEvent_Metadata, v.Metadata)
+	}
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.RecommendationEvent_Timestamp, *v.Timestamp)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.RecommendationEvent_Type, string(v.Type))
+	}
+}
+func (v *RecommendationEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RecommendationEvent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RecommendationEvent_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.RecommendationEvent_Description, v.Description)
+		case schemas.RecommendationEvent_EventId:
+			v.EventId = new(string)
+			return d.ReadString(schemas.RecommendationEvent_EventId, v.EventId)
+		case schemas.RecommendationEvent_Metadata:
+			return deserializeRecommendationEventMetadata(d, schemas.RecommendationEvent_Metadata, &v.Metadata)
+		case schemas.RecommendationEvent_Timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.RecommendationEvent_Timestamp, v.Timestamp)
+		case schemas.RecommendationEvent_Type:
+			var ev string
+			if err := d.ReadString(schemas.RecommendationEvent_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = RecommendationEventType(ev)
 			return nil
 		}
 		return nil
@@ -7192,6 +8899,21 @@ type Topic struct {
 	// A description of what the topic is about, which the contact will see.
 	Description *string
 
+	// Specifies whether Amazon SES manages subscriptions for the topic. If the value
+	// is DISABLED , Amazon SES doesn't add an unsubscribe link or unsubscribe headers
+	// for the topic to your emails, and doesn't check subscriptions to the topic
+	// before it sends. If you don't specify a value, the topic uses ENABLED .
+	//
+	// You set this value when you create the topic. An UpdateContactList request that
+	// specifies a different value for an existing topic fails. If you don't specify a
+	// value, or you specify the stored value, the stored value doesn't change.
+	//
+	// A topic whose value is DISABLED isn't in TopicDefaultPreferences , and isn't in
+	// the TopicPreferences of a GetContact or ListContacts response, even when the
+	// contact has an explicit preference for it. Amazon SES still stores that
+	// preference.
+	SubscriptionManagement FeatureStatus
+
 	noSmithyDocumentSerde
 }
 
@@ -7210,6 +8932,9 @@ func (v *Topic) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.DisplayName != nil {
 		s.WriteString(schemas.Topic_DisplayName, *v.DisplayName)
+	}
+	if v.SubscriptionManagement != "" {
+		s.WriteString(schemas.Topic_SubscriptionManagement, string(v.SubscriptionManagement))
 	}
 	if v.TopicName != nil {
 		s.WriteString(schemas.Topic_TopicName, *v.TopicName)
@@ -7231,6 +8956,13 @@ func (v *Topic) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Topic_DisplayName:
 			v.DisplayName = new(string)
 			return d.ReadString(schemas.Topic_DisplayName, v.DisplayName)
+		case schemas.Topic_SubscriptionManagement:
+			var ev string
+			if err := d.ReadString(schemas.Topic_SubscriptionManagement, &ev); err != nil {
+				return err
+			}
+			v.SubscriptionManagement = FeatureStatus(ev)
+			return nil
 		case schemas.Topic_TopicName:
 			v.TopicName = new(string)
 			return d.ReadString(schemas.Topic_TopicName, v.TopicName)
@@ -7782,4 +9514,6 @@ type UnknownUnionMember struct {
 	noSmithyDocumentSerde
 }
 
-func (*UnknownUnionMember) isSigningScheme() {}
+func (*UnknownUnionMember) isContactAttributeExpression() {}
+func (*UnknownUnionMember) isContactListOptions()         {}
+func (*UnknownUnionMember) isSigningScheme()              {}

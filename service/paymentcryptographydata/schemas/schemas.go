@@ -153,7 +153,7 @@ var edXRj,
 	eDGDi, e4N7P, eoDqx, e9qf7, eUpJh, efSNQ, easYo,
 	e1GFp,
 	ewktV,
-	elL2K, elvT9, ePKb8,
+	elL2K, elvT9, ePKb8, eQ637,
 	eoJJW,
 	eqUm5,
 	eIl9f,
@@ -174,6 +174,7 @@ var edXRj,
 	eGkY8, eJFRD, eGyff, eEpf2,
 	eGO7x, esSPo, e79wd,
 	eRANl,
+	eipx4, eBCGy, esGCz,
 	e9hw5, e5PNK, eBisa, eT5mL,
 	eMdwD, emAL1, e3CcV, edRhz, ec3aO, eykn2, ewUMP, enzKr, ejOoQ, e5n3S,
 	eFs7R,
@@ -376,6 +377,7 @@ var ioJwA = n("SessionKeyMastercard")
 var iGkY8 = n("SessionKeyUnionPay")
 var iGO7x = n("SessionKeyVisa")
 var iRANl = n("SharedInformation")
+var iipx4 = n("StoredPinBlockVerification")
 var i9hw5 = n("SymmetricEncryptionAttributes")
 var iMdwD = n("SymmetricKeyAlgorithm")
 var iFs7R = n("SystemTraceAuditNumberType")
@@ -564,7 +566,7 @@ var mqAwS = l(&spvBo, &svxib)
 var mbQh9 = l(&sNL3X, &sG93S)
 var mC3Oe = l(&sMe77, &sTKvT)
 var mDGDi = l(&s4N7P, &soDqx, &s9qf7, &sUpJh, &sfSNQ, &sasYo)
-var mlL2K = l(&slvT9, &sPKb8)
+var mlL2K = l(&slvT9, &sPKb8, &sQ637)
 var mt8Bn = l(&swXe1, &sfnqE, &szrAt)
 var mKLNS = l(&sJwGV, &sYiIy)
 var mKnZF = l(&sizr8, &sG4uk, &sVfRi)
@@ -578,6 +580,7 @@ var mG7pS = l(&s1Op8, &si5HJ, &sdUUn)
 var moJwA = l(&sgmdc, &sWDlw, &sYmg9, &sgpVp)
 var mGkY8 = l(&sJFRD, &sGyff, &sEpf2)
 var mGO7x = l(&ssSPo, &s79wd)
+var mipx4 = l(&sBCGy, &ssGCz)
 var m9hw5 = l(&s5PNK, &sBisa, &sT5mL)
 var mMdwD = lh(&hMdwD, &smAL1, &s3CcV, &sdRhz, &sc3aO, &sykn2, &swUMP, &snzKr, &sjOoQ, &s5n3S)
 var mOkKV = l(&smGb8)
@@ -996,6 +999,7 @@ var swktV = s(&iwktV, nil, &t18, ks, &ewktV)
 var slL2K = s(&ilL2K, &mlL2K, nil, kU, &elL2K)
 var slvT9 = f("VisaPin", &i9HYQ, &m9HYQ, nil, kT, &elvT9)
 var sPKb8 = f("Ibm3624Pin", &ihbY1, &mhbY1, nil, kT, &ePKb8)
+var sQ637 = f("StoredPinBlock", &iipx4, &mipx4, nil, kT, &eQ637)
 var soJJW = s(&ioJJW, nil, &t18, ks, &eoJJW)
 var sqUm5 = s(&iqUm5, nil, &t18, ks, &eqUm5)
 var sIl9f = s(&iIl9f, nil, &t18, ks, &eIl9f)
@@ -1056,6 +1060,9 @@ var sGO7x = s(&iGO7x, &mGO7x, nil, kT, &eGO7x)
 var ssSPo = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &esSPo)
 var s79wd = f("PanSequenceNumber", &iw10t, nil, nil, ks, &e79wd)
 var sRANl = s(&iRANl, nil, nil, ks, &eRANl)
+var sipx4 = s(&iipx4, &mipx4, nil, kT, &eipx4)
+var sBCGy = f("EncryptedPinBlock", &id1sX, nil, &t17, ks, &eBCGy)
+var ssGCz = f("PinBlockFormat", &iBZqB, &mBZqB, nil, ke, &esGCz)
 var s9hw5 = s(&i9hw5, &m9hw5, nil, kT, &e9hw5)
 var s5PNK = f("Mode", &iarUL, &marUL, nil, ke, &e5PNK)
 var sBisa = f("InitializationVector", &i6bdd, nil, &t17, ks, &eBisa)
@@ -1781,6 +1788,7 @@ var _PinValidationDataType = &swktV
 var PinVerificationAttributes = &slL2K
 var PinVerificationAttributes_VisaPin = &slvT9
 var PinVerificationAttributes_Ibm3624Pin = &sPKb8
+var PinVerificationAttributes_StoredPinBlock = &sQ637
 
 var _PlainTextOutputType = &soJJW
 
@@ -1861,6 +1869,10 @@ var SessionKeyVisa_PrimaryAccountNumber = &ssSPo
 var SessionKeyVisa_PanSequenceNumber = &s79wd
 
 var _SharedInformation = &sRANl
+
+var StoredPinBlockVerification = &sipx4
+var StoredPinBlockVerification_EncryptedPinBlock = &sBCGy
+var StoredPinBlockVerification_PinBlockFormat = &ssGCz
 
 var SymmetricEncryptionAttributes = &s9hw5
 var SymmetricEncryptionAttributes_Mode = &s5PNK

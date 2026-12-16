@@ -4112,6 +4112,21 @@ type ProjectEnvironment struct {
 	//   - BUILD_LAMBDA_10GB : Use up to 10 GiB memory for builds. Only available for
 	//   environment type LINUX_LAMBDA_CONTAINER and ARM_LAMBDA_CONTAINER .
 	//
+	//   - BUILD_MICROVM_BASE_512MB : Use a baseline of 512 MiB memory for builds. Only
+	//   available for environment type ARM_LAMBDA_MICROVM .
+	//
+	//   - BUILD_MICROVM_BASE_1GB : Use a baseline of 1 GiB memory for builds. Only
+	//   available for environment type ARM_LAMBDA_MICROVM .
+	//
+	//   - BUILD_MICROVM_BASE_2GB : Use a baseline of 2 GiB memory for builds. Only
+	//   available for environment type ARM_LAMBDA_MICROVM .
+	//
+	//   - BUILD_MICROVM_BASE_4GB : Use a baseline of 4 GiB memory for builds. Only
+	//   available for environment type ARM_LAMBDA_MICROVM .
+	//
+	//   - BUILD_MICROVM_BASE_8GB : Use a baseline of 8 GiB memory for builds. Only
+	//   available for environment type ARM_LAMBDA_MICROVM .
+	//
 	// If you use BUILD_GENERAL1_SMALL :
 	//
 	//   - For environment type LINUX_CONTAINER , you can use up to 4 GiB memory and 2
@@ -6960,6 +6975,15 @@ type WebhookFilter struct {
 	// expression pattern. For example, a WebHookFilter that uses HEAD_REF for its type
 	// and the pattern ^refs/heads/ triggers a build when the head reference is a
 	// branch with a reference name refs/heads/branch-name .
+	//
+	// CodeBuild evaluates filter patterns using [RE2 regular expression syntax]. RE2 does not support lookahead
+	// assertions ( (?= , (?! ), lookbehind assertions ( (?<= , (?), or backreferences
+	// ( \1 ). CreateWebhook and UpdateWebhook requests that include an unsupported
+	// pattern fail with an InvalidInputException . To trigger builds only on events
+	// that do not match a pattern, use a matching pattern with excludeMatchedPattern
+	// set to true instead of negative lookahead.
+	//
+	// [RE2 regular expression syntax]: https://github.com/google/re2/wiki/Syntax
 	//
 	// This member is required.
 	Pattern *string

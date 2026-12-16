@@ -180,7 +180,7 @@ var etJUY,
 	e70KT, e6HVJ, eGgGm,
 	eFtY4, ej1UP, e9oJj, enWxZ, eVvul, eN9p9, eDrYR, ef9ta, eAlRO,
 	eitGn,
-	eoJlx, ebKEv, emLGp, epOpU, el4RP, eH3gH, eOjzw, eaNPn, eeBVT, eXMtl, eMYY6, eSfMW, eW5F6, eALFT, ewLBd, ewX5f, evld6, evneP, eFTHq, eRrvz, ePLMx, ey02Z, eQHVk, ecXE2, eiXpY, eYGBu, e4Yl3, etTJV, e9HCa, eZkQA, e5Zp7, e4ji3, es1qk, e7vY1, epLTm, exbei, emfPX, evud2, efFne, eNg2z, ehy0W, e2E8x, e1Ofb, eks1I, eXNqL, eK46G, eSlEx,
+	eoJlx, ebKEv, emLGp, epOpU, el4RP, eH3gH, eOjzw, eaNPn, eeBVT, eXMtl, eMYY6, eSfMW, eW5F6, eALFT, ewLBd, ewX5f, evld6, evneP, eFTHq, eRrvz, ePLMx, ey02Z, eQHVk, ecXE2, eiXpY, eYGBu, e4Yl3, etTJV, e9HCa, eZkQA, e5Zp7, e4ji3, es1qk, e7vY1, epLTm, exbei, emfPX, evud2, efFne, eNg2z, ehy0W, e2E8x, e1Ofb, eks1I, eXNqL, eK46G, eSlEx, eeSok,
 	eTG4h,
 	egXgZ, ettZ7,
 	eBV2B, eikJt, e9yT3, eode1, ejhS1,
@@ -366,7 +366,7 @@ var etJUY,
 	ejFZI, e4pCU, ekgi7,
 	eqB4a, e4bJV,
 	eqRE9, eLPxf,
-	eI4cb, ee63m, eAJE0, eIGQE, eNU1f, eCyEV, eMCKy, eX22f, eN1C6, eJMTg, e7skk, ehdZt, eVNpZ, eNLiP, ebbnH, eJVHS, etHW4, eGnpl, e0U0R, eVaCx, eS9dB, erWzj, eUMSt, eR0Ds, eeNh4, eNj9H, eiEnd, eHCDt, em5wE, eI5V8, eesWe, eze7v, eQZxj, eG1hW, ekNrO, eGUj6, eoVDd, eto7r, e8Ms0, eOduy,
+	eI4cb, ee63m, eAJE0, eIGQE, eNU1f, eCyEV, eMCKy, eX22f, eN1C6, eJMTg, e7skk, ehdZt, eVNpZ, eNLiP, ebbnH, eJVHS, etHW4, eGnpl, e0U0R, eVaCx, eS9dB, erWzj, eUMSt, eR0Ds, eeNh4, eNj9H, eiEnd, eHCDt, em5wE, eI5V8, eesWe, eze7v, eQZxj, eG1hW, ekNrO, eGUj6, eoVDd, eto7r, e8Ms0, eOduy, edQ3l,
 	ee9Dz, evWNe,
 	e0loZ,
 	edSNS, ehdJt, esBDr, eEcTP,
@@ -439,7 +439,7 @@ var etJUY,
 	eZ1yE, eMweW,
 	eW40s, ezupI,
 	e6u4j,
-	emLhg, ecpM8, e3X1V, eO2Tw, exbje, eTcjY, eysIj, eWFQa, eB2OB, eOwhR, e02Yb, e0P0g, e17bj, eu2U5, eeC6T, eppVU, euV8x, eS4lp, epFb2, eeuqW, eKI7q, eCQb1, eYRQE, e6Xsz, eYKAO, efEfm, eYtMr, eDSUD, eErRC, ebKVp, e4t65, eQDhE, evsQE, etqG5, ewycB, ekQeK, exwgJ, eiHJv, e89Ie, eIr9q, e8h47, egLBR, eWwbI, eMeYD, epcHF, eEL6f, eUViO,
+	emLhg, ecpM8, e3X1V, eO2Tw, exbje, eTcjY, eysIj, eWFQa, eB2OB, eOwhR, e02Yb, e0P0g, e17bj, eu2U5, eeC6T, eppVU, euV8x, eS4lp, epFb2, eeuqW, eKI7q, eCQb1, eYRQE, e6Xsz, eYKAO, efEfm, eYtMr, eDSUD, eErRC, ebKVp, e4t65, eQDhE, evsQE, etqG5, ewycB, ekQeK, exwgJ, eiHJv, e89Ie, eIr9q, e8h47, egLBR, eWwbI, eMeYD, epcHF, eEL6f, eUViO, eMV87,
 	eSou5, eUVrj,
 	equpX, eao4E, eqpkE,
 	eSRJh, eZtmG,
@@ -1550,7 +1550,7 @@ var mcbMs = l(&shOxQ)
 var mG1mX = l(&st7Fp)
 var m70KT = l(&s6HVJ, &sGgGm)
 var mFtY4 = l(&sj1UP, &s9oJj, &snWxZ, &sVvul, &sN9p9, &sDrYR, &sf9ta, &sAlRO)
-var moJlx = lh(&hoJlx, &sbKEv, &smLGp, &spOpU, &sl4RP, &sH3gH, &sOjzw, &saNPn, &seBVT, &sXMtl, &sMYY6, &sSfMW, &sW5F6, &sALFT, &swLBd, &swX5f, &svld6, &svneP, &sFTHq, &sRrvz, &sPLMx, &sy02Z, &sQHVk, &scXE2, &siXpY, &sYGBu, &s4Yl3, &stTJV, &s9HCa, &sZkQA, &s5Zp7, &s4ji3, &ss1qk, &s7vY1, &spLTm, &sxbei, &smfPX, &svud2, &sfFne, &sNg2z, &shy0W, &s2E8x, &s1Ofb, &sks1I, &sXNqL, &sK46G, &sSlEx)
+var moJlx = lh(&hoJlx, &sbKEv, &smLGp, &spOpU, &sl4RP, &sH3gH, &sOjzw, &saNPn, &seBVT, &sXMtl, &sMYY6, &sSfMW, &sW5F6, &sALFT, &swLBd, &swX5f, &svld6, &svneP, &sFTHq, &sRrvz, &sPLMx, &sy02Z, &sQHVk, &scXE2, &siXpY, &sYGBu, &s4Yl3, &stTJV, &s9HCa, &sZkQA, &s5Zp7, &s4ji3, &ss1qk, &s7vY1, &spLTm, &sxbei, &smfPX, &svud2, &sfFne, &sNg2z, &shy0W, &s2E8x, &s1Ofb, &sks1I, &sXNqL, &sK46G, &sSlEx, &seSok)
 var mgXgZ = l(&sttZ7)
 var mBV2B = l(&sikJt, &s9yT3, &sode1, &sjhS1)
 var mbUk0 = l(&sUsJp, &sxnTb, &shO9Z, &sNTJn)
@@ -1676,7 +1676,7 @@ var m1K3v = l(&swxyQ)
 var mjFZI = l(&s4pCU, &skgi7)
 var mqB4a = l(&s4bJV)
 var mqRE9 = l(&sLPxf)
-var mI4cb = lh(&hI4cb, &se63m, &sAJE0, &sIGQE, &sNU1f, &sCyEV, &sMCKy, &sX22f, &sN1C6, &sJMTg, &s7skk, &shdZt, &sVNpZ, &sNLiP, &sbbnH, &sJVHS, &stHW4, &sGnpl, &s0U0R, &sVaCx, &sS9dB, &srWzj, &sUMSt, &sR0Ds, &seNh4, &sNj9H, &siEnd, &sHCDt, &sm5wE, &sI5V8, &sesWe, &sze7v, &sQZxj, &sG1hW, &skNrO, &sGUj6, &soVDd, &sto7r, &s8Ms0, &sOduy)
+var mI4cb = lh(&hI4cb, &se63m, &sAJE0, &sIGQE, &sNU1f, &sCyEV, &sMCKy, &sX22f, &sN1C6, &sJMTg, &s7skk, &shdZt, &sVNpZ, &sNLiP, &sbbnH, &sJVHS, &stHW4, &sGnpl, &s0U0R, &sVaCx, &sS9dB, &srWzj, &sUMSt, &sR0Ds, &seNh4, &sNj9H, &siEnd, &sHCDt, &sm5wE, &sI5V8, &sesWe, &sze7v, &sQZxj, &sG1hW, &skNrO, &sGUj6, &soVDd, &sto7r, &s8Ms0, &sOduy, &sdQ3l)
 var me9Dz = l(&svWNe)
 var mdSNS = l(&shdJt, &ssBDr, &sEcTP)
 var mQJ1E = l(&sl9IF)
@@ -1714,7 +1714,7 @@ var mUHp8 = l(&sYuBO, &sfsjT, &ssODY, &sOrEX, &smh3X)
 var mtAlN = l(&sxz7q, &sxOyk)
 var mZ1yE = l(&sMweW)
 var mW40s = l(&szupI)
-var mmLhg = lh(&hmLhg, &scpM8, &s3X1V, &sO2Tw, &sxbje, &sTcjY, &sysIj, &sWFQa, &sB2OB, &sOwhR, &s02Yb, &s0P0g, &s17bj, &su2U5, &seC6T, &sppVU, &suV8x, &sS4lp, &spFb2, &seuqW, &sKI7q, &sCQb1, &sYRQE, &s6Xsz, &sYKAO, &sfEfm, &sYtMr, &sDSUD, &sErRC, &sbKVp, &s4t65, &sQDhE, &svsQE, &stqG5, &swycB, &skQeK, &sxwgJ, &siHJv, &s89Ie, &sIr9q, &s8h47, &sgLBR, &sWwbI, &sMeYD, &spcHF, &sEL6f, &sUViO)
+var mmLhg = lh(&hmLhg, &scpM8, &s3X1V, &sO2Tw, &sxbje, &sTcjY, &sysIj, &sWFQa, &sB2OB, &sOwhR, &s02Yb, &s0P0g, &s17bj, &su2U5, &seC6T, &sppVU, &suV8x, &sS4lp, &spFb2, &seuqW, &sKI7q, &sCQb1, &sYRQE, &s6Xsz, &sYKAO, &sfEfm, &sYtMr, &sDSUD, &sErRC, &sbKVp, &s4t65, &sQDhE, &svsQE, &stqG5, &swycB, &skQeK, &sxwgJ, &siHJv, &s89Ie, &sIr9q, &s8h47, &sgLBR, &sWwbI, &sMeYD, &spcHF, &sEL6f, &sUViO, &sMV87)
 var mSou5 = l(&sUVrj)
 var mqupX = l(&sao4E, &sqpkE)
 var mSRJh = l(&sZtmG)
@@ -1871,7 +1871,7 @@ var hoJlx = smithy.MemberHash{Seed: 1587, Slots: []uint16{
 	44, 0, 15, 0, 0, 0, 0, 9, 42, 26, 5, 24, 0, 0, 0, 0, 32, 0, 0, 0, 0, 8, 45, 30,
 	22, 0, 6, 0, 0, 0, 19, 0, 0, 0, 0, 0, 43, 0, 0, 0, 27, 0, 0, 13, 37, 0, 33, 7,
 	12, 0, 0, 0, 23, 0, 1, 0, 0, 34, 0, 0, 0, 0, 0, 0, 0, 0, 29, 0, 0, 18, 0, 14,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 3, 36, 0, 0, 39, 0, 0, 0, 0, 0, 0, 0, 2,
+	47, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 3, 36, 0, 0, 39, 0, 0, 0, 0, 0, 0, 0, 2,
 	0, 31, 0, 0, 11, 0, 0, 0, 0, 21, 0, 0, 0, 0, 0, 0, 25, 0, 0, 0, 41, 20, 10, 0,
 	40, 38, 16, 4, 28, 0, 46, 35,
 }}
@@ -1892,7 +1892,7 @@ var hI4cb = smithy.MemberHash{Seed: 205, Slots: []uint16{
 	0, 0, 0, 0, 0, 21, 11, 0, 34, 0, 0, 0, 0, 23, 15, 0, 0, 0, 12, 35, 0, 16, 0, 0,
 	0, 0, 0, 0, 4, 0, 28, 0, 36, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0,
 	24, 0, 0, 0, 0, 0, 0, 0, 2, 13, 39, 0, 0, 0, 0, 0, 0, 17, 0, 1, 0, 29, 0, 0,
-	0, 31, 0, 0, 0, 0, 0, 0, 30, 32, 27, 0, 0, 0, 0, 0, 0, 22, 6, 0, 0, 0, 0, 0,
+	0, 31, 0, 0, 0, 40, 0, 0, 30, 32, 27, 0, 0, 0, 0, 0, 0, 22, 6, 0, 0, 0, 0, 0,
 	0, 0, 14, 0, 7, 0, 19, 5, 18, 0, 0, 0, 0, 0, 0, 0, 0, 37, 0, 20, 25, 0, 0, 8,
 	10, 0, 26, 33, 0, 38, 0, 0,
 }}
@@ -1909,7 +1909,7 @@ var hmLhg = smithy.MemberHash{Seed: 1587, Slots: []uint16{
 	44, 0, 22, 0, 0, 0, 0, 6, 42, 31, 28, 30, 0, 0, 0, 0, 15, 0, 0, 0, 0, 5, 45, 13,
 	26, 0, 8, 0, 0, 0, 23, 0, 0, 0, 0, 0, 43, 0, 0, 0, 32, 0, 0, 17, 37, 0, 16, 9,
 	11, 0, 0, 0, 27, 0, 1, 0, 0, 34, 0, 0, 0, 0, 0, 0, 0, 0, 12, 0, 0, 20, 0, 21,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 0, 3, 36, 0, 0, 39, 0, 0, 0, 0, 0, 0, 0, 2,
+	47, 0, 0, 0, 0, 0, 0, 0, 0, 19, 0, 3, 36, 0, 0, 39, 0, 0, 0, 0, 0, 0, 0, 2,
 	0, 14, 0, 0, 10, 0, 0, 0, 0, 25, 0, 0, 0, 0, 0, 0, 29, 0, 0, 0, 41, 24, 7, 0,
 	40, 38, 18, 4, 33, 0, 46, 35,
 }}
@@ -2205,6 +2205,7 @@ var sks1I = f("eu_isoe_west_1", &pUnit, nil, nil, kT, &eks1I)
 var sXNqL = f("ap_southeast_6", &pUnit, nil, nil, kT, &eXNqL)
 var sK46G = f("us_isob_west_1", &pUnit, nil, nil, kT, &eK46G)
 var sSlEx = f("eusc_de_east_1", &pUnit, nil, nil, kT, &eSlEx)
+var seSok = f("sa_west_1", &pUnit, nil, nil, kT, &eeSok)
 var sTG4h = s(&iTG4h, nil, nil, ks, &eTG4h)
 var sgXgZ = s(&igXgZ, &mgXgZ, nil, kL, &egXgZ)
 var sttZ7 = f("member", &iBV2B, &mBV2B, nil, kT, &ettZ7)
@@ -2713,6 +2714,7 @@ var soVDd = f("us_gov_west_1", &pUnit, nil, nil, kT, &eoVDd)
 var sto7r = f("ap_east_2", &pUnit, nil, nil, kT, &eto7r)
 var s8Ms0 = f("ap_southeast_6", &pUnit, nil, nil, kT, &e8Ms0)
 var sOduy = f("eusc_de_east_1", &pUnit, nil, nil, kT, &eOduy)
+var sdQ3l = f("sa_west_1", &pUnit, nil, nil, kT, &edQ3l)
 var se9Dz = s(&ie9Dz, &me9Dz, nil, kL, &ee9Dz)
 var svWNe = f("member", &i0lo0, &m0lo0, &t118, kT, &evWNe)
 var s0loZ = s(&i0loZ, nil, nil, kl, &e0loZ)
@@ -2916,6 +2918,7 @@ var sMeYD = f("eu_isoe_west_1", &pUnit, nil, nil, kT, &eMeYD)
 var spcHF = f("ap_southeast_6", &pUnit, nil, nil, kT, &epcHF)
 var sEL6f = f("us_isob_west_1", &pUnit, nil, nil, kT, &eEL6f)
 var sUViO = f("eusc_de_east_1", &pUnit, nil, nil, kT, &eUViO)
+var sMV87 = f("sa_west_1", &pUnit, nil, nil, kT, &eMV87)
 var sSou5 = s(&iSou5, &mSou5, nil, kL, &eSou5)
 var sUVrj = f("member", &itAlN, &mtAlN, &t128, kT, &eUVrj)
 var squpX = s(&iqupX, &mqupX, nil, kT, &equpX)
@@ -3900,6 +3903,7 @@ var CloudWatchRegion_eu_isoe_west_1 = &sks1I
 var CloudWatchRegion_ap_southeast_6 = &sXNqL
 var CloudWatchRegion_us_isob_west_1 = &sK46G
 var CloudWatchRegion_eusc_de_east_1 = &sSlEx
+var CloudWatchRegion_sa_west_1 = &seSok
 
 var _CollectionName = &sTG4h
 
@@ -4594,6 +4598,7 @@ var ResourceRecordSetRegion_us_gov_west_1 = &soVDd
 var ResourceRecordSetRegion_ap_east_2 = &sto7r
 var ResourceRecordSetRegion_ap_southeast_6 = &s8Ms0
 var ResourceRecordSetRegion_eusc_de_east_1 = &sOduy
+var ResourceRecordSetRegion_sa_west_1 = &sdQ3l
 
 var _ResourceRecordSets = &se9Dz
 var _ResourceRecordSets_member = &svWNe
@@ -4870,6 +4875,7 @@ var VPCRegion_eu_isoe_west_1 = &sMeYD
 var VPCRegion_ap_southeast_6 = &spcHF
 var VPCRegion_us_isob_west_1 = &sEL6f
 var VPCRegion_eusc_de_east_1 = &sUViO
+var VPCRegion_sa_west_1 = &sMV87
 
 var _VPCs = &sSou5
 var _VPCs_member = &sUVrj

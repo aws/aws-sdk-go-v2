@@ -25,6 +25,32 @@ func ExampleGetLogObjectResponseStream_outputUsage() {
 
 var _ *types.FieldsData
 
+func ExampleHttpAuthentication_outputUsage() {
+	var union types.HttpAuthentication
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.HttpAuthenticationMemberApiKey:
+		_ = v.Value // Value is types.ApiKeyAuthentication
+
+	case *types.HttpAuthenticationMemberBearerToken:
+		_ = v.Value // Value is types.BearerTokenAuthentication
+
+	case *types.HttpAuthenticationMemberHttpBasic:
+		_ = v.Value // Value is types.HttpBasicAuthentication
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.ApiKeyAuthentication
+var _ *types.BearerTokenAuthentication
+var _ *types.HttpBasicAuthentication
+
 func ExampleIntegrationDetails_outputUsage() {
 	var union types.IntegrationDetails
 	// type switches can be used to check the union value

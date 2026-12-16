@@ -192,6 +192,23 @@ func (AICapacityReservationPreference) Values() []AICapacityReservationPreferenc
 	}
 }
 
+type AIRecommendationCurrency string
+
+// Enum values for AIRecommendationCurrency
+const (
+	AIRecommendationCurrencyUsd AIRecommendationCurrency = "USD"
+)
+
+// Values returns all known values for AIRecommendationCurrency. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AIRecommendationCurrency) Values() []AIRecommendationCurrency {
+	return []AIRecommendationCurrency{
+		"USD",
+	}
+}
+
 type AIRecommendationInferenceFramework string
 
 // Enum values for AIRecommendationInferenceFramework
@@ -352,6 +369,18 @@ const (
 	AIRecommendationMetricTtftMs     AIRecommendationMetric = "ttft-ms"
 	AIRecommendationMetricThroughput AIRecommendationMetric = "throughput"
 	AIRecommendationMetricCost       AIRecommendationMetric = "cost"
+	// End-to-end request latency, in milliseconds: from sending a request to
+	// receiving its last output token. As a Target , a ceiling. It bounds generation
+	// speed at the workload's output length, so set that length to your production p90
+	// . Available where numeric performance targets are enabled.
+	AIRecommendationMetricRequestLatencyMs AIRecommendationMetric = "request-latency-ms"
+	// Requests per second across the deployment. As a Target , a floor. Available
+	// where numeric performance targets are enabled.
+	AIRecommendationMetricRequestsPerSecond AIRecommendationMetric = "requests-per-second"
+	// USD per one million output tokens for the whole deployment, at the public
+	// on-demand price when the job runs. As a Target , a ceiling. Available where
+	// numeric performance targets are enabled.
+	AIRecommendationMetricCostPerMillionTokens AIRecommendationMetric = "cost-per-million-tokens"
 )
 
 // Values returns all known values for AIRecommendationMetric. Note that this can
@@ -363,6 +392,9 @@ func (AIRecommendationMetric) Values() []AIRecommendationMetric {
 		"ttft-ms",
 		"throughput",
 		"cost",
+		"request-latency-ms",
+		"requests-per-second",
+		"cost-per-million-tokens",
 	}
 }
 
@@ -383,6 +415,115 @@ func (AIRecommendationOptimizationType) Values() []AIRecommendationOptimizationT
 	return []AIRecommendationOptimizationType{
 		"SpeculativeDecoding",
 		"KernelTuning",
+	}
+}
+
+type AIRecommendationRoutingStrategy string
+
+// Enum values for AIRecommendationRoutingStrategy
+const (
+	// Requests go to the copies that have the capacity to process them, by the
+	// requests each has outstanding.
+	AIRecommendationRoutingStrategyLeastOutstandingRequests AIRecommendationRoutingStrategy = "LEAST_OUTSTANDING_REQUESTS"
+	// Each request goes to a copy chosen at random. SageMaker AI's default.
+	AIRecommendationRoutingStrategyRandom AIRecommendationRoutingStrategy = "RANDOM"
+)
+
+// Values returns all known values for AIRecommendationRoutingStrategy. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AIRecommendationRoutingStrategy) Values() []AIRecommendationRoutingStrategy {
+	return []AIRecommendationRoutingStrategy{
+		"LEAST_OUTSTANDING_REQUESTS",
+		"RANDOM",
+	}
+}
+
+type AIRecommendationStat string
+
+// Enum values for AIRecommendationStat
+const (
+	AIRecommendationStatAverage AIRecommendationStat = "average"
+	AIRecommendationStatP50     AIRecommendationStat = "p50"
+	AIRecommendationStatP90     AIRecommendationStat = "p90"
+	AIRecommendationStatP95     AIRecommendationStat = "p95"
+	AIRecommendationStatP99     AIRecommendationStat = "p99"
+	AIRecommendationStatMax     AIRecommendationStat = "max"
+	AIRecommendationStatMin     AIRecommendationStat = "min"
+)
+
+// Values returns all known values for AIRecommendationStat. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AIRecommendationStat) Values() []AIRecommendationStat {
+	return []AIRecommendationStat{
+		"average",
+		"p50",
+		"p90",
+		"p95",
+		"p99",
+		"max",
+		"min",
+	}
+}
+
+type AIRecommendationTargetEvaluationMetric string
+
+// Enum values for AIRecommendationTargetEvaluationMetric
+const (
+	AIRecommendationTargetEvaluationMetricTtftMs               AIRecommendationTargetEvaluationMetric = "ttft-ms"
+	AIRecommendationTargetEvaluationMetricThroughput           AIRecommendationTargetEvaluationMetric = "throughput"
+	AIRecommendationTargetEvaluationMetricCost                 AIRecommendationTargetEvaluationMetric = "cost"
+	AIRecommendationTargetEvaluationMetricRequestLatencyMs     AIRecommendationTargetEvaluationMetric = "request-latency-ms"
+	AIRecommendationTargetEvaluationMetricRequestsPerSecond    AIRecommendationTargetEvaluationMetric = "requests-per-second"
+	AIRecommendationTargetEvaluationMetricCostPerMillionTokens AIRecommendationTargetEvaluationMetric = "cost-per-million-tokens"
+	// The workload's required concurrency, reported when the AIWorkloadConfig states
+	// a concurrency , or a concurrency_min above 1 without a search_recipe . Target
+	// is the larger of the two that count; Value is the concurrency the item's
+	// deployment carries ( InstanceCount times CopyCountPerInstance times its
+	// per-copy ClientSideConcurrency ). The Result is MET when Value is at least
+	// Target . Takes no statistic. Not a request metric: the service sets it from the
+	// AIWorkloadConfig .
+	AIRecommendationTargetEvaluationMetricConcurrency AIRecommendationTargetEvaluationMetric = "concurrency"
+)
+
+// Values returns all known values for AIRecommendationTargetEvaluationMetric.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AIRecommendationTargetEvaluationMetric) Values() []AIRecommendationTargetEvaluationMetric {
+	return []AIRecommendationTargetEvaluationMetric{
+		"ttft-ms",
+		"throughput",
+		"cost",
+		"request-latency-ms",
+		"requests-per-second",
+		"cost-per-million-tokens",
+		"concurrency",
+	}
+}
+
+type AIRecommendationTargetResult string
+
+// Enum values for AIRecommendationTargetResult
+const (
+	AIRecommendationTargetResultMet    AIRecommendationTargetResult = "MET"
+	AIRecommendationTargetResultNotMet AIRecommendationTargetResult = "NOT_MET"
+)
+
+// Values returns all known values for AIRecommendationTargetResult. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AIRecommendationTargetResult) Values() []AIRecommendationTargetResult {
+	return []AIRecommendationTargetResult{
+		"MET",
+		"NOT_MET",
 	}
 }
 

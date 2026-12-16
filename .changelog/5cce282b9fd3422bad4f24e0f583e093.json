@@ -1,0 +1,8 @@
+{
+    "id": "5cce282b-9fd3-422b-ad4f-24e0f583e093",
+    "type": "feature",
+    "description": "You can now configure when AgentCore Identity refreshes access tokens for custom OAuth2 credential providers based on the configured refreshBeforeExpirySeconds value.",
+    "modules": [
+        "service/bedrockagentcorecontrol"
+    ]
+}

@@ -1,0 +1,8 @@
+{
+    "id": "f8ae29f5-23ba-4d93-a4a4-64a01d281792",
+    "type": "feature",
+    "description": "AWS Lambda durable functions now supports stopping durable executions in bulk. The new StopDurableExecutionsByFunction API starts a background job that you can track with GetDurableExecutionJob and ListDurableExecutionJobs and cancel with CancelDurableExecutionJob.",
+    "modules": [
+        "service/lambda"
+    ]
+}

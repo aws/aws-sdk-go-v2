@@ -43,6 +43,19 @@ type CreateConfigurationSetInput struct {
 	// send using the configuration set.
 	ArchivingOptions *types.ArchivingOptions
 
+	// An object that contains the contact list, and optionally the topic, that Amazon
+	// SES applies to emails that you send using the configuration set.
+	//
+	// If the contact list or the topic that you specify doesn't exist, the request
+	// fails with a NotFoundException .
+	//
+	// When you specify a contact list, Amazon SES API v2 authorizes the request
+	// against both the configuration set and the contact list. Your IAM policy must
+	// allow ses:CreateConfigurationSet on the contact list's ARN as well as on the
+	// configuration set's ARN. Otherwise, the request fails with an
+	// AccessDeniedException .
+	ContactListOptions types.ContactListOptions
+
 	// An object that defines the dedicated IP pool that is used to send emails that
 	// you send using the configuration set.
 	DeliveryOptions *types.DeliveryOptions
@@ -94,6 +107,9 @@ func (v *CreateConfigurationSetInput) SerializeMembers(s smithy.ShapeSerializer)
 	}
 	if v.ConfigurationSetName != nil {
 		s.WriteString(schemas.CreateConfigurationSetRequest_ConfigurationSetName, *v.ConfigurationSetName)
+	}
+	if v.ContactListOptions != nil {
+		serializeContactListOptions(s, schemas.CreateConfigurationSetRequest_ContactListOptions, v.ContactListOptions)
 	}
 	if v.DeliveryOptions != nil {
 		s.WriteStruct(schemas.CreateConfigurationSetRequest_DeliveryOptions)

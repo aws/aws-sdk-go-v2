@@ -33,6 +33,27 @@ type CreateContactListInput struct {
 	// This member is required.
 	ContactListName *string
 
+	// The contact attributes schema of the contact list. The schema maps each
+	// attribute name to its type. If you don't specify a schema, or you specify an
+	// empty map, the contact list has no schema. Each attribute that you declare is
+	// ACTIVE as soon as the contact list is created.
+	//
+	// The schema can have a maximum of 20 attributes. An attribute name can have from
+	// 1 to 64 characters. It can't contain spaces or other separator characters,
+	// control or format characters, private-use or unassigned characters, or a dollar
+	// sign ($). It can't start with ses: . An attribute can't be named * , because
+	// ListContacts reserves that name in AttributesToGet . Each type must be STRING ,
+	// NUMBER , BOOLEAN , or DATE . Amazon SES API v2 rejects a schema that doesn't
+	// meet these requirements with a BadRequestException .
+	//
+	// In an attribute name, a period (.) separates nesting levels. For example,
+	// address.city names the city value inside address , written as {"address":
+	// {"city": ...}} . A name can have at most 5 levels, a level can't be empty or
+	// contain [ , ] , or \ , and a level can't have whitespace at its start or end. In
+	// a schema, a name can't also be the parent of another name, such as address
+	// together with address.city .
+	AttributesSchema map[string]types.ContactAttributeType
+
 	// A description of what the contact list is about.
 	Description *string
 
@@ -53,6 +74,9 @@ func (v *CreateContactListInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CreateContactListInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributesSchema != nil {
+		serializeContactAttributesSchema(s, schemas.CreateContactListRequest_AttributesSchema, v.AttributesSchema)
+	}
 	if v.ContactListName != nil {
 		s.WriteString(schemas.CreateContactListRequest_ContactListName, *v.ContactListName)
 	}

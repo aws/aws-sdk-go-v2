@@ -9,6 +9,58 @@ import (
 	"time"
 )
 
+func serializeContactAttributeExpression(s smithy.ShapeSerializer, schema *smithy.Schema, v types.ContactAttributeExpression) {
+	switch vv := v.(type) {
+	case *types.ContactAttributeExpressionMemberBooleanExpression:
+		s.WriteUnion(schema, schemas.ContactAttributeExpression_BooleanExpression)
+		s.WriteStruct(schemas.ContactAttributeExpression_BooleanExpression)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.ContactAttributeExpressionMemberDateExpression:
+		s.WriteUnion(schema, schemas.ContactAttributeExpression_DateExpression)
+		s.WriteStruct(schemas.ContactAttributeExpression_DateExpression)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.ContactAttributeExpressionMemberExistenceExpression:
+		s.WriteUnion(schema, schemas.ContactAttributeExpression_ExistenceExpression)
+		s.WriteStruct(schemas.ContactAttributeExpression_ExistenceExpression)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.ContactAttributeExpressionMemberNumberExpression:
+		s.WriteUnion(schema, schemas.ContactAttributeExpression_NumberExpression)
+		s.WriteStruct(schemas.ContactAttributeExpression_NumberExpression)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.ContactAttributeExpressionMemberStringExpression:
+		s.WriteUnion(schema, schemas.ContactAttributeExpression_StringExpression)
+		s.WriteStruct(schemas.ContactAttributeExpression_StringExpression)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
+func serializeContactListOptions(s smithy.ShapeSerializer, schema *smithy.Schema, v types.ContactListOptions) {
+	switch vv := v.(type) {
+	case *types.ContactListOptionsMemberListManagementOptions:
+		s.WriteUnion(schema, schemas.ContactListOptions_ListManagementOptions)
+		s.WriteStruct(schemas.ContactListOptions_ListManagementOptions)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.ContactListOptionsMemberNoContactListOptions:
+		s.WriteUnion(schema, schemas.ContactListOptions_NoContactListOptions)
+		s.WriteStruct(schemas.ContactListOptions_NoContactListOptions)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
 func serializeSigningScheme(s smithy.ShapeSerializer, schema *smithy.Schema, v types.SigningScheme) {
 	switch vv := v.(type) {
 	case *types.SigningSchemeMemberDefaultScheme:
@@ -24,6 +76,50 @@ func serializeSigningScheme(s smithy.ShapeSerializer, schema *smithy.Schema, v t
 		s.CloseStruct()
 		s.CloseUnion()
 	}
+}
+
+func deserializeContactAttributeExpression(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.ContactAttributeExpression) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.ContactAttributeExpression_BooleanExpression:
+			vv := &types.ContactAttributeExpressionMemberBooleanExpression{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.ContactAttributeExpression_DateExpression:
+			vv := &types.ContactAttributeExpressionMemberDateExpression{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.ContactAttributeExpression_ExistenceExpression:
+			vv := &types.ContactAttributeExpressionMemberExistenceExpression{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.ContactAttributeExpression_NumberExpression:
+			vv := &types.ContactAttributeExpressionMemberNumberExpression{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.ContactAttributeExpression_StringExpression:
+			vv := &types.ContactAttributeExpressionMemberStringExpression{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeContactListOptions(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.ContactListOptions) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.ContactListOptions_ListManagementOptions:
+			vv := &types.ContactListOptionsMemberListManagementOptions{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.ContactListOptions_NoContactListOptions:
+			vv := &types.ContactListOptionsMemberNoContactListOptions{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 func deserializeSigningScheme(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.SigningScheme) error {
@@ -119,6 +215,48 @@ func serializeCloudWatchDimensionConfigurations(s smithy.ShapeSerializer, schema
 }
 
 func serializeConfigurationSetNameList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeContactAttributeExpressions(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ContactAttributeExpression) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		serializeContactAttributeExpression(s, schema.ListMember(), vv)
+	}
+	s.CloseList()
+}
+
+func serializeContactAttributeFilterGroups(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ContactAttributeFilterGroup) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeContactAttributeNumberValues(s smithy.ShapeSerializer, schema *smithy.Schema, v []float64) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteFloat64(schema.ListMember(), vv)
+	}
+	s.CloseList()
+}
+
+func serializeContactAttributesToGet(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeContactAttributeStringValues(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -302,6 +440,26 @@ func serializeExportMetrics(s smithy.ShapeSerializer, schema *smithy.Schema, v [
 	s.CloseList()
 }
 
+func serializeHealthIssueList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.HealthIssue) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeHealthVitalList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.HealthVital) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeIdentityCertificateList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.IdentityCertificate) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -474,6 +632,32 @@ func serializeMultiRegionEndpoints(s smithy.ShapeSerializer, schema *smithy.Sche
 		s.WriteStruct(schema.ListMember())
 		vv.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeRecommendationEventList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.RecommendationEvent) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeRecommendationEventMetadataValues(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeRecommendationIdList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
 	}
 	s.CloseList()
 }
@@ -803,6 +987,112 @@ func deserializeCloudWatchDimensionConfigurations(d smithy.ShapeDeserializer, s 
 }
 
 func deserializeConfigurationSetNameList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeContactAttributeExpressions(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ContactAttributeExpression) error {
+	*v = make([]types.ContactAttributeExpression, 0)
+	var vv types.ContactAttributeExpression
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ContactAttributeExpression
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := deserializeContactAttributeExpression(d, s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeContactAttributeFilterGroups(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ContactAttributeFilterGroup) error {
+	*v = make([]types.ContactAttributeFilterGroup, 0)
+	var vv types.ContactAttributeFilterGroup
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ContactAttributeFilterGroup
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.ContactAttributeFilterGroup{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeContactAttributeNumberValues(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]float64) error {
+	*v = make([]float64, 0)
+	var vv float64
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero float64
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadFloat64(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeContactAttributesToGet(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeContactAttributeStringValues(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
@@ -1234,6 +1524,50 @@ func deserializeExportMetrics(d smithy.ShapeDeserializer, s *smithy.Schema, v *[
 	})
 }
 
+func deserializeHealthIssueList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.HealthIssue) error {
+	*v = make([]types.HealthIssue, 0)
+	var vv types.HealthIssue
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.HealthIssue
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.HealthIssue{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeHealthVitalList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.HealthVital) error {
+	*v = make([]types.HealthVital, 0)
+	var vv types.HealthVital
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.HealthVital
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.HealthVital{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeIdentityCertificateList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.IdentityCertificate) error {
 	*v = make([]types.IdentityCertificate, 0)
 	var vv types.IdentityCertificate
@@ -1645,6 +1979,70 @@ func deserializeMultiRegionEndpoints(d smithy.ShapeDeserializer, s *smithy.Schem
 	})
 }
 
+func deserializeRecommendationEventList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.RecommendationEvent) error {
+	*v = make([]types.RecommendationEvent, 0)
+	var vv types.RecommendationEvent
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.RecommendationEvent
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.RecommendationEvent{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeRecommendationEventMetadataValues(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeRecommendationIdList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeRecommendationsList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.Recommendation) error {
 	*v = make([]types.Recommendation, 0)
 	var vv types.Recommendation
@@ -2010,6 +2408,26 @@ func serializeConfigurationSetFilter(s smithy.ShapeSerializer, schema *smithy.Sc
 	s.CloseMap()
 }
 
+func serializeContactAttributesSchema(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.ContactAttributeType) {
+	s.WriteMap(schema)
+	for k, vv := range v {
+		s.WriteKey(schema.MapKey(), k)
+		s.WriteString(schema.MapValue(), string(vv))
+	}
+	s.CloseMap()
+}
+
+func serializeContactAttributesSchemaDetailsMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.ContactAttributesSchemaDetail) {
+	s.WriteMap(schema)
+	for k, vv := range v {
+		s.WriteKey(schema.MapKey(), k)
+		s.WriteStruct(schema.MapValue())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseMap()
+}
+
 func serializeDimensions(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
 	s.WriteMap(schema)
 	for k, vv := range v {
@@ -2073,6 +2491,15 @@ func serializePolicyMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[s
 	s.CloseMap()
 }
 
+func serializeRecommendationEventMetadata(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string][]string) {
+	s.WriteMap(schema)
+	for k, vv := range v {
+		s.WriteKey(schema.MapKey(), k)
+		serializeRecommendationEventMetadataValues(s, schema.MapValue(), vv)
+	}
+	s.CloseMap()
+}
+
 func serializeReputationEntityFilter(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
 	s.WriteMap(schema)
 	for k, vv := range v {
@@ -2117,6 +2544,49 @@ func deserializeConfigurationSetFilter(d smithy.ShapeDeserializer, s *smithy.Sch
 		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
+			return err
+		}
+
+		(*v)[k] = vv
+		return nil
+	})
+}
+
+func deserializeContactAttributesSchema(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]types.ContactAttributeType) error {
+	*v = make(map[string]types.ContactAttributeType)
+	var vv string
+	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ContactAttributeType
+			(*v)[k] = zero
+			return nil
+		}
+
+		if err := d.ReadString(s.MapValue(), &vv); err != nil {
+			return err
+		}
+
+		(*v)[k] = types.ContactAttributeType(vv)
+		return nil
+	})
+}
+
+func deserializeContactAttributesSchemaDetailsMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]types.ContactAttributesSchemaDetail) error {
+	*v = make(map[string]types.ContactAttributesSchemaDetail)
+	var vv types.ContactAttributesSchemaDetail
+	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ContactAttributesSchemaDetail
+			(*v)[k] = zero
+			return nil
+		}
+
+		vv = types.ContactAttributesSchemaDetail{}
+		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
 
@@ -2265,6 +2735,28 @@ func deserializePolicyMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[s
 		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
+			return err
+		}
+
+		(*v)[k] = vv
+		return nil
+	})
+}
+
+func deserializeRecommendationEventMetadata(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string][]string) error {
+	*v = make(map[string][]string)
+	var vv []string
+	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero []string
+			(*v)[k] = zero
+			return nil
+		}
+
+		vv = nil
+		if err := deserializeRecommendationEventMetadataValues(d, s.MapValue(), &vv); err != nil {
 			return err
 		}
 

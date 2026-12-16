@@ -102,7 +102,10 @@ func (v *PublishVersionInput) SerializeMembers(s smithy.ShapeSerializer) {
 // Details about a function's configuration.
 type PublishVersionOutput struct {
 
-	// The accelerator resource settings for a Lambda execution environment.
+	// The accelerator resource settings for a Lambda execution environment, including
+	// the amount of accelerator memory to allocate. To use an accelerator, the
+	// function must also have a capacity provider configuration (
+	// CapacityProviderConfig ) for Lambda Managed Instances.
 	AcceleratorConfig *types.AcceleratorConfig
 
 	// The instruction set architecture that the function supports. Architecture is a

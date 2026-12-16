@@ -193,7 +193,10 @@ func TestCheckResponseSnapshot_CreateCapacityProvider(t *testing.T) {
 						},
 					},
 					StorageConfiguration: &types.ManagedInstancesStorageConfiguration{
-						StorageSizeGiB: ptr.Int32(1),
+						StorageSizeGiB:  ptr.Int32(1),
+						VolumeType:      ptr.String("__VolumeType__"),
+						Iops:            ptr.Int32(1),
+						ThroughputMiBps: ptr.Int32(1),
 					},
 					LocalStorageConfiguration: &types.ManagedInstancesLocalStorageConfiguration{
 						UseLocalStorage: true,
@@ -346,7 +349,10 @@ func TestCheckResponseSnapshot_CreateCapacityProvider(t *testing.T) {
 					},
 				},
 				StorageConfiguration: &types.ManagedInstancesStorageConfiguration{
-					StorageSizeGiB: ptr.Int32(1),
+					StorageSizeGiB:  ptr.Int32(1),
+					VolumeType:      ptr.String("__VolumeType__"),
+					Iops:            ptr.Int32(1),
+					ThroughputMiBps: ptr.Int32(1),
 				},
 				LocalStorageConfiguration: &types.ManagedInstancesLocalStorageConfiguration{
 					UseLocalStorage: true,
@@ -2861,7 +2867,10 @@ func TestCheckResponseSnapshot_DeleteCapacityProvider(t *testing.T) {
 						},
 					},
 					StorageConfiguration: &types.ManagedInstancesStorageConfiguration{
-						StorageSizeGiB: ptr.Int32(1),
+						StorageSizeGiB:  ptr.Int32(1),
+						VolumeType:      ptr.String("__VolumeType__"),
+						Iops:            ptr.Int32(1),
+						ThroughputMiBps: ptr.Int32(1),
 					},
 					LocalStorageConfiguration: &types.ManagedInstancesLocalStorageConfiguration{
 						UseLocalStorage: true,
@@ -7007,7 +7016,10 @@ func TestCheckResponseSnapshot_DescribeCapacityProviders(t *testing.T) {
 							},
 						},
 						StorageConfiguration: &types.ManagedInstancesStorageConfiguration{
-							StorageSizeGiB: ptr.Int32(1),
+							StorageSizeGiB:  ptr.Int32(1),
+							VolumeType:      ptr.String("__VolumeType__"),
+							Iops:            ptr.Int32(1),
+							ThroughputMiBps: ptr.Int32(1),
 						},
 						LocalStorageConfiguration: &types.ManagedInstancesLocalStorageConfiguration{
 							UseLocalStorage: true,
@@ -7153,7 +7165,10 @@ func TestCheckResponseSnapshot_DescribeCapacityProviders(t *testing.T) {
 							},
 						},
 						StorageConfiguration: &types.ManagedInstancesStorageConfiguration{
-							StorageSizeGiB: ptr.Int32(1),
+							StorageSizeGiB:  ptr.Int32(1),
+							VolumeType:      ptr.String("__VolumeType__"),
+							Iops:            ptr.Int32(1),
+							ThroughputMiBps: ptr.Int32(1),
 						},
 						LocalStorageConfiguration: &types.ManagedInstancesLocalStorageConfiguration{
 							UseLocalStorage: true,
@@ -20956,7 +20971,10 @@ func TestCheckResponseSnapshot_UpdateCapacityProvider(t *testing.T) {
 						},
 					},
 					StorageConfiguration: &types.ManagedInstancesStorageConfiguration{
-						StorageSizeGiB: ptr.Int32(1),
+						StorageSizeGiB:  ptr.Int32(1),
+						VolumeType:      ptr.String("__VolumeType__"),
+						Iops:            ptr.Int32(1),
+						ThroughputMiBps: ptr.Int32(1),
 					},
 					LocalStorageConfiguration: &types.ManagedInstancesLocalStorageConfiguration{
 						UseLocalStorage: true,
@@ -21108,7 +21126,10 @@ func TestCheckResponseSnapshot_UpdateCapacityProvider(t *testing.T) {
 					},
 				},
 				StorageConfiguration: &types.ManagedInstancesStorageConfiguration{
-					StorageSizeGiB: ptr.Int32(1),
+					StorageSizeGiB:  ptr.Int32(1),
+					VolumeType:      ptr.String("__VolumeType__"),
+					Iops:            ptr.Int32(1),
+					ThroughputMiBps: ptr.Int32(1),
 				},
 				InstanceMetadataTagsPropagation: ptr.Bool(true),
 				LocalStorageConfiguration: &types.ManagedInstancesLocalStorageConfiguration{
@@ -25125,7 +25146,10 @@ func TestCheckResponseSnapshot_Error_LimitExceededException(t *testing.T) {
 					},
 				},
 				StorageConfiguration: &types.ManagedInstancesStorageConfiguration{
-					StorageSizeGiB: ptr.Int32(1),
+					StorageSizeGiB:  ptr.Int32(1),
+					VolumeType:      ptr.String("__VolumeType__"),
+					Iops:            ptr.Int32(1),
+					ThroughputMiBps: ptr.Int32(1),
 				},
 				LocalStorageConfiguration: &types.ManagedInstancesLocalStorageConfiguration{
 					UseLocalStorage: true,
@@ -26070,7 +26094,10 @@ func TestCheckResponseSnapshot_Error_UpdateInProgressException(t *testing.T) {
 					},
 				},
 				StorageConfiguration: &types.ManagedInstancesStorageConfiguration{
-					StorageSizeGiB: ptr.Int32(1),
+					StorageSizeGiB:  ptr.Int32(1),
+					VolumeType:      ptr.String("__VolumeType__"),
+					Iops:            ptr.Int32(1),
+					ThroughputMiBps: ptr.Int32(1),
 				},
 				LocalStorageConfiguration: &types.ManagedInstancesLocalStorageConfiguration{
 					UseLocalStorage: true,

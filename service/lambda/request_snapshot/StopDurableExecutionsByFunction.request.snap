@@ -1,0 +1,5 @@
+POST /2025-12-01/functions/__FunctionName__/durable-executions/stop?Qualifier=__Qualifier__
+
+Content-Type: application/json
+
+{"DryRun":true,"ExecutionStatuses":["RUNNING","RUNNING"],"StartedBefore":946684800,"StopReason":"__StopReason__"}

@@ -34,6 +34,34 @@ type ListContactsInput struct {
 	// This member is required.
 	ContactListName *string
 
+	// The names of the contact attributes to return in the AttributesData of each
+	// contact. You can specify up to 20 names. You can use this parameter with any
+	// filter, or with no filter. If you don't specify this parameter, or if you
+	// specify an empty list, ListContacts doesn't return attribute data.
+	//
+	// To return every attribute in the contact attributes schema of the contact list,
+	// specify * as the only name in the list. If the list contains * and any other
+	// name, Amazon SES API v2 rejects the request with a BadRequestException .
+	//
+	// If the contact list has a contact attributes schema, each name other than *
+	// must be an attribute in the schema. Otherwise, Amazon SES API v2 rejects the
+	// request with a BadRequestException .
+	//
+	// If the contact list has no schema, each name other than * must still be a valid
+	// attribute path, or Amazon SES API v2 rejects the request with a
+	// BadRequestException . A period (.) separates nesting levels, so address.city
+	// names the city value inside address , never a key that contains a period. A name
+	// can have at most 5 levels, and a level can't be empty, contain [ , ] , or \ , or
+	// have whitespace at its start or end. Amazon SES API v2 returns the value at each
+	// listed path, nested the same way in AttributesData , and * returns every
+	// top-level key of each contact. A stored key that itself contains a period can be
+	// returned only with * .
+	//
+	// A request that specifies one or more names also requires permission for
+	// ses:GetContact on the contact list, in addition to ses:ListContacts . Without
+	// that permission, the request fails with an AccessDeniedException .
+	AttributesToGet []string
+
 	// A filter that can be applied to a list of contacts.
 	Filter *types.ListContactsFilter
 
@@ -59,6 +87,9 @@ func (v *ListContactsInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListContactsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributesToGet != nil {
+		serializeContactAttributesToGet(s, schemas.ListContactsRequest_AttributesToGet, v.AttributesToGet)
+	}
 	if v.ContactListName != nil {
 		s.WriteString(schemas.ListContactsRequest_ContactListName, *v.ContactListName)
 	}

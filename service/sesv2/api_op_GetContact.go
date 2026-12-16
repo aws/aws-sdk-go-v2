@@ -62,11 +62,19 @@ type GetContactOutput struct {
 	// The attribute data attached to a contact.
 	AttributesData *string
 
+	// The time at or after which Amazon SES deletes the contact, unless the contact
+	// opts in to a topic or you set DefaultSubscriptionStatus to INHERIT . If this
+	// value is absent, Amazon SES doesn't delete the contact.
+	ContactExpiryTime *time.Time
+
 	// The name of the contact list to which the contact belongs.
 	ContactListName *string
 
 	// A timestamp noting when the contact was created.
 	CreatedTimestamp *time.Time
+
+	// The default subscription status of the contact.
+	DefaultSubscriptionStatus types.DefaultContactSubscriptionStatus
 
 	// The contact's email address.
 	EmailAddress *string
@@ -74,10 +82,12 @@ type GetContactOutput struct {
 	// A timestamp noting the last time the contact's information was updated.
 	LastUpdatedTimestamp *time.Time
 
-	// The default topic preferences applied to the contact.
+	// The default topic preferences applied to the contact. This list doesn't include
+	// topics whose SubscriptionManagement is DISABLED .
 	TopicDefaultPreferences []types.TopicPreference
 
-	// The contact's preference for being opted-in to or opted-out of a topic.>
+	// The contact's preference for being opted-in to or opted-out of a topic. This
+	// list doesn't include topics whose SubscriptionManagement is DISABLED .
 	TopicPreferences []types.TopicPreference
 
 	// A boolean value status noting if the contact is unsubscribed from all contact
@@ -100,11 +110,17 @@ func (v *GetContactOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AttributesData != nil {
 		s.WriteString(schemas.GetContactResponse_AttributesData, *v.AttributesData)
 	}
+	if v.ContactExpiryTime != nil {
+		s.WriteTime(schemas.GetContactResponse_ContactExpiryTime, *v.ContactExpiryTime)
+	}
 	if v.ContactListName != nil {
 		s.WriteString(schemas.GetContactResponse_ContactListName, *v.ContactListName)
 	}
 	if v.CreatedTimestamp != nil {
 		s.WriteTime(schemas.GetContactResponse_CreatedTimestamp, *v.CreatedTimestamp)
+	}
+	if v.DefaultSubscriptionStatus != "" {
+		s.WriteString(schemas.GetContactResponse_DefaultSubscriptionStatus, string(v.DefaultSubscriptionStatus))
 	}
 	if v.EmailAddress != nil {
 		s.WriteString(schemas.GetContactResponse_EmailAddress, *v.EmailAddress)
@@ -128,12 +144,22 @@ func (v *GetContactOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetContactResponse_AttributesData:
 			v.AttributesData = new(string)
 			return d.ReadString(schemas.GetContactResponse_AttributesData, v.AttributesData)
+		case schemas.GetContactResponse_ContactExpiryTime:
+			v.ContactExpiryTime = new(time.Time)
+			return d.ReadTime(schemas.GetContactResponse_ContactExpiryTime, v.ContactExpiryTime)
 		case schemas.GetContactResponse_ContactListName:
 			v.ContactListName = new(string)
 			return d.ReadString(schemas.GetContactResponse_ContactListName, v.ContactListName)
 		case schemas.GetContactResponse_CreatedTimestamp:
 			v.CreatedTimestamp = new(time.Time)
 			return d.ReadTime(schemas.GetContactResponse_CreatedTimestamp, v.CreatedTimestamp)
+		case schemas.GetContactResponse_DefaultSubscriptionStatus:
+			var ev string
+			if err := d.ReadString(schemas.GetContactResponse_DefaultSubscriptionStatus, &ev); err != nil {
+				return err
+			}
+			v.DefaultSubscriptionStatus = types.DefaultContactSubscriptionStatus(ev)
+			return nil
 		case schemas.GetContactResponse_EmailAddress:
 			v.EmailAddress = new(string)
 			return d.ReadString(schemas.GetContactResponse_EmailAddress, v.EmailAddress)

@@ -1,0 +1,8 @@
+{
+    "id": "2389bebe-a685-4b59-8859-92e071d6452d",
+    "type": "feature",
+    "description": "AWS Deadline Cloud now tracks worker compute costs that accrue outside of job sessions, including worker startup, shutdown, and idle time between sessions. Customer can see idle worker costs shown separately from in-session costs in Usage Explorer.",
+    "modules": [
+        "service/deadline"
+    ]
+}

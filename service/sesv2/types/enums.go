@@ -164,6 +164,181 @@ func (ConfigurationSetFilterKey) Values() []ConfigurationSetFilterKey {
 	}
 }
 
+type ContactAttributeBooleanOperator string
+
+// Enum values for ContactAttributeBooleanOperator
+const (
+	ContactAttributeBooleanOperatorIsTrue  ContactAttributeBooleanOperator = "IS_TRUE"
+	ContactAttributeBooleanOperatorIsFalse ContactAttributeBooleanOperator = "IS_FALSE"
+)
+
+// Values returns all known values for ContactAttributeBooleanOperator. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContactAttributeBooleanOperator) Values() []ContactAttributeBooleanOperator {
+	return []ContactAttributeBooleanOperator{
+		"IS_TRUE",
+		"IS_FALSE",
+	}
+}
+
+type ContactAttributeDateOperator string
+
+// Enum values for ContactAttributeDateOperator
+const (
+	ContactAttributeDateOperatorBefore ContactAttributeDateOperator = "BEFORE"
+	ContactAttributeDateOperatorAfter  ContactAttributeDateOperator = "AFTER"
+)
+
+// Values returns all known values for ContactAttributeDateOperator. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContactAttributeDateOperator) Values() []ContactAttributeDateOperator {
+	return []ContactAttributeDateOperator{
+		"BEFORE",
+		"AFTER",
+	}
+}
+
+type ContactAttributeExistenceOperator string
+
+// Enum values for ContactAttributeExistenceOperator
+const (
+	ContactAttributeExistenceOperatorExists    ContactAttributeExistenceOperator = "EXISTS"
+	ContactAttributeExistenceOperatorNotExists ContactAttributeExistenceOperator = "NOT_EXISTS"
+)
+
+// Values returns all known values for ContactAttributeExistenceOperator. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContactAttributeExistenceOperator) Values() []ContactAttributeExistenceOperator {
+	return []ContactAttributeExistenceOperator{
+		"EXISTS",
+		"NOT_EXISTS",
+	}
+}
+
+type ContactAttributeLogicalOperator string
+
+// Enum values for ContactAttributeLogicalOperator
+const (
+	ContactAttributeLogicalOperatorAnd ContactAttributeLogicalOperator = "AND"
+	ContactAttributeLogicalOperatorOr  ContactAttributeLogicalOperator = "OR"
+)
+
+// Values returns all known values for ContactAttributeLogicalOperator. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContactAttributeLogicalOperator) Values() []ContactAttributeLogicalOperator {
+	return []ContactAttributeLogicalOperator{
+		"AND",
+		"OR",
+	}
+}
+
+type ContactAttributeNumberOperator string
+
+// Enum values for ContactAttributeNumberOperator
+const (
+	ContactAttributeNumberOperatorEquals             ContactAttributeNumberOperator = "EQUALS"
+	ContactAttributeNumberOperatorNotEquals          ContactAttributeNumberOperator = "NOT_EQUALS"
+	ContactAttributeNumberOperatorGreaterThan        ContactAttributeNumberOperator = "GREATER_THAN"
+	ContactAttributeNumberOperatorGreaterThanOrEqual ContactAttributeNumberOperator = "GREATER_THAN_OR_EQUAL"
+	ContactAttributeNumberOperatorLessThan           ContactAttributeNumberOperator = "LESS_THAN"
+	ContactAttributeNumberOperatorLessThanOrEqual    ContactAttributeNumberOperator = "LESS_THAN_OR_EQUAL"
+)
+
+// Values returns all known values for ContactAttributeNumberOperator. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContactAttributeNumberOperator) Values() []ContactAttributeNumberOperator {
+	return []ContactAttributeNumberOperator{
+		"EQUALS",
+		"NOT_EQUALS",
+		"GREATER_THAN",
+		"GREATER_THAN_OR_EQUAL",
+		"LESS_THAN",
+		"LESS_THAN_OR_EQUAL",
+	}
+}
+
+type ContactAttributesSchemaStatus string
+
+// Enum values for ContactAttributesSchemaStatus
+const (
+	ContactAttributesSchemaStatusPending ContactAttributesSchemaStatus = "PENDING"
+	ContactAttributesSchemaStatusActive  ContactAttributesSchemaStatus = "ACTIVE"
+)
+
+// Values returns all known values for ContactAttributesSchemaStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContactAttributesSchemaStatus) Values() []ContactAttributesSchemaStatus {
+	return []ContactAttributesSchemaStatus{
+		"PENDING",
+		"ACTIVE",
+	}
+}
+
+type ContactAttributeStringOperator string
+
+// Enum values for ContactAttributeStringOperator
+const (
+	ContactAttributeStringOperatorEquals      ContactAttributeStringOperator = "EQUALS"
+	ContactAttributeStringOperatorNotEquals   ContactAttributeStringOperator = "NOT_EQUALS"
+	ContactAttributeStringOperatorContains    ContactAttributeStringOperator = "CONTAINS"
+	ContactAttributeStringOperatorNotContains ContactAttributeStringOperator = "NOT_CONTAINS"
+)
+
+// Values returns all known values for ContactAttributeStringOperator. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContactAttributeStringOperator) Values() []ContactAttributeStringOperator {
+	return []ContactAttributeStringOperator{
+		"EQUALS",
+		"NOT_EQUALS",
+		"CONTAINS",
+		"NOT_CONTAINS",
+	}
+}
+
+type ContactAttributeType string
+
+// Enum values for ContactAttributeType
+const (
+	ContactAttributeTypeString  ContactAttributeType = "STRING"
+	ContactAttributeTypeNumber  ContactAttributeType = "NUMBER"
+	ContactAttributeTypeBoolean ContactAttributeType = "BOOLEAN"
+	ContactAttributeTypeDate    ContactAttributeType = "DATE"
+)
+
+// Values returns all known values for ContactAttributeType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContactAttributeType) Values() []ContactAttributeType {
+	return []ContactAttributeType{
+		"STRING",
+		"NUMBER",
+		"BOOLEAN",
+		"DATE",
+	}
+}
+
 type ContactLanguage string
 
 // Enum values for ContactLanguage
@@ -218,6 +393,26 @@ func (DataFormat) Values() []DataFormat {
 	return []DataFormat{
 		"CSV",
 		"JSON",
+	}
+}
+
+type DefaultContactSubscriptionStatus string
+
+// Enum values for DefaultContactSubscriptionStatus
+const (
+	DefaultContactSubscriptionStatusInherit DefaultContactSubscriptionStatus = "INHERIT"
+	DefaultContactSubscriptionStatusOptOut  DefaultContactSubscriptionStatus = "OPT_OUT"
+)
+
+// Values returns all known values for DefaultContactSubscriptionStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DefaultContactSubscriptionStatus) Values() []DefaultContactSubscriptionStatus {
+	return []DefaultContactSubscriptionStatus{
+		"INHERIT",
+		"OPT_OUT",
 	}
 }
 
@@ -431,6 +626,48 @@ func (DkimStatus) Values() []DkimStatus {
 	}
 }
 
+type DnsSetupRecordsOutcome string
+
+// Enum values for DnsSetupRecordsOutcome
+const (
+	DnsSetupRecordsOutcomeIncluded DnsSetupRecordsOutcome = "INCLUDED"
+	DnsSetupRecordsOutcomeSkipped  DnsSetupRecordsOutcome = "SKIPPED"
+)
+
+// Values returns all known values for DnsSetupRecordsOutcome. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DnsSetupRecordsOutcome) Values() []DnsSetupRecordsOutcome {
+	return []DnsSetupRecordsOutcome{
+		"INCLUDED",
+		"SKIPPED",
+	}
+}
+
+type DnsSetupSkipReason string
+
+// Enum values for DnsSetupSkipReason
+const (
+	DnsSetupSkipReasonExistingRecord DnsSetupSkipReason = "EXISTING_RECORD"
+	DnsSetupSkipReasonConflict       DnsSetupSkipReason = "CONFLICT"
+	DnsSetupSkipReasonNotConfigured  DnsSetupSkipReason = "NOT_CONFIGURED"
+	DnsSetupSkipReasonExternalKey    DnsSetupSkipReason = "EXTERNAL_KEY"
+)
+
+// Values returns all known values for DnsSetupSkipReason. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DnsSetupSkipReason) Values() []DnsSetupSkipReason {
+	return []DnsSetupSkipReason{
+		"EXISTING_RECORD",
+		"CONFLICT",
+		"NOT_CONFIGURED",
+		"EXTERNAL_KEY",
+	}
+}
+
 type EmailAddressInsightsConfidenceVerdict string
 
 // Enum values for EmailAddressInsightsConfidenceVerdict
@@ -450,6 +687,28 @@ func (EmailAddressInsightsConfidenceVerdict) Values() []EmailAddressInsightsConf
 		"LOW",
 		"MEDIUM",
 		"HIGH",
+	}
+}
+
+type EmailAddressValidationConfidenceVerdictThreshold string
+
+// Enum values for EmailAddressValidationConfidenceVerdictThreshold
+const (
+	EmailAddressValidationConfidenceVerdictThresholdMedium  EmailAddressValidationConfidenceVerdictThreshold = "MEDIUM"
+	EmailAddressValidationConfidenceVerdictThresholdHigh    EmailAddressValidationConfidenceVerdictThreshold = "HIGH"
+	EmailAddressValidationConfidenceVerdictThresholdManaged EmailAddressValidationConfidenceVerdictThreshold = "MANAGED"
+)
+
+// Values returns all known values for
+// EmailAddressValidationConfidenceVerdictThreshold. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EmailAddressValidationConfidenceVerdictThreshold) Values() []EmailAddressValidationConfidenceVerdictThreshold {
+	return []EmailAddressValidationConfidenceVerdictThreshold{
+		"MEDIUM",
+		"HIGH",
+		"MANAGED",
 	}
 }
 
@@ -542,6 +801,77 @@ func (FeatureStatus) Values() []FeatureStatus {
 	return []FeatureStatus{
 		"ENABLED",
 		"DISABLED",
+	}
+}
+
+type HealthStatus string
+
+// Enum values for HealthStatus
+const (
+	HealthStatusHealthy          HealthStatus = "HEALTHY"
+	HealthStatusInfo             HealthStatus = "INFO"
+	HealthStatusWarning          HealthStatus = "WARNING"
+	HealthStatusInsufficientData HealthStatus = "INSUFFICIENT_DATA"
+	HealthStatusDisabled         HealthStatus = "DISABLED"
+)
+
+// Values returns all known values for HealthStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (HealthStatus) Values() []HealthStatus {
+	return []HealthStatus{
+		"HEALTHY",
+		"INFO",
+		"WARNING",
+		"INSUFFICIENT_DATA",
+		"DISABLED",
+	}
+}
+
+type HealthStatusReason string
+
+// Enum values for HealthStatusReason
+const (
+	HealthStatusReasonPending       HealthStatusReason = "PENDING"
+	HealthStatusReasonStale         HealthStatusReason = "STALE"
+	HealthStatusReasonNotApplicable HealthStatusReason = "NOT_APPLICABLE"
+	HealthStatusReasonProbation     HealthStatusReason = "PROBATION"
+	HealthStatusReasonShutdown      HealthStatusReason = "SHUTDOWN"
+)
+
+// Values returns all known values for HealthStatusReason. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (HealthStatusReason) Values() []HealthStatusReason {
+	return []HealthStatusReason{
+		"PENDING",
+		"STALE",
+		"NOT_APPLICABLE",
+		"PROBATION",
+		"SHUTDOWN",
+	}
+}
+
+type HealthVitalName string
+
+// Enum values for HealthVitalName
+const (
+	HealthVitalNameReadiness  HealthVitalName = "READINESS"
+	HealthVitalNameDelivery   HealthVitalName = "DELIVERY"
+	HealthVitalNameEngagement HealthVitalName = "ENGAGEMENT"
+)
+
+// Values returns all known values for HealthVitalName. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (HealthVitalName) Values() []HealthVitalName {
+	return []HealthVitalName{
+		"READINESS",
+		"DELIVERY",
+		"ENGAGEMENT",
 	}
 }
 
@@ -685,6 +1015,7 @@ const (
 	ListRecommendationsFilterKeyImpact      ListRecommendationsFilterKey = "IMPACT"
 	ListRecommendationsFilterKeyStatus      ListRecommendationsFilterKey = "STATUS"
 	ListRecommendationsFilterKeyResourceArn ListRecommendationsFilterKey = "RESOURCE_ARN"
+	ListRecommendationsFilterKeyVital       ListRecommendationsFilterKey = "VITAL"
 )
 
 // Values returns all known values for ListRecommendationsFilterKey. Note that
@@ -698,6 +1029,7 @@ func (ListRecommendationsFilterKey) Values() []ListRecommendationsFilterKey {
 		"IMPACT",
 		"STATUS",
 		"RESOURCE_ARN",
+		"VITAL",
 	}
 }
 
@@ -916,12 +1248,138 @@ func (QueryErrorCode) Values() []QueryErrorCode {
 	}
 }
 
+type RecommendationActionMode string
+
+// Enum values for RecommendationActionMode
+const (
+	RecommendationActionModeManual RecommendationActionMode = "MANUAL"
+	RecommendationActionModeAuto   RecommendationActionMode = "AUTO"
+)
+
+// Values returns all known values for RecommendationActionMode. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RecommendationActionMode) Values() []RecommendationActionMode {
+	return []RecommendationActionMode{
+		"MANUAL",
+		"AUTO",
+	}
+}
+
+type RecommendationActionReversibility string
+
+// Enum values for RecommendationActionReversibility
+const (
+	RecommendationActionReversibilityReversible    RecommendationActionReversibility = "REVERSIBLE"
+	RecommendationActionReversibilityNotReversible RecommendationActionReversibility = "NOT_REVERSIBLE"
+)
+
+// Values returns all known values for RecommendationActionReversibility. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RecommendationActionReversibility) Values() []RecommendationActionReversibility {
+	return []RecommendationActionReversibility{
+		"REVERSIBLE",
+		"NOT_REVERSIBLE",
+	}
+}
+
+type RecommendationActionStatus string
+
+// Enum values for RecommendationActionStatus
+const (
+	RecommendationActionStatusPending    RecommendationActionStatus = "PENDING"
+	RecommendationActionStatusInProgress RecommendationActionStatus = "IN_PROGRESS"
+	RecommendationActionStatusSuccess    RecommendationActionStatus = "SUCCESS"
+	RecommendationActionStatusFailed     RecommendationActionStatus = "FAILED"
+)
+
+// Values returns all known values for RecommendationActionStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RecommendationActionStatus) Values() []RecommendationActionStatus {
+	return []RecommendationActionStatus{
+		"PENDING",
+		"IN_PROGRESS",
+		"SUCCESS",
+		"FAILED",
+	}
+}
+
+type RecommendationActionType string
+
+// Enum values for RecommendationActionType
+const (
+	RecommendationActionTypeSesManaged      RecommendationActionType = "SES_MANAGED"
+	RecommendationActionTypeCustomerManaged RecommendationActionType = "CUSTOMER_MANAGED"
+)
+
+// Values returns all known values for RecommendationActionType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RecommendationActionType) Values() []RecommendationActionType {
+	return []RecommendationActionType{
+		"SES_MANAGED",
+		"CUSTOMER_MANAGED",
+	}
+}
+
+type RecommendationDecision string
+
+// Enum values for RecommendationDecision
+const (
+	RecommendationDecisionAccepted RecommendationDecision = "ACCEPTED"
+	RecommendationDecisionRejected RecommendationDecision = "REJECTED"
+	RecommendationDecisionReverted RecommendationDecision = "REVERTED"
+)
+
+// Values returns all known values for RecommendationDecision. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RecommendationDecision) Values() []RecommendationDecision {
+	return []RecommendationDecision{
+		"ACCEPTED",
+		"REJECTED",
+		"REVERTED",
+	}
+}
+
+type RecommendationEventType string
+
+// Enum values for RecommendationEventType
+const (
+	RecommendationEventTypeEvidence RecommendationEventType = "EVIDENCE"
+	RecommendationEventTypeAction   RecommendationEventType = "ACTION"
+	RecommendationEventTypeOutcome  RecommendationEventType = "OUTCOME"
+)
+
+// Values returns all known values for RecommendationEventType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RecommendationEventType) Values() []RecommendationEventType {
+	return []RecommendationEventType{
+		"EVIDENCE",
+		"ACTION",
+		"OUTCOME",
+	}
+}
+
 type RecommendationImpact string
 
 // Enum values for RecommendationImpact
 const (
-	RecommendationImpactLow  RecommendationImpact = "LOW"
-	RecommendationImpactHigh RecommendationImpact = "HIGH"
+	RecommendationImpactLow      RecommendationImpact = "LOW"
+	RecommendationImpactHigh     RecommendationImpact = "HIGH"
+	RecommendationImpactNone     RecommendationImpact = "NONE"
+	RecommendationImpactMedium   RecommendationImpact = "MEDIUM"
+	RecommendationImpactCritical RecommendationImpact = "CRITICAL"
 )
 
 // Values returns all known values for RecommendationImpact. Note that this can be
@@ -932,6 +1390,9 @@ func (RecommendationImpact) Values() []RecommendationImpact {
 	return []RecommendationImpact{
 		"LOW",
 		"HIGH",
+		"NONE",
+		"MEDIUM",
+		"CRITICAL",
 	}
 }
 
@@ -939,8 +1400,13 @@ type RecommendationStatus string
 
 // Enum values for RecommendationStatus
 const (
-	RecommendationStatusOpen  RecommendationStatus = "OPEN"
-	RecommendationStatusFixed RecommendationStatus = "FIXED"
+	RecommendationStatusOpen          RecommendationStatus = "OPEN"
+	RecommendationStatusFixed         RecommendationStatus = "FIXED"
+	RecommendationStatusPendingReview RecommendationStatus = "PENDING_REVIEW"
+	RecommendationStatusAccepted      RecommendationStatus = "ACCEPTED"
+	RecommendationStatusRejected      RecommendationStatus = "REJECTED"
+	RecommendationStatusMonitoring    RecommendationStatus = "MONITORING"
+	RecommendationStatusReverted      RecommendationStatus = "REVERTED"
 )
 
 // Values returns all known values for RecommendationStatus. Note that this can be
@@ -951,6 +1417,11 @@ func (RecommendationStatus) Values() []RecommendationStatus {
 	return []RecommendationStatus{
 		"OPEN",
 		"FIXED",
+		"PENDING_REVIEW",
+		"ACCEPTED",
+		"REJECTED",
+		"MONITORING",
+		"REVERTED",
 	}
 }
 
@@ -1144,6 +1615,25 @@ const (
 func (SignatureFormat) Values() []SignatureFormat {
 	return []SignatureFormat{
 		"DETACHED",
+	}
+}
+
+type SortOrder string
+
+// Enum values for SortOrder
+const (
+	SortOrderAscending  SortOrder = "ASCENDING"
+	SortOrderDescending SortOrder = "DESCENDING"
+)
+
+// Values returns all known values for SortOrder. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SortOrder) Values() []SortOrder {
+	return []SortOrder{
+		"ASCENDING",
+		"DESCENDING",
 	}
 }
 

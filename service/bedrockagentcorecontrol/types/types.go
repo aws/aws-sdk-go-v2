@@ -5572,6 +5572,11 @@ type CustomOauth2ProviderConfigInput struct {
 	// authenticate with the token endpoint.
 	PrivateKeyJwtConfig *PrivateKeyJwtConfig
 
+	// The configuration for access token refresh. This controls how long before an
+	// access token expires AgentCore Identity will attempt to obtain a new access
+	// token.
+	TokenRefreshConfig *TokenRefreshConfigType
+
 	noSmithyDocumentSerde
 }
 
@@ -5621,6 +5626,11 @@ func (v *CustomOauth2ProviderConfigInput) SerializeMembers(s smithy.ShapeSeriali
 		v.PrivateKeyJwtConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.TokenRefreshConfig != nil {
+		s.WriteStruct(schemas.CustomOauth2ProviderConfigInput_tokenRefreshConfig)
+		v.TokenRefreshConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *CustomOauth2ProviderConfigInput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CustomOauth2ProviderConfigInput, func(s *smithy.Schema) error {
@@ -5662,6 +5672,9 @@ func (v *CustomOauth2ProviderConfigInput) Deserialize(d smithy.ShapeDeserializer
 		case schemas.CustomOauth2ProviderConfigInput_privateKeyJwtConfig:
 			v.PrivateKeyJwtConfig = &PrivateKeyJwtConfig{}
 			return v.PrivateKeyJwtConfig.Deserialize(d)
+		case schemas.CustomOauth2ProviderConfigInput_tokenRefreshConfig:
+			v.TokenRefreshConfig = &TokenRefreshConfigType{}
+			return v.TokenRefreshConfig.Deserialize(d)
 		}
 		return nil
 	})
@@ -5704,6 +5717,11 @@ type CustomOauth2ProviderConfigOutput struct {
 	// credential provider.
 	PrivateKeyJwtConfig *PrivateKeyJwtConfig
 
+	// The configuration for access token refresh. This controls how long before an
+	// access token expires AgentCore Identity will attempt to obtain a new access
+	// token.
+	TokenRefreshConfig *TokenRefreshConfigType
+
 	noSmithyDocumentSerde
 }
 
@@ -5742,6 +5760,11 @@ func (v *CustomOauth2ProviderConfigOutput) SerializeMembers(s smithy.ShapeSerial
 		v.PrivateKeyJwtConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.TokenRefreshConfig != nil {
+		s.WriteStruct(schemas.CustomOauth2ProviderConfigOutput_tokenRefreshConfig)
+		v.TokenRefreshConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *CustomOauth2ProviderConfigOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CustomOauth2ProviderConfigOutput, func(s *smithy.Schema) error {
@@ -5770,6 +5793,9 @@ func (v *CustomOauth2ProviderConfigOutput) Deserialize(d smithy.ShapeDeserialize
 		case schemas.CustomOauth2ProviderConfigOutput_privateKeyJwtConfig:
 			v.PrivateKeyJwtConfig = &PrivateKeyJwtConfig{}
 			return v.PrivateKeyJwtConfig.Deserialize(d)
+		case schemas.CustomOauth2ProviderConfigOutput_tokenRefreshConfig:
+			v.TokenRefreshConfig = &TokenRefreshConfigType{}
+			return v.TokenRefreshConfig.Deserialize(d)
 		}
 		return nil
 	})
@@ -25114,6 +25140,43 @@ func (v *TokenExchangeGrantTypeConfigType) Deserialize(d smithy.ShapeDeserialize
 			return nil
 		case schemas.TokenExchangeGrantTypeConfigType_actorTokenScopes:
 			return deserializeScopesListType(d, schemas.TokenExchangeGrantTypeConfigType_actorTokenScopes, &v.ActorTokenScopes)
+		}
+		return nil
+	})
+}
+
+// Configuration for access token refresh.
+type TokenRefreshConfigType struct {
+
+	// The number of seconds before the access token expires at which AgentCore
+	// Identity attempts to obtain a new access token. When the remaining lifetime of a
+	// stored access token is at or below this value, AgentCore Identity no longer
+	// returns the stored access token from the token vault. Instead, AgentCore
+	// Identity will attempt to obtain a new access token. Valid values are 0 to 3600.
+	//
+	// This member is required.
+	RefreshBeforeExpirySeconds *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *TokenRefreshConfigType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TokenRefreshConfigType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TokenRefreshConfigType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RefreshBeforeExpirySeconds != nil {
+		s.WriteInt32(schemas.TokenRefreshConfigType_refreshBeforeExpirySeconds, *v.RefreshBeforeExpirySeconds)
+	}
+}
+func (v *TokenRefreshConfigType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TokenRefreshConfigType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TokenRefreshConfigType_refreshBeforeExpirySeconds:
+			v.RefreshBeforeExpirySeconds = new(int32)
+			return d.ReadInt32(schemas.TokenRefreshConfigType_refreshBeforeExpirySeconds, v.RefreshBeforeExpirySeconds)
 		}
 		return nil
 	})

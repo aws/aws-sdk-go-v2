@@ -50,6 +50,26 @@ func (m *validateOpAddPermission) HandleInitialize(ctx context.Context, in middl
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCancelDurableExecutionJob struct {
+}
+
+func (*validateOpCancelDurableExecutionJob) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCancelDurableExecutionJob) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CancelDurableExecutionJobInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCancelDurableExecutionJobInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCheckpointDurableExecution struct {
 }
 
@@ -590,6 +610,26 @@ func (m *validateOpGetDurableExecution) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetDurableExecutionJob struct {
+}
+
+func (*validateOpGetDurableExecutionJob) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetDurableExecutionJob) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetDurableExecutionJobInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetDurableExecutionJobInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetDurableExecutionState struct {
 }
 
@@ -1025,6 +1065,26 @@ func (m *validateOpListAliases) HandleInitialize(ctx context.Context, in middlew
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListAliasesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListDurableExecutionJobs struct {
+}
+
+func (*validateOpListDurableExecutionJobs) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListDurableExecutionJobs) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListDurableExecutionJobsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListDurableExecutionJobsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1570,6 +1630,26 @@ func (m *validateOpStopDurableExecution) HandleInitialize(ctx context.Context, i
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpStopDurableExecutionsByFunction struct {
+}
+
+func (*validateOpStopDurableExecutionsByFunction) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStopDurableExecutionsByFunction) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StopDurableExecutionsByFunctionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStopDurableExecutionsByFunctionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpTagResource struct {
 }
 
@@ -1798,6 +1878,10 @@ func addOpAddPermissionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAddPermission{}, middleware.After)
 }
 
+func addOpCancelDurableExecutionJobValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCancelDurableExecutionJob{}, middleware.After)
+}
+
 func addOpCheckpointDurableExecutionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCheckpointDurableExecution{}, middleware.After)
 }
@@ -1906,6 +1990,10 @@ func addOpGetDurableExecutionValidationMiddleware(stack *middleware.Stack) error
 	return stack.Initialize.Add(&validateOpGetDurableExecution{}, middleware.After)
 }
 
+func addOpGetDurableExecutionJobValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetDurableExecutionJob{}, middleware.After)
+}
+
 func addOpGetDurableExecutionStateValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetDurableExecutionState{}, middleware.After)
 }
@@ -1992,6 +2080,10 @@ func addOpInvokeWithResponseStreamValidationMiddleware(stack *middleware.Stack) 
 
 func addOpListAliasesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListAliases{}, middleware.After)
+}
+
+func addOpListDurableExecutionJobsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListDurableExecutionJobs{}, middleware.After)
 }
 
 func addOpListDurableExecutionsByFunctionValidationMiddleware(stack *middleware.Stack) error {
@@ -2100,6 +2192,10 @@ func addOpSendDurableExecutionCallbackSuccessValidationMiddleware(stack *middlew
 
 func addOpStopDurableExecutionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpStopDurableExecution{}, middleware.After)
+}
+
+func addOpStopDurableExecutionsByFunctionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStopDurableExecutionsByFunction{}, middleware.After)
 }
 
 func addOpTagResourceValidationMiddleware(stack *middleware.Stack) error {
@@ -2476,6 +2572,24 @@ func validateOpAddPermissionInput(v *AddPermissionInput) error {
 	}
 	if v.Principal == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Principal"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCancelDurableExecutionJobInput(v *CancelDurableExecutionJobInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CancelDurableExecutionJobInput"}
+	if v.FunctionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FunctionName"))
+	}
+	if v.JobId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("JobId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2977,6 +3091,24 @@ func validateOpGetDurableExecutionInput(v *GetDurableExecutionInput) error {
 	}
 }
 
+func validateOpGetDurableExecutionJobInput(v *GetDurableExecutionJobInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetDurableExecutionJobInput"}
+	if v.FunctionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FunctionName"))
+	}
+	if v.JobId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("JobId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetDurableExecutionStateInput(v *GetDurableExecutionStateInput) error {
 	if v == nil {
 		return nil
@@ -3315,6 +3447,21 @@ func validateOpListAliasesInput(v *ListAliasesInput) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "ListAliasesInput"}
+	if v.FunctionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FunctionName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListDurableExecutionJobsInput(v *ListDurableExecutionJobsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListDurableExecutionJobsInput"}
 	if v.FunctionName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("FunctionName"))
 	}
@@ -3758,6 +3905,24 @@ func validateOpStopDurableExecutionInput(v *StopDurableExecutionInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "StopDurableExecutionInput"}
 	if v.DurableExecutionArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DurableExecutionArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpStopDurableExecutionsByFunctionInput(v *StopDurableExecutionsByFunctionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StopDurableExecutionsByFunctionInput"}
+	if v.FunctionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FunctionName"))
+	}
+	if v.ExecutionStatuses == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExecutionStatuses"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

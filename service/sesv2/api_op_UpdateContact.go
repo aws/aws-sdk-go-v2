@@ -42,8 +42,31 @@ type UpdateContactInput struct {
 	// This member is required.
 	EmailAddress *string
 
-	// The attribute data attached to a contact.
+	// The attribute data attached to a contact. The value can have a maximum of 1,000
+	// characters.
+	//
+	// If the contact list has a non-empty contact attributes schema, Amazon SES API
+	// v2 rejects the request with a BadRequestException and doesn't change the
+	// contact in any of the following cases:
+	//
+	//   - The attribute data isn't a single JSON object. Amazon SES API v2 rejects
+	//   duplicate keys.
+	//
+	//   - The attribute data has a key, at any nesting level, that isn't in the
+	//   schema.
+	//
+	//   - A schema attribute's value isn't of its declared type. Attribute values
+	//   can't be arrays. To store several values, use separate attributes.
+	//
+	//   - A nested schema attribute is sent as one dotted key, such as
+	//   {"address.city": "Seattle"} instead of {"address": {"city": "Seattle"}} .
+	//
+	// Schema attributes are optional, and a null value counts as an absent attribute.
 	AttributesData *string
+
+	// The default subscription status of the contact. If you don't specify a value,
+	// the stored value doesn't change.
+	DefaultSubscriptionStatus types.DefaultContactSubscriptionStatus
 
 	// The contact's preference for being opted-in to or opted-out of a topic.
 	TopicPreferences []types.TopicPreference
@@ -67,6 +90,9 @@ func (v *UpdateContactInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ContactListName != nil {
 		s.WriteString(schemas.UpdateContactRequest_ContactListName, *v.ContactListName)
+	}
+	if v.DefaultSubscriptionStatus != "" {
+		s.WriteString(schemas.UpdateContactRequest_DefaultSubscriptionStatus, string(v.DefaultSubscriptionStatus))
 	}
 	if v.EmailAddress != nil {
 		s.WriteString(schemas.UpdateContactRequest_EmailAddress, *v.EmailAddress)

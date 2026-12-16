@@ -2,4 +2,4 @@ POST /v2/email/contact-lists/__ContactListName__/contacts/list
 
 Content-Type: application/json
 
-{"Filter":{"FilteredStatus":"OPT_IN","TopicFilter":{"TopicName":"__TopicName__","UseDefaultIfPreferenceUnavailable":true}},"NextToken":"__NextToken__","PageSize":1}
+{"AttributesToGet":["__Member__","__Member__"],"Filter":{"AttributeFilter":{"FilterGroups":[{"Expressions":[{"StringExpression":{"AttributeName":"__AttributeName__","Operator":"EQUALS","Values":["__Member__","__Member__"]}},{"StringExpression":{"AttributeName":"__AttributeName__","Operator":"EQUALS","Values":["__Member__","__Member__"]}}],"LogicalOperator":"AND"},{"Expressions":[{"StringExpression":{"AttributeName":"__AttributeName__","Operator":"EQUALS","Values":["__Member__","__Member__"]}},{"StringExpression":{"AttributeName":"__AttributeName__","Operator":"EQUALS","Values":["__Member__","__Member__"]}}],"LogicalOperator":"AND"}],"LogicalOperator":"AND"},"FilteredStatus":"OPT_IN","TopicFilter":{"TopicName":"__TopicName__","UseDefaultIfPreferenceUnavailable":true}},"NextToken":"__NextToken__","PageSize":1}

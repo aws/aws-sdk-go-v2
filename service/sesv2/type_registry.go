@@ -31,6 +31,10 @@ var TypeRegistry = &smithy.TypeRegistry{
 			Schema: schemas.ConflictException,
 			New:    func() any { return &types.ConflictException{} },
 		},
+		"com.amazonaws.sesv2#DnsSetupNotSupportedException": {
+			Schema: schemas.DnsSetupNotSupportedException,
+			New:    func() any { return &types.DnsSetupNotSupportedException{} },
+		},
 		"com.amazonaws.sesv2#InternalServiceErrorException": {
 			Schema: schemas.InternalServiceErrorException,
 			New:    func() any { return &types.InternalServiceErrorException{} },

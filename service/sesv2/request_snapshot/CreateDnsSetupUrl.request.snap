@@ -1,0 +1,5 @@
+POST /v2/email/identities/__EmailIdentity__/dns-setup-url
+
+Content-Type: application/json
+
+{"Bimi":{"CertificateUrl":"__CertificateUrl__","LogoUrl":"__LogoUrl__"},"Dkim":{},"Dmarc":{},"MailFrom":{},"Tracking":{"SubdomainPrefix":"__SubdomainPrefix__"}}
