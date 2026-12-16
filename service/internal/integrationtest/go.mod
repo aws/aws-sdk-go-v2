@@ -33,7 +33,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.46.1 // indirect
 )
 
-go 1.24
+go 1.25
 
 replace github.com/aws/aws-sdk-go-v2/service/codestar => ../../../service/codestar/
 
